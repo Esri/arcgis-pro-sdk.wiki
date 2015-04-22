@@ -35,7 +35,7 @@ The requirements for the machine on which you develop your ArcGIS Pro add-ins ar
 
 ##Download
 
-Download the ArcGIS Pro SDK from the [ArcGIS Pro Beta Community](http://pro.arcgis.com/en/pro-app/).
+Download the ArcGIS Pro SDK from the ArcGIS Pro Beta Community. You can access the beta community from [this link](http://pro.arcgis.com/en/pro-app/beta/sdk/).
 
 ##Installing ArcGIS Pro SDK
 
@@ -87,7 +87,7 @@ Pro Fix References utility | Fixes broken references in an ArcGIS Pro add-in. Br
 Pro Generate DAML IDs | Converts all of the ArcGIS Pro Desktop Application Markup Language (DAML) string IDs into static string properties organized by DAML element types (for example, Button, Dockpane, Tool, Condition, and so on). This allows you to use the IntelliSense feature of Visual Studio within your source code file to add IDs, rather than having to manually type DAML string IDs).
 
 ## Getting started
-Refer to the [ProGuide: Build your first add-in](ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
+Refer to the [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
 
 ##ArcGIS Pro API
 The ArcGIS Pro APIs are written exclusively in C#, unlike ArcObject assemblies, which are written as COM DLLs. Because ArcGIS Pro assemblies are managed .NET assemblies, intermediary assemblies containing .NET metadata or PIAs (Primary Interop Assemblies) are not required.
@@ -228,6 +228,6 @@ Assume this is the Config.daml. Note the ```<ArcGIS defaultNamespace```
 * [API Reference online](http://pro.arcgis.com/en/pro-app/beta/sdk/api-reference/index.html)
 * <a href="http://pro.arcgis.com/en/pro-app/beta/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
-* [FAQ](FAQ)
+* [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
 * [ArcGIS Pro SDK Icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3068_(Beta))  
 ![Image-of-icons.png](wiki/images/Home/Image-of-icons.png "ArcGIS Pro SDK Icons")
