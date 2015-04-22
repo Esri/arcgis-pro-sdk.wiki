@@ -18,7 +18,7 @@ Every digital signature is linked to a standard ITU X.509 digital certificate th
 
 [Signed add-ins in the enterprise](#signed-add-ins-in-the-enterprise)<br>
 [Configure security policies for add-ins using the ArcGIS Pro installation program](#configure-security-policies-for-add-ins-using-the-arcgis-pro-installation-program)<br>
-[Configure security policies for add-ins using ArcGIS Pro](##configure-security-policies-for-add-ins-using-arcgis-pro)<br>
+[Configure security policies for add-ins using ArcGIS Pro](#configure-security-policies-for-add-ins-using-arcgis-pro)<br>
 [Installing add-in files with digital signatures](#installing-add-in-files-with-digital-signatures)<br>
 [Applying digital signatures to an add-in](#applying-digital-signatures-to-an-add-in)<br>
 

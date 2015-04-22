@@ -18,9 +18,9 @@ This ProGuide explains the step by step process on how to declare a button. Howe
 [Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br>
 [Add a key tip to a button](#add-a-key-tip-to-a-button)<br>
 [Preload a button](#preload-a-button)<br>
-[Use a static module method as a button class definition](#use-a-static-module-method-as-a-buttons-class-definition)<br>
-[Change a button caption](#change-a-buttons-caption)<br>
-[Change a button condition](#change-a-buttons-condition)<br>
+[Use a static module method as a button class definition](#use-a-static-module-method-as-a-button-class-definition)<br>
+[Change a button caption](#change-a-button-caption)<br>
+[Change a button condition](#change-a-button-condition)<br>
 [Remove a button](#remove-a-button)<br>
 [Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)<br>
 [Access a button at runtime](#access-a-button-at-runtime)<br>

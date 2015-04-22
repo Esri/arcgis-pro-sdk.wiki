@@ -12,9 +12,7 @@ Visual Studio: 2013
 
 **Background**
 
-If you want a refresher or need help on how to build an add-in, read [ProGuide: Build Your 1st Add-in](ProGuide-Build-Your-First-Add-in). Also, refer to [ProConcepts: Framework, Conditions and States](proconcepts-framework#conditions-and-states) for more information on conditions and states in Pro and how they work.
-
-<br/>
+If you want a refresher or need help on how to build an add-in, read [ProGuide: Build Your 1st Add-in](ProGuide-Build-Your-First-Add-in).<br/>
 **Overview**
 
 There are three basic steps to creating and using states and conditions. 
