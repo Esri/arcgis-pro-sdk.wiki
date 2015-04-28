@@ -104,7 +104,7 @@ Within Visual Studio you should now see a new file, Button1.cs, that has been ad
 	protectedoverridevoid OnClick() 
 	{
 		string uri = ArcGIS.Desktop.Core.Project.Current.URI;
-		ArcGIS.Desktop.Framework.Metro.MessageBox.Show( string.Format("Project uri {0}", uri));
+		ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show( string.Format("Project uri {0}", uri));
 	}
 }
 ```
