@@ -1,5 +1,5 @@
 ## ArcGIS Pro 1.1 SDK for .NET (Beta)
-Extend ArcGIS Pro with the ArcGIS Pro SDK for .NET, available at the 1.1 Beta release. ArcGIS Pro SDK for .NET is based on the add-in extensibility pattern (first introduced at 10.1). Leverage modern .NET features and patterns such as **Task Asynchronous Programming (TAP)**, **LINQ**, **WPF Binding**, **and MVVM** to write **integrated 2D/3D** add-ins using Pro’s new APIs.
+Extend ArcGIS Pro with the ArcGIS Pro SDK for .NET, available at the 1.1 Beta release. ArcGIS Pro SDK for .NET is based on the add-in extensibility pattern (first introduced at 10.0). Leverage modern .NET features and patterns such as **Task Asynchronous Programming (TAP)**, **LINQ**, **WPF Binding**, **and MVVM** to write **integrated 2D/3D** add-ins using Pro’s new APIs.
 
 ******** 
 **In this topic**    
@@ -128,10 +128,10 @@ ArcGIS.Desktop.Workflow.dll       | Provides functionality to create, configure,
 
 There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extensions subfolders) that do not have a public API. They are currently for Esri internal use only.
 
-* ArcGIS.Desktop.Analys3D.dll
+* ArcGIS.Desktop.Analyst3D.dll
 * ArcGIS.Desktop.DataReviewer.dll
 * ArcGIS.Desktop.DataSourcesRaster.dll
-* ArcGIS.Desktop.Geostatics.dll
+* ArcGIS.Desktop.Geostatistics.dll
 * ArcGIS.Desktop.NetworkAnalysis.Transportation.dll
 * ArcGIS.Desktop.Search.dll
 * ArcGIS.Desktop.Sharing.dll
