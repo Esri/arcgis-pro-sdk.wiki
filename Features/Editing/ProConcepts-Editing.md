@@ -28,7 +28,7 @@ Visual Studio: 2013
      * [Error scenarios](#error-scenarios)
      * [Aborting edit operations](#aborting-edit-operations)
      * [Refreshing the map](#refreshing-the-map)
-     * [Exceptions](#exception-to-the-rule)
+     * [Exceptions](#exceptions)
    * [Edit Session](#edit-session)
  * [Working with attributes](#working-with-attributes)
    * [Updating subtypes](#updating-subtypes)
