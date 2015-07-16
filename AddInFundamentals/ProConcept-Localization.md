@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04\15\2015
-ArcGIS Pro:    1.1 (Beta)
+Date:          07/15/2015
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
@@ -14,7 +14,7 @@ Localization of an add-in is the translation of add-in resources into localized 
 
 The settings for these regional options are not driven by the language but instead by user settings such as the User Locale (CurrentCulture). The globalization process described in this section addresses both: translation into a target language and supporting a target region or locale.
 
-Globalizing an ArcGIS Pro add-in follows Microsoft's standards for .NET globalization and WPF globalization as defined by Microsoft. For more information, see [WPF Globalization and Localization Overview][1].
+Globalizing an ArcGIS Pro add-in follows Microsoft's standards for .NET globalization and WPF globalization as defined by Microsoft.
 
 The declarative portion of an add-in extension is defined within a DAML file containing a collection of framework elements including those elements' captions and other attributes. Similar to resource files and XAML files in .NET/WPF, DAML files are directly translated. In a Visual Studio project file for an ArcGIS Pro add-in, this results in the following additional resource and DAML files that hold the translated text:
 In .NET translation of resource files, adds a translation for each supported language, for example, Resources.resx (default translation) and Resources.de.resx (German Translation). For DAML files, direct translations result in the following translation files: Config.daml (default translation) and Config.de.daml (German translation).
@@ -33,7 +33,7 @@ However, since ArcGIS Pro add-ins are utilizing the MVVM (Model-View-ViewModel) 
 
 If you deploy a globalized add-in that contains multiple languages, ArcGIS Pro utilizes the language matching the Microsoft Windows setting and if there is no matching language in the add-in, the system reverts to the default resources.  For example, if the add-in has these translations: Resources.resx (default translation) and Resources.de.resx (German translation), Resources.de.resx is utilized by Windows installations using the German language preference; whereas, all other Windows language configurations utilize the default translation, Resources.resx. ArcGIS Pro also has an overwrite option that allows changing the default language for ArcGIS Pro:
 
-![package](images/Localization/ArcGISoptions.png)
+![package](http://Esri.github.io/arcgis-pro-sdk/images/Localization/ArcGISoptions.png)
 
 
 

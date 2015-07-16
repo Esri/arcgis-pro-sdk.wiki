@@ -1,0 +1,969 @@
+
+```
+Language:      C#
+Subject:       Geodatabase
+Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
+Organization:  Esri, http://www.esri.com
+Date:          7/13/2015
+ArcGIS Pro:    ArcGIS Pro 1.1
+Visual Studio: Visual Studio 2013
+```
+
+<!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
+
+##Opening a File Geodatabase given the path
+```cs
+public async Task OpenFileGDB()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        try
+        {
+            // Opens a file geodatabase. This will open the geodatabase if the folder exists and contains a valid geodatabase.
+            using (Geodatabase geodatabase = new Geodatabase(@"C:\Data\LocalGovernment.gdb"))
+            {
+                // Use the geodatabase.
+            }
+        }
+        catch (GeodatabaseNotFoundOrOpenedException exception)
+        {
+            // Handle Exception.
+        }
+    });
+}
+```
+  
+##Opening an Enterprise Geodatabase using connection properties
+```cs
+public async Task OpenEnterpriseGeodatabase()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        // Opening a Non-Versioned SQL Server instance.
+        ConnectionProperties connectionProperties = new ConnectionProperties
+        {
+            AuthenticationMode = AuthenticationMode.DBMS,
+            DBMS = EnterpriseDatabaseType.SQLServer,
+
+            // Where testMachine is the machine where the instance is running and testInstance is the name of the SqlServer instance.
+            Instance = @"testMachine\testInstance",
+
+            // Provided that a database called LocalGovernment has been created on the testInstance and geodatabase has been enabled on the database.
+            Database = "LocalGovernment",
+
+            // Provided that a login called gdb has been created and corresponding schema has been created with the required permissions.
+            User = "gdb",
+            Password = "password",
+            Version = "dbo.DEFAULT"
+        };
+
+        using (Geodatabase geodatabase = new Geodatabase(connectionProperties))
+        {
+            // Use the geodatabase.
+        }
+    });
+}
+```
+  
+##Opening an Enterprise Geodatabase using sde file path
+```cs
+public async Task OpenEnterpriseGeodatabaseUsingSDEFilePath()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        {
+            // Use the geodatabase.
+        }
+    });
+}
+```
+  
+##Obtaining Geodatabase from Project Item
+```cs
+public async Task ObtainingGeodatabaseFromProjectItem()
+{
+    IEnumerable<GDBProjectItem> gdbProjectItems = Project.Current.GetItems<GDBProjectItem>();
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        foreach (GDBProjectItem gdbProjectItem in gdbProjectItems)
+        {
+            using (Datastore datastore = gdbProjectItem.GetDatastore())
+            {
+                //Unsupported datastores (non File GDB and non Enterprise GDB) will be of type UnknownDatastore
+                if (datastore is UnknownDatastore)
+                    continue;
+                Geodatabase geodatabase = datastore as Geodatabase;
+                // Use the geodatabase.
+            }
+        }
+    });
+}
+```
+  
+##Obtaining Geodatabase from FeatureLayer
+```cs
+public async Task ObtainingGeodatabaseFromFeatureLayer()
+{
+    IEnumerable<Layer> layers = MapView.Active.Map.Layers.Where(layer => layer is FeatureLayer);
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        foreach (FeatureLayer featureLayer in layers)
+        {
+            using (Table table = featureLayer.GetTable())
+            using (Datastore datastore = table.GetDatastore())
+            {
+                if (datastore is UnknownDatastore)
+                    continue;
+                Geodatabase geodatabase = datastore as Geodatabase;
+            }
+        }
+    });
+}
+
+```
+  
+##Opening datasets from Geodatabase
+```cs
+public async Task OpeningDatasetsFromGeodatabase()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        {
+            using (Table table = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.EmployeeInfo"))
+            {
+            }
+            // Open a featureClass (within a feature dataset or outside a feature dataset).
+            using (FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.AddressPoint"))
+            {
+            }
+            // You can open a FeatureClass as a Table which will give you a Table Reference.
+            using (Table featureClassAsTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.AddressPoint"))
+            {
+                // But it is really a FeatureClass object.
+                FeatureClass featureClassOpenedAsTable = featureClassAsTable as FeatureClass;
+            }
+            // Open a FeatureDataset.
+            using (FeatureDataset featureDataset = geodatabase.OpenDataset<FeatureDataset>("LocalGovernment.GDB.Address"))
+            {
+            }
+            // Open a RelationsipClass.  Just as you can open a FeatureClass as a Table, you can also open an AttributedRelationshipClass as a RelationshipClass.
+            using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.AddressPointHasSiteAddresses"))
+            {
+            }
+        }
+    });
+}
+
+```
+  
+##Obtaining Definition from Geodatabase
+```cs
+public async Task ObtainingDefinitionFromGeodatabase()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        {
+            // Remember that for Enterprise databases you have to qualify your dataset names with the DatabaseName and UserName.
+            using (TableDefinition enterpriseTableDefinition = geodatabase.GetDefinition<TableDefinition>("LocalGovernment.GDB.CitizenContactInfo"))
+            {
+            }
+
+            // It does not matter if the dataset is within a FeatureDataset or not.
+            using (FeatureClassDefinition featureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>("LocalGovernment.GDB.FireStation"))
+            {
+            }
+
+            // GetDefinition For a RelationshipClass.
+            using (RelationshipClassDefinition relationshipClassDefinition = geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses"))
+            {
+            }
+
+            // GetDefinition For a FeatureDataset.
+            using (FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address"))
+            {
+            }
+        }
+    });
+}
+
+```
+  
+##Obtaining List of Defintions from Geodatabase
+```cs
+public async Task ObtainingDefinitionsFromGeodatabase()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        {
+            IReadOnlyList<FeatureClassDefinition> enterpriseDefinitions = geodatabase.GetDefinitions<FeatureClassDefinition>();
+            IEnumerable<Definition> featureClassesHavingGlobalID = enterpriseDefinitions.Where(definition => definition.HasGlobalID());
+
+            IReadOnlyList<FeatureDatasetDefinition> featureDatasetDefinitions = geodatabase.GetDefinitions<FeatureDatasetDefinition>();
+            bool electionRelatedFeatureDatasets = featureDatasetDefinitions.Any(definition => definition.GetName().Contains("Election"));
+
+            IReadOnlyList<AttributedRelationshipClassDefinition> attributedRelationshipClassDefinitions = geodatabase.GetDefinitions<AttributedRelationshipClassDefinition>();
+
+            IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
+        }
+    });
+}
+
+```
+  
+##Obtaining Related Defintions from Geodatabase
+```cs
+public async Task ObtainingRelatedDefinitionsFromGeodatabase()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        {
+            // Remember the qualification of DatabaseName. for the RelationshipClass.
+            RelationshipClassDefinition enterpriseDefinition = geodatabase.GetDefinition<RelationshipClassDefinition>("LocalGovernment.GDB.AddressPointHasSiteAddresses");
+            IReadOnlyList<Definition> enterpriseDefinitions = geodatabase.GetRelatedDefinitions(enterpriseDefinition, DefinitionRelationshipType.DatasetsRelatedThrough);
+            FeatureClassDefinition enterpriseAddressPointDefinition = enterpriseDefinitions.First(
+              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
+
+            FeatureDatasetDefinition featureDatasetDefinition = geodatabase.GetDefinition<FeatureDatasetDefinition>("LocalGovernment.GDB.Address");
+            IReadOnlyList<Definition> datasetsInAddressDataset = geodatabase.GetRelatedDefinitions(featureDatasetDefinition, DefinitionRelationshipType.DatasetInFeatureDataset);
+            FeatureClassDefinition addressPointInAddressDataset = datasetsInAddressDataset.First(
+              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPoint")) as FeatureClassDefinition;
+            RelationshipClassDefinition addressPointHasSiteAddressInAddressDataset = datasetsInAddressDataset.First(
+              defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPointHasSiteAddresses")) as RelationshipClassDefinition;
+        }
+    });
+}
+
+```
+  
+##Searching a Table using QueryFilter
+```cs
+public async Task SearchingATable()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (Table table = geodatabase.OpenDataset<Table>("EmployeeInfo"))
+        {
+            try
+            {
+                QueryFilter queryFilter = new QueryFilter
+                {
+                    WhereClause = "COSTCTRN = 'Information Technology'",
+                    SubFields = "KNOWNAS, OFFICE, LOCATION",
+                    PostfixClause = "ORDER BY OFFICE"
+                };
+                using (RowCursor rowCursor = table.Search(queryFilter, false))
+                {
+                    while (rowCursor.MoveNext())
+                    {
+                        using (Row row = rowCursor.Current)
+                        {
+                            string location = Convert.ToString(row["LOCATION"]);
+                            string knownAs = Convert.ToString(row["KNOWNAS"]);
+                        }
+                    }
+                }
+            }
+            catch (GeodatabaseFieldException fieldException)
+            {
+                // One of the fields in the where clause might not exist. There are multiple ways this can be handled:
+                // Handle error appropriately
+            }
+            catch (Exception exception)
+            {
+                // logger.Error(exception.Message);
+            }
+        }
+    });
+}
+```
+  
+##Searching a FeatureClass using SpatialQueryFilter
+```cs
+public async Task SearchingAFeatureClass()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.SchoolBoundary"))
+        {
+            // Using a spatial query filter to find all features which have a certain district name and lying within a given Polygon.
+            SpatialQueryFilter spatialQueryFilter = new SpatialQueryFilter
+            {
+                WhereClause = "DISTRCTNAME = 'Indian Prairie School District 204'",
+                FilterGeometry = new PolygonBuilder(new List<Coordinate>
+                                  {
+                                    new Coordinate(1021880, 1867396),
+                                    new Coordinate(1028223, 1870705),
+                                    new Coordinate(1031165, 1866844),
+                                    new Coordinate(1025373, 1860501),
+                                    new Coordinate(1021788, 1863810)
+                                  }).ToGeometry(),
+
+                SpatialRelationship = SpatialRelationship.Within
+            };
+
+            using (RowCursor indianPrairieCursor = schoolBoundaryFeatureClass.Search(spatialQueryFilter, false))
+            {
+                while (indianPrairieCursor.MoveNext())
+                {
+                    using (Feature feature = (Feature)indianPrairieCursor.Current)
+                    {
+                        // Process the feature. For example...
+                        Console.WriteLine(feature.GetObjectID());
+                    }
+                }
+            }
+        }
+    });
+}
+```
+  
+##Selecting Rows from a Table
+```cs
+public async Task SelectingRowsFromATable()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
+        {
+            QueryFilter anotherQueryFilter = new QueryFilter { WhereClause = "FLOOR = 1 AND WING = 'E'" };
+
+            // For Selecting all matching entries. The SelectionOption.Normal is the default parameter.
+            Selection anotherSelection = enterpriseTable.Select(anotherQueryFilter);
+
+            // This can be used to get one record which matches the criteria. No assumptions can be made about which record satisfying the criteria is selected.
+            Selection onlyOneSelection = enterpriseTable.Select(anotherQueryFilter, SelectionOption.OnlyOne);
+
+             // This can be used to obtain a empty selction which can be used as a container to combine results from different selections.
+            Selection emptySelection = enterpriseTable.Select(anotherQueryFilter, SelectionOption.Empty);
+
+            // If you want to select all the records in a table.
+            Selection allRecordSelection = enterpriseTable.Select();
+        }
+    });
+}
+```
+  
+##Selecting Features from a FeatureClass
+```cs
+public async Task SelectingFeaturesFromAFeatureClass()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
+        {
+            List<Coordinate> newCoordinates = new List<Coordinate>
+                                                {
+                                                    new Coordinate(1021570, 1880583),
+                                                    new Coordinate(1028730, 1880994),
+                                                    new Coordinate(1029718, 1875644),
+                                                    new Coordinate(1021405, 1875397)
+                                                };
+
+            SpatialQueryFilter spatialFilter = new SpatialQueryFilter
+            {
+                WhereClause = "FCODE = 'Park'",
+                FilterGeometry = new PolygonBuilder(newCoordinates).ToGeometry(),
+                SpatialRelationship = SpatialRelationship.Crosses
+            };
+
+            // For Selecting all matching entries. The SelectionOption.Normal is the default parameter.
+            Selection anotherSelection = enterpriseFeatureClass.Select(spatialFilter);
+
+            // This can be used to get one record which matches the criteria. No assumptions can be made about which record satisfying the 
+            // criteria is selected.
+            Selection onlyOneSelection = enterpriseFeatureClass.Select(spatialFilter, SelectionOption.OnlyOne);
+
+            // This can be used to obtain a empty selction which can be used as a container to combine results from different selections.
+            Selection emptySelection = enterpriseFeatureClass.Select(spatialFilter, SelectionOption.Empty);
+
+            // If you want to select all the records in a table.
+            Selection allRecordSelection = enterpriseFeatureClass.Select();
+        }
+    });
+}
+```
+  
+##Creating a Row
+```cs
+public async Task CreatingARow()
+{
+    string message = String.Empty;
+    bool creationResult = false;
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
+        using (TableDefinition tableDefinition = enterpriseTable.GetDefinition())
+        {
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                try
+                {
+                    int assetNameIndex = tableDefinition.FindField("ASSETNA");
+                    using (var rowBuffer = enterpriseTable.CreateRowBuffer())
+                    {
+
+                        // Either the field index or the field name can be used in the indexer.
+                        rowBuffer[assetNameIndex] = "wMain";
+                        rowBuffer["COST"] = 700;
+                        rowBuffer["ACTION"] = "Open Cut";
+                        // subtype value for "Abandon".
+                        rowBuffer[tableDefinition.GetSubtypeField()] = 3;
+
+                        using (var row = enterpriseTable.CreateRow(rowBuffer))
+                        {
+                            //To Indicate that the attribute table has to be updated
+                            context.Invalidate(row);
+                        }
+                    }
+                }
+                catch (GeodatabaseException exObj)
+                {
+                    message = exObj.Message;
+                }
+            }, enterpriseTable);
+
+            var task = editOperation.ExecuteAsync();
+            creationResult = task.Result;
+            if (!creationResult)
+                message = editOperation.ErrorMessage;
+        }
+    });
+    if (!creationResult)
+        MessageBox.Show(message);
+
+}
+```
+  
+##Creating a Feature
+```cs
+public async Task CreatingAFeature()
+{
+    string message = String.Empty;
+    bool creationResult = false;
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
+        using (FeatureClassDefinition facilitySiteDefinition = enterpriseFeatureClass.GetDefinition())
+        {
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                try
+                {
+                    int facilityIdIndex = facilitySiteDefinition.FindField("FACILITYID");
+                    using (var rowBuffer = enterpriseFeatureClass.CreateRowBuffer())
+                    {
+
+                        // Either the field index or the field name can be used in the indexer.
+                        rowBuffer[facilityIdIndex] = "wMain";
+                        rowBuffer["NAME"] = "Griffith Park";
+                        rowBuffer["OWNTYPE"] = "Municipal";
+                        rowBuffer["FCODE"] = "Park";
+                        // Add it to Public Attractions Subtype.
+                        rowBuffer[facilitySiteDefinition.GetSubtypeField()] = 820;
+
+                        List<Coordinate> newCoordinates = new List<Coordinate>
+                                                            {
+                                                              new Coordinate(1021570, 1880583),
+                                                              new Coordinate(1028730, 1880994),
+                                                              new Coordinate(1029718, 1875644),
+                                                              new Coordinate(1021405, 1875397)
+                                                            };
+
+                        rowBuffer[facilitySiteDefinition.GetShapeField()] = new PolygonBuilder(newCoordinates).ToGeometry();
+
+                        using (var feature = enterpriseFeatureClass.CreateRow(rowBuffer))
+                        {
+                            //To Indicate that the attribute table has to be updated
+                            context.Invalidate(feature);
+                        }
+                    }
+                }
+                catch (GeodatabaseException exObj)
+                {
+                    message = exObj.Message;
+                }
+            }, enterpriseFeatureClass);
+
+            var task = editOperation.ExecuteAsync();
+            creationResult = task.Result;
+            if (!creationResult)
+                message = editOperation.ErrorMessage;
+        }
+    });
+    if (!creationResult)
+        MessageBox.Show(message);
+}
+```
+  
+##Modifying a Row
+```cs
+public async Task ModifyingARow()
+{
+    string message = String.Empty;
+    bool modificationResult = false;
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
+        {
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                QueryFilter openCutFilter = new QueryFilter { WhereClause = "ACTION = 'Open Cut'" };
+
+                using (TableDefinition tableDefinition = enterpriseTable.GetDefinition())
+                using (RowCursor rowCursor = enterpriseTable.Search(openCutFilter, false))
+                {
+                    int subtypeFieldIndex = tableDefinition.FindField(tableDefinition.GetSubtypeField());
+
+                    while (rowCursor.MoveNext())
+                    {
+                        using (Row row = rowCursor.Current)
+                        {
+                            // In order to update the Map and/or the attribute table.
+                            // Has to be called before any changes are made to the row
+                            context.Invalidate(row);
+
+                            row["ASSETNA"] = "wMainOpenCut";
+
+                            if (Convert.ToDouble(row["COST"]) > 700)
+                            {
+                                // Abandon asset if cost is higher than 700 (if that is what you want to do).
+
+                                row["ACTION"] = "Open Cut Abandon";
+                                row[subtypeFieldIndex] = 3; //subtype value for "Abandon" 
+                            }
+
+                            //After all the changes are done, persist it.
+
+                            row.Store();
+
+                            // Has to be called after the store too
+                            context.Invalidate(row);
+                        }
+                    }
+                }
+            }, enterpriseTable);
+
+            var task = editOperation.ExecuteAsync();
+            modificationResult = task.Result;
+            if (!modificationResult)
+                message = editOperation.ErrorMessage;
+        }
+    });
+    if (!modificationResult)
+        MessageBox.Show(message);
+}
+```
+  
+##Modifying a Feature
+```cs
+public async Task ModifyingAFeature()
+{
+    string message = String.Empty;
+    bool modificationResult = false;
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
+        using (FeatureClassDefinition facilitySiteDefinition = enterpriseFeatureClass.GetDefinition())
+        {
+            int ownTypeIndex = facilitySiteDefinition.FindField("OWNTYPE");
+            int areaIndex = facilitySiteDefinition.FindField(facilitySiteDefinition.GetAreaField());
+
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                QueryFilter queryFilter = new QueryFilter { WhereClause = "FCODE = 'Hazardous Materials Facility' AND OWNTYPE = 'Private'" };
+
+                using (RowCursor rowCursor = enterpriseFeatureClass.Search(queryFilter, false))
+                {
+                    while (rowCursor.MoveNext())
+                    {
+                        using (Feature feature = (Feature)rowCursor.Current)
+                        {
+                            // In order to update the Map and/or the attribute table.
+                            // Has to be called before any changes are made to the row
+                            context.Invalidate(feature);
+
+                            // Transfer all Hazardous Material Facilities to the City.
+                            feature[ownTypeIndex] = "Municipal";
+
+                            if (Convert.ToDouble(feature[areaIndex]) > 50000)
+                            {
+                                // Set the Shape of the feature to whatever you need.
+
+                                List<Coordinate> newCoordinates = new List<Coordinate>
+                                                                  {
+                                                                    new Coordinate(1021570, 1880583),
+                                                                    new Coordinate(1028730, 1880994),
+                                                                    new Coordinate(1029718, 1875644),
+                                                                    new Coordinate(1021405, 1875397)
+                                                                  };
+
+                                feature.SetShape(new PolygonBuilder(newCoordinates).ToGeometry());
+                            }
+
+                            feature.Store();
+
+                            // Has to be called after the store too
+                            context.Invalidate(feature);
+                        }
+                    }
+                }
+            }, enterpriseFeatureClass);
+
+            var task = editOperation.ExecuteAsync();
+            modificationResult = task.Result;
+            if (!modificationResult)
+                message = editOperation.ErrorMessage;
+        }
+    });
+    if (!modificationResult)
+        MessageBox.Show(message);
+}
+```
+  
+##Deleting a Row/Feature
+```cs
+public async Task DeletingARowOrFeature()
+{
+    string message = String.Empty;
+    bool deletionResult = false;
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
+        using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
+        {
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                QueryFilter openCutFilter = new QueryFilter { WhereClause = "ACTION = 'Open Cut'" };
+
+                using (RowCursor rowCursor = enterpriseTable.Search(openCutFilter, false))
+                {
+                    while (rowCursor.MoveNext())
+                    {
+                        using (Row row = rowCursor.Current)
+                        {
+                            // In order to update the Map and/or the attribute table. Has to be called before the delete
+                            context.Invalidate(row);
+
+                            row.Delete();
+                        }
+                    }
+                }
+            }, enterpriseTable);
+
+            var task = editOperation.ExecuteAsync();
+            deletionResult = task.Result;
+            if (!deletionResult)
+                message = editOperation.ErrorMessage;
+        }
+    });
+    if (!deletionResult)
+        MessageBox.Show(message);
+}
+```
+  
+##Obtaining a memory stream to modify or create Attachment data
+```cs
+private MemoryStream CreateMemoryStreamFromContentsOf(String fileNameWithPath)
+{
+  MemoryStream memoryStream = new MemoryStream();
+
+  using (FileStream file = new FileStream(fileNameWithPath, FileMode.Open, FileAccess.Read))
+  {
+    byte[] bytes = new byte[file.Length];
+    file.Read(bytes, 0, (int)file.Length);
+    memoryStream.Write(bytes, 0, (int)file.Length);
+  }
+
+  return memoryStream;
+}
+```
+  
+##Adding Attachments
+```cs
+public async Task AddingAttachments()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass parkFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.Park"))
+        {
+            QueryFilter filter = new QueryFilter {WhereClause = "NUMPARKING > 0"};
+            using (RowCursor parkingCursor = parkFeatureClass.Search(filter, false))
+            {
+                while (parkingCursor.MoveNext())
+                {
+                    using (MemoryStream stream = CreateMemoryStreamFromContentsOf("Sample.xml"))
+                    {
+                        Attachment attachment = new Attachment("Sample.xml", "text/xml", stream);
+                        long attachmentId = parkingCursor.Current.AddAttachment(attachment);
+                    }
+                }
+            }
+        }
+    });
+}
+```
+  
+##Updating Attachments
+```cs
+public async Task UpdatingAttachments()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (FeatureClass landUseCaseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.LandUseCase"))
+        {
+          QueryFilter filter = new QueryFilter { WhereClause = "CASETYPE = 'Rezoning'" };
+
+          using (RowCursor landUseCursor = landUseCaseFeatureClass.Search(filter, false))
+          {
+            while (landUseCursor.MoveNext())
+            {
+              Feature rezoningUseCase = (Feature)landUseCursor.Current;
+
+              IReadOnlyList<Attachment> rezoningAttachments = rezoningUseCase.GetAttachments();
+              IEnumerable<Attachment> filteredAttachments = rezoningAttachments.Where(attachment => !attachment.GetName().Contains("rezoning"));
+
+              foreach (Attachment attachmentToUpdate in filteredAttachments)
+              {
+                attachmentToUpdate.SetName(attachmentToUpdate.GetName().Replace(".pdf", "Rezoning.pdf"));
+                rezoningUseCase.UpdateAttachment(attachmentToUpdate);
+              }
+            }
+          }
+        }
+    });
+}
+```
+  
+##Deleting Attachments
+```cs
+public async Task DeletingAttachments()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+        using (Table inspectionTable = geodatabase.OpenDataset<Table>("luCodeInspection"))
+        {
+            QueryFilter queryFilter = new QueryFilter { WhereClause = "ACTION = '1st Notice'" };
+
+            using (RowCursor cursor = inspectionTable.Search(queryFilter, false))
+            {
+                while (cursor.MoveNext())
+                using (Row currentRow = cursor.Current)
+                {
+                    IReadOnlyList<Attachment> rowAttachments = currentRow.GetAttachments(null, true);
+                    IEnumerable<Attachment> attachments = rowAttachments.Where(attachment => attachment.GetContentType().Equals("application/pdf"));
+
+                    var attachmentIDs = attachments.Select(attachment => attachment.GetAttachmentID()) as IReadOnlyList<long>;
+                    IReadOnlyDictionary<long, Exception> failures = currentRow.DeleteAttachments(attachmentIDs);
+                    if (failures.Count > 0)
+                    {
+                        //process errors
+                    }
+                }
+            }
+        }
+    });
+ }
+```
+  
+##Working with Versions
+```cs
+public async Task WorkingWithVersions()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        {
+            VersionManager versionManager = geodatabase.GetVersionManager();
+            var versionList = versionManager.GetVersions();
+
+            //The default version will have a null Parent
+            Version defaultVersion = versionList.First(version => version.GetParent() == null);
+
+            IEnumerable<Version> publicVersions = versionList.Where(version => version.GetAccessType() == VersionAccessType.Public);
+            Version qaVersion = defaultVersion.GetChildren().First(version => version.GetName().Contains("QA"));
+
+            Geodatabase qaVersionGeodatabase = qaVersion.Connect();
+
+            var currentFeatureClass = geodatabase.OpenDataset<FeatureClass>("featureClassName");
+            var qaFeatureClass = qaVersionGeodatabase.OpenDataset<FeatureClass>("featureClassName");
+        }
+    });
+ }
+```
+  
+##Getting Rows related by RelationshipClass
+```cs
+public async Task GettingRowsRelatedByRelationshipClass()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.luCodeViolationHasInspections"))
+        using (FeatureClass violationsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.luCodeViolation"))
+        using (Table inspectionTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.luCodeInspection"))
+        {
+          List<Row> jeffersonAveViolations = new List<Row>();
+          QueryFilter queryFilter = new QueryFilter { WhereClause = "LOCDESC LIKE '///%Jefferson///%'" };
+
+          using (RowCursor rowCursor = violationsFeatureClass.Search(queryFilter, false))
+          {
+            while (rowCursor.MoveNext())
+            {
+              jeffersonAveViolations.Add(rowCursor.Current);
+            }
+          }
+
+          IReadOnlyList<Row> relatedOriginRows = null;
+          IReadOnlyList<Row> relatedDestinationRows = null;
+
+          try
+          {
+            QueryFilter filter = new QueryFilter { WhereClause = "ACTION = '1st Notice'" };
+            Selection selection = inspectionTable.Select(filter);
+
+            relatedOriginRows = relationshipClass.GetRowsRelatedToDestinationRows(selection.GetObjectIDs());
+            bool containsJeffersonAve = relatedOriginRows.Any(row => Convert.ToString(row["LOCDESC"]).Contains("Jefferson"));
+
+            List<long> jeffersonAveViolationObjectIds = jeffersonAveViolations.Select(row => row.GetObjectID()).ToList();
+
+            relatedDestinationRows = relationshipClass.GetRowsRelatedToOriginRows(jeffersonAveViolationObjectIds);
+            bool hasFirstNoticeInspections = relatedDestinationRows.Any(row => Convert.ToString(row["ACTION"]).Contains("1st Notice"));
+          }
+          finally
+          {
+            Dispose(jeffersonAveViolations);
+            Dispose(relatedOriginRows);
+            Dispose(relatedDestinationRows);
+          }
+        }
+    });
+ }
+
+ private static void Dispose(IEnumerable<Row> rows)
+ {
+     foreach (Row row in rows)
+        row.Dispose();
+ }
+
+```
+  
+##Creating a Relationship
+```cs
+public async Task CreatingARelationship()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.OverviewToProject"))
+        using (FeatureClass projectsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.CIPProjects"))
+        using (FeatureClass overviewFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.CIPProjectsOverview"))
+        {
+            // This will be PROJNAME. This can be used to get the field index or used directly as the field name.
+            string originKeyField = relationshipClass.GetDefinition().GetOriginKeyField();
+
+            EditOperation editOperation = new EditOperation();
+            editOperation.Callback(context =>
+            {
+                // The rows are being added to illustrate adding relationships. If one has existing rows, those can be used to add a relationship.
+                RowBuffer projectsRowBuffer = projectsFeatureClass.CreateRowBuffer();
+                projectsRowBuffer["TOTCOST"] = 500000;
+
+                RowBuffer overviewRowBuffer = overviewFeatureClass.CreateRowBuffer();
+                overviewRowBuffer[originKeyField] = "LibraryConstruction";
+                overviewRowBuffer["PROJECTMAN"] = "John Doe";
+                overviewRowBuffer["FUNDSOUR"] = "Public";
+
+                using (Row projectsRow = projectsFeatureClass.CreateRow(projectsRowBuffer))
+                using (Row overviewRow = overviewFeatureClass.CreateRow(overviewRowBuffer))
+                {
+                    Relationship relationship = relationshipClass.CreateRelationship(overviewRow, projectsRow);
+
+                    //To Indicate that the Map has to draw this feature/row and/or the attribute table has to be updated
+                    context.Invalidate(projectsRow);
+                    context.Invalidate(overviewRow);
+                    context.Invalidate(relationshipClass);
+                }
+            }, projectsFeatureClass, overviewFeatureClass);
+
+            bool editResult = editOperation.Execute();
+        }
+    });
+ }
+
+```
+  
+##Deleting a Relationship
+```cs
+public async Task DeletingARelationship()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        using (RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("LocalGovernment.GDB.luCodeViolationHasInspections"))
+        using (FeatureClass violationsFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.luCodeViolation"))
+        {
+            QueryFilter queryFilter = new QueryFilter { WhereClause = "LOCDESC LIKE '///%Jefferson///%'" };
+
+            using (RowCursor rowCursor = violationsFeatureClass.Search(queryFilter, false))
+            {
+                if (rowCursor.MoveNext())
+                    return;
+                Row jeffersonAveViolation = rowCursor.Current;
+                IReadOnlyList<Row> relatedDestinationRows = relationshipClass.GetRowsRelatedToOriginRows(new List<long> { jeffersonAveViolation.GetObjectID() });
+
+                try
+                {
+                    EditOperation editOperation = new EditOperation();
+                    editOperation.Callback(context =>
+                    {
+                        foreach (Row relatedDestinationRow in relatedDestinationRows)
+                        {
+                            try
+                            {
+                                relationshipClass.DeleteRelationship(jeffersonAveViolation, relatedDestinationRow);
+                            }
+                            catch (GeodatabaseRelationshipClassException exception)
+                            {
+                                Console.WriteLine(exception);
+                            }
+                        }
+                    }, relationshipClass);
+
+                    bool editResult = editOperation.Execute();
+                }
+                finally
+                {
+                    foreach (Row row in relatedDestinationRows)
+                        row.Dispose();
+                }
+            }
+        }
+    });
+ }
+```
+  
+
+
+<!-- Manually modify page only after this tag -->

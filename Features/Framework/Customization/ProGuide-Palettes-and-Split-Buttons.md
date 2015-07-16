@@ -3,12 +3,12 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04\15\2015
-ArcGIS Pro:    1.1 (Beta)
+Date:          07/15/2015
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
-This ProGuide explains the step by step process on how to declare palettes and split buttons. However this is for reference only. **The recommended approach is to run the [palette and split button item templates](home#arcgis-pro-sdk-templates).** 
+This ProGuide explains the step by step process on how to declare palettes and split buttons. However this is for reference only. **The recommended approach is to run the [palette and split button item templates](home#arcgis-pro-sdk-for-net-templates).** 
 
 #####In this topic
 
@@ -80,6 +80,24 @@ Similar to button palettes, split buttons group related buttons together. The as
 As per button and tool palettes, split buttons are defined at the same level as controls in the DAML file.
 
 ```xml
+
+<groups>
+  <group id="MyGroup" caption="Group 1" appearsOnAddInTab="true" >
+    <splitButton refID="exampleSplitButton"/>
+  </group>
+</groups>
+<controls>
+  <button id="button1" caption="Button 1" className="Button1" loadOnClick="false" smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png" condition="esri_mapping_mapPane">
+    <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+  </button>
+</controls>
+
+<galleries>
+   <gallery id="gallery1" className="MyCustomGallery" caption="Gallery" itemsInRow="1" loadingMessage="Loading..." itemWidth="150" showItemCaption="true" resizable="true">
+      <tooltip heading="">Filter<disabledText></disabledText></tooltip>
+   </gallery>
+</galleries>
+
 <splitButtons>
    <splitButton id ="exampleSplitButton">
       <button refID="button1"/>

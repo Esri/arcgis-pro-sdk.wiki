@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04\15\2015
-ArcGIS Pro:    1.1 (Beta)
+Date:          07/15/2015
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
@@ -184,8 +184,8 @@ To deploy file content with your add-in:
 
 <table>
 <tr><td><b>Build Action None</b></td><td><b>Build Action Content</b></td></tr>
-<tr><td><img src="images/working_with_content/file_props.png"/></td>
-    <td><img src="images/working_with_content/file_props_content.png"/></td>
+<tr><td><img src="http://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props.png"/></td>
+    <td><img src="http://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props_content.png"/></td>
 </tr>
 </table>
 
@@ -197,7 +197,7 @@ To locate the document content, get the path to the add-in assembly location at 
 
 Step 1: To get the location of your assembly use:
 ```C#
-string uri = System.Reflection.Assembly.GetExecutingAssembly().Codebase;
+string uri = System.Reflection.Assembly.GetExecutingAssembly().CodeBase;
 ```
 You can also use this handy function:
 ```C#

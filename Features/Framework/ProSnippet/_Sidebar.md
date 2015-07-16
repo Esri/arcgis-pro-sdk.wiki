@@ -1,0 +1,24 @@
+[Home](../wiki)
+
+### ProSnippets: Framework
+
+* [Execute a command](ProSnippets-Framework#execute-a-command)<br>
+* [Set the current tool](ProSnippets-Framework#set-the-current-tool)<br>
+* [Activate a tab](ProSnippets-Framework#activate-a-tab)<br>
+* [Activate/Deactivate a state - to modify a condition](ProSnippets-Framework#activate-deactivate-a-state-to-modify-a-condition)<br>
+* [Determine if the application is busy](ProSnippets-Framework#determine-if-the-application-is-busy)<br>
+* [Get the Application main window](ProSnippets-Framework#get-the-application-main-window)<br>
+* [Close ArcGIS Pro](ProSnippets-Framework#close-arcgis-pro)<br>
+* [Find a dockpane](ProSnippets-Framework#find-a-dockpane)<br>
+* [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
+* [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo-redo)<br>
+* [Find a dockpane and obtain its ViewModel](ProSnippets-Framework#find-a-dockpane-and-obtain-its-viewmodel)<br>
+* [Display a Pro MessageBox](ProSnippets-Framework#display-a-pro-messagebox)<br>
+* [Add a toast notification](ProSnippets-Framework#add-a-toast-notification)<br>
+* [Change a buttons caption or image](ProSnippets-Framework#change-a-buttons-caption-or-image)<br>
+* [Subscribe to Active Tool Changed Event](ProSnippets-Framework#subscribe-to-active-tool-changed-event)<br>
+* [Progressor - Simple and non-cancelable](ProSnippets-Framework#progressor-simple-and-non-cancelable)<br>
+* [Progressor - Cancelable](ProSnippets-Framework#progressor-cancelable)<br>
+* [Get an Image Resource from the Current Assembly](ProSnippets-Framework#get-an-image-resource-from-the-current-assembly)<br>
+* [Prevent ArcGIS Pro from Closing](ProSnippets-Framework#prevent-arcgis-pro-from-closing)<br>
+

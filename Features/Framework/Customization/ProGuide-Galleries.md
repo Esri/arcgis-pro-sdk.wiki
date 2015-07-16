@@ -3,12 +3,12 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04\15\2015
-ArcGIS Pro:    1.1 (Beta)
+Date:          07/15/2015
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
-This ProGuide explains the step by step process on how to declare galleries. However this is for reference only. **The recommended approach is to run the [gallery item template](home#arcgis-pro-sdk-templates).** 
+This ProGuide explains the step by step process on how to declare galleries. However this is for reference only. **The recommended approach is to run the [gallery item template](home#arcgis-pro-sdk-for-net-templates).** 
 
 #####In this topic
 
@@ -24,7 +24,7 @@ This ProGuide explains the step by step process on how to declare galleries. How
 ###How to declare a gallery
 The Gallery is a new type of control available for the ribbon that behaves similarly to menus. Galleries typically provide a richer representation of the choices offered, each often representing a preview of the result if chosen. Galleries can be organized to show multiple rows and columns simultaneously, and are excellent choices when you do not want to be constrained by the smaller one dimensional area offered by a menu. 
 
-Galleries are declared in DAML using the _gallery_ element within the _galleries_ container. Static aspects such as the **id**, **caption**, **className**, **itemWidth**, **itemHeight**, **tooltip**, and so on are specified declaratively. Use the **largeImage** and **smallImage** attributes to specify the drop-down image. The **itemSizeString** is used to specify the maximum width of items displayed in the gallery.
+Galleries are declared in DAML using the _gallery_ element within the _galleries_ container. Static aspects such as the **id**, **caption**, **className**, **itemWidth**, **tooltip**, and so on are specified declaratively. Use the **largeImage** and **smallImage** attributes to specify the drop-down image. 
 
 It is referenced on a group using the gallery control with the **refID** attribute.
 ```xml
@@ -35,7 +35,7 @@ It is referenced on a group using the gallery control with the **refID** attribu
 </groups>
 
 <galleries>
-   <gallery id="esri_mapping_tocFilterGallery" className="TOC.TOCFilterGalleryViewModel" caption="Filter" extendedCaption="Filter layer in contents pane" itemsInRow="1" loadingMessage="Loading..." itemWidth="150" itemHeight="20" itemSizeString="12" showItemCaption="true" showItemCaptionBelow="true" resizable="true">
+   <gallery id="esri_mapping_tocFilterGallery" className="TOC.TOCFilterGalleryViewModel" caption="Filter" extendedCaption="Filter layer in contents pane" itemsInRow="1" loadingMessage="Loading..." itemWidth="150" showItemCaption="true" resizable="true">
       <tooltip heading="">
          Filter<disabledText></disabledText>
       </tooltip>
@@ -59,8 +59,8 @@ internal class TOCFilterGalleryViewModel: ArcGIS.Desktop.Framework.Contracts.Gal
 Gallery items are represented in the UI via an ItemTemplate. A basic default template is used internally for all galleries that do not specify one. Use the **templateID** and the **dataTemplateFile** attributes to specify a custom template. 
 
 ```xml
-<gallery id="esri_core_BasemapGallery" className="Ribbon.BasemapGalleryViewModel" caption="Basemap" itemsInRow="3" itemWidth="140" itemHeight="110" dataTemplateFile="pack://application:,,,/ESRI.AD.Resources;component/Styles/GalleryTemplates.xaml" templateID="BasemapItemTemplate"
-          showItemCaption="true" showItemCaptionBelow="true" resizable="true" largeImage="pack://application:,,,/ESRI.AD.Resources;component/Images/Basemap32.png">
+<gallery id="esri_core_BasemapGallery" className="Ribbon.BasemapGalleryViewModel" caption="Basemap" itemsInRow="3" itemWidth="140" dataTemplateFile="pack://application:,,,/ESRI.AD.Resources;component/Styles/GalleryTemplates.xaml" templateID="BasemapItemTemplate"
+          showItemCaption="true" resizable="true" largeImage="pack://application:,,,/ESRI.AD.Resources;component/Images/Basemap32.png">
   <tooltip>Choose a basemap for your map.&#xd;&#xd;The basemap is the reference data that displays under the notes and other GIS data you have added to the map.</tooltip>
 </gallery>
 ```
@@ -131,7 +131,7 @@ Galleries can also present a condensed grid within the ribbon using the inline g
 
 <galleries>
    <gallery id="esri_EditFeaturesGallery"  className="EditFeatures.GalleryCommandListViewModel"                   caption="Editor tool gallery" keytip="ETG" 
-                 itemWidth="72" itemsInRow="6" showItemCaption="true" showGroup="false" showItemCaptionBelow="true" resizable="true" 
+                 itemWidth="72" itemsInRow="6" showItemCaption="true" showGroup="false" resizable="true" 
 largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/EditingToolBarShow32.png"
                  condition="esri_editing_EditingCondition">
           <tooltip heading="">View a gallery of editing tools.<disabledText></disabledText></tooltip>

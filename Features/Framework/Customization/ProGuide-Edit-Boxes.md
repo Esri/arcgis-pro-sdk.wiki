@@ -4,7 +4,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          10\29\2014
-ArcGIS Pro:    1.1 (Beta)
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
@@ -96,7 +96,7 @@ The editBox control provides a **dataType** attribute that allows the control to
 ###Setting the initial value 
 In the constructor of your Edit box class use the **Text** runtime property to set the initial value.
 ```c#
-internal class MyEditBox : EditBox
+internal class MyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
 {
   public MyEditBox()
   {

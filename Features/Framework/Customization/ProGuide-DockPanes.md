@@ -4,11 +4,11 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          01\20\2015
-ArcGIS Pro:    1.1 (Beta)
+ArcGIS Pro:    1.1 
 Visual Studio: 2013
 ```
 
-This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-templates).** 
+This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
 
 #####In this topic
 
@@ -25,17 +25,17 @@ The example below shows the declaration of a dockpane. This dockpane specifies a
 
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="group" visible="true" condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="group" condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
 ```
 
-Use the **initiallyVisible** attribute to determine whether your dockpane is visible on the first startup of ArcGIS Pro. Remember, the docking state is preserved for subsequent ArcGIS Pro sessions; so, if your pane has become visible in a session, it will be visible on the next session regardless of the initiallyVisible attribute. Dockpanes can also be established with a **condition** so that their content only appear when the condition is satisfied. If the dockpane is visible and the condition is not met, use the **delayLoadMessage** attribute to display a message in the dockpane UI.
+Dockpanes can be established with a **condition** so that their content only appears when the condition is satisfied. If the dockpane is visible and the condition is not met, use the **delayLoadMessage** attribute to display a message in the dockpane UI.
 
 ```xml
 <dockPanes>
-   <dockPane id="esri_mapping_symbologyDockPane" caption="Symbology" className="ArcGIS.Desktop.Internal.Mapping.Symbology.SymbologyDockPaneContentProvider" dock="group" dockWith="esri_core_projectDockPane" initiallyVisible="false" condition="esri_mapping_mapPane" showLoadingMessage="true" delayLoadMessage="Select a layer in the contents pane”>
+   <dockPane id="esri_mapping_symbologyDockPane" caption="Symbology" className="ArcGIS.Desktop.Internal.Mapping.Symbology.SymbologyDockPaneContentProvider" dock="group" dockWith="esri_core_projectDockPane" condition="esri_mapping_mapPane" delayLoadMessage="Select a layer in the contents pane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -44,7 +44,7 @@ Use the **initiallyVisible** attribute to determine whether your dockpane is vis
 ###Find a dockpane
 Use the following code to find a dockpane (you need the DAML ID):
 ```c#
-var pane = FrameworkApplication.FindDockPane("esri_core_ProjectDockPane");
+var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 ```
 
 ###Customize initial position
@@ -53,7 +53,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ####Dock to the left
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="left" initiallyVisible="true" condition="esri_core_MapPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="left" condition="esri_core_MapPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -62,7 +62,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ####Float
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="float" initiallyVisible ="true" condition="esri_core_MapPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="float" condition="esri_core_MapPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -78,7 +78,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ```
 
 ###Customize loading message
-During initialization, the framework provides a circular progressor that draws on top of the dockpane window. By default, the progressor displays the loading message as Loading _Caption_. The loading message can be optionally set in DAML using the **loadingMessage** attribute and updated at runtime. You can also show the progressor without a message by setting the **showLoadingMessage** attribute to false. 
+During initialization, the framework provides a circular progressor that draws on top of the dockpane window. By default, the progressor displays the loading message as Loading _Caption_. The loading message can be optionally set in DAML using the **delayLoadMessage** attribute and updated at runtime.  
 
 ###Support drag and drop
 Dockpanes have the option of allowing the drop target to be either the entire dockable window or a specific control such as treeview or listview on the dockable window.
@@ -86,7 +86,7 @@ Dockpanes have the option of allowing the drop target to be either the entire do
 ####Allow drop to entire dockable window
 To allow dropping data to the entire dockable window, set the DAML attribute **isDropTarget** to true. 
 ```xml
-<dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" dock="left" initiallyVisible="true" isDropTarget="true">
+<dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" dock="left" isDropTarget="true">
 ```
 The dockpane’s view model also needs to override the **OnDragOver** and **OnDrop** methods of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 

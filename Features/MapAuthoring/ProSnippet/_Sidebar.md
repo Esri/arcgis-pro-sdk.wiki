@@ -1,0 +1,63 @@
+[Home](../wiki)
+
+### ProSnippets: MapAuthoring
+
+* [Get a style in project](ProSnippets-MapAuthoring#how-to-get-a-style-in-project)<br>
+* [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
+* [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
+* [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
+* [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
+* [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
+* [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
+* [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
+* [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
+* [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
+* [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
+* [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
+* [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
+* [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
+* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
+* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
+* [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
+* [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
+* [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
+* [Search for polygon symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-polygon-symbols-in-a-style)<br>
+* [Search for colors in a style](ProSnippets-MapAuthoring#how-to-search-for-colors-in-a-style)<br>
+* [Search for color ramps in a style](ProSnippets-MapAuthoring#how-to-search-for-color-ramps-in-a-style)<br>
+* [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
+* [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
+* [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
+* [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
+* [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
+* [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
+* [Find a map within a project and open it](ProSnippets-MapAuthoring#find-a-map-within-a-project-and-open-it)<br>
+* [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
+* [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
+* [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
+* [Find a layers using partial name search](ProSnippets-MapAuthoring#find-a-layers-using-partial-name-search)<br>
+* [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
+* [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
+* [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
+* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
+* [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
+* [Change Geodatabase Version of layers off a specified version in a map using version name](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map-using-version-name)<br>
+* [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
+* [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
+* [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
+* [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
+* [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
+* [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
+* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
+* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
+* [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
+* [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
+* [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
+* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
+* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-map-s-basemap-layer)<br>
+* [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
+* [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
+* [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
+* [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
+

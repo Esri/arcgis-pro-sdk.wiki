@@ -1,0 +1,314 @@
+The ArcGIS.Core.Geometry namespace contains the geometry classes and members for creating, modifying, deleting, and converting geometry objects as well as spatial operators 
+and methods to manipulate ArcGIS.Core.Geometry geometry instances within a public static class, GeometryEngine.
+
+ArcGIS.Core.dll
+
+
+```
+Language:      C#
+Subject:       Geometry
+Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
+Organization:  Esri, http://www.esri.com
+Date:          06\03\2015
+ArcGIS Pro:    1.1
+Visual Studio: 2013
+```
+<!-- This title is REQUIRED - DO NOT CHANGE -->
+#### In this topic 
+
+ * [Immutable geometries](#building-the-immutable)
+ * [Building geometries](#building-geometries)
+    * [Building a polygon from points] (#build-a-polygon-from-points)
+    * [Changing segments in a geometry](#change-segments-in-a-geometry)
+ * [GeometryEngine] (#geometryengine)
+	* [Performing relational operations] (#perform-relational-operations)
+ * [Datum transformation] (#datum-transformation)
+ * [Summary](#summary)
+ 
+
+## Immutable geometries
+Geometries are immutable. This means they are read-only. Once instantiated, their content cannot be changed. Geometries have builder classes that are flexible and represent a geometry that is being constructed or edited. 
+They are ideal for editing workflows, and there is a builder class for each type of geometry as well as spatial references.
+
+Why are geometries immutable? The vast majority of geometries in the system are actually static and unchanging—they are features in a geodatabase or a non-editable layer, 
+or returned from a query, geocode, network trace, or geoprocessing tool. Using immutable geometries reflects reality in most cases and helps make behaviors more predictable. 
+Immutable geometries do not change (even by accident). Because geometries cannot change, there is no need for event handlers/listeners to deal with 
+changing geometries in cases where different parts of the system have a reference to essentially the same geometry. 
+Another advantage of immutable geometry objects is their inherent thread safety. Immutable objects are simpler to understand and avoid potential concurrency issues in the multithreaded environment of ArcGIS Pro.
+
+## Building geometries
+
+If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining
+a geometry in a step-by-step workflow, you can use the geometry builder classes to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
+
+In this topic, you'll learn how to create `Polygon` and `Polyline` geometries from scratch using `Coordinate` and `MapPoint` geometries. You'll learn how to access the segments of a polygon and how to change
+its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine` class to form a new polygon.
+
+### Building a polygon from points
+
+Remember that geometries are immutable, meaning that you cannot change the instance of a geometry or any of its properties once it's created. To provide a consistent way of creating and 
+modifying geometries, the API provides builder classes for each type of geometry. Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilder` is the obvious choice.
+
+The polygon you're going to build is a rectangle:
+
+```
+    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
+	    Point 2  o----------segment 2---------->o Point 3
+				 ^                              |
+				 |                              |
+				 |                              |
+				 |                              |
+			  segment 1	    [Part 1]         segment 3
+				 |                              |
+				 |                              |
+				 |                              v
+		Point 1	 o<---------segment 4-----------o Point 4
+	(-13046167.65, 4036393.78)    (-13046161.693, 4036393.78)
+```
+
+The polygon consists of four points with four linear segments connecting the points. The points are described by their coordinates containing the x and y values for
+the location using the Web Mercator spatial reference.
+
+Looking at the `PolygonBuilder` class, you'll notice multiple overloaded constructors helping you to initialize the builder. At the same time, you'll
+also notice static convenience methods that allow you to fully describe the state of the geometry and produce a geometry in a single line of code.
+
+The polygon is described by the four corners, so you need to create the points first. Points are geometries of type `MapPoint` and use a builder class
+of type `MapPointBuilder`. The `MapPoint` class contains the location values and the spatial reference information. The `SpatialReference` is immutable as well and
+uses a similar builder approach as the other types of geometry.
+
+Light-weight alternatives, `Coordinate` and `Coordinate2D`, are also available. These structs are useful when you want to avoid the overhead of creating a `MapPoint` for use in the 
+construction of a higher-level geometry such as `Polygon` or `Polyline`. Because they are structs, `Coordinate` and `Coordinate2D` possess the same advantages as immutable geometries with
+respect to thread safety. `Coordinate` and `Coordinate2D` can be freely passed to any thread within ArcGIS Pro. 
+
+With this information, you can now create the polygon with the following code using `Coordinate2D`:
+
+```c#
+// Create a spatial reference using the WKID (well-known ID) 
+// for the Web Mercator coordinate system.
+var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
+
+// Create a list of coordinates describing the polygon vertices.
+var vertices = new List<Coordinate>();
+vertices.Add(new Coordinate2D(-13046167.65, 4036393.78));
+vertices.Add(new Coordinate2D(-13046167.65, 4036404.5));
+vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
+vertices.Add(new Coordinate2D(-13046161.693, 4036393.78));
+
+// Use the builder to create the polygon object.
+var polygon = PolygonBuilder.CreatePolygon(vertices, mercatorSR);
+```
+
+or using `MapPoint`:
+
+```c#
+// Create a spatial reference using the WKID (well-known ID) 
+// for the Web Mercator coordinate system.
+var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
+
+// Use the builder to create points that will become vertices.
+var corner1Point = MapPointBuilder.CreateMapPoint(-13046167.65, 4036393.78, mercatorSR);
+var corner2Point = MapPointBuilder.CreateMapPoint(-13046167.65, 4036404.5, mercatorSR);
+var corner3Point = MapPointBuilder.CreateMapPoint(-13046161.693, 4036404.5, mercatorSR);
+var corner4Point = MapPointBuilder.CreateMapPoint(-13046161.693, 4036393.78, mercatorSR);
+
+// Create a list of all map points describing the polygon vertices.
+var points = new List<MapPoint>(){corner1Point, corner2Point, corner3Point, corner4Point};
+
+// use the builder to create the polygon container
+var polygonFromBuilder = new PolygonBuilder(points);
+```
+
+There are a couple of things to note. When using coordinates to build the polygon, it is assumed you will provide a spatial reference when calling `CreatePolygon`. When using map points for 
+constructing the geometry, you don't need to explicitly state the spatial reference as the information can be taken from the coordinate system of the points. It is also assumed that the spatial 
+reference of the points is the same or null. (If you provide MapPoints with different spatial references, a `System.InvalidOperationException` will be thrown.)
+
+The order of the coordinates/map points is important. Based on the above sketch, the order is Point1, Point2, Point3, and Point4. Point1 and Point2 form line segment 1, Point 2 and Point 3 form line 
+segment 2, and so on. The direction of the segments is oriented clock-wise and as such describe an exterior part of the polygon. Polygons are closed, meaning their last segment goes back to the start point of the first segment.
+Even though you only provided four points, enough to construct three segments, the polygon itself has four segments and five points. The additional information is generated by the builder to close the polygon.
+
+Based on the previous explanation, consider the difference if you used a polyline builder as opposed to a polygon builder with the same set of points.
+
+```c#
+// Create a spatial reference using the WKID (well-known ID) 
+// for the Web Mercator coordinate system.
+var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
+
+// Create a list of coordinates describing the polyline vertices.
+var vertices = new List<Coordinate>();
+vertices.Add(new Coordinate2D(-13046167.65, 4036393.78));
+vertices.Add(new Coordinate2D(-13046167.65, 4036404.5));
+vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
+vertices.Add(new Coordinate2D(-13046161.693, 4036393.78));
+
+// Use the builder to create the polyline object.
+var polyline = PolylineBuilder.CreatePolyline(vertices, mercatorSR);
+```
+
+The result is now the following:
+
+```
+    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
+	    Point 2  o----------segment 2---------->o Point 3
+				 ^                              |
+				 |                              |
+				 |                              |
+				 |                              |
+			  segment 1	    [Part 1]         segment 3
+				 |                              |
+				 |                              |
+				 |                              v
+		Point 1	 o                              o Point 4
+	(-13046167.65, 4036393.78)    (-13046161.693, 4036393.78)
+```
+
+The line geometry still has one part, but now it has only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
+
+### Changing segments in a geometry
+
+From the `Polygon` class, you get read-only access to the parts of the polygon. Polygon parts, or rings, can be retrieved as either segment collections or point collections derived from the segment collection vertices. 
+The builder classes allow read-write access to the properties of a geometry. 
+
+Using the builder class, you can add and remove segments to reshape the geometry. Here you remove the last segment indicated by the `-1` argument with the additional argument `closeGap = false` so as not to close the polygon.
+You replace the deleted segment with an elliptic arc constructed with three points, which you add at the end of the polygon build segment collection, effectively closing the geometry.
+
+```c#
+// Remove the last segment - line segment - from the 1st part of the polygon
+// without closing the polygon, the intent is to replace the segment.
+polygonFromBuilder.RemoveSegment(0, -1, false);
+
+// Create a coordinate through which the elliptic arc needs to pass.
+var interiorCoordinate = new Coordinate2D(-13046164.6, 4036383);
+// Build a new segment of type EllipticArc.
+var arcSegment = EllipticArcBuilder.CreateEllipticArcSegment(corner4Point, corner1Point, interiorCoordinate, mercatorSR);
+
+// Add the new segment into the polygon.
+polygonFromBuilder.AddSegment(arcSegment);
+```
+
+The resulting polygon looks like this:
+
+
+```
+    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
+	    Point 2  o----------segment 2---------->o Point 3
+				 ^                              |
+				 |                              |
+				 |                              |
+				 |                              |
+			  segment 1	    [Part 1]         segment 3
+				 |                              |
+				 |                              |
+				 |                              v
+		Point 1	 o                              o Point 4
+	            '                                -
+              ,-                                  `.
+			 ,                                      `
+			/	                                     \
+			|	                                     |
+			|	                                     |
+  			\                                       ,/
+             `.                                    ,
+			   '.                                ,-
+				 '.                            ,-
+				   '-...... segment 4......'-
+```
+
+## GeometryEngine
+
+`GeometryEngine` is a utility class for performing geometric operations. The static methods of this class allow the user to discover relations between two geometries (for example, `Touches`, `Within`, `Contains`, and so on) as well as to 
+construct new geometries based on topological relationships between existing geometries (for example, `Union`, `ConvexHull`, `Cut`, and so on). The result of each operation is a new geometry instance.
+
+### Performing spatial operations
+
+The `Polyline` and `Polygon` inherit from `Geometry.Multipart`, meaning they can be comprised of more than one part. In the first step, you created a polygon from an instance of a polygon builder.
+
+You will now use the `GeometryEngine` class to create new geometries, which you'll assemble in a final geometry.
+First, you move your polygon by 15 points (or 15 meters based on the units of the spatial reference) in the y-direction.
+
+```c#
+// Move an existing polygon in the y-direction.
+var movedPolygon = GeometryEngine.Move(polygon, 0, 15) as Polygon;
+```
+
+Because geometries are immutable, the resulting `movedPolygon` is a new geometry instance.
+
+Here's another example. You create a polygon that is half the size of the original geometry.
+
+```c#
+// Scale an existing polygon around the label point, 
+// i.e., reduce the polygon by 50%.
+var smallerPolygon = GeometryEngine.Scale(polygon, GeometryEngine.LabelPoint(polygon), .5, .5);
+```
+
+Add the moved polygon as a new part into the `polygonFromBuilder` instance.
+
+```c#
+// Add a second part into the polygon builder.
+polygonFromBuilder.AddPart(movedPolygon.Points);
+```
+
+As a last step, you'll perform a topological operation by calculating the difference between the shrunken polygon, `smallerPolygon`, and the composite two-part polygon created from your original points and the `movedPolygon`.
+ Since `GeometryEngine` is expecting a geometry instance, you need to convert (or build) the current state of the builder into an instance by calling its `ToGeometry()` method.
+
+```c#
+// Use GeometryEngine to cut a hole out of the first part.
+var finalPolygon = GeometryEngine.Difference(polygonFromBuilder.ToGeometry(), smallerPolygon);
+```
+
+The difference operation will cut a hole out of the `polygonFromBuilder` geometry. You'll use the subtracted area of the hole as your third part of the `finalPolygon` geometry describing an interior part.
+The segments of the interior part are oriented counter-clockwise.
+
+The resulting polygon geometry and the orientation of the segments looks like the following:
+
+![Final Polygon](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/GeometryResultsPartsLabel.png "Final Polygon")
+
+
+## Datum transformation
+
+The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
+
+```
+Projected Coordinate                              Projected Coordinate (x, y)
+  System A1                                            System B2
+     |                                                    ^
+	 |                                                    |
+Projection                                            Projection
+     |                                                    |
+	 v                                                    |
+Geographic Coordinate  __ Geographic      ___\  Geographic Coordinate  (lon, lat)
+System A                  Transformation     /  System B               (λ,φ) 
+```
+
+When the spheroids are different, you need to first unproject from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then you convert the latitude and the longitude
+values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2.
+
+In the following code sample, you're using a Mercator projection based on the European reference system as the input. The output coordinate system is the Web Mercator projection
+based on the world geodetic system (WGS) from 1984. The datum transformation `transformation` is then used to reproject the European location into a system that uses a WGS 84 reference system. 
+
+```c#
+// Use this UTM spatial reference using the ETRS 1989 (European Terrestrial Reference System) datum.
+// This will be the input spatial reference.
+SpatialReference etrs_utmZone32N = SpatialReferenceBuilder.CreateSpatialReference(5652);
+
+// Define the Web Mercator spatial reference using the WGS 1984 datum.
+// This will be the output spatial reference.
+SpatialReference webMercator = SpatialReferenceBuilder.CreateSpatialReference(3857);
+
+// Set up the datum transformation to be used in the projection.
+ProjectionTransformation transformation = ProjectionTransformation.Create(etrs_utmZone32N, webMercator);
+
+// Define a location in Germany.
+var mapPointInGermany = MapPointBuilder.CreateMapPoint(32693081.69, 5364738.25, SpatialReferenceBuilder.CreateSpatialReference(5652));
+
+// Perform the projection of the initial map point.
+var projectedPoint = GeometryEngine.ProjectEx(mapPointInGermany, transformation);
+```
+
+## Summary
+
+* All geometry instances are read-only (immutable), so they cannot be changed once created.
+* Geometry builder classes allow you to grow or modify a geometry.
+* Polygon and Polyline are multipart geometries, and each part contains one or more segments and two or more points.
+* SegmentCollection can be any mix of two point lines, elliptic arcs, or cubic Beziers.
+* Polygon parts are always closed, so the end point of the very last segment of each part or ring coincides with the start point of the first segment of that part or ring.
+* GeometryEngine contains convenience methods for performing spatial (relational and topological) operations.
