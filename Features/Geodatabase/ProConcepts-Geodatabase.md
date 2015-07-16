@@ -45,7 +45,7 @@ Visual Studio: 2013
     * [Deleting attachments] (#deleting-attachments) <br>
 * [Editing datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits)<br>
 * [MCT exclusions] (#mct-exclusions)
-* [Known issues] (#known-issues)<br>
+* [Known issues] (#known-issue)<br>
 
 <!--   * [Archiving](#archiving) <br>-->
 <!-- [Joins](#joins)<br> -->
