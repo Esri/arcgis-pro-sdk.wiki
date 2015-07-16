@@ -17,14 +17,14 @@ Visual Studio: 2013
 
 * [Architecture] (#architecture)<br>
 * [Datastore](#datastore)<br>
-  * [Geodatabase](#geodatabase)<br>
+  * [Geodatabase](#geodatabase) <br>
 * [Working with feature data](#working-with-feature-data)<br>
   * [Datasets](#datasets)<br>
     * [Table] (#table) <br>
     * [Feature class] (#feature-class) <br>
     * [Feature dataset] (#feature-dataset) <br>
     * [Relationship class] (#relationship-class) <br>
-    * [Attributed relationship classes] (#attributed-relationship-class) <br>
+    * [Attributed relationship classes] (#attributed-relationship-classes) <br>
   * [Definitions](#definitions)<br>
   * [Fields](#fields)<br>
   * [Domains](#domains)<br>
