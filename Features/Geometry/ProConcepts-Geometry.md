@@ -16,7 +16,7 @@ Visual Studio: 2013
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- * [Immutable geometries](#building-the-immutable)
+ * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
     * [Building a polygon from points] (#build-a-polygon-from-points)
     * [Changing segments in a geometry](#change-segments-in-a-geometry)
