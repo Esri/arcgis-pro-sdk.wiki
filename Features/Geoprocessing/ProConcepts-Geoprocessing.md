@@ -17,7 +17,7 @@ Visual Studio: 2013
 
 * [Performing analysis and geoprocessing](#performing-analysis-and-geoprocessing)
 
-* [Before calling the ExecuteToolAsync method](#before-calling-executetoolasync-method)
+* [Before calling the ExecuteToolAsync method](#before-calling-the-executetoolasync-method)
    * [Refer to the tool documentation page, and note the following](#refer-to-the-tool-documentation-page)
    * [Create the array of parameter values](#create-the-array-of-parameter-values)
    * [Create an array of environment settings](#create-an-array-of-environment-settings)
