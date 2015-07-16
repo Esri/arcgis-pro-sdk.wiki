@@ -17,7 +17,7 @@ Visual Studio: 2013
 
 * [Architecture] (#architecture)<br>
 * [Datastore](#datastore)<br>
-* [Geodatabase] (#geodatabase)<br>
+  * [Geodatabase](#geodatabase)<br>
 * [Working with feature data](#working-with-feature-data)<br>
   * [Datasets](#datasets)<br>
     * [Table] (#table) <br>
