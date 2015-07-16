@@ -61,7 +61,7 @@ Visual Studio: 2013
 	* [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
 	* [Using Run](#using-run)
 	* [Using QueuedTask](#using-queuedtask)
-	* [Progress and cancelation](#progress-and-cancelation)
+	* [Progress and cancellation](#progress-and-cancellation)
 	* [Example method implementation using cancelation](#example-method-implementation-using-cancelation)
 	* [Using the integrated progress dialog within asynchronous methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
 	* [Common complications](#common-complications)
@@ -1657,7 +1657,7 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
 
-##Progress and cancelation
+##Progress and cancellation
 Asynchronous methods may sometimes accept a Progressor argument, an object that is used by the caller to configure the progress dialog box and cancellation settings, and to coordinate communication between the caller and callee. Asynchronous methods that are not cancelable take a Progressor class, while cancelable methods take a CancelableProgressor class.  
 
 Progressor objects follow the pattern established by Microsoft’s CancelationToken and cannot be created directly; instead, the developer must create a ProgressorSource or CancelableProgressorSource.  
