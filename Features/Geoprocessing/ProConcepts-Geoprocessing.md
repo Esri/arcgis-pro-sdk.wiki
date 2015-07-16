@@ -25,7 +25,7 @@ Visual Studio: 2013
 
 * [Executing geoprocessing tools](#executing-geoprocessing-tools)
    * [Executing a tool with event handling](#executing-a-tool-with-event-handling)
-   * [Executing a tool with the progress dialog](#executing-a=tool-with-the-progress-dialog)
+   * [Executing a tool with the progress dialog](#executing-a-tool-with-the-progress-dialog)
    * [Executing model and script tools](#executing-model-and-script-tools)
    * [Executing a geoprocessing service](#executing-a-geoprocessing-service)
    * [Adding results to Map and Project history](#adding-results-to-map-and-project-history)
