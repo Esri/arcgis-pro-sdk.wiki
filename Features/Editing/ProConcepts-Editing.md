@@ -14,7 +14,7 @@ Visual Studio: 2013
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
 
- * [Editing in ArcGIS Pro](#Editing-in-Pro)
+ * [Editing in ArcGIS Pro](#editing-in-arcgis-pro)
  * [Editing controls](#editing-controls)
    * [Commands](#commands)
    * [Tools](#tools)
