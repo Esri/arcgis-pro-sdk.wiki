@@ -76,7 +76,7 @@ In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/a
 
 >Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
 
-#### Geodatabase
+#### Geodatabase  
 
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service or a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 
