@@ -18,10 +18,10 @@ Visual Studio: 2013
 
  * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
-    * [Building a polygon from points] (#build-a-polygon-from-points)
-    * [Changing segments in a geometry](#change-segments-in-a-geometry)
+    * [Building a polygon from points] (#building-a-polygon-from-points)
+    * [Changing segments in a geometry](#changing-segments-in-a-geometry)
  * [GeometryEngine] (#geometryengine)
-	* [Performing relational operations] (#perform-relational-operations)
+	* [Performing spatial operations] (#performing-spatial-operations)
  * [Datum transformation] (#datum-transformation)
  * [Summary](#summary)
  
