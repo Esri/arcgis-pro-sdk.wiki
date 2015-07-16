@@ -22,7 +22,7 @@ Visual Studio: 2013
     * [Creating basemaps](#create-basemaps)
  * [Working with MapMembers](#working-with-mapmembers)
  * [Working with layers](#working-with-layers)
- * [Working with feature layers](#working-with-the-feature-layers)
+ * [Working with feature layers](#working-with-feature-layers)
     * [Renderers](#renderers)
     * [Labeling](#labeling)
  * [Working with raster layers] (#working-with-raster-layers)
