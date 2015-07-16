@@ -31,7 +31,7 @@ Visual Studio: 2013
    * [Adding results to Map and Project history](#adding-results-to-map-and-project-history)
    * [Open a tool dialog in the geoprocessing pane](#open-the-tool-dialog-in-the-geoprocessing-pane)
 
-* [After execution of the geoprocessing tools is complete](#after-execution-of-geoprocessing-tools-is-complete)
+* [After execution of the geoprocessing tools is complete](#after-execution-of-the-geoprocessing-tools-is-complete)
    * [Using result and message objects](#using-result-and-message-objects)
 
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)
