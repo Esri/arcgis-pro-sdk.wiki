@@ -1855,8 +1855,57 @@ If an exception is thrown from the worker and you didn’t provide a try/catch a
 
 Unobserved exceptions usually show up only when the exception object is collected by .NET’s garbage collection thread, nowhere near where the exception actually occurred. If you get one of these, examine the inner exception to obtain the faulting call stack. In VisualStudio’s watch window, you can use the $exception pseudo variable to examine the current exception object.  
 
+**Freezable Objects**
+
+WPF defines a pattern where certain kinds of objects can be “frozen.”  Once an object is frozen, changes cannot be made to the object without generating an exception.  Freezing objects can improve performance in some situations, and it also lets you share the object between threads (see thread affinity).  For example, if a BitmapImage is created on a worker thread, you cannot later use it on the GUI thread unless you freeze it first.  
+
+Consider a common case where databinding is used in conjunction with images that have been generated on a worker thread.  The example class VM below, is exposes a property called **Img**:
+
+```c#
+public class VM : INotifyPropertyChanged
+  {
+    public BitmapImage Img { get { return _image; } }
+    ...
+  }
+
+```
+
+This property returns an instance of BitmapImage (a Freezable object) which is then databound to a button in XAML:
+
+```xml
+<Button>
+<Image Source="{Binding Img}"></Image>
+</Button>
+```
+
+The underlying bitmap is periodically updated on the worker thread as follows; note that the bitmap will be created on the worker thread:
+
+```c#
+public Task Refresh()
+    {
+      return QueuedTask.Run(()=>
+      {
+        var uri = GenerateThumbnail();
+        Img = new BitmapImage(uri);
+      });
+    }
+
+```
+
+In the process of rendering the user interface, WPF will attempt to access the bitmap property from the GUI thread… but this will result in an exception because the Bitmap is still unfrozen and thus anchored to its parent worker thread.  This issue can be resolved by simply Freezing the Bitmap after updating it.
+
+```c#
+var uri = GenerateThumbnail();
+Img = new BitmapImage(uri);
+Img.Freeze();
+```
+
+Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.
+
 ##Further reading
 
 [Task Asynchronous Pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh873175%28v=vs.110%29.aspx "Task Asynchronous Pattern - MSDN")
 
 [Best practices in Asynchronous Programming – Stephen Cleary](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx "Best practices in Asynchronous Programming – Stephen Cleary")
+
+[The MVVM design pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh848246.aspx)
