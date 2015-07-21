@@ -465,3 +465,48 @@ MapSelectionChangedEvent.Subscribe(OnMapSelectionChanged);
 private void OnMapSelectionChanged(MapSelectionChangedEventArgs args)
 {...}
 ```
+
+##Display FeatureLayers of current Active Map View in Dockpane combo box
+
+WPF XAML: 
+```XML
+<ComboBox Grid.Column="1" ItemsSource="{Binding FeatureLayers}" 
+          DisplayMemberPath="Name" SelectedItem="{Binding SelectedFeatureLayer}" />
+```
+
+```cs
+private ObservableCollection<FeatureLayer> _featureLayers = new ObservableCollection<FeatureLayer>();
+private readonly object _lockFeaturelayers = new object();
+
+// Constructor code:
+BindingOperations.EnableCollectionSynchronization(_featureLayers, _lockFeaturelayers);
+
+// populate bound data
+private async void GetFeatureLayers()
+{
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null) return;
+    await QueuedTask.Run(() =>
+    {
+        var featureLayers = mapView.Map.Layers.OfType<FeatureLayer>();
+        lock (_lockFeaturelayers)
+        {
+            _featureLayers.Clear();
+            foreach (var featureLayer in featureLayers) _featureLayers.Add(featureLayer);
+        }
+    }).ContinueWith(t =>
+    {
+        if (t.Exception != null)
+        {
+            var aggException = t.Exception.Flatten();
+            foreach (var exception in aggException.InnerExceptions)
+                System.Diagnostics.Debug.WriteLine(exception.Message);
+        }
+    });
+    NotifyPropertyChanged(() => FeatureLayers);
+    var firstFeatureLayer = FeatureLayers.FirstOrDefault();
+    if (firstFeatureLayer != null) SelectedFeatureLayer = firstFeatureLayer;
+}
+```
+
