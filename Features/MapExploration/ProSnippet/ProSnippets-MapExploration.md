@@ -368,3 +368,24 @@ IReadOnlyDictionary<BasicFeatureLayer, List<long>> flashFeature =
 FlashFeaturesAsync(flashFeature);
 ```
 
+##Zoom to the extent of all selected features regardless of Feature Layer
+```cs
+/// <summary>
+/// Zoom to selection
+/// </summary>
+private async void Zoom2Select()
+{
+    var mapView = MapView.Active;
+    if (mapView == null) return;
+    await QueuedTask.Run(() =>
+    {
+        //select features that intersect the sketch geometry
+        var selection =  mapView.Map.GetSelection()
+                .Where(kvp => kvp.Key is BasicFeatureLayer)
+                .ToDictionary(kvp => (BasicFeatureLayer)kvp.Key, kvp => kvp.Value);
+
+        //zoom to selection
+        MapView.Active.ZoomToAsync(selection.Select(kvp => kvp.Key), true);
+    });
+}
+```  
