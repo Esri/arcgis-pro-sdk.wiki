@@ -439,3 +439,30 @@ private async void GetSelectedFeatures(FeatureLayer selectedFeatureLayer)
     NotifyPropertyChanged(() => SelectedFeatureDataTable);
 }
 ```  
+
+##Mapping Event Subscription
+
+ Use the following code snippets to subscribe and unsubscribe to events that are found in the ArcGIS.Desktop.Mapping.Events namespace.
+
+```cs
+// change of the active map view 
+ActiveMapViewChangedEvent.Subscribe(OnActiveMapViewChanged);
+ActiveMapViewChangedEvent.Unsubscribe(OnActiveMapViewChanged);
+...
+private void OnActiveMapViewChanged(ActiveMapViewChangedEventArgs args)
+{...}
+
+// active panes initialized
+ArcGIS.Desktop.Core.Events.ActivePaneInitializedEvent.Subscribe(OnActivePaneInitialized);
+...
+private void OnActivePaneInitialized (ActivePaneInitializedEventArgs args)
+{...}
+ActivePaneChangedEvent.Subscribe(OnActivePaneChanged);
+
+// subscribe to the selection changed event ... that's when we refresh our features
+MapSelectionChangedEvent.Subscribe(OnMapSelectionChanged);
+...
+private void OnMapSelectionChanged(MapSelectionChangedEventArgs args)
+{...}
+```
+
