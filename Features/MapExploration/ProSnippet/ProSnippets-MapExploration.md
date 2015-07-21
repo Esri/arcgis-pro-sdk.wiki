@@ -446,8 +446,8 @@ private async void GetSelectedFeatures(FeatureLayer selectedFeatureLayer)
 
 ```cs
 // change of the active map view 
-ActiveMapViewChangedEvent.Subscribe(OnActiveMapViewChanged);
-ActiveMapViewChangedEvent.Unsubscribe(OnActiveMapViewChanged);
+ArcGIS.Desktop.Mapping.Events.ActiveMapViewChangedEvent.Subscribe(OnActiveMapViewChanged);
+ArcGIS.Desktop.Mapping.Events.ActiveMapViewChangedEvent.Unsubscribe(OnActiveMapViewChanged);
 ...
 private void OnActiveMapViewChanged(ActiveMapViewChangedEventArgs args)
 {...}
@@ -465,4 +465,3 @@ MapSelectionChangedEvent.Subscribe(OnMapSelectionChanged);
 private void OnMapSelectionChanged(MapSelectionChangedEventArgs args)
 {...}
 ```
-
