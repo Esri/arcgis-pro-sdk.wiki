@@ -389,3 +389,53 @@ private async void Zoom2Select()
     });
 }
 ```  
+
+##Convert selected features for a FeatureLayer into DataTable
+
+```cs
+private async void GetSelectedFeatures(FeatureLayer selectedFeatureLayer)
+{
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null || selectedFeatureLayer == null) return;
+    await QueuedTask.Run(() =>
+    {
+        // Get all selected features for selectedFeatureLayer
+        // and populate a datatable with data and column headers
+        var resultTable = new DataTable();
+        using (var rowCursor = selectedFeatureLayer.GetSelection().Search(null))
+        {
+            bool bDefineColumns = true;
+            while (rowCursor.MoveNext())
+            {
+                var anyRow = rowCursor.Current;
+                if (bDefineColumns)
+                {
+                    foreach (var fld in anyRow.GetFields().Where(fld => fld.FieldType != FieldType.Geometry))
+                    {
+                        resultTable.Columns.Add(new DataColumn(fld.Name, typeof(string)) { 
+                                                Caption = fld.AliasName });
+                    }
+                }
+                var addRow = resultTable.NewRow();
+                foreach (var fld in anyRow.GetFields().Where(fld => fld.FieldType != FieldType.Geometry))
+                {
+                    addRow[fld.Name] = (anyRow[fld.Name] == null) ? string.Empty : anyRow[fld.Name].ToString();
+                }
+                resultTable.Rows.Add(addRow);
+                bDefineColumns = false;
+            }
+        }
+        lock (_lockSelectedFeaturesDataTable) _selectedFeaturesDataTable = resultTable;
+    }).ContinueWith(t =>
+    {
+        if (t.Exception != null)
+        {
+            var aggException = t.Exception.Flatten();
+            foreach (var exception in aggException.InnerExceptions)
+                System.Diagnostics.Debug.WriteLine(exception.Message);
+        }
+    });
+    NotifyPropertyChanged(() => SelectedFeatureDataTable);
+}
+```  
