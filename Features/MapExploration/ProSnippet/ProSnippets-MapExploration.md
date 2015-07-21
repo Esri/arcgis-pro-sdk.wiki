@@ -319,7 +319,7 @@ internal class GetMapCoordinates : MapTool
 }
 ```
   
-##Create a tool to identify the featutes that intersect the sketch geometry
+##Create a tool to identify the features that intersect the sketch geometry
 ```cs
 internal class CustomIdentify : MapTool
 {
@@ -355,3 +355,16 @@ internal class CustomIdentify : MapTool
 
 
 <!-- Manually modify page only after this tag -->
+
+
+##Flash a single Feature on the active map pane
+```cs
+// Flash the Feature
+var SelectedFeatureLayer = ... // the BasicFeatureLayer for which to flash the feature
+var Oid = ... // object id
+IReadOnlyDictionary<BasicFeatureLayer, List<long>> flashFeature = 
+    new Dictionary<BasicFeatureLayer, List<long>>()
+       {{SelectedFeatureLayer, new List<long>(){Oid}}};
+FlashFeaturesAsync(flashFeature);
+```
+
