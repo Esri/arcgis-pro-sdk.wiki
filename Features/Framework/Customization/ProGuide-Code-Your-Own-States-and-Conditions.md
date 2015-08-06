@@ -52,7 +52,7 @@ Define the condition in the DAML. Remember that conditions live outside the modu
 /// <param name="stateID"></param>
 public static void ToggleState(string stateID) 
 {
-   if (FrameworkApplication.State.Contain(stateID)) 
+   if (FrameworkApplication.State.Contains(stateID)) 
    {
       FrameworkApplication.State.Deactivate(stateID);
    } 
