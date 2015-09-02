@@ -1759,6 +1759,7 @@ private Task DeleteSelectedLayerAsync(Layer layer)
       m.RemoveLayer(layer);
   });
 }
+```
 
 Programmers in a multithreaded environment should also code defensively. Consider a task that alters how a particular layer is symbolized. If such a task ends up queued *behind* another task that happens to remove this same layer from the map, the second operation is logically invalidated by the first. To handle this properly, the second task should be coded to display a warning, or abort the operation silently when it learns that the layer was deleted.  
 
