@@ -29,7 +29,7 @@ Visual Studio: 2013
  * [Working with mosaic layers] (#working-with-mosaic-layers)
  * [Working with image service layers] (#working-with-image-service-layers)
  * [Colorizers] (#colorizers)
- * [Querying features or rows using IDisplayTable](#query-features-or-rows-using-idisplaytable)
+ * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
  * [Creating and editing symbols](#creating-and-editing-symbols)

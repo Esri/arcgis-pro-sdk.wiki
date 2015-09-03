@@ -61,7 +61,7 @@ Visual Studio: 2013
 	* [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
 	* [Using Run](#using-run)
 	* [Using QueuedTask](#using-queuedtask)
-	* [Progress and cancelation](#progress-and-cancelation)
+	* [Progress and cancellation](#progress-and-cancellation)
 	* [Example method implementation using cancelation](#example-method-implementation-using-cancelation)
 	* [Using the integrated progress dialog within asynchronous methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
 	* [Common complications](#common-complications)
@@ -1638,7 +1638,7 @@ When Tasks are dispatched using Task.Run, the associated Task will execute on a 
 
 **Affinity and state**
 
-For performance reasons, ArcGIS Pro maintains considerable state on specific threads and in many cases, uses objects that have thread affinity. Thread affinity means that an object is tied to a particular thread and should not be interacted with from any thread but the thread it has affinity with. Affinity constraints are common in operating systems and components, including database connections, windows, controls, input queues, timers, and COM servers. In WPF for example, calling methods on any object derived from the WPF DependencyObject class will result in an exception if the call is made from a thread the object wasn’t created on.   
+For performance reasons, ArcGIS Pro maintains considerable state on specific threads and in many cases, uses objects that have thread affinity. Thread affinity means that an object is tied to a particular thread and should not be interacted with from any thread but the thread it has affinity with. Affinity constraints are common in operating systems and components, including database connections, windows, controls, input queues, timers, WPF Bitmaps, and COM servers. In WPF for example, calling methods on any object derived from the WPF DependencyObject class will result in an exception if the call is made from a thread the object wasn’t created on.   
 
 Threads in the managed thread pool are also incompatible with most COM components, so you should not attempt to use Task.Run with code that might execute COM components directly or indirectly.   
 
@@ -1657,7 +1657,7 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
 
-##Progress and cancelation
+##Progress and cancellation
 Asynchronous methods may sometimes accept a Progressor argument, an object that is used by the caller to configure the progress dialog box and cancellation settings, and to coordinate communication between the caller and callee. Asynchronous methods that are not cancelable take a Progressor class, while cancelable methods take a CancelableProgressor class.  
 
 Progressor objects follow the pattern established by Microsoft’s CancelationToken and cannot be created directly; instead, the developer must create a ProgressorSource or CancelableProgressorSource.  
@@ -1759,6 +1759,7 @@ private Task DeleteSelectedLayerAsync(Layer layer)
       m.RemoveLayer(layer);
   });
 }
+```
 
 Programmers in a multithreaded environment should also code defensively. Consider a task that alters how a particular layer is symbolized. If such a task ends up queued *behind* another task that happens to remove this same layer from the map, the second operation is logically invalidated by the first. To handle this properly, the second task should be coded to display a warning, or abort the operation silently when it learns that the layer was deleted.  
 
@@ -1855,8 +1856,57 @@ If an exception is thrown from the worker and you didn’t provide a try/catch a
 
 Unobserved exceptions usually show up only when the exception object is collected by .NET’s garbage collection thread, nowhere near where the exception actually occurred. If you get one of these, examine the inner exception to obtain the faulting call stack. In VisualStudio’s watch window, you can use the $exception pseudo variable to examine the current exception object.  
 
+**Freezable Objects**
+
+WPF defines a pattern where certain kinds of objects can be “frozen.”  Once an object is frozen, changes cannot be made to the object without generating an exception.  Freezing objects can improve performance in some situations, and it also lets you share the object between threads (see thread affinity).  For example, if a BitmapImage is created on a worker thread, you cannot later use it on the GUI thread unless you freeze it first.  
+
+Consider a common case where databinding is used in conjunction with images that have been generated on a worker thread.  The example class VM below, is exposes a property called **Img**:
+
+```c#
+public class VM : INotifyPropertyChanged
+  {
+    public BitmapImage Img { get { return _image; } }
+    ...
+  }
+
+```
+
+This property returns an instance of BitmapImage (a Freezable object) which is then databound to a button in XAML:
+
+```xml
+<Button>
+<Image Source="{Binding Img}"></Image>
+</Button>
+```
+
+The underlying bitmap is periodically updated on the worker thread as follows; note that the bitmap will be created on the worker thread:
+
+```c#
+public Task Refresh()
+    {
+      return QueuedTask.Run(()=>
+      {
+        var uri = GenerateThumbnail();
+        Img = new BitmapImage(uri);
+      });
+    }
+
+```
+
+In the process of rendering the user interface, WPF will attempt to access the bitmap property from the GUI thread… but this will result in an exception because the Bitmap is still unfrozen and thus anchored to its parent worker thread.  This issue can be resolved by simply Freezing the Bitmap after updating it.
+
+```c#
+var uri = GenerateThumbnail();
+Img = new BitmapImage(uri);
+Img.Freeze();
+```
+
+Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.
+
 ##Further reading
 
 [Task Asynchronous Pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh873175%28v=vs.110%29.aspx "Task Asynchronous Pattern - MSDN")
 
 [Best practices in Asynchronous Programming – Stephen Cleary](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx "Best practices in Asynchronous Programming – Stephen Cleary")
+
+[The MVVM design pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh848246.aspx)

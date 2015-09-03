@@ -319,7 +319,7 @@ internal class GetMapCoordinates : MapTool
 }
 ```
   
-##Create a tool to identify the featutes that intersect the sketch geometry
+##Create a tool to identify the features that intersect the sketch geometry
 ```cs
 internal class CustomIdentify : MapTool
 {
@@ -355,3 +355,160 @@ internal class CustomIdentify : MapTool
 
 
 <!-- Manually modify page only after this tag -->
+
+
+##Flash a single Feature on the active map pane
+```cs
+// Flash the Feature
+var SelectedFeatureLayer = ... // the BasicFeatureLayer for which to flash the feature
+var Oid = ... // object id
+IReadOnlyDictionary<BasicFeatureLayer, List<long>> flashFeature = 
+    new Dictionary<BasicFeatureLayer, List<long>>()
+       {{SelectedFeatureLayer, new List<long>(){Oid}}};
+FlashFeaturesAsync(flashFeature);
+```
+
+##Zoom to the extent of all selected features regardless of Feature Layer
+```cs
+/// <summary>
+/// Zoom to selection
+/// </summary>
+private async void Zoom2Select()
+{
+    var mapView = MapView.Active;
+    if (mapView == null) return;
+    await QueuedTask.Run(() =>
+    {
+        //select features that intersect the sketch geometry
+        var selection =  mapView.Map.GetSelection()
+                .Where(kvp => kvp.Key is BasicFeatureLayer)
+                .ToDictionary(kvp => (BasicFeatureLayer)kvp.Key, kvp => kvp.Value);
+
+        //zoom to selection
+        MapView.Active.ZoomToAsync(selection.Select(kvp => kvp.Key), true);
+    });
+}
+```  
+
+##Convert selected features for a FeatureLayer into DataTable
+
+```cs
+private async void GetSelectedFeatures(FeatureLayer selectedFeatureLayer)
+{
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null || selectedFeatureLayer == null) return;
+    await QueuedTask.Run(() =>
+    {
+        // Get all selected features for selectedFeatureLayer
+        // and populate a datatable with data and column headers
+        var resultTable = new DataTable();
+        using (var rowCursor = selectedFeatureLayer.GetSelection().Search(null))
+        {
+            bool bDefineColumns = true;
+            while (rowCursor.MoveNext())
+            {
+                var anyRow = rowCursor.Current;
+                if (bDefineColumns)
+                {
+                    foreach (var fld in anyRow.GetFields().Where(fld => fld.FieldType != FieldType.Geometry))
+                    {
+                        resultTable.Columns.Add(new DataColumn(fld.Name, typeof(string)) { 
+                                                Caption = fld.AliasName });
+                    }
+                }
+                var addRow = resultTable.NewRow();
+                foreach (var fld in anyRow.GetFields().Where(fld => fld.FieldType != FieldType.Geometry))
+                {
+                    addRow[fld.Name] = (anyRow[fld.Name] == null) ? string.Empty : anyRow[fld.Name].ToString();
+                }
+                resultTable.Rows.Add(addRow);
+                bDefineColumns = false;
+            }
+        }
+        lock (_lockSelectedFeaturesDataTable) _selectedFeaturesDataTable = resultTable;
+    }).ContinueWith(t =>
+    {
+        if (t.Exception != null)
+        {
+            var aggException = t.Exception.Flatten();
+            foreach (var exception in aggException.InnerExceptions)
+                System.Diagnostics.Debug.WriteLine(exception.Message);
+        }
+    });
+    NotifyPropertyChanged(() => SelectedFeatureDataTable);
+}
+```  
+
+##Mapping Event Subscription
+
+ Use the following code snippets to subscribe and unsubscribe to events that are found in the ArcGIS.Desktop.Mapping.Events namespace.
+
+```cs
+// change of the active map view 
+ArcGIS.Desktop.Mapping.Events.ActiveMapViewChangedEvent.Subscribe(OnActiveMapViewChanged);
+ArcGIS.Desktop.Mapping.Events.ActiveMapViewChangedEvent.Unsubscribe(OnActiveMapViewChanged);
+...
+private void OnActiveMapViewChanged(ActiveMapViewChangedEventArgs args)
+{...}
+
+// active panes initialized
+ArcGIS.Desktop.Core.Events.ActivePaneInitializedEvent.Subscribe(OnActivePaneInitialized);
+...
+private void OnActivePaneInitialized (ActivePaneInitializedEventArgs args)
+{...}
+ActivePaneChangedEvent.Subscribe(OnActivePaneChanged);
+
+// subscribe to the selection changed event ... that's when we refresh our features
+MapSelectionChangedEvent.Subscribe(OnMapSelectionChanged);
+...
+private void OnMapSelectionChanged(MapSelectionChangedEventArgs args)
+{...}
+```
+
+##Display FeatureLayers of current Active Map View in Dockpane combo box
+
+WPF XAML: 
+```XML
+<ComboBox Grid.Column="1" ItemsSource="{Binding FeatureLayers}" 
+          DisplayMemberPath="Name" SelectedItem="{Binding SelectedFeatureLayer}" />
+```
+
+```cs
+private ObservableCollection<FeatureLayer> _featureLayers = new ObservableCollection<FeatureLayer>();
+private readonly object _lockFeaturelayers = new object();
+
+// Constructor code:
+BindingOperations.EnableCollectionSynchronization(_featureLayers, _lockFeaturelayers);
+
+// populate bound data
+private async void GetFeatureLayers()
+{
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null) return;
+    await QueuedTask.Run(() =>
+    {
+        var featureLayers = mapView.Map.Layers.OfType<FeatureLayer>();
+        lock (_lockFeaturelayers)
+        {
+            _featureLayers.Clear();
+            foreach (var featureLayer in featureLayers) _featureLayers.Add(featureLayer);
+        }
+    }).ContinueWith(t =>
+    {
+        if (t.Exception != null)
+        {
+            var aggException = t.Exception.Flatten();
+            foreach (var exception in aggException.InnerExceptions)
+                System.Diagnostics.Debug.WriteLine(exception.Message);
+        }
+    });
+    NotifyPropertyChanged(() => FeatureLayers);
+    var firstFeatureLayer = FeatureLayers.FirstOrDefault();
+    if (firstFeatureLayer != null) SelectedFeatureLayer = firstFeatureLayer;
+}
+```
+
+
+

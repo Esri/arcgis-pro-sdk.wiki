@@ -24,14 +24,14 @@ Visual Studio: 2013
    * [Decide which ExecuteToolAsync to use](#decide-which-executetoolasync-to-use)
 
 * [Executing geoprocessing tools](#executing-geoprocessing-tools)
-   * [Executing a tool with event handling](#executing-tool-with-event-handling)
-   * [Executing a tool with the progress dialog](#executing-tool-with-progress-dialog)
+   * [Executing a tool with event handling](#executing-a-tool-with-event-handling)
+   * [Executing a tool with the progress dialog](#executing-a-tool-with-the-progress-dialog)
    * [Executing model and script tools](#executing-model-and-script-tools)
-   * [Executing a geoprocessing service](#executing-geoprocessing-service)
+   * [Executing a geoprocessing service](#executing-a-geoprocessing-service)
    * [Adding results to Map and Project history](#adding-results-to-map-and-project-history)
-   * [Open a tool dialog in the geoprocessing pane](#open-tool-dialog-in-geoprocessing-pane)
+   * [Open a tool dialog in the geoprocessing pane](#open-the-tool-dialog-in-the-geoprocessing-pane)
 
-* [After execution of the geoprocessing tools is complete](#after-execution-of-geoprocessing-tools-is-complete)
+* [After execution of the geoprocessing tools is complete](#after-execution-of-the-geoprocessing-tools-is-complete)
    * [Using result and message objects](#using-result-and-message-objects)
 
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)

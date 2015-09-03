@@ -17,14 +17,14 @@ Visual Studio: 2013
 
 * [Architecture] (#architecture)<br>
 * [Datastore](#datastore)<br>
-  * [Geodatabase] (#geodatabase)<br>
+  * [Geodatabase](#geodatabase) <br>
 * [Working with feature data](#working-with-feature-data)<br>
   * [Datasets](#datasets)<br>
     * [Table] (#table) <br>
     * [Feature class] (#feature-class) <br>
     * [Feature dataset] (#feature-dataset) <br>
     * [Relationship class] (#relationship-class) <br>
-    * [Attributed relationship classes] (#attributed-relationship-class) <br>
+    * [Attributed relationship classes] (#attributed-relationship-classes) <br>
   * [Definitions](#definitions)<br>
   * [Fields](#fields)<br>
   * [Domains](#domains)<br>
@@ -45,7 +45,7 @@ Visual Studio: 2013
     * [Deleting attachments] (#deleting-attachments) <br>
 * [Editing datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits)<br>
 * [MCT exclusions] (#mct-exclusions)
-* [Known issues] (#known-issues)<br>
+* [Known issues] (#known-issue)<br>
 
 <!--   * [Archiving](#archiving) <br>-->
 <!-- [Joins](#joins)<br> -->
@@ -76,7 +76,7 @@ In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/a
 
 >Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
 
-#### Geodatabase
+#### Geodatabase  
 
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service or a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 

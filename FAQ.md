@@ -27,6 +27,10 @@ No. Java would logically be the next language supported if the ArcGIS Pro SDK is
 
 Anything with an Internal name component in a namespace (that is, a subpath component that uses the literal string Internal) is unsupported. It should not be used. None of these Internal methods are documented and since they are internal, are subject to change at any release.
 
+#####What is the New ArcGIS Pro SDK for .NET Used For?
+
+The new ArcGIS Pro SDK for .NET. is for extending the ArcGIS Pro desktop application.
+
 ### Availability
 
 
@@ -228,6 +232,10 @@ Python 3 has been in active development for over five years, coexisting with Pyt
 #####Is the ArcGIS Pro SDK a replacement for ArcObjects?
 
 No. There will continue to be an ArcObjects SDK for customizing and extending ArcMap, ArcCatalog, and ArcScene. This new SDK is only for the new ArcGIS Pro application.
+
+#####Is the ArcGIS Pro SDK a replacement for ArcEngine?
+
+No. The ArcEngine SDK will continue to be provided as part of the desktop .NET SDK.
 
 #####Will my Arcobjects code work in ArcGIS Pro?
 

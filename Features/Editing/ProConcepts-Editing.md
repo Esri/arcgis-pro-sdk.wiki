@@ -14,7 +14,7 @@ Visual Studio: 2013
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
 
- * [Editing in ArcGIS Pro](#Editing-in-Pro)
+ * [Editing in ArcGIS Pro](#editing-in-arcgis-pro)
  * [Editing controls](#editing-controls)
    * [Commands](#commands)
    * [Tools](#tools)
@@ -28,7 +28,7 @@ Visual Studio: 2013
      * [Error scenarios](#error-scenarios)
      * [Aborting edit operations](#aborting-edit-operations)
      * [Refreshing the map](#refreshing-the-map)
-     * [Exceptions](#exception-to-the-rule)
+     * [Exceptions](#exceptions)
    * [Edit Session](#edit-session)
  * [Working with attributes](#working-with-attributes)
    * [Updating subtypes](#updating-subtypes)
@@ -60,7 +60,7 @@ Tools allow you to interact with the display in some manner. Custom tools can be
 #### Sketch tools ####
 Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as creating new or editing existing features.
 
-You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
+You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
 
 #### Construction tools ####
 Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features in the template environment. Construction tools are sketch tools that also define the type of edit template geometry they are associated with.

@@ -366,5 +366,26 @@ Dockpane heading style
                    VerticalAlignment="Center" HorizontalAlignment="Center"/>
 ```
 
+##Hooking an ArcGIS Pro Button to a Button on a Dockpane
+In order to use an existing ArcGIS Pro Button in your dockpane use the following snippets:
 
+Dockpane XAML:
+```xml
+<Button Grid.Column="2" Content="Select" Command="{Binding Path=SelectionTool}">
+</Button>
+```
 
+Dockpane View Model:
+```cs
+// member:
+public ICommand SelectionTool { get; set; }
+
+// In your constructor:  
+var toolWrapper = FrameworkApplication.GetPlugInWrapper(DAML.Tool.esri_mapping_selectByRectangleTool);
+var toolCmd = toolWrapper as ICommand; // tool and command(Button) supports this
+if (toolCmd != null)
+{
+     SelectionTool = new RelayCommand(param => toolCmd.Execute(null),
+                                      param => toolCmd.CanExecute(null));
+}
+```
