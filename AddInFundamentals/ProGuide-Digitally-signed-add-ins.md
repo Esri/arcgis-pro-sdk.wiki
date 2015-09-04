@@ -5,7 +5,7 @@ Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          07/15/2015
 ArcGIS Pro:    1.1 
-Visual Studio: 2013
+Visual Studio: 2013, 2015
 ```
 
 ArcGIS Pro add-ins can be digitally signed to improve security in cases where add-in files are published and shared among users. With digitally signed add-in files, you can confirm the source of the file and verify that the original file contents were not modified after the signature was applied. However, the presence of a digital signature on an add-in file does not signify that the add-in is free of program errors.

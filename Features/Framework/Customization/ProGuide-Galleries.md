@@ -5,7 +5,7 @@ Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          07/15/2015
 ArcGIS Pro:    1.1 
-Visual Studio: 2013
+Visual Studio: 2013, 2015
 ```
 
 This ProGuide explains the step by step process on how to declare galleries. However this is for reference only. **The recommended approach is to run the [gallery item template](home#arcgis-pro-sdk-for-net-templates).** 

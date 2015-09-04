@@ -10,7 +10,7 @@ Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          6\04\2015
 ArcGIS Pro:    1.1
-Visual Studio: 2013
+Visual Studio: 2013, 2015
 ```
 
 #### In this topic 

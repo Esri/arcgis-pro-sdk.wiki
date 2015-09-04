@@ -5,7 +5,7 @@ Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          07/15/2015
 ArcGIS Pro:    1.1 
-Visual Studio: 2013
+Visual Studio: 2013, 2015
 ```
 
 Often you need to include content and resources within your add-in. For example, you need to distribute a PDF or text file with your add-in, or your controls and custom UI will commonly reference image content. To include content in your ArcGIS Pro add-in, follow the steps shown in these examples:
