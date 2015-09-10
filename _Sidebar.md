@@ -7,6 +7,7 @@
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Uninstalling ArcGIS Pro SDK for .NET](Home#uninstalling-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
+* [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
