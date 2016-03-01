@@ -149,7 +149,7 @@ To fix this:
 
 ##### Why can't the ArcGIS Pro SDK for .NET package listed in Extensions and Updates within Visual Studio be uninstalled?
 
-It is likely that you have installed ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must [use the Control Panel](ProGuide-Installation-and-Upgrade#uninstall-msi-from-control-panel).
+It is likely that you have installed ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must [use the Control Panel](ProGuide-Installation-and-Upgrade#uninstall-msi-from-the-control-panel).
 
 ![remove-with-control-panel.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
 
