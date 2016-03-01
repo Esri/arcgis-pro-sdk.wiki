@@ -117,7 +117,7 @@ Another way of obtaining the geodatabase is through [ArcGIS.Core.Data.Table.GetD
 
 #### FeatureService
 
-The [FeatureService] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6897.html) class represents a feature service and provides access to the datasets contained in the feature service. The FeatureService constructor takes a [ServiceConnectionProperties] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#7467.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
+The [FeatureService] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6897.html) class represents a feature service and provides access to the datasets contained in the feature service. The FeatureService constructor takes a [ServiceConnectionProperties] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7467.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
 
 The three kinds of environments in which feature services can be hosted are as follows:
 * Feature services hosted on ArcGIS Online
