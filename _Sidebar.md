@@ -1,11 +1,12 @@
-[Home](../wiki)
+### [Home](../wiki)
+
+* [Samples](../../arcgis-pro-sdk-community-samples)
+* [ProSnippets](ProSnippets)  
 
 ###Developing with ArcGIS Pro
 
 * [Requirements](Home#requirements)
-* [Download](Home#download)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
-* [Uninstalling ArcGIS Pro SDK for .NET](Home#uninstalling-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
@@ -16,7 +17,7 @@
 
 ###Add-in Fundamentals 
 
- * [Pro Guide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+ * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
  * [ProConcept: Localization](ProConcept-Localization)
  * [ProGuide: Digitally signed add-ins](ProGuide-Digitally-signed-add-ins)
  * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
@@ -27,6 +28,7 @@
 
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProSnippets: Framework](ProSnippets-Framework)
+* [ProGuide: Commandlines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -41,6 +43,8 @@
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
 * [ProGuide: ArcGIS Pro Styles](ProGuide-ArcGIS-Pro-Styles)
+* [ProGuide: Customize the Splash Screen](ProGuide-ArcGISPro-Config-Xml#how-to-customize-the-splash-screen)
+* [ProGuide: Apply DAML Customization](ProGuide-ArcGISPro-Config-Xml#how-to-apply-a-daml-customization)
 
 -------------------------
 
@@ -81,6 +85,11 @@
 
 * [ProConcepts: Geometry](ProConcepts-Geometry)
 * [ProSnippets: Geometry](ProSnippets-Geometry)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Relational Operations**
+
+* [ProGuide: RelationalOperations](ProGuide-Relational-Operations)
+* [ProGuide: Custom Relational Operations](ProGuide-Custom-Relational-Operations)
 
 --------------------------
 
@@ -136,5 +145,8 @@
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
+* [ArcGISPro Config XML Reference](ArcGIS-Pro-Config-XML-Reference)
+* [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
+* [ArcGIS Pro DAML ID Reference](ArcGIS Pro DAML ID Reference)
 * [FAQ](FAQ)
 

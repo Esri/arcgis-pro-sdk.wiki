@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          07/15/2015
-ArcGIS Pro:    1.1 
+Date:          02/22/2016
+ArcGIS Pro:    1.2 
 Visual Studio: 2013, 2015
 ```
 
@@ -52,7 +52,7 @@ Define the condition in the DAML. Remember that conditions live outside the modu
 /// <param name="stateID"></param>
 public static void ToggleState(string stateID) 
 {
-   if (FrameworkApplication.State.Contains(stateID)) 
+   if (FrameworkApplication.State.Contain(stateID)) 
    {
       FrameworkApplication.State.Deactivate(stateID);
    } 
@@ -83,46 +83,3 @@ In this instance, the condition is linked to a button on the ribbon.
 In this example, modifying the state value is achieved through an additional button whose OnClick event calls the ToggleState method with the _example_state_ parameter.
 
 <br/>
-
-**Complex conditions**
-
-The condition syntax allows a complex structure of conditions, which is described [here](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12208.html).
-So it is also possible to define something like that:
-```xml
-    <insertCondition id="example_state_condition" caption="Example state">
-      <state id="state1" />      
-      <and>
-        <state id="state2" />
-        <state id="state3"/>
-      </and>
-      <not>
-        <state id="state4"/>
-      </not>
-    </insertCondition>
-```
-The condition is true, if any of the elements in <insertCondition> is true. That means, the condition declaration above is exactly the same like this:
-```xml
-    <insertCondition id="example_state_condition" caption="Example state">
-      <or>
-        <state id="state1"/>
-        <and>
-          <state id="state2"/>
-          <state id="state3"/>
-        </and>
-        <not>
-          <state id="state4"/>
-        </not>
-      </or>
-    </insertCondition>
-```
-| state1 | state2 | stat3 | state4 | example_state_condition |
-|---|---|---|---|---|
-| false | false | false | true | false |
-| false | true | false | true | false |
-| false | false | true | true | false |
-| false | false | false | false | true (because of state4) | 
-| true | false | false | false | true (because of state1 and state4) |
-| false | true | false | false | true (because of state4) |
-| false | false | true | false | true (because of state4) |
-| false | true | true | true | true (because of both state2 and state3) |
-| true | true | true | false | true (because of all states) |

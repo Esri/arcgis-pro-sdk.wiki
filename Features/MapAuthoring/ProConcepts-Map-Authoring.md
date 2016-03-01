@@ -10,8 +10,8 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/05/2015
-ArcGIS Pro:    1.1
+Date:          02/22/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,7 +29,7 @@ Visual Studio: 2013, 2015
  * [Working with mosaic layers] (#working-with-mosaic-layers)
  * [Working with image service layers] (#working-with-image-service-layers)
  * [Colorizers] (#colorizers)
- * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
+ * [Querying features or rows using IDisplayTable](#query-features-or-rows-using-idisplaytable)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
  * [Creating and editing symbols](#creating-and-editing-symbols)

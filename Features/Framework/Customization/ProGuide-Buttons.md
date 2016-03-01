@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          07/15/2015
-ArcGIS Pro:    1.1
+Date:          02/22/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 
@@ -12,20 +12,20 @@ This ProGuide explains the step by step process on how to declare a button. Howe
 
 #####In this topic
 
-[How to declare a button](#how-to-declare-a-button)<br>
-[Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)<br>
-[Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br>
-[Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br>
-[Add a key tip to a button](#add-a-key-tip-to-a-button)<br>
-[Preload a button](#preload-a-button)<br>
-[Use a static module method as a button class definition](#use-a-static-module-method-as-a-button-class-definition)<br>
-[Change a button caption](#change-a-button-caption)<br>
-[Change a button condition](#change-a-button-condition)<br>
-[Remove a button](#remove-a-button)<br>
-[Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)<br>
-[Access a button at runtime](#access-a-button-at-runtime)<br>
-[Execute a button at runtime](#execute-a-button-at-runtime)<br>
-[Create a checked button](#create-a-checked-button)<br>
+[How to declare a button](#how-to-declare-a-button)<br/>
+[Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)<br/>
+[Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br/>
+[Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br/>
+[Add a key tip to a button](#add-a-key-tip-to-a-button)<br/>
+[Preload a button](#preload-a-button)<br/>
+[Delegate Commands](#delegate-commands)<br/>
+[Change a button caption](#change-a-button-caption)<br/>
+[Change a button condition](#change-a-button-condition)<br/>
+[Remove a button](#remove-a-button)<br/>
+[Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)<br/>
+[Access a button at runtime](#access-a-button-at-runtime)<br/>
+[Execute a button at runtime](#execute-a-button-at-runtime)<br/>
+[Create a checked button](#create-a-checked-button)<br/>
 
 ***
 
@@ -109,15 +109,60 @@ Use the **keyTip** attribute to add a key tip to your custom button (if required
 ###Preload a button
 The **loadOnClick** attribute determines when the button should be created by the framework. By default, controls appear enabled, but are not actually instantiated until they are clicked. This JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. The default value of the **loadOnClick** attribute is true. Change this attribute to false to preload the button.
 
-###Use a static module method as a button class definition
-By default, the **className** attribute links to a complete button plug-in class (that inherits from the base button class). However, there is another pattern that can be used for simplifying the creation of buttons in the ribbon. This uses the concept of DelegateCommands that the module class supports. Instead of linking to the button plug-in class, you can instead declare that your button is just a function inside your module. This is achieved by referencing a static method on the module.  
+###Delegate Commands
+Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class. 
+
+In the sample below we are implementing a DelegateCommand using a static method (on the Module1 class) named `OnCustomButtonClick`. In the DAML, the button element's className attribute holds the id of the Module plus the name of the static method to call separated by a colon ':'.
+
 ```xml
-<button id="MyCustomButton" caption="MyCustomButton " className="MyModule:OnMyCustomButtonClick" smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png" condition="esri_mapping_mapPane">
-   <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+<insertModule id="MyAddIn_Module" className="Module1" autoLoad="false" caption="Module1">
+   <tabs>...</tabs>
+   <groups>...</groups>
+   <controls>
+      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
+    <tooltip>Tooltip text</tooltip>
 </button>
+   </controls>
+</insertModule> 
+
 ```
 
-DelegateCommands also support OnUpdate via a naming convention. If your function is called OnMyCustomButtonClick, you can add CanOnMyCustomButtonClick for your update logic. Note that these kinds of command response methods should normally be private or internal.  
+In Module1.cs, our static method `OnCustomButtonClick` implements the OnClick handler: 
+
+```c#
+internal class Module1 : Module {
+   //Delegate command OnClick handler
+   internal static void OnCustomButtonClick() {
+        System.Diagnostics.Debug.WriteLine("Button clicked");
+   }
+ 
+
+```
+
+Note that DelegateCommand “response” methods should normally be private or internal.
+
+DelegateCommands can additionally support OnUpdate functionality via a static property that returns **bool**. The property must have the same name as the DelegateCommand OnClick method with the prefix **_Can_**. 
+
+In this example, the OnClick method is called OnCustomButtonClick so the property must be called **_Can_**OnCustomButtonClick. 
+
+```c#
+internal class Module1 : Module {
+   private static bool _isEnabled = true;
+
+   //Delegate command OnClick handler
+   internal static void OnCustomButtonClick() {
+        System.Diagnostics.Debug.WriteLine("Button clicked");
+   }
+
+   //Delegate command OnUpdate implementation
+   internal static bool CanOnCustomButtonClick {
+      get {
+          //Module1 code must keep '_isEnabled' current
+          return _isEnabled;
+      }
+   }
+
+```
 
 Note that this DelegateCommand pattern is only suitable for buttons that appear on the ribbon.
 

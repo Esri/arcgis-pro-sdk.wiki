@@ -4,14 +4,14 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/13/2015
-ArcGIS Pro:    ArcGIS Pro 1.1
+Date:          3/1/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Construct a SpatialReference - with a Well Known ID
+##Construct a SpatialReference - from a Well Known ID
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -46,6 +46,107 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 SpatialReference wgs84 = SpatialReferences.WGS84;
 bool isProjected = wgs84.IsProjected;     // false
 bool isGeographic = wgs84.IsGeographic;   // true
+
+```
+  
+##Construct a SpatialReference with a vertical coordinate system - from Well Known IDs
+```cs
+// see a list of vertical coordinate systems at http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Vertical_coordinate_systems/02r3000000rn000000/
+
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // use the builder constructor
+  // 4326 = GCS_WGS_1984
+  // 115700 = vertical WGS_1984
+  SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 115700);
+  SpatialReference sr = sb.ToSpatialReference();
+
+  // or use the convenience method
+  SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, 115700);
+});
+
+// test creation with wkid, vwkid
+
+```
+  
+##Construct a SpatialReference with a verical coordinate system - from a string
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // custom VCS - use vertical shift of -1.23 instead of 0
+  string custom_vWkt = @"VERTCS[""SHD_height"",VDATUM[""Singapore_Height_Datum""],PARAMETER[""Vertical_Shift"",-1.23],PARAMETER[""Direction"",-1.0],UNIT[""Meter"",1.0]]";
+
+  SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, custom_vWkt);
+  SpatialReference sr = sb.ToSpatialReference();
+
+  int wkid = sr.Wkid;             // wkid = 4326
+  int vert_wkid = sr.VcsWkid;     // vert_wkid = 0
+  string vert_wkt = sr.VcsWkt;    // vert_wkt = custom_vWkt
+
+  // or use the convenience method
+  SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, custom_vWkt);
+});
+
+```
+  
+##SpatialReference Properties
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // use the builder constructor
+  SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857);
+
+  // spatialReferenceBuilder properties
+  int wkid = srBuilder.Wkid;
+  string wkt = srBuilder.Wkt;
+  string name = srBuilder.Name;
+
+  double xyScale = srBuilder.XYScale;
+  double xyTolerance = srBuilder.XYTolerance;
+  double xyResolution = srBuilder.XYResolution;
+  Unit unit = srBuilder.Unit;
+
+  double zScale = srBuilder.ZScale;
+  double zTolerance = srBuilder.ZTolerance;
+  Unit zUnit = srBuilder.ZUnit;
+
+  double mScale = srBuilder.MScale;
+  double mTolerance = srBuilder.MTolerance;
+
+  double falseX = srBuilder.FalseX;
+  double falseY = srBuilder.FalseY;
+  double falseZ = srBuilder.FalseZ;
+  double falseM = srBuilder.FalseM;
+
+  // get the spatial reference
+  SpatialReference sr3857 = srBuilder.ToSpatialReference();
+
+  // spatial reference properties
+  wkid = sr3857.Wkid;
+  wkt = sr3857.Wkt;
+  name = sr3857.Name;
+
+  xyScale = sr3857.XYScale;
+  xyTolerance = sr3857.XYTolerance;
+  xyResolution = sr3857.XYResolution;
+  unit = sr3857.Unit;
+
+  zScale = sr3857.ZScale;
+  zTolerance = sr3857.ZTolerance;
+  zUnit = sr3857.ZUnit;
+
+  mScale = sr3857.MScale;
+  mTolerance = sr3857.MTolerance;
+
+  falseX = sr3857.FalseX;
+  falseY = sr3857.FalseY;
+  falseZ = sr3857.FalseZ;
+  falseM = sr3857.FalseM;
+});
+
 ```
   
 ##Construct a MapPoint
@@ -371,6 +472,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
+##Construct an Envelope - from a JSON string
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  string jsonString = "{ \"xmin\" : 1, \"ymin\" : 2,\"xmax\":3,\"ymax\":4,\"spatialReference\":{\"wkid\":4326}}";
+
+  Envelope envFromJson = EnvelopeBuilder.FromJson(jsonString);
+});
+
+```
+  
 ##Union two Envelopes
 ```cs
 // methods need to run on the MCT
@@ -391,6 +504,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   Envelope envelope = EnvelopeBuilder.CreateEnvelope(100.0, 100.0, 500.0, 500.0);
 
+  // shrink the envelope by 50%
   Envelope result = envelope.Expand(0.5, 0.5, true);
 });
 
@@ -572,7 +686,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Circular Arc
+##Construct a Circular Arc - using an interior point
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -589,6 +703,77 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // or use the convenience method
   EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt.ToMapPoint(), toPt.ToMapPoint(), interiorPt);
+});
+```
+  
+##Construct a Circular Arc - using a chord length and bearing
+```cs
+//  methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // Construct a circular arc counterclockwise from (2, 1) to (1, 2) such that the embedded 
+  // circle has center point at (1, 1) and radius = 1
+
+  MapPoint fromPt = MapPointBuilder.CreateMapPoint(2, 1, SpatialReferences.WGS84);
+  double chordLength = Math.Sqrt(2);
+  double chordBearing = 3 * Math.PI / 4;
+  double radius = 1;
+  esriArcOrientation orientation = esriArcOrientation.esriArcCounterClockwise;
+  MinorOrMajor minorOrMajor = MinorOrMajor.Minor;
+
+  // use the builder constructor
+  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, chordLength, chordBearing, radius, orientation, minorOrMajor);
+  EllipticArcSegment circularArc = cab.ToSegment();
+
+  // or use the convenience method
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt, chordLength, chordBearing, radius, orientation, minorOrMajor);
+});
+```
+  
+##Construct a Circular Arc - using a center point and angle
+```cs
+//  methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+
+  // Construct a circular arc with center point at (0, 0), from angle = 0, 
+  // central angle = pi/2, radius = 1
+
+  SpatialReference sr4326 = SpatialReferences.WGS84;
+
+  Coordinate2D centerPt = new Coordinate2D(0, 0);
+  double fromAngle = 0;
+  double centralAngle = Math.PI / 2;
+  double radius = 1;
+
+  // use the builder constructor
+  EllipticArcBuilder cab = new EllipticArcBuilder(fromAngle, centralAngle, centerPt, radius, sr4326);
+  EllipticArcSegment circularArc = cab.ToSegment();
+
+  // or use the convenience method
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromAngle, centralAngle, centerPt, radius, sr4326);
+});
+```
+  
+##Construct a Circular Arc - using a center point and orientation
+```cs
+//  methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+
+  // Construct a circular arc from (2, 1) to (1, 2) 
+  // with center point at (1, 1) and orientation counterclockwise.
+
+  Coordinate fromPt = new Coordinate(2, 1);
+  Coordinate toPt = new Coordinate(1, 2);
+  Coordinate2D centerPtCoord = new Coordinate2D(1, 1);
+
+  // use the builder constructor
+  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt.ToMapPoint(), toPt.ToMapPoint(), centerPtCoord, esriArcOrientation.esriArcCounterClockwise);
+  EllipticArcSegment circularArc = cab.ToSegment();
+
+  // or use the convenience method
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt.ToMapPoint(), toPt.ToMapPoint(), centerPtCoord, esriArcOrientation.esriArcCounterClockwise);
 });
 ```
   
@@ -665,7 +850,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 
 ```
-
+  
 ##Get the individual parts of a multipart feature
 ```cs
 /// <summary>
@@ -756,6 +941,7 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
   List<Polygon> internalRings = new List<Polygon>();
 
   // explode the parts of the polygon into a list of individual geometries
+  // see the "Get the individual parts of a multipart feature" snippet for MultipartToSinglePart method defintion
   var parts = MultipartToSinglePart(inputPolygon);
 
   // get an enumeration of clockwise geometries (area > 0) ordered by the area
@@ -791,6 +977,64 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
 
   // return the final geometry of the outer rings
   return outerRings.ToGeometry();
+}
+
+```
+  
+##Determine if a polygon ring is an outer ring or an inner ring
+```cs
+/// <summary>
+/// Based on the shoelace formula (or aka Gauss's area formula) https://en.wikipedia.org/wiki/Shoelace_formula
+/// It computes the area of a polygon by determining the area of ordered coordinate pairs.
+/// This method is more efficient than using the Polygon.Area methodology.
+/// </summary>
+/// <param name="PolyToCheck">The geometry to investigate.</param>
+private void FindOrientationSimple(Polygon PolyToCheck)
+{
+  foreach (var part in PolyToCheck.Parts)
+  {
+    // construct a list of ordered coordinate pairs
+    List<Coordinate2D> ringCoordinates = new List<Coordinate2D>(PolyToCheck.PointCount);
+
+    foreach (var segment in part)
+    {
+      ringCoordinates.Add(segment.StartCoordinate);
+      ringCoordinates.Add(segment.EndCoordinate);
+    }
+
+    // this is not the true area of the part
+    // a negative number indicates an outer ring and a positive number represents an inner ring
+    // (this is the opposite from the ArcGIS.Core.Geometry understanding)
+    double signedArea = 0;
+
+    // for all coordinates pairs compute the area
+    // the last coordinate needs to reach back to the starting coordinate to complete
+    for (int cIndex = 0; cIndex < ringCoordinates.Count - 1; cIndex++)
+    {
+      double x1 = ringCoordinates[cIndex].X;
+      double y1 = ringCoordinates[cIndex].Y;
+
+      double x2, y2;
+
+      if (cIndex == ringCoordinates.Count - 2)
+      {
+        x2 = ringCoordinates[0].X;
+        y2 = ringCoordinates[0].Y;
+      }
+      else
+      {
+        x2 = ringCoordinates[cIndex + 1].X;
+        y2 = ringCoordinates[cIndex + 1].Y;
+      }
+
+      signedArea += ((x1 * y2) - (x2 * y1));
+    }
+
+    // if signedArea is a negative number => indicates an outer ring 
+    // if signedArea is a positive number => indicates an inner ring
+    // (this is the opposite from the ArcGIS.Core.Geometry understanding)
+
+  }
 }
 
 ```
@@ -842,6 +1086,149 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
     // error - handle appropriately
   }
+});
+
+```
+  
+##Import and Export Geometries to Well Known Text
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // create a point with z, m
+  MapPoint point = MapPointBuilder.CreateMapPoint(100, 200, 300, 400, SpatialReferences.WebMercator);
+
+  // set the flags
+  WKTExportFlags exportFlags = WKTExportFlags.wktExportDefaults;
+  WKTImportFlags importFlags = WKTImportFlags.wktImportDefaults;
+
+  // export and import
+  string wktString = GeometryEngine.ExportToWKT(exportFlags, point);
+  MapPoint importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+
+  double x = importPoint.X;       // x = 100
+  double y = importPoint.Y;       // y = 200
+  bool hasZ = importPoint.HasZ;   // hasZ = true
+  double z = importPoint.Z;       // z = 300
+  bool hasM = importPoint.HasM;   // hasM = true
+  double m = importPoint.M;       // m = 400
+
+  // export without z
+  WKTExportFlags exportFlagsNoZ = WKTExportFlags.wktExportStripZs;
+  wktString = GeometryEngine.ExportToWKT(exportFlags, point);
+  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = false
+  z = importPoint.Z;        // z = Nan
+  hasM = importPoint.HasM;  // hasM = true
+  m = importPoint.M;        // m = 400
+
+  // export without m
+  WKTExportFlags exportFlagsNoM = WKTExportFlags.wktExportStripMs;
+  wktString = GeometryEngine.ExportToWKT(exportFlags, point);
+  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = true
+  z = importPoint.Z;        // z = 300
+  hasM = importPoint.HasM;  // hasM = false
+  m = importPoint.M;        // m = Nan
+
+  // export without z, m
+  wktString = GeometryEngine.ExportToWKT(exportFlagsNoZ | exportFlagsNoM, point);
+  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = false
+  z = importPoint.Z;        // z = Nan
+  hasM = importPoint.HasM;  // hasM = false
+  m = importPoint.M;        // m = Nan
+
+});
+
+```
+  
+##Import and Export Geometries to Well Known Binary
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // create a polyline
+  List<Coordinate2D> coords = new List<Coordinate2D> 
+  {
+    new Coordinate2D(0, 0), 
+    new Coordinate2D(0, 1),
+    new Coordinate2D(1, 1),
+    new Coordinate2D(1, 0)
+  };
+
+  Polyline polyline = PolylineBuilder.CreatePolyline(coords, SpatialReferences.WGS84);
+
+  WKBExportFlags exportFlags = WKBExportFlags.wkbExportDefaults;
+  WKBImportFlags importFlags = WKBImportFlags.wkbImportDefaults;
+
+  // export and import
+  byte[] buffer = GeometryEngine.ExportToWKB(exportFlags, polyline);
+  Geometry geometry = GeometryEngine.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84);
+  Polyline importPolyline = geometry as Polyline;
+
+
+  // alternatively, determine the size for the buffer
+  int bufferSize = GeometryEngine.GetWKBSize(exportFlags, polyline);
+  buffer = new byte[bufferSize];
+  // export
+  bufferSize = GeometryEngine.ExportToWKB(exportFlags, polyline, ref buffer);
+  // import
+  importPolyline = GeometryEngine.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84) as Polyline;
+
+});
+
+
+```
+  
+##Import and Export Geometries to EsriShape
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // create an envelope
+  List<Coordinate> coordsZM = new List<Coordinate> 
+  {
+    new Coordinate(1001, 1002, 1003, 1004), 
+    new Coordinate(2001, 2002, Double.NaN, 2004),
+    new Coordinate(3001, -3002, 3003, 3004),
+    new Coordinate(1001, -4002, 4003, 4004)
+  };
+
+  Envelope envelope = EnvelopeBuilder.CreateEnvelope(coordsZM[0], coordsZM[2], SpatialReferences.WGS84);
+
+
+  // export and import
+  EsriShapeExportFlags exportFlags = EsriShapeExportFlags.esriShapeExportDefaults;
+  EsriShapeImportFlags importFlags = EsriShapeImportFlags.esriShapeImportDefaults;
+  byte[] buffer = GeometryEngine.ExportToEsriShape(exportFlags, envelope);
+  Polygon importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
+  Envelope importedEnvelope = importedPolygon.Extent;
+
+  // export without z,m
+  buffer = GeometryEngine.ExportToEsriShape(EsriShapeExportFlags.esriShapeExportStripZs | EsriShapeExportFlags.esriShapeExportStripMs, envelope);
+  importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, SpatialReferences.WGS84) as Polygon;
+  importedEnvelope = importedPolygon.Extent;
+
+  bool hasZ = importedEnvelope.HasZ;      // hasZ = false
+  bool hasM = importedEnvelope.HasM;      // hasM = false
+
+  // export with shapeSize
+  int bufferSize = GeometryEngine.GetEsriShapeSize(exportFlags, envelope);
+  buffer = new byte[bufferSize];
+
+  bufferSize = GeometryEngine.ExportToEsriShape(exportFlags, envelope, ref buffer);
+  importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
+  importedEnvelope = importedPolygon.Extent;
 });
 
 ```
@@ -927,6 +1314,54 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polygon bufferResult = ptsBuffer as Polygon;      // bufferResult will have 4 parts
 });
 
+```
+  
+##Buffer many different Geometry Types
+```cs
+
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  List<Coordinate2D> coords = new List<Coordinate2D>()
+  {
+    new Coordinate2D(1, 2), new Coordinate2D(3, 4), new Coordinate2D(4, 2),
+    new Coordinate2D(5, 6), new Coordinate2D(7, 8), new Coordinate2D(8, 4),
+    new Coordinate2D(9, 10), new Coordinate2D(11, 12), new Coordinate2D(12, 8),
+    new Coordinate2D(10, 8), new Coordinate2D(12, 12), new Coordinate2D(14, 10)
+  };
+
+  List<Geometry> manyGeometries = new List<Geometry>
+  {
+    MapPointBuilder.CreateMapPoint(coords[9]),
+    PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[0], coords[1], coords[2]}, SpatialReferences.WGS84),
+    PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[3], coords[4], coords[5]}),
+    PolygonBuilder.CreatePolygon(new List<Coordinate2D>(){coords[6], coords[7], coords[8]})
+  };
+
+  Geometry manyGeomBuffer = GeometryEngine.Buffer(manyGeometries, 0.25);
+});
+
+```
+  
+##Find a Polygon centroid
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // simple polygon
+  List<Coordinate2D> list2D = new List<Coordinate2D>();
+  list2D.Add(new Coordinate2D(0, 0));
+  list2D.Add(new Coordinate2D(0, 2));
+  list2D.Add(new Coordinate2D(2, 2));
+  list2D.Add(new Coordinate2D(2, 0));
+
+  Polygon polygon = PolygonBuilder.CreatePolygon(list2D, SpatialReferences.WGS84);
+
+  // verify it is simple
+  bool isSimple = GeometryEngine.IsSimpleAsFeature(polygon);
+  // find the centroid
+  MapPoint centroid = GeometryEngine.Centroid(polygon);
+});
 ```
   
 ##Clip a Polyline
@@ -1116,6 +1551,97 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
+##Determine relationship between two geometries
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // set up some geometries
+
+  // points
+  MapPoint point0 = MapPointBuilder.CreateMapPoint(0, 0, SpatialReferences.WGS84);
+  MapPoint point1 = MapPointBuilder.CreateMapPoint(1, 1, SpatialReferences.WGS84);
+  MapPoint point2 = MapPointBuilder.CreateMapPoint(-5, 5, SpatialReferences.WGS84);
+
+  // multipoint
+  List<MapPoint> points = new List<MapPoint>() { point0, point1, point2 };
+  Multipoint multipoint = MultipointBuilder.CreateMultipoint(points, SpatialReferences.WGS84);
+
+  // polygon 
+  List<Coordinate2D> polygonCoords = new List<Coordinate2D>()
+  {
+    new Coordinate2D(-10, 0),
+    new Coordinate2D(0, 10),
+    new Coordinate2D(10, 0),
+    new Coordinate2D(-10, 0)
+  };
+  Polygon polygon = PolygonBuilder.CreatePolygon(polygonCoords, SpatialReferences.WGS84);
+
+  // polylines
+  Polyline polyline1 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(-9.1, 0.1), new Coordinate(0, 9)), SpatialReferences.WGS84);
+  Polyline polyline2 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(-5, 5), new Coordinate(0, 5)), SpatialReferences.WGS84);
+  Polyline polyline3 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(2.09, -2.04), new Coordinate(5, 10)), SpatialReferences.WGS84);
+  Polyline polyline4 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(10, -5), new Coordinate(10, 5)), SpatialReferences.WGS84);
+
+  List<Segment> segments = new List<Segment>()
+  {
+    LineBuilder.CreateLineSegment(new Coordinate(5.05, -2.87), new Coordinate(6.35, 1.57)),
+    LineBuilder.CreateLineSegment(new Coordinate(6.35, 1.57), new Coordinate(4.13, 2.59)),
+    LineBuilder.CreateLineSegment(new Coordinate(4.13, 2.59), new Coordinate(5, 5))
+  };
+  Polyline polyline5 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
+
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(5, 5), new Coordinate(10, 10)));
+
+  Polyline polyline6 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
+  Polyline polyline7 = PolylineBuilder.CreatePolyline(polyline5);
+  Polyline polyline8 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(5, 5), new Coordinate(10, 10)), SpatialReferences.WGS84);
+
+  segments.Clear();
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(0.6, 3.5), new Coordinate(0.7, 7)));
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(0.7, 7), new Coordinate(3, 9)));
+
+  Polyline polyline9 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
+
+  // now do the Related tests
+
+  // Interior/Interior Intersects
+  string scl = "T********";
+  bool related = GeometryEngine.Relate(polygon, polyline1, scl);     // related = true
+  related = GeometryEngine.Relate(point0, point1, scl);              // related = false
+  related = GeometryEngine.Relate(point0, multipoint, scl);          // related = true
+  related = GeometryEngine.Relate(multipoint, polygon, scl);         // related = true
+  related = GeometryEngine.Relate(multipoint, polyline1, scl);       // related = false
+  related = GeometryEngine.Relate(polyline2, point2, scl);           // related = false
+  related = GeometryEngine.Relate(point1, polygon, scl);             // related = true
+
+  // Interior/Boundary Intersects
+  scl = "*T*******";
+  related = GeometryEngine.Relate(polygon, polyline2, scl);          // related = true
+  related = GeometryEngine.Relate(polygon, polyline3, scl);          // related = false
+  related = GeometryEngine.Relate(point1, polygon, scl);             // related = false
+
+  // Boundary/Boundary Interior intersects
+  scl = "***T*****";
+  related = GeometryEngine.Relate(polygon, polyline4, scl);          // related = true
+
+  // Overlaps Dim1
+  scl = "1*T***T**";
+  related = GeometryEngine.Relate(polygon, polyline5, scl);          // related = true
+
+  // Crosses Area/Line (LineB crosses PolygonA)
+  scl = "1020F1102";
+  related = GeometryEngine.Relate(polygon, polyline6, scl);          // related = false
+  related = GeometryEngine.Relate(polygon, polyline9, scl);          // related = true
+
+  // Boundary/Boundary Touches
+  scl = "F***T****";
+  related = GeometryEngine.Relate(polygon, polyline7, scl);          // related = false
+  related = GeometryEngine.Relate(polygon, polyline8, scl);          // related = true
+});
+
+```
+  
 ##Rotate a MapPoint
 ```cs
 // methods need to run on the MCT
@@ -1207,6 +1733,62 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Geometry g = GeometryEngine.Union(poly1, poly2);
   Polygon polyResult = g as Polygon;
 });
+```
+  
+##Union many Polylines
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // union many polylines
+
+  List<Coordinate2D> coords = new List<Coordinate2D>()
+  {
+    new Coordinate2D(1, 2), new Coordinate2D(3, 4), new Coordinate2D(4, 2),
+    new Coordinate2D(5, 6), new Coordinate2D(7, 8), new Coordinate2D(8, 4),
+    new Coordinate2D(9, 10), new Coordinate2D(11, 12), new Coordinate2D(12, 8),
+    new Coordinate2D(10, 8), new Coordinate2D(12, 12), new Coordinate2D(14, 10)
+  };
+
+  // create Disjoint lines
+  List<Polyline> manyLines = new List<Polyline>
+  {
+    PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[0], coords[1], coords[2]}, SpatialReferences.WGS84),
+    PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[3], coords[4], coords[5]}),
+    PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[6], coords[7], coords[8]})
+  };
+
+  Polyline polyline = GeometryEngine.Union(manyLines) as Polyline;
+});
+
+```
+  
+##Union many Polygons
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // union many polygons
+
+  List<Coordinate> coordsZ = new List<Coordinate>()
+  {
+    new Coordinate(1, 2, 0), new Coordinate(3, 4, 1), new Coordinate(4, 2, 2),
+    new Coordinate(5, 6, 3), new Coordinate(7, 8, 4), new Coordinate(8, 4, 5),
+    new Coordinate(9, 10, 6), new Coordinate(11, 12, 7), new Coordinate(12, 8, 8),
+    new Coordinate(10, 8, 9), new Coordinate(12, 12, 10), new Coordinate(14, 10, 11)
+  };
+
+  // create polygons
+  List<Polygon> manyPolygonsZ = new List<Polygon>
+  {
+    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[0], coordsZ[1], coordsZ[2]}, SpatialReferences.WGS84),
+    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[3], coordsZ[4], coordsZ[5]}),
+    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[6], coordsZ[7], coordsZ[8]})
+  };
+
+  Polygon polygon = GeometryEngine.Union(manyPolygonsZ) as Polygon;
+});
+
 ```
   
 ##MapPoints, Polylines, Polygons within Polygon
@@ -1310,7 +1892,66 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Convert between degrees and radians
+##MapPoint - GeoCoordinateString Conversion
+```cs
+// methods need to be on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  SpatialReference sr = SpatialReferences.WGS84;
+  SpatialReference sr2 = SpatialReferences.WebMercator;
+
+  // create some points
+  MapPoint point0 = MapPointBuilder.CreateMapPoint(0, 0, sr);
+  MapPoint point1 = MapPointBuilder.CreateMapPoint(10, 20, sr);
+  MapPoint point2 = GeometryEngine.Project(point1, sr2) as MapPoint;
+  MapPoint pointEmpty = MapPointBuilder.CreateMapPoint(sr);
+  MapPoint pointwithNoSR = MapPointBuilder.CreateMapPoint(1, 1);
+  MapPoint pointZM = MapPointBuilder.CreateMapPoint(1, 2, 3, 4, sr);
+
+  // convert to MGRS
+  ToGeoCoordinateParameter mgrsParam = new ToGeoCoordinateParameter(GeoCoordinateType.MGRS);
+  string geoCoordString = point0.ToGeoCoordinateString(mgrsParam);        // 31NAA6602100000
+
+  // use the builder to create a new point from the string.  Coordinates are the same 
+  MapPoint outPoint = MapPointBuilder.FromGeoCoordinateString(geoCoordString, sr, GeoCoordinateType.MGRS);    // outPoint.x = 0; outPoint.Y = 0
+
+  geoCoordString = point1.ToGeoCoordinateString(mgrsParam);             // 32QPH0460911794
+  outPoint = MapPointBuilder.FromGeoCoordinateString(geoCoordString, sr, GeoCoordinateType.MGRS);       // outPoint.X = 10; outPoint.Y = 20
+
+  // z, m are not transformed
+  geoCoordString = pointZM.ToGeoCoordinateString(mgrsParam);
+  outPoint = MapPointBuilder.FromGeoCoordinateString(geoCoordString, sr, GeoCoordinateType.MGRS);     // outPoint.X = 1; outPoint.Y = 2; outPoint.Z = Nan; outPoint.M = Nan;
+
+  // set the number of digits to 2 and convert
+  mgrsParam.NumDigits = 2;
+  geoCoordString = point1.ToGeoCoordinateString(mgrsParam);             // 32QPH0512
+  outPoint = MapPointBuilder.FromGeoCoordinateString(geoCoordString, sr, GeoCoordinateType.MGRS);     // outPoint.X = 10; outPoint.Y = 20
+
+
+  // convert to UTM
+  ToGeoCoordinateParameter utmParam = new ToGeoCoordinateParameter(GeoCoordinateType.UTM);
+  geoCoordString = point0.ToGeoCoordinateString(utmParam);        // 31N 166021 0000000
+  geoCoordString = point1.ToGeoCoordinateString(utmParam);        // 32Q 604609 2211793
+
+  // convert to DMS
+  ToGeoCoordinateParameter dmsParam = new ToGeoCoordinateParameter(GeoCoordinateType.DMS);
+  geoCoordString = point0.ToGeoCoordinateString(dmsParam);        // 00 00 00.00N 000 00 00.00E
+  geoCoordString = point1.ToGeoCoordinateString(dmsParam);        // 20 00 00.00N 010 00 00.00E
+
+  // convert to DDM
+  ToGeoCoordinateParameter ddmParam = new ToGeoCoordinateParameter(GeoCoordinateType.DDM);
+  geoCoordString = point0.ToGeoCoordinateString(ddmParam);        // 00 00.0000N 000 00.0000E
+  geoCoordString = point1.ToGeoCoordinateString(ddmParam);        // 20 00.0000N 010 00.0000E
+
+  // convert to DD
+  ToGeoCoordinateParameter ddParam = new ToGeoCoordinateParameter(GeoCoordinateType.DD);
+  geoCoordString = point0.ToGeoCoordinateString(ddParam);       // 00.000000N 000.000000E
+  geoCoordString = point1.ToGeoCoordinateString(ddParam);       // 20.000000N 010.000000E
+});
+
+```
+  
+##AngularUnit - Convert between degrees and radians
 ```cs
 // convert 45 degrees to radians
 double radians = AngularUnit.Degrees.ConvertToRadians(45);
@@ -1320,7 +1961,52 @@ double degrees = AngularUnit.Degrees.ConvertFromRadians(Math.PI);
 
 ```
   
-##Convert between feet and meters
+##AngularUnit - Create an AngularUnit with a factory code
+```cs
+try
+{
+  // create a Grad unit
+  var grad = AngularUnit.CreateAngularUnit(9105);
+  string unitName = grad.Name;                        // Grad
+  double conversionFactor = grad.ConversionFactor;    // 0.015708
+  double radiansPerUnit = grad.RadiansPerUnit;
+  int factoryCode = grad.FactoryCode;                 // 9105
+
+  // convert 10 grads to degrees
+  double val = grad.ConvertTo(10, AngularUnit.Degrees);
+
+  // convert 10 radians to grads
+  val = grad.ConvertFromRadians(10);
+}
+catch (ArgumentException ex)
+{
+  // ArgumentException will be thrown by CreateAngularUnit in the following scenarios
+  // - if the factory code used is a non-angular factory code  (i.e. it corresponds to square meters which is an area unit code)
+  // - if the factory code used is invalid (i.e. it is negative or doesn't correspond to any factory code)
+}
+
+```
+  
+##AngularUnit - Create a Custom AngularUnit
+```cs
+// custom unit - 3 radians per unit
+var myAngularUnit = AngularUnit.CreateAngularUnit("myCustomAngularUnit", 3);
+string Name = myAngularUnit.Name;               // myCustomAngularUnit
+double Factor = myAngularUnit.ConversionFactor;   // 3
+int Code = myAngularUnit.FactoryCode;             // 0 because it is a custom angular unit
+double radiansUnit = myAngularUnit.RadiansPerUnit; // 3
+
+// convert 10 degrees to my unit
+double converted = AngularUnit.Degrees.ConvertTo(10, myAngularUnit);
+// convert it back to degrees
+converted = myAngularUnit.ConvertTo(converted, AngularUnit.Degrees);
+
+// convert 1 radian into my angular units
+converted = myAngularUnit.ConvertFromRadians(1);
+
+```
+  
+##LinearUnit - Convert between feet and meters
 ```cs
 // convert 10 feet to meters
 double metres = LinearUnit.Feet.ConvertToMeters(10);
@@ -1329,7 +2015,80 @@ double metres = LinearUnit.Feet.ConvertToMeters(10);
 double feet = LinearUnit.Feet.ConvertFromMeters(20.0);
 ```
   
-##Convert between square feet and square meters
+##LinearUnit - Convert between centimeters and millimeters
+```cs
+// convert 11 centimeters to millimeters
+double mm = LinearUnit.Centimeters.ConvertTo(11, LinearUnit.Millimeters);
+
+// convert the result back to centimeters
+double cm = LinearUnit.Millimeters.ConvertTo(mm, LinearUnit.Centimeters);
+
+// convert the millimeter result back to meters
+double meters = LinearUnit.Millimeters.ConvertToMeters(mm);
+
+```
+  
+##LinearUnit - Create a LinearUnit with a factory code
+```cs
+try
+{
+  // create a british 1936 foot
+  var britFoot = LinearUnit.CreateLinearUnit(9095);
+  string unitName = britFoot.Name;                        //  "Foot_British_1936"
+  double conversionFactor = britFoot.ConversionFactor;    // 0.3048007491
+  double metersPerUnit = britFoot.MetersPerUnit;
+  int factoryCode = britFoot.FactoryCode;                 // 9095
+
+  // convert 10 british 1936 feet to centimeters
+  double val = britFoot.ConvertTo(10, LinearUnit.Centimeters);
+
+  // convert 10 m to british 1936 feet
+  val = britFoot.ConvertFromMeters(10);
+}
+catch (ArgumentException ex)
+{
+  // ArgumentException will be thrown by CreateLinearUnit in the following scenarios
+  // - if the factory code used is a non-linear factory code  (i.e. it corresponds to square meters which is an area unit code)
+  // - if the factory code used is invalid (i.e. it is negative or doesn't correspond to any factory code)
+}
+
+```
+  
+##LinearUnit - Create a Custom LinearUnit
+```cs
+// create a custom linear unit - there are 0.33 meters per myLinearUnit
+var myLinearUnit = LinearUnit.CreateLinearUnit("myCustomLinearUnit", 0.33);
+string name = myLinearUnit.Name;                          // myCustomLinearUnit
+double convFactor = myLinearUnit.ConversionFactor;        // 0.33
+int code = myLinearUnit.FactoryCode;                      // 0 for custom units
+double metersUnit = myLinearUnit.MetersPerUnit;           // 0.33
+string toString = myLinearUnit.ToString();                // same as Name - myCustomLinearUnit
+
+// convert 10 centimeters to myLinearUnit 
+double convertedVal = LinearUnit.Centimeters.ConvertTo(10, myLinearUnit);
+
+```
+  
+##LinearUnit - Convert to AreaUnit
+```cs
+try
+{
+  // convert metres to area unit
+  AreaUnit areaUnit = LinearUnit.Meters.ConvertToAreaUnit();
+  double factor = areaUnit.ConversionFactor;             // 1.0
+  string areaName = areaUnit.Name;                        // Square_Meter
+  UnitType unitType = areaUnit.UnitType;                  // UnitType.Area
+
+  // convert back again
+  LinearUnit linearUnit = LinearUnit.CreateFromAreaUnit(areaUnit);
+}
+catch (ArgumentException ex)
+{
+}
+
+```
+  
+##AreaUnit - Convert between square feet and square meters
 ```cs
 // convert 700 square meters to square feet
 double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
@@ -1338,13 +2097,38 @@ double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
 double sqMeters = AreaUnit.SquareFeet.ConvertToSquareMeters(1000);
 ```
   
-##Convert between hectares and acres
+##AreaUnit - Convert between hectares and acres
 ```cs
 // convert 2 hectares to acres
 double acres = AreaUnit.Hectares.ConvertTo(2, AreaUnit.Acres);
 
+```
+  
+##AreaUnit - Convert between hectares and square miles
+```cs
 // convert 300 hectares to square miles
 double sqMiles = AreaUnit.Hectares.ConvertTo(300, AreaUnit.SquareMiles);
+```
+  
+##AreaUnit - Convert to LinearUnit
+```cs
+try
+{
+  // convert square meters to linear unit 
+  LinearUnit linearUnit = AreaUnit.SquareMeters.ConvertToLinearUnit();
+  double factor = linearUnit.ConversionFactor;             
+  string linearName = linearUnit.Name;                        
+  UnitType unitType = linearUnit.UnitType;                  
+
+  // convert back again
+  AreaUnit areaUnit = AreaUnit.CreateFromLinearUnit(linearUnit);
+  double SqMetersPerUnit = areaUnit.SquareMetersPerUnit;
+
+}
+catch (ArgumentException ex)
+{
+}
+
 ```
   
 

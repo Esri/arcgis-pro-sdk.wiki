@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          01\20\2015
-ArcGIS Pro:    1.1 
+Date:          02/22/2016
+ArcGIS Pro:    1.2 
 Visual Studio: 2013, 2015
 ```
 

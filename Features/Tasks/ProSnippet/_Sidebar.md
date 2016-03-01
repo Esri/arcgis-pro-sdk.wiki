@@ -2,9 +2,11 @@
 
 ### ProSnippets: Tasks
 
-* [Retrieve all the Tasks in a Project](ProSnippets-Tasks#retrieve-all-the-tasks-in-a-project)<br>
-* [Open a Task File (*.esriTasks)](ProSnippets-Tasks#open-a-task-file-esritasks-)<br>
-* [Open a Task Item](ProSnippets-Tasks#open-a-task-item)<br>
+* [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
+* [Open a Task File (*.esriTasks)](ProSnippets-Tasks#open-a-task-file-esritasks)<br>
+* [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
 * [Close a Task Item](ProSnippets-Tasks#close-a-task-item)<br>
 * [Export a Task Item](ProSnippets-Tasks#export-a-task-item)<br>
+* [Get Task Item information](ProSnippets-Tasks#get-task-item-information)<br>
+* [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
 

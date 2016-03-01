@@ -7,14 +7,14 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/15/2015
-ArcGIS Pro:    1.1
+Date:          02/22/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
 
- * [Editing in ArcGIS Pro](#editing-in-arcgis-pro)
+ * [Editing in ArcGIS Pro](#Editing-in-Pro)
  * [Editing controls](#editing-controls)
    * [Commands](#commands)
    * [Tools](#tools)
@@ -28,7 +28,7 @@ Visual Studio: 2013, 2015
      * [Error scenarios](#error-scenarios)
      * [Aborting edit operations](#aborting-edit-operations)
      * [Refreshing the map](#refreshing-the-map)
-     * [Exceptions](#exceptions)
+     * [Exceptions](#exception-to-the-rule)
    * [Edit Session](#edit-session)
  * [Working with attributes](#working-with-attributes)
    * [Updating subtypes](#updating-subtypes)
@@ -60,7 +60,7 @@ Tools allow you to interact with the display in some manner. Custom tools can be
 #### Sketch tools ####
 Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as creating new or editing existing features.
 
-You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
+You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
 
 #### Construction tools ####
 Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features in the template environment. Construction tools are sketch tools that also define the type of edit template geometry they are associated with.
@@ -72,13 +72,13 @@ Every add-in creates a module that you can add custom code to. In an editing con
 
 ## Editing environment ##
 ### Layer editability ###
-Edits can be attempted on all editable layers and stand-alone tables, determined by the CanEditData property on [BasicFeatureLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10463.html), [StandAloneTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11159.html), and [IDisplayTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10364.html). This property is a combination of the editability of the data source (read/write) and the IsEditable property of those classes, which represents the check box state on the List by Editing view of the table of contents.
+Edits can be attempted on all editable layers and stand-alone tables, determined by the CanEditData property on [BasicFeatureLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11147.html), [StandAloneTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11964.html), and [IDisplayTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11035.html). This property is a combination of the editability of the data source (read/write) and the IsEditable property of those classes, which represents the check box state on the List by Editing view of the table of contents.
 
 ### Save and discard ###
-Editing environment methods such as [SaveEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8456.html), [DiscardEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8449.html), [UndoEditAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8465.html), and [RedoEditAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8452.html) can be found on the [Project](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8440.html) class. 
+Editing environment methods such as [SaveEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8993.html), [DiscardEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8986.html), [UndoEditAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9003.html), and [RedoEditAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8989.html) can be found on the [Project](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8976.html) class. 
 
 ## Performing edits ##
-All edits are performed through the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8721.html) class and its members. The basic pattern to perform an edit is to instantiate the class, provide a name (which appears on the undo stack), call a member with the required parameters, and execute the operation.
+All edits are performed through the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9271.html) class and its members. The basic pattern to perform an edit is to instantiate the class, provide a name (which appears on the undo stack), call a member with the required parameters, and execute the operation.
 
 The following example creates a new feature using a referenced edit template and a geometry:
 
@@ -90,7 +90,7 @@ op.Create(myTemplate, myGeometry);
 op.Execute();
 ```
 
-The [Execute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8758.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8802.html) property is populated with an error description if known.
+The [Execute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9308.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9354.html) property is populated with an error description if known.
 
 Edit operations can contain many edits with a single execute. For example, you could create three features in the same operation (by calling Create three times), manipulate their attributes, and call Execute, which would result in one item on the undo stack. If one of those edits fails, however, you'll only see the ErrorMessage for the first one that fails.
 
@@ -102,7 +102,7 @@ There are two distinct patterns when performing edits with the edit operation:
 * Working with layers within maps—The preferred method for performing edits is to use the methods on the EditOperation class (e.g., Create, Delete, Modify, and so on).
 * Working directly with feature classes and tables in the [datastore](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore)—Using the Callback method and working with [RowCursors](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#search).
 
-The edits to be performed in the edit operation must be specified as an [Action&lt;T&gt;](https://msdn.microsoft.com/en-us/library/018hxwa8%28v=vs.110%29.aspx) (where T is [IEditContext](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8706.html)) to the [Callback](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8734.html) method on the EditOperation class. This method is commonly called when performing edits directly against the geodatabase, rather than map layers, when using row cursors. 
+The edits to be performed in the edit operation must be specified as an [Action&lt;T&gt;](https://msdn.microsoft.com/en-us/library/018hxwa8%28v=vs.110%29.aspx) (where T is [IEditContext](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8706.html)) to the [Callback](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9283.html) method on the EditOperation class. This method is commonly called when performing edits directly against the geodatabase, rather than map layers, when using row cursors. 
 
 It should be noted that the edit operation is not executed when the Callback is set up. This should be thought of as an act of telling EditOperation what needs to be executed when the edit operation is executed. When EditOperation.ExecuteAsync (or EditOperation.Execute) is called, the edit operation will perform the edits specified in the Action delegate when the edit operation is executed in transactional scope.
 
@@ -142,7 +142,7 @@ There are two types of edit operations that can be performed:
 * Short edit operations 
   These are the edit operations that are not added to the undo/redo stack and cannot be discarded once the operation is complete. Moreover, once the execution of a short edit operation is completed, the edit session is closed automatically. The edit operation boundary and edit session boundary are the same in the case of a short edit operation (which is the scope of the EditOperation Callback). Since non-versioned enterprise geodatabase datasets do not support undo/redo, these datasets should only be edited in a short edit operation. In future releases, support for editing file geodatabase or versioned enterprise geodatabase datasets in a short edit operation may be provided.
 
-The EditOperation class has an EditOperation.EditOperationType property, which is of enum type [EditOperationType](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8719.html) having possible values of both long and short. In the application, the editor works on layers and stand-alone tables in the project. These members inherently know their data source and version state. For most edits, the editor determines the type of transaction to use based on the data sources in the edit operation. If the EditOperation.EditOperationType is not set, there will be an attempt to infer the EditOperationType based on the type of dataset (file geodatabase or enterprise geodatabase) and the VersionRegistrationType (in the case of enterprise geodatabase datastores) passed into the Callback.
+The EditOperation class has an EditOperation.EditOperationType property, which is of enum type [EditOperationType](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9268.html) having possible values of both long and short. In the application, the editor works on layers and stand-alone tables in the project. These members inherently know their data source and version state. For most edits, the editor determines the type of transaction to use based on the data sources in the edit operation. If the EditOperation.EditOperationType is not set, there will be an attempt to infer the EditOperationType based on the type of dataset (file geodatabase or enterprise geodatabase) and the VersionRegistrationType (in the case of enterprise geodatabase datastores) passed into the Callback.
 
 The EditOperationType inference is based on the following rules:
 
@@ -264,14 +264,14 @@ For undoable edit sessions, the edit session stays active until either Project.C
 With short edit operations, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack. Even though you can call Project.Current.SaveEditsAsync or Project.Current.DiscardEditsAsync, they are effectively no-ops. Thus, calling undo or redo will also be no-ops because the edit session will be completed at the end of each non-undoable edit operation. This is technically a short transaction, but since the edit is committed immediately, the editor can start a new transaction, long or short, with the next edit.
 
 ## Working with attributes ##
-Attribute values for features can be accessed and updated with the [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8892.html) class. The basic pattern for using the Inspector class is to instantiate the class, load a feature or set of features from the same layer into the inspector, and use the members to read or write attributes. If the attributes have been updated in the inspector, the edit can be performed through the [EditOperation.Modify](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8769.html) method and executed as required.
+Attribute values for features can be accessed and updated with the [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9469.html) class. The basic pattern for using the Inspector class is to instantiate the class, load a feature or set of features from the same layer into the inspector, and use the members to read or write attributes. If the attributes have been updated in the inspector, the edit can be performed through the [EditOperation.Modify](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9317.html) method and executed as required.
 
 Finding features to read or update can be done in the following ways:
-* [Map.GetSelection](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10877.html)—Returns the selected features in a map. This method can also be used on a [layer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10467.html) or [stand-alone table](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11165.html).
-* [MapView.GetFeatures](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10954.html)—Returns features that intersect a supplied geometry.
-* Layers and tables can be searched with a [QueryFilter](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7013.html) providing more geometry options and attribute predicates.
+* [Map.GetSelection](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11622.html)—Returns the selected features in a map. This method can also be used on a [layer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11156.html) or [stand-alone table](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11975.html).
+* [MapView.GetFeatures](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11702.html)—Returns features that intersect a supplied geometry.
+* Layers and tables can be searched with a [QueryFilter](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7365.html) providing more geometry options and attribute predicates.
 
-Each of these methods returns either a dictionary of features (mapmembers and oids) or a rowcursor that can be iterated through and loaded into the [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8892.html) as required. If you are updating features, you should also check if the layer is editable, using [BasicFeatureLayer.CanEditData](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10463.html), before updating.
+Each of these methods returns either a dictionary of features (mapmembers and oids) or a rowcursor that can be iterated through and loaded into the [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9469.html) as required. If you are updating features, you should also check if the layer is editable, using [BasicFeatureLayer.CanEditData](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11152.html), before updating.
 
 The following example updates the geometry and an attribute value on a selected feature:
 
@@ -300,12 +300,12 @@ QueuedTask.Run(() =>
 });
 ```
 
-If you have a reference to a mapmember, you can also return an [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8892.html) object using the Inspect method on the member, supplying a single feature(oid).
+If you have a reference to a mapmember, you can also return an [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9469.html) object using the Inspect method on the member, supplying a single feature(oid).
 
-Attributes within the inspector can be referenced by either their index or field name as a string. Note that the shape field can be accessed directly with the [Shape](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8937.html) property.
+Attributes within the inspector can be referenced by either their index or field name as a string. Note that the shape field can be accessed directly with the [Shape](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9515.html) property.
 
 ### Updating subtypes ###
-Subtype fields should be updated with the [Inspector.ChangeSubtype](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8905.html) method with the propagation parameter set to true to ensure domain values on other fields are given default values to match the new subtype value. The subtype field can be referenced by name as a string, if known, or via the [SubtypeAttribute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8938.html) property on the inspector.
+Subtype fields should be updated with the [Inspector.ChangeSubtype](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) method with the propagation parameter set to true to ensure domain values on other fields are given default values to match the new subtype value. The subtype field can be referenced by name as a string, if known, or via the [SubtypeAttribute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9516.html) property on the inspector.
 
 ## Feature templates ##
 Feature templates are a central concept in the editing environment in ArcGIS Pro. Creating features using the editor relies on the use of feature templates.
@@ -400,10 +400,10 @@ QueuedTask.Run(() =>
 
 ## Events ##
 The editing assembly provides events to listen for changes to objects at row level and for the execution of an edit operation. The specific events in the ArcGIS.Desktop.Editing.Events namespace are as follows:
-* [RowCreatedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9004.html)—Raised when a row is created (Table.CreateRow()/FeatureClass.CreateRow())
-* [RowChangedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8988.html)—Raised when a row is modified (Row.Store()/Feature.Store())
-* [RowDeletedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9011.html)—Raised when a row is deleted (Row.Delete()/Feature.Delete())
-* [EditCompletedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8959.html)—Raised when EditOperation execution is complete
+* [RowCreatedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9609.html)—Raised when a row is created (Table.CreateRow()/FeatureClass.CreateRow())
+* [RowChangedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9593.html)—Raised when a row is modified (Row.Store()/Feature.Store())
+* [RowDeletedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9616.html)—Raised when a row is deleted (Row.Delete()/Feature.Delete())
+* [EditCompletedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9548.html)—Raised when EditOperation execution is complete
 
 The following example subscribes to all types of events and reads the eventargs:
 ```C#
@@ -525,4 +525,4 @@ featLayerDef.Snappable = true;
 myFeatureLayer.SetDefinition(featLayerDef);
 ```
 
-To use the snapping environment in your custom map or sketch tool, set the tool's [UseSnapping](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9207.html) property to true. The snapping environment can be changed at any time during the sketch as required.
+To use the snapping environment in your custom map or sketch tool, set the tool's [UseSnapping](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9821.html) property to true. The snapping environment can be changed at any time during the sketch as required.

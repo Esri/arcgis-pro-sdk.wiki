@@ -9,19 +9,21 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06\03\2015
-ArcGIS Pro:    1.1
+Date:          02/22/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- * [Immutable geometries](#immutable-geometries)
+ * [Immutable geometries](#building-the-immutable)
  * [Building geometries](#building-geometries)
-    * [Building a polygon from points] (#building-a-polygon-from-points)
-    * [Changing segments in a geometry](#changing-segments-in-a-geometry)
+    * [Building a polygon from points] (#build-a-polygon-from-points)
+    * [Changing segments in a geometry](#change-segments-in-a-geometry)
  * [GeometryEngine] (#geometryengine)
 	* [Performing spatial operations] (#performing-spatial-operations)
+        * [Performing relational operations](#performing-relational-operations)
+        * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
  * [Datum transformation] (#datum-transformation)
  * [Summary](#summary)
  
@@ -220,7 +222,7 @@ construct new geometries based on topological relationships between existing geo
 
 ### Performing spatial operations
 
-The `Polyline` and `Polygon` inherit from `Geometry.Multipart`, meaning they can be comprised of more than one part. In the first step, you created a polygon from an instance of a polygon builder.
+`Polyline` and `Polygon` inherit from `Geometry.Multipart`, meaning they can be comprised of more than one part. In the first step, you created a polygon from an instance of a polygon builder.
 
 You will now use the `GeometryEngine` class to create new geometries, which you'll assemble in a final geometry.
 First, you move your polygon by 15 points (or 15 meters based on the units of the spatial reference) in the y-direction.
@@ -262,6 +264,369 @@ The resulting polygon geometry and the orientation of the segments looks like th
 
 ![Final Polygon](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/GeometryResultsPartsLabel.png "Final Polygon")
 
+### Performing relational operations
+
+The predefined relational operations in GeometryEngine are Contains, Crosses, Disjoint, Equal, Intersects, Overlaps, Touches, and Within. At 1.2, GeometryEngine has a new method called Relate, which allows you to create custom relational operations. You can read more about the Relate method at [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). 
+
+To see how the relational operations work, first review the definitions of dimensionality, interiors, boundaries, and exteriors for the basic geometry types. 
+
+#### Dimensionality
+
+* All point and multipoint shapes are zero dimensional.
+* All polyline shapes are one dimensional.
+* All polygon shapes are two dimensional. 
+
+Note that the presence of z-coordinates or m-coordinates does not affect the dimensionality of the geometry.
+
+#### Interiors, boundaries, and exteriors
+
+Each type of geometry has an interior, a boundary, and an exterior, which are important in understanding relational operators. 
+
+* Point—A point represents a single location in space. The interior of a point is the point itself, the boundary is the empty set, and the exterior is all other points.
+
+* Multipoint—A multipoint is an ordered collection of points. The interior of a multipoint is the set of points in the collection, the boundary is the empty set, and the exterior is the set of points that are not in the collection.
+
+* Polyline—A polyline is an ordered collection of paths where each path is a collection of contiguous segments. A segment has a start and an end point.
+The boundary of a polyline is the set of start and end points of each path, the interior is the set of points in the polyline that are not in the boundary, and the exterior is the set of points that are not in the boundary or the interior. 
+For the polyline shown below, the set of points comprising the boundary is shown in red. The interior of the polyline is shown in black.
+
+
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C2.PNG)
+
+
+
+
+
+* Polygon—A polygon is defined by a collection of rings. Each ring is a collection of contiguous segments such that the start point and the end point are the same.
+
+The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images//Performing relational Operations/C7.jpg)
+
+
+Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
+
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C8.jpg)
+
+
+
+In the following images, the blue geometry is A, and the red geometry is B.
+
+#### Predefined relational operations
+
+The predefined relational operations in GeometryEngine are
+* Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C1.PNG)
+
+* Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture6.PNG)
+
+
+* Disjoint—Two geometries are disjoint if they don’t have any points in common.
+
+
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture7.PNG)
+
+
+* Equals—Two geometries are equal if they occupy the same space. 
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture8.PNG)
+
+
+
+* Intersects—Two geometries intersect if they share at least one point in common. 
+
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture9.PNG)
+
+
+
+
+* Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture10.PNG)
+
+
+* Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture11.PNG)
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture12.PNG)
+
+
+
+* Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture13.PNG)
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture14.PNG)
+
+
+### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
+
+At 1.2, GeometryEngine has a new method called Relate, which allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. Note that at this time, the GeometryEngine.Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
+
+All of the predefined relational operations can be defined (to include Contains, Crosses, Disjoint, Equals, Intersects, Overlaps, Touches, and Within) using the GeometryEngine.Relate method, but it offers much more. A review of the predefined relational operations can be found at [Performing relational operations](#performing-relational-operations).
+
+An explanation of DE-9IM, as well as examples, are given below. More information about DE-9IM can be found at https://en.wikipedia.org/wiki/DE-9IM or by downloading the OGC specification “OpenGIS Simple Features Specification For SQL Revision 1.1” from http://www.opengis.org.
+
+For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
+                         
+
+          |  I(B)      |      B(B)   |	    	    E(B)
+:--------|:----------------------|:---------------|:------------|:-------------|:
+**I(A)**  |	dim(I(A)∩I(B))  |   dim(I(A)∩B(B))  |	dim(I(A)∩E(B))
+**B(A)**  |  dim(B(A)∩I(B))	|   dim(B(A)∩B(B))  |	dim(B(A)∩E(B))
+**E(A)**|	dim(E(A)∩I(B))	|    dim(E(A)∩B(B)) |	dim(E(A)∩E(B))
+
+                            
+               
+For example, consider two overlapping polygons and the associated DE-9IM. 
+
+
+![Image](http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
+
+                     
+
+
+                                             | 	I(B) |	B(B)  |	E(B)  |
+                                         :-------|:--------------|:----------|:---------|
+                                         **I(A)** |	2  |	1   |	2
+                                         **B(A)** |	1  |	0   |	1
+                                         **E(A)** |	2  |	1   |	2   
+
+
+
+The intersection of the interiors, I(A)∩I(B), is a polygon that has dimension 2. The intersection of the interior of A and the boundary of B, I(A)∩B(B), is a line that has dimension 1, and so forth.
+
+A pattern matrix represents all acceptable values for the DE-9IM of a spatial relationship predicate on two geometries. The possible pattern values for any cell such that x is the intersection set are {T, F, *, 0, 1, 2} where
+* T => dim(x) ϵ {0, 1, 2}, i.e., x is not empty
+* F => dim(x) = -1, i.e. x is empty
+* * => dim(x) ϵ {-1, 0, 1, 2}, i.e., don’t care
+* 0 => dim(x) = 0
+* 1 => dim(x) = 1
+* 2 => dim(x) = 2
+
+The pattern matrix can be represented as a string of nine characters listed row by row from left to right.  For example, the pattern matrix given above for overlapping polygons can be represented by the string “212101212”. The string representing two geometries, not necessarily polygons, that overlap is “T\*T\*\*\*T\*\*”   .  
+
+The GeometryEngine.Relate method has the following signature:
+> bool Relate(Geometry geometry1, Geometry geometry2, string relateString)
+
+where relateString is a string representation of a pattern matrix. 
+
+If the spatial relationship between the two geometries corresponds to the values as represented in the string, the Relate method returns true. Otherwise, the Relate method returns false.
+
+In the following examples, the blue geometry is Geometry A, and the red geometry is Geometry B.
+#### Example 1: Does Geometry A contain Geometry B?
+Recall that Geometry A contains Geometry B if:
+* Geometry B is a subset of Geometry A, and 
+* Their interiors have at least one point in common 
+
+Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing the intersection of the interiors must not be empty. Also, if no part of B is outside of A, the intersection of the exterior of A with the interior of B and the boundary of B should be empty. In other words, E(A)∩I(B) must be empty, and E(A)∩B(B) must be empty. There are no other requirements, so the rest of the cells are filled with *. 
+	      
+                                      |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	T  |	*  |	*
+                                    **B(A)**  |	*  |	*  |	*
+                                    **E(A)**  |	F  |	F  |	*         
+
+ 
+**Pattern matrix for Contains relationship**
+
+
+The string that you pass to the GeometryEngine.Relate method is “T\*\*\*\*\*FF\*”. 
+#### Example 2: Does Geometry A completely contain Geometry B?
+The power of the GeometryEngine.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
+ 	 
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
+
+
+
+
+
+As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be empty, E(A)∩I(B) must be  empty, and E(A)∩B(B) must be empty (or T\*\*\*\*\*FF\*).
+
+Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
+
+
+                                      |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)** |	T  |	*  |	*
+                                    **B(A)**  |	F  |	F  |	*
+                                    **E(A)**  |	F  |	F  |	*
+
+ **Pattern matrix for Completely Contains relationship**
+
+The string that you pass to the GeometryEngine.Relate method is now “T\*\*FF\*FF\*”.
+#### Example 3: Does Geometry A touch Geometry B?
+Recall that two geometries, A and B, touch if the intersection of their interiors is empty, but the intersection of A and B is not empty. The first requirement is that the intersection of their interiors, I(A)∩I(B), is empty. Given the first requirement, what does it mean to say that the intersection of A and B is not empty? It means that one of the following must be true:
+* Boundary of A intersect interior of B is not empty
+* Interior of A intersect boundary of B is not empty
+* Boundary of A intersect boundary of B is not empty
+
+
+##### Case 1: Boundary of A intersect interior of B is not empty
+
+The DE-9IM matrix for this case is:
+
+
+                                      |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	*  |	*
+                                    **B(A)**  |	T  |	*  |	*
+                                    **E(A)**  |	*  |	*  |	* 
+
+
+
+The string that you pass to the GeometryEngine.Relate method is “F\*\*T\*\*\*\*\*”.
+
+What geometry types does this case apply to? The boundary of A is not empty, so you know that A is not a point or a multipoint. Therefore, A is a polygon or a polyline. B cannot be a polygon because then the interiors would intersect. If A is a polygon, then B must be a point or multipoint. If A is a polyline, then B must be a point, multipoint, or polyline. 
+
+
+
+
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+##### Case 2: Interior of A intersect boundary of B is not empty
+
+
+
+
+The DE-9IM matrix for this case is:
+
+
+                                              |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	T  |	*
+                                    **B(A)**  |	*  |	*  |	*
+                                    **E(A)**  |	*  |	*  |	* 
+
+
+The string that you pass to the GeometryEngine.Relate method is “FT\*\*\*\*\*\*\*”.
+
+Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygon, then A is a point or multipoint. If B is a polyline, then A is a point, multipoint, or a polyline. 
+
+##### Case 3: Boundary of A intersect boundary of B is not empty
+
+The DE-9IM matrix for this case is:
+                                
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	*  |	*
+                                    **B(A)**  |	*  |	T  |	*
+                                    **E(A)**  |	*  |	*  |	* 
+
+
+The string that you pass to the GeometryEngine.Relate method is “F\*\*\*T\*\*\*\*”.
+
+What geometry types does this example apply to? Neither A nor B has an empty boundary, so both A and B must be a polygon or a polyline. 
+ 	 	 
+
+
+![]( http://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+
+
+
+The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*” or “F\*\*\*T\*\*\*\*”. Which string you use depends on the geometry types. For example, to find out if Point A touches Polygon B, you pass the string “FT\*\*\*\*\*\*\*” to the GeometryEngine.Relate method. 
+
+#### Example 4: Polygon A touches Polygon B at points only
+
+From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
+
+
+![]( http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+
+
+
+The DE-9IM matrix for this example is:
+ 
+
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	*  |	*
+                                    **B(A)**  |	*  |	1  |	*
+                                    **E(A)**  |	*  |	*  |	* 
+
+
+The string that you pass to the GeometryEngine.Relate method is “F\*\*\*1\*\*\*\*”.
+
+#### Example 5: Polyline A is disjoint from Multipoint B
+
+In this example, you want to know if Geometry A and Geometry B are disjoint but only if A is a polyline and B is a multipoint. 
+ 
+![](http://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
+
+
+Clearly, the interiors and boundaries must not intersect. This is the matrix so far: 
+
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	F  |	?
+                                    **B(A)**  |	F  |	F  |	?
+                                    **E(A)**  |	?  |	?  |	? 
+
+Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
+
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	F  |	1
+                                    **B(A)**  |	F  |	F  |	?
+                                    **E(A)**  |	?  |	?  |	?
+ 
+The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
+
+
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	F  |	1
+                                    **B(A)**  |	F  |	F  |	0
+                                    **E(A)**  |	?  |	?  |	? 
+
+
+Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
+
+The completed DE-9IM matrix is:
+
+
+                                             |	I(B)  |	B(B)  |	E(B)
+                                :-------|:-------|:--------|:-----------:
+                                    **I(A)**  |	F  |	F  |	1
+                                    **B(A)**  |	F  |	F  |	0
+                                    **E(A)**  |	0  |	F  |	2 
+
+
+The string that you pass to the GeometryEngine.Relate method is “FF1FF00F2”.
 
 ## Datum transformation
 

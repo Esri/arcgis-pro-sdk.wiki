@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5\21\2015
-ArcGIS Pro:    1.1
+Date:          02/22/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -17,21 +17,22 @@ Visual Studio: 2013, 2015
 
 * [Performing analysis and geoprocessing](#performing-analysis-and-geoprocessing)
 
-* [Before calling the ExecuteToolAsync method](#before-calling-the-executetoolasync-method)
-   * [Refer to the tool documentation page, and note the following](#refer-to-the-tool-documentation-page-and-note-the-following)
+* [Before calling the ExecuteToolAsync method](#before-calling-executetoolasync-method)
+   * [Refer to the tool documentation page](#refer-to-the-tool-documentation-page)
    * [Create the array of parameter values](#create-the-array-of-parameter-values)
-   * [Create an array of environment settings](#create-an-array-of-environment-settings)
+   * [Create an array of environment settings - (optional)](#create-an-array-of-environment-settings)
+   * [Supported native objects as parameter values](#supported-native-objects-as-parameter-values)
    * [Decide which ExecuteToolAsync to use](#decide-which-executetoolasync-to-use)
 
 * [Executing geoprocessing tools](#executing-geoprocessing-tools)
-   * [Executing a tool with event handling](#executing-a-tool-with-event-handling)
-   * [Executing a tool with the progress dialog](#executing-a-tool-with-the-progress-dialog)
+   * [Executing a tool with event handling](#executing-tool-with-event-handling)
+   * [Executing a tool with the progress dialog](#executing-tool-with-progress-dialog)
    * [Executing model and script tools](#executing-model-and-script-tools)
-   * [Executing a geoprocessing service](#executing-a-geoprocessing-service)
+   * [Executing a geoprocessing service](#executing-geoprocessing-service)
    * [Adding results to Map and Project history](#adding-results-to-map-and-project-history)
-   * [Open a tool dialog in the geoprocessing pane](#open-the-tool-dialog-in-the-geoprocessing-pane)
+   * [Open a tool dialog in the geoprocessing pane](#open-tool-dialog-in-geoprocessing-pane)
 
-* [After execution of the geoprocessing tools is complete](#after-execution-of-the-geoprocessing-tools-is-complete)
+* [After execution of the geoprocessing tools is complete](#after-execution-of-geoprocessing-tools-is-complete)
    * [Using result and message objects](#using-result-and-message-objects)
 
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)
@@ -58,10 +59,11 @@ If you need to run a sequence of tools with inputs from the users between the ca
 
 Follow these preparatory steps before calling ExecuteToolAsync to avoid pitfalls and simple mistakes. 
 
-##### Refer to the tool documentation page, and note the following
+##### Refer to the tool documentation page
+Note down the following:
 * Tool name and toolbox alias. Both are case sensitive.
 * Syntax for the correct parameter sequence. Note which parameters are required and which are optional.
-* Data types and acceptable values to be supplied for the parameters.
+* Data types and acceptable values to be supplied for the parameters. In .Net, you can always pass a string for a parameter value. You can also pass native .Net objects for some [Supported native objects as parameter values](#supported-native-objects-as-parameter-values).
 * Names of the environments honored by the tool.
 * Example of using the tool by examining the Python code samples.
 
@@ -79,6 +81,7 @@ var sr = await QueuedTask.Run(() => {
 // must maintain the sequence and position of each parameter value
 var parameters = Geoprocessing.MakeValueArray(outpath, fcname, "POINT", "", "", "", sr)
 ```
+
 ##### Create an array of environment settings
 To set one or more environments to be honored by the execution of the tool, use MakeEnvironmentArray as shown in the following code snippet:
 
@@ -95,6 +98,27 @@ var ext = "460532 3773964 525111 3827494";
 var environments = Geoprocessing.MakeEnvironmentArray(outputCoordinateSystem: sp_ref, extent: ext);
 ```
 <b>Note</b>: Each geoprocessing tool honors specific environments. See the tool help page to find out which environments are honored by the tool. However, setting an environment that the tool does not honor will be ignored by the ExecuteToolAsync method.
+
+##### Supported native objects as parameter values
+In many scenarios, passing a Layer, geometry created while interacting with the map, Envelope or Extent, SpatialReference or a Table as an argument to a geoprocessing tool may be necessary. The following .Net types are supported and can be passed as parameter value:
+
+* Scalars – long, short, float, double, date, string
+* ArcGIS.Core.Geometry.SpatialReference
+* ArcGIS.Core.Geometry – point, line, polygon
+* ArcGIS.Core.Geometry.Envelope – supporting GP types of GPExtentEnv, GPExtent, GPEneveope
+* ArcGIS.Core.Data.Field – supporting GPField and list of fields for GPFieldList
+* ArcGIS.Desktop.Mapping – Layer, StandaloneTable
+* ArcGIS.Core.Data.Dataset – Table, FeatureClass
+
+```csharp
+// example of using ArcGIS.Core.Geometry.SpatialReference object
+var spatial_ref = await QueuedTask.Run(() => {
+    return SpatialReferenceBuilder.CreateSpatialReference(3857);
+});
+// call MakeValueArray on spatial_ref so that ExecuteToolAsync can internally use the object
+var sr_param = Geoprocessing.MakeValueArray(spatial_ref)
+```
+
 ##### Decide which ExecuteToolAsync to use
 ExecuteToolAsync is overloaded; there are two methods having the same name with different parameter signature. To handle geoprocessing events, use ExecuteToolAsync with a parameter of type GPToolExecuteEventHandler. To show the progressor dialog, use the one with a parameter of type CalcelableProgressor.
 

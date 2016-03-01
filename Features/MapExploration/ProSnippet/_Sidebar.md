@@ -7,6 +7,8 @@
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
+* [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
+* [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
 * [Zoom to an extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
 * [Zoom to visible layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
 * [Zoom to selected layers in TOC](ProSnippets-MapExploration#zoom-to-selected-layers-in-toc)<br>

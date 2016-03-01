@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          07/15/2015
-ArcGIS Pro:    1.1 
+Date:          02/22/2016
+ArcGIS Pro:    1.2 
 Visual Studio: 2013, 2015
 ```
 
@@ -63,11 +63,9 @@ On the Options tab of the Add-In Manager dialog box, users can view and change o
 
 ![add-in-manager-options.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/add-in-manager-options.png)
 
-```
 Users without administrator privileges cannot modify these settings in a way that makes 
 the system less secure than the settings an administrator has already established on 
 the machine. Options that are not available to non-administrators are disabled on this tab.
-```
 
 ####Installing add-in files with digital signatures 
 
@@ -112,7 +110,7 @@ Add the following lines of code to the bottom of the project file before the clo
   <Target Name="AfterBuild" DependsOnTargets="PackageArcGISAddInContents">
     <!--Replace the path in the sample command below to your pfx file on disk and use the password that has been assigned to the pfx file.
         Confirm that the path to ArcGIS Pro bin folder matches your installation location.-->
-    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw*** /s"  />
+    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s"  />
   </Target>
 </Project>
 

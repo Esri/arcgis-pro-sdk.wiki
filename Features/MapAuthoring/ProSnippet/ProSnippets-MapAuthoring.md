@@ -4,8 +4,8 @@ Language:      C#
 Subject:       MapAuthoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/13/2015
-ArcGIS Pro:    ArcGIS Pro 1.1
+Date:          3/1/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 

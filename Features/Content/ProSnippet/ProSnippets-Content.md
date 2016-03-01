@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/13/2015
-ArcGIS Pro:    1.1
+Date:          3/1/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 
@@ -266,6 +266,21 @@ var defaultProjectPath = System.IO.Path.Combine(
                  Environment.SpecialFolder.MyDocuments),
             @"ArcGIS\Projects");
 
+```
+  
+##Get Item Categories
+```cs
+// Get the ItemCategories with which an item is associated
+Item gdb = ItemFactory.Create(@"E:\CurrentProject\RegionalPolling\polldata.gdb");
+List<ItemCategory> gdbItemCategories = gdb.ItemCategories;
+```
+  
+##Using Item Categories
+```cs
+// Browse items using an ItemCategory as a filter
+IEnumerable<Item> gdbContents = await gdb.GetItemsAsync();
+IEnumerable<Item> filteredGDBContents1 = gdbContents.Where(item => item.ItemCategories.OfType<ItemCategoryDataSet>().Any());
+IEnumerable<Item> filteredGDBContents2 = new ItemCategoryDataSet().Items(gdbContents);
 ```
   
 ##Method to Return The Default Template Folder

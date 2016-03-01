@@ -1,18 +1,11 @@
-## ArcGIS Pro 1.1 SDK for .NET
+## ArcGIS Pro 1.2 SDK for .NET
 Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based on the add-in extensibility pattern (first introduced at 10.0). Leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to write integrated 2D/3D add-ins using Pro’s new APIs.
 
-******** 
+********
 
 **In this topic**    
 * [Requirements](#requirements)
-* [Download](#download)
-* [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net)
- * [Upgrading from ArcGIS Pro 1.1 SDK for .NET (Beta)](#upgrading-from-arcgis-pro-11-sdk-for-net-beta)
- * [Install from within Visual Studio](#install-from-within-visual-studio)
- * [Install from My Esri download](#install-from-my-esri-download)
-   * [VSIX Installation (Option 1)](#vsix-installation-option-1)
-    * [MSI  Installation (Option 2)](#msi-installation-option-2)
-* [Uninstalling ArcGIS Pro SDK for .NET](#uninstalling-arcgis-pro-sdk-for-net)
+* [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net) 
 * [ArcGIS Pro SDK for .NET components](#arcgis-pro-sdk-for-net-components)
   * [ArcGIS Pro SDK for .NET templates](#arcgis-pro-sdk-for-net-templates)
   * [ArcGIS Pro SDK for .NET utilities](#arcgis-pro-sdk-for-net-utilities)
@@ -23,7 +16,8 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
   * [Extensions](#extensions)
   * [Extensions with no public API](#extensions-with-no-public-api)
 * [Release notes](#release-notes)
- * [ArcGIS Pro 1.1 SDK for .NET](#arcgis-pro-11-sdk-for-net-1)
+	* [ArcGIS Pro 1.2 SDK for .NET](#arcgis-pro-12-sdk-for-net-1)
+	* [ArcGIS Pro 1.1 SDK for .NET](#arcgis-pro-11-sdk-for-net)	
 * [Resources](#resources)
 
 ##Requirements
@@ -31,16 +25,18 @@ The requirements for the machine on which you develop your ArcGIS Pro add-ins ar
 
 ####ArcGIS Pro
 
-* ArcGIS Pro 1.1
+* ArcGIS Pro 1.2
 
 ####Supported platforms
 
+* Windows 10 (Home, Pro, Enterprise, Education) (64 bit [EM64T])
 * Windows 8.1 Basic, Professional, and Enterprise (64 bit [EM64T]) 
 * Windows 8 Basic, Professional, and Enterprise (64 bit [EM64T]) 
 * Windows 7 SP1 Ultimate, Enterprise, Professional, and Home Premium (64 bit [EM64T]) 
 
 ####Supported .NET framework
 
+* 4.5.6
 * 4.5.2 
 * 4.5.1 
 * 4.5 
@@ -50,143 +46,15 @@ The requirements for the machine on which you develop your ArcGIS Pro add-ins ar
 * Visual Studio 2015 (Professional, Enterprise, and Community Editions)
 * Visual Studio 2013 (Professional, Premium, Ultimate, and Community Editions) 
 
-##Download
+##Installing ArcGIS Pro SDK for .NET
 
 ArcGIS Pro SDK for .NET can be downloaded and installed using either one of the following options:
 
-* Download and install from within Visual Studio
-* Download from MyEsri.com (Visual Studio 2013 only)
+* Download and install from within Visual Studio (recommended option)
+* Download from MyEsri.com
 
-Read the [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net) section below for more information.
+Read the [ProGuide: Installation and Upgrade](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.
 
-##Installing ArcGIS Pro SDK for .NET
-
-ArcGIS Pro SDK for .NET templates and utilities are available as Visual Studio extensions (.vsix files) or as a Windows Installer (.msi file) program. You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. It is recommended that you uninstall the Beta version of ArcGIS Pro SDK for .NET from within Visual Studio before installing ArcGIS Pro 1.1 SDK for .NET. See [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#installation) for instructions. 
-
-Choose either **one** of the following installation mechanisms:  
-* [Install from within Visual Studio](#install-from-within-visual-studio)
-* [Install from My Esri download](#install-from-my-esri-download)
-
-###Upgrading from ArcGIS Pro 1.1 SDK for .NET Beta
-
-It is recommended that you uninstall the Beta version of ArcGIS Pro SDK for .NET from within Visual Studio before installing ArcGIS Pro 1.1 SDK for .NET. See [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#installation) for instructions.
-
-### Install from within Visual Studio
-
-To install ArcGIS Pro SDK for .NET from within Visual Studio, complete the following steps:
-
-1. Open Visual Studio.
-2. From the **Tools** menu, choose **Extensions and Updates**. 
-
- ![VS_StartPage1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VS_StartPage1.png "Extension and Updates")
-
-3. Expand the **Online** folder on the left and choose **Visual Studio Gallery**.
-
- ![Online_Option1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Online_Option1.png "Visual Studio Gallery")  
-
-4. Type **ArcGIS Pro SDK** in the search box in the upper right corner of the **Extensions and Updates** dialog box.  Among the search results found, the items you will need are ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) as shown in the following screen shot:  
-
- ![Search1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Search1.png "ArcGIS Pro SDK Search")  
-
-5. Choose the ArcGIS Pro SDK for .NET package and click the **Download** button. 
-
- ![Download_Templates1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Download_Templates1.png "ArcGIS Pro SDK Download")  
-
-6. The **Download and Install** dialog box for ArcGIS Pro SDK for .NET will be displayed.  If you're satisfied with the license agreement, click the **Install** button to complete the installation. 
-
- ![SDK_Install.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/SDK_Install.png "ArcGIS Pro SDK Install")  
-
-7. Choose the ArcGIS Pro SDK for .NET (Utilities) package and click the **Download** button. Install the ArcGIS Pro SDK for .NET (Utilities) package in the same manner.  
-
-8. Once the installations of the ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) packages are complete, you'll see a green check mark next to them in the **Extensions and Updates** dialog box.  </li>
-
- ![Green_Check1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Green_Check1.png "ArcGIS Pro SDK Green Check") 
-
-9. Restart Visual Studio by clicking **Restart Now** at the lower right corner of the **Extensions and Updates** dialog box. 
-
- ![VS_Restart1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VS_Restart1.png "ArcGIS Pro SDK VS Restart") 
-
-10. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic.
- ![ArcGIS_Pro_Addins_CS1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_CS1.png "ArcGIS Pro SDK templates")  
-
-Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro SDK for .NET packages.
-
-See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.   
-
-###Install from My Esri download
-
-Note: Visual Studio 2013 only.  
-
-You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com). The content of the ArcGISProSDK.msi file is identical to the content of the proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix files. Install using either the VSIX method or the msi **but not both.** 
-
-| Install method (Pick One)|Use these files|
-| :------------- | :------------- |
-| VSIX| proapp-sdk-templates.vsix *, proapp-sdk-utilities.vsix * | 
-|MSI    |ArcGISProSDK.msi*, ArcGIS ProSDK.cab| 
-
-*Double click these files to install.
-
-
-####VSIX installation Option 1
-
-To download the two .vsix files (proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix), complete the following steps:
-
-1. Double-click proapp-sdk-templates.vsix.
-
-2. The **VSIX Installer** dialog box for ArcGIS Pro SDK for .NET opens. If you're satisfied with the license agreement, click the **Install** button to complete the installation.
-
- ![VSIX-1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-1.png "ArcGIS Pro SDK for .NET install")  
-
-3. Double-click proapp-sdk-utilities.vsix.
-
-4. The **VSIX Installer** dialog box for ArcGIS Pro SDK for .NET (Utilities) opens. If you're satisfied with the license agreement, click the **Install** button to complete the installation. 
-
-5. If Visual Studio was open, close and restart it to refresh its templates.
-
-6. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic.
-
-![ArcGIS_Pro_Addins_CS1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_CS1.png "ArcGIS Pro SDK templates")  
-
-Note: After installation, the **Extensions and Updates** dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro SDK for .NET packages.
-
-See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro. 
-
-####MSI installation Option 2
-
-An .msi file has been provided for those who prefer the .msi mechanism or their organization policies require it. To download the .msi file, complete the following steps:
-
-1. Double-click ArcGISProSDK.msi.  
- 
-2. Follow the instructions displayed on the dialog box to complete the ArcGIS Pro SDK for .NET installation.  
-
-3. If Visual Studio was open, close and restart it to refresh its templates.
-
-4. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic.
-
- ![ArcGIS_Pro_Addins_CS1.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_CS1.png "ArcGIS Pro SDK templates")  
-
-Note: After installation, use the Control Panel to modify or uninstall the ArcGIS Pro SDK for .NET package.
-
-See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro. 
-
-## Uninstalling ArcGIS Pro SDK for .NET
-
-###Uninstall VSIX from within Visual Studio
-If you have installed ArcGIS Pro SDK for .NET using the vsix packages from "MyEsri" or from Visual Studio Gallery, you can uninstall it from within Visual Studio following the steps below:  
-
-1. Open Visual Studio.  
-2. From the **Tools** menu choose **Extensions and Updates** item.  
-3. Expand the **Installed** folder on the left and select **All**.   
-4. Find the ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) packages and click the Uninstall button.  
- ![vsix-uninstall.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-uninstall.png "Uninstall ArcGIS Pro SDK")  
-
-###Uninstall msi from Control Panel
-If you have installed ArcGIS Pro SDK for .NET using the ArcGISProSDK.msi from "MyEsri" you can uninstall it from the Windows Control Panel following the steps below:  
-1. Open the Windows Control Panel.  
-2. Access the Programs and Features pane from the Control panel.  
-3. Select the ArcGIS Pro SDK for Microsoft .NET Framework entry and click Uninstall\Change. Follow the instructions to uninstall the program.  
-
- ![msi-control-panel.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-control-panel.png "Uninstall ArcGIS Pro SDK")  
 
 ## ArcGIS Pro SDK for .NET components
 
@@ -202,26 +70,33 @@ The following table summarizes the functionality of each .vsix file included in 
 Package: proapp-sdk-templates.vsix  
 
 ArcGIS Pro SDK for .NET provides the following project and item templates:
+<table>
+<tr><th>C# </th> <th> VB</th><th> Name</th> </tr>
+<tr><td><span title="ArcGIS Pro Module C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleC32.png"></span> </td><td> <span title="ArcGIS Pro Module VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleVB32.png"></span> </td><td> ArcGIS Pro Module Add-in  </td></tr>
 
-C#  | VB| Name
-------------------------  | -------------| ---------
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleC32.png "ArcGIS Pro Module C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleVB32.png "ArcGIS Pro Module VB") | ArcGIS Pro Module Add-in   
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonC32.png "ArcGIS Pro Button C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonVB32.png "ArcGIS Pro Button VB") | ArcGIS Pro Button 
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonPaletteC32.png "ArcGIS Pro Button Palette C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonPaletteVB32.png "ArcGIS Pro Button Palette VB") | ArcGIS Pro Button Palette
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProComboBoxC32.png "ArcGIS Pro Combo Box C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProComboBoxVB32.png "ArcGIS Pro Combo Box VB") | ArcGIS Pro Combo Box
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConstructionToolC32.png "ArcGIS Pro Construction Tool C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConstructionToolVB32.png "ArcGIS Pro Combo Box VB") | ArcGIS Pro Construction Tool
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneC32.png "ArcGIS Pro Dockpane C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneVB32.png "ArcGIS Pro Dockpane VB") | ArcGIS Pro Dockpane
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneC32.png "ArcGIS Pro Dockpane with Burger Button C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneVB32.png "ArcGIS Pro Dockpane with Burger Button VB") | ArcGIS Pro Dockpane with Burger Button
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDropHandlerC32.png "ArcGIS Pro Drop Handler C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDropHandlerVB32.png "ArcGIS Pro Drop Handler VB") | ArcGIS Pro Drop Handler
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProGalleryC32.png "ArcGIS Pro Gallery C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProGalleryVB32.png "ArcGIS Pro Gallery VB") | ArcGIS Pro Gallery
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProInLineGalleryC32.png "ArcGIS Pro Inline-Gallery C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProInLineGalleryVB32.png "ArcGIS Pro Inline-Gallery VB") | ArcGIS Pro Inline-Gallery
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMapToolC32.png "ArcGIS Pro Map Tool C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMapToolVB32.png "ArcGIS Pro Map Tool VB") | ArcGIS Pro Map Tool
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuC32.png "ArcGIS Pro Menu C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuVB32.png "ArcGIS Pro Menu VB") | ArcGIS Pro Menu
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneC32.png "ArcGIS Pro Pane C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneVB32.png "ArcGIS Pro Pane VB") | ArcGIS Pro Pane
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolC32.png "ArcGIS Pro Sketch Tool C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolVB32.png "ArcGIS Pro Sketch Tool VB") | ArcGIS Pro Sketch Tool
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonC32.png "ArcGIS Pro Split Button C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonVB32.png "ArcGIS Pro Split Button VB") | ArcGIS Pro Split Button
-![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolC32.png "ArcGIS Pro Tool C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolVB32.png "ArcGIS Pro Tool VB") | ArcGIS Pro Tool
-
+<tr><td><span title="ArcGIS Pro Backstage Tab C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabC32.png"></span></td><td> <span title="ArcGIS Pro Backstage Tab VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabVB32.png"></span> </td><td> ArcGIS Pro Backstage Tab <span title="New!"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png"> </span> </td></tr>
+<tr><td><span title="ArcGIS Pro Button C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonC32.png"></span> </td><td> <span title="ArcGIS Pro Button VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonVB32.png"></span> </td><td> ArcGIS Pro Button </td></tr>
+<tr><td><span title="ArcGIS Pro Button Palette C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonPaletteC32.png"></span> </td><td> <span title="ArcGIS Pro Button Palette VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonPaletteVB32.png"></span> </td><td> ArcGIS Pro Button Palette</td></tr>
+<tr><td><span title="ArcGIS Pro Combo Box C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProComboBoxC32.png"></span> </td><td> <span title="ArcGIS Pro Combo Box VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProComboBoxVB32.png"></span> </td><td> ArcGIS Pro Combo Box</td></tr>
+<tr><td><span title="ArcGIS Pro Construction Tool C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConstructionToolC32.png"></span> </td><td> <span title="ArcGIS Pro Construction Tool VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConstructionToolVB32.png"></span> </td><td> ArcGIS Pro Construction Tool</td></tr>
+<tr><td><span title="ArcGIS Pro Custom Control C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProCustomControlC32.png"></span> 
+</td>
+<td> <span title="ArcGIS Pro Custom Control VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProCustomControlVB32.png"> </span></td>
+<td> ArcGIS Pro Custom Control <span title="New!"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png"></span></td></tr>
+<tr><td><span title="ArcGIS Pro Dockpane C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneC32.png"></span> </td><td> <span title="ArcGIS Pro Dockpane VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneVB32.png"></span> </td><td> ArcGIS Pro Dockpane</td></tr>
+<tr><td><span title="ArcGIS Pro Dockpane with Burger Button C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneC32.png"></span> </td><td> <span title="ArcGIS Pro Dockpane with Burger Button VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDockPaneVB32.png"></span> </td><td> ArcGIS Pro Dockpane with Burger Button</td></tr><td>
+<tr><td><span title="ArcGIS Pro Drop Handler C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDropHandlerC32.png"></span> </td><td> <span title="ArcGIS Pro Drop Handler VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProDropHandlerVB32.png"></span> </td><td> ArcGIS Pro Drop Handler</td></tr>
+<tr><td><span title="ArcGIS Pro Embeddable Control C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProEmbeddableControlC32.png"></span> </td><td> <span title="ArcGIS Pro Embeddable Control VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProEmbeddableControlVB32.png"></span> </td><td> ArcGIS Pro Embeddable Control <span title="New!"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png"></span></td></tr>
+<tr><td><span title="ArcGIS Pro Gallery C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProGalleryC32.png"></span> </td><td> <span title="ArcGIS Pro Gallery VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProGalleryVB32.png"></span> </td><td> ArcGIS Pro Gallery</td></tr>
+<tr><td><span title="ArcGIS Pro Inline-Gallery C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProInLineGalleryC32.png"></span> </td><td> <span title="ArcGIS Pro Inline-Gallery VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProInLineGalleryVB32.png"></span> </td><td> ArcGIS Pro Inline-Gallery</td></tr>
+<tr><td><span title="ArcGIS Pro Map Tool C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMapToolC32.png"></span> </td><td> <span title="ArcGIS Pro Map Tool VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMapToolVB32.png"></span> </td><td> ArcGIS Pro Map Tool</td></tr>
+<tr><td><span title="ArcGIS Pro Menu C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuC32.png"></span> </td><td> <span title="ArcGIS Pro Menu VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuVB32.png"></span> </td><td> ArcGIS Pro Menu</td></tr>
+<tr><td><span title="ArcGIS Pro Pane C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneC32.png"></span> </td><td> <span title="ArcGIS Pro Pane VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneVB32.png"></span> </td><td> ArcGIS Pro Pane</td></tr>
+<tr><td><span title="ArcGIS Pro Property Sheet C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetC32.png"></span> </td><td> <span title="ArcGIS Pro Property Sheet VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetVB32.png"></span> </td><td> ArcGIS Pro Property Sheet <span title="New!"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png"></span></td></tr>
+<tr><td><span title="ArcGIS Pro Sketch Tool C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolC32.png"></span> </td><td> <span title="ArcGIS Pro Sketch Tool VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolVB32.png"></span> </td><td> ArcGIS Pro Sketch Tool</td></tr>
+<tr><td><span title="ArcGIS Pro Split Button C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonC32.png"></span> </td><td> <span title="ArcGIS Pro Split Button VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonVB32.png"></span> </td><td> ArcGIS Pro Split Button</td></tr>
+<tr><td><span title="ArcGIS Pro Tool C#"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolC32.png"></span> </td><td> <span title="ArcGIS Pro Tool VB"><img src="http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolVB32.png"></span> </td><td> ArcGIS Pro Tool</td></tr>
+</table>
 
 ####ArcGIS Pro SDK for .NET utilities 
 Package: proapp-sdk-utilities.vsix  
@@ -286,6 +161,7 @@ ArcGIS.Desktop.Workflow.dll       | Provides functionality to create, configure,
 There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extensions subfolders) that do not have a public API. They are currently for Esri internal use only.
 
 * ArcGIS.Desktop.Analyst3D.dll
+* ArcGIS.Desktop.Charts.dll
 * ArcGIS.Desktop.DataSourcesRaster.dll
 * ArcGIS.Desktop.Geostatistics.dll
 * ArcGIS.Desktop.NetworkAnalysis.Facility.dll
@@ -298,6 +174,43 @@ Note: Static string resource properties and image resources included within the 
 
 ##Release notes 
 
+###ArcGIS Pro 1.2 SDK for .NET
+
+These release notes describe details of the ArcGIS Pro 1.2 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
+
+####What's new
+
+The following functionality is available at the ArcGIS Pro 1.2 SDK for .NET release:
+
+#####1. The following four new templates have been added to ArcGIS Pro SDK for .NET:
+
+C#  | VB| Name
+------------------------  | -------------| ---------
+![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabC32.png "ArcGIS Pro Backstage Tab C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabVB32.png "ArcGIS Pro Backstage Tab VB") | ArcGIS Pro Backstage Tab ![](http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png)  
+![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProCustomControlC32.png "ArcGIS Pro Custom Control C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProCustomControlVB32.png "ArcGIS Pro Custom Control VB") | ArcGIS Pro Custom Control ![](http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png)
+![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProEmbeddableControlC32.png "ArcGIS Pro Embeddable Control C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProEmbeddableControlVB32.png "ArcGIS Pro Embeddable Control VB") | ArcGIS Pro Embeddable Control ![](http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png)
+![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetC32.png "ArcGIS Pro Property Sheet C#") | ![](http://Esri.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetVB32.png "ArcGIS Pro Property Sheet VB") | ArcGIS Pro Property Sheet ![](http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png)
+
+####Known issues
+
+The following are known issues or limitations with the ArcGIS Pro 1.2 SDK for .NET release:
+
+#####1.  In a Visual Basic add-in, adding two items with the same name (for example, button.vb) in two different project folders causes a conflict in namespace compile error.
+
+Visual Basic does not automatically create the .vb file prepopulated with the namespace. To fix it, open the button.vb in the folder, and enclose the Button class with the namespace. See the following example:
+
+```vb
+Namespace ProAppModule9.Test
+    Friend Class Button
+        Inherits Button
+
+        Protected Overrides Sub OnClick()
+
+        End Sub
+    End Class
+End Namespace
+```
+
 ###ArcGIS Pro 1.1 SDK for .NET
 
 These release notes describe details of the ArcGIS Pro 1.1 SDK for .NET release. Here you will find information about functionality available in the release and known issues and limitations.
@@ -306,11 +219,12 @@ These release notes describe details of the ArcGIS Pro 1.1 SDK for .NET release.
 
 Support for Visual Studio 2015 is now available for download from within Visual Studio.
 
+
 ####Known issues
 
 The following are known issues or limitations with the ArcGIS Pro 1.1 SDK for .NET release. 
 
-#####1. API Reference guide TOC Display issues on some desktops
+#####1. API Reference guide TOC display issues on some desktops
 * When you browse to the [API Reference guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/) on some desktop machines, the TOC appears as in the following screen shot:  
 ![TOC-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/Home/TOC-issue.png "ArcGIS Pro API Reference guide TOC")  
 * The TOC layout has adapted to a touch device. In that mode, the TOC, search, index, etc., are available from the icons on the toolbar at the top of the page. This occurs mainly in the Chrome browser, which sometimes identifies a device as touch capable if you have a touchscreen laptop or are running on a virtual machine. 
@@ -318,19 +232,19 @@ The following are known issues or limitations with the ArcGIS Pro 1.1 SDK for .N
 **Workaround**  
 Use [this URL](http://pro.arcgis.com/en/pro-app/sdk/api-reference/webframedesktop.html) to view the API Reference guide when you notice this issue.  
 
-#####2. Add-in is not loaded by Pro when you "build" it in Visual Studio
-* You have deleted the add-in file (*.esriAddinX file) from the `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro` folder.
-* Without making any code changes, you build the add-in project in Visual Studio and launch ArcGIS Pro or click the Start button in Visual Studio to launch the debugger.
+#####2. Add-in is not loaded by Pro when you build it in Visual Studio
+* You've deleted the add-in file (*.esriAddinX file) from the `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro` folder.
+* Without making any code changes, you build the add-in project in Visual Studio and start ArcGIS Pro or click the Start button in Visual Studio to start the debugger.
 * Your add-in does not load in ArcGIS Pro.
 
 **Workaround**
-* From Visual Studio's Build menu, click the Rebuild Solution menu item. This will create the add-in file (*.esriAddinX file) under the `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro` folder. When you launch ArcGIS Pro, your add-in will now load.
+* From the Visual Studio Build menu, click the Rebuild Solution menu item. This will create the add-in file (*.esriAddinX file) under the `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro` folder. When you start ArcGIS Pro, your add-in will now load.
 
 #####3. Controls do not work in ArcGIS Pro after the add-in project's namespace and/or assembly is changed  
 
 * You changed one or more of the following:
     * The Assembly name and/or default namespace in your project application properties in Visual Studio
-    * The namespace in your add-in module and/or add-in class files.
+    * The namespace in your add-in module and/or add-in class files
 
 When ArcGIS Pro loads your add-in, one or more of the controls defined in your add-in do not work. For example, a new button in your add-in is unresponsive when you click it and becomes permanently disabled.
 
@@ -372,7 +286,7 @@ Assume this is the Config.daml. Note the ```<ArcGIS defaultNamespace```.
 
 #####4.  In a Visual Basic add-in, adding two items with the same name (for example, button.vb) in two different project folders causes a conflict in namespace compile error.
 
-Visual Basic does not automatically create the .vb file pre-populated with the namespace. To fix it, open the button.vb in the folder, and enclose the Button class with the namespace. See the following example:
+Visual Basic does not automatically create the .vb file prepopulated with the namespace. To fix it, open the button.vb in the folder, and enclose the Button class with the namespace. See the following example:
 
 ```vb
 Namespace ProAppModule9.Test
@@ -409,7 +323,9 @@ protected override Task OnWriteSettingsAsync(ModuleSettingsWriter settings) {
 * [API Reference online](http://pro.arcgis.com/en/pro-app/sdk/api-reference)
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
+* [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS Pro DAML ID Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3308)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
+
 
 ![ArcGIS Pro SDK for .NET Icons](http://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons.png  "ArcGIS Pro SDK Icons")

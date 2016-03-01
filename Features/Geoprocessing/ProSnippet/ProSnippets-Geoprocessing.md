@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/13/2015
-ArcGIS Pro:    ArcGIS Pro 1.1
+Date:          3/1/2016
+ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 
@@ -45,6 +45,25 @@ var arguments = Geoprocessing.MakeValueArray(input_data, out_pdf, field_name);
 string toolpath = @"C:\data\WorkflowTools.tbx\MakeHistogram";
 
 Geoprocessing.OpenToolDialog(toolpath, args);
+```
+  
+##Get Geoprocessing project items
+```cs
+var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>();
+
+// go through all the available toolboxes
+foreach (var gpItem in gpItems)
+{
+    var itemsInsideToolBox = await gpItem.GetItemsAsync();
+
+    // then for each toolbox list the tools inside
+    foreach (var toolItem in itemsInsideToolBox)
+    {
+        string newTool = String.Join(";", new string[] { toolItem.Path, toolItem.Name });
+        // do something with the newTool
+        // for example, add to a list to track or use them later
+    }
+}
 ```
   
 
