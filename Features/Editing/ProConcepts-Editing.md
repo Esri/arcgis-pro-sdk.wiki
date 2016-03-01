@@ -42,7 +42,7 @@ Visual Studio: 2013, 2015
   
 
 ## Editing in ArcGIS Pro ##
-The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
+The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
 
 ## Editing controls
@@ -60,7 +60,7 @@ Tools allow you to interact with the display in some manner. Custom tools can be
 #### Sketch tools ####
 Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as creating new or editing existing features.
 
-You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
+You can use the ArcGIS Pro Sketch Tool template in Visual Studio to create a sketch tool. For more information on Map and Sketch tools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) reference in ArcGIS Pro concepts. The editing community samples contain examples of sketch tools.
 
 #### Construction tools ####
 Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features in the template environment. Construction tools are sketch tools that also define the type of edit template geometry they are associated with.
@@ -100,7 +100,7 @@ The edit operation defines the transactional scope for multiple edits so that th
 
 There are two distinct patterns when performing edits with the edit operation: 
 * Working with layers within maps—The preferred method for performing edits is to use the methods on the EditOperation class (e.g., Create, Delete, Modify, and so on).
-* Working directly with feature classes and tables in the [datastore](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore)—Using the Callback method and working with [RowCursors](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#search).
+* Working directly with feature classes and tables in the [datastore](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore)—Using the Callback method and working with [RowCursors](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#search).
 
 The edits to be performed in the edit operation must be specified as an [Action&lt;T&gt;](https://msdn.microsoft.com/en-us/library/018hxwa8%28v=vs.110%29.aspx) (where T is [IEditContext](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8706.html)) to the [Callback](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9283.html) method on the EditOperation class. This method is commonly called when performing edits directly against the geodatabase, rather than map layers, when using row cursors. 
 

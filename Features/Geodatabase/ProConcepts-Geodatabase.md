@@ -66,7 +66,7 @@ Visual Studio: 2013, 2015
 
 ### Architecture
 
-* The [ArcGIS.Core.Data API] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6701.html) is a DML-only (Data Manipulation Language) API. This means that all schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on, need to be performed using the [Geoprocessing API](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
+* The [ArcGIS.Core.Data API] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6701.html) is a DML-only (Data Manipulation Language) API. This means that all schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on, need to be performed using the [Geoprocessing API](ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the ArcGIS.Core.Data API should be called on the MCT. The triple-slash documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown.
 
