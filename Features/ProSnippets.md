@@ -1,7 +1,6 @@
 
 ```
 Language:      C#
-Subject:       Workflow Manager
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          3/1/2016
