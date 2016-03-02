@@ -30,7 +30,7 @@ Visual Studio: 2013, 2015
 A workflow connection provides access to the jobs and configuration elements within a Workflow Manager enterprise geodatabase. 
 
 A prerequisite to using the Workflow Manager ArcGIS Pro SDK is that the workflow connection must be set up in the project in advance. For more information on how to configure a workflow connection, see
-[Workflow connection](http://pro.arcgis.com/en/pro-app/help/workflow-manager/connect-to-workflow-connection.htm).
+[Workflow connection](http://pro.arcgis.com/en/pro-app/help/workflow-manager/workflow-connection.htm).
 
 An ArcGIS Pro project only supports one workflow connection at a time, so the active workflow connection can be accessed directly using the ```Jobs Manager``` and ```Configuration Manager``` classes' default parameters.
 
