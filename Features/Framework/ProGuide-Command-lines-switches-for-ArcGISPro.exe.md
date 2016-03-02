@@ -22,8 +22,8 @@ project filename      Fullpath to an .aprx file to be opened by default
 #####In this topic
 
 * [Enable dynamic mode event logging](#enable-dynamic-mode-event-logging)
-* [View the DAML elements loaded at start-up](#view-the-daml-elements-loaded-at-start-up)
-* [Open a project at start-up](#open-a-project-at-start-up)
+* [View the DAML elements loaded at start-up](#view-the-daml-elements-loaded-at-startup)
+* [Open a project at start-up](#open-a-project-at-startup)
 
 
 ***
