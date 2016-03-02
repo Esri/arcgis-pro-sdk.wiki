@@ -217,7 +217,7 @@ There are many threads in use by ArcGIS Pro. However, this is abstracted into ei
 
 #####Is support for Geodatabase Topology and Map Topology supported in the Editing API?
 
-No. This is not currently supported but is planned for a future release. Refer to [Edit features in a topology](https://pro.arcgis.com/en/pro-app/help/editing/edit-features-in-a-topology.htm).
+No. This is not currently supported but is planned for a future release. 
 
 #####Is the use of EditOperations a required pattern?
 
