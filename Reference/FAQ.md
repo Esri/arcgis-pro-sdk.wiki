@@ -104,11 +104,13 @@ When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able t
 
 #####  Why do I get the message "ArcGIS Pro 1.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
 
-Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 1.2 SDK for .NET requires ArcGIS Pro 1.2. or better. ArcGIS Pro 1.3 SDK requires ArcGIS Pro **1.3** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 1.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 1.x is detected and this message is seen.  
+Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 1.2 SDK for .NET requires ArcGIS Pro **1.2** or better. ArcGIS Pro 1.3 SDK requires ArcGIS Pro **1.3** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 1.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 1.x is detected and this message is seen.  
 
 Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
 
  ![auto-update.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+
+In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
  
 ##### How do I revert back to an older version of ArcGIS Pro SDK?
 
