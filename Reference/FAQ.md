@@ -98,9 +98,9 @@ When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able t
 * In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
 * Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
 * The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
-	![msi-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
+	![msi-mechanism.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
 * If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
-	![vsix-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
+	![vsix-mechanism.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
 
 #####  Why do I get the message "ArcGIS Pro 1.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
 
@@ -215,11 +215,44 @@ There are similarities. The underlying framework for ArcGIS Pro resides in ArcGI
 
 There are many threads in use by ArcGIS Pro. However, this is abstracted into either running your code in the foreground (UI) or background. To run in the background use ```QueuedTask.Run```. It takes care of synchronizing your code and changes to the state of ArcGIS Pro with other background threads that are running. Attempting to run tasks in parallel or on system threads (for example, via System.TaskFactory) likely puts ArcGIS Pro in an inconsistent state and crashes it.
 
+#####Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
+
+No. We are not releasing the Pro icons.
+
+#####How do I use one of the ArcGIS Pro Icons in my custom Add-in?
+
+So, ideally, if you used one of the Pro icons in your Add-in you would use if for a similar purpose to the stock button or tool in Pro (e.g. using select icons for a custom selection, edit icons for a custom edit tool, etc.). Using Pro icons in your own Add-ins for different purposes than the COTS tools can cause confusion with users. That said, to use one of the Pro icons in your Add-in follow the steps below:
+
+1. If you want to use a Pro icon on a ribbon button, then set the `smallImage` and `largeImage` attributes in the Config.daml equal to the packuri of the Pro icon you want to reference. For example, here we reference the stock select tool icon on a custom button:
+
+ ```xml
+
+<button id="..." caption="..." className="..."
+   smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/SelectionSelectTool16.png" 
+   largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/SelectionSelectTool32.png">
+          <tooltip heading="Tooltip Heading">...<disabledText /></tooltip>
+</button> 
+ ```
+
+ (You can find all the pack URIs of all the Pro icons in your `bin\Extensions\<Extension>` folders in the extension DAML   files).
+
+2. If you want to use a Pro Icon on a WPF button or other WPF control then set the relevant content property of the button or control in your `<UserControl>.xaml`. Use the pack URI of the Pro icon (or set it on a view model property). For example, here a WPF button on a dockpane user control is referencing the Pro clear select icon.
+
+ ```xml
+
+<Button Width="300" Height="50">
+  <StackPanel Orientation="Horizontal">
+    <Image Source="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/SelectionClearSelected16.png"/>
+    <TextBlock Text="My Custom Button" VerticalAlignment="Center" />
+  </StackPanel>
+</Button>
+ ```
+
 ### Editing API
 
 #####Is support for Geodatabase Topology and Map Topology supported in the Editing API?
 
-No. This is not currently supported but is planned for a future release. 
+No. This is not currently supported but is planned for a future release.
 
 #####Is the use of EditOperations a required pattern?
 
@@ -236,6 +269,7 @@ The Managed API provides a geometry API that is symmetrical with the runtime geo
 
 Most of the ArcGIS Pro SDK for .NET API functions that are synchronous have to run on the background thread. The idea is to keep the ArcGIS Pro UI responsive. This includes all of the ArcGIS.Core.Data classes and methods for geodatabase access as well as all of the classes and methods on the ArcGIS.Core.Geometry Geometry Builders. Here is an example of QueuedTask.Run. Anything placed within the lambda passed as the argument to ```Run()``` executes on the background thread:
 
+
 ```C#
 await QueuedTask.Run(() => {
 
@@ -247,6 +281,10 @@ await QueuedTask.Run(() => {
 });
 ```
 There are many samples provided showing the use of QueuedTask across all the ArcGIS Pro APIs. Refer to the [ArcGIS Pro SDK community samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) repo. 
+
+#####Where Can I Find overlay and proximity methods like were on ITopologicalOperator, IProximityOperator, etc. in ArcObjects?
+
+All analysis methods for proximity, hit test, spatial relationships, intersections, measuring distance along curves, etc. can be found on the static class `ArcGIS.Core.Geometry.GeometryEngine`. This class is very similar to the GeometryEngine class in the runtime geometry API.
 
 ### Geoprocessing API
 
@@ -364,7 +402,7 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 #####Why do controls not work in ArcGIS Pro after the add-in project's namespace and/or assembly is changed?
 
