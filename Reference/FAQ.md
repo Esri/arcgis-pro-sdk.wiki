@@ -219,6 +219,10 @@ There are many threads in use by ArcGIS Pro. However, this is abstracted into ei
 
 No. We are not releasing the Pro icons.
 
+#####Do I need to add an ArcGIS Pro icon as a resource into my Custom Add-in to use it?
+
+No. All the Pro icons are automatically loaded as resources into the running application. To reference a Pro icon you only need to provide its pack URI. See the **How do I use one of the ArcGIS Pro Icons in my custom Add-in?** FAQ below.
+
 #####How do I use one of the ArcGIS Pro Icons in my custom Add-in?
 
 So, ideally, if you used one of the Pro icons in your Add-in you would use if for a similar purpose to the stock button or tool in Pro (e.g. using select icons for a custom selection, edit icons for a custom edit tool, etc.). Using Pro icons in your own Add-ins for different purposes than the COTS tools can cause confusion with users. That said, to use one of the Pro icons in your Add-in follow the steps below:
