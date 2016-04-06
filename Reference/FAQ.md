@@ -252,6 +252,11 @@ So, ideally, if you used one of the Pro icons in your Add-in you would use if fo
 </Button>
  ```
 
+#####Where can I find a reference for pre-defiled DAML values of existing control IDs and application conditions?
+
+[ArcGIS Pro DAML ID Reference](../wiki/ArcGIS%20Pro%20DAML%20ID%20Reference) is a wiki page listing all the DAML values for controls and conditions. 
+
+Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](../wiki#arcgis-pro-sdk-for-net-utilities) utility. 
 ### Editing API
 
 #####Is support for Geodatabase Topology and Map Topology supported in the Editing API?
