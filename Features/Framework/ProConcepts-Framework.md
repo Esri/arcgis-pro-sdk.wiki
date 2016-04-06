@@ -335,6 +335,14 @@ The following image shows three buttons (in blue squares) in the three supported
 
 ![Ribbon1.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon1.png "Button sizes")  
 
+```xml
+
+ <button refID="esri_mapping_zoomFullButton" size="small" />
+ <button refID="esri_core_editCutButton" size="middle" />
+ <button refID="esri_geoprocessing_selectByAttributeButton" size="large"/>
+
+```
+
 The *disableIfBusy* element is used to signal that the control should be disabled whenever the primary worker thread is busy. This prevents work from queuing up. This element is true by default. Controls that always need to be enabled should set this to false.  
 
 All control declarations support a *condition* attribute allowing the assignment of a condition. If the specified condition isn’t met, the control will be automatically disabled by the framework. In addition, controls remain unloaded until their condition is met. If no condition is specified, the control is assumed to be always relevant. See the Conditions and state section for more information.  
