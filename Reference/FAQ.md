@@ -221,7 +221,7 @@ No. We are not releasing the Pro icons.
 
 #####Do I need to add an ArcGIS Pro icon as a resource into my Custom Add-in to use it?
 
-No. All the Pro icons are automatically loaded as resources into the running application. To reference a Pro icon you only need to provide its pack URI. See the **How do I use one of the ArcGIS Pro Icons in my custom Add-in?** FAQ below.
+No. All the Pro icons are automatically loaded as resources into the running application. To reference a Pro icon you only need to provide its pack URI. See the _How do I use one of the ArcGIS Pro Icons in my custom Add-in?_ FAQ below.
 
 #####How do I use one of the ArcGIS Pro Icons in my custom Add-in?
 
