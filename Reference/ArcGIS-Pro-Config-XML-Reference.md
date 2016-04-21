@@ -8,7 +8,7 @@ ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
 
-At start up, ArcGISPro.exe will read a configuration file named ArcGISPro.Config.xml co-located in the ArcGIS Pro bin folder &#40;this should **_not_** be confused with the [Application Configuration File](https://msdn.microsoft.com/en-us/library/aa374182(v=vs.85).aspx) &quot;_ArcGISPro.Config.xml_&quot; used by .NET to control assembly binding&#41;.
+At start up, ArcGISPro.exe will read a configuration file named ArcGISPro.Config.xml co-located in the ArcGIS Pro bin folder &#40;this should **_not_** be confused with the [Application Configuration File](https://msdn.microsoft.com/en-us/library/aa374182(v=vs.85).aspx) &quot;_ArcGISPro.exe.config_&quot; used by .NET to control assembly binding&#41;.
 
 The following customizations can be configured:
 
