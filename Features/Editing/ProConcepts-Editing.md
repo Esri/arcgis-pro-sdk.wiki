@@ -161,10 +161,7 @@ The following example shows a Clip, Cut, and Planarize operation on a single fea
    op.Planarize(featureLayer, new List<long>() { oid});
 
    //Execute them all together (in the order they were declared)
-   op.Execute();
-
-   //or use async flavor
-   //await op.ExecuteAsync();
+   await op.ExecuteAsync();
 
    if (!op.IsSucceeded) {
      //TODO: get the op.ErrorMessage, inform the user
