@@ -424,7 +424,7 @@ In the example, the CreateChainedOperation method is combining the Create and Ad
 
         op2.AddAttachment(CurrentTemplate.Layer, newFeatureID, @"C:\Hydrant.jpg");
         op2.Execute();
-        return op2.IsSucceeded;
+        return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
       });
 ```
 
