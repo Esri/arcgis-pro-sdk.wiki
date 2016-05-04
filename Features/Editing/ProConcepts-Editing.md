@@ -453,7 +453,7 @@ snapOptions.XYTolerance = 100;
 await Snapping.SetOptionsAsync(myMap,snapOptions);
 ```
 
-The following example sets some general snapping options and set snapping availability for all PolyLine layers in the current map:
+The following example shows setting some general snapping options and set snapping availability for all polyline layers in the current map:
 
 ```C#
  internal static async Task ConfigureSnappingAsync() {
