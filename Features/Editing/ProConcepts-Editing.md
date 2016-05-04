@@ -7,7 +7,7 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
+Date:          05/04/2016
 ArcGIS Pro:    1.2
 Visual Studio: 2013, 2015
 ```
