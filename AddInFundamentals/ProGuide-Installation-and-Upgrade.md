@@ -189,7 +189,7 @@ If you do not have the **Automatically update extensions** option checked in Vis
 
 ###Upgrade from My Esri download
 
-You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com). The content of the ArcGISProSDK.msi file is identical to the content of the proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix files. Upgrade using the same mechanism you used to install the previous version of ArcGIS Pro SDK for .NET. See the FAQ [How do I know if I have used the VSIX or MSI mechanism to install ArcGIS Pro SDK for .NET?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-know-if-i-used-the-vsix-or-msi-mechanism-to-install-arcgis-pro-sdk-for-net).
+You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com). The content of the ArcGISProSDK.msi file is identical to the content of the proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix files. Upgrade using the same mechanism you used to install the previous version of ArcGIS Pro SDK for .NET. See the FAQ [How do I know if I have used the VSIX or MSI mechanism to install ArcGIS Pro SDK for .NET?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-know-if-i-have-used-the-vsix-or-msi-mechanism-to-install-arcgis-pro-sdk-for-net).
 
 | Upgrade method (choose one)|Use these files|
 | :------------- | :------------- |
