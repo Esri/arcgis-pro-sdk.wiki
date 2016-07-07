@@ -2,10 +2,16 @@
 
 ### ProSnippets: MapAuthoring
 
-* [Get a style in project](ProSnippets-MapAuthoring#how-to-get-a-style-in-project)<br>
+* [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
 * [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
 * [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
 * [Remove a style from project](ProSnippets-MapAuthoring#how-to-remove-a-style-from-project)<br>
+* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
+* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
+* [Determine if a style can be upgraded](ProSnippets-MapAuthoring#how-to-determine-if-a-style-can-be-upgraded)<br>
+* [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
+* [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
+* [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
 * [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
 * [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
 * [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
@@ -15,9 +21,9 @@
 * [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
 * [Construct a line symbol of specific color, size and line style](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-of-specific-color-size-and-line-style)<br>
 * [Construct a line symbol from a stroke](ProSnippets-MapAuthoring#how-to-construct-a-line-symbol-from-a-stroke)<br>
+* [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
+* [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
 * [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
-* [Add a style item to a style](ProSnippets-MapAuthoring#how-to-add-a-style-item-to-a-style)<br>
-* [Remove a style item from a style](ProSnippets-MapAuthoring#how-to-remove-a-style-item-from-a-style)<br>
 * [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
 * [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
 * [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
@@ -29,6 +35,7 @@
 * [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
 * [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
 * [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
 * [Find a map within a project and open it](ProSnippets-MapAuthoring#find-a-map-within-a-project-and-open-it)<br>
@@ -55,9 +62,19 @@
 * [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
 * [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
+* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
+* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
+* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
 * [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-map-s-basemap-layer)<br>
 * [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
 * [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
 * [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
+* [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
+* [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
+* [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
+* [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
+* [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
+* [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
 

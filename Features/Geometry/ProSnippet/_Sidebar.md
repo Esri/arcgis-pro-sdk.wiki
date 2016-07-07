@@ -8,8 +8,10 @@
 * [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system-from-well-known-ids)<br>
 * [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system-from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
+* [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
+* [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
 * [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline-from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
 * [Get the parts of a Polyline](ProSnippets-Geometry#get-the-parts-of-a-polyline)<br>

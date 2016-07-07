@@ -1,12 +1,13 @@
-
+  
 ```
-Language:      C#
-Subject:       MapExploration
-Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          3/1/2016
-ArcGIS Pro:    1.2
-Visual Studio: 2013, 2015
+Language:              C#  
+Subject:               MapExploration  
+Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:          Esri, http://www.esri.com  
+Date:                  6/24/2016  
+ArcGIS Pro:            1.3  
+Visual Studio:         2013, 2015  
+.NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -320,7 +321,7 @@ internal class SketchTool_WithSymbol : MapTool
       //Set the Sketch Symbol if it hasn't already been set.
       if (SketchSymbol != null)
         return;
-      var polygonSymbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.CreateRGBColor(24, 69, 59), SimpleFillStyle.Solid, SymbolFactory.ConstructStroke(ColorFactory.Black, 1.0, SimpleLineStyle.Dash));
+      var polygonSymbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.CreateRGBColor(24, 69, 59), SimpleFillStyle.Solid, SymbolFactory.ConstructStroke(ColorFactory.BlackRGB, 1.0, SimpleLineStyle.Dash));
       SketchSymbol = SymbolFactory.MakeSymbolReference(polygonSymbol);
     });
   }

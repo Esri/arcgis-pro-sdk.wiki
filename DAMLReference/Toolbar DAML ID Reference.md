@@ -3,13 +3,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
 <ul>
 <li><a href="#editing">Editing</a></li>
+<li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
 <li><a href="#mapping">Mapping</a></li>
 <li><a href="#workflow">Workflow</a></li>
@@ -19,6 +20,14 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr>
 <td><i>esri_editing_CurrentZToolbar</i> 
+                    
+                    <i></i></td > 
+</tr>
+</table>
+<h4><a id="geoprocessing">GeoProcessing</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_modelbuilder_labelTextFontToolBar</i> 
                     
                     <i></i></td > 
 </tr>
@@ -33,6 +42,11 @@ Visual Studio: 2013, 2015
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_mapping_kmlLabelTextSymbolFontToolbar</i> 
+                    
+                    <i></i></td > 
+</tr>
 <tr>
 <td><i>esri_mapping_labelClassExpressionToolbar</i> 
                     

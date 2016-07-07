@@ -2,6 +2,7 @@
 
 ### ProSnippets: Geodatabase
 
+* [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
 * [Opening a File Geodatabase given the path](ProSnippets-Geodatabase#opening-a-file-geodatabase-given-the-path)<br>
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
 * [Opening an Enterprise Geodatabase using sde file path](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-sde-file-path)<br>
@@ -28,4 +29,13 @@
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
 * [Creating a Relationship](ProSnippets-Geodatabase#creating-a-relationship)<br>
 * [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship)<br>
+* [Evaluating a QueryDef on a single table](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-single-table)<br>
+* [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
+* [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
+* [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
+* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgis-core-data-table-for-the-querydescription)<br>
+* [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
+* [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
+* [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
+* [Create QueryDescription from a query for a SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-sqlite-database-table)<br>
 

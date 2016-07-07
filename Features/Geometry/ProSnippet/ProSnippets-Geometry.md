@@ -1,12 +1,13 @@
-
+  
 ```
-Language:      C#
-Subject:       Geometry
-Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          3/1/2016
-ArcGIS Pro:    1.2
-Visual Studio: 2013, 2015
+Language:              C#  
+Subject:               Geometry  
+Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:          Esri, http://www.esri.com  
+Date:                  6/24/2016  
+ArcGIS Pro:            1.3  
+Visual Studio:         2013, 2015  
+.NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -149,6 +150,61 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
+##Builder Properties
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // list of points
+  List<MapPoint> points = new List<MapPoint> 
+  { 
+    MapPointBuilder.CreateMapPoint(0, 0, 2, 3, 1), 
+    MapPointBuilder.CreateMapPoint(1, 1, 5, 6),
+    MapPointBuilder.CreateMapPoint(2, 1, 6),
+    MapPointBuilder.CreateMapPoint(0, 0)
+  };
+
+  // will have attributes because it is created with convenience method
+  Polyline polylineWithAttrs = PolylineBuilder.CreatePolyline(points);
+
+  bool hasZ = polylineWithAttrs.HasZ;          // hasZ = true
+  bool hasM = polylineWithAttrs.HasM;          // hasM = true
+  bool hasID = polylineWithAttrs.HasID;        // hasID = true
+
+  // will not have attributes because it is passed something other than an attributed polyline
+  PolylineBuilder polylineB = new PolylineBuilder(points);
+  hasZ = polylineB.HasZ;                      // hasZ = false
+  hasM = polylineB.HasM;                      // hasM = false
+  hasID = polylineB.HasID;                    // hasID = false
+
+  // will have attributes because it is passed an attributed polyline
+  polylineB = new PolylineBuilder(polylineWithAttrs);
+  hasZ = polylineB.HasZ;                      // hasZ = true
+  hasM = polylineB.HasM;                      // hasM = true
+  hasID = polylineB.HasID;                    // hasID = true
+
+
+  // will have attributes because it is created with convenience method
+  Polygon polygonWithAttrs = PolygonBuilder.CreatePolygon(points);
+  hasZ = polygonWithAttrs.HasZ;               // hasZ = true
+  hasM = polygonWithAttrs.HasM;               // hasM = true
+  hasID = polygonWithAttrs.HasID;             // hasID = true
+
+  // will not have attributes because it is passed something other than an attributed polygon
+  PolygonBuilder polygonB = new PolygonBuilder(points);
+  hasZ = polygonB.HasZ;                       // hasZ = false
+  hasM = polygonB.HasM;                       // hasM = false
+  hasID = polygonB.HasID;                     // hasID = false
+
+  // will have attributes because it is passed an attributed polygon
+  polygonB = new PolygonBuilder(polygonWithAttrs);
+  hasZ = polygonB.HasZ;                       // hasZ = true
+  hasM = polygonB.HasM;                       // hasM = true
+  hasID = polygonB.HasID;                     // hasID = true
+});
+
+```
+  
 ##Construct a MapPoint
 ```cs
 // methods need to run on the MCT
@@ -174,18 +230,65 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  MapPointBuilder mb = new MapPointBuilder();
-  bool isEmpty = mb.IsEmpty;    // isEmpty = true
-  mb.SetValues(1.0, 2.0, 3.0);
+  MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0);
   bool hasZ = mb.HasZ;          // hasZ = true
   bool hasM = mb.HasM;          // hasM = false
+  bool hasID = mb.HasID;        // hasID = false
 
   MapPoint pt = mb.ToGeometry();
-  double x = pt.X;
-  double y = pt.Y;
-  double z = pt.Z;
-  double m = pt.M;              // m = Nan
-  isEmpty = pt.IsEmpty;         // isEmpty = false
+  double x = pt.X;                  // x = 1.0
+  double y = pt.Y;                  // y = 2.0
+  double z = pt.Z;                  // z = 3.0
+  double m = pt.M;                  // m = Nan
+  int ID = pt.ID;                   // ID = 0
+  hasZ = pt.HasZ;                   // hasZ = true
+  hasM = pt.HasM;                   // hasM = false
+  hasID = pt.HasID;                 // hasID = false
+  bool isEmpty = pt.IsEmpty;        // isEmpty = false
+
+  MapPoint pt2 = MapPointBuilder.CreateMapPoint(pt);
+  x = pt.X;                   // x = 1.0
+  y = pt.Y;                   // y = 2.0
+  z = pt.Z;                   // z = 3.0
+  m = pt.M;                   // m = Nan
+  hasZ = pt2.HasZ;            // hasZ = true
+  hasM = pt2.HasM;            // hasM = false
+  hasID = pt2.HasID;          // hasID = false
+});
+
+```
+  
+##MapPoint IsEqual
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  MapPoint pt = MapPointBuilder.CreateMapPoint(1, 2, 3, 4, 5);
+  int ID = pt.ID;           // ID = 5
+  bool hasID = pt.HasID;    // hasID = true
+
+  MapPoint pt2 = MapPointBuilder.CreateMapPoint(1, 2, 3, 4, 0);
+  ID = pt2.ID;              // ID = 0
+  hasID = pt2.HasID;        // hasID = true
+
+  MapPoint pt3 = MapPointBuilder.CreateMapPoint(1, 2, 3, 4);
+  ID = pt3.ID;              // ID = 0
+  hasID = pt3.HasID;        // hasID = false
+
+  MapPoint pt4 = MapPointBuilder.CreateMapPoint(1, 2, 3, 44);
+  ID = pt4.ID;              // ID = 0
+  hasID = pt4.HasID;        // hasID = false
+  bool hasM = pt4.HasM;     // hasM = true
+
+  MapPoint pt5 = MapPointBuilder.CreateMapPoint(1, 2, 3);
+  ID = pt5.ID;              // ID = 0
+  hasID = pt5.HasID;        // hasID = false
+  hasM = pt5.HasM;          // hasM = false
+
+  bool isEqual = pt.IsEqual(pt2);     // isEqual = false      // different IDs
+  isEqual = pt2.IsEqual(pt3);         // isEqual = false      // HasId is different
+  isEqual = pt4.IsEqual(pt3);         // isEqual = false      // different Ms
+  isEqual = pt.IsEqual(pt5);          // isEqual = false      // pt has M, id but pt5 does not.  
 });
 
 ```

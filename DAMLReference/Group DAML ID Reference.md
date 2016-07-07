@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -22,7 +22,7 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_project_layerTemplate"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema16.png"></span></td>
+<td><span title="esri_project_layerTemplate"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema16.png"></span></td>
 <td>Layer Templates<br><i>esri_project_layerTemplate</i> 
                     
                     <i></i></td > 
@@ -32,25 +32,37 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_core_clipboardGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td><span title="esri_core_clipboardGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
 <td>Clipboard<br><i>esri_core_clipboardGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_core_dockWindows"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow16.png"></span></td>
+<td><span title="esri_core_dockWindows"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow16.png"></span></td>
 <td>Windows<br><i>esri_core_dockWindows</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_core_projectData"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td>
+<td></td> 
+<td>Navigate<br><i>esri_core_previewNavigateGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Preview<br><i>esri_core_previewPreviewGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_projectData"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td>
 <td>Project<br><i>esri_core_projectData</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_core_projectViewOptionsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
+<td><span title="esri_core_projectViewOptionsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
 <td>Options<br><i>esri_core_projectViewOptionsGroup</i> 
                     
                     <i></i></td > 
@@ -60,37 +72,37 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_editing_EditGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow16.png"></span></td>
+<td><span title="esri_editing_EditGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow16.png"></span></td>
 <td>Tools<br><i>esri_editing_EditGallery</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_editing_elevationGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingZTemplates16.png"></span></td>
+<td><span title="esri_editing_elevationGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingZTemplates16.png"></span></td>
 <td>Elevation<br><i>esri_editing_elevationGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_editing_Features"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
+<td><span title="esri_editing_Features"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
 <td>Features<br><i>esri_editing_Features</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_editing_Manage"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td>
+<td><span title="esri_editing_Manage"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td>
 <td>Manage Edits<br><i>esri_editing_Manage</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_editing_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
+<td><span title="esri_editing_selectionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br><i>esri_editing_selectionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_editing_Snapping"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowListBySnapping16.png"></span></td>
+<td><span title="esri_editing_Snapping"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowListBySnapping16.png"></span></td>
 <td>Snapping<br><i>esri_editing_Snapping</i> 
                     
                     <i></i></td > 
@@ -142,20 +154,26 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_geoprocessing_analysis2"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
+<td><span title="esri_geoprocessing_analysis2"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
 <td>Tools<br><i>esri_geoprocessing_analysis2</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_geoprocessing_analysisTools"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingResultsFolder16.png"></span></td>
+<td><span title="esri_geoprocessing_analysisTools"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingResultsFolder16.png"></span></td>
 <td>Geoprocessing<br><i>esri_geoprocessing_analysisTools</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>DataInterop<br><i>esri_geoprocessing_datainterop_group</i> 
+<td>Data Interoperability<br><i>esri_geoprocessing_datainterop_group</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_geoprocessing_portal"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
+<td>Portal<br><i>esri_geoprocessing_portal</i> 
                     
                     <i></i></td > 
 </tr>
@@ -166,7 +184,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_editGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
 <td>Clipboard<br><i>esri_modelbuilder_editGroup</i> 
                     
                     <i></i></td > 
@@ -178,37 +196,43 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_groupGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderGroup32.png"></span></td>
 <td>Group<br><i>esri_modelbuilder_groupGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_insertGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolbox32.png"></span></td>
 <td>Insert<br><i>esri_modelbuilder_insertGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_labelTextFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
+<td>Text<br><i>esri_modelbuilder_labelTextFormatGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_modeGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderSelect16.png"></span></td>
 <td>Mode<br><i>esri_modelbuilder_modeGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_newModelGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td>
 <td>Model<br><i>esri_modelbuilder_newModelGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_runGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td>
 <td>Run<br><i>esri_modelbuilder_runGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_modelbuilder_viewGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAutoLayout32.png"></span></td>
 <td>View<br><i>esri_modelbuilder_viewGroup</i> 
                     
                     <i></i></td > 
@@ -224,19 +248,19 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_arrangeGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td>
+<td><span title="esri_layouts_arrangeGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td>
 <td>Arrange<br><i>esri_layouts_arrangeGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_backgroundFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
+<td><span title="esri_layouts_backgroundFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
 <td>Background<br><i>esri_layouts_backgroundFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_borderFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
+<td><span title="esri_layouts_borderFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
 <td>Border<br><i>esri_layouts_borderFormatGroup</i> 
                     
                     <i></i></td > 
@@ -248,7 +272,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_insertGraphicGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td>
+<td><span title="esri_layouts_insertGraphicGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td>
 <td>Graphics<br><i>esri_layouts_insertGraphicGroup</i> 
                     
                     <i></i></td > 
@@ -260,13 +284,13 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_insertMapSurroundGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow16.png"></span></td>
+<td><span title="esri_layouts_insertMapSurroundGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow16.png"></span></td>
 <td>Map Surrounds<br><i>esri_layouts_insertMapSurroundGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_insertTextGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td>
+<td><span title="esri_layouts_insertTextGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td>
 <td>Text<br><i>esri_layouts_insertTextGroup</i> 
                     
                     <i></i></td > 
@@ -278,43 +302,31 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_legendMapFrameGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td>
+<td><span title="esri_layouts_legendMapFrameGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td>
 <td>Map Frame<br><i>esri_layouts_legendMapFrameGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_lineFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_lineFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
 <td>Symbol<br><i>esri_layouts_lineFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_mapActivatedPageNavigateGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td>
+<td><span title="esri_layouts_mapActivatedPageNavigateGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td>
 <td>Navigate<br><i>esri_layouts_mapActivatedPageNavigateGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
-<td>Map<br><i>esri_layouts_mapFrameDesignGroup</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td><span title="esri_layouts_mapFrameGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td>
+<td><span title="esri_layouts_mapFrameGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td>
 <td>Map<br><i>esri_layouts_mapFrameGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
-<td>Reshape<br><i>esri_layouts_mapFrameReshapeGroup</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td><span title="esri_layouts_mapSurroundMapFrameGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td>
+<td><span title="esri_layouts_mapSurroundMapFrameGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td>
 <td>Map Frame<br><i>esri_layouts_mapSurroundMapFrameGroup</i> 
                     
                     <i></i></td > 
@@ -326,97 +338,97 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_northArrowFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_northArrowFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
 <td>Symbol<br><i>esri_layouts_northArrowFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pageDesignGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td>
+<td><span title="esri_layouts_pageDesignGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td>
 <td>Page Setup<br><i>esri_layouts_pageDesignGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pageNavigateGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td>
+<td><span title="esri_layouts_pageNavigateGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td>
 <td>Navigate<br><i>esri_layouts_pageNavigateGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pageShowGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Rulers16.png"></span></td>
+<td><span title="esri_layouts_pageShowGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Rulers16.png"></span></td>
 <td>Show<br><i>esri_layouts_pageShowGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pointFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_pointFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
 <td>Symbol<br><i>esri_layouts_pointFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_polygonFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_polygonFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
 <td>Symbol<br><i>esri_layouts_polygonFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarDivisionsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarDivisions16.png"></span></td>
+<td><span title="esri_layouts_scaleBarDivisionsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarDivisions16.png"></span></td>
 <td>Divisions<br><i>esri_layouts_scaleBarDivisionsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_scaleBarFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
 <td>Symbol<br><i>esri_layouts_scaleBarFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarMarksGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarMarks16.png"></span></td>
+<td><span title="esri_layouts_scaleBarMarksGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarMarks16.png"></span></td>
 <td>Marks<br><i>esri_layouts_scaleBarMarksGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarNumbersGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarNumbers16.png"></span></td>
+<td><span title="esri_layouts_scaleBarNumbersGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarNumbers16.png"></span></td>
 <td>Numbers<br><i>esri_layouts_scaleBarNumbersGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarUnitsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarUnits16.png"></span></td>
+<td><span title="esri_layouts_scaleBarUnitsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarUnits16.png"></span></td>
 <td>Units<br><i>esri_layouts_scaleBarUnitsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool16.png"></span></td>
+<td><span title="esri_layouts_selectionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool16.png"></span></td>
 <td>Elements<br><i>esri_layouts_selectionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_shadowFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
+<td><span title="esri_layouts_shadowFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
 <td>Drop Shadow<br><i>esri_layouts_shadowFormatGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_sizeAndPositionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementSize16.png"></span></td>
+<td><span title="esri_layouts_sizeAndPositionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementSize16.png"></span></td>
 <td>Size & Position<br><i>esri_layouts_sizeAndPositionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_subElementGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CurrentSelectionGroup16.png"></span></td>
+<td><span title="esri_layouts_subElementGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/CurrentSelectionGroup16.png"></span></td>
 <td>Current Selection<br><i>esri_layouts_subElementGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_textFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
+<td><span title="esri_layouts_textFormatGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
 <td>Text Symbol<br><i>esri_layouts_textFormatGroup</i> 
                     
                     <i></i></td > 
@@ -468,61 +480,61 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_activeRange"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
+<td><span title="esri_mapping_activeRange"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
 <td>Active Range<br><i>esri_mapping_activeRange</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animation"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimBuild16.png"></span></td>
+<td><span title="esri_mapping_animation"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimBuild16.png"></span></td>
 <td>Animation<br><i>esri_mapping_animation</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animationAppend"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimAppendKey32.png"></span></td>
+<td><span title="esri_mapping_animationAppend"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimAppendKey32.png"></span></td>
 <td>Create<br><i>esri_mapping_animationAppend</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animationExport"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimExportMovie32.png"></span></td>
+<td><span title="esri_mapping_animationExport"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimExportMovie32.png"></span></td>
 <td>Export<br><i>esri_mapping_animationExport</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animationKeyframe"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimSetKey32.png"></span></td>
+<td><span title="esri_mapping_animationKeyframe"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimSetKey32.png"></span></td>
 <td>Edit<br><i>esri_mapping_animationKeyframe</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animationPlayback"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
+<td><span title="esri_mapping_animationPlayback"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
 <td>Playback<br><i>esri_mapping_animationPlayback</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_animationVisualization"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LooseCurve16.png"></span></td>
+<td><span title="esri_mapping_animationVisualization"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LooseCurve16.png"></span></td>
 <td>Display<br><i>esri_mapping_animationVisualization</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_currentRange"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
+<td><span title="esri_mapping_currentRange"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
 <td>Current Range<br><i>esri_mapping_currentRange</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_currentTime"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime16.png"></span></td>
+<td><span title="esri_mapping_currentTime"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime16.png"></span></td>
 <td>Current Time<br><i>esri_mapping_currentTime</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_designViewGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView16.png"></span></td>
+<td><span title="esri_mapping_designViewGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView16.png"></span></td>
 <td>Design<br><i>esri_mapping_designViewGroup</i> 
                     
                     <i></i></td > 
@@ -534,7 +546,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_featureLayerAttributeGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td>
+<td><span title="esri_mapping_featureLayerAttributeGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td>
 <td>Table<br><i>esri_mapping_featureLayerAttributeGroup</i> 
                     
                     <i></i></td > 
@@ -546,73 +558,79 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_fullRange"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FullRangeExtent16.png"></span></td>
+<td><span title="esri_mapping_fullRange"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FullRangeExtent16.png"></span></td>
 <td>Full Extent<br><i>esri_mapping_fullRange</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_fullTime"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FullTimeExtent16.png"></span></td>
+<td><span title="esri_mapping_fullTime"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FullTimeExtent16.png"></span></td>
 <td>Full Extent<br><i>esri_mapping_fullTime</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_imageServiceLayerToolsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
+<td><span title="esri_mapping_imageServiceLayerToolsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
 <td>Tools<br><i>esri_mapping_imageServiceLayerToolsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_inquiryGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupChartInfographic16.png"></span></td>
+<td><span title="esri_mapping_inquiryGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PopupChartInfographic16.png"></span></td>
 <td>Inquiry<br><i>esri_mapping_inquiryGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRibbonLabeling16.png"></span></td>
+<td><span title="esri_mapping_kmlLayerLabelingTextSymbolGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol16.png"></span></td>
+<td>Text Symbol<br><i>esri_mapping_kmlLayerLabelingTextSymbolGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_labelingGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapRibbonLabeling16.png"></span></td>
 <td>Labeling<br><i>esri_mapping_labelingGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingLabelClassGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonLabelClass16.png"></span></td>
+<td><span title="esri_mapping_labelingLabelClassGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonLabelClass16.png"></span></td>
 <td>Label Class<br><i>esri_mapping_labelingLabelClassGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingLayerGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonLayer16.png"></span></td>
+<td><span title="esri_mapping_labelingLayerGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonLayer16.png"></span></td>
 <td>Layer<br><i>esri_mapping_labelingLayerGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingMapGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRibbonLabeling16.png"></span></td>
+<td><span title="esri_mapping_labelingMapGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapRibbonLabeling16.png"></span></td>
 <td>Map<br><i>esri_mapping_labelingMapGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingPlacementStyleGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement16.png"></span></td>
+<td><span title="esri_mapping_labelingPlacementStyleGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement16.png"></span></td>
 <td>Label Placement<br><i>esri_mapping_labelingPlacementStyleGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingScalesGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
+<td><span title="esri_mapping_labelingScalesGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
 <td>Visibility Range<br><i>esri_mapping_labelingScalesGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelingTextSymbolGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol16.png"></span></td>
+<td><span title="esri_mapping_labelingTextSymbolGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol16.png"></span></td>
 <td>Text Symbol<br><i>esri_mapping_labelingTextSymbolGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layer3DGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td>
+<td><span title="esri_mapping_layer3DGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td>
 <td>3D<br><i>esri_mapping_layer3DGroup</i> 
                     
                     <i></i></td > 
@@ -624,85 +642,85 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerDefQueryGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQuery16.png"></span></td>
+<td><span title="esri_mapping_layerDefQueryGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQuery16.png"></span></td>
 <td>Definition Query<br><i>esri_mapping_layerDefQueryGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerEffectsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>
+<td><span title="esri_mapping_layerEffectsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>
 <td>Effects<br><i>esri_mapping_layerEffectsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerExtrusion"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerExtrusionPolygonBase16.png"></span></td>
+<td><span title="esri_mapping_layerExtrusion"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerExtrusionPolygonBase16.png"></span></td>
 <td>Extrusion<br><i>esri_mapping_layerExtrusion</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerRelationshipsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSpatialJoin16.png"></span></td>
+<td><span title="esri_mapping_layerRelationshipsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableSpatialJoin16.png"></span></td>
 <td>Relationship<br><i>esri_mapping_layerRelationshipsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerScaleVisibilityGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
+<td><span title="esri_mapping_layerScaleVisibilityGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
 <td>Visibility Range<br><i>esri_mapping_layerScaleVisibilityGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerSelectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td>
+<td><span title="esri_mapping_layerSelectionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td>
 <td>Selection<br><i>esri_mapping_layerSelectionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerSymbology"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td><span title="esri_mapping_layerSymbology"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
 <td>Drawing<br><i>esri_mapping_layerSymbology</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerSymbologyMixedLayers"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td><span title="esri_mapping_layerSymbologyMixedLayers"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
 <td>Drawing<br><i>esri_mapping_layerSymbologyMixedLayers</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerSymbologyWMSSubLayers"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td><span title="esri_mapping_layerSymbologyWMSSubLayers"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
 <td>Drawing<br><i>esri_mapping_layerSymbologyWMSSubLayers</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerToolsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFeatures16.png"></span></td>
+<td><span title="esri_mapping_layerToolsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFeatures16.png"></span></td>
 <td>Export<br><i>esri_mapping_layerToolsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerVersioningGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingUnselectedGeodatabase16.png"></span></td>
+<td><span title="esri_mapping_layerVersioningGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingUnselectedGeodatabase16.png"></span></td>
 <td>Versioning<br><i>esri_mapping_layerVersioningGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_mapGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent16.png"></span></td>
+<td><span title="esri_mapping_mapGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent16.png"></span></td>
 <td>Layer<br><i>esri_mapping_mapGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_mosaicLayerSelectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
+<td><span title="esri_mapping_mosaicLayerSelectionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br><i>esri_mapping_mosaicLayerSelectionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_navigateGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool16.png"></span></td>
+<td><span title="esri_mapping_navigateGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool16.png"></span></td>
 <td>Navigate<br><i>esri_mapping_navigateGroup</i> 
                     
                     <i></i></td > 
@@ -714,103 +732,109 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rangePlayback"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
+<td><span title="esri_mapping_rangePlayback"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
 <td>Playback<br><i>esri_mapping_rangePlayback</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rangeStep"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderStepForward16.png"></span></td>
+<td><span title="esri_mapping_rangeStep"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SliderStepForward16.png"></span></td>
 <td>Step<br><i>esri_mapping_rangeStep</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerCompressionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterCompression16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerCompressionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterCompression16.png"></span></td>
 <td>Compression<br><i>esri_mapping_rasterLayerCompressionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerEnhancementGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsBrightness16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerEnhancementGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsBrightness16.png"></span></td>
 <td>Enhancement<br><i>esri_mapping_rasterLayerEnhancementGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerImageDisplayOrderGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerImageDisplayOrderGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod16.png"></span></td>
 <td>Image Display Order<br><i>esri_mapping_rasterLayerImageDisplayOrderGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerMultidimensionalGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerMultidimensionalGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Multidimensional Filter<br><i>esri_mapping_rasterLayerMultidimensionalGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerProcessingTemplatesGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerProcessingTemplatesGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate16.png"></span></td>
 <td>Processing<br><i>esri_mapping_rasterLayerProcessingTemplatesGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerRenderingGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerRenderingGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
 <td>Rendering<br><i>esri_mapping_rasterLayerRenderingGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerRotateGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageTopUp16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerRotateGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageTopUp16.png"></span></td>
 <td>Rotate<br><i>esri_mapping_rasterLayerRotateGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerToolsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
+<td><span title="esri_mapping_rasterLayerToolsGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
 <td>Tools<br><i>esri_mapping_rasterLayerToolsGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_sceneGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_To_Front32.png"></span></td>
+<td><span title="esri_mapping_sceneGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_To_Front32.png"></span></td>
 <td>Scene<br><i>esri_mapping_sceneGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
+<td><span title="esri_mapping_selectionGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br><i>esri_mapping_selectionGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_syncViewGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SyncCenter16.png"></span></td>
+<td><span title="esri_mapping_syncViewGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SyncCenter16.png"></span></td>
 <td>Link<br><i>esri_mapping_syncViewGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_thumbnailGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate16.png"></span></td>
+<td><span title="esri_mapping_thumbnailGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate16.png"></span></td>
 <td>Thumbnail<br><i>esri_mapping_thumbnailGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_timePlayback"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
+<td><span title="esri_mapping_timePlayback"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
 <td>Playback<br><i>esri_mapping_timePlayback</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_timeStep"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderStepForward16.png"></span></td>
+<td><span title="esri_mapping_timeSnapping"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FullTimeExtent16.png"></span></td>
+<td>Snapping<br><i>esri_mapping_timeSnapping</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_timeStep"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SliderStepForward16.png"></span></td>
 <td>Step<br><i>esri_mapping_timeStep</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_timeZoneGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FullTimeExtent16.png"></span></td>
+<td><span title="esri_mapping_timeZoneGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FullTimeExtent16.png"></span></td>
 <td>Time Zone<br><i>esri_mapping_timeZoneGroup</i> 
                     
                     <i></i></td > 
@@ -823,30 +847,30 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Version Changes<br><i>esri_mapping_VersionChangesGroup</i> 
+<td>Manage Versions<br><i>esri_mapping_VersionChangesGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_versionMapViewGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingUnselectedGeodatabase16.png"></span></td>
+<td><span title="esri_mapping_versionMapViewGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingUnselectedGeodatabase16.png"></span></td>
 <td> Map View <br><i>esri_mapping_versionMapViewGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_viewGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td>
+<td><span title="esri_mapping_viewGroup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td>
 <td>View<br><i>esri_mapping_viewGroup</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_project_styles"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td><span title="esri_project_styles"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
 <td>Styles<br><i>esri_project_styles</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_project_styles_home"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td><span title="esri_project_styles_home"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
 <td>Styles<br><i>esri_project_styles_home</i> 
                     
                     <i></i></td > 
@@ -940,6 +964,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Navigate<br><i>esri_workflow_navigateGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Offline<br><i>esri_workflow_offlineGroup</i> 
                     
                     <i></i></td > 
 </tr>

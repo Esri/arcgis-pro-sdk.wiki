@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -21,7 +21,7 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_layerTemplateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema32.png"></span></td>
+<td><span title="esri_layerTemplateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema32.png"></span></td>
 <td>Gallery<br><i>esri_layerTemplateGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
@@ -31,7 +31,7 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_EditFeaturesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td>
+<td><span title="esri_EditFeaturesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td>
 <td>Editor tool gallery<br><i>esri_EditFeaturesGallery</i> 
                     
                     <br>Condition: <i>esri_editing_EditingCondition</i></td > 
@@ -41,7 +41,7 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_geoprocessingGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
+<td><span title="esri_geoprocessingGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
 <td>Geoprocessing Tool Gallery<br><i>esri_geoprocessingGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
@@ -63,13 +63,13 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_dynamicTextGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td>
+<td><span title="esri_layouts_dynamicTextGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td>
 <td>Dynamic Text<br><i>esri_layouts_dynamicTextGallery</i> 
                     <br>Create new dynamic text.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_gallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNew32.png"></span></td>
+<td><span title="esri_layouts_gallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNew32.png"></span></td>
 <td>New Layout<br><i>esri_layouts_gallery</i> 
                     <br>Choose a layout by choosing a page size.
                     <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
@@ -87,31 +87,31 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_mapFrameSourceGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td>
+<td><span title="esri_layouts_mapFrameSourceGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td>
 <td>Source<br><i>esri_layouts_mapFrameSourceGallery</i> 
                     <br>Choose the map associated with the map frame in the layout.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_mapSurroundMapFrameGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td>
+<td><span title="esri_layouts_mapSurroundMapFrameGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td>
 <td>Map Frame<br><i>esri_layouts_mapSurroundMapFrameGallery</i> 
                     <br>Select a map frame for the map surround in the layout.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_newExtentIndicatorMapFrameGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Insert_Extent_Indicator16.png"></span></td>
+<td><span title="esri_layouts_newExtentIndicatorMapFrameGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Insert_Extent_Indicator16.png"></span></td>
 <td>Extent Indicator<br><i>esri_layouts_newExtentIndicatorMapFrameGallery</i> 
                     <br>Add an extent indicator for the specified map frame.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_newMapFrameGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNew32.png"></span></td>
+<td><span title="esri_layouts_newMapFrameGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNew32.png"></span></td>
 <td>Map Frame<br><i>esri_layouts_newMapFrameGallery</i> 
                     <br>Create a new map frame in the layout by choosing a map.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_northArrowStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow32.png"></span></td>
+<td><span title="esri_layouts_northArrowStyleGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow32.png"></span></td>
 <td>North Arrow<br><i>esri_layouts_northArrowStyleGallery</i> 
                     <br>Create a new north arrow by choosing a style in the layout.
                     <i></i></td > 
@@ -123,13 +123,13 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pageOrientationGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutOrientation32.png"></span></td>
+<td><span title="esri_layouts_pageOrientationGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutOrientation32.png"></span></td>
 <td>Orientation<br><i>esri_layouts_pageOrientationGallery</i> 
                     <br>Choose orientation of the layout.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_pageSizeGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSize16.png"></span></td>
+<td><span title="esri_layouts_pageSizeGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSize16.png"></span></td>
 <td>Size<br><i>esri_layouts_pageSizeGallery</i> 
                     <br>Size of the layout.
                     <i></i></td > 
@@ -159,7 +159,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_scaleBarStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBar32.png"></span></td>
+<td><span title="esri_layouts_scaleBarStyleGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBar32.png"></span></td>
 <td>Scale Bar<br><i>esri_layouts_scaleBarStyleGallery</i> 
                     <br>Create a new scale bar by choosing a style in the layout.
                     <i></i></td > 
@@ -171,9 +171,9 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_seriesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapSeries32.png"></span></td>
-<td>Series<br><i>esri_layouts_seriesGallery</i> 
-                    <br>Define a map series for the layout
+<td><span title="esri_layouts_seriesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapSeries32.png"></span></td>
+<td><i>esri_layouts_seriesGallery</i> 
+                    
                     <i></i></td > 
 </tr>
 <tr>
@@ -199,43 +199,43 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_mapping_addDataGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
+<td><span title="esri_mapping_addDataGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
 <td>Add Data<br><i>esri_mapping_addDataGallery</i> 
                     <br>Open add data gallery
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_basemapGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>
+<td><span title="esri_mapping_basemapGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>
 <td>Basemap<br><i>esri_mapping_basemapGallery</i> 
                     <br>Choose basemap
                     <br>Condition: <i>esri_mapping_BasemapGalleryCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_bookmarksNavigateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreate32.png"></span></td>
+<td><span title="esri_mapping_bookmarksNavigateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreate32.png"></span></td>
 <td>Bookmarks<br><i>esri_mapping_bookmarksNavigateGallery</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_bookmarksUpdateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
+<td><span title="esri_mapping_bookmarksUpdateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
 <td>Update<br><i>esri_mapping_bookmarksUpdateGallery</i> 
                     <br>Update bookmark
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_importToKeyframeGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimImport32.png"></span></td>
+<td><span title="esri_mapping_importToKeyframeGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimImport32.png"></span></td>
 <td>Import<br><i>esri_mapping_importToKeyframeGallery</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelPlacementStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement32.png"></span></td>
+<td><span title="esri_mapping_labelPlacementStyleGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement32.png"></span></td>
 <td>Label Placement Style<br><i>esri_mapping_labelPlacementStyleGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_labeledLayer2DCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelTextSymbolStylesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol32.png"></span></td>
+<td><span title="esri_mapping_labelTextSymbolStylesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol32.png"></span></td>
 <td>Text Symbol Style<br><i>esri_mapping_labelTextSymbolStylesGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
@@ -256,70 +256,76 @@ Visual Studio: 2013, 2015
 <td></td> 
 <td>Type<br><i>esri_mapping_layerExtrusionTypeGallery</i> 
                     
-                    <br>Condition: <i>esri_mapping_only3DFeatureLayersSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_onlyFeatureLayersSelectedOn3DViewCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerSymbologyGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td><span title="esri_mapping_layerSymbologyGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
 <td>Symbology<br><i>esri_mapping_layerSymbologyGallery</i> 
                     <br>Open feature layer symbology gallery
                     <br>Condition: <i>esri_mapping_singleFeatureorGroupLayerSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterBandCombinationGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageBandCombination32.png"></span></td>
+<td><span title="esri_mapping_previewBasemapGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>
+<td>Basemap<br><i>esri_mapping_previewBasemapGallery</i> 
+                    <br>Choose basemap
+                    <br>Condition: <i>esri_mapping_PreviewBasemapGalleryCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_rasterBandCombinationGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageBandCombination32.png"></span></td>
 <td>Band Combination<br><i>esri_mapping_rasterBandCombinationGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_rasterLayerBandCombinationApplicableCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterLayerSymbologyGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td><span title="esri_mapping_rasterLayerSymbologyGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
 <td>Symbology<br><i>esri_mapping_rasterLayerSymbologyGallery</i> 
                     <br>Open raster layer symbology gallery
                     <br>Condition: <i>esri_mapping_allRasterLayersSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterMosaicMethodsGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod32.png"></span></td>
+<td><span title="esri_mapping_rasterMosaicMethodsGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod32.png"></span></td>
 <td>Sort<br><i>esri_mapping_rasterMosaicMethodsGallery</i> 
                     <br>Open raster mosaic methods gallery
                     <br>Condition: <i>esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterMosaicOperatorsGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicOperator32.png"></span></td>
+<td><span title="esri_mapping_rasterMosaicOperatorsGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicOperator32.png"></span></td>
 <td>Resolve Overlap<br><i>esri_mapping_rasterMosaicOperatorsGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterRenderingRulesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate32.png"></span></td>
+<td><span title="esri_mapping_rasterRenderingRulesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate32.png"></span></td>
 <td>Processing Templates<br><i>esri_mapping_rasterRenderingRulesGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_imageServiceAndMosaicLayerSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterResamplingTypeGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayResampling32.png"></span></td>
+<td><span title="esri_mapping_rasterResamplingTypeGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayResampling32.png"></span></td>
 <td>Resampling Type<br><i>esri_mapping_rasterResamplingTypeGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_allRasterLayersSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterStretchTypeGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayStretchType32.png"></span></td>
+<td><span title="esri_mapping_rasterStretchTypeGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayStretchType32.png"></span></td>
 <td>Stretch Type<br><i>esri_mapping_rasterStretchTypeGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_rasterLayerStretchTypeApplicableCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_rasterTemplateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterFunctionEditor32.png"></span></td>
+<td><span title="esri_mapping_rasterTemplateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterFunctionEditor32.png"></span></td>
 <td>Template<br><i>esri_mapping_rasterTemplateGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_simpleLayerGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddSimpleLayer32.png"></span></td>
+<td><span title="esri_mapping_simpleLayerGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AddSimpleLayer32.png"></span></td>
 <td>Add Preset<br><i>esri_mapping_simpleLayerGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_tableRelatesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatedData32.png"></span></td>
+<td><span title="esri_mapping_tableRelatesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatedData32.png"></span></td>
 <td>Related Data<br><i>esri_mapping_tableRelatesGallery</i> 
                     
                     <i></i></td > 
@@ -331,7 +337,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_wmsSubLayerSymbologyGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td><span title="esri_mapping_wmsSubLayerSymbologyGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
 <td>Symbology<br><i>esri_mapping_wmsSubLayerSymbologyGallery</i> 
                     <br>Open WMS sub layer symbology gallery
                     <br>Condition: <i>esri_mapping_WMSSubLayerSelectedCondition</i></td > 
@@ -341,19 +347,19 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_workflow_createJobGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobCreate32.png"></span></td>
+<td><span title="esri_workflow_createJobGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/JobCreate32.png"></span></td>
 <td>New Job<br><i>esri_workflow_createJobGallery</i> 
                     
                     <br>Condition: <i>esri_workflow_workflowCreateJobUserPrivilegeCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_workflow_jobModifyAttachments"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td>
+<td><span title="esri_workflow_jobModifyAttachments"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td>
 <td>Attachments<br><i>esri_workflow_jobModifyAttachments</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_workflow_jobModifyHolds"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericWarning32.png"></span></td>
+<td><span title="esri_workflow_jobModifyHolds"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericWarning32.png"></span></td>
 <td>Holds<br><i>esri_workflow_jobModifyHolds</i> 
                     
                     <br>Condition: <i>esri_workflow_unimplementedCondition</i></td > 

@@ -140,31 +140,31 @@
 <td><span title="esri_GDBCreateAddressLocatorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td>
 <td>Locator<br><i>esri_GDBCreateAddressLocatorButton</i> 
                     <br>Create a new locator in a geodatabase; not currently included in New context menu for geodatabases
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateCompositeAddressLocatorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td>
 <td>Composite Locator<br><i>esri_GDBCreateCompositeAddressLocatorButton</i> 
                     <br>Create a new locator in a geodatabase; not currently included in New context menu for geodatabases
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateFeatureClassButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassPolygon16.png"></span></td>
 <td>Feature Class<br><i>esri_GDBCreateFeatureClassButton</i> 
                     <br>Create a new feature class in a geodatabase; in New context menu for geodatabases and feature datasets
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateFeatureDatasetButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureDataset16.png"></span></td>
 <td>Feature Dataset<br><i>esri_GDBCreateFeatureDatasetButton</i> 
                     <br>Create a new feature dataset in a geodatabase; in New context menu for geodatabases
-                    <br>Condition: <i>esri_projectItem_geoDatabaseCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateMosaicDatasetButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseMosaicDataset16.png"></span></td>
 <td>Mosaic Dataset<br><i>esri_GDBCreateMosaicDatasetButton</i> 
                     <br>Create a new mosaic dataset in a geodatabase; in New context menu for geodatabases
-                    <br>Condition: <i>esri_projectItem_geoDatabaseCondition</i></td > 
+                    <br>Condition: <i>esri_license_HasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateNewPythonToolboxButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxPythonNew16.png"></span></td>
@@ -176,25 +176,25 @@
 <td><span title="esri_GDBCreateNewToolboxButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td>
 <td>Toolbox<br><i>esri_GDBCreateNewToolboxButton</i> 
                     <br>New Toolbox.
-                    <br>Condition: <i>esri_projectItem_geoDatabaseCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateRasterDatasetButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRasterGrid16.png"></span></td>
 <td>Raster Dataset<br><i>esri_GDBCreateRasterDatasetButton</i> 
                     <br>Create a raster dataset in a geodatabase; in New context menu for geodatabases
-                    <br>Condition: <i>esri_projectItem_geoDatabaseCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateRelationshipClassButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRelationship16.png"></span></td>
 <td>Relationship<br><i>esri_GDBCreateRelationshipClassButton</i> 
                     <br>Create a new relationship in a geodatabase; in New context menu for geodatabases and feature datasets
-                    <br>Condition: <i>esri_projectItem_geoDatabaseCondition</i></td > 
+                    <br>Condition: <i>esri_license_HasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBCreateTableButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseTable16.png"></span></td>
 <td>Table<br><i>esri_GDBCreateTableButton</i> 
                     <br>Create a new table in a geodatabase; in New context menu for geodatabases
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_GDBDatabaseConnectionPropertiesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
@@ -380,7 +380,7 @@
 <td><span title="esri_mapping_LocatorProperties"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
 <td>Locator Properties<br><i>esri_mapping_LocatorProperties</i> 
                     <br>Add a locator to the project; on locator and geocoding service context menu
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_license_HasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_portalLocatorProperties"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
@@ -434,7 +434,7 @@
 <td><span title="esri_projectGDBItemDelete"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
 <td>Delete<br><i>esri_projectGDBItemDelete</i> 
                     <br>Delete the selected geodatabase item; on geodatabase item context menus
-                    <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_openProjectState</i></td > 
 </tr>
 <tr>
 <td><span title="esri_projectItemAddAGSUserConnection"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISAdd16.png"></span></td>
@@ -489,6 +489,12 @@
 <td>New WMTS Server Connection<br><i>esri_projectItemAddWMTSConnection</i> 
                     <br>Create a new WMTS Server connection and add it to the project; on Servers context menu.
                     <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_projectItemDelete"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>Delete<br><i>esri_projectItemDelete</i> 
+                    <br>Delete the selected item; on item context menus
+                    <br>Condition: <i>esri_mapping_openProjectState</i></td > 
 </tr>
 <tr>
 <td><span title="esri_projectItemPropertiesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
@@ -607,6 +613,48 @@
 <td>Open<br><i>esri_core_openProjectButton</i> 
                     <br>Open an existing project; on quick access toolbar
                     <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewCaptureThumbnail"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
+<td>Create Thumbnail<br><i>esri_core_previewCaptureThumbnail</i> 
+                    
+                    <br>Condition: <i>esri_core_previewCaptureThumbnail_condition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewFixedZoomInButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td>
+<td>Fixed Zoom In<br><i>esri_core_previewFixedZoomInButton</i> 
+                    <br>Fixed zoom in
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewFixedZoomOutButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomOut_B_16.png"></span></td>
+<td>Fixed Zoom Out<br><i>esri_core_previewFixedZoomOutButton</i> 
+                    <br>Fixed zoom out
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewNextExtentButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail16.png"></span></td>
+<td>Next Extent<br><i>esri_core_previewNextExtentButton</i> 
+                    <br>Next extent
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewPrevExtentButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td>
+<td>Previous Extent<br><i>esri_core_previewPrevExtentButton</i> 
+                    <br>Previous extent
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewZoomFullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td>
+<td>Zoom Full Extent<br><i>esri_core_previewZoomFullButton</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_core_previewZoomToSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected16.png"></span></td>
+<td>Zoom To Selection<br><i>esri_core_previewZoomToSelectionButton</i> 
+                    <br>Zoom to selected features
+                    <br>Condition: <i>esri_core_previewZoomToSelectionButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_core_redoButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_32.png"></span></td>
@@ -733,6 +781,12 @@
                     <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_dataReviewer_OpenMetadataSelectedItems"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td>
+<td>Open<br><i>esri_dataReviewer_OpenMetadataSelectedItems</i> 
+                    <br>Open metadata of the Reviewer Results from Reviewer Results pane
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_dataReviewer_PanToSelectedItems"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td>
 <td>Pan To Results<br><i>esri_dataReviewer_PanToSelectedItems</i> 
                     <br>Pan to Reviewer Results from Reviewer Results pane
@@ -824,7 +878,7 @@
 <td><span title="esri_editing_AlignEdgeCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignEdge32.png"></span></td>
 <td>Align Edge<br><i>esri_editing_AlignEdgeCommand</i> 
                     <br>Align topological edges.
-                    <br>Condition: <i>esri_editing_TopologyMapCondition</i></td > 
+                    <br>Condition: <i>esri_editing_TopologyCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_AlignFeaturesCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignToShape32.png"></span></td>
@@ -969,6 +1023,12 @@
 <td>Bezier Curve Segment<br><i>esri_editing_BezierConstructor</i> 
                     <br>Sketch line segment as a Bezier curve on the map.
                     <br>Condition: <i>esri_editing_LineSketch_condition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_BufferFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBuffer32.png"></span></td>
+<td>Buffer<br><i>esri_editing_BufferFeatures</i> 
+                    <br>Creates buffer polygons around input features to a specified distance.
+                    <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -1139,10 +1199,106 @@
                     <br>Condition: <i>esri_editing_LineSketch_condition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_errorInspectorClearSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ClearSelection16.png"></span></td>
+<td>Clear<br><i>esri_editing_errorInspectorClearSelectionButton</i> 
+                    <br>Clear selected error rows within table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorFlashButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td>
+<td>Flash<br><i>esri_editing_errorInspectorFlashButton</i> 
+                    <br>Flash in map the error feature in the current row within table
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorMapExtentFilter"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FilterMapExtent16.png"></span></td>
+<td>Map Extent<br><i>esri_editing_errorInspectorMapExtentFilter</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Mark As Error<br><i>esri_editing_errorInspectorMarkAsErrors</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Mark As Exception<br><i>esri_editing_errorInspectorMarkAsExceptions</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorPanToButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToRow16.png"></span></td>
+<td>Pan To<br><i>esri_editing_errorInspectorPanToButton</i> 
+                    <br>Pan to error feature in the current row within table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorPopupButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool16.png"></span></td>
+<td>Pop-up<br><i>esri_editing_errorInspectorPopupButton</i> 
+                    <br>Show pop-up for this row in the table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorRuleFilter"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Filter16.png"></span></td>
+<td>Rules<br><i>esri_editing_errorInspectorRuleFilter</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorSelectAllButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td>
+<td>All<br><i>esri_editing_errorInspectorSelectAllButton</i> 
+                    <br>Select all error rows within table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorSelectErrorFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectTopologyFeatures16.png"></span></td>
+<td>Features<br><i>esri_editing_errorInspectorSelectErrorFeatures</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorSelectRowButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectUnselect16.png"></span></td>
+<td>Select/Unselect<br><i>esri_editing_errorInspectorSelectRowButton</i> 
+                    <br>Toggle selection of this row in the table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorSwitchSelButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch16.png"></span></td>
+<td>Switch<br><i>esri_editing_errorInspectorSwitchSelButton</i> 
+                    <br>Switch selected error rows within table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorValidateExtent"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateExtent16.png"></span></td>
+<td>Validate Extent<br><i>esri_editing_errorInspectorValidateExtent</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorZoomToButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoRow16.png"></span></td>
+<td>Zoom To<br><i>esri_editing_errorInspectorZoomToButton</i> 
+                    <br>Zoom to the error feature in the current row within table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_errorInspectorZoomToSelectedButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoSelection16.png"></span></td>
+<td>Zoom To<br><i>esri_editing_errorInspectorZoomToSelectedButton</i> 
+                    <br>Zoom map to selected errors within table.
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_ExplodeFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
 <td>Explode<br><i>esri_editing_ExplodeFeatures</i> 
                     <br>Explode Features
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_ExtendTrimFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExtendTrim32.png"></span></td>
+<td>Extend or Trim<br><i>esri_editing_ExtendTrimFeatures</i> 
+                    <br>Extends or Trims Line Features.
+                    <br>Condition: <i>esri_editing_2DMapCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_FinishSketch"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
@@ -1421,6 +1577,12 @@
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_ShowErrorInspector"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
+<td>Error Inspector<br><i>esri_editing_ShowErrorInspector</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_ShowManageTemplatesBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingOrganizeTemplates32.png"></span></td>
 <td>Templates<br><i>esri_editing_ShowManageTemplatesBtn</i> 
                     <br>Show Manage Templates pane.
@@ -1430,6 +1592,12 @@
 <td><span title="esri_editing_ShowStatusBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo32.png"></span></td>
 <td>Status<br><i>esri_editing_ShowStatusBtn</i> 
                     <br>Show Editing Status dialog.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_ShowTopologyErrorInspectorBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
+<td>Error Inspector<br><i>esri_editing_ShowTopologyErrorInspectorBtn</i> 
+                    
                     <i></i></td > 
 </tr>
 <tr>
@@ -1470,7 +1638,19 @@
 </tr>
 <tr>
 <td></td> 
+<td>Start Quick Selection mode<br><i>esri_editing_StartQuickSelection</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
 <td>Stop Grabbing Height From View<br><i>esri_editing_StopGrabbingCurrentZ</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Start Quick Selection mode<br><i>esri_editing_StopQuickSelection</i> 
                     
                     <i></i></td > 
 </tr>
@@ -1538,6 +1718,24 @@
 <td><span title="esri_editing_table_tableAddFieldButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsAdd32.png"></span></td>
 <td>New<br><i>esri_editing_table_tableAddFieldButton</i> 
                     <br>Create a new field in this table.
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Clear Sort<br><i>esri_editing_table_tableClearSortButton</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Copy Selected Rows<br><i>esri_editing_table_tableCopySelectedRowsButton</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Custom Sort<br><i>esri_editing_table_tableCustomSortButton</i> 
+                    
                     <i></i></td > 
 </tr>
 <tr>
@@ -1634,7 +1832,7 @@
 <td><span title="esri_editing_tableSelectRowButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectUnselect16.png"></span></td>
 <td>Select/Unselect<br><i>esri_editing_tableSelectRowButton</i> 
                     <br>Toggle selection of this row in the table.
-                    <br>Condition: <i>esri_editing_tables_spatialCurrentRowCondition</i></td > 
+                    <i></i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_tableSortAscButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SortAscendingAZ16.png"></span></td>
@@ -1733,6 +1931,96 @@
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_topology_fix_CreateContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td>
+<td>Create Feature<br><i>esri_editing_topology_fix_CreateContextMenuItem</i> 
+                    <br>Editing GDB Topology Create Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_DeleteContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
+<td>Delete Feature<br><i>esri_editing_topology_fix_DeleteContextMenuItem</i> 
+                    <br>Editing GDB Topology Delete Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_ExplodeContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
+<td>Explode<br><i>esri_editing_topology_fix_ExplodeContextMenuItem</i> 
+                    <br>Editing GDB Topology Explode Feature Fix Method
+                    <br>Condition: <i>esri_editing_disabledCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_ExtendContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyExtend32.png"></span></td>
+<td>Extend<br><i>esri_editing_topology_fix_ExtendContextMenuItem</i> 
+                    <br>Editing GDB Topology Extend Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_MarkAsErrorContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ClearException32.png"></span></td>
+<td>Clear Exception<br><i>esri_editing_topology_fix_MarkAsErrorContextMenuItem</i> 
+                    <br>Editing GDB Topology Mark as Error Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_MarkAsExceptionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorException32.png"></span></td>
+<td>Mark as Exception<br><i>esri_editing_topology_fix_MarkAsExceptionContextMenuItem</i> 
+                    <br>Editing GDB Topology Mark as Exception Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_MergeContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFeatureMerge32.png"></span></td>
+<td>Merge<br><i>esri_editing_topology_fix_MergeContextMenuItem</i> 
+                    <br>Editing GDB TopologyMerge Feature Fix Method
+                    <br>Condition: <i>esri_editing_disabledCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_MergeToLargestContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGenericTopology32.png"></span></td>
+<td>Merge to Largest<br><i>esri_editing_topology_fix_MergeToLargestContextMenuItem</i> 
+                    <br>Editing GDB Topology Merge to Largest Feature Fix Method
+                    <br>Condition: <i>esri_editing_disabledCondition</i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>No Fix Available<br><i>esri_editing_topology_fix_NoFixContextMenuItem</i> 
+                    <br>Editing GDB Topology No Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_RemoveOverlapContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td>
+<td>Remove Overlap<br><i>esri_editing_topology_fix_RemoveOverlapContextMenuItem</i> 
+                    <br>Editing GDB Topology Remove Overlap Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_RemoveSegmentContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td>
+<td>Remove Segment<br><i>esri_editing_topology_fix_RemoveSegmentContextMenuItem</i> 
+                    <br>Editing GDB Topology Remove Segment Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_SimplifyContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGenericTopology32.png"></span></td>
+<td>Simplify<br><i>esri_editing_topology_fix_SimplifyContextMenuItem</i> 
+                    <br>Editing GDB Topology Simplify Feature Fix Method
+                    <br>Condition: <i>esri_editing_disabledCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_SnapContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingToleranceTool32.png"></span></td>
+<td>Snap<br><i>esri_editing_topology_fix_SnapContextMenuItem</i> 
+                    <br>Editing GDB Topology Snap Feature Fix Method
+                    <br>Condition: <i>esri_editing_disabledCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_SplitContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitLineTool32.png"></span></td>
+<td>Split<br><i>esri_editing_topology_fix_SplitContextMenuItem</i> 
+                    <br>Editing GDB Topology Split Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_topology_fix_TrimContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyTrim32.png"></span></td>
+<td>Trim<br><i>esri_editing_topology_fix_TrimContextMenuItem</i> 
+                    <br>Editing GDB Topology Trim Feature Fix Method
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_TraceConstructor"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
 <td>Trace<br><i>esri_editing_TraceConstructor</i> 
                     <br>Create a new feature by tracing existing features.
@@ -1775,10 +2063,28 @@
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_TraverseOptions"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>Traverse Options...<br><i>esri_editing_TraverseOptions</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_TrimToLengthContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimToLengthConstructor32.png"></span></td>
 <td>Trim to Length...<br><i>esri_editing_TrimToLengthContextMenuItem</i> 
                     
                     <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_ValidateTopology"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateAll32.png"></span></td>
+<td>Validate All<br><i>esri_editing_ValidateTopology</i> 
+                    
+                    <br>Condition: <i>esri_editing_TopologyGDBCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_ValidateTopologyExtent"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateExtent32.png"></span></td>
+<td>Validate Extent<br><i>esri_editing_ValidateTopologyExtent</i> 
+                    
+                    <br>Condition: <i>esri_editing_TopologyGDBCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_VerticalContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingZDirectionConstuctor32.png"></span></td>
@@ -1811,6 +2117,12 @@
                     <br>Condition: <i>esri_mapping_TOCSelectionValidForReconcile_condition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editor_VersionChangesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionChanges32.png"></span></td>
+<td>Version Changes<br><i>esri_editor_VersionChangesButton</i> 
+                    <br>View changes between the current version and a target version for the selected layer, table or datasource's version.
+                    <br>Condition: <i>esri_license_hasStandardLicenseCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_editor_versionRefreshMapButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionRefresh32.png"></span></td>
 <td>Refresh<br><i>esri_editor_versionRefreshMapButton</i> 
                     <br>Refresh the version of the selected layer, table or datasource.
@@ -1833,10 +2145,10 @@
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_datainterop_startWorkbench"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FMEgpTool32.png"></span></td>
+<td><span title="esri_datainterop_startWorkbench"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FME_WB32.png"></span></td>
 <td>Workbench<br><i>esri_datainterop_startWorkbench</i> 
                     
-                    <i></i></td > 
+                    <br>Condition: <i>esri_geoprocessing_DataInterop_installed</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_Add_ModelTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel16.png"></span></td>
@@ -1911,6 +2223,12 @@
                     <i></i></td > 
 </tr>
 <tr>
+<td></td> 
+<td>Decrypt...<br><i>esri_geoprocessing_decryptPyt</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_geoprocessing_deleteTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
 <td>Delete<br><i>esri_geoprocessing_deleteTool</i> 
                     <br>Geoprocessing tool
@@ -1959,6 +2277,12 @@
                     <i></i></td > 
 </tr>
 <tr>
+<td></td> 
+<td>Encrypt...<br><i>esri_geoprocessing_encryptPyt</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_geoprocessing_environmentsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingEnvironmentSettings32.png"></span></td>
 <td>Environments<br><i>esri_geoprocessing_environmentsButton</i> 
                     <br>Geoprocessing
@@ -1984,7 +2308,7 @@
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_ItemUnpackOpenButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>Open in Current Map<br><i>esri_geoprocessing_ItemUnpackOpenButton</i> 
+<td>Add to Project<br><i>esri_geoprocessing_ItemUnpackOpenButton</i> 
                     
                     <i></i></td > 
 </tr>
@@ -2110,7 +2434,7 @@
 </tr>
 <tr>
 <td></td> 
-<td>9.3 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox93</i> 
+<td>10.4 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox104</i> 
                     
                     <i></i></td > 
 </tr>
@@ -2511,6 +2835,60 @@
                     <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
 <tr>
+<td><span title="esri_modelbuilder_labelTextBoldButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolBold16.png"></span></td>
+<td>Bold<br><i>esri_modelbuilder_labelTextBoldButton</i> 
+                    <br>Apply bold formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextCenterJustification"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolTextAlignHorizontalCenter16.png"></span></td>
+<td>Center<br><i>esri_modelbuilder_labelTextCenterJustification</i> 
+                    <br>Apply Center Justification formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextDecreaseSizeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolDecreaseSize16.png"></span></td>
+<td>Shrink Font<br><i>esri_modelbuilder_labelTextDecreaseSizeButton</i> 
+                    <br>Decrease font size of the selected layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextILeftJustification"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolTextAlignLeft16.png"></span></td>
+<td>Left<br><i>esri_modelbuilder_labelTextILeftJustification</i> 
+                    <br>Apply Left Justification formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextIncreaseSizeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolIncreaseSize16.png"></span></td>
+<td>Grow Font<br><i>esri_modelbuilder_labelTextIncreaseSizeButton</i> 
+                    <br>Increase font size of the selected layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextItalicButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolItalic16.png"></span></td>
+<td>Italics<br><i>esri_modelbuilder_labelTextItalicButton</i> 
+                    <br>Apply italic formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextRightJustification"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolTextAlignRight16.png"></span></td>
+<td>Right<br><i>esri_modelbuilder_labelTextRightJustification</i> 
+                    <br>Apply Right Justification formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_labelTextUnderlineButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolUnderline16.png"></span></td>
+<td>Underline<br><i>esri_modelbuilder_labelTextUnderlineButton</i> 
+                    <br>Apply underline formatting to a layout element.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_lockButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLockNoColor16.png"></span></td>
+<td>Lock<br><i>esri_modelbuilder_lockButton</i> 
+                    <br>ModelBuilder
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+<tr>
 <td><span title="esri_modelbuilder_mergeBranchButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddMergeBranch32.png"></span></td>
 <td>Merge Branch<br><i>esri_modelbuilder_mergeBranchButton</i> 
                     <br>ModelBuilder
@@ -2521,6 +2899,12 @@
 <td>New<br><i>esri_modelbuilder_NewModelButton</i> 
                     
                     <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_nextExtentButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail16.png"></span></td>
+<td>Next<br><i>esri_modelbuilder_nextExtentButton</i> 
+                    <br>ModelBuilder
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -2559,6 +2943,12 @@
                     <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
 <tr>
+<td><span title="esri_modelbuilder_prevExtentButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td>
+<td>Previous<br><i>esri_modelbuilder_prevExtentButton</i> 
+                    <br>ModelBuilder
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+<tr>
 <td></td> 
 <td>Rename<br><i>esri_modelbuilder_renameElementButton</i> 
                     <br>ModelBuilder
@@ -2566,7 +2956,7 @@
 </tr>
 <tr>
 <td></td> 
-<td>Rename Group<br><i>esri_modelbuilder_renameGroup</i> 
+<td>Rename<br><i>esri_modelbuilder_renameGroup</i> 
                     <br>ModelBuilder
                     <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
@@ -2601,6 +2991,12 @@
                     <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
 <tr>
+<td><span title="esri_modelbuilder_selectAllGroupButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td>
+<td>Select All<br><i>esri_modelbuilder_selectAllGroupButton</i> 
+                    <br>ModelBuilder
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+<tr>
 <td><span title="esri_modelbuilder_selectButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderSelect16.png"></span></td>
 <td>Select<br><i>esri_modelbuilder_selectButton</i> 
                     <br>ModelBuilder
@@ -2621,6 +3017,12 @@
 <tr>
 <td><span title="esri_modelbuilder_ungroupButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderUngroup32.png"></span></td>
 <td>UnGroup<br><i>esri_modelbuilder_ungroupButton</i> 
+                    <br>ModelBuilder
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+<tr>
+<td><span title="esri_modelbuilder_unlockButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUnLockNoColor16.png"></span></td>
+<td>Unlock<br><i>esri_modelbuilder_unlockButton</i> 
                     <br>ModelBuilder
                     <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
 </tr>
@@ -3302,13 +3704,13 @@
 <td><span title="esri_domainview_commitButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
 <td>Save<br><i>esri_domainview_commitButton</i> 
                     <br>Save edits to the current domains view.
-                    <br>Condition: <i>esri_mapping_domainsView_hasEdits</i></td > 
+                    <br>Condition: <i>esri_mapping_domainsView_hasEditsCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_domainview_createnewdomainButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainNew32.png"></span></td>
 <td>New Domain<br><i>esri_domainview_createnewdomainButton</i> 
                     <br>Creates a new domain in the current domains view.
-                    <i></i></td > 
+                    <br>Condition: <i>esri_license_hasStandardLicenseOrDatasourceIsFileGDBCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_domainview_editCopyButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
@@ -3344,7 +3746,7 @@
 <td><span title="esri_fieldsview_commitButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
 <td>Save<br><i>esri_fieldsview_commitButton</i> 
                     <br>Save edits to the current fields view.
-                    <br>Condition: <i>esri_mapping_fieldsView_hasEdits</i></td > 
+                    <br>Condition: <i>esri_mapping_fieldsView_hasEditsCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_fieldsview_createnewfieldButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldNew32.png"></span></td>
@@ -3485,6 +3887,12 @@
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_animationTimelineButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimTrackEdit32.png"></span></td>
+<td>Timeline<br><i>esri_mapping_animationTimelineButton</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_annotateSelectedButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionAnnotateSelected32.png"></span></td>
 <td>Annotate Selected<br><i>esri_mapping_annotateSelectedButton</i> 
                     
@@ -3524,13 +3932,19 @@
 <td><span title="esri_mapping_changeTimeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ChangeVersion32.png"></span></td>
 <td>Change Moment<br><i>esri_mapping_changeTimeButton</i> 
                     <br>Change the time moment for the selected datasource.
-                    <br>Condition: <i>esri_mapping_dataSourceIsVersionableSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_dataSourceSelectedIsVersionableCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_changeVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ChangeVersion32.png"></span></td>
 <td>Change Version<br><i>esri_mapping_changeVersionButton</i> 
                     <br>Change the version for the selected datasource.
-                    <br>Condition: <i>esri_mapping_dataSourceIsVersionableSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_dataSourceSelectedIsVersionableCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_ClearFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ClearFeatureCache32.png"></span></td>
+<td>Clear Feature Cache<br><i>esri_mapping_ClearFeatureCacheButton</i> 
+                    
+                    <i></i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_clearLayerSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td>
@@ -3548,6 +3962,12 @@
 <td><span title="esri_mapping_clearSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected16.png"></span></td>
 <td>Clear<br><i>esri_mapping_clearSelectionButton</i> 
                     <br>Clear feature selection
+                    <br>Condition: <i>esri_mapping_mapPane</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_clearSelectionLasPointsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected16.png"></span></td>
+<td>Clear<br><i>esri_mapping_clearSelectionLasPointsButton</i> 
+                    <br>Clear LAS points selection
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 <tr>
@@ -3635,6 +4055,12 @@
                     <br>Condition: <i>esri_mapping_singleMapMemberSelectedCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_DisableFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DisableFeatureCache32.png"></span></td>
+<td>Disable Feature Cache<br><i>esri_mapping_DisableFeatureCacheButton</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_disablePopupsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PopupCancel16.png"></span></td>
 <td>Disable Pop-ups<br><i>esri_mapping_disablePopupsButton</i> 
                     
@@ -3657,6 +4083,12 @@
 <td>Add<br><i>esri_mapping_enableAnimationButton</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_EnableFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EnableFeatureCache32.png"></span></td>
+<td>Enable Feature Cache<br><i>esri_mapping_EnableFeatureCacheButton</i> 
+                    
+                    <i></i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_enablePopupsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool16.png"></span></td>
@@ -3707,7 +4139,7 @@
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_mapping_flashSelectedKMLPlacemarks"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/KMLFlashPlacemark32.png"></span></td>
 <td>Flash placemark<br><i>esri_mapping_flashSelectedKMLPlacemarks</i> 
                     <br>Flashes the selected KML placemarks in the TOC.
                     <i></i></td > 
@@ -3743,10 +4175,10 @@
                     <br>Condition: <i>esri_mapping_layoutPane</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_historicalViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager32.png"></span></td>
+<td><span title="esri_mapping_historicalViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionTime32.png"></span></td>
 <td>Historical Moments<br><i>esri_mapping_historicalViewButton</i> 
                     <br>Open the historical viewer for the selected datasource.
-                    <br>Condition: <i>esri_mapping_dataSourceIsVersionableSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_license_hasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_hopAppendTransitionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimHopTransition32.png"></span></td>
@@ -3929,14 +4361,20 @@
                     <br>Condition: <i>esri_mapping_mapViewingMode2DCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_labelFeatureLayerEnableButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingOnOff32.png"></span></td>
+<td>Label<br><i>esri_mapping_labelFeatureLayerEnableButton</i> 
+                    <br>Enable labeling
+                    <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_labelKeyNumberingButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingKeyNumbering16.png"></span></td>
 <td>Key Numbering...<br><i>esri_mapping_labelKeyNumberingButton</i> 
                     
                     <br>Condition: <i>esri_mapping_mapViewingMode2DCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelLayerEnableButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingOnOff32.png"></span></td>
-<td>Label<br><i>esri_mapping_labelLayerEnableButton</i> 
+<td><span title="esri_mapping_labelKMLLayerEnableButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingOnOff32.png"></span></td>
+<td>Label<br><i>esri_mapping_labelKMLLayerEnableButton</i> 
                     <br>Enable labeling
                     <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
 </tr>
@@ -4151,6 +4589,12 @@
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_moveToKMLNode"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail32.png"></span></td>
+<td>Go to camera position<br><i>esri_mapping_moveToKMLNode</i> 
+                    <br>Reposition the point of view to the node’s snapshot.
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_navigationOptionsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
 <td>Navigation Options<br><i>esri_mapping_navigationOptionsButton</i> 
                     
@@ -4307,7 +4751,7 @@
                     <br>Condition: <i>esri_mapping_selectionSupportedLayersSelectedCondition</i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_mapping_panToSelectedKMLFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_32.png"></span></td>
 <td>Pan to node<br><i>esri_mapping_panToSelectedKMLFeatures</i> 
                     <br>Pans to the selected KML nodes in the TOC.
                     <i></i></td > 
@@ -4409,6 +4853,12 @@
                     <br>Condition: <i>esri_mapping_RasterHasSensorModelCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_refreshKMLLayerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/KMLFileRefresh32.png"></span></td>
+<td>Refresh<br><i>esri_mapping_refreshKMLLayerButton</i> 
+                    <br>Refresh the KML layer's contents.
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_removeBandCombinationButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
 <td>Remove<br><i>esri_mapping_removeBandCombinationButton</i> 
                     <br>Remove feature from current selection
@@ -4499,6 +4949,12 @@
                     <br>Condition: <i>esri_mapping_standaloneTableSelectedCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_mapping_selectLasPointsContext"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td>
+<td>Select Features<br><i>esri_mapping_selectLasPointsContext</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPane</i></td > 
+</tr>
+<tr>
 <td><span title="esri_mapping_selectVisibleRastersButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectVisibleRasters32.png"></span></td>
 <td>Visible<br><i>esri_mapping_selectVisibleRastersButton</i> 
                     <br>Select all visible features
@@ -4541,7 +4997,7 @@
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_mapping_showKMLPopup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
 <td>Show Pop-up<br><i>esri_mapping_showKMLPopup</i> 
                     <br>Shows the pop-up for this KML node.
                     <i></i></td > 
@@ -4621,7 +5077,7 @@
 <tr>
 <td><span title="esri_mapping_StyleUnreferenceButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
 <td>Remove<br><i>esri_mapping_StyleUnreferenceButton</i> 
-                    
+                    <br>Disconnect style from project
                     <i></i></td > 
 </tr>
 <tr>
@@ -4724,7 +5180,7 @@
 <td><span title="esri_mapping_versionViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager32.png"></span></td>
 <td>Version Manager<br><i>esri_mapping_versionViewButton</i> 
                     <br>Open the version management view for the selected datasource.
-                    <br>Condition: <i>esri_mapping_mapMemberSelectedIsVersionableCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_itemSelectedIsVersionableCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_vertexSnappingButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingVertex32.png"></span></td>
@@ -4757,7 +5213,7 @@
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
+<td><span title="esri_mapping_zoomToSelectedKMLFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/KMLZoomToNode32.png"></span></td>
 <td>Zoom to node<br><i>esri_mapping_zoomToSelectedKMLFeatures</i> 
                     <br>Zooms to the selected KML nodes in the TOC.
                     <i></i></td > 
@@ -4778,7 +5234,7 @@
 <td><span title="esri_subtypesview_commitButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
 <td>Save<br><i>esri_subtypesview_commitButton</i> 
                     <br>Save edits to the current subtypes view.
-                    <br>Condition: <i>esri_mapping_subtypesView_hasEdits</i></td > 
+                    <br>Condition: <i>esri_mapping_subtypesView_hasEditsCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_subtypeview_designButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypeManager32.png"></span></td>
@@ -4844,25 +5300,25 @@
 <td><span title="esri_versionview_commitButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
 <td>Save<br><i>esri_versionview_commitButton</i> 
                     <br>Save edits in the current versions view.
-                    <br>Condition: <i>esri_mapping_versionsView_hasEdits</i></td > 
+                    <br>Condition: <i>esri_license_hasStandardLicenseAndVersionsHaveEditsCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_versionview_deleteVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
 <td>Delete<br><i>esri_versionview_deleteVersionButton</i> 
                     <br>Delete selected version
-                    <br>Condition: <i>esri_mapping_versionsView_hasSelection</i></td > 
+                    <br>Condition: <i>esri_mapping_versionsView_versionSelectedHasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_versionview_newVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionCreate32.png"></span></td>
 <td>New Version<br><i>esri_versionview_newVersionButton</i> 
                     <br>Creates a new version in the current versions view.
-                    <i></i></td > 
+                    <br>Condition: <i>esri_license_hasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_versionview_reconcileVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionReconcile32.png"></span></td>
-<td>Reconcile<br><i>esri_versionview_reconcileVersionButton</i> 
+<td><span title="esri_versionview_reconcileVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionReconcilePost32.png"></span></td>
+<td>Reconcile/Post<br><i>esri_versionview_reconcileVersionButton</i> 
                     <br>Reconcile the selected versions from the current version view.
-                    <i></i></td > 
+                    <br>Condition: <i>esri_license_hasStandardLicenseCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_versionview_refreshVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionRefresh32.png"></span></td>
@@ -4962,6 +5418,18 @@
 <td></td> 
 <td>Move to Next Step<br><i>esri_tasks_MoveToNextStep</i> 
                     
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_tasks_NewPalette"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskNewPalette16.png"></span></td>
+<td>Create Palette<br><i>esri_tasks_NewPalette</i> 
+                    <br>Create a new Palette
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_tasks_NewPaletteStep"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskNewStepInPalette16.png"></span></td>
+<td>Step in Palette<br><i>esri_tasks_NewPaletteStep</i> 
+                    <br>Create a new Step in Palette
                     <i></i></td > 
 </tr>
 <tr>
@@ -5179,6 +5647,24 @@
                     <i></i></td > 
 </tr>
 <tr>
+<td></td> 
+<td>Delete Jobs<br><i>esri_workflow_deleteJobsButton</i> 
+                    <br>Delete Multiple Jobs
+                    <br>Condition: <i>esri_workflow_DeleteJobsEnabledCondition</i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Delete Map<br><i>esri_workflow_deleteMapsButton</i> 
+                    <br>Delete Multiple Job Maps
+                    <br>Condition: <i>esri_workflow_workflowDeleteMXDUserPrivilegeCondition</i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Delete Version<br><i>esri_workflow_deleteVersionsButton</i> 
+                    <br>Delete Multiple Job Versions
+                    <br>Condition: <i>esri_workflow_DeleteVersionEnabledCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_workflow_executionExecute"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td>
 <td>Execute Step<br><i>esri_workflow_executionExecute</i> 
                     <br>Execute Job Step
@@ -5189,6 +5675,12 @@
 <td>Mark Step Complete<br><i>esri_workflow_executionMarkAsComplete</i> 
                     <br>Mark Job Step Complete
                     <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_workflow_exportCSVButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/JobExport32.png"></span></td>
+<td>Export to CSV<br><i>esri_workflow_exportCSVButton</i> 
+                    
+                    <br>Condition: <i>esri_workflow_ExportCSVEnabledCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_exportJobButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/JobExport32.png"></span></td>
@@ -5299,6 +5791,12 @@
                     <br>Condition: <i>esri_workflow_canAddWorkflowConnectionCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_workflow_workflowConnectionContextMenuAddUserToGroupButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
+<td>Update Users and Groups<br><i>esri_workflow_workflowConnectionContextMenuAddUserToGroupButton</i> 
+                    <br>Add User to Workflow Groups - Context Menu
+                    <br>Condition: <i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_workflow_workflowConnectionContextMenuButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnectionAdd32.png"></span></td>
 <td>Add Workflow Connection<br><i>esri_workflow_workflowConnectionContextMenuButton</i> 
                     <br>Add Workflow Connection - Context Menu
@@ -5320,6 +5818,12 @@
 <td><span title="esri_workflow_workflowDiagramContextMenuCheckButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark16.png"></span></td>
 <td>Mark Step Complete<br><i>esri_workflow_workflowDiagramContextMenuCheckButton</i> 
                     <br>Mark Selected Step Complete - Context Menu
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_workflow_workflowDiagramContextMenuOpenStepHelp"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Help16.png"></span></td>
+<td>Open Step Help<br><i>esri_workflow_workflowDiagramContextMenuOpenStepHelp</i> 
+                    <br>Open Step Help For Selected Step - Context Menu
                     <i></i></td > 
 </tr>
 <tr>

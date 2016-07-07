@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -70,6 +70,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Python Toolbox<br><i>esri_geoprocessing_PythonToolboxEncryptionMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Connect<br><i>esri_modelbuilder_connectElementsDynamicMenu</i> 
                     <br>ModelBuilder
                     <i></i></td > 
@@ -84,12 +89,17 @@ Visual Studio: 2013, 2015
                     <br>ModelBuilder
                     <i></i></td > 
 </tr>
+<tr>
+<td>Search Filter<br><i>esri_modelbuilder_searchFilterDynamicMenu</i> 
+                    <br>ModelBuilder
+                    <i></i></td > 
+</tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_layouts_reshapeMapFrameSource_Existing"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectOpenState16.png"></span></td>
+<td><span title="esri_layouts_reshapeMapFrameSource_Existing"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectOpenState16.png"></span></td>
 <td>Use existing map<br><i>esri_layouts_reshapeMapFrameSource_Existing</i> 
                     
                     <br>Condition: <i>esri_layouts_layoutPane</i></td > 
@@ -123,7 +133,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_updateBookmarksMenu"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
+<td><span title="esri_mapping_updateBookmarksMenu"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
 <td>Update<br><i>esri_mapping_updateBookmarksMenu</i> 
                     <br>Update bookmark extent
                     <i></i></td > 

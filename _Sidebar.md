@@ -21,6 +21,7 @@
  * [ProConcept: Localization](ProConcept-Localization)
  * [ProGuide: Digitally signed add-ins](ProGuide-Digitally-signed-add-ins)
  * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
+ * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins)
 
 --------------------------
 
@@ -29,6 +30,7 @@
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProGuide: Commandlines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe)
+* [ProGuide: License your add-in](ProGuide-License-Your-Add-in)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -71,6 +73,7 @@
 
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProSnippets: Editing](ProSnippets-Editing)
+* [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 
 --------------------------
 
@@ -118,6 +121,15 @@
 * [ProConcept: Map Exploration](ProConcepts-Map-Exploration)
 * [ProSnippets: Map Exploration](ProSnippets-MapExploration)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**Map Tools**
+
+* [ProGuide: Feature Selection](ProGuide-Feature-Selection)
+* [ProGuide: Identify](ProGuide-Identify)
+* [ProGuide: MapView Interaction](ProGuide-MapView-Interaction)
+* [ProGuide: Using Embeddable Controls](ProGuide-Using-Embeddable-Controls)
+* [ProGuide: Custom Pop-ups](ProGuide-Custom-Popups)
+* [ProGuide: Dynamic Pop-up Menu](ProGuide-Dynamic-Popup-Menu)
+ 
 -------------------------
 
 ###Sharing

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -15,6 +15,7 @@ Visual Studio: 2013, 2015
 <li><a href="#layouts">Layouts</a></li>
 <li><a href="#mapping">Mapping</a></li>
 <li><a href="#taskassistant">TaskAssistant</a></li>
+<li><a href="#workflow">Workflow</a></li>
 </ul>
 
 <br><h4><a id="core">Core</a></h4>
@@ -98,6 +99,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_editing_ErrorInspector_ErrorTypes</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_editing_TemplateGroup_BuilderMethods</i> 
                     
                     <i></i></td > 
@@ -166,6 +172,14 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_tasks_recordingCommandSkipList</i> 
+                    
+                    <i></i></td > 
+</tr>
+</table>
+<h4><a id="workflow">Workflow</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_workflow_userConfigurationViews</i> 
                     
                     <i></i></td > 
 </tr>

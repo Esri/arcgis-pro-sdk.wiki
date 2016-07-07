@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
-ArcGIS Pro:    1.2 
+Date:          06/16/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 
@@ -38,6 +38,15 @@ Define the condition in the DAML. Remember that conditions live outside the modu
       <state id="example_state" />
     </insertCondition>
   </conditions>
+```
+
+**Note:** Set autoLoad = true if your Module needs to evaluate the initial condition (true, false) at startup.
+
+```xml
+...
+  <modules>
+    <insertModule id="ConditionsAndStates_Module" className="Module1" autoLoad="true" caption="Module1">
+...
 ```
 
 **Step 2**: Create a method to toggle the state

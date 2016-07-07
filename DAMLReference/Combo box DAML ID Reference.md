@@ -3,18 +3,32 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
 <ul>
+<li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
 <li><a href="#mapping">Mapping</a></li>
 <li><a href="#workflow">Workflow</a></li>
 </ul>
 
-<br><h4><a id="layouts">Layouts</a></h4>
+<br><h4><a id="geoprocessing">GeoProcessing</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_modelbuilder_labelTextFontFamilyComboBox</i> 
+                    
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+<tr>
+<td>Font Size<br><i>esri_modelbuilder_labelTextFontSizeComboBox</i> 
+                    <br>Choose font size for an element in the layout.
+                    <br>Condition: <i>esri_geoprocessing_modelBuilderPane</i></td > 
+</tr>
+</table>
+<h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
 <td>Background Gap X<br><i>esri_layouts_backgroundGapXComboBox</i> 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -33,6 +33,11 @@ Visual Studio: 2013, 2015
 <td>INSERT<br><i>esri_core_insertTab</i> 
                     
                     <br>Condition: <i>esri_core_projectItem_resourcesPane</i></td > 
+</tr>
+<tr>
+<td>PREVIEW<br><i>esri_core_previewTab</i> 
+                    
+                    <br>Condition: <i>esri_core_previewActiveCondition</i></td > 
 </tr>
 <tr>
 <td>VIEW<br><i>esri_core_viewTab</i> 
@@ -192,11 +197,6 @@ Visual Studio: 2013, 2015
 <td>FORMAT<br><i>esri_layouts_mapFrameBorderFormatTab</i> 
                     <br>Map Frame Border
                     <br>Condition: <i>esri_layouts_mapFrameBorderCondition</i></td > 
-</tr>
-<tr>
-<td>DESIGN<br><i>esri_layouts_mapFrameDesignTab</i> 
-                    <br>Map Frame
-                    <br>Condition: <i>esri_layouts_mapFrameDesignCondition</i></td > 
 </tr>
 <tr>
 <td>FORMAT<br><i>esri_layouts_mapFrameFormatTab</i> 
@@ -409,7 +409,7 @@ Visual Studio: 2013, 2015
 <tr>
 <td>VERSIONING<br><i>esri_mapping_datasourceVersionTab</i> 
                     
-                    <br>Condition: <i>esri_mapping_mapMemberSelectedIsVersionableCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_itemSelectedIsVersionableCondition</i></td > 
 </tr>
 <tr>
 <td>APPEARANCE<br><i>esri_mapping_dimensionLayerAppearanceTab</i> 
@@ -472,6 +472,16 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_mapOrDesignViewPanes</i></td > 
 </tr>
 <tr>
+<td>APPEARANCE<br><i>esri_mapping_kmlLayerAppearanceTab</i> 
+                    
+                    <br>Condition: <i>esri_mapping_kmlLayersSelectedCondition</i></td > 
+</tr>
+<tr>
+<td>LABELING<br><i>esri_mapping_kmlLayerLabelingTab</i> 
+                    
+                    <br>Condition: <i>esri_mapping_kmlLayersSelectedCondition</i></td > 
+</tr>
+<tr>
 <td>LABELING<br><i>esri_mapping_labelingTab</i> 
                     
                     <br>Condition: <i>esri_mapping_onlyFeatureLayersSelectedCondition</i></td > 
@@ -515,6 +525,11 @@ Visual Studio: 2013, 2015
 <td>Time<br><i>esri_mapping_timeTab</i> 
                     
                     <br>Condition: <i>esri_mapping_timeEnabledCondition</i></td > 
+</tr>
+<tr>
+<td>APPEARANCE<br><i>esri_mapping_vectorTileLayerAppearanceTab</i> 
+                    
+                    <br>Condition: <i>esri_mapping_vectorTileLayersSelectedCondition</i></td > 
 </tr>
 <tr>
 <td>VIEW<br><i>esri_mapping_viewTab</i> 

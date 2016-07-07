@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -258,6 +258,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Image Service Item<br><i>imageServiceSubItemMenu</i> 
+                    <br>Context menu for ArcGIS Server image service sub items
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Generic Item<br><i>itemInfoGenericMenu</i> 
                     <br>Context menu for items that don't have a unique context menu
                     <i></i></td > 
@@ -350,6 +355,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Style<br><i>onlineStyleItemMenu</i> 
                     <br>Context menu for styles
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Online SubLayer Item<br><i>onlineSubLayerItemMenu</i> 
+                    <br>Context menu for sub layers accessed from the active portal
                     <i></i></td > 
 </tr>
 <tr>
@@ -464,6 +474,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Common Context Menu for All Results Type<br><i>esri_dataReviewer_CommonContextMenu</i> 
+                    <br>Common context menu for actions to perform on all types of results
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Reviewer Batch Jobs<br><i>esri_dataReviewer_DataReviewerBatchJobContainerMenu</i> 
                     <br>Add Reviewer Batch Jobs to Project
                     <i></i></td > 
@@ -476,6 +491,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Execute<br><i>esri_dataReviewer_ExecuteBatchJobMenu</i> 
                     <br>Executes Reviewer Batch job
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Selected Metadata Results Context Menu<br><i>esri_dataReviewer_MetadataResultsContextMenu</i> 
+                    <br>Context menu for actions to perform on selected metadata results
                     <i></i></td > 
 </tr>
 <tr>
@@ -602,6 +622,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Editing Options<br><i>esri_editing_FavoriteCommandsBurgerMenu</i> 
                     
                     <i></i></td > 
@@ -712,7 +737,172 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Editing GDB Topology Error Boundary Must be Covered By<br><i>esri_editing_topology_RuleAreaAreaBoundaryCoveredByLineContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Cover Each Other<br><i>esri_editing_topology_RuleAreaAreaCoverEachOtherContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Area Boundary Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleAreaBoundaryCoveredByAreaBoundaryContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Contains One Point<br><i>esri_editing_topology_RuleAreaContainOnePointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Contains Point<br><i>esri_editing_topology_RuleAreaContainPointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleAreaCoveredByAreaClassContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Covered By<br><i>esri_editing_topology_RuleAreaCoveredByAreaContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Have Gaps<br><i>esri_editing_topology_RuleAreaNoGapsContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleAreaNoOverlapAreaContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleAreaNoOverlapContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Larger Than Cluster Tolerance<br><i>esri_editing_topology_RuleFeatureLargerThanClusterToleranceContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleLineCoveredByAreaBoundaryOfContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleLineCoveredByLineClassContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Endpoint Must Be Covered By<br><i>esri_editing_topology_RuleLineEndpointCoveredByPointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Inside<br><i>esri_editing_topology_RuleLineInsideAreaContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Have Dangles<br><i>esri_editing_topology_RuleLineNoDanglesContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect<br><i>esri_editing_topology_RuleLineNoIntersectionContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect With<br><i>esri_editing_topology_RuleLineNoIntersectLineContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior With<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchLineContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Single Part<br><i>esri_editing_topology_RuleLineNoMultipartContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleLineNoOverlapContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleLineNoOverlapLineContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Have Pseudo Nodes<br><i>esri_editing_topology_RuleLineNoPseudosContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Self-Intersect<br><i>esri_editing_topology_RuleLineNoSelfIntersectContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Self-Overlap<br><i>esri_editing_topology_RuleLineNoSelfOverlapContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Point Must Coincide With<br><i>esri_editing_topology_RulePointCoincidePointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RulePointCoveredByAreaBoundaryContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Point Must Be Covered By Endpoint Of<br><i>esri_editing_topology_RulePointCoveredByEndPointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Point Must Be Covered By Line<br><i>esri_editing_topology_RulePointCoveredByLineContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Point Must Be Disjoint<br><i>esri_editing_topology_RulePointDisjointContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Be Properly Inside<br><i>esri_editing_topology_RulePointProperlyInsideAreaContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Line/Polygon Tracing Sketch Context Menu<br><i>esri_editing_TracingSketchContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Traverse<br><i>esri_editing_traverseMenu</i> 
                     
                     <i></i></td > 
 </tr>
@@ -935,6 +1125,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Filter<br><i>esri_modelbuilder_searchFilterContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Create Variable<br><i>esri_modelbuilder_toolCreateVariableMenu</i> 
                     
                     <i></i></td > 
@@ -1136,6 +1331,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_mapping_kmlNonGeographicFeatureContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_mapping_labelClassMenu</i> 
                     <br>Open label class context menu
                     <i></i></td > 
@@ -1153,6 +1353,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td><i>esri_mapping_lasDatasetLayerContextMenu</i> 
                     <br>Open LAS context menu
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Locate Candidate<br><i>esri_mapping_layercandidate_menu</i> 
+                    
                     <i></i></td > 
 </tr>
 <tr>
@@ -1323,6 +1528,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td><i>esri_mapping_utilityNetworkLayerContextMenu</i> 
                     <br>Open utility network layer context menu
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_vectorTilesLayerContextMenu</i> 
+                    <br>Open VectorTiles layer context menu
                     <i></i></td > 
 </tr>
 </table>

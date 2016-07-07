@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
-ArcGIS Pro:    1.2
+Date:          6/16/2016  
+ArcGIS Pro:    1.3  
 Visual Studio: 2013, 2015
  ```
 
@@ -58,12 +58,14 @@ Visual Studio: 2013, 2015
 * [Drag and drop support](#drag-and-drop-support)
 	* [Drop support](#drop-support)
 	* [Drag support](#drag-support)
+* [Configurable Extensions](#configurable-extensions)
 * [Working with multithreading in ArcGIS Pro](#working-with-multithreading-in-arcgis-pro)
 	* [Challenges for the multithreading programmer](#challenges-for-the-multithreading-programmer)
 	* [The ArcGIS Pro internal threading model](#the-arcgis-pro-internal-threading-model)
 	* [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
 	* [Using Run](#using-run)
 	* [Using QueuedTask](#using-queuedtask)
+	* [Locking Guidelines](#locking-guidelines)
 	* [Progress and cancelation](#progress-and-cancelation)
 	* [Example method implementation using cancelation](#example-method-implementation-using-cancelation)
 	* [Using the integrated progress dialog within asynchronous methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
@@ -161,7 +163,10 @@ Note: DAML elements within one file can alter or remove elements in other files.
     </updateGroup>
   </groups>
 </updateModule>
+`````
 All DAML elements must fall under the root ArcGIS element. The first child node is the *AddInInfo* element, which holds the metadata about the add-in itself. This includes a unique GUID identifier, its version, a name, and a description.
+
+````
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
              version="1.0" desktopVersion="1.1.2829">
     <Name>Acme</Name>
@@ -524,7 +529,7 @@ and in the Add-in add the following UserControl xaml:
 </UserControl>
 ```
 
-Custom controls support an *isDropDown* attribute in DAML which signals the framework draw the custom control as the popup window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the popup UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
+Custom controls support an *isDropDown* attribute in DAML which signals the framework draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
 
 ###Tools
 
@@ -1781,6 +1786,48 @@ You can optionally change the drag adorner, which is a transparent image that sh
 uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
+#Configurable Extensions
+
+Add-in developers wanting to implement proprietary licensing logic can do so by implementing a **_Configurable Extension_**. Configurable extensions were introduced in 10.x and allowed developers to add their Add-ins to the Arcmap Extensions dialog box. ArcGIS Pro provides the same framework for Pro Add-in developers.
+
+Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension.
+
+![Licensing_1_Backstage.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_1_Backstage.png "Licensing backstage")  
+
+When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
+
+![Licensing_2_Enabled.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_2_Enabled.png "Click to enable")
+
+Implementing a configurable extension for you Add-in is a two step process:
+
+1. Add an `<extensionConfig .../>` element to your Config.daml file within the `<insertModule ...></insertModule>` element.
+2. Implement `IExtensionConfig` on your Module class (**_optional_**, it is not required).
+
+The `<extensionConfig .../>` DAML element controls the content of the licensing tab External Extension list entry for your Add-in. Product name and message can be dynamically updated (eg to indicate a status) within your IExtensionConfig implementation. Product name and message are refreshed each time the enabled checkbox (for your list entry) is clicked.
+
+For example, the DAML shown below results in the following External Extension list entry:
+
+![LIcensing_3_Extension.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+
+Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
+
+###JIT Loading
+
+By default, Add-in modules are JIT loaded (`<modules><insertModule .... autoLoad="false">...`). Add-ins that are configurable extensions can also be JIT loaded and do not have to be autoloaded (i.e. `autoLoad="true"`). JIT loaded Add-ins implement custom enabling (or licensing) logic when they are activated. Activation will occur when:
+
+1. Any of your custom UI components is clicked on the UI (button, tab, etc) or shown (e.g. dockpane, pane)
+2. The licensing tab of ArcGIS Pro is opened on the backstage.
+
+A convenient place to execute enabling or licensing logic would be in the constructor of your Add-in module. Add-in extension state can be set to one of three values:
+
+* Enabled: Developers should enable underlying add-in functionality.
+* Disabled: Developers should disable add-in functionality.
+* Unavailable: The extension is disabled and cannot be enabled via backstage. Developers should disable add-in functionality for the entire Pro session (that is, a restart should be required to clear an Unavailable state).
+
+The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
+
+For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
+
 #Working with multithreading in ArcGIS Pro 
 
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  
@@ -1944,6 +1991,21 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 **Acceptable cases for using Task.Run**
 
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
+
+## Locking Guidelines
+
+Here are a few basic recommendations for using locks safely.  This is not a definitive list and there are exceptions to some of these rules in very particular scenarios, but adherence will reduce the risk of problems such as GUI hangs, deadlocks, and crashes.
+
+1.	Never make cross-thread blocking calls from inside a lock. This includes `Dispatcher.Invoke` methods.
+2.	Never call any kind of function from inside a lock if you don’t have complete knowledge and control over what that function does. This includes publishing an event or invoking an abstract callback.  
+3.	Locks should be placed as close to the resource they protect as possible, not in a method that calls a method, that calls another, that ultimately accesses the resource; it’s too easy to miss a code path where the lock is skipped.
+4.	Operations within a lock should be short in duration and should not depend on another lock. Never enter a lock for an extended period of time as the UI might be waiting on that lock and you’ll hang the GUI as a result.  Consider fine grained locking, or chunked operations using block copies to handle longer processing times associated with a protected resource.
+5.	Code should enter and leave a lock within the same function; i.e. never author a method that only enters or only leaves a lock, and relies on subsequent calls to yet another function to leave it.
+6.	Locks need to be placed around both reads and writes on a protected resource.
+7.	Use a lock guard, i.e. `lock(_lock){...}`, to ensure that locks are properly exited if an exception occurs while code is executing within a locked region. 
+8.	Do not enter locks or make cross thread calls from the constructors/destructors of global or static objects.
+
+Also be careful with what you do in `ObservableCollection<T>::CollectionChanged` events published from collections with an established binding lock (via `BindingOperations.EnableCollectionSynchronization(collection,_lock)` for instance). These events will actually be fired from _within_ the lock (refer to recommendation 2).  
 
 ##Progress and cancelation
 Asynchronous methods may sometimes accept a Progressor argument, an object that is used by the caller to configure the progress dialog box and cancellation settings, and to coordinate communication between the caller and callee. Asynchronous methods that are not cancelable take a Progressor class, while cancelable methods take a CancelableProgressor class.  

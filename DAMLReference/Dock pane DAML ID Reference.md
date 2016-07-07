@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -63,6 +63,11 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
 </tr>
 <tr>
+<td>Error Inspector<br><i>esri_editing_ErrorInspectorDockPane</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPane</i></td > 
+</tr>
+<tr>
 <td>Manage Templates<br><i>esri_editing_ManageTemplatesDockPane</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
@@ -103,6 +108,16 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr>
 <td>Export Movie<br><i>esri_mapping_animationDockPane</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
+</tr>
+<tr>
+<td>Keyframe Properties<br><i>esri_mapping_animationEditorDockPane</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
+</tr>
+<tr>
+<td>Animation Timeline<br><i>esri_mapping_animationTimelineDockPane</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
 </tr>
@@ -161,6 +176,11 @@ Visual Studio: 2013, 2015
 <td>Job Properties<br><i>esri_workflow_jobPropertiesDockPane</i> 
                     
                     <br>Condition: <i>esri_workflow_workflowPane</i></td > 
+</tr>
+<tr>
+<td>Update Users and Groups<br><i>esri_workflow_userConfigurationDockPane</i> 
+                    
+                    <br>Condition: <i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i></td > 
 </tr>
 </table>
 

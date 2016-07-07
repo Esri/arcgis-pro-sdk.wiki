@@ -98,9 +98,9 @@ When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able t
 * In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
 * Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
 * The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
-	![msi-mechanism.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
+	![msi-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
 * If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
-	![vsix-mechanism.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
+	![vsix-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
 
 #####  Why do I get the message "ArcGIS Pro 1.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
 
@@ -195,7 +195,7 @@ Yes. Custom controls can be referenced in tasks the same as core controls.
 
 #####Will add-ins be supported in project packages?
 
-This will be supported at a future release. Users will be able to pick which of their add-ins they want to package with their project. When unpacked, the package deploys its add-ins onto the system (for the current user only). This means these add-ins will always be available to the current user. Note: They are _not_ per project.
+This is currently not planned at this time.
 
 #####Can third-party extensions in add-ins use different versions of external assemblies with the same name?
 
@@ -218,10 +218,6 @@ There are many threads in use by ArcGIS Pro. However, this is abstracted into ei
 #####Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
 No. We are not releasing the Pro icons.
-
-#####Do I need to add an ArcGIS Pro icon as a resource into my Custom Add-in to use it?
-
-No. All the Pro icons are automatically loaded as resources into the running application. To reference a Pro icon you only need to provide its pack URI. See the _How do I use one of the ArcGIS Pro Icons in my custom Add-in?_ FAQ below.
 
 #####How do I use one of the ArcGIS Pro Icons in my custom Add-in?
 
@@ -257,6 +253,26 @@ So, ideally, if you used one of the Pro icons in your Add-in you would use if fo
 [ArcGIS Pro DAML ID Reference](../wiki/ArcGIS%20Pro%20DAML%20ID%20Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
 Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](../wiki#arcgis-pro-sdk-for-net-utilities) utility. 
+
+#####Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins#arcgiscorecalledonwrongthreadexception-exception-occurs) for more information on this.
+
+#####Why does ArcGIS Pro not load my add-in?
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for more information on this.
+
+#####Why do I get this compiler warning when I build my add-in? 
+
+"\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning) for more information on this.
+
+#####Why does my add-in's button disappear when I click on it?
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins#namespace-mismatch-causes-controls-to-not-work-or-disappear) for more information on this.
+
+
 ### Editing API
 
 #####Is support for Geodatabase Topology and Map Topology supported in the Editing API?
@@ -291,9 +307,16 @@ await QueuedTask.Run(() => {
 ```
 There are many samples provided showing the use of QueuedTask across all the ArcGIS Pro APIs. Refer to the [ArcGIS Pro SDK community samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) repo. 
 
-#####Where Can I Find overlay and proximity methods like were on ITopologicalOperator, IProximityOperator, etc. in ArcObjects?
+#####Where Can I find methods like overlay and proximity that were on ITopologicalOperator, IProximityOperator, etc. in ArcObjects?
 
 All analysis methods for proximity, hit test, spatial relationships, intersections, measuring distance along curves, etc. can be found on the static class `ArcGIS.Core.Geometry.GeometryEngine`. This class is very similar to the GeometryEngine class in the runtime geometry API.
+
+##### I get a COMException using OGC Export Methods on the GeometryEngine
+
+Check if the geometry you are exporting contains curves. The OGC GeometryEngine export methods do not support curves:
+* GetWKBSize
+* ExportToWKB
+* ExportToWKT
 
 ### Geoprocessing API
 
@@ -353,7 +376,7 @@ No. As ArcObjects will not be exposed in ArcGIS Pro, custom behavior through cla
 
 #####Will plug-in data sources be supported in Pro?
 
-Not at 1.2. It is planned for a future release.
+It is planned for a future release.
 
 #####Will custom ArcObjects raster functions be supported in Pro?
 
@@ -411,7 +434,7 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 #####Why do controls not work in ArcGIS Pro after the add-in project's namespace and/or assembly is changed?
 

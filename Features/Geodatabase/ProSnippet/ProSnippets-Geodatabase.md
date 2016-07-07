@@ -1,16 +1,43 @@
-
+  
 ```
-Language:      C#
-Subject:       Geodatabase
-Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          3/1/2016
-ArcGIS Pro:    1.2
-Visual Studio: 2013, 2015
+Language:              C#  
+Subject:               Geodatabase  
+Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:          Esri, http://www.esri.com  
+Date:                  6/24/2016  
+ArcGIS Pro:            1.3  
+Visual Studio:         2013, 2015  
+.NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
+##Obtaining related Feature Classes from a Relationship Class
+  
+Requires **C# 6.0** to compile.  
+
+```cs
+public async Task GetFeatureClassesInRelationshipClassAsync()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase(@"C:\Data\LocalGovernment.gdb"))
+        {
+            IReadOnlyList<RelationshipClassDefinition> relationshipClassDefinitions = geodatabase.GetDefinitions<RelationshipClassDefinition>();
+            foreach (var relationshipClassDefintion in relationshipClassDefinitions)
+            {
+                IReadOnlyList<Definition> definitions = geodatabase.GetRelatedDefinitions(relationshipClassDefintion,
+                    DefinitionRelationshipType.DatasetsRelatedThrough);
+                foreach (var definition in definitions)
+                {
+                    MessageBox.Show($"Feature class in the RelationshipClass is:{definition.GetName()}");
+                }
+            }
+        }
+    });
+}
+```
+  
 ##Opening a File Geodatabase given the path
 ```cs
 public async Task OpenFileGDB()
@@ -962,6 +989,265 @@ public async Task DeletingARelationship()
         }
     });
  }
+```
+  
+##Evaluating a QueryDef on a single table
+```cs
+public async Task SimpleQueryDef()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        {
+            QueryDef adaCompilantParksQueryDef = new QueryDef
+            {
+                Tables = "Park",
+                WhereClause = "ADACOMPLY = 'Yes'",
+            };
+
+            using (RowCursor rowCursor = geodatabase.Evaluate(adaCompilantParksQueryDef, false))
+            {
+                while (rowCursor.MoveNext())
+                {
+                    using (Row row = rowCursor.Current)
+                    {
+                        Feature feature = row as Feature;
+                        Geometry shape = feature.GetShape();
+
+                        String type = Convert.ToString(row["ADACOMPLY"]); //will be "Yes" for each row
+                        try
+                        {
+                            Table table = row.GetTable(); //Will always throw exception
+                        }
+                        catch (NotSupportedException exception)
+                        {
+                            //Handle not supported exception
+                        }
+                    }
+                }
+            }
+        }
+    });
+ }
+```
+  
+##Evaluating a QueryDef on a Join using WHERE Clause
+```cs
+public async Task JoiningWithWhereQueryDef()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        {
+            var municipalEmergencyFacilitiesQueryDef = new QueryDef
+            {
+                SubFields = "EmergencyFacility.OBJECTID, EmergencyFacility.Shape, EmergencyFacility.FACILITYID, FacilitySite.FACILITYID, FacilitySite.FCODE",
+                Tables = "EmergencyFacility, FacilitySite",
+                WhereClause = "EmergencyFacility.FACNAME = FacilitySite.NAME AND EmergencyFacility.JURISDICT = 'Municipal'",
+            };
+            using (RowCursor rowCursor = geodatabase.Evaluate(municipalEmergencyFacilitiesQueryDef, false))
+            {
+                while (rowCursor.MoveNext())
+                {
+                    using (Row row = rowCursor.Current)
+                    {
+                        Feature feature = row as Feature;
+                        Geometry shape = feature.GetShape();
+
+                        long objectID = Convert.ToInt64(row["EmergencyFacility.OBJECTID"]);
+                        String featureCode = Convert.ToString(row["FacilitySite.FCODE"]);
+
+                        IReadOnlyList<Field> fields = feature.GetFields(); //Contains one ArcGIS.Core.Data.Field objects for every subfield
+                    }
+                }
+            }
+        }
+    });
+ }
+```
+  
+##Evaluating a QueryDef on a OUTER JOIN
+```cs
+public async Task EvaluatingQueryDefWithOuterJoin()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file"))
+        {
+            var queryDefWithLeftOuterJoin = new QueryDef
+            {
+                Tables = "CommunityAddress LEFT OUTER JOIN MunicipalBoundary on CommunityAddress.Municipality = MunicipalBoundary.Name",
+                SubFields = "CommunityAddress.OBJECTID, CommunityAddress.Shape, CommunityAddress.SITEADDID, CommunityAddress.ADDRNUM, CommunityAddress.FULLNAME, CommunityAddress.FULLADDR, CommunityAddress.MUNICIPALITY, MunicipalBoundary.Name, MunicipalBoundary.MUNITYP, MunicipalBoundary.LOCALFIPS",
+            };
+            using (RowCursor rowCursor = geodatabase.Evaluate(queryDefWithLeftOuterJoin, false))
+            {
+                while (rowCursor.MoveNext())
+                {
+                    using (Row row = rowCursor.Current)
+                    {
+                        Feature feature = row as Feature;
+                        Geometry shape = feature.GetShape();
+
+                        int siteAddressId = Convert.ToInt32(row["CommunityAddress.SITEADDID"]);
+                        String stateName = Convert.ToString(row["MunicipalBoundary.name"]);
+                    }
+                }
+            }
+        }
+    });
+ }
+```
+  
+##Opening a FeatureClass from a ShapeFile Datastore
+```cs
+public async Task OpenShapefileFeatureClass()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Shapefile shapefile = new Shapefile(new DirectoryInfo("path\\to\\folder\\containing\\shapefiles")))
+        {
+            FeatureClass taxLotsFeatureClass = shapefile.OpenTable("TaxLots") as FeatureClass;
+            FeatureClass manHolesFeatureClass = shapefile.OpenTable("ManHoles.shp") as FeatureClass; //Can use the .shp extension, but its not needed
+            Table taxDetailsTableWithoutExtension = shapefile.OpenTable("TaxDetails"); 
+            Table taxDetailsTable = shapefile.OpenTable("TaxDetails.dbf");
+        }
+    });
+ }
+```
+  
+##Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription
+```cs
+public async Task DefaultQueryDescription()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+        {
+            AuthenticationMode = AuthenticationMode.DBMS,
+            Instance = "instance",
+            Database = "database",
+            User = "user",
+            Password = "password"
+        };
+        using (Database database = new Database(databaseConnectionProperties))
+        {
+            QueryDescription queryDescription = database.GetQueryDescription("CUSTOMERS");
+            using (Table table = database.OpenTable(queryDescription))
+            {
+                //use table
+            }
+        }
+        
+    });
+}
+```
+  
+##Create QueryDescription from a custom query for a Database table
+```cs
+public async Task CustomQueryDescription()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+        {
+            AuthenticationMode = AuthenticationMode.DBMS,
+            Instance = "instance",
+            Database = "database",
+            User = "user",
+            Password = "password"
+        };
+        using (Database database = new Database(databaseConnectionProperties))
+        {
+            QueryDescription queryDescription = database.GetQueryDescription("SELECT OBJECTID, Shape, FACILITYID FROM EmergencyFacility WHERE JURISDICT = 'Municipal'", "MunicipalEmergencyFacilities");
+            using (Table table = database.OpenTable(queryDescription))
+            {
+                //use table
+            }
+        }
+        
+    });
+}
+```
+  
+##Create QueryDescription from a join query where there is no non-nullable unique id column
+```cs
+public async Task JoinQueryDescription()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+        {
+            AuthenticationMode = AuthenticationMode.DBMS,
+            Instance = "instance",
+            Database = "database",
+            User = "user",
+            Password = "password"
+        };
+        using (Database database = new Database(databaseConnectionProperties))
+        {
+            QueryDescription queryDescription = database.GetQueryDescription("SELECT BUSLINES.ID as BUSLINESID, BUSSTOPS.ID as BUSSTOPSID, BUSLINES.RTE_DESC, BUSLINES.DIR, BUSSTOPS.JURISDIC, BUSSTOPS.LOCATION, BUSSTOPS.ROUTE,BUSSTOPS.SHAPE from demosql.dbo.BUSSTOPS JOIN demosql.dbo.BUSLINES ON BUSSTOPS.ROUTE = BUSLINES.ROUTE", "BusInfo");
+            queryDescription.SetObjectIDFields("BUSLINESID,BUSSTOPSID");
+            using (Table table = database.OpenTable(queryDescription))
+            {
+                //use table
+            }
+        }
+        
+    });
+}
+```
+  
+##Create QueryDescription from a query for a Database table which has more than one shape type
+```cs
+public async Task MultiGeometryQueryDescription()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+        {
+            AuthenticationMode = AuthenticationMode.DBMS,
+            Instance = "instance",
+            Database = "database",
+            User = "user",
+            Password = "password"
+        };
+        using (Database database = new Database(databaseConnectionProperties))
+        {
+            QueryDescription pointQueryDescription = database.GetQueryDescription("select Description, SHAPE, UniqueID from MULTIGEOMETRYTEST", "MultiGeometryPoint");
+            pointQueryDescription.SetShapeType(GeometryType.Point);
+            using (Table pointTable = database.OpenTable(pointQueryDescription))
+            {
+                //use pointTable
+            }
+            QueryDescription polygonQueryDescription = database.GetQueryDescription("select Description, SHAPE, UniqueID from MULTIGEOMETRYTEST", "MultiGeometryPolygon");
+            polygonQueryDescription.SetShapeType(GeometryType.Polygon);
+            using (Table polygonTable = database.OpenTable(polygonQueryDescription))
+            {
+                //use polygonTable
+            }
+        }
+
+    });
+}
+```
+  
+##Create QueryDescription from a query for a SQLite Database table
+```cs
+public async Task SqliteQueryDescription()
+{
+    await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+    {
+        using (Database database = new Database(new SQLiteConnectionPath(new Uri("Path\\To\\Sqlite\\Database\\USA.sqlite"))))
+        {
+            QueryDescription washingtonCitiesQueryDescription = database.GetQueryDescription("select OBJECTID, Shape, CITY_FIPS, CITY_NAME, STATE_FIPS, STATE_CITY, TYPE, CAPITAL from main.cities where STATE_NAME='Washington'", "WashingtonCities");
+            using (Table washingtonTable = database.OpenTable(washingtonCitiesQueryDescription))
+            {
+                // Use washingtonTable
+            }
+        }
+
+    });
+}
 ```
   
 

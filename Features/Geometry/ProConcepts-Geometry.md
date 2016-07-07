@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
-ArcGIS Pro:    1.2
+Date:          06/16/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -554,7 +554,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
  	 	 
 
 
-![]( http://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+![]( http://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
 
 
 
@@ -565,7 +565,7 @@ The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*�
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
 
-![]( http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+![]( http://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
 
 
 

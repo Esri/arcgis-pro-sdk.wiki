@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
-ArcGIS Pro:    1.2
+Date:          06/16/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 
@@ -150,11 +150,11 @@ If you installed ArcGIS Pro SDK for .NET from within Visual Studio, follow these
  
 >**We recommend that you turn this feature off**. With this auto-update extensions feature in Visual Studio, you could get into a state where you're using an older version of ArcGIS Pro with a newer version of ArcGIS Pro SDK (which was upgraded automatically in Visual Studio). If this happens, you'll encounter errors when you attempt to create an ArcGIS Pro add-in using the SDK.  See this [FAQ ](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#why-do-i-get-the-message-arcgis-pro-1x-sdk-for-net-cannot-be-installed-over-arcgis-pro-1xxxxx-in-visual-studio-when-i-attempt-to-create-a-new-arcgis-pro-add-in) for more information on this issue. In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options
 
->**Note:** If you have Visual Studio 2015 Update 2 installed, auto-update of selected extensions can be turned off. We recommend that you use this feature to turn off the update of ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) extension packages.
+>**Note:** If you have Visual Studio 2015 Update 2+ installed, auto-update of selected extensions can be turned off. We recommend that you use this feature to turn off the update of ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) extension packages.
 
 > ![turn-off-auto-update.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/turn-off-auto-update.png "Automatically update extensions")
 
-If you do not have the **Automatically update extensions** option checked in Visual Studio (**_recommended_**), follow these steps to upgrade to the newer version of ArcGIS Pro SDK for .NET:
+If you do not have the **Automatically update extensions** option checked in Visual Studio, follow these steps to upgrade to the newer version of ArcGIS Pro SDK for .NET:
  
 1. Start Visual Studio.
 2. On the **Tools** menu, choose **Extensions and Updates**. 

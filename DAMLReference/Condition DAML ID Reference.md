@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -29,6 +29,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_geodatabase_dummyConditionWhichIsAlwaysFalse</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>License level is standard or higher<br><i>esri_license_HasStandardLicenseCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -98,6 +103,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br><i>esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_projectItem_openDomainsCondition</i> 
                     
                     <i></i></td > 
@@ -151,6 +161,16 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_core_previewActiveCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_core_previewShowBasemapCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_core_projectItem_openCloseDetails</i> 
                     
                     <i></i></td > 
@@ -197,7 +217,17 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_editing_2DMapCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_editing_ConstantZEnabledCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Disabled condition<br><i>esri_editing_disabledCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -208,6 +238,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_editing_EditingCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_EditingEnabledCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -312,7 +347,42 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_editing_templatePropertiesAttributesPage_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_templatePropertiesBuildersPage_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_templatePropertiesFeaturesPage_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_templatePropertiesMultipatchPage_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_templatePropertiesRelationshipsPage_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_editing_TOCSelectionValidForRefreshCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_TopologyCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_editing_TopologyGDBCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -323,6 +393,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_editing_traceConstructor_condition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_license_hasStandardLicenseCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -345,7 +420,17 @@ Visual Studio: 2013, 2015
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
+<td><i>esri_geoprocessing_DataInterop_installed</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_geoprocessing_EditingScriptToolCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_geoprocessing_PortalCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -716,6 +801,21 @@ Visual Studio: 2013, 2015
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
+<td>License is standard and versions view has edits<br><i>esri_license_hasStandardLicenseAndVersionsHaveEditsCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>License is standard<br><i>esri_license_hasStandardLicenseCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>License is standard or datasource is file geodatabase<br><i>esri_license_hasStandardLicenseOrDatasourceIsFileGDBCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>The active map view has selected features.<br><i>esri_mapping_activeMapView_hasFeatureSelectionCondition</i> 
                     
                     <i></i></td > 
@@ -786,7 +886,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>A data source is versionable and selected<br><i>esri_mapping_dataSourceIsVersionableSelectedCondition</i> 
+<td>A data source is versionable and selected<br><i>esri_mapping_dataSourceSelectedIsVersionableCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -816,7 +916,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Domains have been modified or deleted in the domains view.<br><i>esri_mapping_domainsView_hasEdits</i> 
+<td>Domains have been modified or deleted in the domains view.<br><i>esri_mapping_domainsView_hasEditsCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -837,11 +937,6 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_mapping_EnableSwipeCondition</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td>A utility network layer is selected<br><i>esri_mapping_facilityNetworkLayerSelectedCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -891,7 +986,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Fields have been modified or deleted in the fields view.<br><i>esri_mapping_fieldsView_hasEdits</i> 
+<td>Fields have been modified or deleted in the fields view.<br><i>esri_mapping_fieldsView_hasEditsCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -911,7 +1006,17 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_mapping_hasStandardLicenseAndItemSelectedIsVersionableCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>An image service layer or a mosaic layer is selected<br><i>esri_mapping_imageServiceAndMosaicLayerSelectedCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_imageServiceLayerDownloadEnabledCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -952,6 +1057,16 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>ShapeField is selected<br><i>esri_mapping_isShapeFileSelectedCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_itemSelectedIsVersionableCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_kmlLayersSelectedCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -997,11 +1112,6 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Enable 2D-3D map converter<br><i>esri_mapping_MapConvertCondition</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td><i>esri_mapping_mapMemberSelectedIsVersionableCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -1146,6 +1256,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Enable Basemap Gallery for Preview<br><i>esri_mapping_PreviewBasemapGalleryCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_mapping_queryDefSupportedLayersSelectedCondition</i> 
                     
                     <i></i></td > 
@@ -1256,7 +1371,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Subtypes have been modified or deleted in the subtypes view.<br><i>esri_mapping_subtypesView_hasEdits</i> 
+<td>Subtypes have been modified or deleted in the subtypes view.<br><i>esri_mapping_subtypesView_hasEditsCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -1291,17 +1406,27 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>The user is the owner of the selected utility network<br><i>esri_mapping_userIsOwnerOfSelectedFacilityNetworkCondition</i> 
+<td>A utility network layer is selected<br><i>esri_mapping_utilityNetworkLayerSelectedCondition</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td>Versions have been modified or deleted in the versions view<br><i>esri_mapping_versionsView_hasEdits</i> 
+<td><i>esri_mapping_vectorTileLayersSelectedCondition</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td>Version(s) have been selected in the versions view<br><i>esri_mapping_versionsView_hasSelection</i> 
+<td>Versions have been modified or deleted in the versions view<br><i>esri_mapping_versionsView_hasEditsCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Version(s) have been selected in the versions view<br><i>esri_mapping_versionsView_hasSelectionCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Version(s) have been selected in the versions view, and the license level is standard or higher<br><i>esri_mapping_versionsView_versionSelectedHasStandardLicenseCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -1407,12 +1532,32 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>A Worflow job can be deleted<br><i>esri_workflow_DeleteJobsEnabledCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>A Worflow job version can be deleted<br><i>esri_workflow_DeleteVersionEnabledCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_workflow_ExportCSVEnabledCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>The user can use workflow diagram navigation tool<br><i>esri_workflow_inWorkflowTabCondition</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
 <td>Connected to an online workflow repository<br><i>esri_workflow_onlineCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Connected to an online workflow repository and user can take jobs offline<br><i>esri_workflow_takeOfflineCondition</i> 
                     
                     <i></i></td > 
 </tr>
@@ -1447,7 +1592,17 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>A Workflow Connection is online and the user is an administrator<br><i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>A Worflow job can be created<br><i>esri_workflow_workflowCreateJobUserPrivilegeCondition</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>A Worflow job map can be deleted<br><i>esri_workflow_workflowDeleteMXDUserPrivilegeCondition</i> 
                     
                     <i></i></td > 
 </tr>

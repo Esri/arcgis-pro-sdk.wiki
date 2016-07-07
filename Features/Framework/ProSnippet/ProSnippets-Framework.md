@@ -1,12 +1,13 @@
-
+  
 ```
-Language:      C#
-Subject:       Framework
-Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          3/1/2016
-ArcGIS Pro:    1.2
-Visual Studio: 2013, 2015
+Language:              C#  
+Subject:               Framework  
+Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:          Esri, http://www.esri.com  
+Date:                  6/24/2016  
+ArcGIS Pro:            1.3  
+Visual Studio:         2013, 2015  
+.NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -309,6 +310,32 @@ internal class Module1 : Module
     }
   }
 }
+```
+  
+##How to position an embeddable control inside a MapView
+```cs
+public ProSnippetMapTool()
+{
+    //Set the MapTool base class' OverlayControlID to the DAML id of your embeddable control in the constructor
+    this.OverlayControlID = "ProAppModule1_EmbeddableControl1";
+}
+
+protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
+{
+    if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
+        e.Handled = true;
+}
+
+protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
+{
+    return QueuedTask.Run(() =>
+    {
+        //assign the screen coordinate clicked point to the MapTool base class' OverlayControlLocation property.
+        this.OverlayControlLocation = e.ClientPoint;
+
+    });
+}
+
 ```
   
 

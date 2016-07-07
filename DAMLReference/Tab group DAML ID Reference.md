@@ -3,18 +3,27 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
 <ul>
+<li><a href="#core">Core</a></li>
 <li><a href="#layouts">Layouts</a></li>
 <li><a href="#mapping">Mapping</a></li>
 <li><a href="#workflow">Workflow</a></li>
 </ul>
 
-<br><h4><a id="layouts">Layouts</a></h4>
+<br><h4><a id="core">Core</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_core_previewTabGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+</table>
+<h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
 <td>ACTIVATED MAP FRAME<br><i>esri_layouts_activatedMapTabGroup</i> 
@@ -145,6 +154,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>KML LAYER<br><i>esri_mapping_kmlLayerTabGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>LEGEND CLASS<br><i>esri_mapping_legendClassTabGroup</i> 
                     
                     <i></i></td > 
@@ -176,6 +190,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>TABLE<br><i>esri_mapping_TableViewTabGroup</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>VECTOR TILE LAYER<br><i>esri_mapping_vectorTileLayerTabGroup</i> 
                     
                     <i></i></td > 
 </tr>

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -12,6 +12,7 @@ Visual Studio: 2013, 2015
 <li><a href="#core">Core</a></li>
 <li><a href="#layouts">Layouts</a></li>
 <li><a href="#mapping">Mapping</a></li>
+<li><a href="#workflow">Workflow</a></li>
 </ul>
 
 <br><h4><a id="core">Core</a></h4>
@@ -40,7 +41,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><i>esri_layouts_reshapeMapFrameToolPalette</i> 
+<td>Reshape<br><i>esri_layouts_reshapeMapFrameToolPalette</i> 
                     <br>Reshape a map frame in a layout
                     <i></i></td > 
 </tr>
@@ -90,6 +91,14 @@ Visual Studio: 2013, 2015
 <tr>
 <td>View <br><i>esri_mapping_styleViewToolPalette</i> 
                     
+                    <i></i></td > 
+</tr>
+</table>
+<h4><a id="workflow">Workflow</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td>Delete<br><i>esri_workflow_deleteJobsPalette</i> 
+                    <br>Delete jobdata palette
                     <i></i></td > 
 </tr>
 </table>

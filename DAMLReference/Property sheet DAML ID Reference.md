@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -62,17 +62,7 @@ Visual Studio: 2013, 2015
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>MultiPatch Template Properties<br><i>esri_editing_multiPatchTemplatePropertySheet</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
 <td>Feature Template Properties<br><i>esri_editing_templatePropertySheet</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td>Feature Template Properties<br><i>esri_editing_templateRelationshipsPropertySheet</i> 
                     
                     <i></i></td > 
 </tr>
@@ -161,6 +151,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Locator Properties<br><i>esri_mapping_locatorCompositePropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Locator Properties<br><i>esri_mapping_locatorPropertySheet</i> 
                     
                     <i></i></td > 
@@ -196,6 +191,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Network Analysis Layer Properties<br><i>esri_mapping_naLayerPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Network Diagram Layer Properties<br><i>esri_mapping_networkDiagramLayerPropertySheet</i> 
                     
                     <i></i></td > 
@@ -227,6 +227,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Utility Network Layer Properties<br><i>esri_mapping_utilityNetworkLayerPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Layer Properties<br><i>esri_mapping_vectorTileLayerPropertySheet</i> 
                     
                     <i></i></td > 
 </tr>

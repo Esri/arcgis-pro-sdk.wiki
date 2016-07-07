@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -30,7 +30,7 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_mapping_layerFlickerSpinner"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker16.png"></span></td>
+<td><span title="esri_mapping_layerFlickerSpinner"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker16.png"></span></td>
 <td>Flicker Spinner<br><i>esri_mapping_layerFlickerSpinner</i> 
                     <br>Set flicker transparency spinner
                     <i></i></td > 
@@ -42,7 +42,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_spinner_layerTransparency"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>
+<td><span title="esri_mapping_spinner_layerTransparency"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>
 <td>Transparency spinner<br><i>esri_mapping_spinner_layerTransparency</i> 
                     <br>Set layer transparency spinner
                     <i></i></td > 

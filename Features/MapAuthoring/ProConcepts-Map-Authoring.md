@@ -10,8 +10,8 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          02/22/2016
-ArcGIS Pro:    1.2
+Date:          06/16/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -32,6 +32,8 @@ Visual Studio: 2013, 2015
  * [Querying features or rows using IDisplayTable](#query-features-or-rows-using-idisplaytable)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
+    * [Upgrading styles](#upgrading-styles)
+    * [Working with style items](#style-item)
  * [Creating and editing symbols](#creating-and-editing-symbols)
  * [Using symbols with renderers](#using-symbols-with-renderers)
 
@@ -324,8 +326,33 @@ await Project.Current.RemoveStyleAsync("3D Vehicles");
 string customStyleToRemove = @"C:\Temp\CustomStyle.stylx";
 await Project.Current.RemoveStyleAsync(customStyleToRemove);
 ```
+### Upgrading styles
+The underlying structure of symbols and styles may change with successive releases of ArcGIS Pro. That means that styles created in earlier versions may not be current. Styles that are not current can still be used in a project but will be read-only. You can check whether a style is current as follows:
 
+```C#
+//For custom styles, pass in the full path to the style file on disk
+string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
+await Project.Current.AddStyleAsync(customStyleToAdd);
+StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
 
+//returns true if style matches the current Pro version
+bool isCurrent = style.IsCurrent();  
+```
+If a style is not current, it can be upgraded. Upgrading will allow you to add, delete, and modify contents of the style.
+
+```C#
+//For custom styles, pass in the full path to the style file on disk
+string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
+await Project.Current.AddStyleAsync(customStyleToAdd);
+StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
+
+//Upgrade style
+if (style.CanBeUpgraded())
+{
+ await StyleHelper.UpgradeStyleAsync(style);
+}
+```
+### Style Item
 `StyleItem` represents an item contained in a style. A style can contain the following types of style items:
 
 * `SymbolStyleItem`—Can be of the following types:

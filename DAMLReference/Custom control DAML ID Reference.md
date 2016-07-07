@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -20,19 +20,19 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_core_redoHistory"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_16.png"></span></td>
+<td><span title="esri_core_redoHistory"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_16.png"></span></td>
 <td>Redo<br><i>esri_core_redoHistory</i> 
                     <br>Show the history of previous operations that can be redone; on quick access toolbar
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_core_signOnControl"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
+<td><span title="esri_core_signOnControl"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
 <td>Not Signed In<br><i>esri_core_signOnControl</i> 
                     <br>Sign in or out of your organization; on ribbon
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_core_undoHistory"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_16.png"></span></td>
+<td><span title="esri_core_undoHistory"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_16.png"></span></td>
 <td>Undo<br><i>esri_core_undoHistory</i> 
                     <br>Show the history of previous operations that can be undone; on quick access toolbar
                     <i></i></td > 
@@ -65,9 +65,21 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td><span title="esri_geoprocessing_Start"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
+<td><span title="esri_geoprocessing_Start"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
 <td>Tools<br><i>esri_geoprocessing_Start</i> 
                     <br>Open Geoprocessing pane
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_geoprocessingPortalButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisFeature32.png"></span></td>
+<td>Feature Analysis<br><i>esri_geoprocessingPortalButton</i> 
+                    
+                    <br>Condition: <i>esri_geoprocessing_PortalCondition</i></td > 
+</tr>
+<tr>
+<td></td> 
+<td><i>esri_modelbuilder_labelTextColorGallery</i> 
+                    <br>Text color of the layout elements.
                     <i></i></td > 
 </tr>
 </table>
@@ -87,7 +99,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_legendLayers"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LegendLayers32.png"></span></td>
+<td><span title="esri_layouts_legendLayers"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LegendLayers32.png"></span></td>
 <td>Layers<br><i>esri_layouts_legendLayers</i> 
                     
                     <i></i></td > 
@@ -169,7 +181,7 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelClassInBeyondComboBox"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
+<td><span title="esri_mapping_labelClassInBeyondComboBox"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
 <td>In Beyond<br><i>esri_mapping_labelClassInBeyondComboBox</i> 
                     <br>Maximum scale for label class
                     <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
@@ -181,7 +193,7 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_singleFeatureLayerSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_labelClassOutBeyondComboBox"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td>
+<td><span title="esri_mapping_labelClassOutBeyondComboBox"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td>
 <td>Out Beyond<br><i>esri_mapping_labelClassOutBeyondComboBox</i> 
                     <br>Minimum scale for label class
                     <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
@@ -211,19 +223,19 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_allRasterLayersSelectedCondition</i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerInBeyondComboBox"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
+<td><span title="esri_mapping_layerInBeyondComboBox"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
 <td>In Beyond<br><i>esri_mapping_layerInBeyondComboBox</i> 
                     <br>Maximum scale for layer
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerMasking"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerMasking32.png"></span></td>
+<td><span title="esri_mapping_layerMasking"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerMasking32.png"></span></td>
 <td>Masking<br><i>esri_mapping_layerMasking</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_mapping_layerOutBeyondComboBox"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td>
+<td><span title="esri_mapping_layerOutBeyondComboBox"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td>
 <td>Out Beyond<br><i>esri_mapping_layerOutBeyondComboBox</i> 
                     <br>Minimum scale for layer
                     <i></i></td > 
@@ -267,6 +279,12 @@ Visual Studio: 2013, 2015
 <tr>
 <td></td> 
 <td>Time Playback<br><i>esri_mapping_TimePlaybackSpeedControl</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Time Snapping<br><i>esri_mapping_timeSnappingControl</i> 
                     
                     <i></i></td > 
 </tr>

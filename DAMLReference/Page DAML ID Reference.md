@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          2/22/2016
-ArcGIS Pro:    1.2
+Date:          6/24/2016
+ArcGIS Pro:    1.3
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -56,6 +56,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Rules<br><i>esri_catalog_relationshipClassRulesPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Index<br><i>esri_catalog_tableIndexPropertyPage</i> 
                     
                     <i></i></td > 
@@ -97,14 +102,19 @@ Visual Studio: 2013, 2015
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>General<br><i>esri_editing_generalMultiPatchTemplatePropertyPage</i> 
+<td>Attributes<br><i>esri_editing_attributesTemplatePropertyPage</i> 
                     
-                    <i></i></td > 
+                    <br>Condition: <i>esri_editing_templatePropertiesAttributesPage_condition</i></td > 
 </tr>
 <tr>
-<td>General<br><i>esri_editing_generalRelationshipsTemplatePropertyPage</i> 
+<td>Builders<br><i>esri_editing_buildersTemplatePropertyPage</i> 
                     
-                    <i></i></td > 
+                    <br>Condition: <i>esri_editing_templatePropertiesBuildersPage_condition</i></td > 
+</tr>
+<tr>
+<td>Features<br><i>esri_editing_featuresTemplatePropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_editing_templatePropertiesFeaturesPage_condition</i></td > 
 </tr>
 <tr>
 <td>General<br><i>esri_editing_generalTemplatePropertyPage</i> 
@@ -112,12 +122,17 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Models<br><i>esri_editing_mpModelPropertyPage</i> 
+<td>Models<br><i>esri_editing_modelsTemplatePropertyPage</i> 
                     
-                    <i></i></td > 
+                    <br>Condition: <i>esri_editing_templatePropertiesMultipatchPage_condition</i></td > 
 </tr>
 <tr>
 <td>Relationships<br><i>esri_editing_relationshipsTemplatePropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_editing_templatePropertiesRelationshipsPage_condition</i></td > 
+</tr>
+<tr>
+<td>Tools<br><i>esri_editing_toolsTemplatePropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -181,12 +196,47 @@ Visual Studio: 2013, 2015
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
+<td>About the locator<br><i>esri_mapping_CompositeLocatorGeneralPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Input fields<br><i>esri_mapping_CompositeLocatorInputAddressFieldsPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Participating locators<br><i>esri_mapping_CompositeLocatorInputMappingPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Outputs<br><i>esri_mapping_CompositeLocatorOutputsPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Performance<br><i>esri_mapping_CompositeLocatorPerformancePropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Coordinate System<br><i>esri_mapping_coordinateSystemPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
 <td>Extent<br><i>esri_mapping_customFullExtentMapPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Metadata<br><i>esri_mapping_descriptionPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Metadata<br><i>esri_mapping_descriptionPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -312,6 +362,16 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>General<br><i>esri_mapping_generalGroupLayerPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>General<br><i>esri_mapping_generalGroupLayerPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>General<br><i>esri_mapping_generalLayerPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -458,6 +518,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Cache<br><i>esri_mapping_layerCachePropertyPage</i> 
                     
+                    <br>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td > 
+</tr>
+<tr>
+<td>Cache<br><i>esri_mapping_layerCachePropertyPage</i> 
+                    
                     <i></i></td > 
 </tr>
 <tr>
@@ -484,6 +549,11 @@ Visual Studio: 2013, 2015
 <td>Display<br><i>esri_mapping_layerDisplayPropertyPage</i> 
                     
                     <i></i></td > 
+</tr>
+<tr>
+<td>Elevation<br><i>esri_mapping_layerElevationPropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_mapping_showLayerElevationCondition</i></td > 
 </tr>
 <tr>
 <td>Elevation<br><i>esri_mapping_layerElevationPropertyPage</i> 
@@ -541,6 +611,11 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition</i></td > 
 </tr>
 <tr>
+<td>Travel Mode<br><i>esri_mapping_layerNDSTravelModePropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Diagram Properties<br><i>esri_mapping_layerNetworkDiagramPropertiesPage</i> 
                     
                     <i></i></td > 
@@ -593,12 +668,17 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Selection<br><i>esri_mapping_layerSelectionPropertyPage</i> 
                     
-                    <i></i></td > 
+                    <br>Condition: <i>esri_mapping_imageServiceLayerWithTableSelectedCondition</i></td > 
 </tr>
 <tr>
-<td>Selection<br><i>esri_mapping_layerSelectionPropertyPage</i> 
+<td>Source<br><i>esri_mapping_layerSourcePropertyPage</i> 
                     
-                    <br>Condition: <i>esri_mapping_imageServiceLayerWithTableSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_dataLayerSelectedCondition</i></td > 
+</tr>
+<tr>
+<td>Source<br><i>esri_mapping_layerSourcePropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_mapping_dataLayerSelectedCondition</i></td > 
 </tr>
 <tr>
 <td>Source<br><i>esri_mapping_layerSourcePropertyPage</i> 
