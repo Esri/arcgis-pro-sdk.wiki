@@ -21,7 +21,7 @@
  * [ProConcept: Localization](ProConcept-Localization)
  * [ProGuide: Digitally signed add-ins](ProGuide-Digitally-signed-add-ins)
  * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
- * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Addins)
+ * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
 
 --------------------------
 
