@@ -1826,7 +1826,7 @@ A convenient place to execute enabling or licensing logic would be in the constr
 
 The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
 
-For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
+For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
 
 #Working with multithreading in ArcGIS Pro 
 
