@@ -81,9 +81,9 @@ Visual Studio: 2013, 2015
 
 ### Datastore
 
-A [datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6911.html) is a container of spatial and non-spatial datasets, such as feature classes, raster datasets, and tables.
+A [datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) is a container of spatial and non-spatial datasets, such as feature classes, raster datasets, and tables.
 
-In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6911.html) is an abstract class that represents any object that serves as a container for datasets. Currently, only [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) inherits from [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6911.html), supporting the file geodatabase and enterprise geodatabase Datastore types. In future releases, more classes inheriting from Datastore may be added.
+In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) is an abstract class that represents any object that serves as a container for datasets. Currently, only [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) inherits from [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html), supporting the file geodatabase and enterprise geodatabase Datastore types. In future releases, more classes inheriting from Datastore may be added.
 
 >Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
 
@@ -119,11 +119,11 @@ ArcGIS.Core.Data.ConnectionProperties connectionProperties = new ConnectionPrope
 ArcGIS.Core.Data.Geodatabase enterpriseGeodatabase = new Geodatabase(connectionProperties);
 ```
 
-Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Table.GetDatastore()] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6963.html). This returns the [ArcGIS.Core.Data.Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6911.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
+Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Table.GetDatastore()] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6963.html). This returns the [ArcGIS.Core.Data.Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 
 #### Database
 
-The [Database] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) Datastore represents an enterprise database or a [SQLite database] (#sqlite-databases). It provides access to database capabilities such as opening tables and feature classes, obtaining definitions, listing tables, and so on, but it does not support geodatabase functionality such as versioning, archiving, validation, relationship classes, and so on. In essence, an enterprise geodatabase could be opened through the Database Datastore, but it would only provide access to the capabilities associated with the database.
+The [Database] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6911.html) Datastore represents an enterprise database or a [SQLite database] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6919.html). It provides access to database capabilities such as opening tables and feature classes, obtaining definitions, listing tables, and so on, but it does not support geodatabase functionality such as versioning, archiving, validation, relationship classes, and so on. In essence, an enterprise geodatabase could be opened through the Database Datastore, but it would only provide access to the capabilities associated with the database.
 
 Database Datastore can be opened using the Database constructor, which takes either the [DatabaseConnectionProperties] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6942.html) or the [SQLiteConnectionPath] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7688.html) method.
 
@@ -1052,12 +1052,12 @@ It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. F
 
 #### MCT exclusions
 
-As explained previously, all methods in the ArcGIS.Core.Data API must be invoked on the Main CIM Thread (MCT). However, some exclusions exist. [ArcGIS.Core.Data.SpatialQueryFilter] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7679.html) and [ArcGIS.Core.Data.QueryFilter] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) can be constructed on any thread; however, [Search] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7525.html) using the QueryFilter still have to be called on the MCT.
+As explained previously, all methods in the ArcGIS.Core.Data API must be invoked on the Main CIM Thread (MCT). However, some exclusions exist. [ArcGIS.Core.Data.SpatialQueryFilter] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7679.html) and [ArcGIS.Core.Data.QueryFilter] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) can be constructed on any thread; however, [Search] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7716.html) using the QueryFilter still have to be called on the MCT.
 
 When in doubt, refer to the triple-slash document to determine whether the method can be invoked on any thread.
 
 #### Known issues
 
-When you obtain an [ArcGIS.Core.Data.Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) reference from [FeatureLayer] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10630.html), for datastores other than file geodatabases and enterprise geodatabases and for methods other than [Search] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7525.html), there may be unexpected exceptions raised. In future releases, appropriate methods on the Table object for all the datastores will be supported.
+When you obtain an [ArcGIS.Core.Data.Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) reference from [FeatureLayer] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11584.html), for datastores other than file geodatabases and enterprise geodatabases and for methods other than [Search] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7716.html), there may be unexpected exceptions raised. In future releases, appropriate methods on the Table object for all the datastores will be supported.
 
 The feature services API is not complete. Currently, the only operations supported are opening a feature service datastore, opening datasets in a feature service datastore, creating/deleting/updating attachments, and executing search and select on the feature classes and tables. GetSubtypes and Editing feature service tables and feature classes are not yet supported.
