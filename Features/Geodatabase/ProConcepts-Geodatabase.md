@@ -925,7 +925,7 @@ Attachments allow you to add files to individual features and can be images, PDF
 
 To add attachments, you first need to enable attachments on the feature class or table. When you enable attachments, a new table is created to contain the attachment files, and a new relationship class is created to relate the features to the attached files.
 
-Since ArcGIS.Core.Data API is a DML only API, one option to enable attachments programmatically is to use the [Geoprocessing API](../../wiki/ProConcepts-Geoprocessing).
+Since ArcGIS.Core.Data API is a DML only API, one option to enable attachments programmatically is to use the [Geoprocessing API](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11023.html).
 
 ```C#
 var parameters = Geoprocessing.MakeValueArray("path\\to\\sde\\connection.sde\\FeatureClassName");
