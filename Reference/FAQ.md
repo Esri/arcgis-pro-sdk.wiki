@@ -402,7 +402,11 @@ Yes. This includes support for spatial references with z- and m-resolution and d
 
 No, only DML operations are supported. DDL operations (ie schema creation\modification operations) are supported via the geoprocessing API.
 
-#####How do I create a file geodatabase in ArcGIS Pro?
+#####How do I create a geodatabase in ArcGIS Pro?
+
+Creation and modification operations of a geodatabase are supported via the geoprocessing API.
+
+#####How do I connect to a file geodatabase in ArcGIS Pro?
 
 There are classes in the ArcGIS Pro geodatabase API to connect to a local file geodatabase and open it. Example below:
 
