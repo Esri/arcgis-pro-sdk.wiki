@@ -107,10 +107,14 @@ Add the following lines of code to the bottom of the project file before the clo
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>  -->
-  <Target Name="AfterBuild" DependsOnTargets="PackageArcGISAddInContents">
+  <Target Name="AfterBuild" DependsOnTargets="PackageArcGISContents">
     <!--Replace the path in the sample command below to your pfx file on disk and use the password that has been assigned to the pfx file.
         Confirm that the path to ArcGIS Pro bin folder matches your installation location.-->
     <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s"  />
+  <!-- Note: to register the Add-in you need to run RegisterAddin.exe. Modify the path to your RegisterAddin.exe
+          location as needed
+      <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\RegisterAddin.exe&quot; $(TargetDir)$(TargetName).esriAddInX /s"  />
+     -->
   </Target>
 </Project>
 
