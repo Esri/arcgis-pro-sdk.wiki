@@ -127,8 +127,8 @@
 * [ProGuide: Identify](ProGuide-Identify)
 * [ProGuide: MapView Interaction](ProGuide-MapView-Interaction)
 * [ProGuide: Using Embeddable Controls](ProGuide-Using-Embeddable-Controls)
-* [ProGuide: Custom Pop-ups](ProGuide-Custom-Popups)
-* [ProGuide: Dynamic Pop-up Menu](ProGuide-Dynamic-Popup-Menu)
+* [ProGuide: Custom Pop-ups](ProGuide-Custom-Pop-ups)
+* [ProGuide: Dynamic Pop-up Menu](ProGuide-Dynamic-Pop-up-Menu)
  
 -------------------------
 
