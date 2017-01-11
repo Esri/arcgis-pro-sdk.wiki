@@ -79,12 +79,12 @@ Add-in files can be signed with more than one digital signature, depending on th
 
 A secure add-in file must have at least one digital signature that is valid and trusted. An invalid signature indicates that the contents of the add-in file have been modified in some way since the signature was applied.
 
-####Applying digital signatures to an add-in
+####Applying digital signatures to an add-in or configuration
 
-The utility, ArcGISSignAddIn.exe, is provided in the ArcGIS Pro installation folder and can be used to sign add-ins. To use this utility, you must have a Personal Information Exchange (.pfx) file that stores the ITU X.509 certificate containing both public and private encryption keys. To learn more about how to create a .pfx file, read <a href="http://msdn.microsoft.com/en-us/library/windows/hardware/ff549703(v=vs.85).aspx" target="_blank">Personal Information Exchange (.pfx) Files</a> on MSDN. The utility can also be used to view or remove existing digital signatures. The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visual Studio ArcGIS Pro add-in project to sign your add-in during the post build process.
+The utility, ArcGISSignAddIn.exe, is provided in the ArcGIS Pro installation folder and can be used to sign add-ins and configurations. To use this utility, you must have a Personal Information Exchange (.pfx) file that stores the ITU X.509 certificate containing both public and private encryption keys. To learn more about how to create a .pfx file, read <a href="http://msdn.microsoft.com/en-us/library/windows/hardware/ff549703(v=vs.85).aspx" target="_blank">Personal Information Exchange (.pfx) Files</a> on MSDN. The utility can also be used to view or remove existing digital signatures. The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visual Studio ArcGIS Pro add-in project to sign your add-in/configuration during the post build process.
 
 **Step 1** <br>
-Open your ArcGIS Pro add-in project in Visual Studio. Right-click the project context menu and choose Unload Project. <br>
+Open your ArcGIS Pro add-in/configuration project in Visual Studio. Right-click the project context menu and choose Unload Project. <br>
 ![unload-project.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/unload-project.png)
 
 **Step 2**<br>
@@ -110,10 +110,15 @@ Add the following lines of code to the bottom of the project file before the clo
   <Target Name="AfterBuild" DependsOnTargets="PackageArcGISContents">
     <!--Replace the path in the sample command below to your pfx file on disk and use the password that has been assigned to the pfx file.
         Confirm that the path to ArcGIS Pro bin folder matches your installation location.-->
-    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s"  />
+<!--Use this command if you are signing an add-in-->
+    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; &quot;$(TargetDir)$(TargetName).esriAddInX&quot; /c:D:\my.pfx /p:pw**** /s"  />
+<!--Use this command if you are signing a configuration-->
+<Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; &quot;$(TargetDir)$(TargetName).proConfigX&quot; /c:D:\my.pfx /p:pw**** /s"  />
   <!-- Note: to register the Add-in you need to run RegisterAddin.exe. Modify the path to your RegisterAddin.exe
           location as needed
       <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\RegisterAddin.exe&quot; $(TargetDir)$(TargetName).esriAddInX /s"  />
+<Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\RegisterAddin.exe&quot; $(TargetDir)$(TargetName).proConfigX /s"  />
+
      -->
   </Target>
 </Project>
@@ -121,4 +126,4 @@ Add the following lines of code to the bottom of the project file before the clo
 ```
 
 **Step 4**<br>
-Click the Save button to save the project file. Right-click the project in the Solution Explorer and select Reload Project. Your add-in will now be digitally signed whenever you build your project.
+Click the Save button to save the project file. Right-click the project in the Solution Explorer and select Reload Project. Your add-in/configuration will now be digitally signed whenever you build your project.
