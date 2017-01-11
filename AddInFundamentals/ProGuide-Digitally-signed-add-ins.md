@@ -96,6 +96,7 @@ Add the following lines of code to the bottom of the project file before the clo
 
 * Replace the path in the sample command below to your .pfx file on disk and use the password that has been assigned to the .pfx file.
 * Confirm that the path to ArcGIS Pro's bin folder matches your installation location.
+**Note:** In the code snippet below, note that if you are signing an add-in the file passed to ArcGISSignAddIn.exe should  be `<Add-inName>.esriAddinX`.  If you are signing a configuration, the file passed to ArcGISSignAddIn.exe should be `<ConfigurationName>.proConfigX'.
  
 ```xml
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
