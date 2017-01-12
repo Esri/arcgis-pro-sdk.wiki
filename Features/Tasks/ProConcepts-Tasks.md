@@ -8,8 +8,8 @@ Language:      C# and Visual Basic
 Subject:       Tasks
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -17,6 +17,7 @@ Visual Studio: 2013, 2015
 
  * [Task items](#task-items)
  * [.esriTasks files](#esritasks-files)
+ * [Task item information](#task-item-information)
 
 
 
@@ -53,4 +54,54 @@ catch (ExportTaskException e)
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Error saving task " + e.Message);
 }
 ```
+
+## Task item information
+Retrieve information from a task item using the `GetTaskItemInfo` method available off the `TaskProjectItem` object. You can obtain the Name, Description and Guid of the task item along with information about the tasks within the task item.  This can be useful if you wish to open a specific task within a task item.
+
+You can obtain the same information from an .esriTasks file using the static `GetTaskItemInfoAsync` method. 
+
+```c#
+// find the first task item in the project
+var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
+// if there isn't a project task item, return
+if (taskItem == null)
+  return;
+
+try
+{
+  // get the information
+  TaskItemInfo taskItemInfo = taskItem.GetTaskItemInfo();
+
+  // properties taskItemInfo.Name, taskItemInfo.Description, taskItemInfo.Guid are available
+
+  // find the first task
+  TaskInfo taskInfo = taskItemInfo.GetTasks().FirstOrDefault();
+
+  Guid guid = Guid.Empty;
+  if (taskInfo != null)
+  {
+    // if a task exists, open it
+    guid = await TaskAssistantModule.OpenTaskItemAsync(taskItemInfo.Guid, taskInfo.Guid);
+  }
+  else
+  {
+    // else just open the task item
+    guid = await TaskAssistantModule.OpenTaskItemAsync(taskItemInfo.Guid);
+  }
+
+  // TODO - retain the guid returned for use with CloseTaskAsync
+
+}
+catch (OpenTaskException e)
+{
+  // exception thrown if task file doesn't exist or has incorrect format
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Item Information");
+}
+catch (TaskFileVersionException e)
+{
+  // exception thrown if task file does not support returning task information
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Item Information");
+}        
+```
+
 

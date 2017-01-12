@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -45,7 +45,8 @@ Define the condition in the DAML. Remember that conditions live outside the modu
 ```xml
 ...
   <modules>
-    <insertModule id="ConditionsAndStates_Module" className="Module1" autoLoad="true" caption="Module1">
+    <insertModule id="ConditionsAndStates_Module" className="Module1" 
+	              autoLoad="true" caption="Module1">
 ...
 ```
 
@@ -79,13 +80,18 @@ public static void ToggleState(string stateID)
 In this instance, the condition is linked to a button on the ribbon.
 
 ```xml
-<!-- associate our condition with the enabled state of the button via the "condition" attribute -->
-<button id="esri_sdk_RespondToAppStateBtn" caption="Respond to state" className="RespondToStateButton" 
-           loadOnClick="true" smallImage="Images\GenericButtonBlack16.png"
-           largeImage="Images\GenericButtonBlack32.png" condition="example_state_condition">
-          <tooltip heading="Respond To State Button">
-            Listens for the condition named <b>example_state_condition</b><disabledText>The <b>example_state_condition</b> is False</disabledText>
-          </tooltip>
+<!-- associate our condition with the enabled state of the button 
+     via the "condition" attribute -->
+<button id="esri_sdk_RespondToAppStateBtn" caption="Respond to state" 
+        className="RespondToStateButton" loadOnClick="true" 
+		smallImage="Images\GenericButtonBlack16.png"
+		largeImage="Images\GenericButtonBlack32.png"
+		condition="example_state_condition">
+   <tooltip heading="Respond To State Button">
+        Listens for the condition named <b>example_state_condition</b>
+	 <disabledText>The <b>example_state_condition</b> is False
+	 </disabledText>
+   </tooltip>
 </button>
 ```
 

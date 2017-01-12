@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 

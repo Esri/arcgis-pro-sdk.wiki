@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -69,6 +69,16 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><i>esri_mapping_layerExtrusionToolbar</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_rangeAliasLayerSourceToolbar</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_rangeNameToolbar</i> 
                     
                     <i></i></td > 
 </tr>

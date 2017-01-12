@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -34,14 +34,14 @@ Groups are declared as lists of controls within a _groups_ container element wit
 
 ```xml
 <groups>
-   <group id="esri_core_DockWindows" caption="Windows">
+   <group id="esri_core_DockWindows" caption="Windows" condition="esri_core_MapPane">
       <button refID="esri_core_ShowProjectDockPane" size="large" />
    </group>
    <group id="esri_core_ProjectFile" caption="Project">
       <button refID="esri_core_OpenProjectButton" size="large" />
       <button refID="esri_core_NewProjectButton" size="middle"/>
       <button refID="esri_core_SaveProjectButton" size="middle"/>
-      <button refID="esri_core_SaveProjectAsButton" size="middle"/>
+      <button refID="esri_core_SaveProjectAsButton" size="middle" separator="true"/>
       <button refID="esri_core_CloseProjectButton" size="middle"/>
       <button refID="esri_core_ProjectSettingsButton" size="middle"/>
    </group>
@@ -56,18 +56,7 @@ Groups are declared as lists of controls within a _groups_ container element wit
 
 In the example above, four groups are declared. Note that the button elements refer to previously declared buttons. While the button image is supplied elsewhere in the button declaration, the size of the button is specified on the group. Note that the same button could appear in more than one group. Any control can be added to the group; label controls, checkboxes, editboxes, and so on.  The **separator** attribute can be used to segregate multiple controls in the same group.  
 
-```xml
-<group id="esri_core_ProjectFile" caption="Project">
-   <button refID="esri_core_OpenProjectButton" size="large" />
-   <button refID="esri_core_NewProjectButton" size="middle"/>
-   <button refID="esri_core_SaveProjectButton" size="middle"/>
-   <button refID="esri_core_SaveProjectAsButton" size="middle" separator="true"/>
-   <button refID="esri_core_CloseProjectButton" size="middle"/>
-   <button refID="esri_core_ProjectSettingsButton" size="middle"/>
-</group>
-```
-
-The visibility of groups cannot be controlled independently from their parent tab; that is, groups do not appear, disappear, or move on their parent tab while the application is running. This restriction keeps the GUI's surface familiar as the user interacts with the application.
+The **condition** attribute is used to control whether or not the group is visible, and thus available. If no condition is specified, the group is always visible.
 
 ###How to add a popup to a group
 Groups may optionally support a “more” button—a small link widget located next to the group caption—that is used to show a dialog box where more obscure functions may be accessed. Use the **launcherButtonID** attribute on the group element to reference a button function.

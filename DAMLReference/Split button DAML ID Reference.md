@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -52,6 +52,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td><i>esri_layouts_newScaleBarSplitButton</i> 
                     <br>Perform operations on a scale bar
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_layouts_pasteSplitButton</i> 
+                    <br>Paste
                     <i></i></td > 
 </tr>
 </table>

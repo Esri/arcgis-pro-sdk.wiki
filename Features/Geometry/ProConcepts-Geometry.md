@@ -9,22 +9,24 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- * [Immutable geometries](#building-the-immutable)
+ * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
-    * [Building a polygon from points] (#build-a-polygon-from-points)
-    * [Changing segments in a geometry](#change-segments-in-a-geometry)
+    * [Building a polygon from points] (#building-a-polygon-from-points)
+    * [Changing segments in a geometry](#changing-segments-in-a-geometry)
  * [GeometryEngine] (#geometryengine)
 	* [Performing spatial operations] (#performing-spatial-operations)
         * [Performing relational operations](#performing-relational-operations)
         * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
  * [Datum transformation] (#datum-transformation)
+    * [Geographic transformation] (#geographic-transformation)
+    * [Vertical transformation] (#vertical-transformation)
  * [Summary](#summary)
  
 
@@ -392,9 +394,9 @@ For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, an
 
           |  I(B)      |      B(B)   |	    	    E(B)
 :--------|:----------------------|:---------------|:------------|:-------------|:
-**I(A)**  |	dim(I(A)∩I(B))  |   dim(I(A)∩B(B))  |	dim(I(A)∩E(B))
-**B(A)**  |  dim(B(A)∩I(B))	|   dim(B(A)∩B(B))  |	dim(B(A)∩E(B))
-**E(A)**|	dim(E(A)∩I(B))	|    dim(E(A)∩B(B)) |	dim(E(A)∩E(B))
+<b>I(A)</b>  |	dim(I(A)∩I(B))  |   dim(I(A)∩B(B))  |	dim(I(A)∩E(B))
+<b>B(A)</b>  |  dim(B(A)∩I(B))	|   dim(B(A)∩B(B))  |	dim(B(A)∩E(B))
+<b>E(A)</b>|	dim(E(A)∩I(B))	|    dim(E(A)∩B(B)) |	dim(E(A)∩E(B))
 
                             
                
@@ -408,9 +410,9 @@ For example, consider two overlapping polygons and the associated DE-9IM.
 
                                              | 	I(B) |	B(B)  |	E(B)  |
                                          :-------|:--------------|:----------|:---------|
-                                         **I(A)** |	2  |	1   |	2
-                                         **B(A)** |	1  |	0   |	1
-                                         **E(A)** |	2  |	1   |	2   
+                                         <b>I(A)</b> |	2  |	1   |	2
+                                         <b>B(A)</b> |	1  |	0   |	1
+                                         <b>E(A)</b> |	2  |	1   |	2   
 
 
 
@@ -443,9 +445,9 @@ Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing
 	      
                                       |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	T  |	*  |	*
-                                    **B(A)**  |	*  |	*  |	*
-                                    **E(A)**  |	F  |	F  |	*         
+                                    <b>I(A)</b>  |	T  |	*  |	*
+                                    <b>B(A)</b>  |	*  |	*  |	*
+                                    <b>E(A)</b>  |	F  |	F  |	*         
 
  
 **Pattern matrix for Contains relationship**
@@ -469,9 +471,9 @@ Now there is the extra requirement that Geometry A completely contains Geometry 
 
                                       |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)** |	T  |	*  |	*
-                                    **B(A)**  |	F  |	F  |	*
-                                    **E(A)**  |	F  |	F  |	*
+                                    <b>I(A)</b> |	T  |	*  |	*
+                                    <b>B(A)</b>  |	F  |	F  |	*
+                                    <b>E(A)</b>  |	F  |	F  |	*
 
  **Pattern matrix for Completely Contains relationship**
 
@@ -490,9 +492,9 @@ The DE-9IM matrix for this case is:
 
                                       |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	*  |	*
-                                    **B(A)**  |	T  |	*  |	*
-                                    **E(A)**  |	*  |	*  |	* 
+                                    <b>I(A)</b>  |	F  |	*  |	*
+                                    <b>B(A)</b>  |	T  |	*  |	*
+                                    <b>E(A)</b>  |	*  |	*  |	* 
 
 
 
@@ -528,9 +530,9 @@ The DE-9IM matrix for this case is:
 
                                               |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	T  |	*
-                                    **B(A)**  |	*  |	*  |	*
-                                    **E(A)**  |	*  |	*  |	* 
+                                    <b>I(A)</b>  |	F  |	T  |	*
+                                    <b>B(A)</b>  |	*  |	*  |	*
+                                    <b>E(A)</b>  |	*  |	*  |	* 
 
 
 The string that you pass to the GeometryEngine.Relate method is “FT\*\*\*\*\*\*\*”.
@@ -543,9 +545,9 @@ The DE-9IM matrix for this case is:
                                 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	*  |	*
-                                    **B(A)**  |	*  |	T  |	*
-                                    **E(A)**  |	*  |	*  |	* 
+                                    <b>I(A)</b>  |	F  |	*  |	*
+                                    <b>B(A)</b>  |	*  |	T  |	*
+                                    <b>E(A)</b>  |	*  |	*  |	* 
 
 
 The string that you pass to the GeometryEngine.Relate method is “F\*\*\*T\*\*\*\*”.
@@ -554,7 +556,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
  	 	 
 
 
-![]( http://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+![]( http://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
 
 
 
@@ -565,7 +567,7 @@ The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*�
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
 
-![]( http://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+![]( http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
 
 
 
@@ -574,9 +576,9 @@ The DE-9IM matrix for this example is:
 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	*  |	*
-                                    **B(A)**  |	*  |	1  |	*
-                                    **E(A)**  |	*  |	*  |	* 
+                                    <b>I(A)</b>  |	F  |	*  |	*
+                                    <b>B(A)</b>  |	*  |	1  |	*
+                                    <b>E(A)</b>  |	*  |	*  |	* 
 
 
 The string that you pass to the GeometryEngine.Relate method is “F\*\*\*1\*\*\*\*”.
@@ -592,26 +594,26 @@ Clearly, the interiors and boundaries must not intersect. This is the matrix so 
 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	F  |	?
-                                    **B(A)**  |	F  |	F  |	?
-                                    **E(A)**  |	?  |	?  |	? 
+                                    <b>I(A)</b>  |	F  |	F  |	?
+                                    <b>B(A)</b>  |	F  |	F  |	?
+                                    <b>E(A)</b>  |	?  |	?  |	? 
 
 Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	F  |	1
-                                    **B(A)**  |	F  |	F  |	?
-                                    **E(A)**  |	?  |	?  |	?
+                                    <b>I(A)</b>  |	F  |	F  |	1
+                                    <b>B(A)</b>  |	F  |	F  |	?
+                                    <b>E(A)</b>  |	?  |	?  |	?
  
 The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
 
 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	F  |	1
-                                    **B(A)**  |	F  |	F  |	0
-                                    **E(A)**  |	?  |	?  |	? 
+                                    <b>I(A)</b>  |	F  |	F  |	1
+                                    <b>B(A)</b>  |	F  |	F  |	0
+                                    <b>E(A)</b>  |	?  |	?  |	? 
 
 
 Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
@@ -621,14 +623,15 @@ The completed DE-9IM matrix is:
 
                                              |	I(B)  |	B(B)  |	E(B)
                                 :-------|:-------|:--------|:-----------:
-                                    **I(A)**  |	F  |	F  |	1
-                                    **B(A)**  |	F  |	F  |	0
-                                    **E(A)**  |	0  |	F  |	2 
+                                    <b>I(A)</b>  |	F  |	F  |	1
+                                    <b>B(A)</b>  |	F  |	F  |	0
+                                    <b>E(A)</b>  |	0  |	F  |	2 
 
 
 The string that you pass to the GeometryEngine.Relate method is “FF1FF00F2”.
 
 ## Datum transformation
+### Geographic transformation
 
 The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
 
@@ -669,6 +672,132 @@ var mapPointInGermany = MapPointBuilder.CreateMapPoint(32693081.69, 5364738.25, 
 var projectedPoint = GeometryEngine.ProjectEx(mapPointInGermany, transformation);
 ```
 
+### Vertical Transformation
+Beginning with ArcGIS Pro 1.4, the Project operator will consider the height component of the coordinates in a geometry being projected. The height component is represented as a z-coordinate. The coordinate system of the height is called a vertical coordinate system (VCS), and it is part of the spatial reference object. To learn more about vertical coordinate systems, visit the ArcGIS help page [What are vertical coordinate systems?](http://desktop.arcgis.com/en/arcmap/latest/map/projections/fundamentals-of-vertical-coordinate-systems.htm)
+
+A vertical coordinate system can be referenced to two different types of surfaces known as datums: gravity-related (geoidal) or spheroidal (ellipsoidal). A gravity-related VCS may set its zero point through a local mean sea level or a benchmark. A spheroidal VCS defines heights that are referenced to a spheroid of a geographic coordinate system (GCS). To learn more about vertical datums, visit the ArcGIS help pages [Vertical datums](http://desktop.arcgis.com/en/arcmap/latest/map/projections/vertical-datums.htm) and [Geoid](http://desktop.arcgis.com/en/arcmap/latest/map/projections/geoid.htm).
+
+In order to project the z-coordinates of a geometry, the input and output spatial references must have a vertical coordinate system in addition to a horizontal coordinate system. If the input and output vertical coordinate systems used in the Project operator differ from one another, a vertical datum transformation is used to transform the z-coordinates. A list of all geographic and vertical coordinate systems can be found on the ArcGIS help page [Geographic Coordinate Systems](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_coordinate_systems.pdf), and a list of all geographic and vertical transformations can be found on the [Geographic Transformations](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/geographic_transformations.pdf) page. Another helpful list is that of all projected coordinate systems which can be found on the ArcGIS help page [Projected Coordinate Systems](http://desktop.arcgis.com/en/arcmap/latest/map/projections/pdf/projected_coordinate_systems.pdf).
+
+Some transformations require grid files that are not installed by default and require a separate installation. Download the "ArcGIS Pro Coordinate Systems Data" setup from [my.esri.com](http://my.esri.com/) and choose which grid files to install. 
+
+#### Modifications to the ArcGIS.Core.Geometry namespace
+To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and you must call the ```GeometryEngine.ProjectEx``` method and pass a ProjectionTransformation object.
+
+Two new classes have been added to the ```ArcGIS.Core.Geometry``` namespace, ```HVDatumTransformation``` and ```CompositeHVDatumTransformation```. A ```CompositeHVDatumTransformation``` contains one or more ```HVDatumTransformation``` objects. Either a ```HVDatumTransformation``` or a ```CompositeHVDatumTransformation``` can be used to create a ```ProjectionTransformation``` object which is then passed to the ```GeometryEngine.ProjectEx``` method. 
+
+If the required transformation is unknown, create the ```ProjectionTransformation``` from the input and output spatial references and, possibly, an extent of interest. A default transformation is selected based on the spatial references and extent of interest.
+
+#### Example 1
+**Project a z-enabled polyline, i.e. its ```HasZ``` property is true, and the vertical transformation is known.**<br>
+Suppose there is a polyline in the Pacific Ocean using the horizontal coordinate system WGS 84 and the vertical coordinate system EGM 84. You want to project the polyline to the NAD 83 horizontal coordinate system and NAD 83 PA 11 vertical coordinate system. 
+
+![Example 1 Polyline to project](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
+
+The transformations to use are specified in the instructions. 
+Use the inverse of ```WGS_1984_To_EGM_1984_Geoid_1``` and the forward transformation ```WGS_1984_(ITRF08)_To_NAD_1983_PA11```. 
+
+Here is a code sample to perform the projection.
+
+```c#
+// Create input spatial reference with horizontal GCS_WGS_1984, vertical EGM84_Geoid
+SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5798);
+
+// Create the polyline to project
+List<Coordinate> coordinates = new List<Coordinate>()
+{
+  new Coordinate(-160.608606, 21.705238, 3000),
+  new Coordinate(-159.426811, 21.075439, 5243),
+  new Coordinate(-156.151956, 20.765497, 10023),
+  new Coordinate(-155.511224, 19.526748, 13803)
+};
+
+Polyline polyline = PolylineBuilder.CreatePolyline(coordinates, inSR);
+
+// Create output spatial reference with horizontal GCS_NAD_1983_PA11, vertical NAD_1983_PA11 
+SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(6322, 115762);
+
+// Create a composite horizontal/vertical transformation
+List<HVDatumTransformation> hvTransforms = new List<HVDatumTransformation>()
+{
+  HVDatumTransformation.Create(110008, false),
+  HVDatumTransformation.Create(108365, true)
+};
+
+CompositeHVDatumTransformation compositeHVTransform = CompositeHVDatumTransformation.Create(hvTransforms);
+
+// Create the projection transformation from the composite horizontal/vertical transformation
+ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateEx(inSR, outSR, compositeHVTransform);
+
+// Now project the polyline. Call ProjectEx to transform the z-coordinates as well as the xy-coordinates.
+Polyline projectedPolyline = GeometryEngine.ProjectEx(polyline, projectionTransformation) as Polyline;
+
+// Print the coordinates of the projected polyline
+Console.WriteLine("Input polyline: ");
+ReadOnlyPointCollection points = polyline.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+
+Console.WriteLine("Output polyline: ");
+points = projectedPolyline.Points;
+foreach (MapPoint p in points)
+  Console.WriteLine("(" + p.X + ", " + p.Y + ", " + p.Z + ")");
+
+```
+Output from the code sample is the following:
+
+```
+Input polyline: 
+(-160.608606, 21.705238, 3000)
+(-159.426811, 21.075439, 5243)
+(-156.151956, 20.765497, 10023)
+(-155.511224, 19.526748, 13803)
+
+Output polyline: 
+(-160.608588836171, 21.7052329085819, 3004.24183148582)
+(-159.426793801716, 21.0754339009134, 5247.3481890005)
+(-156.151938777436, 20.7654919748718, 10023.6100020141)
+(-155.511206748496, 19.5267429579366, 13804.0194606541)
+```
+
+#### Example 2
+**Project only the z-coordinate of a point and the vertical transformation is unknown.**<br>
+In this case, let the system choose the best vertical transformation based on the input and output spatial references. 
+
+Consider the point (50, 41, 10), that is, x = 50, y = 41, z = 10. The point is in the horizontal coordinate system WGS 84 and vertical coordinate system Baltic (depth).  The point is located in the Caspian Sea.
+
+![Example 2 Point to project](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
+
+Project only the height of the point, so the output horizontal coordinate system will be the same as the input, WGS 84, and the output vertical coordinate system will be Caspian (height). 
+
+Here is a code sample to perform the projection.
+```c#
+// Create the input spatial reference with horizontal GCS_WGS_1984, vertical Baltic_depth
+SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5612);
+
+// Create the point to project
+MapPoint point = MapPointBuilder.CreateMapPoint(50, 41, 10, inSR);
+
+// Create the output spatial reference with horizontal GCS_WGS_1984, vertical Caspian_height
+SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5611);
+
+// Create the projection transformation from the spatial references.
+ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateWithVertical(inSR, outSR);
+
+// Now project the point. Call ProjectEx to transform the z-coordinate.
+MapPoint projectedPoint = GeometryEngine.ProjectEx(point, projectionTransformation) as MapPoint;
+
+// Print the coordinates of the points
+Console.WriteLine("Input point: (" + point.X + ", " + point.Y + ", " + point.Z + ")");
+Console.WriteLine("Output point: (" + projectedPoint.X + ", " + projectedPoint.Y + ", " + projectedPoint.Z + ")");
+```
+
+```
+Output from the code sample is the following:
+Input point: (50, 41, 10)
+Output point: (50, 41, 18)
+```
+
 ## Summary
 
 * All geometry instances are read-only (immutable), so they cannot be changed once created.
@@ -677,3 +806,4 @@ var projectedPoint = GeometryEngine.ProjectEx(mapPointInGermany, transformation)
 * SegmentCollection can be any mix of two point lines, elliptic arcs, or cubic Beziers.
 * Polygon parts are always closed, so the end point of the very last segment of each part or ring coincides with the start point of the first segment of that part or ring.
 * GeometryEngine contains convenience methods for performing spatial (relational and topological) operations.
+* To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and Geometry.ProjectEx with an argument of type ProjectionTransformation must be called. If the transformation is unknown, create the ProjectionTransformation from the input and output spatial references and, possibly, the extent of interest. A transformation will be picked based on the spatial references and extent of interest.

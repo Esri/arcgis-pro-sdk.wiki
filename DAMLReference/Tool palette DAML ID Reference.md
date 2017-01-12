@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -99,6 +99,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Delete<br><i>esri_workflow_deleteJobsPalette</i> 
                     <br>Delete jobdata palette
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Workflow Manager<br><i>esri_workflow_workflowViewPalette</i> 
+                    <br>Workflow Manager palette
                     <i></i></td > 
 </tr>
 </table>

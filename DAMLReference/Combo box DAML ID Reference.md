@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -53,21 +53,6 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Label Position<br><i>esri_layouts_labelPosition</i> 
                     
-                    <i></i></td > 
-</tr>
-<tr>
-<td>Patch Height<br><i>esri_layouts_legendPatchHeightComboBox</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td>Patch Width<br><i>esri_layouts_legendPatchWidthComboBox</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td>Resize Behavior<br><i>esri_layouts_legendResizeComboBox</i> 
-                    <br>Choose the resize behavior of a legend in the layout.
                     <i></i></td > 
 </tr>
 <tr>
@@ -172,6 +157,11 @@ Visual Studio: 2013, 2015
 <td>Extrusion Unit<br><i>esri_mapping_layerExtrusionUnitComboBox</i> 
                     <br>Set extrusion unit
                     <br>Condition: <i>esri_mapping_layerExtrusionCondition</i></td > 
+</tr>
+<tr>
+<td>Alias Source<br><i>esri_mapping_rangeAliasLayerSourceComboBox</i> 
+                    <br>Select layer with alias definitions.
+                    <i></i></td > 
 </tr>
 <tr>
 <td>Active Range<br><i>esri_mapping_rangeNamesComboBox</i> 

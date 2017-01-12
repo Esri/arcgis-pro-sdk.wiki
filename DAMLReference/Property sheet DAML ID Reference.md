@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -36,6 +36,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Properties<br><i>esri_catalog_networkDatasetPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Properties<br><i>esri_catalog_networkDiagramPropertySheet</i> 
                     
                     <i></i></td > 
@@ -50,6 +55,11 @@ Visual Studio: 2013, 2015
                     
                     <i></i></td > 
 </tr>
+<tr>
+<td>Properties<br><i>esri_catalog_topologyPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
 </table>
 <h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
@@ -61,6 +71,11 @@ Visual Studio: 2013, 2015
 </table>
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Editing Settings<br><i>esri_editing_settingsPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
 <tr>
 <td>Feature Template Properties<br><i>esri_editing_templatePropertySheet</i> 
                     
@@ -192,6 +207,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Network Analysis Layer Properties<br><i>esri_mapping_naLayerPropertySheet</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Network Dataset Layer Properties<br><i>esri_mapping_ndsLayerPropertySheet</i> 
                     
                     <i></i></td > 
 </tr>

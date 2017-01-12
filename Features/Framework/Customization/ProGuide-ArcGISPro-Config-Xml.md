@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -26,7 +26,7 @@ You can change the ArcGIS Pro application splash screen to your own custom splas
 
 Create a new class library dll in Visual Studio. Call it SplashScreen
 
-<div><span title="New Project SplashScreen" style="width: 80%; height: 80%"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/NewProject.png"></span></div>
+<div><span title="New Project SplashScreen" style="width: 80%; height: 80%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/NewProject.png"></span></div>
 
 <b>Step 2.</b></br>
 
@@ -38,7 +38,7 @@ Add your splash screen png under the Images folder.  Ensure the Build Action for
 
 In this example, the splash screen is called `MySplash.png`.
 
-<div><span title="Solution Explorer MySplash.png" style="width: 80%; height: 80%"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/SolutionExplorer.png"></span></div>
+<div><span title="Solution Explorer MySplash.png" style="width: 80%; height: 80%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/SolutionExplorer.png"></span></div>
 
 <b>Step 4.</b></br>
 
@@ -74,7 +74,7 @@ Save ArcGISPro.Config.xml to your ArcGIS Pro bin folder. Note: the file <u>must<
 
 Run ArcGIS Pro. You should see your splash screen at start up.
 
-<div><span title="MySplash.png" style="width: 80%; height: 80%"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/MySplash.png"></span></div>
+<div><span title="MySplash.png" style="width: 80%; height: 80%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_ArcGISProConfigXML/MySplash.png"></span></div>
 
 If you do not see your splash screen when you start ArcGIS Pro, double check the contents of your ArcGISPro.Config.xml file to ensure that you have the assembly name, image path and image name specified correctly. Check that you set the Build Action of your splash screen png to "Resource".
 

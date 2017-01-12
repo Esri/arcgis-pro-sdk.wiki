@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Workflow Manager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/24/2016  
-ArcGIS Pro:            1.3  
+Date:                  1/5/2017  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```
@@ -163,6 +163,9 @@ The following ProSnippets are available:
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
 * [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
 * [Create QueryDescription from a query for a SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-sqlite-database-table)<br>
+* [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
+* [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
+* [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
   
 ###Geometry Snippets
 * [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference-from-a-well-known-id)<br>
@@ -216,24 +219,62 @@ The following ProSnippets are available:
 * [Import and Export Geometries to Well Known Text](ProSnippets-Geometry#import-and-export-geometries-to-well-known-text)<br>
 * [Import and Export Geometries to Well Known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
+* [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
+* [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
 * [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
 * [Buffer a MapPoint](ProSnippets-Geometry#buffer-a-mappoint)<br>
 * [Buffer a Circular Arc](ProSnippets-Geometry#buffer-a-circular-arc)<br>
 * [Buffer multiple MapPoints](ProSnippets-Geometry#buffer-multiple-mappoints)<br>
 * [Buffer many different Geometry Types](ProSnippets-Geometry#buffer-many-different-geometry-types)<br>
-* [Find a Polygon centroid](ProSnippets-Geometry#find-a-polygon-centroid)<br>
+* [Interpolate Z values on a polyline](ProSnippets-Geometry#interpolate-z-values-on-a-polyline)<br>
+* [Interpolate M values on a polygon](ProSnippets-Geometry#interpolate-m-values-on-a-polygon)<br>
+* [Center an envelope around X,Y](ProSnippets-Geometry#center-an-envelope-around-x-y)<br>
+* [Find the centroid of geometries](ProSnippets-Geometry#find-the-centroid-of-geometries)<br>
 * [Clip a Polyline](ProSnippets-Geometry#clip-a-polyline)<br>
 * [Clip a Polyline by a Polygon](ProSnippets-Geometry#clip-a-polyline-by-a-polygon)<br>
 * [Polygon contains MapPoints, Polylines, Polygons](ProSnippets-Geometry#polygon-contains-mappoints-polylines-polygons)<br>
+* [Determine convex hull](ProSnippets-Geometry#determine-convex-hull)<br>
+* [Determine if two geometries cross](ProSnippets-Geometry#determine-if-two-geometries-cross)<br>
+* [Cut a geometry with a polyline](ProSnippets-Geometry#cut-a-geometry-with-a-polyline)<br>
+* [Densify By Length](ProSnippets-Geometry#densify-by-length)<br>
+* [Difference between two Polygons](ProSnippets-Geometry#difference-between-two-polygons)<br>
+* [Determine if two Geometries are disjoint](ProSnippets-Geometry#determine-if-two-geometries-are-disjoint)<br>
+* [Determine distance between two Geometries](ProSnippets-Geometry#determine-distance-between-two-geometries)<br>
+* [Determine 3D distance between two Geometries](ProSnippets-Geometry#determine-3d-distance-between-two-geometries)<br>
+* [Expand envelopes](ProSnippets-Geometry#expand-envelopes)<br>
+* [Extend a polyline](ProSnippets-Geometry#extend-a-polyline)<br>
+* [GeodesicBuffer](ProSnippets-Geometry#geodesicbuffer)<br>
+* [GeodeticDensifyByDeviation - polyline](ProSnippets-Geometry#geodeticdensifybydeviation-polyline)<br>
+* [GeodeticDensifyByLength - polygon](ProSnippets-Geometry#geodeticdensifybylength-polygon)<br>
+* [GeodesicEllipse](ProSnippets-Geometry#geodesicellipse)<br>
+* [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
+* [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
+* [Retrieve coordinate systems](ProSnippets-Geometry#retrieve-coordinate-systems)<br>
+* [Get Sub-curve of a polyline or polygon](ProSnippets-Geometry#get-sub-curve-of-a-polyline-or-polygon)<br>
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
+* [Determine label point for a Polygon](ProSnippets-Geometry#determine-label-point-for-a-polygon)<br>
 * [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>
+* [Move a Polyline](ProSnippets-Geometry#move-a-polyline)<br>
+* [MovePointAlongLine](ProSnippets-Geometry#movepointalongline)<br>
+* [Nearest Point versus Nearest Vertex](ProSnippets-Geometry#nearest-point-versus-nearest-vertex)<br>
+* [Determine Nearest Point in 3D](ProSnippets-Geometry#determine-nearest-point-in-3d)<br>
+* [Determine if geometries overlap](ProSnippets-Geometry#determine-if-geometries-overlap)<br>
 * [Project from WGS84 to WebMercator](ProSnippets-Geometry#project-from-wgs84-to-webmercator)<br>
 * [Project from WGS84](ProSnippets-Geometry#project-from-wgs84)<br>
+* [QueryPointAndDistance](ProSnippets-Geometry#querypointanddistance)<br>
 * [Determine relationship between two geometries](ProSnippets-Geometry#determine-relationship-between-two-geometries)<br>
+* [Replace NaN Zs in a polygon](ProSnippets-Geometry#replace-nan-zs-in-a-polygon)<br>
+* [Reverse the order of points in a Polygon](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polygon)<br>
 * [Rotate a MapPoint](ProSnippets-Geometry#rotate-a-mappoint)<br>
 * [Rotate a Polyline](ProSnippets-Geometry#rotate-a-polyline)<br>
+* [Set all Zs in a polyline](ProSnippets-Geometry#set-all-zs-in-a-polyline)<br>
+* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earth-s-ellipsoid-shapepreservingarea)<br>
+* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earth-s-ellipsoid-shapepreservinglength)<br>
+* [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
+* [Xxxx](ProSnippets-Geometry#xxxx)<br>
+* [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
 * [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints-creates-a-multipoint)<br>
 * [Union two Polygons](ProSnippets-Geometry#union-two-polygons)<br>
@@ -243,6 +284,8 @@ The following ProSnippets are available:
 * [Create Geographic Transformation](ProSnippets-Geometry#create-geographic-transformation)<br>
 * [Create Composite Geographic Transformation](ProSnippets-Geometry#create-composite-geographic-transformation)<br>
 * [Create Projection Transformation](ProSnippets-Geometry#create-projection-transformation)<br>
+* [Create HV Datum Transformation](ProSnippets-Geometry#create-hv-datum-transformation)<br>
+* [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
 * [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint-geocoordinatestring-conversion)<br>
 * [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit-convert-between-degrees-and-radians)<br>
 * [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit-create-an-angularunit-with-a-factory-code)<br>
@@ -315,6 +358,7 @@ The following ProSnippets are available:
 * [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
 * [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
 * [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
 * [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
@@ -377,11 +421,17 @@ The following ProSnippets are available:
 * [Change the thumbnail for a bookmark](ProSnippets-MapExploration#change-the-thumbnail-for-a-bookmark)<br>
 * [Project camera into a new spatial reference](ProSnippets-MapExploration#project-camera-into-a-new-spatial-reference)<br>
 * [Step forward in time by 1 month](ProSnippets-MapExploration#step-forward-in-time-by-1-month)<br>
+* [Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)<br>
 * [Change symbol for a sketch tool](ProSnippets-MapExploration#change-symbol-for-a-sketch-tool)<br>
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>
 * [Create a tool to identify the featutes that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-featutes-that-intersect-the-sketch-geometry)<br>
   
 ###Sharing Snippets
+* [ArcGISPortalManager: Get the Current Active Portal](ProSnippets-Sharing#arcgisportalmanager-get-the-current-active-portal)<br>
+* [ArcGISPortalManager: Get a list of all your Portals](ProSnippets-Sharing#arcgisportalmanager-get-a-list-of-all-your-portals)<br>
+* [ArcGISPortalManager: Add a portal to the list of portals](ProSnippets-Sharing#arcgisportalmanager-add-a-portal-to-the-list-of-portals)<br>
+* [ArcGISPortalManager: Get a portal and Sign In, Set it Active](ProSnippets-Sharing#arcgisportalmanager-get-a-portal-and-sign-in-set-it-active)<br>
+* [ArcGISPortalManager:Listen for the Portal Events](ProSnippets-Sharing#arcgisportalmanager-listen-for-the-portal-events)<br>
 * [EsriHttpClient: Get the Current signed on User](ProSnippets-Sharing#esrihttpclient-get-the-current-signed-on-user)<br>
 * [Get the Groups for the Current Signed on User](ProSnippets-Sharing#get-the-groups-for-the-current-signed-on-user)<br>
 * [EsriHttpClient: Query for esri content on the active Portal](ProSnippets-Sharing#esrihttpclient-query-for-esri-content-on-the-active-portal)<br>

@@ -35,6 +35,7 @@
 * [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
 * [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
+* [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
 * [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
 * [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>

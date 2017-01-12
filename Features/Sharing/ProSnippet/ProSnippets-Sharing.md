@@ -4,14 +4,71 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/24/2016  
-ArcGIS Pro:            1.3  
+Date:                  1/5/2017  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
+##ArcGISPortalManager: Get the Current Active Portal
+```cs
+var active_portal = ArcGISPortalManager.Current.GetActivePortal();
+string uri = active_portal.PortalUri.ToString();
+
+```
+  
+##ArcGISPortalManager: Get a list of all your Portals
+```cs
+var portals = ArcGISPortalManager.Current.GetPortals();
+//Make a list of all the Uris
+var portalUris = portals.Select(p => p.PortalUri.ToString()).ToList();
+
+```
+  
+##ArcGISPortalManager: Add a portal to the list of portals
+```cs
+var portalUri = new Uri("http://myportal.esri.com/portal/", UriKind.Absolute);
+ArcGISPortalManager.Current.AddPortal(portalUri);
+
+```
+  
+##ArcGISPortalManager: Get a portal and Sign In, Set it Active
+```cs
+//Find the portal to sign in with using its Uri...
+var portal = ArcGISPortalManager.Current.GetPortal(new Uri(uri, UriKind.Absolute));
+if (!portal.IsSignedOn()) {
+    //Calling "SignIn" will trigger the OAuth popup if your credentials are
+    //not cached (eg from a previous sign in in the session)
+    if (portal.SignIn().success) {
+        //Set this portal as my active portal
+        ArcGISPortalManager.Current.SetActivePortal(portal);
+    }
+}
+
+```
+  
+##ArcGISPortalManager:Listen for the Portal Events
+```cs
+ArcGIS.Desktop.Core.Events.ActivePortalChangedEvent.Subscribe((args) => {
+
+    var active_uri = args.ActivePortal?.PortalUri.ToString();
+    //etc
+});
+
+ArcGIS.Desktop.Core.Events.ArcGISPortalAddedEvent.Subscribe((args) => {
+    var added_portal = args.Portal;
+    //etc
+});
+
+ArcGIS.Desktop.Core.Events.ArcGISPortalRemovedEvent.Subscribe((args) => {
+    var old_uri = args.RemovedPortalUri;
+    //etc
+});
+
+```
+  
 ##EsriHttpClient: Get the Current signed on User
 ```cs
 //Reference Newtonsoft - Json.Net

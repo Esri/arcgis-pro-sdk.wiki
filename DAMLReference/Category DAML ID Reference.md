@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -104,6 +104,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td><i>esri_editing_ErrorInspector_Tabs</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_editing_TemplateGroup_BuilderMethods</i> 
                     
                     <i></i></td > 
@@ -111,6 +116,11 @@ Visual Studio: 2013, 2015
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td><i>esri_gpDefaultCadGalleryTools</i> 
+                    
+                    <i></i></td > 
+</tr>
 <tr>
 <td><i>esri_gpDefaultGalleryTools</i> 
                     

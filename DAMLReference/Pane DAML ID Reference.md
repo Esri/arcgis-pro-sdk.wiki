@@ -3,13 +3,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
 <ul>
 <li><a href="#core">Core</a></li>
+<li><a href="#datareviewer">DataReviewer</a></li>
 <li><a href="#editing">Editing</a></li>
 <li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
@@ -29,6 +30,16 @@ Visual Studio: 2013, 2015
 <tr>
 <td><span title="esri_core_startPage"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/StartPage16.png"></span></td>
 <td>Start Page<br><i>esri_core_startPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+</table>
+<h4><a id="datareviewer">DataReviewer</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<tr>
+<td><span title="esri_dataReviewer_reviewerRulesPane"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerReviewerRule16.png"></span></td>
+<td>Reviewer Rules: <br><i>esri_dataReviewer_reviewerRulesPane</i> 
                     
                     <i></i></td > 
 </tr>

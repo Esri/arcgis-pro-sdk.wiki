@@ -8,8 +8,8 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -115,8 +115,8 @@ The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of th
 ### Using Conditions
 
 Enabled/Disabled status of a map tool can be controlled by adding a condition attribute on the tool daml element. The condition can be:
-* An existing Pro condition (find a complete list in the [ArcGIS Pro DAML ID Reference](https://github.com/Esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference)&#41;
-* A custom condition (learn about making custom conditions in [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions)&#41;
+* An existing Pro condition (find a complete list in the [ArcGIS Pro DAML ID Reference](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference)&#41;
+* A custom condition (learn about making custom conditions in [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions)&#41;
 * The daml id of a pane. 
 
 If the condition of a tool is set to be the daml id of a pane then only when instances of that type of pane are activated will your tool be enabled. The default condition for a map tool is set by the SDK Map Tool template as  `condition="esri_mapping_mapPane"` where `esri_mapping_mapPane` is the daml id for the Pro MapView pane element.

@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -18,6 +18,8 @@ Visual Studio: 2013, 2015
 * [Architecture] (#architecture)<br>
 * [Datastore](#datastore)<br>
   * [Geodatabase] (#geodatabase)<br>
+	* [QueryDef] (#querydef) <br>
+	* [QueryTable] (#querytable) <br>
   * [Database] (#database)
     * [Query layers] (#query-layers)
   * [FeatureService] (#featureservice)<br>
@@ -44,6 +46,9 @@ Visual Studio: 2013, 2015
     * [Search] (#search)<br>
       * [Working with rows and features] (#working-with-rows-and-features)
       * [Recycling] (#recycling)
+    * [SQL Syntax] (#sql-syntax) <br>
+	* [Joins] (#joins) <br>
+	* [When to use different query constructs] (#when-to-use-different-query-constructs) <br>
   * [Versioning](#versioning) <br>
   * [Working with relationship classes] (#working-with-relationship-classes) <br>
   * [Attachments](#attachments) <br>
@@ -51,7 +56,6 @@ Visual Studio: 2013, 2015
     * [Accessing attachments] (#accessing-attachments) <br>
     * [Updating attachments] (#updating-attachments) <br>
     * [Deleting attachments] (#deleting-attachments) <br>
-  * [QueryDef] (#querydef) <br>
 * [Editing datastores] (#editing-datastores) <br>
   * [Editing in add-in mode] (#editing-in-addin-mode) <br>
   * [Editing in stand-alone mode] (#editing-in-standalone-mode) <br>
@@ -59,9 +63,7 @@ Visual Studio: 2013, 2015
 * [Known issues] (#known-issues)<br>
 
 <!--   * [Archiving](#archiving) <br>-->
-<!-- [Joins](#joins)<br> -->
 <!-- [Topologies](#topologies) <br>-->
-<!-- [Query classes](#query-classes) <br>-->
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -91,7 +93,7 @@ In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/a
 
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service or a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 
-<img src="http://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center" height="600" width="1200" ></a>
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center" height="600" width="1200" ></a>
 
 In the ArcGIS.Core.Data API, the [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
@@ -120,6 +122,75 @@ ArcGIS.Core.Data.Geodatabase enterpriseGeodatabase = new Geodatabase(connectionP
 ```
 
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Table.GetDatastore()] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6963.html). This returns the [ArcGIS.Core.Data.Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
+
+##### QueryDef
+
+QueryDef is a construct that allows for querying the Geodatabase Datastore to obtain a cursor. QueryDefs can be used to generate a cursor from a single table based on a query with a where clause, prefix clause, postfix clause, subfields, and the table on which the query should be executed. They can also be used to create a join between two or more tables within the geodatabase.
+
+The [QueryDef] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14111.html) class provides the properties to specify the [query details] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14113.html). The [Evaluate] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14110.html) method on the Geodatabase class takes a QueryDef object and returns the [RowCursor] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7621.html) providing access to the rows that satisfy the query. The Evaluate method also has a Boolean parameter to specify whether recycling should be used while returning the successive rows from the cursor.
+
+```C#
+      QueryDef queryDef = new QueryDef
+      {
+        Tables = "mdcTTHighways",
+        WhereClause = "TYPE = 'Paved Undivided'",
+      };
+
+      using (RowCursor rowCursor = geodatabase.Evaluate(queryDef, false))
+      {
+        while (rowCursor.MoveNext())
+        {
+          using (Row row = rowCursor.Current)
+          {
+            Feature feature = row as Feature;
+            Geometry shape = feature.GetShape();
+
+            String type = Convert.ToString(row["TYPE"]); //will be "Paved Undivided" for each row
+            try
+            {
+              Table table = row.GetTable(); //Will always throw exception
+            }
+            catch (NotSupportedException exception)
+            {
+              //Handle not supported exception
+            }
+          }
+        }
+      }
+```
+
+The following are some things to consider when performing a QueryDef evaluation:
+
+* There cannot be more than one columns of the same name in the subfields in the QueryDef for enterprise geodatabases. This will throw a GeodatabaseEnterpriseException with the message "Only one spatial column is allowed for this operation."
+* Field Aliases are not supported in the Subfields property on the QueryDef.
+* When there is a Shape field specified in the subfields, the objects returned from the [RowCursor.Current] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7629.html) are Feature objects.
+* When there is a join involved, only the Shape field of the left side table in the join is supported for QueryDef evaluation.
+
+> Note: Since geometries are [immutable] (ProConcepts-Geometry#immutable-geometries), they are managed by the .NET Garbage Collector. They are not recyclable in the same sense as Row, which implements IDisposable (recycling expects that the processing for the object is completed before the memory is reclaimed, and this becomes impossible in a multithreaded environment since it can be used concurrently). In future releases, support may be added for recycling geometries.
+
+##### QueryTable
+
+Query tables are virtual tables that represent queries involving one or more tables from the same geodatabase. When the query table is created, it is returned as a read-only table or feature class depending on whether or not a shape column is involved. Some of the intended primary uses for the query table are adding the query table to the map as a layer, used as any other read-only table or feature class to perform a search to obtain a row cursor, and using the table to work with geoprocessing analysis tools. Selections are not supported on enterprise geodatabases. When added to the map, query tables are persisted within the project when saved. If changes are made to the tables involved in the query, they are reflected in the query table since it is a virtual table.
+
+To create a query table, the first step is to create a QueryDef. See [QueryDef] (#querydef) for more information about obtaining a QueryDef. Once a QueryDef is available, a [QueryTableDescription] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14547.html) is created using the QueryDef. In addition to the QueryDef, the name of the query table, a comma-delimited list of key fields to manufacture the ObjectID, and a Boolean property, MakeCopy, to be used when the key fields cannot be specified, are also available on the QueryTableDescription. When MakeCopy is set to true and the key fields are not set, a local copy of the data on the client is created to generate the query table. Finally, the QueryTableDescription is used to obtain an ArcGIS.Core.Data.Table by invoking the [Geodatabase.OpenQueryTable(QueryTableDescription)] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14519.html).
+
+```C#
+using (ArcGIS.Core.Data.Geodatabase geodatabase = new Geodatabase("path\\to\\gdb"))
+{
+  QueryDef queryDef = new QueryDef
+  {
+	Tables = "CommunityAddress JOIN MunicipalBoundary on CommunityAddress.Municipality = MunicipalBoundary.Name",
+	SubFields = "CommunityAddress.OBJECTID, CommunityAddress.Shape, CommunityAddress.SITEADDID, CommunityAddress.ADDRNUM, CommunityAddress.FULLNAME, CommunityAddress.FULLADDR, CommunityAddress.MUNICIPALITY, MunicipalBoundary.Name, MunicipalBoundary.MUNITYP, MunicipalBoundary.LOCALFIPS",
+  };
+
+  QueryTableDescription queryTableDescription = new QueryTableDescription(queryDef)
+  {
+	Name = "CommunityAddrJounMunicipalBoundr",
+	PrimaryKeys = geodatabase.GetSQLSyntax().QualifyColumnName("CommunityAddress", "OBJECTID")
+  };
+  Table queryTable = geodatabase.OpenQueryTable(queryTableDescription);
+}
+```
 
 #### Database
 
@@ -324,7 +395,7 @@ In the geodatabase, attributes are managed in tables based on the following simp
 * Each column has a data type, such as integer, decimal number, character, or date.
 * A series of relational functions and operators (such as SQL) is available to operate on the tables and their data elements.
 
-<img src="http://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />
 
 In the ArcGIS.Core.Data API, [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) objects can be obtained in the following ways:
 
@@ -368,7 +439,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 
 In the following images, points, lines, and polygons are used to represent three datasets for the same area: park and recreation area locations as points, roads as lines, and facility sites as polygons
 
-<img src="http://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
 
 In the ArcGIS.Core.Data API, the [FeatureClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) class inherits from the [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) class. Obtaining [FeatureClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) objects is similar to obtaining [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) objects as shown in the following examples:
 
@@ -449,7 +520,7 @@ Relationship classes help validate, and in some cases ensure, referential integr
 
 Note: The many-to-many relationship classes are considered attributed relationship classes. They can still be opened as relationship classes, but they can also be opened as attributed relationship classes.
 
-<img src="http://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
 
 The [ArcGIS.Core.Data.RelationshipClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7565.html) object can only be obtained from the [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object.
 
@@ -842,9 +913,87 @@ using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<Feature
 }
 ```
 
-> Note: Since geometries are [immutable] (ProConcepts-Geometry#immutable-geometries), they are managed by the .NET Garbage Collector. They are not recyclable in the same sense as Row, which implements IDisposable (recycling expects that the processing for the object is completed before the memory is reclaimed, and this becomes impossible in a multithreaded environment since it can be used concurrently). In future releases, support may be added for recycling geometries.
+##### SQL Syntax
 
-<!-- #### Joins -->
+While crafting queries, creating new fields, or creating new tables that have to be executed against multiple platforms (such as file geodatabases, SQL Server enterprise geodatabases, Oracle enterprise geodatabases, shapefiles, and so on), there are subtle differences to be taken into consideration.
+
+Some of these considerations are as follows:
+
+* The specific function name for the current flavor of database against which the query is executing
+* The correct qualification for the table name or column name
+* The owner name for the given fully-qualified table name
+* Whether string comparison is case sensitive
+* The timestamp, date, or time format accepted or returned
+* Whether the table or field name can start with a certain character or contain a certain character
+* Whether a given word is considered as a keyword for the database
+* What SQL clauses or predicates can be used in the query
+
+These considerations are necessary to be able to develop applications that can work with multiple data platforms.
+
+The [SQLSyntax] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14328.html) class, obtained from the [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html), provides the capability to answer these questions and write code that will be successful in its execution. See [Using SQLSyntax to form platform agnostic queries] (ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries) for an example.
+
+##### Joins
+
+Joins are used to combine fields from two tables into a single table representation. The tables that participate in a Join can be from the same or different datastores. Joins are created from relationship classes. The relationship class can be from a geodatabase or be defined in memory as a virtual relationship class. The virtual relationship class (also used for Relate) is an important concept as it is by this means that a Join can join tables from different datastores. A few examples would be an enterprise feature class joined with a query layer or a feature class in an shapeFile with a feature class in a file geodatabase. The capability of Joins to be performed across datastores separates them from QueryDefs. Joins do not support one-to-many cardinality. Joins are read-only; however, they reflect data changes that are made to the base tables. Creating a Join requires two tables (or feature classes) and a relationship class.
+
+To obtain a [Join] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14520.html) in ArcGIS.Core.Data API, the first step is to obtain the relationship class. This can be a RelationshipClass that is opened from the geodatabase, or you can create an in-memory RelationshipClass using the [VirtualRelationshipClassDescription] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html).
+
+To create a [VirtualRelationshipClassDescription] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html), you need the left and right tables from the FeatureLayer, the project item using the [DataFactory] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8935.html), or a Datastore.
+
+For example,
+```C#
+ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
+if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
+{
+  using (Geodatabase geodatabase = new Geodatabase("path\\to\\sde\\file\\sdefile.sde"))
+  using (FeatureClass leftFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.SchoolBoundary"))
+  using (Table rightTable = (selectedLayer as FeatureLayer).GetTable())
+  {
+    Field originPrimaryKey = leftFeatureClass.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("primaryKeyField"));
+	Field destinationForeignKey = leftFeatureClass.GetDefinition().GetFields().FirstOrDefault(field => field.Name.Equals("foreignKeyField"));
+	VirtualRelationshipClassDescription relationshipClassDescription = new VirtualRelationshipClassDescription(originPrimaryKey, destinationForeignKey, RelationshipCardinality.OneToMany);
+	RelationshipClass relationshipClass = leftFeatureClass.RelateTo(rightTable, relationshipClassDescription);
+  }
+}
+```
+
+Once you have a relationship class, use the JoinDescription to specify the attributes of the Join such as the following:
+* RelationshipClass: This is a mandatory argument for the join.
+* JoinType: Whether the join is an inner join or a left outer join.
+* JoinDirection: Whether the join goes from the left table to the right table (Forward) or right table to the left table (Backward).
+* TargetFields: The fields from the left table that must be included. (Note that if the Join is Backward, the target fields are from the right table.)
+* QueryFilter: To filter the contents of the Join based on a query.
+* Selection: The selection to be used in creating the join.
+
+```C#
+JoinDescription joinDescription = new JoinDescription(relationshipClass)
+{
+  JoinType = JoinType.LeftOuterJoin,
+  JoinDirection = JoinDirection.Backward
+};
+using (Join join = new Join(joinDescription))
+using (Table joinedTable = join.GetJoinedTable())
+{
+  //The joinedTable is an ArcGIS.Core.Data.Table reference that can be either an ArcGIS.Core.Data.Table or an ArcGIS.Core.Data.FeatureClass (depending upon whether the join has a Shape column)
+}
+```
+
+Some things to keep in mind about Joins:
+* Definitions are not supported on Joins since they are temporary in nature.
+* Selections on the Table obtained from the join are based on distinct values in the unique identifier column. So, if you have a Join using a relationship class that is a one-to-many relationship class and the same row on the left table matches multiple rows on the right table, the selection will return only one of the matches, but the search will return all of them.
+* Every attempt will be made to perform the join on the server side (executing the sql query, which would include the join to return the results) to improve performance. In some cases, this might not be possible (for example, when the left and right tables are from different datastores), and the join will be performed on the client side.
+
+##### When to use different query constructs
+
+There are many different constructs for querying data such as [searching a table or featureclass] (#search), [QueryDefs] (#querydef), [QueryTables] (#querytable), [Query Layers] (#query-layers), and [Joins] (#joins). The following shows the advantages of certain constructs in specific scenarios:
+
+* A simple query involving a single registered table in a geodatabase: Table.Search or FeatureClass.Search is the best suited for this purpose.
+* A one-off query with a join within a geodatabase to obtain the data: QueryDef is the best suited since it returns a row cursor with the data matching the query.
+* Using the same query joining two or more tables within the geodatabase multiple times: QueryTable may be better suited, since there can be performance advantages of doing so, compared to executing the QueryDef evaluation multiple times.
+* Adding the result of a query involving a single table within a geodatabase to the map or using the result in a geoprocessing tool: QueryTable is the best suited construct for this purpose. In addition, QueryTable would also work with versioned data (when using a descendant version) or archived data (when using a historical moment).
+* Adding the result of a query joining two or more tables within a geodatabase to the map or using the result in a geoprocessing tool: In this case, either a QueryTable or a Join is suitable, since both contructs allow recursive joins (creating a join from a joined table or creating a querytable from a querytable), and they work with versioned and archived data.
+* Executing a simple query or a join within a database (without a geodatabase schema): Query Layer is the best suited construct.
+* Executing a join that spans across multiple datastores (such as a file geodatabase and a sql server database): Join is the only construct that allows joining data from multiple datastores.
 
 #### Versioning
 
@@ -925,7 +1074,7 @@ Attachments allow you to add files to individual features and can be images, PDF
 
 To add attachments, you first need to enable attachments on the feature class or table. When you enable attachments, a new table is created to contain the attachment files, and a new relationship class is created to relate the features to the attached files.
 
-Since ArcGIS.Core.Data API is a DML only API, one option to enable attachments programmatically is to use the [Geoprocessing API](../wiki/ProConcepts-Geoprocessing).
+Since ArcGIS.Core.Data API is a DML only API, one option to enable attachments programmatically is to use the [Geoprocessing API](ProConcepts-Geoprocessing).
 
 ```C#
 var parameters = Geoprocessing.MakeValueArray("path\\to\\sde\\connection.sde\\FeatureClassName");
@@ -951,49 +1100,6 @@ After getting the attachments from the row or feature, the getters and setters o
 ##### Deleting attachments
 
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7597.html) on the [Row] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) or [Feature] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7422.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments] (ProSnippets-Geodatabase#deleting-attachments).
-
-#### QueryDef
-
-QueryDef is a construct that allows for querying the Geodatabase Datastore to obtain a cursor. QueryDefs can be used to generate a cursor from a single table based on a query with a where clause, prefix clause, postfix clause, subfields, and the table on which the query should be executed. They can also be used to create a join between two or more tables within the geodatabase.
-
-The [QueryDef] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14111.html) class provides the properties to specify the [query details] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14113.html). The [Evaluate] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14110.html) method on the Geodatabase class takes a QueryDef object and returns the [RowCursor] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7621.html) providing access to the rows that satisfy the query. The Evaluate method also has a Boolean parameter to specify whether recycling should be used while returning the successive rows from the cursor.
-
-```C#
-      QueryDef queryDef = new QueryDef
-      {
-        Tables = "mdcTTHighways",
-        WhereClause = "TYPE = 'Paved Undivided'",
-      };
-
-      using (RowCursor rowCursor = geodatabase.Evaluate(queryDef, false))
-      {
-        while (rowCursor.MoveNext())
-        {
-          using (Row row = rowCursor.Current)
-          {
-            Feature feature = row as Feature;
-            Geometry shape = feature.GetShape();
-
-            String type = Convert.ToString(row["TYPE"]); //will be "Paved Undivided" for each row
-            try
-            {
-              Table table = row.GetTable(); //Will always throw exception
-            }
-            catch (NotSupportedException exception)
-            {
-              //Handle not supported exception
-            }
-          }
-        }
-      }
-```
-
-The following are some things to consider when performing a QueryDef evaluation:
-
-* There cannot be more than one columns of the same name in the subfields in the QueryDef for enterprise geodatabases. This will throw a GeodatabaseEnterpriseException with the message "Only one spatial column is allowed for this operation."
-* Field Aliases are not supported in the Subfields property on the QueryDef.
-* When there is a Shape field specified in the subfields, the objects returned from the [RowCursor.Current] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7629.html) are Feature objects.
-* When there is a join involved, only the Shape field of the left side table in the join is supported for QueryDef evaluation.
 
 #### Editing datastores
 

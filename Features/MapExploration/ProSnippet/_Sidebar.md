@@ -20,6 +20,7 @@
 * [Change the thumbnail for a bookmark](ProSnippets-MapExploration#change-the-thumbnail-for-a-bookmark)<br>
 * [Project camera into a new spatial reference](ProSnippets-MapExploration#project-camera-into-a-new-spatial-reference)<br>
 * [Step forward in time by 1 month](ProSnippets-MapExploration#step-forward-in-time-by-1-month)<br>
+* [Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)<br>
 * [Change symbol for a sketch tool](ProSnippets-MapExploration#change-symbol-for-a-sketch-tool)<br>
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>
 * [Create a tool to identify the featutes that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-featutes-that-intersect-the-sketch-geometry)<br>

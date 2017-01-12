@@ -8,7 +8,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          6/16/2016  
-ArcGIS Pro:    1.3  
+ArcGIS Pro:    1.4  
 Visual Studio: 2013, 2015
  ```
 
@@ -17,6 +17,7 @@ Visual Studio: 2013, 2015
 **In this topic**
 
 * [Add-in extensibility points](#add-in-extensibility-points)
+* [Configurations](#configurations)
 * [Introduction to DAML (Desktop Application Markup Language)](#introduction-to-daml-desktop-application-markup-language)
 * [Plug-ins](#plug-ins)
 	* [Modules](#modules)
@@ -43,6 +44,12 @@ Visual Studio: 2013, 2015
 * [Dock panes](#dock-panes)
 * [Property sheets and pages](#property-sheets-and-pages)
 * [Backstage](#backstage)
+* [UI controls](#ui-controls)
+  * [Burger button](#burger-button)
+  * [Circular animation](#circular-animation)
+  * [Message label](#message-label)
+  * [Search textbox](#search-textbox)
+  * [Waiting cursor](#waiting-cursor)
 * [Run time API](#runtime-api)
 * [Condition and state](#condition-and-state)
 	* [Declaring state and condition](#declaring-state-and-condition)
@@ -99,6 +106,20 @@ The ArcGIS Pro add-in framework supports a host of extensibility points. The fol
 * Backstage tabs
 * Component categories
 
+##Configurations
+
+An ArcGIS Pro configuration is an advanced customization of the application. Configurations are similar to add-ins but offer more ways to extend the application, helping you design a version of ArcGIS Pro that reflects your organization’s brand and workflows. Some of the key things you can do with configurations include the following:
+*	Make a custom splash screen and a custom start page
+*	Change the application title and icon
+*	Rearrange or remove infrequently-used controls; insert new controls
+*	Inject logic during startup to check licensing or alter the user interface depending on user roles
+*	Control which add-ins load
+*	Filter commands (command notification and the option to disable them ).
+
+A configuration can also expose new functionality like modules, buttons, and dock panes, exactly like an add-in.
+
+More information on Configurations can be found in [ProConcepts Configurations Manager](ProConcepts-Configurations-Manager) and [ProGuide Configurations Manager](ProGuide-Configurations-Manager)
+
 ##Introduction to DAML (Desktop Application Markup Language)  
 
 As mentioned earlier, add-ins have declarative and active aspects. The declarative portion of an add-in is defined within a DAML file containing a collection of framework elements (plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, ToolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
@@ -109,9 +130,10 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
 <?xml version="1.0" encoding="utf-8"?>
 <ArcGIS defaultAssembly="Acme.dll"
         defaultNamespace="Acme"
-        xmlns="http://schemas.esri.com/DADF/Registry"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/arcgis/bin/ArcGIS.Desktop.Framework.xsd">
+        xmlns="http://schemas.esri.com/DADF/Registry" 
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://schemas.esri.com/DADF/Registry
+		file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
 
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
              version="1.0" desktopVersion="1.1.2829">
@@ -120,18 +142,19 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
     <Image>Images\AddinDesktop32.png</Image>
     <Company>Acme</Company>
     <Date>5/28/2015 10:28:50 AM, 2015</Date>
+	<Subject>Mapping</Subject>
   </AddInInfo>
 
   <modules>
     <insertModule id="acme_MainModule" className="MainModule" 
                   autoLoad="false" caption="Acme">
       <tabs>
-        <tab id="acme_MainTab" caption="Acme Tools">
+        <tab id="acme_MainTab" caption="Acme Tools" keytip="AT">
           <group refID="acme_mainGroup"/>
         </tab>
       </tabs>
       <groups>
-        <group id="acme_mainGroup" caption="Tools">
+        <group id="acme_mainGroup" caption="Tools" keytip="G1">
           <button refID="acme_FullExtent" size="large" />
         </group>
       </groups>
@@ -140,7 +163,8 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
                 className="FullExtent" loadOnClick="true"
                 smallImage="Images\FullExtent16.png" 
                 largeImage="Images\FullExtent32.png"
-                condition="esri_mapping_mapPane">
+                condition="esri_mapping_mapPane"
+				keytip="B1">
           <tooltip heading="Full Extent">
             Displays the current map at its full extent.<disabledText />
           </tooltip>
@@ -163,10 +187,11 @@ Note: DAML elements within one file can alter or remove elements in other files.
     </updateGroup>
   </groups>
 </updateModule>
-`````
+```
+
 All DAML elements must fall under the root ArcGIS element. The first child node is the *AddInInfo* element, which holds the metadata about the add-in itself. This includes a unique GUID identifier, its version, a name, and a description.
 
-````
+```xml
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
              version="1.0" desktopVersion="1.1.2829">
     <Name>Acme</Name>
@@ -174,6 +199,7 @@ All DAML elements must fall under the root ArcGIS element. The first child node 
     <Image>Images\AddinDesktop32.png</Image>
     <Company>Acme</Company>
     <Date>5/28/2015 10:28:50 AM, 2015</Date>
+    <Subject>Framework</Subject>
   </AddInInfo>
 ```
 
@@ -195,7 +221,7 @@ Each type of customization must be assigned a unique ID by the author. IDs are e
 In the following excerpt, the caption of a previously inserted button is updated using the *updateButton* element. Note that the id attribute is used when declaring new objects, while the *refID* attribute is used to reference existing elements.  
 
 ```xml
-     <updateButton refID="esri_SubSystem_Button1" caption="New Caption"/>
+  <updateButton refID="esri_SubSystem_Button1" caption="New Caption"/>
 ```
 
 Similarly, a button would be deleted using *deleteButton.*  
@@ -204,7 +230,11 @@ Similarly, a button would be deleted using *deleteButton.*
   <deleteButton refID="esri_SubSystem_Button1"/>
 ```
 
-DAML instructions (insertions, updates, and deletes) are processed from a variety of sources and combined by the framework at run time into a single in-memory representation for all customizations submitted by all parties without altering any of the original DAML files.  
+DAML instructions (insertions, updates, and deletes) are processed from a variety of sources and combined by the framework at run time into a single in-memory representation for all customizations submitted by all parties without altering any of the original DAML files. To examine the complete DAML for each session of ArcGIS Pro add the command line option `/dumpcombineddaml` to ArcGISPro.exe:
+
+```
+  ArcGISPro.exe /dumpcombineddaml
+```
 
 ##Plug-ins
 
@@ -270,11 +300,11 @@ To receive notifications, override:
 
 ```c#
 
-protected override void OnPaneClosing(Pane pane, CancelRoutedEventArgs e)
-protected override void OnPaneClosed(Pane pane)
-protected override void OnPaneOpened(Pane pane)
-protected override void OnPaneActivated(Pane incomingPane)
-protected override void OnPaneDeactivated(Pane outgoingPane)
+  protected override void OnPaneClosing(Pane pane, CancelRoutedEventArgs e)
+  protected override void OnPaneClosed(Pane pane)
+  protected override void OnPaneOpened(Pane pane)
+  protected override void OnPaneActivated(Pane incomingPane)
+  protected override void OnPaneDeactivated(Pane outgoingPane)
 
 ```
 
@@ -285,12 +315,12 @@ Consult the [ArcGIS Pro API Reference Guide](http://pro.arcgis.com/en/pro-app/sd
 Modules are declared within the root ArcGIS element but must be further enclosed within a module's container element. The *autoLoad* attribute is used to control whether the module is loaded just-in-time (JIT)—the default—or automatically when the application starts. In almost all cases, *autoLoad* should be set to false.  
 
 ```xml
-<modules>
-  <insertModule id="acme_mainModule" caption="Acme" 
-                className="MainModule" autoLoad="false">
-    <!--Declare additional customizations here..-->
-  </insertModule>
-</modules>
+  <modules>
+    <insertModule id="acme_mainModule" caption="Acme" 
+                  className="MainModule" autoLoad="false">
+      <!--Declare additional customizations here..-->
+    </insertModule>
+  </modules>
 ```
 If declaring a new module, all constituent plug-in declarations contained within the *insertModule* element are implicitly inserts, so the insert prefix on element names can be omitted (for example, *insertButton* becomes simply button).  
 
@@ -301,20 +331,20 @@ Controls include any of the simple widgets that can appear on the application ri
 The following declaration includes a few of the most common attributes associated with buttons:  
 
 ```xml
-<insertModule id="acme_MainModule" className="AcmeMain" caption="Acme">
-  <controls>
-    <button id="acme_AddFromFileButton"
-            className=" AddFromFile"
-            caption="From File"
-            largeImage="Images\AddFromFile32.png"
-            smallImage="Images\AddFromFile16.pngg">
-      <tooltip heading="Add from file" image="Images\AddFromFile16.png">
-        Add spatial data files to the project
-        <disabledText>Requires an open project with a map</disabledText>
-      </tooltip>
-    </button>
-  </controls>
-</insertModule>
+  <insertModule id="acme_MainModule" className="AcmeMain" caption="Acme">
+    <controls>
+      <button id="acme_AddFromFileButton"
+              className=" AddFromFile"
+              caption="From File"
+              largeImage="Images\AddFromFile32.png"
+              smallImage="Images\AddFromFile16.pngg">
+        <tooltip heading="Add from file" image="Images\AddFromFile16.png">
+          Add spatial data files to the project
+          <disabledText>Requires an open project with a map</disabledText>
+        </tooltip>
+      </button>
+    </controls>
+  </insertModule>
 ```
 
 As previously stated, framework plug-ins are not permitted to exist untethered and must be linked with a module.  In the case illustrated above, a new button—made by ACME—is declared and added to a module. This logically links the button to the ACME Module. If at some point, the framework determines that the module should be unloaded, the newly added button will also be unloaded.   
@@ -324,11 +354,11 @@ Existing controls can also be updated or deleted using a plug-in configuration f
 The following example updates the caption on the button added in the previous example:  
 
 ```xml
-<updateModule refID="acme_MainModule">
-  <controls>
-    <updateButton refID=" acme_mapping_AddFromFileButton" caption="New Caption"/>
-  </controls>
-</updateModule>
+  <updateModule refID="acme_MainModule">
+    <controls>
+      <updateButton refID=" acme_mapping_AddFromFileButton" caption="New Caption"/>
+    </controls>
+  </updateModule>
 ```
 All control elements share several attributes. The *loadOnClick* attribute determines when the button should be created by the framework. By default, controls appear enabled but are not actually instantiated until they are clicked. This simple JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. Non-visible controls are never loaded until they become visible (or are executed programmatically), regardless of the value assigned to *loadOnClick.*  
 
@@ -357,16 +387,16 @@ Controls are implemented by inheriting from the appropriate plug-in derived base
 The Button class shown below is typical of controls: The virtual *OnClick* is overridden by the leaf class and used to perform whatever custom behavior is desired.  
 
 ```C#
-sealed class ShowPeopleSheet : ArcGIS.Desktop.Framework.Contracts.Button
-{
-  protected override void OnClick()
+  sealed class ShowPeopleSheet : ArcGIS.Desktop.Framework.Contracts.Button
   {
-    User user = new User();
-    user.FirstName = "Michael";
-    user.LastName = "Faraday";
-    PropertySheet.Show("UserManager", null, user);
+    protected override void OnClick()
+    {
+      User user = new User();
+      user.FirstName = "Michael";
+      user.LastName = "Faraday";
+      PropertySheet.Show("UserManager", null, user);
+    }
   }
-}
 ```
 
 Controls can update their properties—for example, caption and ToolTip—at run time, and these changes will automatically reflect in the application.   
@@ -395,11 +425,11 @@ To support accessibility, an appropriate *keytip* should be supplied for each co
 Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To resolve this, use the *extendedCaption* attribute to provide more details. The extendedCaption appears alongside the caption _in parentheses_ in the Customize the Ribbon and Task dialogs.
 
 ```c#
-<tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" condition="esri_layouts_polygonCondition" tabGroupID="esri_layouts_polygonTabGroup">
-    <group refID="esri_layouts_polygonFormatGroup" />
-    <group refID="esri_layouts_textFormatGroup" />
-    <group refID="esri_layouts_sizeAndPositionGroup" />
-</tab>
+  <tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" condition="esri_layouts_polygonCondition" tabGroupID="esri_layouts_polygonTabGroup">
+      <group refID="esri_layouts_polygonFormatGroup" />
+      <group refID="esri_layouts_textFormatGroup" />
+      <group refID="esri_layouts_sizeAndPositionGroup" />
+  </tab>
 ```
 
 ###Buttons
@@ -407,29 +437,29 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
 Buttons are simple controls that respond to an *OnClick* event. Use the Checked property for a checked appearance.  
 
 ```xml
-<button id="acme_AddFromFileButton"
-    className=" AddFromFile"
-    caption="Add from file"
-    keytip="AF"
-    largeImage="Images\AddFromFile32.png"
-    smallImage="Images\AddFromFile16.pngg">
-  <tooltip heading="Add from file" image="Images\AddFromFile16.png">
-    Add spatial data files to the project
-    <disabledText>Requires an open project with a map</disabledText>
-  </tooltip>
-</button>
+  <button id="acme_AddFromFileButton"
+      className=" AddFromFile"
+      caption="Add from file"
+      keytip="AF"
+      largeImage="Images\AddFromFile32.png"
+      smallImage="Images\AddFromFile16.pngg">
+    <tooltip heading="Add from file" image="Images\AddFromFile16.png">
+      Add spatial data files to the project
+      <disabledText>Requires an open project with a map</disabledText>
+    </tooltip>
+  </button>
 ```
 
 Buttons are implemented by deriving from the Button base class.
 
 ```C#
-sealed class AddFromFile : ArcGIS.Desktop.Framework.Contracts.Button
-{
-  protected override void OnClick()
+  sealed class AddFromFile : ArcGIS.Desktop.Framework.Contracts.Button
   {
-    base.OnClick();
+    protected override void OnClick()
+    {
+      base.OnClick();
+    }
   }
-}
 ```
 
 #### Delegate Commands
@@ -438,28 +468,27 @@ Modules support DelegateCommands which are a pattern for simplifying the creatio
 In the sample below we are implementing a DelegateCommand using a static method (on the Module1 class) named `OnCustomButtonClick`. In the DAML, the button element's className attribute holds the id of the Module plus the name of the static method to call separated by a colon ':'.
 
 ```xml
-<insertModule id="MyAddIn_Module" className="Module1" autoLoad="false" caption="Module1">
-   <tabs>...</tabs>
-   <groups>...</groups>
-   <controls>
-      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
-    <tooltip>Tooltip text</tooltip>
-</button>
-   </controls>
-</insertModule> 
+  <insertModule id="MyAddIn_Module" className="Module1" autoLoad="false" caption="Module1">
+     <tabs>...</tabs>
+     <groups>...</groups>
+     <controls>
+        <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
+      <tooltip>Tooltip text</tooltip>
+  </button>
+     </controls>
+  </insertModule> 
 
 ```
 
 In Module1.cs, our static method `OnCustomButtonClick` implements the OnClick handler: 
 
 ```c#
-internal class Module1 : Module {
-   //Delegate command OnClick handler
-   internal static void OnCustomButtonClick() {
-        System.Diagnostics.Debug.WriteLine("Button clicked");
-   }
- 
-
+  internal class Module1 : Module {
+     //Delegate command OnClick handler
+     internal static void OnCustomButtonClick() {
+          System.Diagnostics.Debug.WriteLine("Button clicked");
+     }
+   
 ```
 
 Note that DelegateCommand “response” methods should normally be private or internal.
@@ -469,21 +498,21 @@ DelegateCommands can additionally support OnUpdate functionality via a static pr
 In this example, the OnClick method is called OnCustomButtonClick so the property must be called **_Can_**OnCustomButtonClick. 
 
 ```c#
-internal class Module1 : Module {
-   private static bool _isEnabled = true;
-
-   //Delegate command OnClick handler
-   internal static void OnCustomButtonClick() {
-        System.Diagnostics.Debug.WriteLine("Button clicked");
-   }
-
-   //Delegate command OnUpdate implementation
-   internal static bool CanOnCustomButtonClick {
-      get {
-          //Module1 code must keep '_isEnabled' current
-          return _isEnabled;
-      }
-   }
+  internal class Module1 : Module {
+     private static bool _isEnabled = true;
+  
+     //Delegate command OnClick handler
+     internal static void OnCustomButtonClick() {
+          System.Diagnostics.Debug.WriteLine("Button clicked");
+     }
+  
+     //Delegate command OnUpdate implementation
+     internal static bool CanOnCustomButtonClick {
+        get {
+            //Module1 code must keep '_isEnabled' current
+            return _isEnabled;
+        }
+     }
 
 ```
 
@@ -492,12 +521,12 @@ internal class Module1 : Module {
 Check boxes work exactly the same as buttons.  
 
 ```xml
-<checkBox id="acme_AutoSave"
-          className="AutoSave"
-          caption="Auto Save"
-          keytip="AS">
-  <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits.</tooltip>
-</checkBox
+  <checkBox id="acme_AutoSave"
+            className="AutoSave"
+            caption="Auto Save"
+            keytip="AS">
+    <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits.</tooltip>
+  </checkBox
 ```
 
 ### Custom Controls
@@ -505,28 +534,28 @@ Check boxes work exactly the same as buttons.
 To create a custom control, write a general WPF System.Windows.Controls.UserControl and associate it with a customControl tag in the Config.DAML. For example:
 
 ```xml
-<customControl id="Module1_CustomControl1" caption="A Custom Control" 
-       className="CustomControlViewModel" loadOnClick="false">
-          <content className="CustomControlView"/>
-          <tooltip heading="">Illustrates a Custom Control</tooltip>
-        </customControl>
+  <customControl id="Module1_CustomControl1" caption="A Custom Control" 
+                 className="CustomControlViewModel" loadOnClick="false">
+            <content className="CustomControlView"/>
+            <tooltip heading="">Illustrates a Custom Control</tooltip>
+  </customControl>
 
 ```
 
 and in the Add-in add the following UserControl xaml:
 
 ```xml
-<UserControl x:Class="CustomControlView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             mc:Ignorable="d" 
-             d:DesignHeight="68" d:DesignWidth="90">
-    <Grid>
-        ...
-    </Grid>
-</UserControl>
+  <UserControl x:Class="CustomControlView"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+               mc:Ignorable="d" 
+               d:DesignHeight="68" d:DesignWidth="90">
+      <Grid>
+          ...
+      </Grid>
+  </UserControl>
 ```
 
 Custom controls support an *isDropDown* attribute in DAML which signals the framework draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
@@ -536,39 +565,39 @@ Custom controls support an *isDropDown* attribute in DAML which signals the fram
 Tools look very similar to buttons, except they automatically stay checked after being selected. Tools also work in conjunction with the current pane—all unhandled mouse and keyboard events from the active pane are passed to the active tool for processing.  
 
 ```xml
-<tool id="acme_zoomTool"
-      caption="Zoom"
-      className="ZoomTool"
-      keytip="ZT">
-  <tooltip heading="Zoom" image="Images\Zoom16.png">Zoom the map.
-    <disabledText>No active map.</disabledText>
-  </tooltip>
-</tool>
+  <tool id="acme_zoomTool"
+        caption="Zoom"
+        className="ZoomTool"
+        keytip="ZT">
+    <tooltip heading="Zoom" image="Images\Zoom16.png">Zoom the map.
+      <disabledText>No active map.</disabledText>
+    </tooltip>
+  </tool>
 ```
 Tools are implemented by deriving from the Tool base class.
 
 ```C#
-sealed class ZoomTool : ArcGIS.Desktop.Framework.Contracts.Tool
-{
-  protected override void OnMouseDown(MouseButtonEventArgs e)
+  sealed class ZoomTool : ArcGIS.Desktop.Framework.Contracts.Tool
   {
-    // Do work
-    e.Handled = true;
-  }
-
-  protected override void OnMouseUp(MouseButtonEventArgs e)
-  {
-    switch (e.ChangedButton)
+    protected override void OnMouseDown(MouseButtonEventArgs e)
     {
-      case MouseButton.Right:
-        e.Handled = true;
-        ContextMenu menu = FrameworkApplication.CreateContextMenu("acme_AddDataMenu");
-        menu.IsOpen = true;
-        break;
-      // etc …
-      }
+      // Do work
+      e.Handled = true;
+    }
+  
+    protected override void OnMouseUp(MouseButtonEventArgs e)
+    {
+      switch (e.ChangedButton)
+      {
+        case MouseButton.Right:
+          e.Handled = true;
+          ContextMenu menu = FrameworkApplication.CreateContextMenu("acme_AddDataMenu");
+          menu.IsOpen = true;
+          break;
+        // etc …
+        }
+    }
   }
-}
 ```
 A default tool can be assigned when declaring a pane; this tool will be automatically selected when an instance of the pane is created. When working with multiple panes, the active tool may change automatically to reflect the incoming pane. When returning to the original pane, the system will try to re-activate the most recently used tool for the pane type.    
 
@@ -577,37 +606,37 @@ A default tool can be assigned when declaring a pane; this tool will be automati
 Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. The edit box can be configured to appear with or without a caption. The *sizeString* attribute is used to establish the width of the control through a string that is representative of the kind of input that will appear in the control; the edit hint can also be updated at run time. Use the *DataType* attribute (string, double, or int) to specify the type of edit box and the format attribute to control the representation of numeric values.  
 
 ```xml
-<editBox id="acme_Currency" caption="Currency:"
-         className="CurrencyEditBox"
-         dataType="double"
-         format="C" keytip="CC" 
-         sizeString="$9.99"/>
+  <editBox id="acme_Currency" caption="Currency:"
+           className="CurrencyEditBox"
+           dataType="double"
+           format="C" keytip="CC" 
+           sizeString="$9.99"/>
 ```
 
 Edit box controls are implemented by deriving from the EditBox base class.  
 
 ```C#
-sealed class CurrencyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
-{
-  protected override void OnEnter()
+  sealed class CurrencyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
   {
-    // Do work
+    protected override void OnEnter()
+    {
+      // Do work
+    }
   }
-}
 ```
 
 C# format examples:  
 
 ```C#
-    decimal value = 123.456m;
-    Console.WriteLine(value.ToString("C2"));
-    // Displays $123.46
+  decimal value = 123.456m;
+  Console.WriteLine(value.ToString("C2"));
+  // Displays $123.46
 
-    value = -12345;
-    Console.WriteLine(value.ToString("D"));
-    // Displays -12345
-    Console.WriteLine(value.ToString("D8"));
-    // Displays -00012345
+  value = -12345;
+  Console.WriteLine(value.ToString("D"));
+  // Displays -12345
+  Console.WriteLine(value.ToString("D8"));
+  // Displays -00012345
 ```
 
 ###Combo boxes
@@ -660,45 +689,45 @@ The *IsEditable* and *IsReadOnly* attributes specify how the ComboBox behaves.
 In most cases, combo boxes are filled with **ComboBoxItem** objects, but you can fill them with any object you’d like. When custom items are added to a combo box, a custom item template is usually used.
 
 ```xml
-<comboBox id="acme_ComboBox1" 
-          caption="ComboBox 1" 
-          className="ComboBox1" 
-          itemWidth="140" 
-          isEditable="false"
-          isReadOnly="true" 
-          resizable="true">
-  <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
-</comboBox>
+  <comboBox id="acme_ComboBox1" 
+            caption="ComboBox 1" 
+            className="ComboBox1" 
+            itemWidth="140" 
+            isEditable="false"
+            isReadOnly="true" 
+            resizable="true">
+    <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+  </comboBox>
 ```
 
 Combo boxes are implemented by deriving from the ComboBox base class.
 
 ```C#
-sealed class AcmeCombo : ArcGIS.Desktop.Framework.Contracts.ComboBox
-{
-  public AcmeCombo()
+  sealed class AcmeCombo : ArcGIS.Desktop.Framework.Contracts.ComboBox
   {
-    FillCombo();
-  }
-
-  private void FillCombo()
-  {
-    // Add 6 items to the combobox
-    for (int i = 0; i < 6; i++)
+    public AcmeCombo()
     {
-      string name = string.Format("Item {0}", i);
-      Add(new ComboBoxItem(name));
+      FillCombo();
     }
-
-    // Select first item
-    SelectedItem = ItemCollection.FirstOrDefault();
+  
+    private void FillCombo()
+    {
+      // Add 6 items to the combobox
+      for (int i = 0; i < 6; i++)
+      {
+        string name = string.Format("Item {0}", i);
+        Add(new ComboBoxItem(name));
+      }
+  
+      // Select first item
+      SelectedItem = ItemCollection.FirstOrDefault();
+    }
+  
+    protected override void OnSelectionChange(ComboBoxItem item)
+    {
+      // Do work    
+    }
   }
-
-  protected override void OnSelectionChange(ComboBoxItem item)
-  {
-    // Do work    
-  }
-}
 ```
 
 ###Spinners
@@ -708,33 +737,33 @@ Spinners edit doubles like an edit box, except they additionally provide increme
 Spinners do not support delay loading with *loadOnClick*, they are instantiated when they become visible.
 
 ```xml
-<spinner id="acme_spinner" 
-         caption="Spin" 
-         className="RotateSpinner" 
-         format="F1" 
-         defaultValue="45"
-         maximum="90" 
-         minimum="0"
-         increment="1" 
-         keytip="dz" 
-         suffix="&#176;">
-  <tooltip image="Images\Angle16.png" heading="Rotate">Specify rotation angle
-    <disabledText>No item selected.</disabledText>
-  </tooltip>
-</spinner>
+  <spinner id="acme_spinner" 
+           caption="Spin" 
+           className="RotateSpinner" 
+           format="F1" 
+           defaultValue="45"
+           maximum="90" 
+           minimum="0"
+           increment="1" 
+           keytip="dz" 
+           suffix="&#176;">
+    <tooltip image="Images\Angle16.png" heading="Rotate">Specify rotation angle
+      <disabledText>No item selected.</disabledText>
+    </tooltip>
+  </spinner>
 ```
 ![Spinner.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
 
 Spinner controls are implemented by deriving from the Spinner base class.
 
 ```C#
-sealed class RotateSpinner : ArcGIS.Desktop.Framework.Contracts.Spinner
-{
-  protected override void OnValueChanged(double? value)
+  sealed class RotateSpinner : ArcGIS.Desktop.Framework.Contracts.Spinner
   {
-    // Do work
+    protected override void OnValueChanged(double? value)
+    {
+      // Do work
+    }
   }
-}
 ```
 
 ###Dynamic menus
@@ -744,51 +773,51 @@ Unlike regular menus, which are purely declarative (defined only in DAML), dynam
 Dynamic menus can reside directly on the ribbon or on other menus. If the dynamic menu is on a menu and the *inline* attribute is set to true, the items will be added directly onto the hosting menu instead of being added to a pull-right submenu.   
 
 ```xml
-<dynamicMenu caption="Acme Menu"
-              className="DynoMenu"
-              id="acme_dynoMenu"
-              largeImage="Images\MenuImage32.png"
-              smallImage="Images\MenuImage16.png" >
-  <tooltip heading="Heading" image="Images\MenuImage16.png">Some text</tooltip>
-</dynamicMenu>
+  <dynamicMenu caption="Acme Menu"
+                className="DynoMenu"
+                id="acme_dynoMenu"
+                largeImage="Images\MenuImage32.png"
+                smallImage="Images\MenuImage16.png" >
+    <tooltip heading="Heading" image="Images\MenuImage16.png">Some text</tooltip>
+  </dynamicMenu>
 ```
 
 Dynamic menus are implemented by deriving from the DynamicMenu base class. The following example shows three types of buttons being added: a delegate menu item, a regular menu item, and several DAML buttons:  
 
 ```xml
-sealed class DynoMenu : ArcGIS.Desktop.Framework.Contracts.DynamicMenu
-{
-  internal delegate void MathAction(double number);
-
-  protected override void OnPopup()
+  sealed class DynoMenu : ArcGIS.Desktop.Framework.Contracts.DynamicMenu
   {
-    double angle = 28.0;
-
-    MathAction action = Test;
-
-    this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, false, action, angle);
-    this.Add("item 2", @"pack://application:,,,/Images/Image2.png");
-    this.AddSeparator();
-    this.AddReference("acme_basicButton");
-    this.AddReference("acme_basicMenu");
-    this.AddReference("acme_basicGallery");
-  }
-
-  protected override void OnClick(int index)
-  {
-    switch (index)
+    internal delegate void MathAction(double number);
+  
+    protected override void OnPopup()
     {
-      case 1:
-        System.Windows.MessageBox.Show("2nd item");
-        break;
+      double angle = 28.0;
+  
+      MathAction action = Test;
+  
+      this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, false, action, angle);
+      this.Add("item 2", @"pack://application:,,,/Images/Image2.png");
+      this.AddSeparator();
+      this.AddReference("acme_basicButton");
+      this.AddReference("acme_basicMenu");
+      this.AddReference("acme_basicGallery");
+    }
+  
+    protected override void OnClick(int index)
+    {
+      switch (index)
+      {
+        case 1:
+          System.Windows.MessageBox.Show("2nd item");
+          break;
+      }
+    }
+  
+    private void Test(double angle)
+    {
+      System.Windows.MessageBox.Show(angle.ToString());
     }
   }
-
-  private void Test(double angle)
-  {
-    System.Windows.MessageBox.Show(angle.ToString());
-  }
-}
 ```
 ##Container controls
 
@@ -800,45 +829,45 @@ Menus are purely declarative and are added under the menus element. Menus can ho
 When initially defined, all menu items are simply listed within the menu element in the order they should appear.
 
 ```xml
-<menu id="acme_mainMenu"
-      caption="Main Menu"
-      largeImage="Images\MenuImage32.png"
-      smallImage="Images\MenuImage16.png">
-  <button refID="acme_paste"/>
-  <button refID="acme_pasteSpecial"/>          
-</menu>
+  <menu id="acme_mainMenu"
+        caption="Main Menu"
+        largeImage="Images\MenuImage32.png"
+        smallImage="Images\MenuImage16.png">
+    <button refID="acme_paste"/>
+    <button refID="acme_pasteSpecial"/>          
+  </menu>
 ```
 
 Existing menus can be easily modified using DAML.  The example below adds a new menu item just after menuItem2
 
 ```xml
-<menus>
-  <updateMenu refID="exampleMenu">
-    <insertButton refID="menuItem2a" placeWith="menuItem2" insert="after"/>
-  </updateMenu>
-</menus>  
+  <menus>
+    <updateMenu refID="exampleMenu">
+      <insertButton refID="menuItem2a" placeWith="menuItem2" insert="after"/>
+    </updateMenu>
+  </menus>  
 ```
 
 By referencing a menu and setting the attribute *inline*="true", the same menu can be shared by other menus
 
 ```xml
-<menu id="changeCase" caption="Change case">
-  <button refID="bold"/>
-  <gallery refID="pasteGallery" inline="true"/>
-  <button refID="Save"/>
-</menu>
-
-<menu id="mainMenu" caption="MainMenu">
-  <menu refID="changeCase" inline="true"/>
-  <button refID="ShowPeopleSheet" separator="true"/>
-</menu>
-<menu id="AnotherMenu" caption="AnotherMenu">
-  <button refID="Save" separator="true" />
-  <gallery refID="pasteGallery"/>
-  <menu refID="changeCase" inline="true"/>
-  <button refID="ShowPeopleSheet" separator="true"/>
-  <dynamicMenu refID="dynoMenu"/>
-</menu>
+  <menu id="changeCase" caption="Change case">
+    <button refID="bold"/>
+    <gallery refID="pasteGallery" inline="true"/>
+    <button refID="Save"/>
+  </menu>
+  
+  <menu id="mainMenu" caption="MainMenu">
+    <menu refID="changeCase" inline="true"/>
+    <button refID="ShowPeopleSheet" separator="true"/>
+  </menu>
+  <menu id="AnotherMenu" caption="AnotherMenu">
+    <button refID="Save" separator="true" />
+    <gallery refID="pasteGallery"/>
+    <menu refID="changeCase" inline="true"/>
+    <button refID="ShowPeopleSheet" separator="true"/>
+    <dynamicMenu refID="dynoMenu"/>
+  </menu>
 ```
 
 ###Split buttons
@@ -848,25 +877,25 @@ Split buttons group related buttons together. The first button listed should be 
 ![Paste.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
 
 ```xml
-<splitButtons>
-  <splitButton id="acme_pasteSplitBtn">
-    <button refID="acme_paste" />
-    <button refID="acme_pasteSpecial" />
-    <button refID="acme_pasteWithFormatting" />
-  </splitButton>
-</splitButtons>
+  <splitButtons>
+    <splitButton id="acme_pasteSplitBtn">
+      <button refID="acme_paste" />
+      <button refID="acme_pasteSpecial" />
+      <button refID="acme_pasteWithFormatting" />
+    </splitButton>
+  </splitButtons>
 ```
 Instead of a collection of less commonly used buttons, split buttons can instead present a gallery. The first element is still a button. As you’ll see later, galleries can additionally present their own menu of buttons.  
 
 ![gallery1.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
 
 ```xml 
-<splitButtons>
-  <splitButton id="acme_pasteSplitBtn">
-    <button refID="acme_paste" />
-    <gallery refID="acme_pasteGallery" />
-  </splitButton>
-</splitButtons>
+  <splitButtons>
+    <splitButton id="acme_pasteSplitBtn">
+      <button refID="acme_paste" />
+      <gallery refID="acme_pasteGallery" />
+    </splitButton>
+  </splitButtons>
 ```
 
 ###Palettes (button and tool)
@@ -874,12 +903,12 @@ Instead of a collection of less commonly used buttons, split buttons can instead
 Palettes are designed specifically for grouping a set of related buttons or tools together. When a tool is chosen from the palette of tools, it becomes the active tool and is displayed as the new palette button. Like split buttons, palettes are purely declarative, only the actual buttons and tools have an active portion.  
 
 ```xml
-<toolPalettes>
-  <toolPalette id="examplePalette" caption="Example">
-    <tool refID="tool1"/>
-    <tool refID="tool2"/>
-  </toolPalette>
-</toolPalettes> 
+  <toolPalettes>
+    <toolPalette id="examplePalette" caption="Example">
+      <tool refID="tool1"/>
+      <tool refID="tool2"/>
+    </toolPalette>
+  </toolPalettes> 
 ```
 The first tool listed in the palette is the initial tool displayed in the panel. 
 
@@ -888,9 +917,9 @@ The first tool listed in the palette is the initial tool displayed in the panel.
 If you just want to add a string to the ribbon, you can use LabelControl.
 
 ```xml
-<labelControl id="acme_label" 
-              caption="the quick brown fox jumps over the lazy dog" 
-              hasTwoLines="true"/>
+  <labelControl id="acme_label" 
+                caption="the quick brown fox jumps over the lazy dog" 
+                hasTwoLines="true"/>
 ```
 ![Addintab.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Addintab.png "LabelControl")  
 
@@ -909,14 +938,18 @@ Galleries can present a condensed grid on the ribbon using the in-line gallery r
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
 
 ```xml
-<gallery id="esri_mapping_basemapGallery" 
-className="Ribbon.BasemapGalleryViewModel" caption="Basemap" 
-extendedCaption="Choose basemap" keytip="BM" itemsInRow="3" 
-helpContextID="" loadingMessage="Loading..." itemWidth="140" itemHeight="115" dataTemplateFile="pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml" templateID="BaseMapTemplate" showItemCaption="true" showItemCaptionBelow="true" resizable="true" condition="esri_mapping_BasemapGalleryCondition" largeImage="Images/Basemap32.png">
-     <tooltip heading="">
-            Choose a basemap for your map. The basemap is the reference data that displays under the notes and other GIS data you have added to the map.<disabledText></disabledText>
-     </tooltip>
-</gallery>
+  <gallery id="esri_mapping_basemapGallery" className="Ribbon.BasemapGalleryViewModel"
+           caption="Basemap" extendedCaption="Choose basemap" keytip="BM" 
+  		 itemsInRow="3" helpContextID="" loadingMessage="Loading..." 
+  		 itemWidth="140" itemHeight="115" 
+  		 dataTemplateFile="pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml"
+  		 templateID="BaseMapTemplate" showItemCaption="true" showItemCaptionBelow="true"
+  		 resizable="true" condition="esri_mapping_BasemapGalleryCondition"
+  		 largeImage="Images/Basemap32.png">
+       <tooltip heading="">
+              Choose a basemap for your map. The basemap is the reference data that displays under the notes and other GIS data you have added to the map.<disabledText></disabledText>
+       </tooltip>
+  </gallery>
 ```
 
 Gallery items are typically modeled through the *GalleryItem* class. *GalleryItems* have the following properties: *Icon, LargeIcon, Text, Group, and Tooltip*. Custom *GalleryItems* can be created through inheritance to encapsulate any additional properties and/or behavior as needed. Gallery items are represented in the UI via an ItemTemplate.
@@ -928,20 +961,20 @@ All items added to the ItemCollection must be created on the main UI thread as t
 Galleries are declared in DAML under the *galleries* element.  
 
 ```xml
-<gallery id="acme_MapGallery" 
-         className="acme_Maps"    
-         caption="Maps" 
-         itemsInRow="3" 
-         itemWidth="140" 
-         dataTemplateFile="pack://application:,,,/Acme;component/Styles/GalleryTemplates.xaml" 
-         templateID="BaseMapTemplate" 
-         showItemCaption="true" 
-         resizable="true" 
-         largeImage="Images\Basemap32.png">
-  <tooltip>Choose a map.</tooltip>
-  <button refID="acme_Button1"/>
-  <button refID="acme_Button2"/>
-</gallery>
+  <gallery id="acme_MapGallery" 
+           className="acme_Maps"    
+           caption="Maps" 
+           itemsInRow="3" 
+           itemWidth="140" 
+           dataTemplateFile="pack://application:,,,/Acme;component/Styles/GalleryTemplates.xaml" 
+           templateID="BaseMapTemplate" 
+           showItemCaption="true" 
+           resizable="true" 
+           largeImage="Images\Basemap32.png">
+    <tooltip>Choose a map.</tooltip>
+    <button refID="acme_Button1"/>
+    <button refID="acme_Button2"/>
+  </gallery>
 ```
 
 Galleries can also have a menu presenting additional options. This menu can contain another nested gallery.  
@@ -949,33 +982,33 @@ Galleries can also have a menu presenting additional options. This menu can cont
 Galleries are implemented by inheriting from the framework Gallery base class.   
 
 ```C#
-sealed class MapGallery : ArcGIS.Desktop.Framework.Contracts.Gallery
-{
-  private bool _initialized;
-
-  protected override void OnDropDownOpened()
+  sealed class MapGallery : ArcGIS.Desktop.Framework.Contracts.Gallery
   {
-    LoadItems();
-  }
-
-  private void LoadItems()
-  {
-    if (_initialized)
-      return;
-
-    for (int x = 0; x < 28; x++)
+    private bool _initialized;
+  
+    protected override void OnDropDownOpened()
     {
-      GalleryItem galleryItem = new GalleryItem("GalleryItem " + x.ToString(), null, "tip: " + x.ToString());
-      this.Add(galleryItem);
+      LoadItems();
     }
-    _initialized = true;
+  
+    private void LoadItems()
+    {
+      if (_initialized)
+        return;
+  
+      for (int x = 0; x < 28; x++)
+      {
+        GalleryItem galleryItem = new GalleryItem("GalleryItem " + x.ToString(), null, "tip: " + x.ToString());
+        this.Add(galleryItem);
+      }
+      _initialized = true;
+    }
+  
+    protected override void OnClick(GalleryItem item)
+    {
+      System.Windows.MessageBox.Show(item.Text);
+    }
   }
-
-  protected override void OnClick(GalleryItem item)
-  {
-    System.Windows.MessageBox.Show(item.Text);
-  }
-}
 ```
 
 Galleries can specify a custom template in their declaration. A simple default template is used for all galleries that do not specify one. This template assumes a collection of *GalleryItems*; if you're using your own item template, you can fill the collection with whatever type is appropriate. Note, when specifying a custom template, you must list the file and its key. 
@@ -983,44 +1016,44 @@ Galleries can specify a custom template in their declaration. A simple default t
 Given the previous example:
 
 ```xml
-<gallery id="esri_mapping_basemapGallery" ...
- dataTemplateFile="pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml"
- templateID="BaseMapTemplate">
-     <tooltip heading="">
-            ...
-     </tooltip>
-</gallery>
+  <gallery id="esri_mapping_basemapGallery" ...
+   dataTemplateFile="pack://application:,,,/ArcGIS.Desktop.Mapping;component/Map/Ribbon/GalleryTemplates.xaml"
+   templateID="BaseMapTemplate">
+       <tooltip heading="">
+              ...
+       </tooltip>
+  </gallery>
 ``` 
 
 This gallery uses a DataTemplate `GalleryTemplates.xaml` that has the key `BaseMapTemplate`. The template might look something like this:
 
 ```xml
-<!-- In GalleryTemplates.xaml -->
-
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
-
-<DataTemplate x:Key="BaseMapTemplate">
-  <Grid>
-    <StackPanel Orientation="Vertical" Margin="5,0,5,0">
-      <Grid Margin="5">
-        <Image Source="{Binding Thumbnail}" MaxHeight="87" MaxWidth="120">
-          <Image.Effect>
-            <DropShadowEffect Color="#FF565454" Opacity="0.4" />
-          </Image.Effect>
-        </Image>
-      </Grid>
-      <TextBlock Text="{Binding Title}" HorizontalAlignment="Center" />
-    </StackPanel>
-  </Grid>
-</DataTemplate>
-
-...
+  <!-- In GalleryTemplates.xaml -->
+  
+  <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  
+  <DataTemplate x:Key="BaseMapTemplate">
+    <Grid>
+      <StackPanel Orientation="Vertical" Margin="5,0,5,0">
+        <Grid Margin="5">
+          <Image Source="{Binding Thumbnail}" MaxHeight="87" MaxWidth="120">
+            <Image.Effect>
+              <DropShadowEffect Color="#FF565454" Opacity="0.4" />
+            </Image.Effect>
+          </Image>
+        </Grid>
+        <TextBlock Text="{Binding Title}" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Grid>
+  </DataTemplate>
+  
+  ...
 ```
 
 Alternatively, you can create a public DataTemplateSelector and specify its resource key as templateID if you have more than one data template for your data.  To do that, you need to implement a [DataTemplateSelector](https://msdn.microsoft.com/en-us/library/system.windows.controls.datatemplateselector(v=vs.110).aspx) class, for example:
 
 ```c#
-public class BaseMapTemplateSelector : System.Windows.Controls.DataTemplateSelector
+  public class BaseMapTemplateSelector : System.Windows.Controls.DataTemplateSelector
   {
     public DataTemplate BaseMapTemplate { get; set; }
     public DataTemplate OtherMapTemplate { get; set; }
@@ -1044,49 +1077,50 @@ public class BaseMapTemplateSelector : System.Windows.Controls.DataTemplateSelec
 The DataTemplateSelector will specify which template to use in GalleryTemplates.xaml
 
 ```xml
-
-<DataTemplate x:Key="BaseMapTemplate">
-  ...
-</DataTemplate>
-<DataTemplate x:Key="OtherMapTemplate">
- ...
-</DataTemplate>
-
-<testAppGallery:BaseMapTemplateSelector 
-     BaseMapTemplate="{StaticResource BaseMapTemplate}"
-     OtherMapTemplate="{StaticResource OtherMapTemplate}"
-     x:Key="BaseMapTemplateSelector"/>
-
+  <DataTemplate x:Key="BaseMapTemplate">
+    ...
+  </DataTemplate>
+  <DataTemplate x:Key="OtherMapTemplate">
+   ...
+  </DataTemplate>
+  
+  <testAppGallery:BaseMapTemplateSelector 
+       BaseMapTemplate="{StaticResource BaseMapTemplate}"
+       OtherMapTemplate="{StaticResource OtherMapTemplate}"
+       x:Key="BaseMapTemplateSelector"/>
+  
 ```
 
 Now specify the resource key as the *templateID*: templateID="BaseMapTemplateSelector".
 
 ```xml
-<!-- DAML -->
-<gallery id="esri_mapping_basemapGallery" ... 
-   dataTemplateFile="..." templateID="BaseMapTemplateSelector">
-</gallery>
+  <!-- DAML -->
+  <gallery id="esri_mapping_basemapGallery" ... 
+     dataTemplateFile="..." templateID="BaseMapTemplateSelector">
+  </gallery>
 ```
 
 Note data template or template selector can also be set in Gallery or ComboBox’s baseclass through:
-`public object ItemTemplate { get; set; }`
+```c#
+  public object ItemTemplate { get; set; }
+```
 
 To specify tooltips for gallery items and not just the in-ribbon gallery itself, use the ActiPro ScreenTipService Attached Property in a gallery data template.
 
 ```xml
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                      xmlns:ribbon="http://schemas.actiprosoftware.com/winfx/xaml/ribbon">
-
-   <DataTemplate x:Key="BaseMapTemplate">
-      <Grid ... 
-      ribbon:ScreenTipService.ScreenTipHeader="{Binding Name}" 
-      ribbon:ScreenTipService.ScreenTipDescription="Some description">
-
-     ...
-     <!--<Grid.ToolTip> DO NOT DEFINE TOOLTIP IN THIS WAY
-        <TextBlock Width="Auto" Text="{Binding Name}" />
-     </Grid.ToolTip>-->
-     ...
+  <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:ribbon="http://schemas.actiprosoftware.com/winfx/xaml/ribbon">
+  
+     <DataTemplate x:Key="BaseMapTemplate">
+        <Grid ... 
+        ribbon:ScreenTipService.ScreenTipHeader="{Binding Name}" 
+        ribbon:ScreenTipService.ScreenTipDescription="Some description">
+  
+       ...
+       <!--<Grid.ToolTip> DO NOT DEFINE TOOLTIP IN THIS WAY
+          <TextBlock Width="Auto" Text="{Binding Name}" />
+       </Grid.ToolTip>-->
+       ...
 
 ```
 
@@ -1103,44 +1137,44 @@ Each tab is composed of one or more groups, small rectangular regions having a c
 Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. Groups are declared as lists of controls within a *groups* container element.  
 
 ```xml
-<groups>
-  <group id="esri_mapping_navigateGroup" caption="Navigate" 
-         launcherButtonID="esri_mapping_navigationOptionsButton" 
-         smallImage="Images/3DNavigationTool16.png" 
-         launcherKeytip="NG">
-    <tool refID="esri_mapping_exploreSplitButton" size="large" />
-    <button refID="esri_mapping_zoomFullButton" size="small" />
-    <button refID="esri_mapping_fixedZoomInButton" size="small" />
-    <button refID="esri_mapping_prevExtentButton" size="small" />
-    <button refID="esri_mapping_zoomToSelectionButton" size="small" />
-    <button refID="esri_mapping_fixedZoomOutButton" size="small" />
-    <button refID="esri_mapping_nextExtentButton" size="small" />
-    <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large" />
-  </group>  
-  <group id="esri_mapping_labelingLayerGroup" caption="Layer"
-       smallImage="Images/LabelingRibbonLayer16.png" keytip="ZL">
-    <button refID="esri_mapping_labelLayerEnableButton" size="large" />
-  </group>
-  <group id="esri_mapping_labelingGroup" caption="Labeling"
-         smallImage="Images/MapRibbonLabeling16.png" keytip="ZL">
-    <button refID="esri_mapping_labelPauseButton" size="middle" />
-    <button refID="esri_mapping_labelViewUnplacedButton" size="middle" />
-    <menu refID="esri_mapping_labelingOptionsMenu" size="middle"/>         
-  </group>
-</groups>
+  <groups>
+    <group id="esri_mapping_navigateGroup" caption="Navigate" 
+           launcherButtonID="esri_mapping_navigationOptionsButton" 
+           smallImage="Images/3DNavigationTool16.png" 
+           launcherKeytip="NG">
+      <tool refID="esri_mapping_exploreSplitButton" size="large" />
+      <button refID="esri_mapping_zoomFullButton" size="small" />
+      <button refID="esri_mapping_fixedZoomInButton" size="small" />
+      <button refID="esri_mapping_prevExtentButton" size="small" />
+      <button refID="esri_mapping_zoomToSelectionButton" size="small" />
+      <button refID="esri_mapping_fixedZoomOutButton" size="small" />
+      <button refID="esri_mapping_nextExtentButton" size="small" />
+      <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large" />
+    </group>  
+    <group id="esri_mapping_labelingLayerGroup" caption="Layer"
+         smallImage="Images/LabelingRibbonLayer16.png" keytip="ZL">
+      <button refID="esri_mapping_labelLayerEnableButton" size="large" />
+    </group>
+    <group id="esri_mapping_labelingGroup" caption="Labeling"
+           smallImage="Images/MapRibbonLabeling16.png" keytip="ZL">
+      <button refID="esri_mapping_labelPauseButton" size="middle" />
+      <button refID="esri_mapping_labelViewUnplacedButton" size="middle" />
+      <menu refID="esri_mapping_labelingOptionsMenu" size="middle"/>         
+    </group>
+  </groups>
 ```
 
 In the example above, several groups are declared, and each group lists its contents. Note that the elements refer to previously declared controls. Notice how buttons, for example, specify their image in their declaration under controls, but their size is specified in the group. This is because the same control can appear differently in more than one group (large in group A, but small in group B). Use a label control to provide additional textual information for a group; use a separator to segregate multiple controls in the same group.  
 
-The visibility of groups cannot be controlled independently from their parent tab; that is, groups do not appear, disappear, or move on their parent tab while the application is running.  
+The visibility of the group can be controlled via its "condition" attribute. If the associated condition is true then the group will be visible (on a tab or menu when the tab or menu is visible). If the condition is false then the group will not be visible (when the tab or menu is visible). Using conditions on groups, therefore, it is possible to toggle group visibility in response to different actions or events within the Pro session.  
 
 The group element has an "appearsOnAddInTab" attribute. If this attribute is set to "true" all controls defined within that group will be placed in the ADD-IN tab. This is a quick method to get your controls onto the Pro ribbon without the need to define a new Tab.  The code snippet below creates a "Dynamic Menu" group with one "Tool" on the ADD-IN tab.
 
 ```xml
-<group id="DynamicMenu_Group1" caption="Dynamic Menu" appearsOnAddInTab="true">
-          <!-- host controls within groups -->
-          <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
-</group>
+  <group id="DynamicMenu_Group1" caption="Dynamic Menu" appearsOnAddInTab="true">
+            <!-- host controls within groups -->
+            <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
+  </group>
 ```
 
 ![appearsOnAddInTab.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/appearsOnAddInTab.png "appearsOnAddInTab")
@@ -1148,35 +1182,35 @@ The group element has an "appearsOnAddInTab" attribute. If this attribute is set
 Like controls, existing groups can be modified in DAML. The following example inserts a new button into an existing group and removes a button:  
 
 ```xml
-<updateModule refID="esri_mapping">
-  <groups>
-    <updateGroup refID="esri_mapping_navigateGroup">
-      <insertButton refID="acme_FullExtent" 
-                    insert="before" 
-                    placeWith="esri_mapping_zoomFullButton" 
-                    separator="true"/>
-      <deleteButton refID="esri_mapping_fixedZoomOutButton"/>
-    </updateGroup>
-  </groups>
-</updateModule>
+  <updateModule refID="esri_mapping">
+    <groups>
+      <updateGroup refID="esri_mapping_navigateGroup">
+        <insertButton refID="acme_FullExtent" 
+                      insert="before" 
+                      placeWith="esri_mapping_zoomFullButton" 
+                      separator="true"/>
+        <deleteButton refID="esri_mapping_fixedZoomOutButton"/>
+      </updateGroup>
+    </groups>
+  </updateModule>
 ```
 
 Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, the previously declared groups are added to a new tab labeled “Home”:  
 
 ```xml
-<tabs>
-  <tab id="esri_mapping_homeTab" 
-       caption="MAP" 
-       condition="esri_mapping_pane_core" 
-       keytip="M">
-    <group refID="esri_core_clipboardGroup" />
-    <group refID="esri_mapping_navigateGroup" />
-    <group refID="esri_mapping_mapGroup" />
-    <group refID="esri_mapping_selectionGroup" />
-    <group refID="esri_mapping_inquiryGroup" />
-    <group refID="esri_mapping_labelingGroup" />
-  </tab>
-</tabs>
+  <tabs>
+    <tab id="esri_mapping_homeTab" 
+         caption="MAP" 
+         condition="esri_mapping_pane_core" 
+         keytip="M">
+      <group refID="esri_core_clipboardGroup" />
+      <group refID="esri_mapping_navigateGroup" />
+      <group refID="esri_mapping_mapGroup" />
+      <group refID="esri_mapping_selectionGroup" />
+      <group refID="esri_mapping_inquiryGroup" />
+      <group refID="esri_mapping_labelingGroup" />
+    </tab>
+  </tabs>
 ```
 
 Like controls, a tab’s relevance can be governed using a condition. The condition attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab will always be visible.  
@@ -1188,24 +1222,24 @@ Collections of related tabs can be grouped together in colored, named groups to 
 Tab groups are declared within a *tabGroups* collection element and consist of an id, color, and caption. Tabs are associated with a tab group using the *tabGroupID* attribute.  
 
 ```xml
-<tabGroups>
-  <tabGroup caption="FEATURE LAYER" id="esri_mapping_featureLayerTabGroup">
-    <color A="255" R="238" G="170" B="90" />
-    <borderColor A="0" R="251" G="226" B="195" />
-  </tabGroup>
-</tabGroups>
-
-<tab id="esri_mapping_featureLayerAppearanceTab" 
-     caption="APPEARANCE" 
-     condition="esri_mapping_onlyFeatureLayersSelectedCondition" 
-     tabGroupID="esri_mapping_featureLayerTabGroup" 
-     keytip="JA">
-  <group refID="esri_mapping_layerScaleVisibilityGroup"/>
-  <group refID="esri_mapping_layerEffectsGroup" />
-  <group refID="esri_mapping_layerSymbology" />
-  <group refID="esri_mapping_layerExtrusion" />
-  <group refID="esri_mapping_layer3DGroup" />
-</tab>
+  <tabGroups>
+    <tabGroup caption="FEATURE LAYER" id="esri_mapping_featureLayerTabGroup">
+      <color A="255" R="238" G="170" B="90" />
+      <borderColor A="0" R="251" G="226" B="195" />
+    </tabGroup>
+  </tabGroups>
+  
+  <tab id="esri_mapping_featureLayerAppearanceTab" 
+       caption="APPEARANCE" 
+       condition="esri_mapping_onlyFeatureLayersSelectedCondition" 
+       tabGroupID="esri_mapping_featureLayerTabGroup" 
+       keytip="JA">
+    <group refID="esri_mapping_layerScaleVisibilityGroup"/>
+    <group refID="esri_mapping_layerEffectsGroup" />
+    <group refID="esri_mapping_layerSymbology" />
+    <group refID="esri_mapping_layerExtrusion" />
+    <group refID="esri_mapping_layer3DGroup" />
+  </tab>
 ```
 Tab groups are typically used in situations where the user temporarily enters a mode, such as “editing graphic elements.” Tab groups are not usually used with tabs that are perpetually visible (global tabs). Tabs in a tab group should have the same *condition*. If any tab in a tab group has a relevant condition, the entire tab group is displayed.  
 
@@ -1214,20 +1248,20 @@ Tab groups are typically used in situations where the user temporarily enters a 
 The ribbon group supports an inner collection/grouping of controls into a toolbar. Toolbars are purely declarative, and their definition describes what the toolbar looks like according to how much space is available on the ribbon. Toolbars are designed to draw as one long control; if there are size constraints, the toolbar will stack its groups to save real estate. For example, when there is a lot of room on the ribbon, such as when the user expands the main window, all of the toolbar’s groups appear in one long row. As the application shrinks, the toolbar will move successive groups under one another. Only one toolbar should be declared in a group. The following example shows a toolbar with several combo boxes and buttons:  
 
 ```xml
-<toolbars>
-  <toolbar id="esri_mapping_labelTextSymbolFontToolbar">
-    <group>
-      <comboBox refID="esri_mapping_labelTextSymbolFontFamilyComboBox" />
-      <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox"/>
-      <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton"/>
-      <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" />
-    </group>
-    <group>
-      <comboBox refID="esri_mapping_labelTextSymbolFontStyleComboBox" />
-      <customControl refID="esri_mapping_labelTextSymbolColorPicker"/>
-    </group>
-  </toolbar>
-</toolbars>
+  <toolbars>
+    <toolbar id="esri_mapping_labelTextSymbolFontToolbar">
+      <group>
+        <comboBox refID="esri_mapping_labelTextSymbolFontFamilyComboBox" />
+        <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox"/>
+        <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton"/>
+        <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" />
+      </group>
+      <group>
+        <comboBox refID="esri_mapping_labelTextSymbolFontStyleComboBox" />
+        <customControl refID="esri_mapping_labelTextSymbolColorPicker"/>
+      </group>
+    </toolbar>
+  </toolbars>
 ```
 
 ##Panes
@@ -1239,17 +1273,17 @@ The framework supports multiple panes, allowing users to display and interact wi
 Panes are declared within a panes collection element:  
 
 ```xml
-<panes>
-  <pane id="acme_MapPane" 
-        caption="Map" 
-        className="MapPane" 
-        smallImage="Images\Map16.png" 
-        loadingMessage="Initialize..."
-        defaultTab="acme_MapTab" 
-        defaultTool="acme_ZoomTool">
-    <content className="MapPaneView"/>
-  </pane>
-</panes>
+  <panes>
+    <pane id="acme_MapPane" 
+          caption="Map" 
+          className="MapPane" 
+          smallImage="Images\Map16.png" 
+          loadingMessage="Initialize..."
+          defaultTab="acme_MapTab" 
+          defaultTool="acme_ZoomTool">
+      <content className="MapPaneView"/>
+    </pane>
+  </panes>
 ```
 
 Panes can be associated with a default tab, and/or a default tool, so that if no other relevant tool or tab is already selected, the default will automatically be selected when the pane is activated.   
@@ -1257,25 +1291,25 @@ Panes can be associated with a default tab, and/or a default tool, so that if no
 Panes are composed of three parts: a DAML definition, a controller, and a view. The controller is similar to what you’ve seen with custom controls and must inherit from the framework Pane base class. The view component is the custom appearance of the control, and this class typically derives from a WPF UserControl. The DAML *className* attribute defines the controller, and the content element defines the view. When the pane in instantiated, the controller is set as the data context of the view. This allows for a view/view-model relationship and all the benefits that accompany this pattern.  
 
 ```C#
-class MapPane : ArcGIS.Desktop.Framework.Contracts.Pane
-{
-  protected override Task InitializeAsync()
+  class MapPane : ArcGIS.Desktop.Framework.Contracts.Pane
   {
-    // Initialize instance...
-    return Task.FromResult(0);
+    protected override Task InitializeAsync()
+    {
+      // Initialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override Task UninitializeAsync()
+    {
+      // Uninitialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override void OnActivate(bool isActive)
+    {
+      // Called when activated/deactivated
+    }
   }
-
-  protected override Task UninitializeAsync()
-  {
-    // Uninitialize instance...
-    return Task.FromResult(0);
-  }
-
-  protected override void OnActivate(bool isActive)
-  {
-    // Called when activated/deactivated
-  }
-}
 ```
 
 Panes are managed by the *PaneCollection* class, which is available via *FrameworkApplication.Panes*. Panes are created programmatically using the *PaneCollection.Create* method. This method has an additional overload that allows the caller to pass user defined data; the appropriate constructor will be called on the pane derived class depending on which version of Create is called. After the pane’s constructor is called, the pane’s *InitializeAsync* function is called to give it a chance to initialize asynchronously if necessary. Similarly, when a pane is closed, its *UninitializeAsync* function is called. The *PaneCollection* class also holds the *ActivePane* and has methods for finding and activating existing panes.  
@@ -1295,16 +1329,16 @@ Dock panes are singletons—there is never more than one instance of a particula
 Dock panes are defined in the same fashion as panes. When the framework creates a dock pane, it will also create its content class and set the content’s data context to the dock pane. This automatic binding allows you to use the MVVM pattern when developing panes and dock panes. For example, a well-designed dock pane will have as little logic as possible in its XAML code behind; instead, all of the controls in the XAML should be bound to properties in the dock pane base class. The dock pane and pane bases classes can be regarded as view models.  
 
 ```xml
-<dockPanes>
-  <dockPane id="acme_TOCDockPane" 
-            caption="Contents" 
-            className="TOCDockPaneViewModel" 
-            dock="group"  
-            dockWith="esri_core_ProjectDockPane"
-            condition="acme_Mapping">
-    <content className="TOCDockPaneView"/>
-  </dockPane>
-</dockPanes>
+  <dockPanes>
+    <dockPane id="acme_TOCDockPane" 
+              caption="Contents" 
+              className="TOCDockPaneViewModel" 
+              dock="group"  
+              dockWith="esri_core_ProjectDockPane"
+              condition="acme_Mapping">
+      <content className="TOCDockPaneView"/>
+    </dockPane>
+  </dockPanes>
 ```
 
 Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation. Dock panes are also conditional; they can be made to appear automatically whenever the application reaches a defined state. If a dock pane does not specify a state, it is considered global and will be presented automatically at startup. See the Conditions section for more details.  
@@ -1313,25 +1347,25 @@ Dock panes can be declared so that they are positioned relative to other dock pa
 All dock panes must derive from the *DockPane* base class which in turn inherits from the *PlugIn* base class. Dock panes are managed by the *DockPaneManager* class available via *FrameworkApplication.Dockpanes*. Dock panes are found rather than created since they are logically singletons. Use *FrameworkApplication.DockPanes*.Find to find and create dock panes.
 
 ```xml
-class TOCDockPaneViewModel : ArcGIS.Desktop.Framework.Contracts.DockPane
-{
-  protected override Task InitializeAsync()
+  class TOCDockPaneViewModel : ArcGIS.Desktop.Framework.Contracts.DockPane
   {
-    // Initialize instance...
-    return Task.FromResult(0);
+    protected override Task InitializeAsync()
+    {
+      // Initialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override Task UninitializeAsync()
+    {
+      // Uninitialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override void OnActivate(bool isActive)
+    {
+      // Called when activated/deactivated
+    }
   }
-
-  protected override Task UninitializeAsync()
-  {
-    // Uninitialize instance...
-    return Task.FromResult(0);
-  }
-
-  protected override void OnActivate(bool isActive)
-  {
-    // Called when activated/deactivated
-  }
-}
 ```
 
 ##Property sheets and pages
@@ -1343,17 +1377,17 @@ Property sheets hold a collection of individual unrelated property pages. Each p
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 
 ```xml
-<propertySheets>
-  <insertSheet id="acme_mainSheet"
-                caption="Options">
-    <page id="acme_mainOptions"
-          caption="Settings"
-          className="SettingsPage">
-      <content className="SettingsPageView"/>
-    </page>
-            
-  </insertSheet>      
-</propertySheets>
+  <propertySheets>
+    <insertSheet id="acme_mainSheet"
+                  caption="Options">
+      <page id="acme_mainOptions"
+            caption="Settings"
+            className="SettingsPage">
+        <content className="SettingsPageView"/>
+      </page>
+              
+    </insertSheet>      
+  </propertySheets>
 ```
 
 Property pages only load when they become visible. They are not loaded when the sheet loads—the page has to be visited. When a page does load, its *Page.IsLoading* property is first set to true. Next, its *Page.InitializeAsync* function is executed. When the returned task completes, its *IsLoading* property is reset to false.  
@@ -1379,17 +1413,95 @@ Backstage tabs are also contextual and will appear disabled in they specify a co
 Like panes, dock panes, and property pages, a custom backstage tab has two components: a component class that derives from *BackstageTab* and a view class that derives from *FrameworkElement*, typically a UserControl. Backstage tabs must be defined in DAML.  
 
 ```xml
-<backstage>
-  <insertButton refID="acme_Save"/>
-  <insertTab id="acme_Open"
-              caption="Open"
-              className="AcmeOpenProjectCmd"
-              keytip="OO">
-    <content className="AcmeOpenProjectView"/>
-  </insertTab>
-  <insertButton refID="acme_Exit"/>
-</backstage>
+  <backstage>
+    <insertButton refID="acme_Save"/>
+    <insertTab id="acme_Open"
+                caption="Open"
+                className="AcmeOpenProjectCmd"
+                keytip="OO">
+      <content className="AcmeOpenProjectView"/>
+    </insertTab>
+    <insertButton refID="acme_Exit"/>
+  </backstage>
 ```
+
+##UI controls
+
+####Burger button
+
+ArcGIS Pro has a few UI controls that can be used in your add-ins and configurations.  They are listed below:
+
+The [burger button](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15037.html) is a menu for settings or advanced features. It is typically in the right-hand corner of dockpanes. This control has a dependency on `ArcGIS.Desktop.Shared.WPF.dll` from {ArcGIS Pro Installation folder}\bin folder.
+
+```xml
+xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+            <frameworkControls:Button_Burger>
+                <frameworkControls:Button_Burger.PopupMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Item 1"/>
+                        <MenuItem Header="Item 2"/>
+                    </ContextMenu>
+                </frameworkControls:Button_Burger.PopupMenu>
+     </frameworkControls:Button_Burger>
+```
+
+![burgercontrol](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+
+
+####Circular animation
+
+The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs as when we rotate the ring.
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:CircularAnimationControl Foreground="Maroon" SpeedRatio="0.5" Visibility="Visible"/>
+
+```
+
+![CircularAnimation](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+
+####Message label
+
+[ArcGIS message label control](http://pro.arcgis.com/en/pro-app/sdk/api- reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
+
+```xml
+xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+
+< frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
+Content="Please enter an integer" Width="300" Visibility="Visible" />
+
+```
+
+![MessageLabel](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
+
+
+####Search textbox
+
+The [Search TextBox control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides optional search history menu.
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:SearchTextBox InfoText="Search features" SearchMode="Manual" Search="SearchTextBox_Search" Width="200"/>
+```
+![SearchTextBox-Manual](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
+```
+
+![SearchTextBox-Auto](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+
+
+####Waiting cursor
+
+The [waiting cursor control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
+
+```xml
+```
+
+
+![WaitingCursor](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
 ###Runtime API
 The main object in the framework graph is the FrameworkApplication object, which represents the running application. From FrameworkApplication, you can access the PaneCollection, which holds the currently open Panes and allows you to create new ones. FrameworkApplication also provides a reference to DockPaneManager, which allows you to find and create DockPanes. The PropertySheet class has static methods to show a specified sheet. The Categories class exposes a static method to get components registered in a particular category.  
@@ -1413,25 +1525,25 @@ State and condition are declared using DAML elements as follows:
 A simple condition (consisting of only one state):
 
 ```xml
-<conditions>
-  <insertCondition id="aSimpleCondition">
-    <state id="someState"/>
-  </insertCondition>
-</conditions>
-
-A more complex condition:
-
-<conditions>
-  <insertCondition id="aMoreComplexCondition">
-    <and>
+  <conditions>
+    <insertCondition id="aSimpleCondition">
       <state id="someState"/>
-      <or>
-        <state id="someOtherState"/>
-        <state id="yetAnotherState"/>
-      </or>
-    </and>
-  </insertCondition>
-</conditions>
+    </insertCondition>
+  </conditions>
+  
+  A more complex condition:
+  
+  <conditions>
+    <insertCondition id="aMoreComplexCondition">
+      <and>
+        <state id="someState"/>
+        <or>
+          <state id="someOtherState"/>
+          <state id="yetAnotherState"/>
+        </or>
+      </and>
+    </insertCondition>
+  </conditions>
 ```
 
 The above condition evaluates to (someState AND (someOtherState OR yetAnotherState)).   
@@ -1441,7 +1553,7 @@ Conditions are defined at the root level in the DAML file—outside the scope of
 Conditions are associated with a particular plug-in using the *condition* attribute. The following XML fragment specifies that this tab should appear whenever the active view is a map view:  
 
 ```xml
-<tab id="myTab" caption="New Tab" condition="esri_mapping_MapView"/>
+  <tab id="myTab" caption="New Tab" condition="esri_mapping_MapView"/>
 ```
 
 ###State activation
@@ -1452,24 +1564,24 @@ The following table summarizes the currently defined activation behaviors along 
 
 <table>
 
-<tr>
-<th width ="25%">Plugin Type</th><th width="75%">Framework Provided Activation</th>
-</tr>
-<tr>
-<td>Ribbon Tab</td><td>Tab is shown or hidden based on the associated condition.  When the tab first appears, other objects that appear on the tab may load if they are visible.</td>
-</tr>
-<tr>
-<td>DockPane</td><td>DockPane is shown based on the associated condition.  The DockPane object will not be loaded or created until the condition is initially met.</td>
-</tr>
-<tr>
-<td>Controls (Buttons, Tools, etc.)</td><td>Control plug-ins are enabled and disabled based on their associated condition. The Control Plugin object will not be loaded or created until the condition is initially met, and thereafter, OnUpdate will not be called unless the supplied context is currently satisfied. Note that the loadOnClick attribute is checked after the condition, so loadOnClick controls will still appear disabled if their condition hasn’t yet been satisfied. <br> Buttons and check boxes also have a checkedCondition whereby their checked state is automatically set based on their specified condition.</td>
-</tr>
-<tr>
-<td>BackStage</td><td>BackStage tabs, like Controls, are disabled if they specify a condition that is not satisfied.</td>
-</tr>
-<tr>
-<td>Property Sheet Page</td><td>Pages that specify a condition will not appear in a property sheet if the condition is not met.</td>
-</tr>
+	<tr>
+		<th width ="25%">Plugin Type</th><th width="75%">Framework Provided Activation</th>
+	</tr>
+	<tr>
+		<td>Ribbon Tab</td><td>Tab is shown or hidden based on the associated condition.  When the tab first appears, other objects that appear on the tab may load if they are visible.</td>
+	</tr>
+	<tr>
+		<td>DockPane</td><td>DockPane is shown based on the associated condition.  The DockPane object will not be loaded or created until the condition is initially met.</td>
+	</tr>
+	<tr>
+		<td>Controls (Buttons, Tools, etc.)</td><td>Control plug-ins are enabled and disabled based on their associated condition. The Control Plugin object will not be loaded or created until the condition is initially met, and thereafter, OnUpdate will not be called unless the supplied context is currently satisfied. Note that the loadOnClick attribute is checked after the condition, so loadOnClick controls will still appear disabled if their condition hasn’t yet been satisfied. <br> Buttons and check boxes also have a checkedCondition whereby their checked state is automatically set based on their specified condition.</td>
+	</tr>
+	<tr>
+		<td>BackStage</td><td>BackStage tabs, like Controls, are disabled if they specify a condition that is not satisfied.</td>
+	</tr>
+	<tr>
+		<td>Property Sheet Page</td><td>Pages that specify a condition will not appear in a property sheet if the condition is not met.</td>
+	</tr>
 </table>
 
 ###Implicit and explicit state  
@@ -1479,15 +1591,15 @@ States can be either implicit or explicit. Implicit states are those that are in
 The framework currently defines the following implicit states:  
 
 <table>
-<tr>
-<th width="25%">Implicit State</th><th width="75%"">Details</th>
-</tr>
-<tr>
-<td>Active Pane</td><td>The ID of the active pane is designated as an implicit state and activated when the pane is active.</td>
-</tr>
-<tr>
-<td>Module Loaded</td><td>When a module is loaded, its ID is designated as an implicit state and activated. When unloaded, its ID is deactivated.</td>
-</tr>
+	<tr>
+		<th width="25%">Implicit State</th><th width="75%"">Details</th>
+	</tr>
+	<tr>
+		<td>Active Pane</td><td>The ID of the active pane is designated as an implicit state and activated when the pane is active.</td>
+	</tr>
+	<tr>
+		<td>Module Loaded</td><td>When a module is loaded, its ID is designated as an implicit state and activated. When unloaded, its ID is deactivated.</td>
+	</tr>
 </table>
 
 Explicit states are set manually using developer supplied code. The meanings of these states are usually defined by the developer and used to identify more specific types of context such as custom modes (“I’m editing”) or a custom status (“a raster layer is selected in the TOC”).   
@@ -1495,11 +1607,11 @@ Explicit states are set manually using developer supplied code. The meanings of 
 Explicit state changes are made by calling Activate or Deactivate on the State object:  
 
 ```C#
-// Called when a raster layer is selected.
-State.Activate("esri_core_RasterLayerSelected");  
-
-// Called when editing mode is exited.
-State.Deactivate("esri_core_EditingModeExited");  
+  // Called when a raster layer is selected.
+  State.Activate("esri_core_RasterLayerSelected");  
+  
+  // Called when editing mode is exited.
+  State.Deactivate("esri_core_EditingModeExited");  
 ```
 
 ###Locality of state  
@@ -1507,15 +1619,15 @@ State.Deactivate("esri_core_EditingModeExited");
 State tables are maintained at two levels within the framework: application level state, and pane level state. Each pane may have state that is relevant only to that instance and should not be altered if the user simply switches to another pane—for example, the current selection or current tool. For this reason, each pane instance maintains its own state table accessible via the Pane class:  
 
 ```C#
-// Deactivate a state associated with a particular view.
-Pane.State.Deactivate("esri_mapping_FeatureSelected");  
+  // Deactivate a state associated with a particular view.
+  Pane.State.Deactivate("esri_mapping_FeatureSelected");  
 ```
 
 Application level state contains global state relevant to the application as a whole such as the currently active view, or whether a particular module is currently loaded.  Application level state is accessed via the *Application* class.
 
 ```C#
-// Activate a state associated the application as a whole.
-Application.State.Activate("esri_mapping_DigitizerEnabled");  
+  // Activate a state associated the application as a whole.
+  Application.State.Activate("esri_mapping_DigitizerEnabled");  
 ```
 
 During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state).  
@@ -1531,9 +1643,9 @@ The framework maintains a weak delegate reference to the subscriber’s handler 
 Publishers raise an event by retrieving the event from the **EventAggregator** and calling the **Publish** or **PublishAsync** methods. For example, the following code demonstrates publishing the **LayerSelectionChanged** event:
 
 ```C#
-LayerSelectionEventArgs layerSelectionChangedArgs = new LayerSelectionEventArgs(_layer, _toc.LayerSelection);
-
-FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Publish(layerSelectionChangedArgs);
+  LayerSelectionEventArgs layerSelectionChangedArgs = new LayerSelectionEventArgs(_layer, _toc.LayerSelection);
+  
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Publish(layerSelectionChangedArgs);
 ```
 
 The PublishAsync method returns the caller a Task that does not need to process immediately. This is useful in cases where the event sinks need to make asynchronous calls in reaction to the event, and you as the publisher need to wait until all of the child tasks have completed and responded before continuing.  
@@ -1544,12 +1656,12 @@ The PublishAsync method returns the caller a Task that does not need to process 
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
 
 ```C#
-FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged);
-
-public void OnLayerSelectionChanged(LayerSelectionEventArgs e)
-{
-  …
-}
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged);
+  
+  public void OnLayerSelectionChanged(LayerSelectionEventArgs e)
+  {
+    …
+  }
 ```
 
 ###Subscribing using strong references
@@ -1557,9 +1669,9 @@ public void OnLayerSelectionChanged(LayerSelectionEventArgs e)
 If you're raising multiple events in a short period of time and have noticed performance concerns with them, you may need to subscribe with strong delegate references and manually unsubscribe from the event when disposing the subscriber.  
 
 ```C#
-bool keepSubscriberReferenceAlive = true;
-
-FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
+  bool keepSubscriberReferenceAlive = true;
+  
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
 ```
 
 ##Component categories
@@ -1567,18 +1679,18 @@ FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Sub
 The framework supports a mechanism for registering components in a specific category. This mechanism relies on DAML declarations instead of registry settings. First a category is declared that is purely declarative—it has no active portion (code behind). The following DAML fragment shows an example category declaration:  
 
 ```xml
-<categories>
-  <insertCategory id="ProjectContainers"/>
-</categories>
-
-Next, anyone who wants to register a type in a category does so as shown below. A component can optionally have a content subelement where it can define any DAML you want. In the following example, just a few attributes have been added, but this can be any DAML desired:
-<categories>
-  <updateCategory refID="ProjectContainers">
-    <insertComponent id="MapContainer" className="MapContainer">
-      <content type="Map" displayName="Maps"/>
-    </insertComponent>
-  </updateCategory>
-</categories>
+  <categories>
+    <insertCategory id="ProjectContainers"/>
+  </categories>
+  
+  Next, anyone who wants to register a type in a category does so as shown below. A component can optionally have a content subelement where it can define any DAML you want. In the following example, just a few attributes have been added, but this can be any DAML desired:
+  <categories>
+    <updateCategory refID="ProjectContainers">
+      <insertComponent id="MapContainer" className="MapContainer">
+        <content type="Map" displayName="Maps"/>
+      </insertComponent>
+    </updateCategory>
+  </categories>
 ```
 
 You can also associate the category to any DAML commands by using ```categoryRefID``` and using the *content* subelement to define any custom data.   
@@ -1593,23 +1705,23 @@ You can also associate the category to any DAML commands by using ```categoryRef
 At run time, you can use the *GetComponentElements* function to retrieve all the components registered in a particular category. When a component is returned, you can call *GetContent* to get a *Systm.DAML.Linq.XElement* for the content node or *ReadAttribute* to simply read a string attribute. Call *CreateComponent* to instantiate a new instance of the component. Note *CreateComponent* throws exceptions when the category is associated to an existing DAML command.  
 
 ```C#
-Collection<ArcGIS.Desktop.Framework.ComponentElement> components;
-components = Categories.GetComponentElements("ProjectContainers");
-
-// Check the components
-foreach (ComponentElement component in components)
-{
-  string value = component.ReadAttribute("type");
-  if (value != key)
-    continue;
-
-  // ProjectItemContainers have a two stage creation mechanism
-  ProjectItemContainer container = null;
-  try
+  Collection<ArcGIS.Desktop.Framework.ComponentElement> components;
+  components = Categories.GetComponentElements("ProjectContainers");
+  
+  // Check the components
+  foreach (ComponentElement component in components)
   {
-    container = component.CreateComponent() as ProjectItemContainer;
-    if (container == null)
-      return null;
+    string value = component.ReadAttribute("type");
+    if (value != key)
+      continue;
+  
+    // ProjectItemContainers have a two stage creation mechanism
+    ProjectItemContainer container = null;
+    try
+    {
+      container = component.CreateComponent() as ProjectItemContainer;
+      if (container == null)
+        return null;
 ```
 ##Undo/Redo framework
 
@@ -1632,7 +1744,7 @@ The ArcGIS Pro framework help supports drag and drop operations for Panes and *D
 Panes automatically have their *OnDragOver()* called. If the pane wants to allow the drop, it should set the drop effects accordingly. The implementation of *OnDrop* can mark the drop operation as handled, or it can let the operation pass down to other drop handlers—if there are any—by setting Handle = False. For example:  
 
 ```C#
-public override void OnDragOver(DropInfo dropInfo)
+  public override void OnDragOver(DropInfo dropInfo)
     {
       if (dropInfo.Data is LayerViewModel && dropInfo.TargetItem is MapViewModel)
       {
@@ -1644,7 +1756,7 @@ public override void OnDragOver(DropInfo dropInfo)
       }
     }
 
-public override void OnDrop(DropData dropInfo)
+  public override void OnDrop(DropData dropInfo)
     {
       foreach (var item in dropInfo.Items)
       {
@@ -1663,22 +1775,23 @@ Dock panes also have the option of allowing the drop target to either be the ent
 * To drop to the DockPane, set the DAML attribute *isDropTarget* to true.
 
 ```xml
-<dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" dock="left" initiallyVisible="true" isDropTarget="true"> 
+  <dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" 
+            dock="left" initiallyVisible="true" isDropTarget="true"> 
 ```
 The DockPane just needs to override *OnDragOver* and *OnDrop* as described above.  
 
 * To drop to a specific child control, set the DAML attribute *isDropTarget* to false. Here the default is false, meaning the DockPane should specify a UI element in XAML as the drop target. In the following example, only the ListBox handles the drop:  
 
 ```xml    
-<UserControl x:Class="ArcGIS.Desktop.Mapping.TOC.TOCDockPane"
-xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;assembly=ArcGIS.Desktop.Framework" >
-……….
-   <Style x:Key="bookmarkListBoxStyle" TargetType="{x:Type ListBox}">
-      <Setter Property="dragDrop:DragDrop.IsDragSource" Value="True" />
-      <Setter Property="dragDrop:DragDrop.IsDropTarget" Value="True" />
-      <Setter Property="dragDrop:DragDrop.DropHandler" Value="{Binding}" />
-      <Setter Property="dragDrop:DragDrop.DragHandler" Value="{Binding}" />
-    </Style>
+  <UserControl x:Class="ArcGIS.Desktop.Mapping.TOC.TOCDockPane"
+  xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;assembly=ArcGIS.Desktop.Framework" >
+  ……….
+     <Style x:Key="bookmarkListBoxStyle" TargetType="{x:Type ListBox}">
+        <Setter Property="dragDrop:DragDrop.IsDragSource" Value="True" />
+        <Setter Property="dragDrop:DragDrop.IsDropTarget" Value="True" />
+        <Setter Property="dragDrop:DragDrop.DropHandler" Value="{Binding}" />
+        <Setter Property="dragDrop:DragDrop.DragHandler" Value="{Binding}" />
+      </Style>
 ```
 
 Since the drop handler binds directly to the DockPane, the DockPane can still override *OnDragOver* and *OnDrop* to process these events.
@@ -1686,26 +1799,27 @@ Since the drop handler binds directly to the DockPane, the DockPane can still ov
 To set the drop handler to an object other than DockPane, modify the binding.
 
 ```C#
-<TreeView x:Name="TOC" Grid.Row="0" ItemsSource="{Binding Maps}" 
-              uiFramework:DragDrop.IsDropTarget="True"
-              uiFramework:DragDrop.DropHandler="{Binding TOCMapViewModel.TOCDropHandler}" 
-              uiFramework:DragDrop.DragHandler="{Binding TOCMapViewModel.TOCDropHandler}">
-</TreeView>
+  <TreeView x:Name="TOC" Grid.Row="0" ItemsSource="{Binding Maps}" 
+                uiFramework:DragDrop.IsDropTarget="True"
+                uiFramework:DragDrop.DropHandler="{Binding TOCMapViewModel.TOCDropHandler}" 
+                uiFramework:DragDrop.DragHandler="{Binding TOCMapViewModel.TOCDropHandler}">
+  </TreeView>
 ```
 
 In the example above, TOCDropHandler should return an instance of DropHandlerBase, which implements *OnDragOver* and *OnDrop*.
 
 ```C#
-internal class TOCMapViewDropHandler : DropHandlerBase,  IDragSource
+  internal class TOCMapViewDropHandler : DropHandlerBase,  IDragSource
   {….}
-_tocDropHandler = new TOCMapViewDropHandler(this);
-public TOCMapViewDropHandler TOCDropHandler
+  
+  _tocDropHandler = new TOCMapViewDropHandler(this);
+  public TOCMapViewDropHandler TOCDropHandler
+  {
+    get
     {
-      get
-      {
-        return _tocDropHandler; // Instance of DropHandlerBase
-      }
+      return _tocDropHandler; // Instance of DropHandlerBase
     }
+  }
 ```
 
 ####Dropping in a WPF window 
@@ -1715,16 +1829,18 @@ The framework also helps support drag and drop operations in WPF windows. The st
 1) Add drop handler in XAML:
 
 ```xml
-<UserControl x:Class="UIFramework.WPFWindowVM"
-              xmlns:uiFramework="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;assembly=ArcGIS.Desktop.Framework"
-             uiFramework:DragDrop.IsDropTarget="True" uiFramework:DragDrop.DropHandler="{Binding DropHandler}"
-             d:DesignHeight="300" d:DesignWidth="350">
+  <UserControl x:Class="UIFramework.WPFWindowVM"
+               xmlns:uiFramework="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;
+				assembly=ArcGIS.Desktop.Framework"
+               uiFramework:DragDrop.IsDropTarget="True"
+			   uiFramework:DragDrop.DropHandler="{Binding DropHandler}"
+               d:DesignHeight="300" d:DesignWidth="350">
 ```
 
 2) Create a custom drop handler class:  
 
 ```C#
-internal class CustomDropHandler : DropHandlerBase
+  internal class CustomDropHandler : DropHandlerBase
   {
     public override void OnDragOver(DropInfo dropInfo)
     {
@@ -1742,14 +1858,14 @@ internal class CustomDropHandler : DropHandlerBase
 3) In the window’s ViewModel, add the binding property *DropHandler*, which returns an instance of a CustomDropHandler:  
 
 ```C#
-internal class WPFWindowVM : SomeBaseClass
+  internal class WPFWindowVM : SomeBaseClass
   {
-    private CustomDropHandler _drophandler;
-    public object DropHandler
-    {
-      Get{return _drophandler;}
-    }……….}
-}
+      private CustomDropHandler _drophandler;
+      public object DropHandler
+      {
+        Get{return _drophandler;}
+      }……….}
+  }
 ```
 
 ####Custom drop handlers 
@@ -1759,14 +1875,16 @@ You can handle drop operations on an external DockPane (that supports custom han
 ```xml
   <dropHandlers>
     <insertHandler id="h1" className="Panes.Drophandler"
-dataTypes=".aprx|.mxd|UIFramework.TestApp.DockPanes.TOCContents+MapViewModel"/>
+		dataTypes=".aprx|.mxd|UIFramework.TestApp.DockPanes.TOCContents+MapViewModel"/>
     <insertHandler id="h2" className="Panes.Drophandler2" dataTypes="*"/>
   </dropHandlers>
 ```
+
 ###Drag support
 
-```C#
 Implement the IDragSource interface on your drag source to customize the drag behavior:
+
+```C#
    public void StartDrag(DragInfo dragInfo)
    {
       // Block certain type, or change DragDropEffects
@@ -1777,13 +1895,13 @@ Implement the IDragSource interface on your drag source to customize the drag be
         dragInfo.Effects = DragDropEffects.All;
         dragInfo.Data = layer;
       }
-    }
+   }
 ```
 
 You can optionally change the drag adorner, which is a transparent image that shows a preview of the data being dragged, by setting the attached property *DragAdornerTemplate*.
 
 ```xml
-uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
+  uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
 #Configurable Extensions
@@ -1826,7 +1944,7 @@ A convenient place to execute enabling or licensing logic would be in the constr
 
 The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
 
-For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
+For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
 
 #Working with multithreading in ArcGIS Pro 
 
@@ -1873,13 +1991,13 @@ Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programmin
 In the following example, the PrintReportAsync method is invoked and immediately returns a Task object to the caller. Meanwhile, the printing function continues to run in the background on another thread.  
 
 ```C#
-    private void Button_Click(object sender, RoutedEventArgs e)
-    {
-      Task t = PrintReportAsync("HP1");
-      // Wait until the task is done.
-      t.Wait();
-      MessageBox.Show("Printed report is ready!");
-    }
+  private void Button_Click(object sender, RoutedEventArgs e)
+  {
+    Task t = PrintReportAsync("HP1");
+    // Wait until the task is done.
+    t.Wait();
+    MessageBox.Show("Printed report is ready!");
+  }
 ```
 
 The author of the example wants to show a message when the printing is complete and uses the Wait method on the returned Task object to suspend the calling thread until the task is done. This approach has two major problems: First, since the calling thread cannot do anything else while it is waiting, it’s actually less efficient than simply calling a synchronous version of the print function. Second, since the calling thread is a GUI thread in this case, the user interface will freeze. A suspended thread obviously cannot process user input, render graphical elements, or do anything at all for that matter. For these reasons, you should never use the Wait method on a GUI thread.  
@@ -1889,14 +2007,14 @@ Luckily, .NET introduced the language features **_async_** and **_await_**. The 
 Note that the author now accomplishes the original goal with very little change, but doesn’t hang the user interface.   
 
 ```C#
-    private async void Button_Click(object sender, RoutedEventArgs e)
-    {
-      Task t = PrintReportAsync("HP1");
-      // Wait (without blocking) until the task is done.
-      await t;
-      // Return here when task is done.
-      MessageBox.Show("Printed report is ready!");
-    }
+  private async void Button_Click(object sender, RoutedEventArgs e)
+  {
+    Task t = PrintReportAsync("HP1");
+    // Wait (without blocking) until the task is done.
+    await t;
+    // Return here when task is done.
+    MessageBox.Show("Printed report is ready!");
+  }
 ```
 
 ##Using Run
@@ -1904,54 +2022,54 @@ Note that the author now accomplishes the original goal with very little change,
 When an asynchronous function is unavailable, you can easily write your own wrapper functions that internally execute one or more synchronous methods. The following sample uses the static Run method to queue the execution of the function WorkFunc to a random thread in the Task thread pool. Note that the click method immediately returns to the caller, while the WorkFunc continues to execute on the worker thread.  
 
 ```C#
-    private void Button_Click(object sender, RoutedEventArgs e)
-    {
-      Task t = Task.Run((Action)WorkFunc);
-    }
-    private void WorkFunc()
-    {
-      // Do Work
-    }
+  private void Button_Click(object sender, RoutedEventArgs e)
+  {
+    Task t = Task.Run((Action)WorkFunc);
+  }
+  private void WorkFunc()
+  {
+    // Do Work
+  }
 ```
 
 Instead of using a separate function, an *anonymous* function—called a lambda—can be employed. Using lambdas keeps the worker code within the same function and lets you use arguments and local variables within the lambda as if they were part of the containing function.   
 
 ```C#
-    private void Button_Click(object sender, RoutedEventArgs e)
+  private void Button_Click(object sender, RoutedEventArgs e)
+  {
+    int steps = GetSteps();
+    Task t = Task.Run(() =>
     {
-      int steps = GetSteps();
-      Task t = Task.Run(() =>
-      {
-        // I can use the variable “steps” here even though I'm in a
-        // different function running on a different thread!
-        // Do work
-      });
-    }
+      // I can use the variable “steps” here even though I'm in a
+      // different function running on a different thread!
+      // Do work
+    });
+  }
 ```
 Tasks can also be parameterized to return a particular type, as the result of whatever the lambda computes.  
 
 ```C#
-      Task<double> t = Task.Run<double>(()=>
-      {
-        double result;        
-        // Compute floating point result here...
-        return result;
-      });
+  Task<double> t = Task.Run<double>(()=>
+  {
+    double result;        
+    // Compute floating point result here...
+    return result;
+  });
 ```
 The **await** operator can also be used in-line to obtain the result of the asynchronous function, and without having to extract it from the returned Task.  
 
 ```C#
-    private async void Button_Click(object sender, RoutedEventArgs e)
+  private async void Button_Click(object sender, RoutedEventArgs e)
+  {
+    double computedValue = await Task.Run<double>(()=>
     {
-      double computedValue = await Task.Run<double>(()=>
-      {
-        double result = 42.0;        
-        // Compute floating point result here...
-        return result;
-      });
-      // Execution automatically resumes here when the Task above completes!
-      MessageBox.Show(String.Format("Result was {0}",  computedValue.ToString()));
-    }
+      double result = 42.0;        
+      // Compute floating point result here...
+      return result;
+    });
+    // Execution automatically resumes here when the Task above completes!
+    MessageBox.Show(String.Format("Result was {0}",  computedValue.ToString()));
+  }
 ```
 There is a small overhead associated with **await**, so it’s always more efficient to call multiple synchronous methods within your own lambda than to call many asynchronous functions using await. This is particularly true when coding loops, where the cost of using await through hundreds or thousands of iterations will become substantial.  
 
@@ -1960,10 +2078,10 @@ There is a small overhead associated with **await**, so it’s always more effic
 While Tasks are a regular fixture within any add-in code, Tasks need to be *dispatched* in ArcGIS Pro differently from traditional TAP. The framework provides a custom Task scheduler that should be used when dispatching Tasks that make calls to synchronous methods within ArcGIS Pro SDK. Rather than calling Task.Run however, add-in developers should call QueuedTask.Run instead.  
 
 ```C#
-      Task t = QueuedTask.Run(()=>
-      {
-        // Call synchronous SDK methods here
-      });
+  Task t = QueuedTask.Run(()=>
+  {
+    // Call synchronous SDK methods here
+  });
 ```
 The QueuedTask class is used instead of the Task class for the following reasons: 
 
@@ -2039,23 +2157,23 @@ CancelableProgressors require an additional argument that specifies what the can
 The specialized CancelableProgressor exposes a CancellationToken property that can be used to communicate cancellation. Within the method’s implementation, code running in loops should check the IsCancellationRequested property and exit the method by throwing an OperationCanceledException (which acknowledges the request for cancellation) as demonstrated below:    
 
 ```C#
-public Task<long> CalcFactorialAsync(int x, CancelableProgressor progressor)
-{
-  return QueuedTask.Run<long>(() =>
+  public Task<long> CalcFactorialAsync(int x, CancelableProgressor progressor)
   {
-    long result = 1;
-
-    for (int i = 1; i < x; ++i)
+    return QueuedTask.Run<long>(() =>
     {
-      if (progressor.CancellationToken.IsCancellationRequested)
-        throw new OperationCanceledException();
-
-      result *= i;
-    }
-
-    return result;
-  });
-}
+      long result = 1;
+  
+      for (int i = 1; i < x; ++i)
+      {
+        if (progressor.CancellationToken.IsCancellationRequested)
+          throw new OperationCanceledException();
+  
+        result *= i;
+      }
+  
+      return result;
+    });
+  }
 ```
 
 ##Using the integrated progress dialog within asynchronous methods  
@@ -2063,22 +2181,22 @@ public Task<long> CalcFactorialAsync(int x, CancelableProgressor progressor)
 If the Progressor has been configured to show progress, the running task can update what information is displayed on the progress dialog box using the progressor (both Progressor and CancelableProgressor support progress dialogs):  
 
 ```C#
-public Task<long> CalcFactorialAsync(int x, Progressor progressor)
-{
-  return QueuedTask.Run<long>(() =>
+  public Task<long> CalcFactorialAsync(int x, Progressor progressor)
   {
-    long result = 1;
-
-    for (int i = 1; i < x; ++i)
+    return QueuedTask.Run<long>(() =>
     {
-      progressor.Message = string.Format("Working on step:{0}", i);
-
-      result *= i;
-    }
-
-    return result;
-  }, progressor);
-}
+      long result = 1;
+  
+      for (int i = 1; i < x; ++i)
+      {
+        progressor.Message = string.Format("Working on step:{0}", i);
+  
+        result *= i;
+      }
+  
+      return result;
+    }, progressor);
+  }
 ```
  
 ##Common complications
@@ -2088,27 +2206,28 @@ public Task<long> CalcFactorialAsync(int x, Progressor progressor)
 Consider the following example authored by an add-in developer. This call is invoked from the GUI thread, and the intent here is to delete the specified layer from the active view’s map.  
 
 ```C#
-private Task DeleteSelectedLayerAsync(Layer layer)
-{
-  return QueuedTask.Run(() =>
+  private Task DeleteSelectedLayerAsync(Layer layer)
   {
-      MapView.Active.Map.RemoveLayer(layer);
-  });
-}
+    return QueuedTask.Run(() =>
+    {
+        MapView.Active.Map.RemoveLayer(layer);
+    });
+  }
 ```
 
 Though straightforward in appearance, this function will occasionally result in an exception when put into use within the application. The mistake here was to assume that the state of the system remains static across threads. Previously queued operations may be running, and these need to complete before another operation can start executing. During that time, the state of the application may change due to user interaction or the result of operations still running. In this case, the active view may have become a table before the lambda actually started executing, in which case, the map will be null resulting in an exception. The safe approach is to avoid “chaining” calls on member variables or variables passed between threads; use local variables as a snapshot of the application state when the method was called since they won’t change out from under you.  
 
 ```C#
-private Task DeleteSelectedLayerAsync(Layer layer)
-{
-  // Take a “snapshot” of the map on the active view.
-  Map m = MapView.Active.Map;
-  return QueuedTask.Run(() =>
+  private Task DeleteSelectedLayerAsync(Layer layer)
   {
-      m.RemoveLayer(layer);
-  });
-}
+    // Take a “snapshot” of the map on the active view.
+    Map m = MapView.Active.Map;
+    return QueuedTask.Run(() =>
+    {
+        m.RemoveLayer(layer);
+    });
+  }
+```
 
 Programmers in a multithreaded environment should also code defensively. Consider a task that alters how a particular layer is symbolized. If such a task ends up queued *behind* another task that happens to remove this same layer from the map, the second operation is logically invalidated by the first. To handle this properly, the second task should be coded to display a warning, or abort the operation silently when it learns that the layer was deleted.  
 
@@ -2120,7 +2239,7 @@ By default, WPF data bound collections must be modified on the thread where the 
 To get around this limitation, WPF provides a static BindingOperations class that lets you establish an association between a lock and a collection (e.g., ObservableCollection\<T>). This association allows bound collections to be updated from threads outside the main GUI thread, in a coordinated manner without generating the usual exception.  
 
 ```C#
-BindingOperations.EnableCollectionSynchronization(Items, _lockObj); 
+  BindingOperations.EnableCollectionSynchronization(Items, _lockObj); 
 ```
 
 In the example above, the _lockObj member variable—of type Object—is typically instantiated when the containing class is created and will serve as the coordinating lock. Once EnableCollectionSynchronization is called, WPF will enter the specified lock whenever reading from or writing to the bound collection. As the owner of the collection, you are likewise obligated to enter the lock when reading from or writing to the collection.    
@@ -2128,31 +2247,31 @@ In the example above, the _lockObj member variable—of type Object—is typical
 ReadOnlyObservableCollection wrappers are commonly used to enforce read-only semantics on observable collection properties. To properly set up the multithreaded synchronization, you’ll need to call EnableCollectionSynchronization on the wrapper instead of the collection itself, since it’s the wrapper that WPF will actually be binding to.   
 
 ```C#
-internal class HelloWorld
-{
-  private ObservableCollection<string> _items = new ObservableCollection<string>();
-  private ReadOnlyObservableCollection<string> _itemsRO;
-  private Object _lockObj = new Object();
-  internal HelloWorld()
+  internal class HelloWorld
   {
-    _itemsRO = new ReadOnlyObservableCollection<string>(_items);
-    BindingOperations.EnableCollectionSynchronization(_itemsRO, _lockObj);
-  }
-// The public property used for binding 
-public ReadOnlyObservableCollection<string> Items { get { return _itemsRO; } }
-Within the worker function below, the lock is entered before altering the collection:
-
-public void FillCollectionAsync()
-{
-  QueuedTask.Run(() =>
-  {
-    // Reads and Writes should be made from within the lock
-    lock (_lockObj)
+    private ObservableCollection<string> _items = new ObservableCollection<string>();
+    private ReadOnlyObservableCollection<string> _itemsRO;
+    private Object _lockObj = new Object();
+    internal HelloWorld()
     {
-       _items.Add( GetData() );
+      _itemsRO = new ReadOnlyObservableCollection<string>(_items);
+      BindingOperations.EnableCollectionSynchronization(_itemsRO, _lockObj);
     }
-  });
-}
+  // The public property used for binding 
+  public ReadOnlyObservableCollection<string> Items { get { return _itemsRO; } }
+  Within the worker function below, the lock is entered before altering the collection:
+  
+  public void FillCollectionAsync()
+  {
+    QueuedTask.Run(() =>
+    {
+      // Reads and Writes should be made from within the lock
+      lock (_lockObj)
+      {
+         _items.Add( GetData() );
+      }
+    });
+  }
 ```
 
 **“Live” objects as properties**
@@ -2166,20 +2285,19 @@ There are occasionally instances where, while your code is running along on a wo
 This can be done synchronously.
 
 ```C#
-
-      FrameworkApplication.Current.Dispatcher.Invoke(()=>
-      {
-        // Do something on the GUI thread
-        System.Windows.MessageBox.Show("Ready!");
-      });
+  FrameworkApplication.Current.Dispatcher.Invoke(()=>
+  {
+    // Do something on the GUI thread
+    System.Windows.MessageBox.Show("Ready!");
+  });
 ```
 Or asynchronously:
 ```
-      FrameworkApplication.Current.Dispatcher.BeginInvoke(()=>
-      {
-        // Do something on the GUI thread
-        System.Windows.MessageBox.Show("Ready!");
-      });
+  FrameworkApplication.Current.Dispatcher.BeginInvoke(()=>
+  {
+    // Do something on the GUI thread
+    System.Windows.MessageBox.Show("Ready!");
+  });
 ```
 
 Developers should try to collect needed information from the user on the GUI thread before executing work so that you don’t have to use this trick. Blocking calls made between threads risk deadlocks and hold up operations running on the worker thread.   
@@ -2191,14 +2309,14 @@ Like synchronous functions, asynchronous functions can throw exceptions. This in
 However, .NET allows you to use async/await with try/catch so that if an exception is thrown by the code executing within the task, you’ll be able to catch back where the asynchronous function was called. Note that the asynchronous function must return Task or Task\<T> for asynchronous exceptions to be properly conveyed (not void).   
 
 ```C#
-      try
-      {
-        var result = await PrintMapAsync();
-      }
-      catch (Exception e)
-      {
-        // handle exception.
-      }
+  try
+  {
+    var result = await PrintMapAsync();
+  }
+  catch (Exception e)
+  {
+    // handle exception.
+  }
 ```
 
 If an exception is thrown from the worker and you didn’t provide a try/catch around where you awaited the call, the .NET runtime will plug the exception—as an inner exception—into a UnobservedException.
@@ -2211,7 +2329,7 @@ WPF defines a pattern where certain kinds of objects can be “frozen.”  Once 
 Consider a common case where databinding is used in conjunction with images that have been generated on a worker thread.  The example class VM below, is exposes a property called **Img**:
 
 ```c#
-public class VM : INotifyPropertyChanged
+  public class VM : INotifyPropertyChanged
   {
     public BitmapImage Img { get { return _image; } }
     ...
@@ -2222,31 +2340,31 @@ public class VM : INotifyPropertyChanged
 This property returns an instance of BitmapImage (a Freezable object) which is then databound to a button in XAML:
 
 ```xml
-<Button>
-<Image Source="{Binding Img}"></Image>
-</Button>
+  <Button>
+    <Image Source="{Binding Img}"></Image>
+  </Button>
 ```
 
 The underlying bitmap is periodically updated on the worker thread as follows; note that the bitmap will be created on the worker thread:
 
 ```c#
-public Task Refresh()
+  public Task Refresh()
+  {
+    return QueuedTask.Run(()=>
     {
-      return QueuedTask.Run(()=>
-      {
-        var uri = GenerateThumbnail();
-        Img = new BitmapImage(uri);
-      });
-    }
+      var uri = GenerateThumbnail();
+      Img = new BitmapImage(uri);
+    });
+  }
 
 ```
 
 In the process of rendering the user interface, WPF will attempt to access the bitmap property from the GUI thread… but this will result in an exception because the Bitmap is still unfrozen and thus anchored to its parent worker thread.  This issue can be resolved by simply Freezing the Bitmap after updating it.
 
 ```c#
-var uri = GenerateThumbnail();
-Img = new BitmapImage(uri);
-Img.Freeze();
+  var uri = GenerateThumbnail();
+  Img = new BitmapImage(uri);
+  Img.Freeze();
 ```
 
 Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.

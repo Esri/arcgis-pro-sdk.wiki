@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -46,6 +46,16 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>General<br><i>esri_catalog_networkDatasetGeneralPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Travel Modes<br><i>esri_catalog_networkDatasetTravelModesPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Diagram Properties<br><i>esri_catalog_networkDiagramPropertiesPropertyPage</i> 
                     
                     <i></i></td > 
@@ -72,6 +82,26 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Source<br><i>esri_catalog_tableSourcePropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Errors<br><i>esri_catalog_topologyErrorsPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Feature Class<br><i>esri_catalog_topologyFeatureClassesPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>General<br><i>esri_catalog_topologyGeneralPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Rules<br><i>esri_catalog_topologyRulesPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -118,6 +148,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>General<br><i>esri_editing_generalTemplatePropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Grid<br><i>esri_editing_GridPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -221,12 +256,17 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Coordinate System<br><i>esri_mapping_coordinateSystemPropertyPage</i> 
+<td>Coordinate Systems<br><i>esri_mapping_coordinateSystemPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
 <tr>
 <td>Extent<br><i>esri_mapping_customFullExtentMapPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Metadata<br><i>esri_mapping_descriptionPropertyPage</i> 
                     
                     <i></i></td > 
 </tr>
@@ -436,6 +476,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>General<br><i>esri_mapping_generalLayerPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>General<br><i>esri_mapping_generalMapPropertyPage</i> 
                     
                     <i></i></td > 
@@ -479,6 +524,11 @@ Visual Studio: 2013, 2015
 <td>Labels<br><i>esri_mapping_labelGeneralPropertyPage</i> 
                     
                     <i></i></td > 
+</tr>
+<tr>
+<td>Cache<br><i>esri_mapping_layerCachePropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td > 
 </tr>
 <tr>
 <td>Cache<br><i>esri_mapping_layerCachePropertyPage</i> 
@@ -578,6 +628,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Elevation<br><i>esri_mapping_layerElevationPropertyPage</i> 
                     
+                    <br>Condition: <i>esri_mapping_showLayerElevationCondition</i></td > 
+</tr>
+<tr>
+<td>Elevation<br><i>esri_mapping_layerElevationPropertyPage</i> 
+                    
                     <br>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td > 
 </tr>
 <tr>
@@ -593,7 +648,7 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Indexes<br><i>esri_mapping_layerIndexesPropertyPage</i> 
                     
-                    <br>Condition: <i>esri_mapping_isNonFeatureServiceFeatureLayerSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_isSelectedFeatureLayerValidForIndexesCondition</i></td > 
 </tr>
 <tr>
 <td>Display<br><i>esri_mapping_layerISDisplayPage</i> 
@@ -609,11 +664,6 @@ Visual Studio: 2013, 2015
 <td>Mosaic<br><i>esri_mapping_layerMosaicRulePage</i> 
                     
                     <br>Condition: <i>esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition</i></td > 
-</tr>
-<tr>
-<td>Travel Mode<br><i>esri_mapping_layerNDSTravelModePropertyPage</i> 
-                    
-                    <i></i></td > 
 </tr>
 <tr>
 <td>Diagram Properties<br><i>esri_mapping_layerNetworkDiagramPropertiesPage</i> 
@@ -669,6 +719,11 @@ Visual Studio: 2013, 2015
 <td>Selection<br><i>esri_mapping_layerSelectionPropertyPage</i> 
                     
                     <br>Condition: <i>esri_mapping_imageServiceLayerWithTableSelectedCondition</i></td > 
+</tr>
+<tr>
+<td>Source<br><i>esri_mapping_layerSourcePropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_mapping_dataLayerSelectedCondition</i></td > 
 </tr>
 <tr>
 <td>Source<br><i>esri_mapping_layerSourcePropertyPage</i> 
@@ -816,6 +871,21 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Travel Mode<br><i>esri_mapping_naLayerTravelModePropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Travel Modes<br><i>esri_mapping_ndsLayerTravelModesPropertyPage</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Query Parameters<br><i>esri_mapping_queryParametersPropertyPage</i> 
+                    
+                    <br>Condition: <i>esri_mapping_queryDataSourceSelectedCondition</i></td > 
+</tr>
+<tr>
 <td>Relates<br><i>esri_mapping_relatesPropertyPage</i> 
                     
                     <i></i></td > 
@@ -853,7 +923,7 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Indexes<br><i>esri_mapping_StandaloneTableIndexesPropertyPage</i> 
                     
-                    <br>Condition: <i>esri_mapping_isNonFeatureServiceTableSelectedCondition</i></td > 
+                    <br>Condition: <i>esri_mapping_isSelectedTableValidForIndexesCondition</i></td > 
 </tr>
 <tr>
 <td>Joins<br><i>esri_mapping_standaloneTableJoinsPropertyPage</i> 

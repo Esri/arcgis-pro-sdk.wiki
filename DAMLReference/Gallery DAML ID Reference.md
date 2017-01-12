@@ -3,13 +3,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
 <ul>
 <li><a href="#catalog">Catalog</a></li>
+<li><a href="#datareviewer">DataReviewer</a></li>
 <li><a href="#editing">Editing</a></li>
 <li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
@@ -27,6 +28,16 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
 </tr>
 </table>
+<h4><a id="datareviewer">DataReviewer</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<tr>
+<td><span title="esri_dataReviewer_newRulesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerBatchChecksAdd32.png"></span></td>
+<td>New Rule<br><i>esri_dataReviewer_newRulesGallery</i> 
+                    
+                    <i></i></td > 
+</tr>
+</table>
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
@@ -41,8 +52,14 @@ Visual Studio: 2013, 2015
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
+<td><span title="esri_cadToolsGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
+<td>Cad Tool Gallery<br><i>esri_cadToolsGallery</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td><span title="esri_geoprocessingGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
-<td>Geoprocessing Tool Gallery<br><i>esri_geoprocessingGallery</i> 
+<td>Analysis Gallery<br><i>esri_geoprocessingGallery</i> 
                     
                     <br>Condition: <i>esri_mapping_openProjectCondition</i></td > 
 </tr>
@@ -108,6 +125,12 @@ Visual Studio: 2013, 2015
 <td><span title="esri_layouts_newMapFrameGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNew32.png"></span></td>
 <td>Map Frame<br><i>esri_layouts_newMapFrameGallery</i> 
                     <br>Create a new map frame in the layout by choosing a map.
+                    <i></i></td > 
+</tr>
+<tr>
+<td><span title="esri_layouts_newMapGridStyleGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GridsAndGraticulesCreate32.png"></span></td>
+<td>Grid<br><i>esri_layouts_newMapGridStyleGallery</i> 
+                    <br>Add a grid to the map frame.
                     <i></i></td > 
 </tr>
 <tr>
@@ -203,6 +226,12 @@ Visual Studio: 2013, 2015
 <td>Add Data<br><i>esri_mapping_addDataGallery</i> 
                     <br>Open add data gallery
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_animationOverlayGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/OverlayMain32.png"></span></td>
+<td>Add Overlay<br><i>esri_mapping_animationOverlayGallery</i> 
+                    
+                    <i></i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_basemapGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>

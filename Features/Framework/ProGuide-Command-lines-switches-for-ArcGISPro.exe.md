@@ -3,16 +3,17 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
 This ProGuide explains the command line switches that can be used with ArcGISPro.exe. The command line switches can be used in any order or combination with the exception of project filename. If a project file name is specified, it must be last:
 
 ```c#
-C:\Program Files\ArcGIS\Pro\bin>ArcGISPro.exe [/dumpcombineddaml] [/enablediagnostics] [project filename]
+ArcGISPro.exe [/config:config_name] [/dumpcombineddaml] [/enablediagnostics] [project filename]
 
+/config:config_name   Runs the named Managed Configuration on Pro startup (must be **first** argument)
 /dumpcombineddaml     Consolidates the DAML from all extensions and add-ins into one representation of the UI   
 /enablediagnostics    Launches ArcGIS Pro in diagnostic mode, which can be used from both managed and native code
 project filename      Fullpath to an .aprx file to be opened by default
@@ -21,6 +22,7 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 #####In this topic
 
+* [Run the named Managed Configuration](#run-the-named-managed-configuration)
 * [Enable dynamic mode event logging](#enable-dynamic-mode-event-logging)
 * [View the DAML elements loaded at start-up](#view-the-daml-elements-loaded-at-startup)
 * [Open a project at start-up](#open-a-project-at-startup)
@@ -28,12 +30,24 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ***
 
+###Run the named Managed Configuration
+
+ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration'. Managed configurations are installed to well known folders (same as add-ins) or to the default _ArcGIS\ArcGISPro\Configurations_ subfolder in the machine's `CommonDocuments` folder (usually the physical location `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`). Only one configuration at a time can be loaded by Pro and which configuration to load is specified using the `/config:config_name` command line argument. 
+
+The `/config:` switch must be the **first** argument on the command line or it will be ignored. The name of the configuration archive without the .proConfigX suffix should be specified as the `config_name` argument. `config_name` **is** case sensitive and it cannot contain spaces.
+
+```
+ArcGISPro.exe /config:ProConfiguration1
+```
+
+loads the configuration `ProConfiguration1.proConfigX` from either a well-known folder or the default configurations location at Pro startup.
+
 ###Enable dynamic mode event logging
 
 ArcGIS Pro supports a diagnostic mode that can be used from both managed and native code. The mode is enabled through the following command line switch:
 
 ```
-C:\Program Files\ArcGIS\Pro\bin>ArcGISPro.exe /enablediagnostics
+ArcGISPro.exe /enablediagnostics
 
 ```
 
@@ -91,7 +105,7 @@ exception thrown during component initialization.", id));
 ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a single representation of the UI. The consolidated DAML file is written to the user's temp folder and is then launched in Notepad.exe.
 
 ```
-C:\Program Files\ArcGIS\Pro\bin>ArcGISPro.exe /dumpcombineddaml
+ArcGISPro.exe /dumpcombineddaml
 
 ```
 
@@ -100,7 +114,7 @@ C:\Program Files\ArcGIS\Pro\bin>ArcGISPro.exe /dumpcombineddaml
 ArcGIS Pro project files (.aprx) can be opened via command line.
 
 ```
-C:\Program Files\ArcGIS\Pro\bin>ArcGISPro.exe "C:\Documents\Project1.aprx"
+ArcGISPro.exe "C:\Documents\Project1.aprx"
 
 ```
 

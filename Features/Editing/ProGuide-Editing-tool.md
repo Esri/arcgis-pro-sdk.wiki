@@ -4,7 +4,7 @@ Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          05/04/2016
-ArcGIS Pro:    1.3
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -85,7 +85,7 @@ The modified xml configuration for the editing tool should look similar to the f
 
 **Step 4**
 
-Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation] (https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
+Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation] (https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
 
 ```c#
 // create an edit operation
@@ -130,7 +130,7 @@ foreach (FeatureLayer editableFeatureLayer in editableLayers)
     descriptionIndex = fc.GetDefinition().FindField("Description");
 ```
 
-For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model] (https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
+For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model] (https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
 If the geometry is completely intersected, store its `ObjectID` in a list, and modify the Description attribute as part of the edit operation.
 
 ```c#

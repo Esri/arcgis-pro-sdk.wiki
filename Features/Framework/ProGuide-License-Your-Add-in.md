@@ -5,8 +5,8 @@ Language:      C# 5.0
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -25,7 +25,7 @@ This ProGuide steps you through the process of implementing a configurable exten
 
 **Prerequisite**
 
-Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
+Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
 
 **Step 1**
 
@@ -54,7 +54,7 @@ Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. Thi
 
 **Step 2**
 
-Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#condition-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
+Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework#condition-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
 
 ```xml
 
@@ -76,7 +76,7 @@ Next, you'll create a corresponding condition in your module whose enabled/disab
 
 ```
 
-Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/Esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
+Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
 
 **Step 3**
 
@@ -169,13 +169,22 @@ Double-click RegistrationWindow.xaml (or whatever you named the WPF window) to o
 
 ```xml
 
-<Window x:Class="Licensing.UI.RegistrationWindow"
+<controls:ProWindow x:Class="Licensing.UI.RegistrationWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+        xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
         mc:Ignorable="d"
         Title="Acme Add-in Authorization" Height="150" Width="400">
+  <controls:ProWindow.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </controls:ProWindow.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"></ColumnDefinition>
@@ -187,16 +196,19 @@ Double-click RegistrationWindow.xaml (or whatever you named the WPF window) to o
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Please enter your Product ID:" Grid.Row="0" Grid.Column="0" Margin="10,10,0,0"></TextBlock>
-        <TextBox x:Name="ProductID" HorizontalAlignment="Stretch" Margin="10,10,10,0" Grid.Row="0" Grid.Column="1"
-                 Text="{Binding Path=AuthorizationID, Mode=TwoWay}"></TextBox>
-        <TextBlock Text="(To enable the add-in, provide any number divisible by 2)" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
-                   HorizontalAlignment="Center" Margin="0,10,0,0"></TextBlock>
+    <TextBlock Text="Please enter your Product ID:" Grid.Row="0" Grid.Column="0" 
+               Margin="10,10,0,0" Style="{DynamicResource H5TextBlock}"></TextBlock>
+        <TextBox x:Name="ProductId" HorizontalAlignment="Stretch" Margin="10,10,10,0" Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Path=AuthorizationId, Mode=TwoWay}"></TextBox>
+        <TextBlock Text="(To enable the Add-in provide any number divisible by 2)" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                   HorizontalAlignment="Center" Margin="0,10,0,0" 
+                   Style="{DynamicResource H5TextBlock}"></TextBlock>
         <Button Content="Authorize" Width="100" Height="25" HorizontalAlignment="Center" VerticalAlignment="Bottom"
                 Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,20"
-                Command="{Binding Path=AuthorizeCommand}"></Button> 
+                Command="{Binding Path=AuthorizeCommand}" 
+                Style="{DynamicResource Esri_SimpleButton}"></Button> 
     </Grid>
-</Window>
+</controls:ProWindow>
 
 ```
 
@@ -204,10 +216,10 @@ Double-click the RegistrationWindow.xaml.cs code behind file. Copy and paste the
 
 ```c#
 
-/// <summary>
+    /// <summary>
     /// Interaction logic for RegistrationWindow.xaml
     /// </summary>
-    public partial class RegistrationWindow : Window, INotifyPropertyChanged {
+    public partial class RegistrationWindow : ProWindow, INotifyPropertyChanged {
 
         private ICommand _authorizeCommand = null;
         public RegistrationWindow() {

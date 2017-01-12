@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Workflow Manager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/24/2016  
-ArcGIS Pro:            1.3  
+Date:                  1/5/2017  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```

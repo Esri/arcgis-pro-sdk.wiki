@@ -45,6 +45,7 @@
 <div class="container"><br>
 <ul>
 <li><a href="#core">Core</a></li>
+<li><a href="#datareviewer">DataReviewer</a></li>
 <li><a href="#editing">Editing</a></li>
 <li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
@@ -71,6 +72,14 @@
 <td>Undo<br><i>esri_core_undoHistory</i> 
                     <br>Show the history of previous operations that can be undone; on quick access toolbar
                     <i></i></td > 
+</tr>
+</table>
+<h4><a id="datareviewer">DataReviewer</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td>Run Reviewer Rules<br><i>esri_dataReviewer_RunRules</i> 
+                    <br>Run Reviewer Validation Rules for the Active Map
+                    <br>Condition: <i>esri_dataReviewer_MapOrTableViewCondition</i></td > 
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
@@ -106,10 +115,22 @@
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_geoprocessingPortalButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisFeature32.png"></span></td>
-<td>Feature Analysis<br><i>esri_geoprocessingPortalButton</i> 
+<td><span title="esri_geoprocessingAnalysisButton_feature"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisFeature32.png"></span></td>
+<td>Feature Analysis<br><i>esri_geoprocessingAnalysisButton_feature</i> 
                     
                     <br>Condition: <i>esri_geoprocessing_PortalCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_geoprocessingAnalysisButton_raster"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisRaster32.png"></span></td>
+<td>Raster Analysis<br><i>esri_geoprocessingAnalysisButton_raster</i> 
+                    
+                    <br>Condition: <i>esri_geoprocessing_PortalCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_geoprocessingAnalysisButton_readytouse"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysis32.png"></span></td>
+<td>Ready To Use Tools<br><i>esri_geoprocessingAnalysisButton_readytouse</i> 
+                    
+                    <i></i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -120,45 +141,32 @@
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
-<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<td></td> 
 <td>Fill<br><i>esri_layouts_disabledColorGallery</i> 
                     <br>Fill color of the layout elements (disabled color gallery).
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
 <td>Fill<br><i>esri_layouts_fillColorGallery</i> 
                     <br>Fill color of the layout elements.
                     <i></i></td > 
 </tr>
 <tr>
-<td><span title="esri_layouts_legendLayers"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LegendLayers32.png"></span></td>
-<td>Layers<br><i>esri_layouts_legendLayers</i> 
-                    
-                    <i></i></td > 
-</tr>
-<tr>
-<td></td> 
 <td>Line<br><i>esri_layouts_lineColorGallery</i> 
                     <br>Outline color of the layout elements.
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
 <td>Size & Position<br><i>esri_layouts_sizeAndPositionControl</i> 
                     
                     <br>Condition: <i>esri_layouts_selectedElementsNotPartsCondition</i></td > 
 </tr>
 <tr>
-<td></td> 
 <td>Color<br><i>esri_layouts_textColorGallery</i> 
                     <br>Text color of the layout elements.
                     <i></i></td > 
 </tr>
 <tr>
-<td></td> 
 <td>Font<br><i>esri_layouts_textSymbolFontControl</i> 
                     <br>Choose font for an element in the layout.
                     <i></i></td > 
@@ -176,6 +184,12 @@
 <tr>
 <td></td> 
 <td>Keyframe Edit<br><i>esri_mapping_animationKeyframeControl</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td></td> 
+<td>Overlay Options<br><i>esri_mapping_animationOverlayControl</i> 
                     
                     <i></i></td > 
 </tr>

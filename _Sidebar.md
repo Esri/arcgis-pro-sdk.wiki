@@ -15,22 +15,27 @@
 
 --------------------------
 
-###Add-in Fundamentals 
-
- * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
- * [ProConcept: Localization](ProConcept-Localization)
- * [ProGuide: Digitally signed add-ins](ProGuide-Digitally-signed-add-ins)
- * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
- * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
-
---------------------------
-
 ###Framework
 
-* [ProConcepts: Framework](ProConcepts-Framework)
 * [ProSnippets: Framework](ProSnippets-Framework)
+* [ProConcepts: Framework](ProConcepts-Framework)
+* [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Commandlines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe)
 * [ProGuide: License your add-in](ProGuide-License-Your-Add-in)
+* [ProGuide: Digitally signed add-ins and configurations](ProGuide-Digitally-signed-add-ins-and-configurations)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
+
+* [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+* [ProConcept: Localization](ProConcept-Localization)
+* [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
+* [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
+* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
+ 
+&nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
+
+* [ProConcepts: Configurations Manager](ProConcepts-Configurations-Manager)
+* [ProGuide: Configurations Manager](ProGuide-Configurations-Manager)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -44,9 +49,12 @@
 * [ProGuide: Galleries](ProGuide-Galleries)
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
-* [ProGuide: ArcGIS Pro Styles](ProGuide-ArcGIS-Pro-Styles)
-* [ProGuide: Customize the Splash Screen](ProGuide-ArcGISPro-Config-Xml#how-to-customize-the-splash-screen)
-* [ProGuide: Apply DAML Customization](ProGuide-ArcGISPro-Config-Xml#how-to-apply-a-daml-customization)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Styling**
+* [ProGuide: Style Guide](proguide-style-guide)
+* [ProGuide: Applying custom styles](proguide-applying-custom-styles)
+* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -58,8 +66,8 @@
 
 ###CoreHost
 
-* [ProConcepts: CoreHost](proconcepts-CoreHost)
 * [ProSnippets: CoreHost](ProSnippets-CoreHost)
+* [ProConcepts: CoreHost](proconcepts-CoreHost)
 
 --------------------------
 
@@ -71,23 +79,23 @@
 
 ###Editing
 
-* [ProConcepts: Editing](ProConcepts-Editing)
 * [ProSnippets: Editing](ProSnippets-Editing)
+* [ProConcepts: Editing](ProConcepts-Editing)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 
 --------------------------
 
 ###Geodatabase
 
-* [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
+* [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 
 --------------------------
 
 ###Geometry
 
-* [ProConcepts: Geometry](ProConcepts-Geometry)
 * [ProSnippets: Geometry](ProSnippets-Geometry)
+* [ProConcepts: Geometry](ProConcepts-Geometry)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Relational Operations**
 
@@ -98,8 +106,8 @@
 
 ###Geoprocessing
 
-* [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
 * [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
+* [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
 
 --------------------------
 
@@ -111,15 +119,15 @@
 
 ###Map Authoring
 
-* [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
+* [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 
 --------------------------
 
 ###Map Exploration
 
-* [ProConcept: Map Exploration](ProConcepts-Map-Exploration)
 * [ProSnippets: Map Exploration](ProSnippets-MapExploration)
+* [ProConcept: Map Exploration](ProConcepts-Map-Exploration)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Map Tools**
 
@@ -140,15 +148,15 @@
 
 ###Tasks
 
-* [ProConcepts: Tasks](ProConcepts-Tasks)
 * [ProSnippets: Tasks](ProSnippets-Tasks)
+* [ProConcepts: Tasks](ProConcepts-Tasks)
 
 --------------------------
 
 ###Workflow Manager
 
-* [ProConcept: Workflow Manager](ProConcepts-Workflow-Manager)
 * [ProSnippets: Workflow Manager](ProSnippets-Workflow-Manager)
+* [ProConcept: Workflow Manager](ProConcepts-Workflow-Manager)
 
 --------------------------
 
@@ -157,7 +165,6 @@
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
-* [ArcGISPro Config XML Reference](ArcGIS-Pro-Config-XML-Reference)
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS Pro DAML ID Reference)
 * [FAQ](FAQ)

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -25,7 +25,9 @@ The example below shows the declaration of a dockpane. This dockpane specifies a
 
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="group" condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" 
+             className="TOC.TOCDockPaneViewModel" dock="group" 
+			 condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -35,7 +37,11 @@ Dockpanes can be established with a **condition** so that their content only app
 
 ```xml
 <dockPanes>
-   <dockPane id="esri_mapping_symbologyDockPane" caption="Symbology" className="ArcGIS.Desktop.Internal.Mapping.Symbology.SymbologyDockPaneContentProvider" dock="group" dockWith="esri_core_projectDockPane" condition="esri_mapping_mapPane" delayLoadMessage="Select a layer in the contents pane">
+   <dockPane id="esri_mapping_symbologyDockPane" caption="Symbology"
+             className="ArcGIS.Desktop.Internal.Mapping.Symbology.SymbologyDockPaneContentProvider"
+			 dock="group" dockWith="esri_core_projectDockPane" 
+			 condition="esri_mapping_mapPane"
+			 delayLoadMessage="Select a layer in the contents pane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -53,7 +59,9 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ####Dock to the left
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="left" condition="esri_core_MapPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" 
+             className="TOC.TOCDockPaneViewModel" dock="left" 
+			 condition="esri_core_MapPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -62,7 +70,9 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ####Float
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="float" condition="esri_core_MapPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" 
+             className="TOC.TOCDockPaneViewModel" dock="float" 
+			 condition="esri_core_MapPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -71,7 +81,9 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 ####Dock with project dockpane
 ```xml
 <dockPanes>
-   <dockPane id="esri_core_TOCDockPane" caption="Contents" className="TOC.TOCDockPaneViewModel" dock="group" visible="true" condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
+   <dockPane id="esri_core_TOCDockPane" caption="Contents" 
+             className="TOC.TOCDockPaneViewModel" dock="group" visible="true" 
+			 condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
@@ -86,7 +98,8 @@ Dockpanes have the option of allowing the drop target to be either the entire do
 ####Allow drop to entire dockable window
 To allow dropping data to the entire dockable window, set the DAML attribute **isDropTarget** to true. 
 ```xml
-<dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" dock="left" isDropTarget="true">
+<dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" 
+          dock="left" isDropTarget="true">
 ```
 The dockpane’s view model also needs to override the **OnDragOver** and **OnDrop** methods of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 

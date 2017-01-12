@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -46,6 +46,16 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Size<br><i>esri_mapping_layerSymbolSizeLabel</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Alias:<br><i>esri_mapping_rangeAliasLayerSourceLabel</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Name:<br><i>esri_mapping_rangeNameLabel</i> 
                     
                     <i></i></td > 
 </tr>

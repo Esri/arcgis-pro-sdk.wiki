@@ -4,8 +4,8 @@ Language:              C#
 Subject:               CoreHost  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/24/2016  
-ArcGIS Pro:            1.3  
+Date:                  1/5/2017  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```
@@ -34,7 +34,7 @@ class Program {
         }
 
         //if we are here, ArcGIS.Core is successfully initialized
-        Geodatabase gdb = new Geodatabase(@"C:\Data\SDK\GDB\MySampleData.gdb");
+        Geodatabase gdb = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"C:\Data\SDK\GDB\MySampleData.gdb")));
         IReadOnlyList<TableDefinition> definitions = gdb.GetDefinitions<FeatureClassDefinition>();
 
         foreach (var fdsDef in definitions) {

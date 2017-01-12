@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -59,8 +59,8 @@ internal class TOCFilterGalleryViewModel: ArcGIS.Desktop.Framework.Contracts.Gal
 Gallery items are represented in the UI via an ItemTemplate. A basic default template is used internally for all galleries that do not specify one. Use the **templateID** and the **dataTemplateFile** attributes to specify a custom template. 
 
 ```xml
-<gallery id="esri_core_BasemapGallery" className="Ribbon.BasemapGalleryViewModel" caption="Basemap" itemsInRow="3" itemWidth="140" dataTemplateFile="pack://application:,,,/ESRI.AD.Resources;component/Styles/GalleryTemplates.xaml" templateID="BasemapItemTemplate"
-          showItemCaption="true" resizable="true" largeImage="pack://application:,,,/ESRI.AD.Resources;component/Images/Basemap32.png">
+<gallery id="esri_core_BasemapGallery" className="Ribbon.BasemapGalleryViewModel" caption="Basemap" itemsInRow="3" itemWidth="140" dataTemplateFile="pack://application:,,,/MyCustomWebMapsGallery;component/Styles/GalleryTemplates.xaml" templateID="BasemapItemTemplate"
+          showItemCaption="true" resizable="true" largeImage="pack://application:,,,/MyCustomWebMapsGallery;component/Images/Basemap32.png">
   <tooltip>Choose a basemap for your map.&#xd;&#xd;The basemap is the reference data that displays under the notes and other GIS data you have added to the map.</tooltip>
 </gallery>
 ```
@@ -115,6 +115,8 @@ You can then specify the resource key as the templateID attribute in the gallery
 ```xml
 templateID="BaseMapTemplateSelector"
 ```
+
+[Styling gallery items](proguide-style-guide#galleries)
 
 ###Gallery feedback during initialization
 To better support a responsive UI experience, the framework provides a waiting feedback with a spinner and loading message on the gallery’s drop-down when a gallery is trying to asynchronously load large number of items. The loading message can be either updated at runtime through code or statically set using the **loadingMessage** attribute. Note that to get this default behavior, no heavy code should be put in the gallery’s constructor since it blocks the UI thread and prevents the spinner from showing.

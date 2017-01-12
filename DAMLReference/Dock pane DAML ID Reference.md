@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -112,7 +112,12 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
 </tr>
 <tr>
-<td>Keyframe Properties<br><i>esri_mapping_animationEditorDockPane</i> 
+<td>Animation Properties<br><i>esri_mapping_animationEditorDockPane</i> 
+                    
+                    <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
+</tr>
+<tr>
+<td>Preview Frame<br><i>esri_mapping_animationPreviewDockPane</i> 
                     
                     <br>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td > 
 </tr>
@@ -181,6 +186,11 @@ Visual Studio: 2013, 2015
 <td>Update Users and Groups<br><i>esri_workflow_userConfigurationDockPane</i> 
                     
                     <br>Condition: <i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i></td > 
+</tr>
+<tr>
+<td>Workflow<br><i>esri_workflow_workerDockPane</i> 
+                    
+                    <i></i></td > 
 </tr>
 </table>
 

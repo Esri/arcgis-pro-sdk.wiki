@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -66,6 +66,24 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_GridSetOrigin"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
+<td>Set Origin<br><i>esri_editing_GridSetOrigin</i> 
+                    <br>Grid Set Origin
+                    <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_GridSetOriginAndRotation"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Editing_Background_Grid_Set_OriginRotation32.png"></span></td>
+<td>Set Origin and Rotation<br><i>esri_editing_GridSetOriginAndRotation</i> 
+                    <br>Grid Set Origin and Rotation
+                    <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_GridSetRotation"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
+<td>Set Rotation<br><i>esri_editing_GridSetRotation</i> 
+                    <br>Grid Set Rotation
+                    <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_ModifyEdgeTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditTopologyVerticesTool32.png"></span></td>
 <td>Modify Edge<br><i>esri_editing_ModifyEdgeTool</i> 
                     
@@ -78,6 +96,12 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
 </tr>
 <tr>
+<td><span title="esri_editing_ModifyPushPullTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/multipatch-editor-32.png"></span></td>
+<td>Modify 3D Geometry<br><i>esri_editing_ModifyPushPullTool</i> 
+                    <br>Edit Multipatch Tool
+                    <br>Condition: <i>esri_editing_3DMapCondition</i></td > 
+</tr>
+<tr>
 <td><span title="esri_editing_MoveToFeaturesTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTo32.png"></span></td>
 <td>Move To<br><i>esri_editing_MoveToFeaturesTool</i> 
                     
@@ -88,6 +112,12 @@ Visual Studio: 2013, 2015
 <td>Planarize<br><i>esri_editing_PlanarizeLineFeaturesTool</i> 
                     
                     <br>Condition: <i>esri_editing_EditingMapCondition</i></td > 
+</tr>
+<tr>
+<td><span title="esri_editing_PushPullTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/multipatch-editor-32.png"></span></td>
+<td>Create 3D Geometry<br><i>esri_editing_PushPullTool</i> 
+                    <br>Create Multipatch Tool
+                    <br>Condition: <i>esri_editing_3DMapCondition</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ReplaceMultiPatchTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceMultiPatch32.png"></span></td>
@@ -552,6 +582,12 @@ Visual Studio: 2013, 2015
 <td>Rectangle<br><i>esri_mapping_selectByRectangleTool</i> 
                     <br>Select by rectangle
                     <br>Condition: <i>esri_mapping_mapPane</i></td > 
+</tr>
+<tr>
+<td><span title="esri_mapping_selectByTraceTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTraceTool32.png"></span></td>
+<td>Trace<br><i>esri_mapping_selectByTraceTool</i> 
+                    <br>Select by trace
+                    <br>Condition: <i>esri_mapping_mapViewingMode2DState</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_selectLasPointsByCircleTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectCircleTool32.png"></span></td>

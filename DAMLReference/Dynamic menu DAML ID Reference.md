@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -58,6 +58,16 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Edit Commands<br><i>esri_editing_EFW_CommandsDynamicMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Topology Fix Commands<br><i>esri_editing_topology_fixTool_DynamicMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Topology Commands<br><i>esri_editing_topology_RowDynamicMenu</i> 
                     
                     <i></i></td > 
 </tr>

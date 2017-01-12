@@ -1,5 +1,5 @@
-## ArcGIS Pro 1.3 SDK for .NET
-Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based on the add-in extensibility pattern (first introduced at 10.0). Leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to write integrated 2D/3D add-ins using Pro’s new APIs.
+## ArcGIS Pro 1.4 SDK for .NET
+Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based on the add-in and configurations extensibility pattern. Leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to write integrated 2D/3D add-ins using Pro’s new APIs.
 
 ********
 
@@ -16,9 +16,9 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
   * [Extensions](#extensions)
   * [Extensions with no public API](#extensions-with-no-public-api)
 * [Release notes](#release-notes) 
- * [ArcGIS Pro 1.3 SDK for .NET](#arcgis-pro-13-sdk-for-net-1)
- * [ArcGIS Pro 1.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
- * [ArcGIS Pro 1.1 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3318)        	
+ * [ArcGIS Pro 1.4 SDK for .NET](#arcgis-pro-14-sdk-for-net-1)
+   * [What's New](#whats-new)
+* [Previous versions](#previous-versions)
 * [Resources](#resources)
 
 ##Requirements
@@ -26,18 +26,17 @@ The requirements for the machine on which you develop your ArcGIS Pro add-ins ar
 
 ####ArcGIS Pro
 
-* ArcGIS Pro 1.3
+* ArcGIS Pro 1.4
 
 ####Supported platforms
 
-* Windows 10 (Pro, Enterprise, Education) (64 bit [EM64T])
+* Windows 10 (Pro, Enterprise, Home) (64 bit [EM64T])
 * Windows 8.1 Basic, Professional, and Enterprise (64 bit [EM64T]) 
-* Windows 8 Basic, Professional, and Enterprise (64 bit [EM64T]) 
 * Windows 7 SP1 Ultimate, Enterprise, Professional, and Home Premium (64 bit [EM64T]) 
 
 ####Supported .NET framework
 
-* Microsoft .NET Framework 4.6.1 Developer Pack ![](http://Esri.github.io/arcgis-pro-sdk/images/Common/NewIcon_Blue.png)
+* Microsoft .NET Framework 4.6.1 Developer Pack
 
 ####Supported IDEs
 
@@ -72,7 +71,9 @@ Package: proapp-sdk-templates.vsix
 ArcGIS Pro SDK for .NET provides the following project and item templates:
 <table>
 <tr><th>C# </th> <th> VB</th><th> Name</th> </tr>
-<tr><td><span title="ArcGIS Pro Module C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleC32.png"></span> </td><td> <span title="ArcGIS Pro Module VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleVB32.png"></span> </td><td> ArcGIS Pro Module Add-in  </td></tr>
+<tr><td><span title="ArcGIS Pro Add-in C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleC32.png"></span> </td><td> <span title="ArcGIS Pro Add-in VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProModuleVB32.png"></span> </td><td> ArcGIS Pro Module Add-in Project template </td></tr>
+
+<tr><td><span title="ArcGIS Pro Configurations C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConfigurationsC32.png"></span> </td><td> <span title="ArcGIS Pro Configurations VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProConfigurationsVB32.png"></span> </td><td> ArcGIS Pro Managed Configurations Project template </td></tr>
 
 <tr><td><span title="ArcGIS Pro Backstage Tab C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabC32.png"></span></td><td> <span title="ArcGIS Pro Backstage Tab VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProBackstageTabVB32.png"></span> </td><td> ArcGIS Pro Backstage Tab </td></tr>
 <tr><td><span title="ArcGIS Pro Button C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonC32.png"></span> </td><td> <span title="ArcGIS Pro Button VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProButtonVB32.png"></span> </td><td> ArcGIS Pro Button </td></tr>
@@ -93,9 +94,7 @@ ArcGIS Pro SDK for .NET provides the following project and item templates:
 <tr><td><span title="ArcGIS Pro Menu C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuC32.png"></span> </td><td> <span title="ArcGIS Pro Menu VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProMenuVB32.png"></span> </td><td> ArcGIS Pro Menu</td></tr>
 <tr><td><span title="ArcGIS Pro Pane C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneC32.png"></span> </td><td> <span title="ArcGIS Pro Pane VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPaneVB32.png"></span> </td><td> ArcGIS Pro Pane</td></tr>
 <tr><td><span title="ArcGIS Pro Property Sheet C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetC32.png"></span> </td><td> <span title="ArcGIS Pro Property Sheet VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProPropertySheetVB32.png"></span> </td><td> ArcGIS Pro Property Sheet </td></tr>
-<tr><td><span title="ArcGIS Pro Sketch Tool C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolC32.png"></span> </td><td> <span title="ArcGIS Pro Sketch Tool VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSketchToolVB32.png"></span> </td><td> ArcGIS Pro Sketch Tool <i>(Deprecated, use Map Tool.)</i></td></tr>
 <tr><td><span title="ArcGIS Pro Split Button C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonC32.png"></span> </td><td> <span title="ArcGIS Pro Split Button VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonVB32.png"></span> </td><td> ArcGIS Pro Split Button</td></tr>
-<tr><td><span title="ArcGIS Pro Tool C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolC32.png"></span> </td><td> <span title="ArcGIS Pro Tool VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProToolVB32.png"></span> </td><td> ArcGIS Pro Tool</td></tr>
 </table>
 
 ####ArcGIS Pro SDK for .NET utilities 
@@ -103,7 +102,7 @@ Package: proapp-sdk-utilities.vsix
 
 ArcGIS Pro SDK for .NET (Utilities) provides the following utilities that extend the Visual Studio environment:
 
-![pro-fix-references](http://Esri.github.io/arcgis-pro-sdk/images/Home/proapp-sdk-utilities.png "ArcGIS Pro SDK(Utilities)") 
+![pro-fix-references](http://ArcGIS.github.io/arcgis-pro-sdk/images/Home/proapp-sdk-utilities.png "ArcGIS Pro SDK(Utilities)") 
 
 Name               | Description
 ----------------------------  | --------------------------------------
@@ -123,7 +122,7 @@ The ArcGIS Pro APIs are managed .NET assemblies. Intermediary assemblies contain
 
 Add any of the ArcGIS Pro managed assemblies that comprise its API as references directly in your Visual Studio add-in projects
 
-![pro-references.png](http://Esri.github.io/arcgis-pro-sdk/images/Home/pro-references.png "ArcGIS Pro API References") 
+![pro-references.png](http://ArcGIS.github.io/arcgis-pro-sdk/images/Home/pro-references.png "ArcGIS Pro API References") 
 
 A complete list of the ArcGIS Pro assemblies in the public API is provided below:
 
@@ -163,7 +162,10 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.Analyst3D.dll
 * ArcGIS.Desktop.Charts.dll
 * ArcGIS.Desktop.DataSourcesRaster.dll
+* ArcGIS.Desktop.Editing.PushPull.dll
+* ArcGIS.Desktop.GAWizard.dll
 * ArcGIS.Desktop.Geostatistics.dll
+* ArcGIS.Desktop.LocationReferencing.dll
 * ArcGIS.Desktop.Metadata.dll
 * ArcGIS.Desktop.NetworkAnalysis.Facility.dll
 * ArcGIS.Desktop.NetworkAnalysis.NetworkDiagrams.dll
@@ -175,28 +177,49 @@ Note: Static string resource properties and image resources included within the 
 
 ##Release notes 
 
-###ArcGIS Pro 1.3 SDK for .NET
+###ArcGIS Pro 1.4 SDK for .NET
 
-These release notes describe details of the ArcGIS Pro 1.3 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
+These release notes describe details of the ArcGIS Pro 1.4 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
 
 ####What's new
 
-The following functionality is available at the ArcGIS Pro 1.3 SDK for .NET release:
+The following functionality is available at the ArcGIS Pro 1.4 SDK for .NET release:
 
-#####1. .NET Framework 4.6.1 is now supported.
+#####1. Configurations.
 
-The default target framework for ArcGIS Pro add-ins is now .NET Framework 4.6.1.
+The [Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations-Manager) is a brand new add-in pattern and template for customizing the Pro UI/UX at start-up. Managed Configurations are implemented by overriding the new `ArcGIS.Desktop.Framework.Contracts.ConfigurationManager` class. A step by step ProGuide on customizing Pro with a [Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Configurations-Manager) is also available.
 
-#####2. Sketch tool item template is deprecated. 
+#####2. Light and Dark Theme
+
+With the new light and dark theme capability at Pro 1.4, the SDK provides the ability to [style your add-ins and configurations](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-style-guide) for whichever theme you choose. Styling your add-ins and configurations for Windows' High Contrast mode (for vision impaired users) is also supported.
+
+#####3. API Enhancements
+
+Pro API enhancements include support for geodatabase joins, database SQL syntax, horizontal/vertical datums, new UI controls. For a detailed list of changes to the ArcGIS Pro API refer to the [What's new for developers at 1.4](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) topic in the [ArcGIS Pro  API Reference Guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic1.html).
+
+#####4. SDK Resources
+
+There are many new ProConcepts, ProGuide, ProSnippets, and samples to help you get up and running with the new SDK features including:
+
+  * [ProConcepts Configuration Manager](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations-Manager)
+  * [ProGuide Configuration Manager](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Configurations-Manager)
+  * [ProGuide Style Guide](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-style-guide)
+  * [ProGuide Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles)
+  * [ProConcepts Advanced Topics](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics)
+
+#####5. Other
+
+**Deprecation Notice:** Tool and Sketch tool item templates are no longer available. 
 
 Please use the Map tool item template. Refer to the new ProGuides for Map Tools under the Map Exploration section. Also refer to the [Map Tool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the [ProConcepts: Map Exploration](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration).
 
-#####3. New classes and methods in the Pro API
+**Build Server configuration:** Compile ArcGIS Pro Add-ins and Configurations without a full installation of ArcGIS.
 
-For a detailed list of changes to the ArcGIS Pro API refer to the [What is new for developers at 1.3](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14079.html) topic in the [ArcGIS Pro  API Reference Guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic1.html).
+Starting with ArcGIS Pro SDK 1.4 it is now possible to configure a build server to compile add-ins and configurations without a full installation of ArcGIS Pro. Please refer to [Configure build server to build add-ins and configurations](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#configure-build-server-to-build-add-ins-and-configurations)
 
 ##Previous versions
 
+* [ArcGIS Pro 1.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.3.0.5861)
 * [ArcGIS Pro 1.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
 * [ArcGIS Pro 1.1 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3318)
 
@@ -208,7 +231,7 @@ For a detailed list of changes to the ArcGIS Pro API refer to the [What is new f
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS Pro DAML ID Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.3.0.5861)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.4.0.7198)
 
 
 ![ArcGIS Pro SDK for .NET Icons](http://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons.png  "ArcGIS Pro SDK Icons")

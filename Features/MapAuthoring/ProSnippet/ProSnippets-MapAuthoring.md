@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/24/2016  
-ArcGIS Pro:            1.3  
+Date:                  1/5/2017  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```
@@ -421,6 +421,45 @@ public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, Symbo
 
 ```
   
+##How to apply a point symbol from a style to a feature layer
+```cs
+// var map = MapView.Active.Map;
+// if (map == null)
+//        return;
+// var pointFeatureLayer =
+//       map.GetLayersAsFlattenedList()
+//          .OfType<FeatureLayer>()
+//         .Where(fl => fl.ShapeType == esriGeometryType.esriGeometryPoint);
+//   await ApplySymbolToFeatureLayerAsync(pointFeatureLayer.FirstOrDefault(), "Fire Station");
+
+    public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string symbolName)
+    {                       
+        return QueuedTask.Run(async () =>
+        {
+            //Get the ArcGIS 2D System style from the Project
+            var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+
+            //Search for the symbolName style items within the ArcGIS 2D style project item.
+            var items = await arcGIS2DStyle.SearchSymbolsAsync(StyleItemType.PointSymbol, symbolName);
+
+            //Gets the CIMSymbol
+            CIMSymbol symbol = items.FirstOrDefault().Symbol;
+
+            //Get the renderer of the point feature layer
+            CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+
+            //Set symbol's real world setting to be the same as that of the feature layer
+            symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
+
+            //Apply the symbol to the feature layer's current renderer
+            renderer.Symbol = symbol.MakeSymbolReference();
+
+            //Appy the renderer to the feature layer
+            featureLayer.SetRenderer(renderer);
+        });            
+    }
+```
+  
 ##How to apply a color ramp from a style to a feature layer
   
 Requires **C# 6.0** to compile.  
@@ -624,7 +663,7 @@ await QueuedTask.Run(() =>
 await QueuedTask.Run(() =>
 {
   Map map = MapView.Active.Map;
-  Geodatabase geodatabase = new Geodatabase(@"C:\Connections\mySDE.sde");
+  Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri(@"C:\Connections\mySDE.sde")));
   CIMSqlQueryDataConnection sqldc = new CIMSqlQueryDataConnection()
   {
     WorkspaceConnectionString = geodatabase.GetConnectionString(),

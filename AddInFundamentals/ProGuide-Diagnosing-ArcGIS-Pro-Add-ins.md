@@ -1,10 +1,10 @@
 ```
 Language:              C# and Visual Basic
-Subject:               MapExploration  
+Subject:               Framework
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  6/16/2016  
-ArcGIS Pro:            1.3  
+Date:                  12/30/2016  
+ArcGIS Pro:            1.4  
 Visual Studio:         2013, 2015  
 .NET Target Framework: 4.6.1  
 ```
@@ -17,6 +17,7 @@ In this guide, you'll find solutions to the following issues sometimes encounter
 * [Image does not load on a Button control](#image-does-not-load-on-a-button-control)
 * [Assembly name mismatch causes Visual Studio to display a compile warning](#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning)
 * [Namespace mismatch causes controls to not work or disappear](#namespace-mismatch-causes-controls-to-not-work-or-disappear)
+* [Error in Visual Studio Designer while working with ArcGIS Pro controls](#error-in-visual-studio-designer-while-working-with-arcgis-pro-controls)
 * Utilities to troubleshoot add-ins
  * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
  * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
@@ -57,6 +58,17 @@ Upgrade the ArcGIS Pro version on your machine to match the add-in version. The 
 
 > * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
 > * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
+
+######Cause 3
+The add-in you are attempting to load might not be digitally signed.  ArcGIS Pro on your system could be configured to load only digitally signed add-ins.  These settings are defined in ArcGIS Pro using the Add-In Manager. Add-In Manager can be accessed from Pro's backstage.  Using the Add-In Manager you can configure ArcGIS Pro to load only digitally signed add-ins.  
+
+######Solution  
+
+To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the start-up page access the backstage by clicking on "About ArcGIS Pro".  Click on the "Add-In Manager" tab.  Click on Options. You can see the different settings that can be used to control the loading of add-ins.  Check to see if you have either one of the first two radio button options checked on.
+
+![add-in-manager.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/add-in-manager.png "Add-In Manager")
+
+>Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).  
 
 ####ArcGIS.Core.CalledOnWrongThreadException exception occurs
 
@@ -170,3 +182,23 @@ caption="ActivateButton"
 
 
 ```
+
+#### Error in Visual Studio Designer while working with ArcGIS Pro controls
+
+###### Issue
+For certain controls ([Coordinate System picker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15082.html)) you will get the following error in the Visual Studio designer: "Cannot create an instance of CoordinateSystemsControl".
+
+![controls-design-dependencies.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/controls-design-dependencies.png "Error in designer")
+
+
+######Cause   
+This error is caused because of missing references in your project that are required by the control to view them in the Visual Studio designer.  
+
+######Solution
+
+If you are having problems viewing these controls in the Visual Studio Designer, you may need to add these additional dependencies from the ArcGIS Pro installation folder to your Visual Studio project. Note: Esri.ArcGIS.ItemIndex.dll has a dependecy on System.Web.dll. None of these are required for run-time.
+
+* ArcGIS.Desktop.Shared.WPF.dll
+* ArcGIS.Desktop.DataGrid.Contrib.Wpf.dll
+* Esri.ArcGIS.itemIndex.dll
+* System.Web.dll

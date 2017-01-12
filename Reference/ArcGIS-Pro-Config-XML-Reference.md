@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro.Config.xml
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
@@ -59,7 +59,7 @@ Root element for the ArcGISPro.Config.xml.
 
 Changes the appName to &quot;Custom AppName&quot; (default is &quot;ArcGIS Pro&quot;)
 
-<div><span title="Application Name (No Project)"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/AppName1.png" style="width: 80%; height: 80%"></span>,&nbsp;&nbsp;<span title="Application Name (Open Project)"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/AppName2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="Application Name (No Project)"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/AppName1.png" style="width: 80%; height: 80%"></span>,&nbsp;&nbsp;<span title="Application Name (Open Project)"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/AppName2.png" style="width: 80%; height: 80%"></span></div>
 <br/>
 <br/><b>appTheme</b><br/>
 
@@ -80,11 +80,11 @@ Prevents the Customize the Ribbon property sheet from being displayed on the Opt
 <br/>
 blockCustomizeDialog="False" (Default. Note the Customize the Ribbon option.)
 
-<div><span title="blockCustomizeDialog False"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog="True" (Note that the Customize the Ribbon option is removed.)
 
-<div><span title="blockCustomizeDialog True"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 ####ArcGIS.Custom child elements
 
@@ -139,7 +139,7 @@ Uses the DAML in the location `C:\Data\SDK\CustomDaml\CustomizePro.daml` to cust
 
 Shows or hides the Update Available dialog box at ArcGIS Pro startup. The default is &quot;True&quot;
 
-<div><span title="CheckForUpdatesAtStartup True (default)"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/UpdatesAvailable1.png"></span></div>
+<div><span title="CheckForUpdatesAtStartup True (default)"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/UpdatesAvailable1.png"></span></div>
 
 <br/><b>CheckForUpdatesAtStartup attributes</b><br/>
 

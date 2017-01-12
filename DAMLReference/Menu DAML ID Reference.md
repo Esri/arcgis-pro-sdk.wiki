@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/24/2016
-ArcGIS Pro:    1.3
+Date:          1/5/2017
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <br>
@@ -53,6 +53,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Geodatabase Network Dataset<br><i>egdbItemNetworkDatasetTypeMenu</i> 
+                    <br>Context menu for enterprise geodatabase network datasets
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Geodatabase Relationship<br><i>egdbItemRelationshipTypeMenu</i> 
                     <br>Context menu for enterprise geodatabase relationships
                     <i></i></td > 
@@ -98,6 +103,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Portal Tool<br><i>esri_geoprocessing_subToolMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Excel Sheet<br><i>excelItemTableTypeMenu</i> 
                     <br>Context menu for Excel sheets
                     <i></i></td > 
@@ -110,6 +120,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Geodatabase Feature Dataset<br><i>fgdbItemFeatureDatasetTypeMenu</i> 
                     <br>Context menu for file geodatabase feature datasets
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Geodatabase Network Dataset<br><i>fgdbItemNetworkDatasetTypeMenu</i> 
+                    <br>Context menu for file geodatabase network datasets
                     <i></i></td > 
 </tr>
 <tr>
@@ -183,11 +198,6 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Geodatabase Diagram Folder<br><i>gdbItemDiagramFolderTypeMenu</i> 
-                    <br>Context menu for folders in a geodatabase diagram dataset
-                    <i></i></td > 
-</tr>
-<tr>
 <td>Excel<br><i>gdbItemExcelTypeMenu</i> 
                     <br>Context menu for Excel items accessed from a folder connection
                     <i></i></td > 
@@ -200,11 +210,6 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Mosaic Dataset<br><i>gdbItemMosaicDatasetTypeMenu</i> 
                     <br>Context menu for mosaic datasets
-                    <i></i></td > 
-</tr>
-<tr>
-<td>Geodatabase Network Dataset<br><i>gdbItemNetworkDatasetTypeMenu</i> 
-                    <br>Context menu for geodatabase network datasets
                     <i></i></td > 
 </tr>
 <tr>
@@ -308,6 +313,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Portal Locator Item<br><i>LocatorsConnectionPortalItemLocatorMenu</i> 
+                    <br>Context menu for portal item locators services that have been added to a project
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Locator Item<br><i>LocatorsConnectionPortalItemMenu</i> 
                     <br>Context menu for locators services that have been added to a project
                     <i></i></td > 
@@ -315,6 +325,21 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Locator Item<br><i>LocatorsConnectionServerItemMenu</i> 
                     <br>Context menu for locators located on server that have been added to a project
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Locator Item<br><i>LocatorsConnectionXYItemMenu</i> 
+                    <br>Context menu for locator_xy services
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Manage<br><i>manageFGDBItemMenu</i> 
+                    <br>Context menu submenu providing file geodatabase management options
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Manage<br><i>manageFGDBMenu</i> 
+                    <br>Context menu submenu providing file geodatabase management options
                     <i></i></td > 
 </tr>
 <tr>
@@ -340,6 +365,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Generic<br><i>onlineGenericItemMenu</i> 
                     <br>Context menu for portal items that cannot be used in ArcGIS Pro
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Package<br><i>onlineGeoprocessingPackageItemMenu</i> 
+                    <br>Context menu for portal geoprocessing package
                     <i></i></td > 
 </tr>
 <tr>
@@ -410,6 +440,21 @@ Visual Studio: 2013, 2015
 <tr>
 <td>Shapefile<br><i>shapefileItemMenu</i> 
                     <br>Context menu for shapefiles
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Shapefile Network Dataset<br><i>shapefileItemNetworkDatasetTypeMenu</i> 
+                    <br>Context menu for shapefile network datasets
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Geodatabase Feature Class<br><i>sqliteItemFeatureClassTypeMenu</i> 
+                    <br>Context menu for sqlite feature classes
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Geodatabase Table<br><i>sqliteItemTableTypeMenu</i> 
+                    <br>Context menu for file geodatabase tables
                     <i></i></td > 
 </tr>
 <tr>
@@ -514,6 +559,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Selected Rules Context Menu<br><i>esri_dataReviewer_SelectedRulesContextMenu</i> 
+                    <br>Context menu for actions to perform on selected reviewer rules
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Reviewer Session<br><i>esri_dataReviewer_SessionContextMenu</i> 
                     <br>Context menu for Reviewer Sessions Project item
                     <i></i></td > 
@@ -587,6 +637,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Topology Options<br><i>esri_editing_burgerMenu_topologySource_errorInspector</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Properties<br><i>esri_editing_CFW_FeatureTemplateContextMenu</i> 
                     
                     <i></i></td > 
@@ -627,7 +682,22 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu_topologySource</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Editing Options<br><i>esri_editing_FavoriteCommandsBurgerMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Grid<br><i>esri_editing_GridContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Sketch Context Menu<br><i>esri_editing_menu_PushPullTool</i> 
                     
                     <i></i></td > 
 </tr>
@@ -733,6 +803,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td>Template Tool Context Menu<br><i>esri_editing_TemplateToolContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
+<td>Fix Tool<br><i>esri_editing_topology_FixToolContextMenu</i> 
                     
                     <i></i></td > 
 </tr>
@@ -857,6 +932,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Editing GDB Topology Error Must Not Self-Intersect (Point)<br><i>esri_editing_topology_RuleLineNoSelfIntersect_PointErrorContextMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
+<tr>
 <td>Editing GDB Topology Error Must Not Self-Intersect<br><i>esri_editing_topology_RuleLineNoSelfIntersectContextMenu</i> 
                     
                     <i></i></td > 
@@ -914,6 +994,11 @@ Visual Studio: 2013, 2015
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Gallery Items<br><i>esri_geoprocessing_CadGalleryItemMenu</i> 
+                    
+                    <i></i></td > 
+</tr>
 <tr>
 <td>Tool Item<br><i>esri_geoprocessing_CustomToolMenu</i> 
                     
@@ -1183,6 +1268,11 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
+<td>Grid Menu<br><i>esri_layouts_gridContextMenu</i> 
+                    <br>Perform operations on grids.
+                    <i></i></td > 
+</tr>
+<tr>
 <td><i>esri_layouts_groupElementContextMenu</i> 
                     
                     <i></i></td > 
@@ -1438,6 +1528,11 @@ Visual Studio: 2013, 2015
 <tr>
 <td><i>esri_mapping_networkDiagramLayerContextMenu</i> 
                     <br>Open diagram layer context menu
+                    <i></i></td > 
+</tr>
+<tr>
+<td><i>esri_mapping_pointCloudLayerContextMenu</i> 
+                    <br>Open point cloud layer context menu
                     <i></i></td > 
 </tr>
 <tr>

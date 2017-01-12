@@ -45,6 +45,7 @@
 <div class="container"><br>
 <ul>
 <li><a href="#core">Core</a></li>
+<li><a href="#datareviewer">DataReviewer</a></li>
 <li><a href="#editing">Editing</a></li>
 <li><a href="#geoprocessing">GeoProcessing</a></li>
 <li><a href="#layouts">Layouts</a></li>
@@ -78,6 +79,34 @@
 <td>VIEW<br><i>esri_core_viewTab</i> 
                     
                     <br>Condition: <i>esri_core_projectItem_resourcesPane</i></td > 
+</tr>
+</table>
+<h4><a id="datareviewer">DataReviewer</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td>ANALYSIS<br><i>esri_dataReviewer_analysisTab</i> 
+                    
+                    <br>Condition: <i>esri_dataReviewer_reviewerRulesPane</i></td > 
+</tr>
+<tr>
+<td>INSERT<br><i>esri_dataReviewer_insertTab</i> 
+                    
+                    <br>Condition: <i>esri_dataReviewer_reviewerRulesPane</i></td > 
+</tr>
+<tr>
+<td>Manage Quality<br><i>esri_dataReviewer_ManageQualityTab</i> 
+                    
+                    <br>Condition: <i>esri_dataReviewer_ManageQualityCondition</i></td > 
+</tr>
+<tr>
+<td>REVIEWER RULES<br><i>esri_dataReviewer_validationTab</i> 
+                    
+                    <br>Condition: <i>esri_dataReviewer_reviewerRulesPane</i></td > 
+</tr>
+<tr>
+<td>VIEW<br><i>esri_dataReviewer_viewTab</i> 
+                    
+                    <br>Condition: <i>esri_dataReviewer_reviewerRulesPane</i></td > 
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
@@ -124,59 +153,9 @@
                     <br>Condition: <i>esri_layouts_layoutPane</i></td > 
 </tr>
 <tr>
-<td>FORMAT<br><i>esri_layouts_extentIndicatorFormatTab</i> 
-                    <br>Extent Indicator
-                    <br>Condition: <i>esri_layouts_extentIndicatorCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_extentIndicatorGeneralizationFormatTab</i> 
-                    <br>Extent Indicator Generalization
-                    <br>Condition: <i>esri_layouts_extentIndicatorGeneralizationCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_extentIndicatorLeaderLineFormatTab</i> 
-                    <br>Extent Indicator Leader
-                    <br>Condition: <i>esri_layouts_extentIndicatorLeaderLineCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_extentIndicatorLeaderPolygonFormatTab</i> 
-                    <br>Extent Indicator Leader
-                    <br>Condition: <i>esri_layouts_extentIndicatorLeaderPolygonCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupBackgroundFormatTab</i> 
-                    <br>Group Background
-                    <br>Condition: <i>esri_layouts_groupBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupBorderFormatTab</i> 
-                    <br>Group Border
-                    <br>Condition: <i>esri_layouts_groupBorderCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupFormatTab</i> 
-                    <br>Group
-                    <br>Condition: <i>esri_layouts_groupCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupLineFormatTab</i> 
-                    <br>Group Line Symbol
-                    <br>Condition: <i>esri_layouts_groupLineCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupPointFormatTab</i> 
-                    <br>Group Point Symbol
-                    <br>Condition: <i>esri_layouts_groupPointCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupPolygonFormatTab</i> 
-                    <br>Group Polygon Symbol
-                    <br>Condition: <i>esri_layouts_groupPolygonCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_groupShadowFormatTab</i> 
-                    <br>Group Shadow
-                    <br>Condition: <i>esri_layouts_groupShadowCondition</i></td > 
+<td>FORMAT<br><i>esri_layouts_FormatTab</i> 
+                    <br>Element Formatting
+                    <br>Condition: <i>esri_layouts_selectedElementOrPartsCondition</i></td > 
 </tr>
 <tr>
 <td>LAYOUT<br><i>esri_layouts_homeTab</i> 
@@ -189,119 +168,9 @@
                     <br>Condition: <i>esri_layouts_layoutPane</i></td > 
 </tr>
 <tr>
-<td>FORMAT<br><i>esri_layouts_legendBackgroundFormatTab</i> 
-                    <br>Legend Background
-                    <br>Condition: <i>esri_layouts_legendBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_legendBorderFormatTab</i> 
-                    <br>Legend Border
-                    <br>Condition: <i>esri_layouts_legendBorderCondition</i></td > 
-</tr>
-<tr>
-<td>DESIGN<br><i>esri_layouts_legendDesignTab</i> 
-                    <br>Legend
-                    <br>Condition: <i>esri_layouts_legendDesignCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_legendFormatTab</i> 
-                    <br>Legend
-                    <br>Condition: <i>esri_layouts_legendCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_legendItemFormatTab</i> 
-                    <br>Legend Item
-                    <br>Condition: <i>esri_layouts_legendItemCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_legendShadowFormatTab</i> 
-                    <br>Legend Shadow
-                    <br>Condition: <i>esri_layouts_legendShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_lineFormatTab</i> 
-                    <br>Line Symbol
-                    <br>Condition: <i>esri_layouts_lineCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_mapFrameBackgroundFormatTab</i> 
-                    <br>Map Frame Background
-                    <br>Condition: <i>esri_layouts_mapFrameBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_mapFrameBorderFormatTab</i> 
-                    <br>Map Frame Border
-                    <br>Condition: <i>esri_layouts_mapFrameBorderCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_mapFrameFormatTab</i> 
-                    <br>Map Frame
-                    <br>Condition: <i>esri_layouts_mapFrameCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_mapFrameShadowFormatTab</i> 
-                    <br>Map Frame Shadow
-                    <br>Condition: <i>esri_layouts_mapFrameShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiElementFormatTab</i> 
-                    <br>Multiple Elements
-                    <br>Condition: <i>esri_layouts_multiElementCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiFrameBackgroundFormatTab</i> 
-                    <br>Multiple Frame Background
-                    <br>Condition: <i>esri_layouts_multiFrameBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiFrameBorderFormatTab</i> 
-                    <br>Multiple Frame Border
-                    <br>Condition: <i>esri_layouts_multiFrameBorderCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiFrameFormatTab</i> 
-                    <br>Multiple Frames
-                    <br>Condition: <i>esri_layouts_multiFrameCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiFrameShadowFormatTab</i> 
-                    <br>Multiple Frame Shadow
-                    <br>Condition: <i>esri_layouts_multiFrameShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiMapSurroundBackgroundFormatTab</i> 
-                    <br>Multiple Map Surround Background
-                    <br>Condition: <i>esri_layouts_multiMapSurroundBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiMapSurroundBorderFormatTab</i> 
-                    <br>Multiple Map Surround Border
-                    <br>Condition: <i>esri_layouts_multiMapSurroundBorderCondition</i></td > 
-</tr>
-<tr>
 <td>DESIGN<br><i>esri_layouts_multiMapSurroundDesignTab</i> 
                     <br>Multiple Map Surrounds
                     <br>Condition: <i>esri_layouts_multiMapSurroundDesignCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiMapSurroundFormatTab</i> 
-                    <br>Multiple Map Surrounds
-                    <br>Condition: <i>esri_layouts_multiMapSurroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_multiMapSurroundShadowFormatTab</i> 
-                    <br>Multiple Map Surround Shadow
-                    <br>Condition: <i>esri_layouts_multiMapSurroundShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_northArrowBackgroundFormatTab</i> 
-                    <br>North Arrow Background
-                    <br>Condition: <i>esri_layouts_northArrowBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_northArrowBorderFormatTab</i> 
-                    <br>North Arrow Border
-                    <br>Condition: <i>esri_layouts_northArrowBorderCondition</i></td > 
 </tr>
 <tr>
 <td>DESIGN<br><i>esri_layouts_northArrowDesignTab</i> 
@@ -309,104 +178,9 @@
                     <br>Condition: <i>esri_layouts_northArrowDesignCondition</i></td > 
 </tr>
 <tr>
-<td>FORMAT<br><i>esri_layouts_northArrowFormatTab</i> 
-                    <br>North Arrow
-                    <br>Condition: <i>esri_layouts_northArrowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_northArrowShadowFormatTab</i> 
-                    <br>North Arrow Shadow
-                    <br>Condition: <i>esri_layouts_northArrowShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_paragraphBackgroundFormatTab</i> 
-                    <br>Paragraph Background
-                    <br>Condition: <i>esri_layouts_paragraphBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_paragraphBorderFormatTab</i> 
-                    <br>Paragraph Border
-                    <br>Condition: <i>esri_layouts_paragraphBorderCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_paragraphFormatTab</i> 
-                    <br>Paragraph Symbol
-                    <br>Condition: <i>esri_layouts_paragraphCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_paragraphShadowFormatTab</i> 
-                    <br>Paragraph Shadow
-                    <br>Condition: <i>esri_layouts_paragraphShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_pictureBackgroundFormatTab</i> 
-                    <br>Picture Background
-                    <br>Condition: <i>esri_layouts_pictureBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_pictureBorderFormatTab</i> 
-                    <br>Picture Border
-                    <br>Condition: <i>esri_layouts_pictureBorderCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_pictureFormatTab</i> 
-                    <br>Picture
-                    <br>Condition: <i>esri_layouts_pictureCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_pictureShadowFormatTab</i> 
-                    <br>Picture Shadow
-                    <br>Condition: <i>esri_layouts_pictureShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_pointFormatTab</i> 
-                    <br>Point Symbol
-                    <br>Condition: <i>esri_layouts_pointCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_polygonFormatTab</i> 
-                    <br>Polygon Symbol
-                    <br>Condition: <i>esri_layouts_polygonCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarBackgroundFormatTab</i> 
-                    <br>Scale Bar Background
-                    <br>Condition: <i>esri_layouts_scaleBarBackgroundCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarBorderFormatTab</i> 
-                    <br>Scale Bar Border
-                    <br>Condition: <i>esri_layouts_scaleBarBorderCondition</i></td > 
-</tr>
-<tr>
 <td>DESIGN<br><i>esri_layouts_scaleBarDesignTab</i> 
                     <br>Scale Bar
                     <br>Condition: <i>esri_layouts_scaleBarDesignCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarFormatTab</i> 
-                    <br>Scale Bar
-                    <br>Condition: <i>esri_layouts_scaleBarCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarLineFormatTab</i> 
-                    <br>Scale Bar Line Symbol
-                    <br>Condition: <i>esri_layouts_scaleBarLineCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarPolygonFormatTab</i> 
-                    <br>Scale Bar Polygon Symbol
-                    <br>Condition: <i>esri_layouts_scaleBarPolygonCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_scaleBarShadowFormatTab</i> 
-                    <br>Scale Bar Shadow
-                    <br>Condition: <i>esri_layouts_scaleBarShadowCondition</i></td > 
-</tr>
-<tr>
-<td>FORMAT<br><i>esri_layouts_textFormatTab</i> 
-                    <br>Text Symbol
-                    <br>Condition: <i>esri_layouts_textCondition</i></td > 
 </tr>
 <tr>
 <td>VIEW<br><i>esri_layouts_viewTab</i> 
@@ -460,6 +234,11 @@
 <td>APPEARANCE<br><i>esri_mapping_featureLayerAppearanceTab</i> 
                     
                     <br>Condition: <i>esri_mapping_onlyFeatureLayersSelectedCondition</i></td > 
+</tr>
+<tr>
+<td>TOOLS<br><i>esri_mapping_featureLayerCadTab</i> 
+                    
+                    <br>Condition: <i>esri_mapping_onlyCadLayerSelectedCondition</i></td > 
 </tr>
 <tr>
 <td>DATA<br><i>esri_mapping_featureLayerDataTab</i> 

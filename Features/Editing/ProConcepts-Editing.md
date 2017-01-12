@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          06/16/2016
-ArcGIS Pro:    1.3
+Date:          12/30/2016
+ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -40,6 +40,7 @@ Visual Studio: 2013, 2015
      * [Error Scenarios](#error-scenarios)
      * [Aborting EditOperation Callbacks](#aborting-editoperation-callbacks)
      * [Refreshing the Map](#refreshing-the-map)
+     * [Checking for Unsaved Edits](#checking-for-unsaved-edits)
      * [Exceptions](#exceptions)
    * [Edit Session](#edit-session)
    * [Edit Events](#edit-events)
@@ -811,11 +812,19 @@ Note: If it is known that the edits being made are not going to affect the rende
 
 There are also overloads for Dataset and Datastore to perform invalidate when there are lots of edits.
 
+#### Checking for Unsaved Edits
+
+As described before, [Project.Current.HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, this would be true if there are edits to data in any datasource.
+
+In order to provide this info at a more granular level, the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14324.html) method on the [Datastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) provides capability to find out if there are edits to data within a specific datastore. It should be noted that the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14324.html) is an indication of whether there are edit operations executed in the current edit session that have not been saved yet. This means that when a short edit operation is executed, the HasEdits will be false at the end of the execution because the edit session is saved implicitly. But, once the first long edit operation is executed successfully, the HasEdits will be returned as true until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called.
+
+
 #### Exceptions####
 
 * Although it's recommended that file geodatabase and versioned enterprise geodatabase datasets should be edited in long edit operations, in future releases, the ability to perform edits on file geodatabase and versioned enterprise geodatabase datasets in short edit operations may be added.
 * Although it's recommended that, in a long edit operation, only file geodatabase and versioned enterprise geodatabase datasets be edited, and all the datasets being edited in the edit operation have to pass in as arguments to the callback, you could omit passing in a non-versioned dataset to the callback while actually editing that dataset in the edit operation. This will not fail, but undo or discard will not rollback the changes made to the non-versioned dataset.
 * Currently, there are no events being raised for Relationship class edits. This also includes the foreign key of the destination being changed or deleted.
+* For file geodatabase datasets, within the first edit operation, the HasEdits method will return false till the edit operation is complete. 
 
 ### Edit Session ###
 
