@@ -40,7 +40,7 @@ The following ProSnippets are available:
 * [Close ArcGIS Pro](ProSnippets-Framework#close-arcgis-pro)<br>
 * [Find a dockpane](ProSnippets-Framework#find-a-dockpane)<br>
 * [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
-* [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo-redo)<br>
+* [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo--redo)<br>
 * [Find a dockpane and obtain its ViewModel](ProSnippets-Framework#find-a-dockpane-and-obtain-its-viewmodel)<br>
 * [Display a Pro MessageBox](ProSnippets-Framework#display-a-pro-messagebox)<br>
 * [Add a toast notification](ProSnippets-Framework#add-a-toast-notification)<br>
