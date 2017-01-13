@@ -171,8 +171,8 @@ The following ProSnippets are available:
 * [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
 * [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
-* [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system-from-well-known-ids)<br>
-* [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system-from-a-string)<br>
+* [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-well-known-ids)<br>
+* [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
 * [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
@@ -198,16 +198,16 @@ The following ProSnippets are available:
 * [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
-* [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier-from-coordinates)<br>
-* [Construct a Cubic Bezier - from MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier-from-mappoints)<br>
-* [Construct a Cubic Bezier - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier-from-an-enumeration-of-mappoints)<br>
+* [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier---from-coordinates)<br>
+* [Construct a Cubic Bezier - from MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-mappoints)<br>
+* [Construct a Cubic Bezier - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-an-enumeration-of-mappoints)<br>
 * [Cubic Bezier Builder Properties](ProSnippets-Geometry#cubic-bezier-builder-properties)<br>
 * [Cubic Bezier Properties](ProSnippets-Geometry#cubic-bezier-properties)<br>
 * [Construct a Polyline (from a Cubic Bezier)](ProSnippets-Geometry#construct-a-polyline-from-a-cubic-bezier)<br>
-* [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc-using-an-interior-point)<br>
-* [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc-using-a-chord-length-and-bearing)<br>
-* [Construct a Circular Arc - using a center point and angle](ProSnippets-Geometry#construct-a-circular-arc-using-a-center-point-and-angle)<br>
-* [Construct a Circular Arc - using a center point and orientation](ProSnippets-Geometry#construct-a-circular-arc-using-a-center-point-and-orientation)<br>
+* [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
+* [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
+* [Construct a Circular Arc - using a center point and angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-angle)<br>
+* [Construct a Circular Arc - using a center point and orientation](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-orientation)<br>
 * [Construct a Circle](ProSnippets-Geometry#construct-a-circle)<br>
 * [Construct an Ellipse](ProSnippets-Geometry#construct-an-ellipse)<br>
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
@@ -244,8 +244,8 @@ The following ProSnippets are available:
 * [Expand envelopes](ProSnippets-Geometry#expand-envelopes)<br>
 * [Extend a polyline](ProSnippets-Geometry#extend-a-polyline)<br>
 * [GeodesicBuffer](ProSnippets-Geometry#geodesicbuffer)<br>
-* [GeodeticDensifyByDeviation - polyline](ProSnippets-Geometry#geodeticdensifybydeviation-polyline)<br>
-* [GeodeticDensifyByLength - polygon](ProSnippets-Geometry#geodeticdensifybylength-polygon)<br>
+* [GeodeticDensifyByDeviation - polyline](ProSnippets-Geometry#geodeticdensifybydeviation---polyline)<br>
+* [GeodeticDensifyByLength - polygon](ProSnippets-Geometry#geodeticdensifybylength---polygon)<br>
 * [GeodesicEllipse](ProSnippets-Geometry#geodesicellipse)<br>
 * [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
 * [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
@@ -270,13 +270,13 @@ The following ProSnippets are available:
 * [Rotate a MapPoint](ProSnippets-Geometry#rotate-a-mappoint)<br>
 * [Rotate a Polyline](ProSnippets-Geometry#rotate-a-polyline)<br>
 * [Set all Zs in a polyline](ProSnippets-Geometry#set-all-zs-in-a-polyline)<br>
-* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earth-s-ellipsoid-shapepreservingarea)<br>
-* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earth-s-ellipsoid-shapepreservinglength)<br>
+* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earth-s-ellipsoid---shapepreservingarea)<br>
+* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earth-s-ellipsoid---shapepreservinglength)<br>
 * [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
 * [Xxxx](ProSnippets-Geometry#xxxx)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
-* [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints-creates-a-multipoint)<br>
+* [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
 * [Union two Polygons](ProSnippets-Geometry#union-two-polygons)<br>
 * [Union many Polylines](ProSnippets-Geometry#union-many-polylines)<br>
 * [Union many Polygons](ProSnippets-Geometry#union-many-polygons)<br>
@@ -286,20 +286,20 @@ The following ProSnippets are available:
 * [Create Projection Transformation](ProSnippets-Geometry#create-projection-transformation)<br>
 * [Create HV Datum Transformation](ProSnippets-Geometry#create-hv-datum-transformation)<br>
 * [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
-* [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint-geocoordinatestring-conversion)<br>
-* [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit-convert-between-degrees-and-radians)<br>
-* [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit-create-an-angularunit-with-a-factory-code)<br>
-* [AngularUnit - Create a Custom AngularUnit](ProSnippets-Geometry#angularunit-create-a-custom-angularunit)<br>
-* [LinearUnit - Convert between feet and meters](ProSnippets-Geometry#linearunit-convert-between-feet-and-meters)<br>
-* [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit-convert-between-centimeters-and-millimeters)<br>
-* [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit-create-a-linearunit-with-a-factory-code)<br>
-* [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit-create-a-custom-linearunit)<br>
-* [LinearUnit - Convert to AreaUnit](ProSnippets-Geometry#linearunit-convert-to-areaunit)<br>
-* [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit-convert-between-square-feet-and-square-meters)<br>
-* [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit-convert-between-hectares-and-acres)<br>
-* [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit-convert-between-hectares-and-square-miles)<br>
-* [AreaUnit - Convert to LinearUnit](ProSnippets-Geometry#areaunit-convert-to-linearunit)<br>
-  
+* [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint---geocoordinatestring-conversion)<br>
+* [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit---convert-between-degrees-and-radians)<br>
+* [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit---create-an-angularunit-with-a-factory-code)<br>
+* [AngularUnit - Create a Custom AngularUnit](ProSnippets-Geometry#angularunit---create-a-custom-angularunit)<br>
+* [LinearUnit - Convert between feet and meters](ProSnippets-Geometry#linearunit---convert-between-feet-and-meters)<br>
+* [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit---convert-between-centimeters-and-millimeters)<br>
+* [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit---create-a-linearunit-with-a-factory-code)<br>
+* [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit---create-a-custom-linearunit)<br>
+* [LinearUnit - Convert to AreaUnit](ProSnippets-Geometry#linearunit---convert-to-areaunit)<br>
+* [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit---convert-between-square-feet-and-square-meters)<br>
+* [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit---convert-between-hectares-and-acres)<br>
+* [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit---convert-between-hectares-and-square-miles)<br>
+* [AreaUnit - Convert to LinearUnit](ProSnippets-Geometry#areaunit---convert-to-linearunit)<br>
+    
 ###Geoprocessing Snippets
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
