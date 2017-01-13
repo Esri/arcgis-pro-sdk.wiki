@@ -25,7 +25,7 @@ This ProGuide steps you through the process of implementing a configurable exten
 
 **Prerequisite**
 
-Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
+Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
 
 **Step 1**
 
@@ -54,7 +54,7 @@ Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. Thi
 
 **Step 2**
 
-Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework#condition-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
+Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#condition-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
 
 ```xml
 
@@ -76,7 +76,7 @@ Next, you'll create a corresponding condition in your module whose enabled/disab
 
 ```
 
-Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
+Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
 
 **Step 3**
 
