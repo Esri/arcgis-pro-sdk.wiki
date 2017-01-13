@@ -46,8 +46,8 @@ The following ProSnippets are available:
 * [Add a toast notification](ProSnippets-Framework#add-a-toast-notification)<br>
 * [Change a buttons caption or image](ProSnippets-Framework#change-a-buttons-caption-or-image)<br>
 * [Subscribe to Active Tool Changed Event](ProSnippets-Framework#subscribe-to-active-tool-changed-event)<br>
-* [Progressor - Simple and non-cancelable](ProSnippets-Framework#progressor-simple-and-non-cancelable)<br>
-* [Progressor - Cancelable](ProSnippets-Framework#progressor-cancelable)<br>
+* [Progressor - Simple and non-cancelable](ProSnippets-Framework#progressor---simple-and-non-cancelable)<br>
+* [Progressor - Cancelable](ProSnippets-Framework#progressor---cancelable)<br>
 * [Get an Image Resource from the Current Assembly](ProSnippets-Framework#get-an-image-resource-from-the-current-assembly)<br>
 * [Prevent ArcGIS Pro from Closing](ProSnippets-Framework#prevent-arcgis-pro-from-closing)<br>
 * [Position an embeddable control inside a MapView](ProSnippets-Framework#how-to-position-an-embeddable-control-inside-a-mapview)<br>
@@ -63,7 +63,7 @@ The following ProSnippets are available:
 * [Open project](ProSnippets-Content#open-project)<br>
 * [Current project](ProSnippets-Content#current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
-* [Get the project's default gdb path](ProSnippets-Content#get-the-project-s-default-gdb-path)<br>
+* [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close project](ProSnippets-Content#close-project)<br>
@@ -145,7 +145,7 @@ The following ProSnippets are available:
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
-* [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-row-feature)<br>
+* [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
 * [Obtaining a memory stream to modify or create Attachment data](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
@@ -158,7 +158,7 @@ The following ProSnippets are available:
 * [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
 * [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
 * [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
-* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgis-core-data-table-for-the-querydescription)<br>
+* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
 * [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
@@ -168,8 +168,8 @@ The following ProSnippets are available:
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
   
 ###Geometry Snippets
-* [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference-from-a-well-known-id)<br>
-* [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference-from-a-string)<br>
+* [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
+* [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
 * [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system-from-well-known-ids)<br>
 * [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system-from-a-string)<br>
@@ -178,24 +178,24 @@ The following ProSnippets are available:
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
 * [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
-* [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline-from-an-enumeration-of-mappoints)<br>
+* [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline---from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
 * [Get the parts of a Polyline](ProSnippets-Geometry#get-the-parts-of-a-polyline)<br>
 * [Enumerate the parts of a Polyline](ProSnippets-Geometry#enumerate-the-parts-of-a-polyline)<br>
 * [Reverse the order of points in a Polyline](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polyline)<br>
 * [Build a multi-part Polyline](ProSnippets-Geometry#build-a-multi-part-polyline)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
-* [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon-from-an-enumeration-of-mappoints)<br>
-* [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon-from-an-envelope)<br>
+* [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon---from-an-enumeration-of-mappoints)<br>
+* [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon---from-an-envelope)<br>
 * [Get the points of a Polygon](ProSnippets-Geometry#get-the-points-of-a-polygon)<br>
 * [Get the parts of a Polygon](ProSnippets-Geometry#get-the-parts-of-a-polygon)<br>
 * [Enumerate the parts of a Polygon](ProSnippets-Geometry#enumerate-the-parts-of-a-polygon)<br>
 * [Build a donut polygon](ProSnippets-Geometry#build-a-donut-polygon)<br>
 * [Construct an Envelope](ProSnippets-Geometry#construct-an-envelope)<br>
-* [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope-from-a-json-string)<br>
+* [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope---from-a-json-string)<br>
 * [Union two Envelopes](ProSnippets-Geometry#union-two-envelopes)<br>
 * [Expand an Envelope](ProSnippets-Geometry#expand-an-envelope)<br>
-* [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint-from-an-enumeration-of-mappoints)<br>
+* [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
 * [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier-from-coordinates)<br>
