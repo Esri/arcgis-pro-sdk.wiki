@@ -63,7 +63,7 @@ The following ProSnippets are available:
 * [Open project](ProSnippets-Content#open-project)<br>
 * [Current project](ProSnippets-Content#current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
-* [Get the project's default gdb path](ProSnippets-Content#get-the-project-s-default-gdb-path)<br>
+* [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close project](ProSnippets-Content#close-project)<br>
@@ -145,7 +145,7 @@ The following ProSnippets are available:
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
-* [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-row-feature)<br>
+* [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
 * [Obtaining a memory stream to modify or create Attachment data](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
@@ -158,7 +158,7 @@ The following ProSnippets are available:
 * [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
 * [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
 * [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
-* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgis-core-data-table-for-the-querydescription)<br>
+* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
 * [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
