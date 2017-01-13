@@ -8,7 +8,7 @@
 * [Open project](ProSnippets-Content#open-project)<br>
 * [Current project](ProSnippets-Content#current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
-* [Get the project's default gdb path](ProSnippets-Content#get-the-project-s-default-gdb-path)<br>
+* [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close project](ProSnippets-Content#close-project)<br>

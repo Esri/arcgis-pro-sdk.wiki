@@ -2,8 +2,8 @@
 
 ### ProSnippets: Geometry
 
-* [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference-from-a-well-known-id)<br>
-* [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference-from-a-string)<br>
+* [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
+* [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
 * [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system-from-well-known-ids)<br>
 * [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system-from-a-string)<br>
@@ -12,24 +12,24 @@
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
 * [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
-* [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline-from-an-enumeration-of-mappoints)<br>
+* [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline---from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
 * [Get the parts of a Polyline](ProSnippets-Geometry#get-the-parts-of-a-polyline)<br>
 * [Enumerate the parts of a Polyline](ProSnippets-Geometry#enumerate-the-parts-of-a-polyline)<br>
 * [Reverse the order of points in a Polyline](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polyline)<br>
 * [Build a multi-part Polyline](ProSnippets-Geometry#build-a-multi-part-polyline)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
-* [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon-from-an-enumeration-of-mappoints)<br>
-* [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon-from-an-envelope)<br>
+* [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon---from-an-enumeration-of-mappoints)<br>
+* [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon---from-an-envelope)<br>
 * [Get the points of a Polygon](ProSnippets-Geometry#get-the-points-of-a-polygon)<br>
 * [Get the parts of a Polygon](ProSnippets-Geometry#get-the-parts-of-a-polygon)<br>
 * [Enumerate the parts of a Polygon](ProSnippets-Geometry#enumerate-the-parts-of-a-polygon)<br>
 * [Build a donut polygon](ProSnippets-Geometry#build-a-donut-polygon)<br>
 * [Construct an Envelope](ProSnippets-Geometry#construct-an-envelope)<br>
-* [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope-from-a-json-string)<br>
+* [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope---from-a-json-string)<br>
 * [Union two Envelopes](ProSnippets-Geometry#union-two-envelopes)<br>
 * [Expand an Envelope](ProSnippets-Geometry#expand-an-envelope)<br>
-* [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint-from-an-enumeration-of-mappoints)<br>
+* [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
 * [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier-from-coordinates)<br>

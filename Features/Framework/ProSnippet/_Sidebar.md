@@ -17,8 +17,8 @@
 * [Add a toast notification](ProSnippets-Framework#add-a-toast-notification)<br>
 * [Change a buttons caption or image](ProSnippets-Framework#change-a-buttons-caption-or-image)<br>
 * [Subscribe to Active Tool Changed Event](ProSnippets-Framework#subscribe-to-active-tool-changed-event)<br>
-* [Progressor - Simple and non-cancelable](ProSnippets-Framework#progressor-simple-and-non-cancelable)<br>
-* [Progressor - Cancelable](ProSnippets-Framework#progressor-cancelable)<br>
+* [Progressor - Simple and non-cancelable](ProSnippets-Framework#progressor---simple-and-non-cancelable)<br>
+* [Progressor - Cancelable](ProSnippets-Framework#progressor---cancelable)<br>
 * [Get an Image Resource from the Current Assembly](ProSnippets-Framework#get-an-image-resource-from-the-current-assembly)<br>
 * [Prevent ArcGIS Pro from Closing](ProSnippets-Framework#prevent-arcgis-pro-from-closing)<br>
 * [Position an embeddable control inside a MapView](ProSnippets-Framework#how-to-position-an-embeddable-control-inside-a-mapview)<br>
