@@ -390,7 +390,7 @@ The following ProSnippets are available:
 * [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
 * [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
 * [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
-* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-map---s-basemap-layer)<br>
+* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
 * [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
 * [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
