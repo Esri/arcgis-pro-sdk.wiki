@@ -228,7 +228,7 @@ The following ProSnippets are available:
 * [Buffer many different Geometry Types](ProSnippets-Geometry#buffer-many-different-geometry-types)<br>
 * [Interpolate Z values on a polyline](ProSnippets-Geometry#interpolate-z-values-on-a-polyline)<br>
 * [Interpolate M values on a polygon](ProSnippets-Geometry#interpolate-m-values-on-a-polygon)<br>
-* [Center an envelope around X,Y](ProSnippets-Geometry#center-an-envelope-around-x-y)<br>
+* [Center an envelope around X,Y](ProSnippets-Geometry#center-an-envelope-around-xy)<br>
 * [Find the centroid of geometries](ProSnippets-Geometry#find-the-centroid-of-geometries)<br>
 * [Clip a Polyline](ProSnippets-Geometry#clip-a-polyline)<br>
 * [Clip a Polyline by a Polygon](ProSnippets-Geometry#clip-a-polyline-by-a-polygon)<br>
@@ -270,8 +270,8 @@ The following ProSnippets are available:
 * [Rotate a MapPoint](ProSnippets-Geometry#rotate-a-mappoint)<br>
 * [Rotate a Polyline](ProSnippets-Geometry#rotate-a-polyline)<br>
 * [Set all Zs in a polyline](ProSnippets-Geometry#set-all-zs-in-a-polyline)<br>
-* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earth-s-ellipsoid---shapepreservingarea)<br>
-* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earth-s-ellipsoid---shapepreservinglength)<br>
+* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
+* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
 * [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
 * [Xxxx](ProSnippets-Geometry#xxxx)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
