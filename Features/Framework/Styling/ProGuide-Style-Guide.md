@@ -271,7 +271,7 @@ In a DataGrid control, delete any properties setting the AlternateBackgroundColo
 ###Galleries
 
 Default Style: Yes  
-Available styles: [_GalleryItemBackground_](#GalleryItemBackground), [_GalleryItemTextStyle_](#GalleryItemTextStyle)
+Available styles: [_GalleryItemBackground_](#galleryitembackground), [_GalleryItemTextStyle_](#galleryitemtextstyle)
 
 #### Default background and text styling for gallery items
 
