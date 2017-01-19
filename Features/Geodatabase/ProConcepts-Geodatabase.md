@@ -93,7 +93,7 @@ In the ArcGIS.Core.Data API, [Datastore] (http://pro.arcgis.com/en/pro-app/sdk/a
 
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service or a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 
-<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center" height="600" width="1200" ></a>
+<img src="http://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center" height="600" width="1200" ></a>
 
 In the ArcGIS.Core.Data API, the [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
@@ -267,7 +267,7 @@ The QueryDescription object defines several getters that can be used to determin
 
 #### FeatureService
 
-The [FeatureService] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7049.html) class represents a feature service and provides access to the datasets contained in the feature service. The FeatureService constructor takes a [ServiceConnectionProperties] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7642.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
+The [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class represents a feature service and provides access to the datasets contained in the feature service. The Geodatabase class has an overloaded constructor which takes a [ServiceConnectionProperties] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7642.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
 
 The three kinds of environments in which feature services can be hosted are as follows:
 * Feature services hosted on ArcGIS Online
@@ -278,7 +278,7 @@ For feature services hosted on ArcGIS Online, the feature service connection use
 
 ```C#
 var serviceConnectionProperties = new ServiceConnectionProperties(new Uri("http://federated-server.com/server/rest/services/Hosted/CampusEditing/FeatureServer"));
-FeatureService featureService = new FeatureService(serviceConnectionProperties);
+Geodatabase geodatabase = new Geodatabase(serviceConnectionProperties);
 ```
 
 For feature services hosted on an ArcGIS server (which is not federated with Portal for ArcGIS), the credentials must be passed in by assigning them to the User and Password properties on the ServiceConnectionProperties object.
@@ -289,7 +289,7 @@ var serviceConnectionProperties = new ServiceConnectionProperties(new Uri("https
   User = "username",
   Password = "password",
 };
-FeatureService featureService = new FeatureService(serviceConnectionProperties);
+Geodatabase geodatabase = new Geodatabase(serviceConnectionProperties);
 ```
 
 #### Shapefile
@@ -395,7 +395,7 @@ In the geodatabase, attributes are managed in tables based on the following simp
 * Each column has a data type, such as integer, decimal number, character, or date.
 * A series of relational functions and operators (such as SQL) is available to operate on the tables and their data elements.
 
-<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />
+<img src="http://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />
 
 In the ArcGIS.Core.Data API, [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) objects can be obtained in the following ways:
 
@@ -404,12 +404,10 @@ In the ArcGIS.Core.Data API, [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-r
 ```C#
 ArcGIS.Core.Data.Table table = geodatabase.OpenDataset<ArcGIS.Core.Data.Table>("TableName");
 ```
-
-* From the [FeatureService] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7049.html) object:
-Since the feature service datasets are identified via IDs, the OpenDataset<T> on the FeatureService accepts an integer representing the ID or a string representation of the ID for the table.
+  
+  In case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the table
 ```C#
-ArcGIS.Core.Data.Table tableFromAliasName = featureService.OpenDataset<ArcGIS.Core.Data.Table>("TableAlias");
-ArcGIS.Core.Data.Table tableFromID = featureService.OpenDataset<ArcGIS.Core.Data.Table>(2);
+ArcGIS.Core.Data.Table table = geodatabase.OpenDataset.OpenDataset<ArcGIS.Core.Data.Table>("2");
 ```
 
 * From the [FeatureLayer] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11584.html) object:
@@ -439,7 +437,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 
 In the following images, points, lines, and polygons are used to represent three datasets for the same area: park and recreation area locations as points, roads as lines, and facility sites as polygons
 
-<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
+<img src="http://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
 
 In the ArcGIS.Core.Data API, the [FeatureClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) class inherits from the [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) class. Obtaining [FeatureClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) objects is similar to obtaining [Table] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) objects as shown in the following examples:
 
@@ -448,12 +446,10 @@ In the ArcGIS.Core.Data API, the [FeatureClass] (http://pro.arcgis.com/en/pro-ap
 ```C#
 ArcGIS.Core.Data.FeatureClass table = geodatabase.OpenDataset<ArcGIS.Core.Data.FeatureClass>("FeatureClassName");
 ```
-
-* From the [FeatureService] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7049.html) object:
-Since the feature service datasets are identified via IDs, the OpenDataset<T> on the FeatureService accepts an integer representing the layer ID or a string representation of the layer ID.
+  
+  In case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the feature class
 ```C#
-ArcGIS.Core.Data.FeatureClass featureClassFromAliasName = featureService.OpenDataset<ArcGIS.Core.Data.FeatureClass>("LayerAlias");
-ArcGIS.Core.Data.FeatureClass featureClassFromID = featureService.OpenDataset<ArcGIS.Core.Data.FeatureClass>(2);
+ArcGIS.Core.Data.FeatureClass featureClass = geodatabase.OpenDataset.OpenDataset<ArcGIS.Core.Data.FeatureClass>("2");
 ```
 
 * From the [FeatureLayer] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11584.html) object:
@@ -520,7 +516,7 @@ Relationship classes help validate, and in some cases ensure, referential integr
 
 Note: The many-to-many relationship classes are considered attributed relationship classes. They can still be opened as relationship classes, but they can also be opened as attributed relationship classes.
 
-<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
+<img src="http://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
 
 The [ArcGIS.Core.Data.RelationshipClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7565.html) object can only be obtained from the [Geodatabase] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object.
 
@@ -533,12 +529,11 @@ For more information on working with relationship classes, see [Working with rel
 
 Since relationship classes without a backing table are not first class entities in feature services, they do not have IDs or aliases assigned to them. Therefore, the only way to open non-attributed relationship classes is to specify the origin and destination layers that are involved in the relationship class.
 
-To open relationship classes in a feature service, the [FeatureService.OpenRelationshipClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7062.html) method takes either a pair of integers representing the origin and destination layer IDs or a pair of strings representing layer IDs of the origin and destination layers. The first parameter is the origin layer ID or layer alias and the second parameter is the destination layer ID or the layer alias. The return value is an IReadOnlyList of Relationship class objects, because there could be more than one relationship between the specified layers. Note that the order of the parameters makes a difference as to what relationship classes are returned.
+To open relationship classes from a Geodatabase object representing a feature service, the [Geodatabase.OpenRelationshipClass] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15003.html) method takes a pair of strings representing layer IDs of the origin and destination layers. The first parameter is the origin layer ID and the second parameter is the destination layer ID. The return value is an IReadOnlyList of Relationship class objects, because there could be more than one relationship between the specified layers. Note that the order of the parameters makes a difference as to what relationship classes are returned.
 
 ```C#
-IReadOnlyList<ArcGIS.Core.Data.RelationshipClass> srcToDestRelClasses = featureService.OpenRelationshipClass(0, 2));
-IReadOnlyList<ArcGIS.Core.Data.RelationshipClass> destToSrcRelClasses = featureService.OpenRelationshipClass(2, 0)); //Not the same as above
-IReadOnlyList<ArcGIS.Core.Data.RelationshipClass> srcToDestAliasRelClasses = featureService.OpenRelationshipClass("sourceLayer", "destinationLayer"));
+IReadOnlyList<ArcGIS.Core.Data.RelationshipClass> srcToDestRelClasses = geodatabase.OpenRelationshipClass("0", "2"));
+IReadOnlyList<ArcGIS.Core.Data.RelationshipClass> destToSrcRelClasses = geodatabase.OpenRelationshipClass("2", "0")); //Not the same as above
 ```
 
 ##### Attributed relationship classes
@@ -558,11 +553,10 @@ For more information on working with relationship classes, see [Working with rel
 
 ###### Attributed relationship classes in a feature service
 
-Attributed relationship classes have a corresponding table backing them, and the tables have IDs associated with them. Thus, to open attributed relationship classes, the OpenDataset<AttributedRelationshipClass> method is used with the integer ID or string representation of the ID for the backing table.
+Attributed relationship classes have a corresponding table backing them, and the tables have IDs associated with them. Thus, to open attributed relationship classes, the OpenDataset<AttributedRelationshipClass> method is used with the string representation of the ID for the backing table.
 
 ```C#
-ArcGIS.Core.Data.AttributedRelationshipClass attributedRelationshipClass = featureService.OpenDataset<AttributedRelationshipClass>(4));
-ArcGIS.Core.Data.AttributedRelationshipClass attributedRelationshipClassForAlias = featureService.OpenDataset<AttributedRelationshipClass>("attributedRelationshipAlias"));
+ArcGIS.Core.Data.AttributedRelationshipClass attributedRelationshipClass = geodatabase.OpenDataset<AttributedRelationshipClass>("4"));
 ```
 
 #### Definitions
