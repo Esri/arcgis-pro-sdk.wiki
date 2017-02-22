@@ -100,9 +100,9 @@ Any failure in the initialization sequence will result in a ```System.Exception`
 
 Automating ArcGIS Pro Mapping is supported in **arcpy.mp**. You can find more information in [what-is-arcpy-.htm](http://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm) and in this tutorial: [ArcGIS Pro map automation with python](http://video.arcgis.com/watch/4454/arcgis-pro-map-automation-with-python) from the ESRI Developer Summit 2015. There are no plans to provide an ArcEngine equivalent for ArcGIS Pro.
 
-### Editing The Geodatabase
+### Editing the Geodatabase
 
-Editing geodatabase features via the ArcGIS.Core.Data geodatabase API is not supported at ArcGIS Pro version 1.1
+In order to edit datasets in a Geodatabase while running ArcGIS.Core external to the ArcGIS Pro Add-in framework, the ArcGIS.Core.Data namespace provides the Geodatabase.ApplyEdits method. See [Editing in stand-alone mode](ProConcepts-Geodatabase#editing-in-stand-alone-mode) for more details.
 
 ### Deployment
 
