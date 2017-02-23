@@ -58,7 +58,7 @@ Visual Studio: 2013, 2015
     * [Deleting attachments] (#deleting-attachments) <br>
 * [Editing datastores] (#editing-datastores) <br>
   * [Editing in add-in mode] (#editing-in-addin-mode) <br>
-  * [Editing in stand-alone mode] (#editing-in-standalone-mode) <br>
+  * [Editing in stand-alone mode] (#editing-in-stand-alone-mode) <br>
 * [MCT exclusions] (#mct-exclusions)
 * [Known issues] (#known-issues)<br>
 
