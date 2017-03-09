@@ -20,6 +20,7 @@ Certain UI elements such as TextBlocks, radio buttons, etc do not need any styli
 * [Colors](#colors)
 * [Combo boxes](#combo-box)
 * [DataGrid](#datagrid)
+* [Expanders](#expanders)
 * [Galleries](#galleries)
 * [Hyperlinks](#hyperlinks)
 * [Label](#label)
@@ -267,6 +268,33 @@ In a DataGrid control, delete any properties setting the AlternateBackgroundColo
 ```
 
 ![DataGrid](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DataGrid.png "DataGrid")
+
+###Expanders
+
+Default Style: No  
+Available Styles:  
+
+<table class="tg table table-bordered table-striped">
+<tr><th>Style name</th><th>Expander</th></tr>
+<tr>
+<td><i>Esri_ExpanderHeader</i></td><td>Header can be defined as a string or element in expander</td>
+</tr>
+<tr>
+<td><i>Esri_ExpanderNoBorder</i></td><td>Expander without a border</td> 
+</tr>
+<tr>
+<td><i>Esri_ExpanderWithBorder</i></td><td>Expander with a border</td> 
+</tr>
+<tr>
+<td><i>Esri_ExpanderWithGripper</i></td><td>Expander with a gripper</td> 
+</tr>
+<tr>
+<td><i>Esri_ExpanderWithPlusButton</i></td><td>Expander with a plus button</td>
+</tr>
+<tr>
+<td><i>Esri_ExpanderWithPlusButtonAndGripper</i></td> <td>Expander with plus button and gripper</td>
+</tr>
+</table>
 
 ###Galleries
 
