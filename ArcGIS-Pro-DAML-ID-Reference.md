@@ -1,4 +1,4 @@
-*[Category](Category DAML ID Reference)
+* [Category](Category_DAML_ID_Reference)
 * Controls
 	* [Buttons](Button DAML ID Reference)
 	* [Check box](check box DAML ID Reference)
