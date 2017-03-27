@@ -10,7 +10,7 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
 
-#####In this topic
+##### In this topic
 
 * [How to declare a dockpane](#how-to-declare-a-dockpane)<br>
 * [Find a dockpane](#find-a-dockpane)<br>
@@ -18,7 +18,7 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 * [Customize loading message](#customize-loading-message)<br>
 * [Support drag and drop](#support-drag-and-drop)<br>
 
-###How to declare a dockpane
+### How to declare a dockpane
 Dockpanes are modeless dialogs that can be docked at the top, right, left, or bottom of the view area within the application. Dockpanes can also be grouped with other dockpanes and docked relative to each other (that is, below, above, and so on), and can also be undocked and floated. Finally, dockpanes can also be pinned or unpinned so that they slide back into the frame to save space.  For each dockpane — each a logical singleton — the framework persists and preserves the docking state so that when shown in subsequent sessions, dockpanes appear in the same positions and in the same state.
 
 The example below shows the declaration of a dockpane. This dockpane specifies a content element that has only a className attribute. When the framework creates the dock pane, it also creates its content class and will set the content’s data context to the dockpane. This automatic binding allows you to use the MVVM pattern when developing dockpanes. For example, a well-designed dockpane will have as little logic as possible in its XAML code behind; instead, all of the controls in the XAML should be bound to properties in the dockpane base class. The dockpane bases classes should be regarded as view-models.
@@ -47,16 +47,16 @@ Dockpanes can be established with a **condition** so that their content only app
 </dockPanes>
 ```
 
-###Find a dockpane
+### Find a dockpane
 Use the following code to find a dockpane (you need the DAML ID):
 ```c#
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 ```
 
-###Customize initial position
+### Customize initial position
 Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docking state of your dockpane. Dock allows values of left, right, top, bottom, float, or group. Use the **dockWith** attribute to specify a dockpane that yours is to be positioned relative to. 
 
-####Dock to the left
+#### Dock to the left
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -67,7 +67,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-####Float
+#### Float
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -78,7 +78,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-####Dock with project dockpane
+#### Dock with project dockpane
 ```xml
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
@@ -89,13 +89,13 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 </dockPanes>
 ```
 
-###Customize loading message
+### Customize loading message
 During initialization, the framework provides a circular progressor that draws on top of the dockpane window. By default, the progressor displays the loading message as Loading _Caption_. The loading message can be optionally set in DAML using the **delayLoadMessage** attribute and updated at runtime.  
 
-###Support drag and drop
+### Support drag and drop
 Dockpanes have the option of allowing the drop target to be either the entire dockable window or a specific control such as treeview or listview on the dockable window.
 
-####Allow drop to entire dockable window
+#### Allow drop to entire dockable window
 To allow dropping data to the entire dockable window, set the DAML attribute **isDropTarget** to true. 
 ```xml
 <dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" 
@@ -103,7 +103,7 @@ To allow dropping data to the entire dockable window, set the DAML attribute **i
 ```
 The dockpane’s view model also needs to override the **OnDragOver** and **OnDrop** methods of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 
-####Only allow drop to a specific control on a dockable window
+#### Only allow drop to a specific control on a dockable window
 By default, the **isDropTarget** attribute is set to false, meaning the dockpane should specify a UI element in XAML as the drop target. In the example below, the listbox handles drop:    
 
 ```xml          

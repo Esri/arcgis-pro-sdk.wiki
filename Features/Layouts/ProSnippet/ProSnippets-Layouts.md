@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Retrieve layout project items
+## Retrieve layout project items
 ```cs
 // get all the layouts
 IEnumerable<LayoutProjectItem> layouts = Project.Current.GetItems<LayoutProjectItem>();
@@ -27,7 +27,7 @@ if (layoutItem != null)
 }
 ```
   
-##Change layout properties
+## Change layout properties
 ```cs
 // get the project item
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -54,7 +54,7 @@ if (layoutItem != null)
 }
 ```
   
-##Find an element
+## Find an element
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -77,7 +77,7 @@ if (layoutItem != null)
 }
 ```
   
-##Update element properties
+## Update element properties
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -89,7 +89,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Delete an element
+## Delete an element
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -103,7 +103,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Group elements
+## Group elements
 ```cs
 if (element is GroupElement)
 {
@@ -116,7 +116,7 @@ if (element is GroupElement)
 }
 ```
   
-##Update Text Element properties
+## Update Text Element properties
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -148,7 +148,7 @@ if (layoutItem != null)
 }
 ```
   
-##Update a picture element
+## Update a picture element
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -165,7 +165,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Update a map surround
+## Update a map surround
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -186,7 +186,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Lock an element
+## Lock an element
 ```cs
 // The Locked property is displayed in the TOC as a lock symbol next to each element.  
 // If locked the element can't be selected in the layout using the graphic 
@@ -212,7 +212,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Update an elements transparency
+## Update an elements transparency
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -233,7 +233,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Clone an element
+## Clone an element
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -258,7 +258,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Access map frame and map bookmarks from Layout
+## Access map frame and map bookmarks from Layout
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -306,7 +306,7 @@ if (layoutItem != null)
 }
 ```
   
-##Export a layout
+## Export a layout
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -411,7 +411,7 @@ if (layoutItem != null)
 }
 ```
   
-##Export a map frame
+## Export a map frame
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
@@ -446,7 +446,7 @@ if (layoutItem != null)
 
 ```
   
-##Export the active Mapview
+## Export the active Mapview
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {

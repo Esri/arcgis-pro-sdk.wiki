@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Find edit template by name on a layer
+## Find edit template by name on a layer
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -23,7 +23,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Create a feature using the current template
+## Create a feature using the current template
 ```cs
 var myTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
 var myGeometry = _geometry;
@@ -35,7 +35,7 @@ op.Create(myTemplate, myGeometry);
 op.Execute();
 ```
   
-##Create feature from modified inspector
+## Create feature from modified inspector
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -47,7 +47,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Create features from a CSV file
+## Create features from a CSV file
 ```cs
 //Run on MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -78,7 +78,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Search for layer features and update a field
+## Search for layer features and update a field
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -105,7 +105,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Edit Operation Create Features
+## Edit Operation Create Features
 ```cs
 var createFeatures = new EditOperation();
 createFeatures.Name = "Create Features";
@@ -140,7 +140,7 @@ createFeatures.Create(this.CurrentTemplate, polygon);
 
 ```
   
-##Edit Operation Clip Features
+## Edit Operation Clip Features
 ```cs
 var clipFeatures = new EditOperation();
 clipFeatures.Name = "Clip Features";
@@ -154,7 +154,7 @@ clipFeatures.Name = "Clip Features";
 
 ```
   
-##Edit Operation Cut Features
+## Edit Operation Cut Features
 ```cs
 var select = MapView.Active.SelectFeatures(clipPoly);
 
@@ -177,7 +177,7 @@ var select = MapView.Active.SelectFeatures(clipPoly);
 
 ```
   
-##Edit Operation Delete Features
+## Edit Operation Delete Features
 ```cs
 var deleteFeatures = new EditOperation();
 deleteFeatures.Name = "Delete Features";
@@ -201,7 +201,7 @@ deleteFeatures.Execute();
 
 ```
   
-##Edit Operation Duplicate Features
+## Edit Operation Duplicate Features
 ```cs
 var duplicateFeatures = new EditOperation();
 duplicateFeatures.Name = "Duplicate Features";
@@ -218,7 +218,7 @@ duplicateFeatures.Execute();
 
 ```
   
-##Edit Operation Explode Features
+## Edit Operation Explode Features
 ```cs
 var explodeFeatures = new EditOperation();
 explodeFeatures.Name = "Explode Features";
@@ -236,7 +236,7 @@ explodeFeatures.Execute();
 
 ```
   
-##Edit Operation Merge Features
+## Edit Operation Merge Features
 ```cs
 var mergeFeatures = new EditOperation();
 mergeFeatures.Name = "Merge Features";
@@ -267,7 +267,7 @@ mergeFeatures.Execute();
 
 ```
   
-##Edit Operation Modify Features
+## Edit Operation Modify Features
 ```cs
 var modifyFeatures = new EditOperation();
 modifyFeatures.Name = "Modify Features";
@@ -296,7 +296,7 @@ modifyFeatures.Execute();
 
 ```
   
-##Edit Operation Planarize Features
+## Edit Operation Planarize Features
 ```cs
 var planarizeFeatures = new EditOperation();
 planarizeFeatures.Name = "Planarize Features";
@@ -313,7 +313,7 @@ planarizeFeatures.Execute();
 
 ```
   
-##Edit Operation Reshape Features
+## Edit Operation Reshape Features
 ```cs
 var reshapeFeatures = new EditOperation();
 reshapeFeatures.Name = "Reshape Features";
@@ -335,7 +335,7 @@ reshapeFeatures.Execute();
 
 ```
   
-##Edit Operation Rotate Features
+## Edit Operation Rotate Features
 ```cs
 var rotateFeatures = new EditOperation();
 rotateFeatures.Name = "Rotate Features";
@@ -357,7 +357,7 @@ rotateFeatures.Execute();
 
 ```
   
-##Edit Operation Scale Features
+## Edit Operation Scale Features
 ```cs
 var scaleFeatures = new EditOperation();
 scaleFeatures.Name = "Scale Features";
@@ -378,7 +378,7 @@ scaleFeatures.Execute();
 
 ```
   
-##Edit Operation SplitAtPoints Features
+## Edit Operation SplitAtPoints Features
 ```cs
 var splitAtPointsFeatures = new EditOperation();
 splitAtPointsFeatures.Name = "SplitAtPoints Features";
@@ -397,7 +397,7 @@ splitAtPointsFeatures.Execute();
 
 ```
   
-##Edit Operation Transform Features
+## Edit Operation Transform Features
 ```cs
 var transformFeatures = new EditOperation();
 transformFeatures.Name = "Transform Features";
@@ -423,7 +423,7 @@ splitAtPointsFeatures.Execute();
 
 ```
   
-##Edit Operation Perform a Clip, Cut, and Planarize
+## Edit Operation Perform a Clip, Cut, and Planarize
 ```cs
 //Multiple operations can be performed by a single
 //edit operation.
@@ -442,7 +442,7 @@ clipCutPlanarizeFeatures.Execute();
 
 ```
   
-##Edit Operation Chain Edit Operations
+## Edit Operation Chain Edit Operations
 ```cs
 //Chaining operations is a special case. Use "Chained Operations" when you require multiple transactions 
 //to be undo-able with a single "Undo".
@@ -478,7 +478,7 @@ editOperation2.Execute();
 
 ```
   
-##Load map selection into Inspector
+## Load map selection into Inspector
 ```cs
 // get the currently selected features in the map
 var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
@@ -490,7 +490,7 @@ var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
 await inspector.LoadAsync(firstSelectionSet.Key, firstSelectionSet.Value);
 ```
   
-##Load the first feature of a layer into the inspector
+## Load the first feature of a layer into the inspector
 ```cs
 // get the first feature layer in the map
 var firstFeatureLayer = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetLayersAsFlattenedList().
@@ -501,7 +501,7 @@ var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
 await inspector.LoadAsync(firstFeatureLayer, oid);
 ```
   
-##Load map selection into Inspector and Change Attributes
+## Load map selection into Inspector and Change Attributes
 ```cs
 // get the currently selected features in the map
 var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
@@ -518,7 +518,7 @@ inspector["Description"] = "The new value.";
 await inspector.ApplyAsync();
 ```
   
-##Change default edit tool for a template
+## Change default edit tool for a template
   
 Requires **C# 6.0** to compile.  
 

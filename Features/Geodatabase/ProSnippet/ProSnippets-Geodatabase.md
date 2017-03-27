@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Obtaining related Feature Classes from a Relationship Class
+## Obtaining related Feature Classes from a Relationship Class
   
 Requires **C# 6.0** to compile.  
 
@@ -38,7 +38,7 @@ public async Task GetFeatureClassesInRelationshipClassAsync()
 }
 ```
   
-##Opening a File Geodatabase given the path
+## Opening a File Geodatabase given the path
 ```cs
 public async Task OpenFileGDB()
 {
@@ -61,7 +61,7 @@ public async Task OpenFileGDB()
 
 ```
   
-##Opening an Enterprise Geodatabase using connection properties
+## Opening an Enterprise Geodatabase using connection properties
 ```cs
 public async Task OpenEnterpriseGeodatabase()
 {
@@ -93,7 +93,7 @@ public async Task OpenEnterpriseGeodatabase()
 
 ```
   
-##Opening an Enterprise Geodatabase using sde file path
+## Opening an Enterprise Geodatabase using sde file path
 ```cs
 public async Task OpenEnterpriseGeodatabaseUsingSDEFilePath()
 {
@@ -108,7 +108,7 @@ public async Task OpenEnterpriseGeodatabaseUsingSDEFilePath()
 
 ```
   
-##Obtaining Geodatabase from Project Item
+## Obtaining Geodatabase from Project Item
 ```cs
 public async Task ObtainingGeodatabaseFromProjectItem()
 {
@@ -133,7 +133,7 @@ public async Task ObtainingGeodatabaseFromProjectItem()
 
 ```
   
-##Obtaining Geodatabase from FeatureLayer
+## Obtaining Geodatabase from FeatureLayer
 ```cs
 public async Task ObtainingGeodatabaseFromFeatureLayer()
 {
@@ -157,7 +157,7 @@ public async Task ObtainingGeodatabaseFromFeatureLayer()
 
 ```
   
-##Opening datasets from Geodatabase
+## Opening datasets from Geodatabase
 ```cs
 public async Task OpeningDatasetsFromGeodatabase()
 {
@@ -196,7 +196,7 @@ public async Task OpeningDatasetsFromGeodatabase()
 
 ```
   
-##Obtaining Definition from Geodatabase
+## Obtaining Definition from Geodatabase
 ```cs
 public async Task ObtainingDefinitionFromGeodatabase()
 {
@@ -221,7 +221,7 @@ public async Task ObtainingDefinitionFromGeodatabase()
 
 ```
   
-##Obtaining List of Defintions from Geodatabase
+## Obtaining List of Defintions from Geodatabase
 ```cs
 public async Task ObtainingDefinitionsFromGeodatabase()
 {
@@ -244,7 +244,7 @@ public async Task ObtainingDefinitionsFromGeodatabase()
 
 ```
   
-##Obtaining Related Defintions from Geodatabase
+## Obtaining Related Defintions from Geodatabase
 ```cs
 public async Task ObtainingRelatedDefinitionsFromGeodatabase()
 {
@@ -272,7 +272,7 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
 
 ```
   
-##Searching a Table using QueryFilter
+## Searching a Table using QueryFilter
 ```cs
 public async Task SearchingATable()
 {
@@ -317,7 +317,7 @@ public async Task SearchingATable()
 
 ```
   
-##Searching a FeatureClass using SpatialQueryFilter
+## Searching a FeatureClass using SpatialQueryFilter
 ```cs
 public async Task SearchingAFeatureClass()
 {
@@ -359,7 +359,7 @@ public async Task SearchingAFeatureClass()
 
 ```
   
-##Selecting Rows from a Table
+## Selecting Rows from a Table
 ```cs
 public async Task SelectingRowsFromATable()
 {
@@ -387,7 +387,7 @@ public async Task SelectingRowsFromATable()
 
 ```
   
-##Selecting Features from a FeatureClass
+## Selecting Features from a FeatureClass
 ```cs
 public async Task SelectingFeaturesFromAFeatureClass()
 {
@@ -429,7 +429,7 @@ public async Task SelectingFeaturesFromAFeatureClass()
 
 ```
   
-##Creating a Row
+## Creating a Row
 ```cs
 public async Task CreatingARow()
 {
@@ -485,7 +485,7 @@ public async Task CreatingARow()
 
 ```
   
-##Creating a Feature
+## Creating a Feature
 ```cs
 public async Task CreatingAFeature()
 {
@@ -552,7 +552,7 @@ public async Task CreatingAFeature()
 
 ```
   
-##Modifying a Row
+## Modifying a Row
 ```cs
 public async Task ModifyingARow()
 {
@@ -614,7 +614,7 @@ public async Task ModifyingARow()
 
 ```
   
-##Modifying a Feature
+## Modifying a Feature
 ```cs
 public async Task ModifyingAFeature()
 {
@@ -686,7 +686,7 @@ public async Task ModifyingAFeature()
 
 ```
   
-##Deleting a Row/Feature
+## Deleting a Row/Feature
 ```cs
 public async Task DeletingARowOrFeature()
 {
@@ -732,7 +732,7 @@ public async Task DeletingARowOrFeature()
 
 ```
   
-##Obtaining a memory stream to modify or create Attachment data
+## Obtaining a memory stream to modify or create Attachment data
 ```cs
 private MemoryStream CreateMemoryStreamFromContentsOf(String fileNameWithPath)
 {
@@ -750,7 +750,7 @@ private MemoryStream CreateMemoryStreamFromContentsOf(String fileNameWithPath)
 
 ```
   
-##Adding Attachments
+## Adding Attachments
 ```cs
 public async Task AddingAttachments()
 {
@@ -782,7 +782,7 @@ public async Task AddingAttachments()
 
 ```
   
-##Updating Attachments
+## Updating Attachments
 ```cs
 public async Task UpdatingAttachments()
 {
@@ -815,7 +815,7 @@ public async Task UpdatingAttachments()
 
 ```
   
-##Deleting Attachments
+## Deleting Attachments
 ```cs
 public async Task DeletingAttachments()
 {
@@ -851,7 +851,7 @@ public async Task DeletingAttachments()
 
 ```
   
-##Working with Versions
+## Working with Versions
 ```cs
 public async Task WorkingWithVersions()
 {
@@ -878,7 +878,7 @@ public async Task WorkingWithVersions()
 
 ```
   
-##Getting Rows related by RelationshipClass
+## Getting Rows related by RelationshipClass
 ```cs
 public async Task GettingRowsRelatedByRelationshipClass()
 {
@@ -934,7 +934,7 @@ private static void Dispose(IEnumerable<Row> rows)
 
 ```
   
-##Creating a Relationship
+## Creating a Relationship
 ```cs
 public async Task CreatingARelationship()
 {
@@ -981,7 +981,7 @@ public async Task CreatingARelationship()
 
 ```
   
-##Deleting a Relationship
+## Deleting a Relationship
 ```cs
 public async Task DeletingARelationship()
 {
@@ -1035,7 +1035,7 @@ public async Task DeletingARelationship()
 
 ```
   
-##Evaluating a QueryDef on a single table
+## Evaluating a QueryDef on a single table
 ```cs
 public async Task SimpleQueryDef()
 {
@@ -1077,7 +1077,7 @@ public async Task SimpleQueryDef()
 
 ```
   
-##Evaluating a QueryDef on a Join using WHERE Clause
+## Evaluating a QueryDef on a Join using WHERE Clause
 ```cs
 public async Task JoiningWithWhereQueryDef()
 {
@@ -1114,7 +1114,7 @@ public async Task JoiningWithWhereQueryDef()
 
 ```
   
-##Evaluating a QueryDef on a OUTER JOIN
+## Evaluating a QueryDef on a OUTER JOIN
 ```cs
 public async Task EvaluatingQueryDefWithOuterJoin()
 {
@@ -1148,7 +1148,7 @@ public async Task EvaluatingQueryDefWithOuterJoin()
 
 ```
   
-##Opening a FeatureClass from a ShapeFile Datastore
+## Opening a FeatureClass from a ShapeFile Datastore
 ```cs
 public async Task OpenShapefileFeatureClass()
 {
@@ -1166,7 +1166,7 @@ public async Task OpenShapefileFeatureClass()
 
 ```
   
-##Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription
+## Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription
 ```cs
 public async Task DefaultQueryDescription()
 {
@@ -1195,7 +1195,7 @@ public async Task DefaultQueryDescription()
 
 ```
   
-##Create QueryDescription from a custom query for a Database table
+## Create QueryDescription from a custom query for a Database table
 ```cs
 public async Task CustomQueryDescription()
 {
@@ -1224,7 +1224,7 @@ public async Task CustomQueryDescription()
 
 ```
   
-##Create QueryDescription from a join query where there is no non-nullable unique id column
+## Create QueryDescription from a join query where there is no non-nullable unique id column
 ```cs
 public async Task JoinQueryDescription()
 {
@@ -1255,7 +1255,7 @@ public async Task JoinQueryDescription()
 
 ```
   
-##Create QueryDescription from a query for a Database table which has more than one shape type
+## Create QueryDescription from a query for a Database table which has more than one shape type
 ```cs
 public async Task MultiGeometryQueryDescription()
 {
@@ -1291,7 +1291,7 @@ public async Task MultiGeometryQueryDescription()
 
 ```
   
-##Create QueryDescription from a query for a SQLite Database table
+## Create QueryDescription from a query for a SQLite Database table
 ```cs
 public async Task SqliteQueryDescription()
 {
@@ -1311,7 +1311,7 @@ public async Task SqliteQueryDescription()
 
 ```
   
-##Using SQLSyntax to form platform agnostic queries
+## Using SQLSyntax to form platform agnostic queries
 ```cs
 public async Task UsingSqlSyntaxToFormPlatformAgnosticQueries()
 {
@@ -1339,7 +1339,7 @@ public async Task UsingSqlSyntaxToFormPlatformAgnosticQueries()
 
 ```
   
-##Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class
+## Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class
 ```cs
 public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
 {
@@ -1384,7 +1384,7 @@ public async Task JoiningFileGeodatabaseFeatureClassToOracleQueryLayer()
 
 ```
   
-##Creating a QueryTable using a query which joins two versioned tables in a geodatabase
+## Creating a QueryTable using a query which joins two versioned tables in a geodatabase
 ```cs
 public async Task QueryTableJoinWithVersionedData()
 {

@@ -236,7 +236,7 @@ Edits can be undone or redone via the `OperationManager` class. To access the op
 
 MapViews with the same underlying map or scene always share the operation manager. Access `MapView.Active.Map.OperationManager` to get the operation manager instance associated with the currently active view. This is important if your edit code is executing as part of a MapTool or other component that always works on data in whichever map or scene is active.
 
-###Versioned and Non-Versioned Edits###
+### Versioned and Non-Versioned Edits###
 
 #### Versioned and File Geodatabase Edits ####
 
@@ -284,7 +284,7 @@ In general, the correct pattern for performing non-versioned edits is as follows
 
 ```
 
-###Feature Inspector and Working with Attributes###
+### Feature Inspector and Working with Attributes###
 
 For updating attribute values of features, the Editor extension provides a convenient utility class called  [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) class. The basic pattern for using inspector is: 
 

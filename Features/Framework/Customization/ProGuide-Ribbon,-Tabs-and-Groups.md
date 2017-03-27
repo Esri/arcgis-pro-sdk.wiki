@@ -8,7 +8,7 @@ ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
-#####In this topic
+##### In this topic
 
 [Overview](#overview)<br>
 [Groups](#groups)<br>
@@ -20,7 +20,7 @@ Visual Studio: 2013, 2015
  
 ***
 
-###Overview
+### Overview
 ArcGIS Pro uses the ribbon paradigm popularized by newer versions of Microsoft Office. The ribbon consists of a single fixed toolbar containing one or more tabs. The number of available (visible) tabs may vary dynamically depending on the state of the application. Tabs are activated through user interaction (clicks), or when directed by code running within the application.
 
 Each tab is composed of one or more groups, small rectangular regions having a caption, and containing one or more controls. The representation of controls within groups varies depending on how frequently the control is expected to be used, and is configured declaratively in the DAML customization file.  Frequently used controls should be large and obvious, while less frequently used tools should be smaller. In addition, controls are typically paired with a caption to make their function more obvious.
@@ -29,7 +29,7 @@ The location of a control within the ribbon, including its size and relative pla
 
 ![sampleGroup](http://Esri.github.io/arcgis-pro-sdk/images/Ribbon Tabs and Groups/SampleGroup.png)
 
-###Groups
+### Groups
 Groups are declared as lists of controls within a _groups_ container element within the _module_ DAML element :
 
 ```xml
@@ -58,7 +58,7 @@ In the example above, four groups are declared. Note that the button elements re
 
 The **condition** attribute is used to control whether or not the group is visible, and thus available. If no condition is specified, the group is always visible.
 
-###How to add a popup to a group
+### How to add a popup to a group
 Groups may optionally support a “more” button—a small link widget located next to the group caption—that is used to show a dialog box where more obscure functions may be accessed. Use the **launcherButtonID** attribute on the group element to reference a button function.
 
 ```xml
@@ -76,7 +76,7 @@ Groups may optionally support a “more” button—a small link widget located 
 
 ![GroupWithPopup](http://Esri.github.io/arcgis-pro-sdk/images/Ribbon Tabs and Groups/GroupWithPopup.png)
 
-###How to modify the contents of a group
+### How to modify the contents of a group
 Like controls, existing groups can be modified using DAML files. The following example removes a button from an existing group:
 
 ```xml
@@ -89,7 +89,7 @@ Like controls, existing groups can be modified using DAML files. The following e
 </updateModule>
 ```
 
-###Tabs
+### Tabs
 Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, previously declared groups are added to a new tab labeled “Map”.
 
 ```xml
@@ -109,7 +109,7 @@ Like controls, a tab’s relevance can be governed using a condition. The **cond
 
 To support accessibility, an appropriate **keytip** should be supplied for each tab. The characters chosen should make sense and should conflict with any existing keytips; keytips can consist of multiple characters to disambiguate if necessary.
 
-###Tab groups
+### Tab groups
 Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs called FEATURE LAYER. 
 
 ![TabGroup](http://Esri.github.io/arcgis-pro-sdk/images/Ribbon Tabs and Groups/TabGroup.png)
@@ -152,7 +152,7 @@ Tab groups are declared within a tabGroups collection element and consist of an 
 
 Tab groups are typically used in situations where the user temporarily enters a mode, such as editing graphic elements. Tab groups are not typically used with tabs that are always visible (global tabs).
 
-###Toolbars
+### Toolbars
 The ribbon group supports an inner collection and grouping of buttons into a toolbar. Toolbars are purely declarative and support multiple groups. The group definition describes what the toolbar looks like. Use the appropriate control element with a refID to specify the elements you want to appear in the toolbar. The example below shows a toolbar with several comboboxes and buttons.
 
 ![Toolbar](http://Esri.github.io/arcgis-pro-sdk/images/Ribbon Tabs and Groups/Toolbar.png)

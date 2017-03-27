@@ -15,7 +15,7 @@
 
 ### General
 
-#####How do I provide feedback for the ArcGIS Pro SDK?
+##### How do I provide feedback for the ArcGIS Pro SDK?
 
 Provide feedback for ArcGIS Pro SDK using the [ArcGIS Pro SDK GeoNet forum](https://geonet.esri.com/groups/arcgis-pro-sdk).
 
@@ -23,22 +23,22 @@ Provide feedback for ArcGIS Pro SDK using the [ArcGIS Pro SDK GeoNet forum](http
 
 No. Java would logically be the next language supported if the ArcGIS Pro SDK is extended beyond Python and .NET; however, there are currently no plans for this.
 
-#####Can any namespace with Internal be used to create add-ins?
+##### Can any namespace with Internal be used to create add-ins?
 
 Anything with an Internal name component in a namespace (that is, a subpath component that uses the literal string Internal) is unsupported. It should not be used. None of these Internal methods are documented and since they are internal, are subject to change at any release.
 
-#####What is the New ArcGIS Pro SDK for .NET Used For?
+##### What is the New ArcGIS Pro SDK for .NET Used For?
 
 The new ArcGIS Pro SDK for .NET. is for extending the ArcGIS Pro desktop application.
 
 ### Availability
 
 
-#####What will be the licensing model for the ArcGIS Pro SDK?
+##### What will be the licensing model for the ArcGIS Pro SDK?
 
 The ArcGIS Pro SDK comes with each level of ArcGIS 10.5 for Desktop (Basic, Standard, and Advanced). Developers at each level will be able to create customizations that correspond to that level. The end users of a customization need to have the appropriate level of ArcGIS for Desktop required for the customization.
 
-#####What versions of Visual Studio will be supported for the first release of the ArcGIS Pro SDK for .NET?
+##### What versions of Visual Studio will be supported for the first release of the ArcGIS Pro SDK for .NET?
 
 The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2013 and Visual Studio 2015. Please refer to the [Requirements](../wiki#requirements) section for details.
 
@@ -139,69 +139,69 @@ It is likely that you have installed ArcGIS Pro SDK for .NET using the msi progr
 
 ### Customization
 
-#####How can the ArcGIS Pro App be extended?
+##### How can the ArcGIS Pro App be extended?
 
 ArcGIS Pro can be extended in several ways. It can be customized through basic app configuration settings or with  **_Tasks_**; automated using Python and extended with the new .NET API and SDK using the familiar add-in model.
 
-#####What kind of add-ins will be supported in ArcGIS Pro?
+##### What kind of add-ins will be supported in ArcGIS Pro?
 
 All of the ArcGIS Pro UI elements will be supported by the .NET SDK add-ins to include support for custom controls authored by third-party developers. This includes buttons, tools, ribbons, panes and views, dockable panes, menus, galleries, split buttons, split tools, and toolbars. Non visual patterns, such as Drag-and-Drop extensibility, are also supported.
 
-#####Is the ArcGIS Pro SDK similar to ArcObjects and COM extensions?
+##### Is the ArcGIS Pro SDK similar to ArcObjects and COM extensions?
 
 There are many familiar patterns such as buttons (commands), tools, sketch or construction tools, dockpanes, menus, and menu items. There are new patterns, too, such as galleries, split buttons, split tools, extensions (via add-in modules), and ribbons. However, the new SDK is not ArcObjects; therefore, existing ArcObjects code needs to be redeveloped.
 
-#####Doesthe ArcGIS Pro .NET SDK support stand-alone applications?
+##### Doesthe ArcGIS Pro .NET SDK support stand-alone applications?
 
 There is no ArcGIS Engine equivalent for ArcGIS Pro. The .NET SDK is designed to work within the ArcGIS Pro application framework and cannot be run independently. The ArcGIS.Core.dll can be used in stand-alone applications on machines where ArcGIS Pro is also installed. Refer to [ProConcepts CoreHost](../wiki/proconcepts-CoreHost) for more information.
 
-#####Does the ArcGIS Pro SDK support automation?
+##### Does the ArcGIS Pro SDK support automation?
 
 Yes. Automation is supported via Python and the arcpy.mp module.
 
-#####I am an ArcGIS Runtime developer. What APIs in Pro are the same? Do I have to learn a new object model?
+##### I am an ArcGIS Runtime developer. What APIs in Pro are the same? Do I have to learn a new object model?
 
 A lot of work has gone into the ArcGIS Pro .NET SDK API to make it as consistent as possible with the Runtime SDK and vice versa. The geometry API is very similar to Runtime, though it is a superset. You will find certain programming patterns, such as tasks and asynchrony, very familiar to your WPF device programming and the new Runtime APIs.
 
-#####What is new for developers and ArcGIS Pro?
+##### What is new for developers and ArcGIS Pro?
 
 The integration of 3D with 2D is new and exciting. ArcGIS Pro is 64 bit, multithreaded, and leverages .NET support for asynchronous programming. ArcGIS Pro has a very tight integration with Portal for ArcGIS and ArcGIS Online content, making cross-platform workflows much easier to implement.
 
-#####Does the ArcGIS Pro .NET SDK support common editing tasks?
+##### Does the ArcGIS Pro .NET SDK support common editing tasks?
 
 Yes. The ArcGIS.Desktop.Editor API provides base classes from which custom edit tools and commands can be derived.
 
-#####Can custom controls in add-ins be referenced in tasks (within ArcGIS Pro Task)?
+##### Can custom controls in add-ins be referenced in tasks (within ArcGIS Pro Task)?
 
 Yes. Custom controls can be referenced in tasks the same as core controls.
 
-#####Will add-ins be supported in project packages?
+##### Will add-ins be supported in project packages?
 
 This is not planned. 
 
-#####Can third-party extensions in add-ins use different versions of external assemblies with the same name?
+##### Can third-party extensions in add-ins use different versions of external assemblies with the same name?
 
 References to external assemblies are resolved by the .NET runtime as described here http://msdn.microsoft.com/en-us/library/yx7xezcf(v=vs.110).aspx. Similar to 10.x add-ins, ArcGIS Pro can use an app configuration file to auto forward assembly references.
 
-#####Do I need to recompile my add-ins after installing a new release of ArcGIS Pro?
+##### Do I need to recompile my add-ins after installing a new release of ArcGIS Pro?
 
 Consult http://msdn.microsoft.com/en-us/library/ff602939(v=vs.110).aspx for guidance on assembly version compatibility. ArcGIS Pro always tries to load add-ins compiled and deployed to previous releases of ArcGIS Pro. ArcGIS Pro can use an app configuration file to auto forward add-in assembly references, as mentioned above.
 
-#####Does ArcGIS Pro SDK for .NET follow an existing framework pattern like Prism or MEF?
+##### Does ArcGIS Pro SDK for .NET follow an existing framework pattern like Prism or MEF?
 
 There are similarities. The underlying framework for ArcGIS Pro resides in ArcGIS.Desktop.Framework. It provides an add-in extensibility mechanism (via esriAddinX packages) and a confguration extensibility mechanism (a "super-set" of an add-in, in .proConfigX packages) as well as extensibility points via ArcGIS.Desktop.Framework.Contracts. There is also general support for events via an EventAggregator (similar to Prism) and threads via QueuedTask.
 
 ### Framework API
 
-#####Are there only two threads available to developers? Is it possible to use parallel programming techniques in the ArcGIS Pro SDK for .NET?
+##### Are there only two threads available to developers? Is it possible to use parallel programming techniques in the ArcGIS Pro SDK for .NET?
 
 There are many threads in use by ArcGIS Pro. However, this is abstracted into either running your code in the foreground (UI) or background. To run in the background use ```QueuedTask.Run```. It takes care of synchronizing your code and changes to the state of ArcGIS Pro with other background threads that are running. Attempting to run tasks in parallel or on system threads (for example, via System.TaskFactory) likely puts ArcGIS Pro in an inconsistent state and crashes it.
 
-#####Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
+##### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
 No. We are not releasing the Pro icons.
 
-#####How do I use one of the ArcGIS Pro Icons in my custom Add-in?
+##### How do I use one of the ArcGIS Pro Icons in my custom Add-in?
 
 So, ideally, if you used one of the Pro icons in your Add-in you would use if for a similar purpose to the stock button or tool in Pro (e.g. using select icons for a custom selection, edit icons for a custom edit tool, etc.). Using Pro icons in your own Add-ins for different purposes than the COTS tools can cause confusion with users. That said, to use one of the Pro icons in your Add-in follow the steps below:
 
@@ -230,49 +230,49 @@ So, ideally, if you used one of the Pro icons in your Add-in you would use if fo
 </Button>
  ```
 
-#####Where can I find a reference for pre-defiled DAML values of existing control IDs and application conditions?
+##### Where can I find a reference for pre-defiled DAML values of existing control IDs and application conditions?
 
 [ArcGIS Pro DAML ID Reference](../wiki/ArcGIS%20Pro%20DAML%20ID%20Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
 Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](../wiki#arcgis-pro-sdk-for-net-utilities) utility. 
 
-#####Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
+##### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
 
 Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgiscorecalledonwrongthreadexception-exception-occurs) for more information on this.
 
-#####Why does ArcGIS Pro not load my add-in?
+##### Why does ArcGIS Pro not load my add-in?
 
 Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for more information on this. Also check the `desktopVersion` attribute in the Config.daml. Refer to [ProConcepts Advanced Topics, add-in versioning](ProConcepts-Advanced-Topics#add-in-versioning) for information on add-in versioning.
 
-#####Why do I get this compiler warning when I build my add-in? 
+##### Why do I get this compiler warning when I build my add-in? 
 
 "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
 
 Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning) for more information on this.
 
-#####Why does my add-in's button disappear when I click on it?
+##### Why does my add-in's button disappear when I click on it?
 
 Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#namespace-mismatch-causes-controls-to-not-work-or-disappear) for more information on this.
 
 
 ### Editing API
 
-#####Is support for Geodatabase Topology and Map Topology supported in the Editing API?
+##### Is support for Geodatabase Topology and Map Topology supported in the Editing API?
 
 No. This is not currently supported but is planned for a future release.
 
-#####Is the use of EditOperations a required pattern?
+##### Is the use of EditOperations a required pattern?
 
 It is not required, but is recommended as discussed in the following ProConcepts Editing page:  https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits
 You can also choose to edit features directly via the Core.Data API, however these edits will not be added to the Undo stack. Feature layers sourced on a feature class that is edited directly would also have to be manually refreshed to address any edits.
 
 ### Geometry API
 
-#####Does the ArcGIS Pro SDK for .NET provide functions for fine-grained feature geometry analysis?
+##### Does the ArcGIS Pro SDK for .NET provide functions for fine-grained feature geometry analysis?
 
 The Managed API provides a geometry API that is symmetrical with the runtime geometry API. It provides a series of geometry classes and analysis methods via the GeometryEngine. These methods support constructions, proximity, hit test, spatial relationships, intersections, and curves.
 
-#####Why do I get a ArcGIS.Core.ConstructedOnWrongThreadException whenever I call certain methods from the UI thread?
+##### Why do I get a ArcGIS.Core.ConstructedOnWrongThreadException whenever I call certain methods from the UI thread?
 
 Most of the ArcGIS Pro SDK for .NET API functions that are synchronous have to run on the background thread. The idea is to keep the ArcGIS Pro UI responsive. This includes all of the ArcGIS.Core.Data classes and methods for geodatabase access as well as all of the classes and methods on the ArcGIS.Core.Geometry Geometry Builders. Here is an example of QueuedTask.Run. Anything placed within the lambda passed as the argument to ```Run()``` executes on the background thread:
 
@@ -289,7 +289,7 @@ await QueuedTask.Run(() => {
 ```
 There are many samples provided showing the use of QueuedTask across all the ArcGIS Pro APIs. Refer to the [ArcGIS Pro SDK community samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) repo. 
 
-#####Where Can I find methods like overlay and proximity that were on ITopologicalOperator, IProximityOperator, etc. in ArcObjects?
+##### Where Can I find methods like overlay and proximity that were on ITopologicalOperator, IProximityOperator, etc. in ArcObjects?
 
 All analysis methods for proximity, hit test, spatial relationships, intersections, measuring distance along curves, etc. can be found on the static class `ArcGIS.Core.Geometry.GeometryEngine`. This class is very similar to the GeometryEngine class in the runtime geometry API.
 
@@ -302,96 +302,96 @@ Check if the geometry you are exporting contains curves. The OGC GeometryEngine 
 
 ### Geoprocessing API
 
-#####Are custom geoprocessing function tools written with ArcObjects (.NET, C++, Java) supported in ArcGIS Pro?
+##### Are custom geoprocessing function tools written with ArcObjects (.NET, C++, Java) supported in ArcGIS Pro?
 
 No. There is no COM support or ArcObjects for developers in ArcGIS Pro. You can develop custom geoprocessing tools with Python or ModelBuilder.
 
-#####How can I programmatically run geoprocessing tools?
+##### How can I programmatically run geoprocessing tools?
 
 All geoprocessing tools can be run in Python using the arcpy site package. Additionally, the geoprocessing API in the ArcGIS Pro .NET SDK provides the method ExecuteToolAsync. This method allows you to run any system or custom geoprocessing tool by specifying its name and location, parameters, and environments. Refer to [ProConcepts Geoprocessing](../wiki/ProConcepts-Geoprocessing).
 
 ### Mapping API
 
-#####Can I add layers to my project based on service URLs or base map URLs?
+##### Can I add layers to my project based on service URLs or base map URLs?
 
 Yes. Use the static ```LayerFactory.CreateLayer``` method with the URL to the service or base map. For more information, consult the [API Reference Guide, LayerFactory, CreateLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11808.html) for the ArcGIS Pro .NET SDK or [ProSnippets MapAuthoring](../wiki/ProSnippets-MapAuthoring)
 
-#####Are Custom Layers supported?
+##### Are Custom Layers supported?
 
 No. We do not have plans for custom layers at this time, but we do plan to add support for custom renderers (via dictionary renderers) and plug-in datasources in a future release.  These two combined capture a large percentage of what people implemented custom layers for.
 
 #### Python
 
-#####Will the Python script tools I’ve built to use in ArcMap be supported in ArcGIS Pro?
+##### Will the Python script tools I’ve built to use in ArcMap be supported in ArcGIS Pro?
 
 Yes. Your Python scripts can be used in many cases with few or no changes. The only exception is if your script uses the arcpy.mapping module, which is not available in Pro and has been replaced by arcpy.mp. You can use a new geoprocessing tool, "**_Analyze Tools For Pro_**", to get a log of all required changes as well as a  Python 3 syntax guide.
 
-#####Will Python add-ins be supported in ArcGIS Pro?
+##### Will Python add-ins be supported in ArcGIS Pro?
 
 No. Add-ins in ArcGIS Pro must be authored using .NET.
 
-#####Can I run Python scripts using the .NET SDK?
+##### Can I run Python scripts using the .NET SDK?
 
 Yes, but first your Python script must be built as a script tool in a toolbox. Python script tools can be used and run just like all other geoprocessing tools, including being run from the .NET SDK using the Geoprocessing API ```ExecuteToolAsync``` method. Refer to [ProConcepts Geoprocessing](../wiki/ProConcepts-Geoprocessing) for more information on ```ExecuteToolAsync```.
 
-#####Why does ArcGIS Pro use Python 3?
+##### Why does ArcGIS Pro use Python 3?
 
 Python 3 has been in active development for over five years, coexisting with Python 2 as people have slowly ported to the new version. The Python 3.x series is the future. Most major third-party libraries (including all of our core dependencies) have been ported to Python 3. In the Python community, the current consensus is all new development should be done in Python 3.x; 2.x is just for legacy projects. In moving to Python 3, ArcGIS is in a position to use new, modern Python libraries and tools in the version that will be continually supported by the Python community.
 
 ### Migration from 10x
 
-#####Is the ArcGIS Pro SDK a replacement for ArcObjects?
+##### Is the ArcGIS Pro SDK a replacement for ArcObjects?
 
 No. There will continue to be an ArcObjects SDK for customizing and extending ArcMap, ArcCatalog, and ArcScene. This new SDK is only for the new ArcGIS Pro application.
 
-#####Is the ArcGIS Pro SDK a replacement for ArcEngine?
+##### Is the ArcGIS Pro SDK a replacement for ArcEngine?
 
 No. The ArcEngine SDK will continue to be provided as part of the desktop .NET SDK.
 
-#####Will my Arcobjects code work in ArcGIS Pro?
+##### Will my Arcobjects code work in ArcGIS Pro?
 
 No. ArcObjects will not be exposed in ArcGIS Pro. ArcObjects code must be rewritten to take advantage of the new classes and features in Pro.
 
-#####Will geodatabase class extensions (class and workspace) be supported in Pro?
+##### Will geodatabase class extensions (class and workspace) be supported in Pro?
 
 No. As ArcObjects will not be exposed in ArcGIS Pro, custom behavior through class extensions for feature classes, object classes and workspace extensions will not be supported. The ArcGIS Pro SDK includes a geodatabase API that exposes the necessary datasets and functionality for sophisticated analytical applications accessing a geodatabase.
 
-#####Will plug-in data sources be supported in Pro?
+##### Will plug-in data sources be supported in Pro?
 
 It is planned for a future release.
 
-#####Will custom ArcObjects raster functions be supported in Pro?
+##### Will custom ArcObjects raster functions be supported in Pro?
 
 No. Another mechanism, independent of ArcObjects, is being determined. However, you can use python to develop your custom functions and then using the existing out of the box python raster function to embed your custom function and use in ArcGIS Pro. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
 
-#####Are add-ins created with the ArcGIS Pro SDK for .NET deployed using the same approach as previous releases of desktop products; for example, ArcMap, ArcCatalog, ArcScene, and so on.
+##### Are add-ins created with the ArcGIS Pro SDK for .NET deployed using the same approach as previous releases of desktop products; for example, ArcMap, ArcCatalog, ArcScene, and so on.
 
 Yes. Add-ins follow the same deployment model as was used at 10x, even though the underlying framework is different. An add-in package (".esriAddInX") is deployed to a well-known folder. By default, this is C:\\Users\\\<Username\>\\Documents\\ArcGIS\\AddIns\\ArcGISPro. There is an add-in manager utility for ArcGIS Pro the same as there is for 10x.
 
-#####How can a central entry-point for an Add-in be implemented?
+##### How can a central entry-point for an Add-in be implemented?
 Within the Add-in, set the autoload attribute of the Module in Config.daml to “true”. This forces the Add-in to be loaded at start-up, and not on demand.  Register for the application initialization event and relevant Project events (e.g., Open) as needed.
 
 ### Geodatabase API
 
-#####Does the geodatabase API support geometries with m- and z-values?
+##### Does the geodatabase API support geometries with m- and z-values?
 
 Yes. This includes support for spatial references with z- and m-resolution and domains.
 
-#####Are DDL operations supported through the geodatabase API for ArcGIS Pro?
+##### Are DDL operations supported through the geodatabase API for ArcGIS Pro?
 
 No, only DML operations are supported. DDL operations (ie schema creation\modification operations) are supported via the geoprocessing API.
 
-#####How do I create a geodatabase in ArcGIS Pro?
+##### How do I create a geodatabase in ArcGIS Pro?
 
 Creation and modification operations of a geodatabase are supported via the geoprocessing API.
 
-#####How do I connect to a file geodatabase in ArcGIS Pro?
+##### How do I connect to a file geodatabase in ArcGIS Pro?
 
 Consult the API reference for the [Geodatabase](http://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class. Check the various constructors.
 
 ### ArcGIS Pro SDK for .NET templates
 
-#####How do you fix the broken references in your ArcGIS Pro add-in solution?
+##### How do you fix the broken references in your ArcGIS Pro add-in solution?
 
 ArcGIS Pro assemblies are not stored in a GAC. They are referenced via file paths in the add-in's .csproj or .vbproj file. This means that if you share ArcGIS Pro add-ins as Visual Studio projects, your assembly references may be broken if you open a project created by another colleague or user. For example, some users may install ArcGIS Pro to the C: drive while others install to the D: drive.
 
@@ -402,17 +402,17 @@ To fix the broken ArcGIS Pro references in an add-in, use the Fix ArcGIS Pro Ref
 3.  Right-click the add-in project in the Visual Studio Solution Explorer and click **_Pro Fix References_**.  
 4.  Click Yes on the dialog box that asks you to proceed. Your broken references will now be fixed.  
 
-#####I changed the namespace in my ArcGIS Pro add-in project. Now ArcGIS Pro crashes when I attempt to load the add-in.
+##### I changed the namespace in my ArcGIS Pro add-in project. Now ArcGIS Pro crashes when I attempt to load the add-in.
 
 The Config.daml file also has references to the namespace used in the ArcGIS Pro add-in solution. It is not sufficient to only change the namespace in your class files. The Config.daml file namespace references also need to be changed, even though there will be no compilation errors if they are different.
 
-#####Why is there a warning about keytips in Visual Studio when an ArcGIS Pro add is compiled? 
+##### Why is there a warning about keytips in Visual Studio when an ArcGIS Pro add is compiled? 
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
 ![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
-#####Why do controls not work in ArcGIS Pro after the add-in project's namespace and/or assembly is changed?
+##### Why do controls not work in ArcGIS Pro after the add-in project's namespace and/or assembly is changed?
 
 * You changed one or more of the following:
     * The Assembly name and/or default namespace in your project application properties in Visual Studio

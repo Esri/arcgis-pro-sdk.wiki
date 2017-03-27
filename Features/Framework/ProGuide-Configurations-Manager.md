@@ -21,17 +21,17 @@ Please refer to the [ProConcepts: Configuration Manager](https://github.com/esri
  * [Using Managed Configurations for Organizational Branding](#using-managed-configurations-for-organizational-branding)
  * [Using Configurations to Customize the User Interface and Functionality](#using-configurations-to-customize-the-user-interface-and-functionality)
 
-##Using Managed Configurations for Organizational Branding
+## Using Managed Configurations for Organizational Branding
 
  In order to demonstrate organizational branding we create a new Configuration using the Pro SDK's **Managed Configuration** template.  _Organizational branding_ in the context of Managed Configurations means that I can customize user interface elements like application icons, splash screen, startup screen, and about page to reflect my organization's brand.  This section demonstrates how to customize these UI elements.  
 
-###Step 1: Create a new Configuration using the Managed Configurations template
+### Step 1: Create a new Configuration using the Managed Configurations template
 
 Open Visual Studio, select **File | New | Project**, drill down to **Installed | Templates | Visual C# | ArcGIS | ArcGIS Pro Add-ins | ArcGIS Pro Managed Configuration**, and name the solution "MyConfiguration".  
 
 ![ProGuide: Configuration Manager - Organizational Branding - Create New Project](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep1.png "Configuration Manager - Organizational Branding - Create New Project")
 
-###Step 2: Debugging a Configuration project
+### Step 2: Debugging a Configuration project
 
 In Visual Studio build the project and open the properties page of the MyConfiguration project, select the **Debug** tab.  Note that the ArcGISPro.exe is run using the `/config:{configuration name}` ArcGIS Pro command line parameter.
 
@@ -43,13 +43,13 @@ Note: If you change the name of your configuration in the project you _must also
 
 To debug, set breakpoints as normal and click 'start' to run the configuration (ensuring your active Visual Studio configuration is `Active (Debug)`).
 
-###Step 3: Overriding the Splash Screen
+### Step 3: Overriding the Splash Screen
 
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowSplashScreen` override method. Optionally override this method to return a `System.Windows.Window` that will be your custom splash screen. The Managed Configurations template will have added a default implementation of a splash screen window for you in "SplashScreen.xaml" that you can customize (or delete the callback or return null to retain the stock splash screen).  
 
 ![ProGuide: Configuration Manager - Overriding the Splash Screen](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep3.png "Configuration Manager - Overriding the Splash Screen")
 
-###Step 4: Overriding the Startup Page
+### Step 4: Overriding the Startup Page
 
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowStartPage` override method. Optionally override this method to return a `System.Windows.FrameworkElement` (usually a User Control) that will be your custom startup page*. The Managed Configurations template adds a default implementation of a startup page for you in "StartPage.xaml" that you can customize (or delete the callback or return null to retain the stock startup page).  Configurations use the Model-View-ViewModel, MVVM, pattern so the startup page view also has a companion view model: "StartPageViewModel.cs". It is your responsibility to initialize the startup page datacontext with the view model for purposes of binding as shown here:
 
@@ -84,7 +84,7 @@ To see a variety of startup page implementations please refer to following commu
 
 *The Open project and New project backstage tabs should also be replaced to ensure a consistent user experience. These are separate views from the start up page. Delete the existing backstage tabs via standard DAML (i.e. `<deleteTab .... />`) and add _custom_ Open and New Project tabs to your Configuration using the "ArcGIS Pro Backstage Tab" template.
 
-###Step 5: Overriding the Application Name and Icon
+### Step 5: Overriding the Application Name and Icon
 
 Open "ConfigurationManager1.cs". Scroll to the `ApplicationName` and `Icon` override properties respectively. The application name becomes part of ArcGIS Pro's window title. The icon in the title bar is changed (it reverts back though when the configuration is not run) but **not** the icon in the Windows task bar. Both properties are optional.
 
@@ -111,20 +111,20 @@ protected override ImageSource Icon
 }
 ```
 
-###Step 6: Overriding the About Page
+### Step 6: Overriding the About Page
 
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override method.  Optionally override this method to return a `System.Windows.FrameworkElement` (usually a User Control) that is hosted within the Pro about tab. The Managed Configurations template adds a default implementation of about page content for you in "AboutPage.xaml" that you can customize (or delete the callback to leave the stock about page unchanged).
 
 ![ProGuide: Configuration Manager - Overriding the About Page](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep5.png "Configuration Manager - Overriding the About Page")  
 
 
-##Using Configurations to Customize the User Interface and Functionality
+## Using Configurations to Customize the User Interface and Functionality
 
 Note: we will use the MyConfiguration solution we created in the previous steps for Organizational Branding. A reference implementation is also provided with the following community sample:
  
  [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 
-###Step 1: Customizing the UI of MyConfiguration
+### Step 1: Customizing the UI of MyConfiguration
 
 Open the MyConfiguration solution we built in the previous section. Click the Start button in Visual Studio to start a debug session. Note the default ArcGIS Pro Ribbon is unchanged (assuming other add-ins are not installed on your system).  
 
@@ -132,7 +132,7 @@ Open the MyConfiguration solution we built in the previous section. Click the St
 
 Close ArcGIS Pro and stop debugging.  
 
-###Step 2: Delete All the Tabs on the Ribbon
+### Step 2: Delete All the Tabs on the Ribbon
 
 Note: To examine the complete DAML for each session of ArcGIS Pro add the following command line option `/dumpcombineddaml` to ArcGISPro.exe:
 
@@ -188,7 +188,7 @@ Run the application from Visual Studio. From your custom start page open a proje
 
 Close ArcGIS Pro.  
 
-###Step 3: Add Custom Tabs
+### Step 3: Add Custom Tabs
 
 We are going to add some custom controls and tabs to the Pro UI. Right click on the MyConfiguration project and select **Add | New Item** from the project context menu.  Add an ArcGIS Pro Button to the configuration (select **Visual C# Items | ArcGIS | ArcGIS Pro Add-ins | ArcGIS Pro Button**). Name the button "TestUserInterface".  
 

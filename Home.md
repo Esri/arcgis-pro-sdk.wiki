@@ -21,31 +21,31 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
 * [Previous versions](#previous-versions)
 * [Resources](#resources)
 
-##Requirements
+## Requirements
 The requirements for the machine on which you develop your ArcGIS Pro add-ins are listed here. 
 
-####ArcGIS Pro
+#### ArcGIS Pro
 
 * ArcGIS Pro 1.4
 
-####Supported platforms
+#### Supported platforms
 
 * Windows 10 (Pro, Enterprise, Home) (64 bit [EM64T])
 * Windows 8.1 Basic, Professional, and Enterprise (64 bit [EM64T]) 
 * Windows 7 SP1 Ultimate, Enterprise, Professional, and Home Premium (64 bit [EM64T]) 
 
-####Supported .NET framework
+#### Supported .NET framework
 
 * Microsoft .NET Framework 4.6.1 Developer Pack
 
-####Supported IDEs
+#### Supported IDEs
 
 * Visual Studio 2015 (Professional, Enterprise, and Community Editions)
 * Visual Studio 2013 (Professional, Premium, Ultimate, and Community Editions) 
 
 Note: [ArcGIS Pro system requirements](http://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-system-requirements.htm) 
 
-##Installing ArcGIS Pro SDK for .NET
+## Installing ArcGIS Pro SDK for .NET
 
 ArcGIS Pro SDK for .NET can be downloaded and installed using either one of the following options:
 
@@ -65,7 +65,7 @@ The following table summarizes the functionality of each .vsix file included in 
 | ArcGIS Pro SDK for .NET (Utilities)  | proapp-sdk-utilities.vsix  | A collection of utilities to help create ArcGIS Pro add-ins|
 
 
-####ArcGIS Pro SDK for .NET templates 
+#### ArcGIS Pro SDK for .NET templates 
 Package: proapp-sdk-templates.vsix  
 
 ArcGIS Pro SDK for .NET provides the following project and item templates:
@@ -97,7 +97,7 @@ ArcGIS Pro SDK for .NET provides the following project and item templates:
 <tr><td><span title="ArcGIS Pro Split Button C#"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonC32.png"></span> </td><td> <span title="ArcGIS Pro Split Button VB"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/VisualStudioTemplates/ArcGISProSplitButtonVB32.png"></span> </td><td> ArcGIS Pro Split Button</td></tr>
 </table>
 
-####ArcGIS Pro SDK for .NET utilities 
+#### ArcGIS Pro SDK for .NET utilities 
 Package: proapp-sdk-utilities.vsix  
 
 ArcGIS Pro SDK for .NET (Utilities) provides the following utilities that extend the Visual Studio environment:
@@ -116,7 +116,7 @@ See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/w
 
 ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets).
 
-##ArcGIS Pro API
+## ArcGIS Pro API
 
 The ArcGIS Pro APIs are managed .NET assemblies. Intermediary assemblies containing .NET metadata or PIAs (Primary Interop Assemblies) are not required.
 
@@ -126,7 +126,7 @@ Add any of the ArcGIS Pro managed assemblies that comprise its API as references
 
 A complete list of the ArcGIS Pro assemblies in the public API is provided below:
 
-###Core
+### Core
 
 Core assemblies are located in the {ArcGIS Pro Installation folder}\bin.
 
@@ -137,7 +137,7 @@ ArcGIS.CoreHost.dll | Provides Host.Initialize to initialize ArcGIS.Core.dll for
 ArcGIS.Desktop.Framework.dll        | Provides the application framework to include add-in contracts, DAML support, and base classes. This assembly must be referenced by every add-in.
 
 
-###Extensions
+### Extensions
 
 Major subsystems within ArcGIS Pro are organized into units called extensions. Extension assemblies are located in the {ArcGIS Pro Installation folder}\bin\Extensions folder in their own individual subfolder. 
 Extension subfolder names are logically named for the unit of functionality they represent, for example, Mapping, Editing, Layout, and so on.
@@ -175,13 +175,13 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 
 Note: Static string resource properties and image resources included within the public API assemblies are for Esri internal use only. They are not intended for use in third-party add-ins. 
 
-##Release notes 
+## Release notes 
 
-###ArcGIS Pro 1.4 SDK for .NET
+### ArcGIS Pro 1.4 SDK for .NET
 
 These release notes describe details of the ArcGIS Pro 1.4 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
 
-####What's new
+#### What's new
 
 The following functionality is available at the ArcGIS Pro 1.4 SDK for .NET release:
 
@@ -217,14 +217,14 @@ Please use the Map tool item template. Refer to the new ProGuides for Map Tools 
 
 Starting with ArcGIS Pro SDK 1.4 it is now possible to configure a build server to compile add-ins and configurations without a full installation of ArcGIS Pro. Please refer to [Configure build server to build add-ins and configurations](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#configure-build-server-to-build-add-ins-and-configurations)
 
-##Previous versions
+## Previous versions
 
 * [ArcGIS Pro 1.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.3.0.5861)
 * [ArcGIS Pro 1.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
 * [ArcGIS Pro 1.1 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3318)
 
 
-##Resources
+## Resources
 
 * [API Reference online](http://pro.arcgis.com/en/pro-app/sdk/api-reference)
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>

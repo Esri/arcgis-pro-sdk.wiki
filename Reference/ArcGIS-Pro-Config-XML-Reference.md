@@ -19,7 +19,7 @@ The following customizations can be configured:
 * Apply DAML UI customizations
 * Override registry add-in configuration
 
-###ArcGISPro Config XML Reference
+### ArcGISPro Config XML Reference
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -33,11 +33,11 @@ The following customizations can be configured:
 </ArcGIS.Custom>
 ```
 
-###ArcGIS.Custom (required)
+### ArcGIS.Custom (required)
 
 Root element for the ArcGISPro.Config.xml.
 
-####ArcGIS.Custom attributes
+#### ArcGIS.Custom attributes
 
 <table>
 <tr><td><b>Attribute</b></td><td><b>Description</b></td></tr>
@@ -86,9 +86,9 @@ blockCustomizeDialog="True" (Note that the Customize the Ribbon option is remove
 
 <div><span title="blockCustomizeDialog True"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
-####ArcGIS.Custom child elements
+#### ArcGIS.Custom child elements
 
-####SplashScreen (optional)
+#### SplashScreen (optional)
 
 Specifies an image within an assembly to be used as the splash screen for ArcGIS Pro.
 
@@ -112,7 +112,7 @@ Specifies an image within an assembly to be used as the splash screen for ArcGIS
 <br/>
 Uses the image `Images\MySplash.png` in the `CustomSplash.dll` as the ArcGIS Pro splash screen.
 <br/><br/>
-####DAML (optional)
+#### DAML (optional)
 
 Specifies a DAML file that contains UI customizations to be applied to ArcGIS Pro at startup.
 
@@ -135,7 +135,7 @@ Specifies a DAML file that contains UI customizations to be applied to ArcGIS Pr
 <br/>
 Uses the DAML in the location `C:\Data\SDK\CustomDaml\CustomizePro.daml` to customize the ArcGIS Pro UI at startup. A network share can also be specified. 
 <br/><br/>
-####CheckForUpdatesAtStartup (optional)
+#### CheckForUpdatesAtStartup (optional)
 
 Shows or hides the Update Available dialog box at ArcGIS Pro startup. The default is &quot;True&quot;
 
@@ -157,7 +157,7 @@ There are no attributes.
 <br/>
 Does not show the Update Available dialog box. Overrides the `HKLM\Software\ESRI\ArcGISPro\Settings\CheckForUpdatesAtStartup` registry key.
 <br/><br/>
-####AddIns
+#### AddIns
 
 Specifies an add-in security level and additional admin add-in folder locations.
 
@@ -193,7 +193,7 @@ The securityLevel can be set as follows:<br/>
 <br/>
 Sets the add-in security level to 2 (only loads Esri add-ins). `securityLevel` overrides the values of the `HKLM\Software\ESRI\ArcGISPro\Settings\BlockAddIns` and `HKCU\Software\ESRI\ArcGISPro\Settings\BlockAddIns` security levels.
 <br/>
-####AddIns child elements
+#### AddIns child elements
 
 <br/><b>AdditionalWellKnownFolder (optional)</b><br/>
 

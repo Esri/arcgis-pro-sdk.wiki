@@ -80,7 +80,7 @@ Visual Studio: 2013, 2015
 	* [Further reading](#further-reading)
 
 *********
-##Add-in extensibility points  
+## Add-in extensibility points  
 
 The ArcGIS Pro add-in framework supports a host of extensibility points. The following list shows the most common customizations:  
 
@@ -106,7 +106,7 @@ The ArcGIS Pro add-in framework supports a host of extensibility points. The fol
 * Backstage tabs
 * Component categories
 
-##Configurations
+## Configurations
 
 An ArcGIS Pro configuration is an advanced customization of the application. Configurations are similar to add-ins but offer more ways to extend the application, helping you design a version of ArcGIS Pro that reflects your organization’s brand and workflows. Some of the key things you can do with configurations include the following:
 *	Make a custom splash screen and a custom start page
@@ -120,7 +120,7 @@ A configuration can also expose new functionality like modules, buttons, and doc
 
 More information on Configurations can be found in [ProConcepts Configurations Manager](ProConcepts-Configurations-Manager) and [ProGuide Configurations Manager](ProGuide-Configurations-Manager)
 
-##Introduction to DAML (Desktop Application Markup Language)  
+## Introduction to DAML (Desktop Application Markup Language)  
 
 As mentioned earlier, add-ins have declarative and active aspects. The declarative portion of an add-in is defined within a DAML file containing a collection of framework elements (plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, ToolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
 
@@ -236,7 +236,7 @@ DAML instructions (insertions, updates, and deletes) are processed from a variet
   ArcGISPro.exe /dumpcombineddaml
 ```
 
-##Plug-ins
+## Plug-ins
 
 Some customizations, such as menus, are purely declarative—their definition in DAML is all that is necessary for the framework to create and present them. Most customizations, however, have an active (code-behind) component and most of these inherit from the common base class *PlugIn.*  
 
@@ -286,7 +286,7 @@ namespace Acme.Controls
 </button>
 ```
 
-###Modules  
+### Modules  
 
 Modules act as the hub and central access point for their subsystem; if you need access to the functionality within a subsystem, you start with the module. Modules are singletons that are instantiated automatically by the framework when access is explicitly requested in executing code, or when the module becomes “relevant” due to a context shift.  All program elements that are part of the module are explicitly declared as such; these elements include ribbon buttons, tools, galleries, combo boxes, edit boxes, palettes, and other controls, as well as application panes and docking panes. The well-defined relationship between a module and its associated components lets the application initialize, un-initialize, and remove entire subsystems as a whole.  
 
@@ -310,7 +310,7 @@ To receive notifications, override:
 
 Consult the [ArcGIS Pro API Reference Guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/) for further information.
 
-####Declaring modules in DAML
+#### Declaring modules in DAML
 
 Modules are declared within the root ArcGIS element but must be further enclosed within a module's container element. The *autoLoad* attribute is used to control whether the module is loaded just-in-time (JIT)—the default—or automatically when the application starts. In almost all cases, *autoLoad* should be set to false.  
 
@@ -324,7 +324,7 @@ Modules are declared within the root ArcGIS element but must be further enclosed
 ```
 If declaring a new module, all constituent plug-in declarations contained within the *insertModule* element are implicitly inserts, so the insert prefix on element names can be omitted (for example, *insertButton* becomes simply button).  
 
-###Controls
+### Controls
 
 Controls include any of the simple widgets that can appear on the application ribbon, including Button, Tool, CheckBox, ComboBox, EditBox, LabelControl, DynamicMenu, and CustomControl. All simple ribbon controls are declared in a module’s controls element. Although controls are declared in a controls section, they are referenced when defining a group. This allows the same control to appear in multiple groups without having to re-declare the entire control.  
 
@@ -421,7 +421,7 @@ All controls can be accessed and updated at run time using the *FrameworkApplica
 ```
 To support accessibility, an appropriate *keytip* should be supplied for each control. The character or characters chosen should make sense and should not conflict with any existing keytips (for controls on the same ribbon); keytips can consist of multiple characters to disambiguate if necessary.
 
-####Extended Captions
+#### Extended Captions
 Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To resolve this, use the *extendedCaption* attribute to provide more details. The extendedCaption appears alongside the caption _in parentheses_ in the Customize the Ribbon and Task dialogs.
 
 ```c#
@@ -432,7 +432,7 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
   </tab>
 ```
 
-###Buttons
+### Buttons
 
 Buttons are simple controls that respond to an *OnClick* event. Use the Checked property for a checked appearance.  
 
@@ -516,7 +516,7 @@ In this example, the OnClick method is called OnCustomButtonClick so the propert
 
 ```
 
-###Check boxes
+### Check boxes
 
 Check boxes work exactly the same as buttons.  
 
@@ -560,7 +560,7 @@ and in the Add-in add the following UserControl xaml:
 
 Custom controls support an *isDropDown* attribute in DAML which signals the framework draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
 
-###Tools
+### Tools
 
 Tools look very similar to buttons, except they automatically stay checked after being selected. Tools also work in conjunction with the current pane—all unhandled mouse and keyboard events from the active pane are passed to the active tool for processing.  
 
@@ -601,7 +601,7 @@ Tools are implemented by deriving from the Tool base class.
 ```
 A default tool can be assigned when declaring a pane; this tool will be automatically selected when an instance of the pane is created. When working with multiple panes, the active tool may change automatically to reflect the incoming pane. When returning to the original pane, the system will try to re-activate the most recently used tool for the pane type.    
 
-###Edit boxes
+### Edit boxes
 
 Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. The edit box can be configured to appear with or without a caption. The *sizeString* attribute is used to establish the width of the control through a string that is representative of the kind of input that will appear in the control; the edit hint can also be updated at run time. Use the *DataType* attribute (string, double, or int) to specify the type of edit box and the format attribute to control the representation of numeric values.  
 
@@ -639,7 +639,7 @@ C# format examples:
   // Displays -00012345
 ```
 
-###Combo boxes
+### Combo boxes
 
 The combo box allows users to select an item from a drop-down list or optionally to enter new text in the text box of the control. ComboBox typically contains a collection of ComboBoxItem objects but can contain a collection of objects of any type (such as string or image).
 
@@ -730,7 +730,7 @@ Combo boxes are implemented by deriving from the ComboBox base class.
   }
 ```
 
-###Spinners
+### Spinners
 
 Spinners edit doubles like an edit box, except they additionally provide increment and decrement buttons and support a range established with the *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the format attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
 
@@ -766,7 +766,7 @@ Spinner controls are implemented by deriving from the Spinner base class.
   }
 ```
 
-###Dynamic menus
+### Dynamic menus
 
 Unlike regular menus, which are purely declarative (defined only in DAML), dynamic menus are populated at run time. Derived classes must add items in their *OnPopup* override, which is invoked before the menu opens. Dynamic menus can contain simple items consisting of a caption and image, or references to existing DAML controls including other dynamic menus. The *OnClick* override is invoked with the specified index when an item is clicked. All menu items are cleared after the pop-up closes.  
 
@@ -819,11 +819,11 @@ Dynamic menus are implemented by deriving from the DynamicMenu base class. The f
     }
   }
 ```
-##Container controls
+## Container controls
 
 All the ribbon controls you've seen so far have been declared under the controls element as they represent individual controls. The remaining ribbon controls are container controls, meaning they hold a collection of controls. For example, a menu is a list of controls. Each type of container control has its own section in DAML.  
 
-###Menus
+### Menus
 
 Menus are purely declarative and are added under the menus element. Menus can hold a variety of controls including buttons, dynamic menus, galleries, and other menus.  When declared, menus are assigned an ID, a caption, and an image.  
 When initially defined, all menu items are simply listed within the menu element in the order they should appear.
@@ -870,7 +870,7 @@ By referencing a menu and setting the attribute *inline*="true", the same menu c
   </menu>
 ```
 
-###Split buttons
+### Split buttons
 
 Split buttons group related buttons together. The first button listed should be the most commonly used button in the collection, and it is presented directly on the ribbon. The remaining buttons are used less frequently and are added to a drop-down menu. Split buttons are purely declarative, they have no associated action portion. Each button participating in the control has an active portion but not the split button itself.  
 
@@ -898,7 +898,7 @@ Instead of a collection of less commonly used buttons, split buttons can instead
   </splitButtons>
 ```
 
-###Palettes (button and tool)
+### Palettes (button and tool)
 
 Palettes are designed specifically for grouping a set of related buttons or tools together. When a tool is chosen from the palette of tools, it becomes the active tool and is displayed as the new palette button. Like split buttons, palettes are purely declarative, only the actual buttons and tools have an active portion.  
 
@@ -912,7 +912,7 @@ Palettes are designed specifically for grouping a set of related buttons or tool
 ```
 The first tool listed in the palette is the initial tool displayed in the panel. 
 
-###LabelControl
+### LabelControl
 
 If you just want to add a string to the ribbon, you can use LabelControl.
 
@@ -923,7 +923,7 @@ If you just want to add a string to the ribbon, you can use LabelControl.
 ```
 ![Addintab.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Addintab.png "LabelControl")  
 
-###Galleries
+### Galleries
 
 A Gallery is a control that displays a collection of related items or commands on the ribbon. If there are too many items in the gallery, an expand arrow is provided to display the rest of the collection in an expanded pane. Galleries typically provide a richer representation of the choices offered, each often representing a preview of the result if chosen. Galleries can be organized to show multiple rows and columns simultaneously and are excellent choices when you don’t want to be constrained by the smaller one dimensional area offered by a menu.  
 
@@ -1124,7 +1124,7 @@ To specify tooltips for gallery items and not just the in-ribbon gallery itself,
 
 ```
 
-##Tabs and groups
+## Tabs and groups
 
 You’ll note that declaring a control does not establish where and how the control will actually appear. The location of controls on the ribbon, including their size and relative placement, is established using the *group* and *tab* elements.  
 
@@ -1243,7 +1243,7 @@ Tab groups are declared within a *tabGroups* collection element and consist of a
 ```
 Tab groups are typically used in situations where the user temporarily enters a mode, such as “editing graphic elements.” Tab groups are not usually used with tabs that are perpetually visible (global tabs). Tabs in a tab group should have the same *condition*. If any tab in a tab group has a relevant condition, the entire tab group is displayed.  
 
-##Toolbars
+## Toolbars
 
 The ribbon group supports an inner collection/grouping of controls into a toolbar. Toolbars are purely declarative, and their definition describes what the toolbar looks like according to how much space is available on the ribbon. Toolbars are designed to draw as one long control; if there are size constraints, the toolbar will stack its groups to save real estate. For example, when there is a lot of room on the ribbon, such as when the user expands the main window, all of the toolbar’s groups appear in one long row. As the application shrinks, the toolbar will move successive groups under one another. Only one toolbar should be declared in a group. The following example shows a toolbar with several combo boxes and buttons:  
 
@@ -1264,7 +1264,7 @@ The ribbon group supports an inner collection/grouping of controls into a toolba
   </toolbars>
 ```
 
-##Panes
+## Panes
 
 The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated.   
 
@@ -1320,7 +1320,7 @@ Panes directly receive mouse and keyboard events; if not handled, the events are
 
 As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes play a critical role in governing application operations.  
 
-##Dock panes
+## Dock panes
 
 In addition to panes, the framework also supports dock panes, which often supplement panes by providing more context. Dock panes are modeless dialog boxes that can be docked at the top, right, left, or bottom of the view area within the application. Dock panes can also be grouped with other dock panes and docked relative to each other (that is, below, above, and so on) and can also be un-docked and floated. Finally, dock panes support being pinned and un-pinned so that they slide back into the application frame to save space. The application framework persists and preserves the docking state of each dock pane so that when shown in subsequent sessions, they appear in the same position.  
 
@@ -1368,7 +1368,7 @@ All dock panes must derive from the *DockPane* base class which in turn inherits
   }
 ```
 
-##Property sheets and pages
+## Property sheets and pages
 
 Property sheets hold a collection of individual unrelated property pages. Each page contains controls for setting a group of related properties. A property sheet can be shown modal or modeless. 
 
@@ -1402,7 +1402,7 @@ The property sheet dialog box includes a title bar and several buttons: OK, Canc
 
 Finally, when a property sheet closes, each loaded page will have its *Page.Uninitialize* invoked where it can perform any necessary cleanup.
 
-##Backstage  
+## Backstage  
 
 Backstage is a full-screen user interface view that exposes additional functionality for the application and current project. Backstage consists of tabs and buttons. Each tab is scoped to a particular task and presents its own user interface. Buttons are simply commands that perform an operation and have no additional user interface in the backstage.  
 
@@ -1425,9 +1425,9 @@ Like panes, dock panes, and property pages, a custom backstage tab has two compo
   </backstage>
 ```
 
-##UI controls
+## UI controls
 
-####Burger button
+#### Burger button
 
 ArcGIS Pro has a few UI controls that can be used in your add-ins and configurations.  They are listed below:
 
@@ -1448,7 +1448,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ![burgercontrol](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 
-####Circular animation
+#### Circular animation
 
 The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs as when we rotate the ring.
 
@@ -1460,7 +1460,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ![CircularAnimation](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
-####Message label
+#### Message label
 
 [ArcGIS message label control](http://pro.arcgis.com/en/pro-app/sdk/api- reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
 
@@ -1475,7 +1475,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 ![MessageLabel](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
 
 
-####Search textbox
+#### Search textbox
 
 The [Search TextBox control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides optional search history menu.
 
@@ -1493,7 +1493,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ![SearchTextBox-Auto](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
 
-####Waiting cursor
+#### Waiting cursor
 
 The [waiting cursor control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
 
@@ -1503,12 +1503,12 @@ The [waiting cursor control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/
 
 ![WaitingCursor](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
-###Runtime API
+### Runtime API
 The main object in the framework graph is the FrameworkApplication object, which represents the running application. From FrameworkApplication, you can access the PaneCollection, which holds the currently open Panes and allows you to create new ones. FrameworkApplication also provides a reference to DockPaneManager, which allows you to find and create DockPanes. The PropertySheet class has static methods to show a specified sheet. The Categories class exposes a static method to get components registered in a particular category.  
 
 ![RuntmeAPI.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/RuntimeAPI.png "Runtime API")  
  
-##Condition and state
+## Condition and state
 
 The framework incorporates a mechanism for triggering the activation of customizations based on user-defined conditions. Unlike classic events or callbacks, the binding between condition and customizations is provided statically—declaratively—using DAML. This mechanism provides a simplified and declarative means for expressing when various GUI elements such as ribbon tabs, dock panes, buttons, and tools should and shouldn’t be visible or enabled within the application. The goal here is to present an uncluttered user interface “tuned” for the activity currently at hand. Using conditions also ensures that code modules and their associated resources are loaded and consumed only when they are relevant. The use of conditions and state also simplifies coding by greatly reducing the need for complex and largely redundant event wiring associated with more traditional models.  
 
@@ -1518,7 +1518,7 @@ Before discussing how context triggered activation actually works, two important
 
 **Condition**—Conditions are DAML expressions composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by those DAML elements that permit the use of conditions; for instance, a custom ribbon tab can automatically become visible when a map view is active, and hidden when any other type of view is active.   
 
-###Declaring state and condition  
+### Declaring state and condition  
 
 State and condition are declared using DAML elements as follows:  
 
@@ -1556,7 +1556,7 @@ Conditions are associated with a particular plug-in using the *condition* attrib
   <tab id="myTab" caption="New Tab" condition="esri_mapping_MapView"/>
 ```
 
-###State activation
+### State activation
 
 The framework defines a fixed set of activation behaviors that can be triggered using conditions. States are maintained in state tables, where state is said to be activated if the state exists in the table, and deactivated otherwise. While the application runs, the state tables within the framework are periodically monitored for changes. When a change is detected, the tables are matched against any conditions currently defined, and the appropriate activation (or deactivation) is triggered in response.  
 
@@ -1584,7 +1584,7 @@ The following table summarizes the currently defined activation behaviors along 
 	</tr>
 </table>
 
-###Implicit and explicit state  
+### Implicit and explicit state  
 
 States can be either implicit or explicit. Implicit states are those that are intrinsically defined and controlled by the framework itself; these states are activated and deactivated automatically.   
 
@@ -1614,7 +1614,7 @@ Explicit state changes are made by calling Activate or Deactivate on the State o
   State.Deactivate("esri_core_EditingModeExited");  
 ```
 
-###Locality of state  
+### Locality of state  
 
 State tables are maintained at two levels within the framework: application level state, and pane level state. Each pane may have state that is relevant only to that instance and should not be altered if the user simply switches to another pane—for example, the current selection or current tool. For this reason, each pane instance maintains its own state table accessible via the Pane class:  
 
@@ -1632,13 +1632,13 @@ Application level state contains global state relevant to the application as a w
 
 During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state).  
 
-##Events
+## Events
 
 The framework provides an event mechanism that enables communication between loosely coupled components in the application. This mechanism allows publishers and subscribers to communicate through events without having a direct reference to each other. This helps with application modularization.  
 
 The framework maintains a weak delegate reference to the subscriber’s handler on subscription. This means the reference that the framework holds to the subscriber will not prevent garbage collection of the subscriber. The weak delegate reference relieves the subscriber from the need to unsubscribe to enable proper garbage collection. This should be regarded as a safety net; however, subscribers should unsubscribe.  
 
-###Publishing
+### Publishing
 
 Publishers raise an event by retrieving the event from the **EventAggregator** and calling the **Publish** or **PublishAsync** methods. For example, the following code demonstrates publishing the **LayerSelectionChanged** event:
 
@@ -1651,7 +1651,7 @@ Publishers raise an event by retrieving the event from the **EventAggregator** a
 The PublishAsync method returns the caller a Task that does not need to process immediately. This is useful in cases where the event sinks need to make asynchronous calls in reaction to the event, and you as the publisher need to wait until all of the child tasks have completed and responded before continuing.  
 
 
-###Subscribing
+### Subscribing
 
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
 
@@ -1664,7 +1664,7 @@ For a minimal or default subscription, the subscriber must provide a callback me
   }
 ```
 
-###Subscribing using strong references
+### Subscribing using strong references
 
 If you're raising multiple events in a short period of time and have noticed performance concerns with them, you may need to subscribe with strong delegate references and manually unsubscribe from the event when disposing the subscriber.  
 
@@ -1674,7 +1674,7 @@ If you're raising multiple events in a short period of time and have noticed per
   FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
 ```
 
-##Component categories
+## Component categories
 
 The framework supports a mechanism for registering components in a specific category. This mechanism relies on DAML declarations instead of registry settings. First a category is declared that is purely declarative—it has no active portion (code behind). The following DAML fragment shows an example category declaration:  
 
@@ -1723,7 +1723,7 @@ At run time, you can use the *GetComponentElements* function to retrieve all the
       if (container == null)
         return null;
 ```
-##Undo/Redo framework
+## Undo/Redo framework
 
 To participate in the undo/redo framework, an operation must be created and added to the appropriate **ArcGIS.Desktop.Framework.OperationManager**. There isn't one operation stack for the application, each pane and dock pane determines how its operations are managed. For example, different maps have their own operation stack; deleting a feature in one map will not be undoable if the focus switches to a different map. Although each pane and dock pane are given the opportunity to provide their own *OperationManager*, they can elect to share the same one. For example, all map panes rely on an *OperationManager* managed by a Map object. This way, all the map panes for the same map share the same *OperationManager*. In this case, deleting a feature will show up in the undo/redo stack for all map panes showing this map.  
 
@@ -1731,15 +1731,15 @@ To create an operation, add a class that derives from Operation, and call *Do()*
 
 Operations can also be categorized so that operations belonging only to a specific category can be undone. For example, ArcGIS Pro has editing and mapping operations; if these operations are intermixed, users can elect to undo the editing operations and skip the mapping operations. Categorized operations must be mutually exclusive.  
 
-##Drag and drop support
+## Drag and drop support
 
 To drag and drop objects in a WPF application, you need to set the *AllowDrop* property to true for the target window, and add a drop event handler. See [WPF tutorial.net](http://www.wpftutorial.net/DragAndDrop.html "WPF Tutorial") for detailed steps.  
 
 The ArcGIS Pro framework help supports drag and drop operations for Panes and *Dockpanes* by providing the virtual functions *OnDragOver* and *OnDrop* to simplify the implementation.  
 
-###Drop support
+### Drop support
 
-####Dropping in a pane
+#### Dropping in a pane
 
 Panes automatically have their *OnDragOver()* called. If the pane wants to allow the drop, it should set the drop effects accordingly. The implementation of *OnDrop* can mark the drop operation as handled, or it can let the operation pass down to other drop handlers—if there are any—by setting Handle = False. For example:  
 
@@ -1768,7 +1768,7 @@ Panes automatically have their *OnDragOver()* called. If the pane wants to allow
 
 However, if a pane contains WPF controls that have their own drag and drop logic, you can set the pane’s DAML attribute *isDropTarget* to false to allow the inner controls to handle the operation instead. The default is true.  
 
-####Dropping in a dock pane
+#### Dropping in a dock pane
 
 Dock panes also have the option of allowing the drop target to either be the entire DockPane itself or a specific inner control such as TreeView or ListView.  
 
@@ -1822,7 +1822,7 @@ In the example above, TOCDropHandler should return an instance of DropHandlerBas
   }
 ```
 
-####Dropping in a WPF window 
+#### Dropping in a WPF window 
 
 The framework also helps support drag and drop operations in WPF windows. The steps are similar to those described above.   
 
@@ -1868,7 +1868,7 @@ The framework also helps support drag and drop operations in WPF windows. The st
   }
 ```
 
-####Custom drop handlers 
+#### Custom drop handlers 
 
 You can handle drop operations on an external DockPane (that supports custom handlers) by registering a custom drop handler in DAML. Each drop handler should specify its supported data types as either file extensions or object types. The drop handler class must inherit from *ArcGIS.Desktop.Framework.Contracts.DropHandlerBase*. When data is dragged over a Pane or *DockPane* and the data types match, the appropriate drop handler is instantiated, and its *OnDragOver* and *OnDrop* are called. 
 
@@ -1880,7 +1880,7 @@ You can handle drop operations on an external DockPane (that supports custom han
   </dropHandlers>
 ```
 
-###Drag support
+### Drag support
 
 Implement the IDragSource interface on your drag source to customize the drag behavior:
 
@@ -1929,7 +1929,7 @@ For example, the DAML shown below results in the following External Extension li
 
 Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
 
-###JIT Loading
+### JIT Loading
 
 By default, Add-in modules are JIT loaded (`<modules><insertModule .... autoLoad="false">...`). Add-ins that are configurable extensions can also be JIT loaded and do not have to be autoloaded (i.e. `autoLoad="true"`). JIT loaded Add-ins implement custom enabling (or licensing) logic when they are activated. Activation will occur when:
 
@@ -1950,7 +1950,7 @@ For more information on how to implement a configurable extension please consult
 
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  
 
-##Challenges for the multithreading programmer  
+## Challenges for the multithreading programmer  
 
 The following four key differences distinguish any multithreaded application—including ArcGIS Pro—from a classic single threaded application:  
 
@@ -1964,7 +1964,7 @@ The following four key differences distinguish any multithreaded application—i
 
 A full treatment of multithreaded programming is beyond the scope of this document, but the following information will cover the most common patterns along with how Esri’s APIs and threading model should be used to tackle each of the previously listed challenges.
 
-##The ArcGIS Pro internal threading model
+## The ArcGIS Pro internal threading model
 
 Esri engineers have placed a high priority on making ArcGIS Pro as easy to program against as possible in the new multithreaded architecture. To this end, ArcGIS Pro incorporates the latest asynchronous language features from Microsoft along with new application-specific threading infrastructure tailored to reduce coding complexity.  
 
@@ -1972,7 +1972,7 @@ In most cases, add-in developers should only need to contend with two threads: t
 
 ![Threadingmodel.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
 
-##Tasks and the task asynchronous pattern
+## Tasks and the task asynchronous pattern
 
 Methods within ArcGIS Pro SDK fall into three categories:
 
@@ -2017,7 +2017,7 @@ Note that the author now accomplishes the original goal with very little change,
   }
 ```
 
-##Using Run
+## Using Run
 
 When an asynchronous function is unavailable, you can easily write your own wrapper functions that internally execute one or more synchronous methods. The following sample uses the static Run method to queue the execution of the function WorkFunc to a random thread in the Task thread pool. Note that the click method immediately returns to the caller, while the WorkFunc continues to execute on the worker thread.  
 
@@ -2073,7 +2073,7 @@ The **await** operator can also be used in-line to obtain the result of the asyn
 ```
 There is a small overhead associated with **await**, so it’s always more efficient to call multiple synchronous methods within your own lambda than to call many asynchronous functions using await. This is particularly true when coding loops, where the cost of using await through hundreds or thousands of iterations will become substantial.  
 
-##Using QueuedTask   
+## Using QueuedTask   
 
 While Tasks are a regular fixture within any add-in code, Tasks need to be *dispatched* in ArcGIS Pro differently from traditional TAP. The framework provides a custom Task scheduler that should be used when dispatching Tasks that make calls to synchronous methods within ArcGIS Pro SDK. Rather than calling Task.Run however, add-in developers should call QueuedTask.Run instead.  
 
@@ -2125,7 +2125,7 @@ Here are a few basic recommendations for using locks safely.  This is not a defi
 
 Also be careful with what you do in `ObservableCollection<T>::CollectionChanged` events published from collections with an established binding lock (via `BindingOperations.EnableCollectionSynchronization(collection,_lock)` for instance). These events will actually be fired from _within_ the lock (refer to recommendation 2).  
 
-##Progress and cancelation
+## Progress and cancelation
 Asynchronous methods may sometimes accept a Progressor argument, an object that is used by the caller to configure the progress dialog box and cancellation settings, and to coordinate communication between the caller and callee. Asynchronous methods that are not cancelable take a Progressor class, while cancelable methods take a CancelableProgressor class.  
 
 Progressor objects follow the pattern established by Microsoft’s CancelationToken and cannot be created directly; instead, the developer must create a ProgressorSource or CancelableProgressorSource.  
@@ -2152,7 +2152,7 @@ CancelableProgressors require an additional argument that specifies what the can
   public CancelableProgressorSource(string message, string cancelMessage, bool delayedShow = false)
 ```
 
-##Example method implementation using cancelation  
+## Example method implementation using cancelation  
 
 The specialized CancelableProgressor exposes a CancellationToken property that can be used to communicate cancellation. Within the method’s implementation, code running in loops should check the IsCancellationRequested property and exit the method by throwing an OperationCanceledException (which acknowledges the request for cancellation) as demonstrated below:    
 
@@ -2176,7 +2176,7 @@ The specialized CancelableProgressor exposes a CancellationToken property that c
   }
 ```
 
-##Using the integrated progress dialog within asynchronous methods  
+## Using the integrated progress dialog within asynchronous methods  
 
 If the Progressor has been configured to show progress, the running task can update what information is displayed on the progress dialog box using the progressor (both Progressor and CancelableProgressor support progress dialogs):  
 
@@ -2199,7 +2199,7 @@ If the Progressor has been configured to show progress, the running task can upd
   }
 ```
  
-##Common complications
+## Common complications
 
 **Constant state assumptions**
 
@@ -2369,7 +2369,7 @@ In the process of rendering the user interface, WPF will attempt to access the b
 
 Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.
 
-##Further reading
+## Further reading
 
 [Task Asynchronous Pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh873175%28v=vs.110%29.aspx "Task Asynchronous Pattern - MSDN")
 

@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Initializing Core Host
+## Initializing Core Host
 ```cs
 using ArcGIS.Core.Data;
 //There must be a reference to ArcGIS.CoreHost.dll

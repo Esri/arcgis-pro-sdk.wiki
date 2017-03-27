@@ -10,7 +10,7 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains how to install, upgrade and uninstall ArcGIS Pro SDK for .NET.
 
-#####In this topic
+##### In this topic
 
 * [Install ArcGIS Pro SDK for .NET](#install-arcgis-pro-sdk-for-net)
  * [Install from within Visual Studio (recommended method)](#install-from-within-visual-studio)
@@ -29,7 +29,7 @@ This ProGuide explains how to install, upgrade and uninstall ArcGIS Pro SDK for 
 
 
 
-##Install ArcGIS Pro SDK for .NET
+## Install ArcGIS Pro SDK for .NET
 
 ArcGIS Pro SDK for .NET templates and utilities are available as Visual Studio extensions (.vsix files) or as a Windows Installer (.msi file) program. You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. 
 
@@ -80,7 +80,7 @@ Note: After installation, the **Extensions and Updates** dialog box can be used 
 
 See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.   
 
-###Install from My Esri download
+### Install from My Esri download
 
 You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com). The content of the ArcGISProSDK.msi file is identical to the content of the proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix files. Install using either the VSIX method or the MSI method but not both. 
 
@@ -92,7 +92,7 @@ You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com).
 *Double-click these files to install.
 
 
-####VSIX installation (option 1)
+#### VSIX installation (option 1)
 
 To download the two .vsix files (proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix), complete the following steps:
 
@@ -116,7 +116,7 @@ Note: After installation, the **Extensions and Updates** dialog box can be used 
 
 See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro. 
 
-####MSI installation (option 2)
+#### MSI installation (option 2)
 
 An .msi file has been provided for those who prefer the .msi mechanism or their organization policies require it. To download the .msi file, complete the following steps:
 
@@ -134,13 +134,13 @@ Note: After installation, use the Control Panel to modify or uninstall the ArcGI
 
 See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro. 
 
-##Upgrade ArcGIS Pro SDK for .NET
+## Upgrade ArcGIS Pro SDK for .NET
 
 Choose either one of the following installation mechanisms:  
 * [Upgrade from within Visual Studio (recommended method)](#upgrade-from-within-visual-studio)
 * [Upgrade from My Esri download](#upgrade-from-my-esri-download)
 
-###Upgrade from within Visual Studio
+### Upgrade from within Visual Studio
 
 If you installed ArcGIS Pro SDK for .NET from within Visual Studio, follow these steps to upgrade to the newer version of ArcGIS Pro SDK for .NET.
 
@@ -187,7 +187,7 @@ If you do not have the **Automatically update extensions** option checked in Vis
 
 ![new-version-vsix.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
 
-###Upgrade from My Esri download
+### Upgrade from My Esri download
 
 You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com). The content of the ArcGISProSDK.msi file is identical to the content of the proapp-sdk-templates.vsix and proapp-sdk-utilities.vsix files. Upgrade using the same mechanism you used to install the previous version of ArcGIS Pro SDK for .NET. See the FAQ [How do I know if I have used the VSIX or MSI mechanism to install ArcGIS Pro SDK for .NET?](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ#how-do-i-know-if-i-have-used-the-vsix-or-msi-mechanism-to-install-arcgis-pro-sdk-for-net).
 
@@ -198,7 +198,7 @@ You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com).
 
 *Double-click these files to upgrade to the newer version of ArcGIS Pro SDK for .NET.
 
-####Upgrade using VSIX files (option 1)
+#### Upgrade using VSIX files (option 1)
 
 1. Double-click proapp-sdk-templates.vsix.
 
@@ -216,7 +216,7 @@ You can also download ArcGIS Pro SDK for .NET from My Esri (http://my.esri.com).
 
 ![new-version-vsix.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
 
-####Upgrade using MSI files (option 2)
+#### Upgrade using MSI files (option 2)
 
 If you installed ArcGIS Pro SDK for .NET using the MSI installation mechanism, complete the following steps to upgrade to the newer version of ArcGIS Pro SDK for .NET:
 
@@ -228,9 +228,9 @@ If you installed ArcGIS Pro SDK for .NET using the MSI installation mechanism, c
 
 ![new-version-msi.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-msi.png "Upgrade MSI Version")
 
-##Uninstall ArcGIS Pro SDK for .NET
+## Uninstall ArcGIS Pro SDK for .NET
 
-###Uninstall VSIX from within Visual Studio
+### Uninstall VSIX from within Visual Studio
 If you installed ArcGIS Pro SDK for .NET using the .vsix packages from MyEsri or from Visual Studio Gallery, you can uninstall it from within Visual Studio by following these steps:  
 
 1. Start Visual Studio.  
@@ -239,7 +239,7 @@ If you installed ArcGIS Pro SDK for .NET using the .vsix packages from MyEsri or
 4. Find the ArcGIS Pro SDK for .NET and ArcGIS Pro SDK for .NET (Utilities) packages and click the **Uninstall** button.  
  ![vsix-uninstall.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-uninstall.png "Uninstall ArcGIS Pro SDK")  
 
-###Uninstall MSI from the Control Panel
+### Uninstall MSI from the Control Panel
 If you installed ArcGIS Pro SDK for .NET using the ArcGISProSDK.msi file from MyEsri, you can uninstall it from the Windows Control Panel by following these steps:  
 1. Open the Windows Control Panel.  
 2. Access the **Programs and Features** pane from the Control Panel.  

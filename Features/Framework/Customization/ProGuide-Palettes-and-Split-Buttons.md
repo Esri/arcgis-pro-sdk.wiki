@@ -10,7 +10,7 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains the step by step process on how to declare palettes and split buttons. However this is for reference only. **The recommended approach is to run the [palette and split button item templates](home#arcgis-pro-sdk-for-net-templates).** 
 
-#####In this topic
+##### In this topic
 
 [How to declare a tool palette](#how-to-declare-a-tool-palette)<br>
 [How to declare a button palette](#how-to-declare-a-button-palette)<br>
@@ -18,7 +18,7 @@ This ProGuide explains the step by step process on how to declare palettes and s
 
 ***
 
-###How to declare a tool palette
+### How to declare a tool palette
 Tool palettes are ostensibly menus, but designed specifically for grouping a set of related tools together. When a tool is selected from the palette of tools, it becomes the active tool and displays on the collapsed palette.
 
 Tool palettes are defined at the same level as controls in the DAML file.
@@ -43,7 +43,7 @@ Tool palettes are defined at the same level as controls in the DAML file.
 
 The first tool listed in the palette is the initial tool displayed in the panel.
 
-###How to declare a button palette
+### How to declare a button palette
 Similar to tool palettes, button palettes are designed for grouping a set of related buttons together. When a button is selected from the palette, it is executed and displays on the collapsed palette.
 
 Button palettes are defined at the same level as controls in the DAML file.
@@ -74,7 +74,7 @@ Rotation of the linked views dynamically changes to match the rotation of the ac
 
 Set the **menuStyle** attribute to true, if you want your palette to appear as a menu.
 
-###How to declare a split button
+### How to declare a split button
 Similar to button palettes, split buttons group related buttons together. The associated group displays when the arrow portion of the split button is clicked. Once a control is selected from the drop-down list, it becomes the active control in the split button. Split buttons can contain either basic button controls or galleries.
 
 As per button and tool palettes, split buttons are defined at the same level as controls in the DAML file.

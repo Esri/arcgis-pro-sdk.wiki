@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Construct a SpatialReference - from a Well Known ID
+## Construct a SpatialReference - from a Well Known ID
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -26,7 +26,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a SpatialReference - from a string
+## Construct a SpatialReference - from a string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -42,7 +42,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Use WGS84 SpatialReference
+## Use WGS84 SpatialReference
 ```cs
 SpatialReference wgs84 = SpatialReferences.WGS84;
 bool isProjected = wgs84.IsProjected;     // false
@@ -50,7 +50,7 @@ bool isGeographic = wgs84.IsGeographic;   // true
 
 ```
   
-##Construct a SpatialReference with a vertical coordinate system - from Well Known IDs
+## Construct a SpatialReference with a vertical coordinate system - from Well Known IDs
 ```cs
 // see a list of vertical coordinate systems at http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Vertical_coordinate_systems/02r3000000rn000000/
 
@@ -71,7 +71,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a SpatialReference with a verical coordinate system - from a string
+## Construct a SpatialReference with a verical coordinate system - from a string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -92,7 +92,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##SpatialReference Properties
+## SpatialReference Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -150,7 +150,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Builder Properties
+## Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -205,7 +205,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a MapPoint
+## Construct a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -225,7 +225,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##MapPoint Builder Properties
+## MapPoint Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -258,7 +258,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##MapPoint IsEqual
+## MapPoint IsEqual
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -293,7 +293,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Polyline - from an enumeration of MapPoints
+## Construct a Polyline - from an enumeration of MapPoints
 ```cs
 // methods need to run on MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -315,7 +315,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Get the points of a Polyline
+## Get the points of a Polyline
 ```cs
 // get the points as a readonly Collection
 ReadOnlyPointCollection pts = polyline.Points;
@@ -328,7 +328,7 @@ IEnumerator<MapPoint> enumPts = polyline.Points.GetEnumerator();
 IReadOnlyList<Coordinate> coordinates = polyline.CopyCoordinatesToList();
 ```
   
-##Get the parts of a Polyline
+## Get the parts of a Polyline
 ```cs
 int numParts = polyline.PartCount;
 // get the parts as a readonly collection
@@ -336,7 +336,7 @@ ReadOnlyPartCollection parts = polyline.Parts;
 
 ```
   
-##Enumerate the parts of a Polyline
+## Enumerate the parts of a Polyline
 ```cs
 ReadOnlyPartCollection polylineParts = polyline.Parts;
 
@@ -365,7 +365,7 @@ while (segments.MoveNext())
 
 ```
   
-##Reverse the order of points in a Polyline
+## Reverse the order of points in a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -376,7 +376,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Build a multi-part Polyline
+## Build a multi-part Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -406,7 +406,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Split Polyline at distance
+## Split Polyline at distance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -452,7 +452,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Polygon - from an enumeration of MapPoints
+## Construct a Polygon - from an enumeration of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -479,7 +479,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Polygon - from an Envelope
+## Construct a Polygon - from an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -495,7 +495,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Get the points of a Polygon
+## Get the points of a Polygon
 ```cs
 // get the points as a readonly Collection
 ReadOnlyPointCollection pts = poly.Points;
@@ -507,14 +507,14 @@ IEnumerator<MapPoint> enumPts = poly.Points.GetEnumerator();
 IReadOnlyList<Coordinate> coordinates = poly.CopyCoordinatesToList();
 ```
   
-##Get the parts of a Polygon
+## Get the parts of a Polygon
 ```cs
 // get the parts as a readonly collection
 ReadOnlyPartCollection parts = poly.Parts;
 
 ```
   
-##Enumerate the parts of a Polygon
+## Enumerate the parts of a Polygon
 ```cs
 int numSegments = 0;
 IEnumerator<ReadOnlySegmentCollection> segments = poly.Parts.GetEnumerator();
@@ -530,7 +530,7 @@ while (segments.MoveNext())
 
 ```
   
-##Build a donut polygon
+## Build a donut polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -563,7 +563,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct an Envelope
+## Construct an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -577,7 +577,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct an Envelope - from a JSON string
+## Construct an Envelope - from a JSON string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -589,7 +589,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Union two Envelopes
+## Union two Envelopes
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -602,7 +602,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Expand an Envelope
+## Expand an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -615,7 +615,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Multipoint - from an enumeration of MapPoints
+## Construct a Multipoint - from an enumeration of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -636,7 +636,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Modify the points of a Multipoint
+## Modify the points of a Multipoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -661,7 +661,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a LineSegment using two MapPoints
+## Construct a LineSegment using two MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -678,7 +678,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Cubic Bezier - from Coordinates
+## Construct a Cubic Bezier - from Coordinates
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -699,7 +699,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Cubic Bezier - from MapPoints
+## Construct a Cubic Bezier - from MapPoints
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -719,7 +719,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Cubic Bezier - from an enumeration of MapPoints
+## Construct a Cubic Bezier - from an enumeration of MapPoints
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -745,7 +745,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Cubic Bezier Builder Properties
+## Cubic Bezier Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -763,7 +763,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Cubic Bezier Properties
+## Cubic Bezier Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -781,7 +781,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Polyline (from a Cubic Bezier)
+## Construct a Polyline (from a Cubic Bezier)
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -791,7 +791,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Construct a Circular Arc - using an interior point
+## Construct a Circular Arc - using an interior point
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -811,7 +811,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Circular Arc - using a chord length and bearing
+## Construct a Circular Arc - using a chord length and bearing
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -835,7 +835,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Circular Arc - using a center point and angle
+## Construct a Circular Arc - using a center point and angle
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -860,7 +860,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Circular Arc - using a center point and orientation
+## Construct a Circular Arc - using a center point and orientation
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -882,7 +882,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct a Circle
+## Construct a Circle
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -900,7 +900,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Construct an Ellipse
+## Construct an Ellipse
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -919,7 +919,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Elliptic Arc Builder Properties
+## Elliptic Arc Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -936,7 +936,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Elliptic Arc Properties
+## Elliptic Arc Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -956,7 +956,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Get the individual parts of a multipart feature
+## Get the individual parts of a multipart feature
 ```cs
 /// <summary>
 /// This method takes an input multi part geometry and breaks the parts into individual standalone geometries.
@@ -1028,7 +1028,7 @@ public IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
 
 ```
   
-##Get the outermost rings of a polygon
+## Get the outermost rings of a polygon
 ```cs
 /// <summary>
 /// The methods retrieves the outer ring(s) of the input polygon.
@@ -1086,7 +1086,7 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
 
 ```
   
-##Determine if a polygon ring is an outer ring or an inner ring
+## Determine if a polygon ring is an outer ring or an inner ring
 ```cs
 /// <summary>
 /// Based on the shoelace formula (or aka Gauss's area formula) https://en.wikipedia.org/wiki/Shoelace_formula
@@ -1144,7 +1144,7 @@ private void FindOrientationSimple(Polygon PolyToCheck)
 
 ```
   
-##Retrieve Geometry from Geodatabase
+## Retrieve Geometry from Geodatabase
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1195,7 +1195,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Import and Export Geometries to Well Known Text
+## Import and Export Geometries to Well Known Text
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1257,7 +1257,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Import and Export Geometries to Well Known Binary
+## Import and Export Geometries to Well Known Binary
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1295,7 +1295,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Import and Export Geometries to EsriShape
+## Import and Export Geometries to EsriShape
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1338,7 +1338,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Import and Export Geometries to JSON
+## Import and Export Geometries to JSON
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1434,7 +1434,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Determine area of a polygon
+## Determine area of a polygon
 ```cs
 
 // methods need to run on the MCT
@@ -1449,7 +1449,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Determine the boundary of a multi-part Polygon
+## Determine the boundary of a multi-part Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1482,7 +1482,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Buffer a MapPoint
+## Buffer a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1494,7 +1494,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Buffer a Circular Arc
+## Buffer a Circular Arc
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1513,7 +1513,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Buffer multiple MapPoints
+## Buffer multiple MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1532,7 +1532,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Buffer many different Geometry Types
+## Buffer many different Geometry Types
 ```cs
 
 // methods need to run on the MCT
@@ -1559,7 +1559,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Interpolate Z values on a polyline
+## Interpolate Z values on a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1593,7 +1593,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Interpolate M values on a polygon
+## Interpolate M values on a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1622,7 +1622,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Center an envelope around X,Y
+## Center an envelope around X,Y
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1647,7 +1647,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Find the centroid of geometries
+## Find the centroid of geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1695,7 +1695,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Clip a Polyline
+## Clip a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1710,7 +1710,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Clip a Polyline by a Polygon
+## Clip a Polyline by a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1731,7 +1731,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Polygon contains MapPoints, Polylines, Polygons
+## Polygon contains MapPoints, Polylines, Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1778,7 +1778,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine convex hull
+## Determine convex hull
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1876,7 +1876,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine if two geometries cross
+## Determine if two geometries cross
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1945,7 +1945,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Cut a geometry with a polyline
+## Cut a geometry with a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1996,7 +1996,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Densify By Length
+## Densify By Length
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2026,7 +2026,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Difference between two Polygons
+## Difference between two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2053,7 +2053,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine if two Geometries are disjoint
+## Determine if two Geometries are disjoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2151,7 +2151,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine distance between two Geometries
+## Determine distance between two Geometries
 ```cs
 
 // methods need to run on the MCT
@@ -2223,7 +2223,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Determine 3D distance between two Geometries
+## Determine 3D distance between two Geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2267,7 +2267,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Expand envelopes
+## Expand envelopes
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2318,7 +2318,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Extend a polyline
+## Extend a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2385,7 +2385,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##GeodesicBuffer
+## GeodesicBuffer
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2439,7 +2439,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##GeodeticDensifyByDeviation - polyline
+## GeodeticDensifyByDeviation - polyline
 ```cs
 
 // methods need to run on the MCT
@@ -2470,7 +2470,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##GeodeticDensifyByLength - polygon
+## GeodeticDensifyByLength - polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2513,7 +2513,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##GeodesicEllipse
+## GeodesicEllipse
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2536,7 +2536,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Perform Geodetic Move on a set of MapPoints
+## Perform Geodetic Move on a set of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2563,7 +2563,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##GeodesicSector
+## GeodesicSector
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2590,7 +2590,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Retrieve coordinate systems
+## Retrieve coordinate systems
 ```cs
 // get all the geographic coordinate systems
 IReadOnlyList<CoordinateSystemListEntry> gcs_list = GeometryEngine.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem);
@@ -2606,7 +2606,7 @@ IReadOnlyList<CoordinateSystemListEntry> combined_list = GeometryEngine.GetPrede
 
 ```
   
-##Get Sub-curve of a polyline or polygon
+## Get Sub-curve of a polyline or polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2661,7 +2661,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Intersection between two Polylines
+## Intersection between two Polylines
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2690,7 +2690,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Intersection between two Polygons
+## Intersection between two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2707,7 +2707,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine label point for a Polygon
+## Determine label point for a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2725,7 +2725,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Move a MapPoint
+## Move a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2737,7 +2737,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Move a z-aware MapPoint
+## Move a z-aware MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2748,7 +2748,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Move a Polyline
+## Move a Polyline
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -2770,7 +2770,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##MovePointAlongLine
+## MovePointAlongLine
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2893,7 +2893,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Nearest Point versus Nearest Vertex
+## Nearest Point versus Nearest Vertex
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -2932,7 +2932,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine Nearest Point in 3D
+## Determine Nearest Point in 3D
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -2969,7 +2969,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine if geometries overlap
+## Determine if geometries overlap
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -3013,7 +3013,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Project from WGS84 to WebMercator
+## Project from WGS84 to WebMercator
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3024,7 +3024,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Project from WGS84
+## Project from WGS84
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3048,7 +3048,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##QueryPointAndDistance
+## QueryPointAndDistance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3093,7 +3093,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Determine relationship between two geometries
+## Determine relationship between two geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3184,7 +3184,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Replace NaN Zs in a polygon
+## Replace NaN Zs in a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3208,7 +3208,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Reverse the order of points in a Polygon
+## Reverse the order of points in a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3233,7 +3233,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Rotate a MapPoint
+## Rotate a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3246,7 +3246,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Rotate a Polyline
+## Rotate a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3266,7 +3266,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Set all Zs in a polyline
+## Set all Zs in a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3307,7 +3307,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea
+## Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3340,7 +3340,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength
+## Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3370,7 +3370,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Scale a geometry
+## Scale a geometry
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3407,7 +3407,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##xxxx
+## xxxx
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3415,7 +3415,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Simplify a polyline with intersections, overlaps
+## Simplify a polyline with intersections, overlaps
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3462,7 +3462,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Polygon touches another Polygon
+## Polygon touches another Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3484,7 +3484,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Union two MapPoints - creates a Multipoint
+## Union two MapPoints - creates a Multipoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3497,7 +3497,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Union two Polygons
+## Union two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3522,7 +3522,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Union many Polylines
+## Union many Polylines
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3550,7 +3550,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Union many Polygons
+## Union many Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3578,7 +3578,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##MapPoints, Polylines, Polygons within Polygon
+## MapPoints, Polylines, Polygons within Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3624,7 +3624,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##Create Geographic Transformation
+## Create Geographic Transformation
 ```cs
 // create from wkid
 GeographicTransformation gt1478 = ArcGIS.Core.Geometry.GeographicTransformation.Create(1478);
@@ -3640,7 +3640,7 @@ bool isForward = inverse_gt148.IsForward;
 
 ```
   
-##Create Composite Geographic Transformation
+## Create Composite Geographic Transformation
 ```cs
 // Create singleton from wkid
 CompositeGeographicTransformation cgt = ArcGIS.Core.Geometry.CompositeGeographicTransformation.Create(108272);
@@ -3662,7 +3662,7 @@ CompositeGeographicTransformation inversed_cgt = another_cgt.GetInverse() as Com
 
 ```
   
-##Create Projection Transformation
+## Create Projection Transformation
 ```cs
 // methods need to be on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3690,7 +3690,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##Create HV Datum Transformation
+## Create HV Datum Transformation
 ```cs
 // Create from wkid
 HVDatumTransformation hv110018 = HVDatumTransformation.Create(110018);
@@ -3708,7 +3708,7 @@ HVDatumTransformation hv110018Inverse = hv110018.GetInverse() as HVDatumTransfor
 
 ```
   
-##Create Composite HV Datum Transformation
+## Create Composite HV Datum Transformation
 ```cs
 HVDatumTransformation hv1 = HVDatumTransformation.Create(108034);
 HVDatumTransformation hv2 = HVDatumTransformation.Create(108033, false);
@@ -3732,7 +3732,7 @@ CompositeHVDatumTransformation inverse_compositehv = another_compositehv.GetInve
 
 ```
   
-##MapPoint - GeoCoordinateString Conversion
+## MapPoint - GeoCoordinateString Conversion
 ```cs
 // methods need to be on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3791,7 +3791,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-##AngularUnit - Convert between degrees and radians
+## AngularUnit - Convert between degrees and radians
 ```cs
 // convert 45 degrees to radians
 double radians = AngularUnit.Degrees.ConvertToRadians(45);
@@ -3801,7 +3801,7 @@ double degrees = AngularUnit.Degrees.ConvertFromRadians(Math.PI);
 
 ```
   
-##AngularUnit - Create an AngularUnit with a factory code
+## AngularUnit - Create an AngularUnit with a factory code
 ```cs
 try
 {
@@ -3827,7 +3827,7 @@ catch (ArgumentException)
 
 ```
   
-##AngularUnit - Create a Custom AngularUnit
+## AngularUnit - Create a Custom AngularUnit
 ```cs
 // custom unit - 3 radians per unit
 var myAngularUnit = AngularUnit.CreateAngularUnit("myCustomAngularUnit", 3);
@@ -3846,7 +3846,7 @@ converted = myAngularUnit.ConvertFromRadians(1);
 
 ```
   
-##LinearUnit - Convert between feet and meters
+## LinearUnit - Convert between feet and meters
 ```cs
 // convert 10 feet to meters
 double metres = LinearUnit.Feet.ConvertToMeters(10);
@@ -3855,7 +3855,7 @@ double metres = LinearUnit.Feet.ConvertToMeters(10);
 double feet = LinearUnit.Feet.ConvertFromMeters(20.0);
 ```
   
-##LinearUnit - Convert between centimeters and millimeters
+## LinearUnit - Convert between centimeters and millimeters
 ```cs
 // convert 11 centimeters to millimeters
 double mm = LinearUnit.Centimeters.ConvertTo(11, LinearUnit.Millimeters);
@@ -3868,7 +3868,7 @@ double meters = LinearUnit.Millimeters.ConvertToMeters(mm);
 
 ```
   
-##LinearUnit - Create a LinearUnit with a factory code
+## LinearUnit - Create a LinearUnit with a factory code
 ```cs
 try
 {
@@ -3894,7 +3894,7 @@ catch (ArgumentException)
 
 ```
   
-##LinearUnit - Create a Custom LinearUnit
+## LinearUnit - Create a Custom LinearUnit
 ```cs
 // create a custom linear unit - there are 0.33 meters per myLinearUnit
 var myLinearUnit = LinearUnit.CreateLinearUnit("myCustomLinearUnit", 0.33);
@@ -3909,7 +3909,7 @@ double convertedVal = LinearUnit.Centimeters.ConvertTo(10, myLinearUnit);
 
 ```
   
-##LinearUnit - Convert to AreaUnit
+## LinearUnit - Convert to AreaUnit
 ```cs
 try
 {
@@ -3928,7 +3928,7 @@ catch (ArgumentException)
 
 ```
   
-##AreaUnit - Convert between square feet and square meters
+## AreaUnit - Convert between square feet and square meters
 ```cs
 // convert 700 square meters to square feet
 double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
@@ -3937,20 +3937,20 @@ double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
 double sqMeters = AreaUnit.SquareFeet.ConvertToSquareMeters(1000);
 ```
   
-##AreaUnit - Convert between hectares and acres
+## AreaUnit - Convert between hectares and acres
 ```cs
 // convert 2 hectares to acres
 double acres = AreaUnit.Hectares.ConvertTo(2, AreaUnit.Acres);
 
 ```
   
-##AreaUnit - Convert between hectares and square miles
+## AreaUnit - Convert between hectares and square miles
 ```cs
 // convert 300 hectares to square miles
 double sqMiles = AreaUnit.Hectares.ConvertTo(300, AreaUnit.SquareMiles);
 ```
   
-##AreaUnit - Convert to LinearUnit
+## AreaUnit - Convert to LinearUnit
 ```cs
 try
 {

@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##How to execute a Model tool
+## How to execute a Model tool
 ```cs
 // get the model tool's parameter syntax from the model's help 
 string input_roads = @"C:\data\Input.gdb\PlanA_Roads";
@@ -28,14 +28,14 @@ var args = Geoprocessing.MakeValueArray(input_roads, buff_dist_field, input_vege
 var result = Geoprocessing.ExecuteToolAsync(tool_path, args);
 ```
   
-##Set Geoprocessing extent environment
+## Set Geoprocessing extent environment
 ```cs
 var parameters = Geoprocessing.MakeValueArray(@"C:\data\data.gdb\HighwaysUTM11", @"C:\data\data.gdb\Highways_extent");
 var ext = Geoprocessing.MakeEnvironmentArray(extent: "460532 3773964 525111 3827494");
 var gp_result = await Geoprocessing.ExecuteToolAsync("management.CopyFeatures", parameters, ext);
 ```
   
-##Open a script tool dialog in Geoprocessing pane
+## Open a script tool dialog in Geoprocessing pane
 ```cs
 string input_data = @"C:\data\data.gdb\Population";
 string out_pdf = @"C:\temp\Reports.pdf";
@@ -48,7 +48,7 @@ string toolpath = @"C:\data\WorkflowTools.tbx\MakeHistogram";
 Geoprocessing.OpenToolDialog(toolpath, args);
 ```
   
-##Get Geoprocessing project items
+## Get Geoprocessing project items
 ```cs
 var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>();
 

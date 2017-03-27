@@ -20,7 +20,7 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ```
 
-#####In this topic
+##### In this topic
 
 * [Run the named Managed Configuration](#run-the-named-managed-configuration)
 * [Enable dynamic mode event logging](#enable-dynamic-mode-event-logging)
@@ -30,7 +30,7 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ***
 
-###Run the named Managed Configuration
+### Run the named Managed Configuration
 
 ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration'. Managed configurations are installed to well known folders (same as add-ins) or to the default _ArcGIS\ArcGISPro\Configurations_ subfolder in the machine's `CommonDocuments` folder (usually the physical location `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`). Only one configuration at a time can be loaded by Pro and which configuration to load is specified using the `/config:config_name` command line argument. 
 
@@ -42,7 +42,7 @@ ArcGISPro.exe /config:ProConfiguration1
 
 loads the configuration `ProConfiguration1.proConfigX` from either a well-known folder or the default configurations location at Pro startup.
 
-###Enable dynamic mode event logging
+### Enable dynamic mode event logging
 
 ArcGIS Pro supports a diagnostic mode that can be used from both managed and native code. The mode is enabled through the following command line switch:
 
@@ -100,7 +100,7 @@ exception thrown during component initialization.", id));
 
 ```
 
-###View the DAML elements loaded at startup
+### View the DAML elements loaded at startup
 
 ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a single representation of the UI. The consolidated DAML file is written to the user's temp folder and is then launched in Notepad.exe.
 
@@ -109,7 +109,7 @@ ArcGISPro.exe /dumpcombineddaml
 
 ```
 
-###Open a project at startup
+### Open a project at startup
 
 ArcGIS Pro project files (.aprx) can be opened via command line.
 

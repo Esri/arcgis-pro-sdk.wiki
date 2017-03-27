@@ -14,7 +14,7 @@ Once an add-in file has been digitally signed, modifying or removing any of its 
 
 Every digital signature is linked to a standard ITU X.509 digital certificate that is used to apply the signature during the signing process. By default, signing with a digital certificate only ensures the installer that the content of the signed add-in didn't change since it was signed, but the installer can't be sure of the real identity of the add-in publisher. To be sure of the signed add-in publisher’s identity, the publisher must use a trusted digital certificate issued by a Commercial Certification Authority (such as VeriSign, Thawte, or Geotrust).  These types of certificates provide a trustworthy signature. Signed add-ins published by Esri fall into this category.
 
-#####In this topic
+##### In this topic
 
 [Signed add-ins in the enterprise](#signed-add-ins-in-the-enterprise)<br>
 [Configure security policies for add-ins using the ArcGIS Pro installation program](#configure-security-policies-for-add-ins-using-the-arcgis-pro-installation-program)<br>
@@ -24,7 +24,7 @@ Every digital signature is linked to a standard ITU X.509 digital certificate th
 
 ***
 
-####Signed add-ins in the enterprise
+#### Signed add-ins in the enterprise
 
 To keep an enterprise network secure from unauthorized use, system administrators have the ability to restrict files (executables, scripts, and so on) that can be deployed throughout the enterprise. This includes limiting the type of add-ins that are used in ArcGIS Pro. ArcGIS Pro uses Windows registry entries that can only be controlled by an administrator, to restrict access to certain add-ins. The following restrictions can be enforced starting with the least secure option:
 * Load all add-ins regardless of whether they have digital signatures.
@@ -33,13 +33,13 @@ To keep an enterprise network secure from unauthorized use, system administrator
 * Only load add-ins from the administrator folders and all add-ins published by Esri.
 * Do not load or execute add-ins in this application.
 
-####Configure security policies for add-ins using the ArcGIS Pro Installation program
+#### Configure security policies for add-ins using the ArcGIS Pro Installation program
 
 Organizations will sometimes need to deploy policies within their network to load only certain type of add-ins. This can be done by executing the ArcGIS Pro installation program with a command line switch.  Note: You need admin rights to perform this task. 
 
 Refer to <a href="http://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-installation-administration.htm" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
 
-####Configure security policies for add-Ins using ArcGIS Pro
+#### Configure security policies for add-Ins using ArcGIS Pro
 
 The Add-In Manager dialog box—accessible from ArcGIS Pro, by clicking  Project > Add-In Manager—displays a list of all the add-in files currently installed on the user’s machine.
 
@@ -67,7 +67,7 @@ Users without administrator privileges cannot modify these settings in a way tha
 the system less secure than the settings an administrator has already established on 
 the machine. Options that are not available to non-administrators are disabled on this tab.
 
-####Installing add-in files with digital signatures 
+#### Installing add-in files with digital signatures 
 
 Although add-in files can be installed by copying them to an appropriate well-known folder, doing so without first verifying the source and contents of the file is not recommended. Double-clicking an add-in file link from within a web browser, an email client, or Windows Explorer automatically opens the Esri ArcGIS Add-In Installation Utility dialog box. 
 
@@ -79,7 +79,7 @@ Add-in files can be signed with more than one digital signature, depending on th
 
 A secure add-in file must have at least one digital signature that is valid and trusted. An invalid signature indicates that the contents of the add-in file have been modified in some way since the signature was applied.
 
-####Applying digital signatures to an add-in or configuration
+#### Applying digital signatures to an add-in or configuration
 
 The utility, ArcGISSignAddIn.exe, is provided in the ArcGIS Pro installation folder and can be used to sign add-ins and configurations. To use this utility, you must have a Personal Information Exchange (.pfx) file that stores the ITU X.509 certificate containing both public and private encryption keys. To learn more about how to create a .pfx file, read <a href="http://msdn.microsoft.com/en-us/library/windows/hardware/ff549703(v=vs.85).aspx" target="_blank">Personal Information Exchange (.pfx) Files</a> on MSDN. The utility can also be used to view or remove existing digital signatures. The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visual Studio ArcGIS Pro add-in project to sign your add-in/configuration during the post build process.
 

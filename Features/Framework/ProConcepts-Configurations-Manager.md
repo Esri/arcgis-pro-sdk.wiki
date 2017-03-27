@@ -51,13 +51,13 @@ Visual Studio: 2013, 2015
         * [OnCanExecuteCommand](#oncanexecutecommand)
         * [OnExecuteCommand](#onexecutecommand)
 
-##Purpose
+## Purpose
 
 Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are restricted to ArcGIS Pro UI enhancements primarily, configuration customizations can go much deeper. Configurations can provide organizational branding (with custom splash screen, startup page, about page content, application name, application icon). Configurations can provide Add-in overrides (they can raise the security level and add non-admin specified well-known folders). Configurations can provide more extensive customizations than Add-ins (runtime modifications to the DAML - perhaps based on logged on user role - and modifications to loaded Add-in UI customizations). 
 
 Configurations are the extensibility pattern of choice to use to implement _solutions_ for ArcGIS Pro. Only one configuration (i.e. solution) can be run per session of ArcGIS Pro though multiple configurations can be installed to an individual machine. This is different from add-ins where multiple add-ins can be both installed **_and_** loaded per session.
 
-##Structure
+## Structure
 
 A configuration is based on the add-in model and can be considered a super add-in. Although their file extension (.proConfigX) differs from an add-in (.esriAddInX), their internal structure is identical. Both configurations and add-ins are composed of a number of parts including: 
 
@@ -69,13 +69,13 @@ A configuration is based on the add-in model and can be considered a super add-i
 
 To facilitate deployment, these files are bundled into a single zip archive (e.g. Acme.proConfigX).
 
-##Compilation
+## Compilation
 
 The ArcGIS Pro SDK Managed Configuration project template generates a fully stubbed out configuration project including the DAML and class files. In addition, when Managed Configuration projects are built, they automatically generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored by the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration). However, if you do need to edit the DAML by hand, the associated schema file makes edits easy as it provides IntelliSense and on-the-fly validation.
 
 ![ManagedConfiguration](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template.png "Managed Configuration project template")
 
-##Runtime
+## Runtime
 
 Configurations are singletons. Although any number of configurations can be installed on a single system, **only one configuration can ever be active**. A configuration is activated by specifying it on the ArcGISPro.exe command line with the /config:{Configuration_name} command-line option. For example:
 
@@ -85,13 +85,13 @@ C:\ArcGIS\bin\ArcGISPro.exe /config:Acme
 
 will start ArcGISPro with the Acme.proConfigX configuration active. Typically, you create a desktop short-cut per configuration you wish to run. Each shortcut contains the relevant /config:{Configuration_name} argument to make launching the different configurations trivial; this also allows you to easily jump between different configurations and the default application simply by starting Pro with a different desktop shortcut.
 
-##Installation
+## Installation
 
 When a configuration .proConfigX file is double-clicked, the Esri supplied Configuration Installation Utility ("RegisterAddin.exe" which is also used for add-ins) validates the configuration and copies it to the configurations' well-known folder: `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten.
 
 ![install-configx](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/install-configx.png "Configuration Installation Utility")
 
-##Declaring Configurations in DAML
+## Declaring Configurations in DAML
 
 Configurations have an additional section in their DAML to declare key aspects of the configuration itself. The highlighted section in the DAML excerpt below shows the new section.
 
@@ -115,7 +115,7 @@ Configurations have an additional section in their DAML to declare key aspects o
 
 ```
 
-###Configuration Element
+### Configuration Element
 
 There can only be on Configuration element per DAML. The Configuration element has three optional attributes: _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_
 
@@ -138,9 +138,9 @@ Default value: true
 
 When set to false, the checkForUpdatesAtStartup attribute prevents ArcGIS Pro from checking for updates when the application starts.
 
-###Configuration Child Elements
+### Configuration Child Elements
 
-####ConfigurationManager Element
+#### ConfigurationManager Element
 The ConfigurationManger element declares the ConfigurationManager class - the cornerstone of every configuration. This class provides several powerful extensibility points to help create your configuration. The extensibility points are implemented as callbacks which are overridden in your derived ConfigurationManager class.
 
 ```xml
@@ -151,7 +151,7 @@ The ConfigurationManger element declares the ConfigurationManager class - the co
 
 ConfigurationManager has a **required** attribute `className`. `className` must refer to the name of the class that implements the `ArcGIS.Desktop.Framework.Contracts.ConfigurationManager` contract. The API reference can be found [here](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10384.html).
 
-####Addins Element
+#### Addins Element
 The Addins element can be used to specify, or override, existing add-in security levels* and add additional admin well-known folders.
 
 *Existing security levels can only be overriden with _higher_ security levels.
@@ -180,7 +180,7 @@ The Addins element has an optional `securityLevel` attribute that can be set wit
 
 Sets the add-in security level to 1 (only loads signed add-ins). `securityLevel` overrides the values of the `HKLM\Software\ESRI\ArcGISPro\Settings\BlockAddIns` and `HKCU\Software\ESRI\ArcGISPro\Settings\BlockAddIns` security levels **if** the security level on the AddIns `securityLevel` attribute is higher. Otherwise it is ignored.
 
-####AddIns Child Elements
+#### AddIns Child Elements
 
 **AdditionalWellKnownFolder**  
 Default value: none
@@ -202,7 +202,7 @@ Provides the full path to a local folder or network share that will be treated a
 Sets the security level to 0 (effectively no security level: load all add-ins) and adds the folders `\\AddInShare\Public\Add-Ins` and `C:\Data\Common\Add-Ins` to the list of admin add-in folders.
 
 
-##Configuration Manager Class
+## Configuration Manager Class
 
 All configurations must implement the `ArcGIS.Desktop.Framework.Contracts.ConfigurationManager` class. This class must be referred to in the `<ConfigurationManager className="..."/>` daml element.
 
@@ -314,7 +314,7 @@ public class ConfigurationManager {
     }
 ```
 
-###Configuration Callbacks and Application State
+### Configuration Callbacks and Application State
 
 Configurations are instantiated very early on in the startup sequence of Pro. In fact, the active configuration will be loaded before any other module (Core or otherwise) is loaded in Pro. Particular of the configuration callbacks are executed before the host WPF application has been constructed and the underlying window and background threads of ArcGIS Pro have been started. This means that configurations impose rigid constraints on developers when executing code in callbacks during the Pro startup sequence relevant to the underlying application state. Failure to follow these constraints will crash the Pro application. Correct handling of the callbacks is described in the following sections.
 
@@ -340,7 +340,7 @@ Configuration callbacks fall into three categories relevant to the ArcGIS Pro ap
 
 *The transition between the application states is demarcated by two callbacks: `OnApplicationInitializing` and `OnApplicationReady`. `OnApplicationInitializing` is called at the conclusion of ArcGIS Pro's pre-initialization. It marks the transition to the Initializing state. `OnApplicationReady` is called at the conclusion of the Initializing state and marks the transition of Pro to the Ready state.
 
-####Callbacks During Pro Pre-initializing State
+#### Callbacks During Pro Pre-initializing State
 
 **Application State**  
 During pre-initializating no modules are loaded. The WPF application window has not been constructed. There is no ArcGIS Pro background thread (i.e. calling `QueuedTask.Run` will **fail** and crash the app). You cannot subscribe to any ArcGIS Pro events.
@@ -364,7 +364,7 @@ Override this function to display a custom splash screen on startup. The splash 
 ##### RuntimeDamlFile 
 Override this function if you want your configuration’s DAML to come from a different XML file (than the default Config.daml). DAML returned from `RunTimeDamlFile` superseeds any DAML read from the default Config.daml (i.e. it is a replace and not an add or "combine". Note: the Configuration DAML element itself cannot be changed after the fact). This function is called before `OnApplicationInitializing` so if you want to supply different DAML (to the default DAML in Config.daml) based on logic that requires you accessing the ArcGIS Pro API (eg to connect to a portal) use `OnCreateDAML` instead.
 
-####Callbacks During Pro Initializing State
+#### Callbacks During Pro Initializing State
 
 **Application State**  
 The application Pre-initializing state ends and the Initializing state begins with the `OnApplicationInitializing` callback. At the initiation of the Initializing state, the `ArcGIS.Desktop.Core` module has been loaded. At the conclusion of the Initializing state, and immediately preceding the `OnShowStartPage` callback, the WPF application window is created and the ArcGIS Pro main background thread is started. Also, immediately prior to `OnShowStartPage`, the ESRI resources (styles, brushes, colors, images, etc) are loaded for the appropriate theme (Light or Dark theme). Do [[not]] subscribe to any ArcGIS Pro events in ConfigurationManager callbacks during the Initializing state.
@@ -386,7 +386,7 @@ During application Initializating, Configurations should primarily restrict them
 
 In general, no custom UI should be shown during Pro startup as it can hang the app. There are some exceptions, for example: you require a login be made to a resource (database, website, etc) and failure to login correctly requires your custom configuration logic to terminate the app (Similarly, the underlying Pro licensing and portal classes can trigger an OAuth popup during startup when authentication is required). You can show your UI during Initializing as long as it does not use Pro resources in the xaml.
 
-#####Subscribing to Application Events
+##### Subscribing to Application Events
 
 Do [[not]] attempt to subscribe to any ArcGIS Pro events in any of the ConfigurationManager callbacks or constructor prior to application Ready. If you need to subscribe to early events like `ArcGIS.Desktop.Framework.Events.ApplicationReadyEvent` and `ArcGIS.Desktop.Framework.Events.ApplicationStartupEvent` subscribe to them in your configuration module class in its overriden `Initialize` method and set `autoLoad="true"` in the DAML.
 
@@ -480,7 +480,7 @@ Refer to [ProGuide Configurations Manager](ProGuide-Configurations-Manager) for 
 
 Pro continues its initializing as, or "while", the startup page you returned is being shown. ConfigurationManager will receive the `OnApplicationReady` callback immediately after its startup page is requested. By the time the startup page UI is shown and the user can interact with it (to open a project or create a new project), the application **will be in the Ready state**. 
 
-####Callbacks During Pro Ready State
+#### Callbacks During Pro Ready State
 
 **Application State**  
 When the application is completely initialized and the startup page (whether custom or default) is shown, the application is said to be _ready_. The ready state begins with the `OnApplicationReady` callback. Once the application is ready, it is safe to call **any class or method in the API**. However, just because it is safe to call them does not mean, necessarily, that many properties or classes will not be null. For example, if a project has not been opened yet the `Project.Current` and `MapView.Active` properties will be null even though they can now be safely accessed.

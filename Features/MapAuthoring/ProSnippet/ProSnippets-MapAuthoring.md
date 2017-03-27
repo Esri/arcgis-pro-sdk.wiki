@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##How to get a style in project by name
+## How to get a style in project by name
 ```cs
 //Get all styles in the project
 var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
@@ -21,14 +21,14 @@ var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
 StyleProjectItem style = ProjectStyles.First(x => x.Name == "NameOfTheStyle");
 ```
   
-##How to create a new style
+## How to create a new style
 ```cs
 //Full path for the new style file (.stylx) to be created
 string styleToCreate = @"C:\Temp\NewStyle.stylx";
 await Project.Current.CreateStyleAsync(styleToCreate);
 ```
   
-##How to add a style to project
+## How to add a style to project
 ```cs
 //For ArcGIS Pro system styles, just pass in the name of the style to add to the project
 await Project.Current.AddStyleAsync("3D Vehicles");
@@ -39,7 +39,7 @@ await Project.Current.AddStyleAsync(customStyleToAdd);
 
 ```
   
-##How to remove a style from project
+## How to remove a style from project
 ```cs
 //For ArcGIS Pro system styles,, just pass in the name of the style to remove from the project
 await Project.Current.RemoveStyleAsync("3D Vehicles");
@@ -50,7 +50,7 @@ await Project.Current.RemoveStyleAsync(customStyleToRemove);
 
 ```
   
-##How to add a style item to a style
+## How to add a style item to a style
 ```cs
 public Task AddStyleItemAsync(StyleProjectItem style, StyleItem itemToAdd)
 {
@@ -65,7 +65,7 @@ public Task AddStyleItemAsync(StyleProjectItem style, StyleItem itemToAdd)
 }
 ```
   
-##How to remove a style item from a style
+## How to remove a style item from a style
 ```cs
 public Task RemoveStyleItemAsync(StyleProjectItem style, StyleItem itemToRemove)
 {
@@ -80,7 +80,7 @@ public Task RemoveStyleItemAsync(StyleProjectItem style, StyleItem itemToRemove)
 }
 ```
   
-##How to determine if a style can be upgraded
+## How to determine if a style can be upgraded
 ```cs
 //Pass in the full path to the style file on disk
 public async Task<bool> CanUpgradeStyleAsync(string stylePath)
@@ -94,7 +94,7 @@ public async Task<bool> CanUpgradeStyleAsync(string stylePath)
 }
 ```
   
-##How to determine if a style is read-only
+## How to determine if a style is read-only
 ```cs
 //Pass in the full path to the style file on disk
 public async Task<bool> IsReadOnly(string stylePath)
@@ -108,7 +108,7 @@ public async Task<bool> IsReadOnly(string stylePath)
 }
 ```
   
-##How to determine if a style is current
+## How to determine if a style is current
 ```cs
 //Pass in the full path to the style file on disk
 public async Task<bool> IsCurrent(string stylePath)
@@ -122,7 +122,7 @@ public async Task<bool> IsCurrent(string stylePath)
 }
 ```
   
-##How to upgrade a style
+## How to upgrade a style
 ```cs
 //Pass in the full path to the style file on disk
 public async Task<bool> UpgradeStyleAsync(string stylePath)
@@ -143,7 +143,7 @@ public async Task<bool> UpgradeStyleAsync(string stylePath)
 }
 ```
   
-##How to construct a point symbol of a specific color and size
+## How to construct a point symbol of a specific color and size
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -151,7 +151,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##How to construct a point symbol of a specific color, size and shape
+## How to construct a point symbol of a specific color, size and shape
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -159,7 +159,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##How to construct a point symbol from a marker
+## How to construct a point symbol from a marker
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -168,7 +168,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##How to construct a point symbol from a file on disk
+## How to construct a point symbol from a file on disk
 ```cs
 //The following file formats can be used to create the marker: DAE, 3DS, FLT, EMF, JPG, PNG, BMP, GIF
 CIMMarker markerFromFile = await SymbolFactory.ConstructMarkerFromFileAsync(@"C:\Temp\fileName.dae");
@@ -177,39 +177,39 @@ CIMPointSymbol pointSymbolFromFile = SymbolFactory.ConstructPointSymbol(markerFr
 
 ```
   
-##How to construct a polygon symbol of specific color and fill style
+## How to construct a polygon symbol of specific color and fill style
 ```cs
 CIMPolygonSymbol polygonSymbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid);
 
 ```
   
-##How to construct a polygon symbol of specific color, fill style and outline
+## How to construct a polygon symbol of specific color, fill style and outline
 ```cs
 CIMStroke outline = SymbolFactory.ConstructStroke(ColorFactory.BlueRGB, 2.0, SimpleLineStyle.Solid);
 CIMPolygonSymbol fillWithOutline = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid, outline);
 
 ```
   
-##How to construct a polygon symbol without an outline
+## How to construct a polygon symbol without an outline
 ```cs
 CIMPolygonSymbol fillWithoutOutline = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid, null);
 
 ```
   
-##How to construct a line symbol of specific color, size and line style
+## How to construct a line symbol of specific color, size and line style
 ```cs
 CIMLineSymbol lineSymbol = SymbolFactory.ConstructLineSymbol(ColorFactory.BlueRGB, 4.0, SimpleLineStyle.Solid);
 
 ```
   
-##How to construct a line symbol from a stroke
+## How to construct a line symbol from a stroke
 ```cs
 CIMStroke stroke = SymbolFactory.ConstructStroke(ColorFactory.BlackRGB, 2.0);
 CIMLineSymbol lineSymbolFromStroke = SymbolFactory.ConstructLineSymbol(stroke);
 
 ```
   
-##How to construct a multilayer line symbol with circle markers on the line ends
+## How to construct a multilayer line symbol with circle markers on the line ends
 ```cs
 //These methods must be called within the lambda passed to QueuedTask.Run
 var lineStrokeRed = SymbolFactory.ConstructStroke(ColorFactory.RedRGB, 4.0);
@@ -227,7 +227,7 @@ var lineSymbolWithCircles = new CIMLineSymbol()
 
 ```
   
-##How to construct a multilayer line symbol with an arrow head on the end
+## How to construct a multilayer line symbol with an arrow head on the end
 ```cs
 //These methods must be called within the lambda passed to QueuedTask.Run
 var markerTriangle = SymbolFactory.ConstructMarker(ColorFactory.RedRGB, 12, SimpleMarkerStyle.Triangle);
@@ -243,7 +243,7 @@ var lineSymbolWithArrow = new CIMLineSymbol()
 
 ```
   
-##How to get symbol reference from a symbol
+## How to get symbol reference from a symbol
 ```cs
 CIMPolygonSymbol symbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB);
 
@@ -252,7 +252,7 @@ CIMSymbolReference symbolReference = symbol.MakeSymbolReference();
 
 ```
   
-##How to search for a specific item in a style
+## How to search for a specific item in a style
 ```cs
 public Task<SymbolStyleItem> GetSymbolFromStyleAsync(StyleProjectItem style, string key)
 {
@@ -268,7 +268,7 @@ public Task<SymbolStyleItem> GetSymbolFromStyleAsync(StyleProjectItem style, str
 }
 ```
   
-##How to search for point symbols in a style
+## How to search for point symbols in a style
 ```cs
 public Task<IList<SymbolStyleItem>> GetPointSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -280,7 +280,7 @@ public Task<IList<SymbolStyleItem>> GetPointSymbolsFromStyleAsync(StyleProjectIt
 }
 ```
   
-##How to search for line symbols in a style
+## How to search for line symbols in a style
 ```cs
 public Task<IList<SymbolStyleItem>> GetLineSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -292,7 +292,7 @@ public Task<IList<SymbolStyleItem>> GetLineSymbolsFromStyleAsync(StyleProjectIte
 }
 ```
   
-##How to search for polygon symbols in a style
+## How to search for polygon symbols in a style
 ```cs
 public Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -304,7 +304,7 @@ public Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProject
 }
 ```
   
-##How to search for colors in a style
+## How to search for colors in a style
 ```cs
 public Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -316,7 +316,7 @@ public Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem styl
 }
 ```
   
-##How to search for color ramps in a style
+## How to search for color ramps in a style
 ```cs
 public Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -330,7 +330,7 @@ public Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectI
 }
 ```
   
-##How to search for north arrows in a style
+## How to search for north arrows in a style
 ```cs
 public Task<IList<NorthArrowStyleItem>> GetNorthArrowsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -342,7 +342,7 @@ public Task<IList<NorthArrowStyleItem>> GetNorthArrowsFromStyleAsync(StyleProjec
 }
 ```
   
-##How to search for scale bars in a style
+## How to search for scale bars in a style
 ```cs
 public Task<IList<ScaleBarStyleItem>> GetScaleBarsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -354,7 +354,7 @@ public Task<IList<ScaleBarStyleItem>> GetScaleBarsFromStyleAsync(StyleProjectIte
 }
 ```
   
-##How to search for label placements in a style
+## How to search for label placements in a style
 ```cs
 public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(StyleProjectItem style, string searchString)
 {
@@ -366,7 +366,7 @@ public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(Sty
 }
 ```
   
-##How to set symbol for a feature layer symbolized with simple renderer
+## How to set symbol for a feature layer symbolized with simple renderer
 ```cs
 public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolToApply)
 {
@@ -393,7 +393,7 @@ public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolTo
 
 ```
   
-##How to apply a symbol from style to a feature layer
+## How to apply a symbol from style to a feature layer
 ```cs
 public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, SymbolStyleItem symbolItem)
 {
@@ -421,7 +421,7 @@ public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, Symbo
 
 ```
   
-##How to apply a point symbol from a style to a feature layer
+## How to apply a point symbol from a style to a feature layer
 ```cs
 // var map = MapView.Active.Map;
 // if (map == null)
@@ -460,7 +460,7 @@ public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, Symbo
     }
 ```
   
-##How to apply a color ramp from a style to a feature layer
+## How to apply a color ramp from a style to a feature layer
   
 Requires **C# 6.0** to compile.  
 
@@ -487,12 +487,12 @@ public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields
 
 ```
   
-##Get the active map
+## Get the active map
 ```cs
 Map map = MapView.Active.Map;
 ```
   
-##Create a new map with a default basemap layer
+## Create a new map with a default basemap layer
 ```cs
 await QueuedTask.Run(() =>
     {
@@ -503,7 +503,7 @@ var map = MapFactory.CreateMap(mapName, basemap: Basemap.ProjectDefault);
 
 ```
   
-##Find a map within a project and open it
+## Find a map within a project and open it
 ```cs
 public static async Task<Map> FindOpenExistingMapAsync(string mapName)
 {
@@ -528,7 +528,7 @@ public static async Task<Map> FindOpenExistingMapAsync(string mapName)
 }
 ```
   
-##Open a webmap
+## Open a webmap
 ```cs
 Map map = null;
 
@@ -544,7 +544,7 @@ if (Project.Current.SelectedItems.Count > 0)
 
 ```
   
-##Get Map Panes
+## Get Map Panes
 ```cs
 public static IEnumerable<IMapPane> GetMapPanes() {
     //Sorted by Map Uri
@@ -552,7 +552,7 @@ public static IEnumerable<IMapPane> GetMapPanes() {
 }
 ```
   
-##Get The Unique List of Maps From the Map Panes
+## Get The Unique List of Maps From the Map Panes
 ```cs
 public static IReadOnlyList<Map> GetMapsFromMapPanes()
 {
@@ -569,14 +569,14 @@ public static IReadOnlyList<Map> GetMapsFromMapPanes()
 }
 ```
   
-##Find a layers using partial name search
+## Find a layers using partial name search
 ```cs
 Map map = MapView.Active.Map;
 IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.IndexOf(partialName, StringComparison.CurrentCultureIgnoreCase) >= 0);
 
 ```
   
-##Create and add a layer to the active map
+## Create and add a layer to the active map
 ```cs
 /*
 * string url = @"c:\data\project.gdb\DEM";  //Raster dataset from a FileGeodatabase
@@ -595,7 +595,7 @@ await QueuedTask.Run(() => LayerFactory.CreateLayer(uri, MapView.Active.Map));
 
 ```
   
-##Create a feature layer with class breaks renderer with defaults
+## Create a feature layer with class breaks renderer with defaults
 ```cs
 await QueuedTask.Run(() =>
   LayerFactory.CreateFeatureLayer(
@@ -607,7 +607,7 @@ await QueuedTask.Run(() =>
 );
 ```
   
-##Create a feature layer with class breaks renderer
+## Create a feature layer with class breaks renderer
 ```cs
 string colorBrewerSchemesName = "ColorBrewer Schemes (RGB)";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
@@ -637,7 +637,7 @@ await QueuedTask.Run(() =>
 
 ```
   
-##Set unique value renderer to the selected feature layer of the active map
+## Set unique value renderer to the selected feature layer of the active map
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -658,7 +658,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Create a query layer
+## Create a query layer
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -676,7 +676,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Change Geodatabase Version of layers off a specified version in a map using version name
+## Change Geodatabase Version of layers off a specified version in a map using version name
 ```cs
 await QueuedTask.Run(() =>
     {
@@ -703,7 +703,7 @@ if (toVersion != null)
     });
 ```
   
-##Change Geodatabase Version of layers off a specified version in a map
+## Change Geodatabase Version of layers off a specified version in a map
 ```cs
 await QueuedTask.Run(() =>
     {
@@ -730,7 +730,7 @@ if (toVersion != null)
     });
 ```
   
-##Querying a feature layer
+## Querying a feature layer
 ```cs
 var count = await QueuedTask.Run(() =>
 {
@@ -753,13 +753,13 @@ MessageBox.Show(String.Format("Total features that matched the search criteria: 
 
 ```
   
-##Create a raster layer
+## Create a raster layer
 ```cs
 string url = @"C:\Images\Italy.tif";
 RasterLayer rasterLayer = (RasterLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
 ```
   
-##Update the raster colorizer on a raster layer
+## Update the raster colorizer on a raster layer
 ```cs
 // Get the colorizer from the raster layer
 CIMRasterColorizer rasterColorizer = rasterLayer.GetColorizer();
@@ -771,7 +771,7 @@ rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 rasterLayer.SetColorizer(rasterColorizer);
 ```
   
-##Update the RGB colorizer on a raster layer
+## Update the RGB colorizer on a raster layer
 ```cs
 // Get the colorizer from the raster layer
 CIMRasterColorizer rColorizer = rasterLayer.GetColorizer();
@@ -786,13 +786,13 @@ if (rColorizer is CIMRasterRGBColorizer)
 }
 ```
   
-##Create a mosaic layer
+## Create a mosaic layer
 ```cs
 string url = @"C:\Images\countries.gdb\Italy";
 MosaicLayer mosaicLayer = (MosaicLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
 ```
   
-##Update the sort order (mosaic method) on a mosaic layer
+## Update the sort order (mosaic method) on a mosaic layer
 ```cs
 // Get the Image sub-layer of the mosaic
 ImageServiceLayer mosaicImageSubLayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
@@ -804,7 +804,7 @@ mosaicingRule.MosaicMethod = RasterMosaicMethod.Center;
 mosaicImageSubLayer.SetMosaicRule(mosaicingRule);
 ```
   
-##Update the resolve overlap (mosaic operator) on a mosaic layer
+## Update the resolve overlap (mosaic operator) on a mosaic layer
 ```cs
 // Get the Image sub-layer of the mosaic
 ImageServiceLayer mosaicImageSublayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
@@ -816,13 +816,13 @@ mosaicRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
 mosaicImageSublayer.SetMosaicRule(mosaicRule);
 ```
   
-##Create an image service layer
+## Create an image service layer
 ```cs
 string url = @"http://imagery.arcgisonline.com/arcgis/services/LandsatGLS/GLS2010_Enhanced/ImageServer";
 ImageServiceLayer isLayer = (ImageServiceLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
 ```
   
-##Update the raster colorizer on an image service layer
+## Update the raster colorizer on an image service layer
 ```cs
 // Get the colorizer from the image service layer
 CIMRasterColorizer rasterColorizer = isLayer.GetColorizer();
@@ -834,7 +834,7 @@ rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 isLayer.SetColorizer(rasterColorizer);
 ```
   
-##Update the RGB colorizer on an image service layer
+## Update the RGB colorizer on an image service layer
 ```cs
 // Get the colorizer from the image service layer
 CIMRasterColorizer rColorizer = isLayer.GetColorizer();
@@ -849,7 +849,7 @@ if (rColorizer is CIMRasterRGBColorizer)
 }
 ```
   
-##Update the sort order (mosaic method) on an image service layer
+## Update the sort order (mosaic method) on an image service layer
 ```cs
 // Get the mosaic rule of the image service
 CIMMosaicRule mosaicRule = isLayer.GetMosaicRule();
@@ -859,7 +859,7 @@ mosaicRule.MosaicMethod = RasterMosaicMethod.Center;
 isLayer.SetMosaicRule(mosaicRule);
 ```
   
-##Update the resolve overlap (mosaic operator) on an image service layer
+## Update the resolve overlap (mosaic operator) on an image service layer
 ```cs
 // Get the mosaic rule of the image service
 CIMMosaicRule mosaicingRule = isLayer.GetMosaicRule();
@@ -869,7 +869,7 @@ mosaicingRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
 isLayer.SetMosaicRule(mosaicingRule);
 ```
   
-##Create a Heatmap Renderer
+## Create a Heatmap Renderer
 ```cs
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
@@ -896,7 +896,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Create an Unclassed Renderer
+## Create an Unclassed Renderer
 ```cs
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
@@ -926,7 +926,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Create a Proportion Renderer with max and min symbol size capped
+## Create a Proportion Renderer with max and min symbol size capped
 ```cs
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
@@ -953,7 +953,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Create a True Proportion Renderer
+## Create a True Proportion Renderer
 ```cs
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
@@ -976,32 +976,32 @@ await QueuedTask.Run(() =>
 });
 ```
   
-##Update a map's basemap layer
+## Update a map's basemap layer
 ```cs
 aMap.SetBasemapLayers(Basemap.Gray);
 ```
   
-##Remove basemap layer from a map
+## Remove basemap layer from a map
 ```cs
 aMap.SetBasemapLayers(Basemap.None);
 ```
   
-##Find a layer
+## Find a layer
 ```cs
 IReadOnlyList<Layer> layers = aMap.FindLayers("cities", true);
 ```
   
-##Get a list of layers filtered by layer type from a map
+## Get a list of layers filtered by layer type from a map
 ```cs
 List<FeatureLayer> featureLayerList = aMap.GetLayersAsFlattenedList().OfType<FeatureLayer>().ToList();
 ```
   
-##Find a standalone table
+## Find a standalone table
 ```cs
 IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
 ```
   
-##Enable labeling on a layer
+## Enable labeling on a layer
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
@@ -1010,7 +1010,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
 });
 ```
   
-##Access the display field for a layer
+## Access the display field for a layer
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
@@ -1023,7 +1023,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
 });
 ```
   
-##Find connected attribute field for rotation
+## Find connected attribute field for rotation
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
@@ -1037,7 +1037,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
 });
 ```
   
-##Toggle "Scale layer symbols when reference scale is set"
+## Toggle "Scale layer symbols when reference scale is set"
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
@@ -1048,7 +1048,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
 });
 ```
   
-##Set the layer cache
+## Set the layer cache
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
@@ -1059,7 +1059,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
 });
 ```
   
-##Change the layer selection color
+## Change the layer selection color
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {

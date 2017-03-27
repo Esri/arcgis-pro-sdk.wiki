@@ -57,7 +57,7 @@ Avoid setting a background brush for a User Control. User controls will automati
 
 To style UI elements within the user control, refer to the [TextBlocks](#textblocks), [Brushes](#brushes), [buttons](#buttons), etc., sections in this wiki.
 
-###Windows
+### Windows
 
 Default Style: Yes
 
@@ -131,7 +131,7 @@ Buttons have no default style. You have to apply one of the available Esri style
 
 Do not specify button attributes such as Foreground, Background, unless you want to override the Esri styles.
 
-####Buttons
+#### Buttons
 ![Buttons](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableButtons/Buttons.png "Buttons")
 
 * Button with border
@@ -200,7 +200,7 @@ Do not specify button attributes such as Foreground, Background, unless you want
  </Button>
 ```
 
-###Check Boxes
+### Check Boxes
 
 Default Style: Yes
 
@@ -233,7 +233,7 @@ In the majority of cases you will be working with brushes, not with WPF Colors. 
 ![Colors](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/colors.png "Colors")
 
 
-###Combo Box
+### Combo Box
 
 Default Style: Yes
 
@@ -248,7 +248,7 @@ ArcGIS Pro provides default styling for text content of a Combo box control, inc
 </ComboBox>
 ```
 
-###DataGrid
+### DataGrid
 
 Default style: No  
 Available styles: <i>Esri_DataGridStyle</i> 
@@ -269,7 +269,7 @@ In a DataGrid control, delete any properties setting the AlternateBackgroundColo
 
 ![DataGrid](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/DataGrid.png "DataGrid")
 
-###Expanders
+### Expanders
 
 Default Style: No  
 Available Styles:  
@@ -296,7 +296,7 @@ Available Styles:
 </tr>
 </table>
 
-###Galleries
+### Galleries
 
 Default Style: Yes  
 Available styles: [_GalleryItemBackground_](#galleryitembackground), [_GalleryItemTextStyle_](#galleryitemtextstyle)
@@ -311,10 +311,10 @@ By default, each item in a gallery has a transparent background in the light the
 #### Custom background and text styling for gallery items
 In some cases, your gallery items will not display clearly in the Dark theme because the items are also dark. You can use the custom Esri Gallery styling in these cases.  For example, in ArcGIS Pro the North Arrow gallery for Layouts displays all the items with a white background.  If you need a white background for each item in a gallery in dark theme, you can style these items using the following Esri styles:
 
-#####GalleryItemBackground
+##### GalleryItemBackground
 Changes the background color of the gallery item to Esri_White in Dark and High Contrast Mode. In the light theme it is transparent.
 
-#####GalleryItemTextStyle
+##### GalleryItemTextStyle
 Changes the foreground color of the text to Esri_Gray155 in Dark theme and in the light theme.  System color is used in High Contrast mode.
 
 
@@ -331,7 +331,7 @@ Changes the foreground color of the text to Esri_Gray155 in Dark theme and in th
 
 ![custom-gallery](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/custom-gallery.png "Default and Custom Gallery styling")
 
-###Hyperlinks
+### Hyperlinks
 
 Default Style: Yes
 
@@ -362,7 +362,7 @@ ArcGIS Pro will automatically style a WPF Hyperlink element in an add-in.  The s
         </TextBlock>
 ```
 
-###Label
+### Label
 
 Default Style: Yes
 
@@ -418,7 +418,7 @@ A ListBox control has no default Esri style. You have to use the _Esri_Highlight
       </DataTemplate>
 ```
 
-###Message Boxes
+### Message Boxes
 
 Default Style: Yes  
 
@@ -435,7 +435,7 @@ Message boxes cannot be styled.  Use [ArcGIS.Desktop.Framework.Dialogs.MessageBo
 
 
 
-###Radio Buttons
+### Radio Buttons
 
 Default Style: Yes
 
@@ -456,7 +456,7 @@ If a style is not specified for a textblock element in an add-in, ArcGIS Pro wil
 
 If needed, style the individual properties of the TextBlock such as Background/Foreground by using [Esri brushes](#brushes). 
 
-####Available Styles
+#### Available Styles
 
 <table>
 <tr>
@@ -536,7 +536,7 @@ _*Brush, Weight and Size are for reference only. Font Styles have the correct co
        
 ```
 
-###Textbox
+### Textbox
 
 Default Style: Yes
 

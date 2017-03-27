@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Retrieve all the Task Items in a Project
+## Retrieve all the Task Items in a Project
 ```cs
 IEnumerable<TaskProjectItem> tasks = Project.Current.GetItems<TaskProjectItem>();
 foreach (var task in tasks)
@@ -22,7 +22,7 @@ foreach (var task in tasks)
 
 ```
   
-##Open a Task File (*.esriTasks)
+## Open a Task File (*.esriTasks)
 ```cs
 // Open a task file
 try
@@ -40,7 +40,7 @@ catch (OpenTaskException e)
 
 ```
   
-##Open a Project Task Item
+## Open a Project Task Item
 ```cs
 // get the first project task item
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
@@ -61,7 +61,7 @@ catch (OpenTaskException e)
 }
 ```
   
-##Close a Task Item
+## Close a Task Item
 ```cs
 // find the first project task item which is open
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t.IsOpen == true);
@@ -75,7 +75,7 @@ TaskAssistantModule.CloseTaskAsync(taskItem.TaskGuid);
 
 ```
   
-##Export a Task Item
+## Export a Task Item
 ```cs
 // get the first project task item
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
@@ -95,7 +95,7 @@ catch (ExportTaskException e)
 }
 ```
   
-##Get Task Item information
+## Get Task Item information
 ```cs
 // TODO - substitute your own .esriTasks file
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
@@ -124,7 +124,7 @@ catch (TaskFileVersionException e)
 }
 ```
   
-##Open a specific Task in a Task File (.esriTasks)
+## Open a specific Task in a Task File (.esriTasks)
 ```cs
 // TODO - substitute your own .esriTasks file to be opened
 string taskFile = @"c:\Tasks\Get Started.esriTasks";

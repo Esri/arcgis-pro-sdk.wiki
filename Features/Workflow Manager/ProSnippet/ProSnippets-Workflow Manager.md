@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##How to get managers objects
+## How to get managers objects
 ```cs
 // WorkflowModule.GetManager returns a manager of the type specified
 // keyword is currently just an empty string
@@ -23,7 +23,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-##How to get groups
+## How to get groups
 ```cs
 // GetAllGroups returns a list of Workflow Manager groups
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -33,7 +33,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to get users
+## How to get users
 ```cs
 // GetAllUsers returns a list of Workflow Manager users
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -43,7 +43,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to get job types
+## How to get job types
 ```cs
 // GetVisibleJobTypes returns a list of job types
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -53,7 +53,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to create a job
+## How to create a job
 ```cs
 // CreateJob returns an ID of a new job
 // it is a passed a valid job type ID as an integer
@@ -64,7 +64,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to get a job
+## How to get a job
 ```cs
 // GetJob returns an existing job
 // it is passed a valid job ID as an integer
@@ -75,7 +75,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to close a job
+## How to close a job
 ```cs
 // CloseJobs returns a list of closed job IDs
 // it is passed a list of job IDs to close
@@ -86,7 +86,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to access job info and change it
+## How to access job info and change it
 ```cs
 // You can change many of the exposed properties of a job and then save them
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -98,7 +98,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to Execute a step on a job
+## How to Execute a step on a job
 ```cs
 // Gets the current step
 // checks to see if it can execute it
@@ -113,7 +113,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 }
 ```
   
-##How to execute a Query
+## How to execute a Query
 ```cs
 // ExecuteQuery returns a query result
 // Its passed either an ID or a name

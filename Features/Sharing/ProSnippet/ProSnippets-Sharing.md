@@ -12,14 +12,14 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##ArcGISPortalManager: Get the Current Active Portal
+## ArcGISPortalManager: Get the Current Active Portal
 ```cs
 var active_portal = ArcGISPortalManager.Current.GetActivePortal();
 string uri = active_portal.PortalUri.ToString();
 
 ```
   
-##ArcGISPortalManager: Get a list of all your Portals
+## ArcGISPortalManager: Get a list of all your Portals
 ```cs
 var portals = ArcGISPortalManager.Current.GetPortals();
 //Make a list of all the Uris
@@ -27,14 +27,14 @@ var portalUris = portals.Select(p => p.PortalUri.ToString()).ToList();
 
 ```
   
-##ArcGISPortalManager: Add a portal to the list of portals
+## ArcGISPortalManager: Add a portal to the list of portals
 ```cs
 var portalUri = new Uri("http://myportal.esri.com/portal/", UriKind.Absolute);
 ArcGISPortalManager.Current.AddPortal(portalUri);
 
 ```
   
-##ArcGISPortalManager: Get a portal and Sign In, Set it Active
+## ArcGISPortalManager: Get a portal and Sign In, Set it Active
 ```cs
 //Find the portal to sign in with using its Uri...
 var portal = ArcGISPortalManager.Current.GetPortal(new Uri(uri, UriKind.Absolute));
@@ -49,7 +49,7 @@ if (!portal.IsSignedOn()) {
 
 ```
   
-##ArcGISPortalManager:Listen for the Portal Events
+## ArcGISPortalManager:Listen for the Portal Events
 ```cs
 ArcGIS.Desktop.Core.Events.ActivePortalChangedEvent.Subscribe((args) => {
 
@@ -69,7 +69,7 @@ ArcGIS.Desktop.Core.Events.ArcGISPortalRemovedEvent.Subscribe((args) => {
 
 ```
   
-##EsriHttpClient: Get the Current signed on User
+## EsriHttpClient: Get the Current signed on User
 ```cs
 //Reference Newtonsoft - Json.Net
   //Reference System.Net.Http
@@ -88,7 +88,7 @@ if (portalSelf.user == null)
 
 ```
   
-##Get the Groups for the Current Signed on User
+## Get the Groups for the Current Signed on User
 ```cs
 //Assume that you have executed the "Get the Current signed on User" snippet and have 'userName'
 UriBuilder groupsURL = new UriBuilder(PortalManager.GetActivePortal());
@@ -102,7 +102,7 @@ string groups = portalGroups.groups.ToString();
 
 ```
   
-##EsriHttpClient: Query for esri content on the active Portal
+## EsriHttpClient: Query for esri content on the active Portal
 ```cs
 //http://www.arcgis.com/sharing/search?q=owner:esri&f=json
 
@@ -132,7 +132,7 @@ while (currentCount < numberOfTotalItems && currentCount <= 50) {
 
 ```
   
-##EsriHttpClient: Get a Web Map for the Current User and Add it to Pro
+## EsriHttpClient: Get a Web Map for the Current User and Add it to Pro
 ```cs
 UriBuilder searchURL = new UriBuilder(PortalManager.GetActivePortal());
 searchURL.Path = "sharing/rest/portals/self";
@@ -174,7 +174,7 @@ if (MapFactory.CanCreateMapFrom(currentItem)) {
 
 ```
   
-##EsriHttpClient: Get a Service Layer and Add it to Pro
+## EsriHttpClient: Get a Service Layer and Add it to Pro
 ```cs
 UriBuilder searchURL = new UriBuilder(PortalManager.GetActivePortal());
 searchURL.Path = "sharing/rest/search";

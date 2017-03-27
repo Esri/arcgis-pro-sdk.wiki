@@ -10,13 +10,13 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains the step by step process on how to declare a combo box. However this is for reference only. **The recommended approach is to run the [combo box item template](home#arcgis-pro-sdk-for-net-templates).** 
 
-#####In this topic
+##### In this topic
 
 * [How to declare a Combo box](#how-to-declare-a-combo-box)<br>
 * [Populating a Combo box](#populating-a-combo-box)<br>
 * [Determine when a selection occurs](#determine-when-a-selection-occurs)<br>
 
-###How to declare a Combo box
+### How to declare a Combo box
 Combo box controls are similar to Edit box controls, but also provide a drop-down list. They are declared in DAML using the _comboBox_ element within the _controls_ container. 
 
 A Combo box is declared using the **id**, **className**, and **sizeString** attributes. It can be configured to appear with or without a **caption**. Use the **readOnly** attribute to set the Combo box to read-only. Use the **condition** attribute to assign a predefined condition to control the enabled state.
@@ -58,7 +58,7 @@ internal class LabelClassExpressionComboBox : ArcGIS.Desktop.Framework.Contracts
 }
 ```
 
-###Populating a Combo box
+### Populating a Combo box
 Combo boxes populate dynamically at runtime by their derived class. The Combo box list consists of ComboBoxItem objects, each with a caption, optional image, and generic tag.  
 
 ```c#
@@ -75,7 +75,7 @@ internal class MyComboBox : ArcGIS.Desktop.Framework.Contracts.ComboBox
 }
 ```
 
-###Determine when a selection occurs
+### Determine when a selection occurs
 The base **ArcGIS.Desktop.Framework.Contracts.ComboBox** class provides an **OnSelectionChange** method that can be overridden by your implemented class to provide a custom action when the user selects an item from the Combo box. See the code snippet below for how this looks.
 
 ```c#

@@ -10,7 +10,7 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains the step by step process on how to declare a button. However this is for reference only. **The recommended approach is to run the [button item template](home#arcgis-pro-sdk-for-net-templates).** 
 
-#####In this topic
+##### In this topic
 
 [How to declare a button](#how-to-declare-a-button)<br/>
 [Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)<br/>
@@ -29,7 +29,7 @@ This ProGuide explains the step by step process on how to declare a button. Howe
 
 ***
 
-###How to declare a button
+### How to declare a button
 Buttons are the least complex of all controls and are declared in DAML using the _button_ element within the _controls_ container. 
 
 A button is declared using the **id**, **caption**, **className** and **tooltip** attributes. You can also specify the **largeImage** and **smallImage** attributes if your button is to have an image associated with it.
@@ -63,7 +63,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 }
 ```
  
-###Control the enabled state of a button using a condition
+### Control the enabled state of a button using a condition
 In most instances, the enabled state of a button relies upon certain conditions within the application. For example, the Add Data button is only enabled when a map pane is opened. Use the **condition** attribute to assign a predefined condition. For more information about defining states and conditions within DAML, see that section. 
 ```xml
 <button id="MyCustomButton" caption="My Custom Button" className="MyCustomButton" largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png" condition="esri_mapping_mapPane">
@@ -71,7 +71,7 @@ In most instances, the enabled state of a button relies upon certain conditions 
 </button>
 ```
 
-###Show custom text on a tooltip when the button is disabled
+### Show custom text on a tooltip when the button is disabled
 In addition to controlling the enabled state of a button, you can also add a custom message on the tooltip to explain why the button is disabled. This is achieved using the **disabledText** attribute of the button's tooltip.
 ```xml
 <button id="esri_workflow_addTaskFileContextMenuButton" className="workflow_module:AddTaskFile" caption="Workflow Manager" condition="esri_workflow_canAddTaskFileCondition">
@@ -84,13 +84,13 @@ In addition to controlling the enabled state of a button, you can also add a cus
  
 ![disabled_tool_tooltip](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/disabled_tool_tooltip.png)
 
-###Set the extended caption for a button
+### Set the extended caption for a button
 Many captions are ambiguous and duplicated many times, for example, FORMAT. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
 The **extendedCaption** appears alongside the caption—in parentheses—in the Customize and Task dialog boxes.
  
 ![extended_caption](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/extended_caption.png)
 
-###Add a key tip to a button
+### Add a key tip to a button
 The ribbon control allows keyboard access to ribbon tabs, groups and items by means of Key Tips.  Using the ALT key you can see the key tips associated with various tabs and buttons. 
 
 Key tips for the application (using ALT)
@@ -106,10 +106,10 @@ Use the **keyTip** attribute to add a key tip to your custom button (if required
 </button>
 ```
 
-###Preload a button
+### Preload a button
 The **loadOnClick** attribute determines when the button should be created by the framework. By default, controls appear enabled, but are not actually instantiated until they are clicked. This JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. The default value of the **loadOnClick** attribute is true. Change this attribute to false to preload the button.
 
-###Delegate Commands
+### Delegate Commands
 Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class. 
 
 In the sample below we are implementing a DelegateCommand using a static method (on the Module1 class) named `OnCustomButtonClick`. In the DAML, the button element's className attribute holds the id of the Module plus the name of the static method to call separated by a colon ':'.
@@ -166,7 +166,7 @@ internal class Module1 : Module {
 
 Note that this DelegateCommand pattern is only suitable for buttons that appear on the ribbon.
 
-###Change a button caption
+### Change a button caption
 Update operations can be achieved using the update prefix. In the example below, the caption of a previously inserted button is updated using the _updateButton_ element. Note also the **refID** attribute that is used to reference existing objects. Updates should exist within an _updateModule_ element, referencing the appropriate module to which the button belongs. 
 
 ```xml
@@ -177,10 +177,10 @@ Update operations can be achieved using the update prefix. In the example below,
 </updateModule>
 ```
 
-###Change a button condition
+### Change a button condition
 Not all attributes can be updated. Altering a button's condition is not possible.  Conditions can only be set through an insert DAML declaration.
 
-###Remove a button
+### Remove a button
 Delete operations can be achieved using the delete prefix. In the example below, a previously inserted button is removed from the UI using the _deleteButton_ element. Note also the **refID** attribute that is used to reference existing objects.
 
 ```xml
@@ -191,7 +191,7 @@ Delete operations can be achieved using the delete prefix. In the example below,
 </updateModule>
 ```
 
-###Position a button into a group owned by a different module
+### Position a button into a group owned by a different module
 Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module; as this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group. 
 
 ```xml
@@ -206,7 +206,7 @@ Use the _updateGroup_ and _insertButton_ elements to add a button into a group o
 </modules>
 ```
 
-###Access a button at runtime
+### Access a button at runtime
 All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function.
 ```c#
 protected override void OnClick()
@@ -217,7 +217,7 @@ protected override void OnClick()
 }
 ```
 
-###Execute a button at runtime
+### Execute a button at runtime
 ```c#
 protected override void OnClick()
 {
@@ -229,7 +229,7 @@ protected override void OnClick()
 }
 ```
 
-###Create a checked button
+### Create a checked button
 Define the button in DAML as normal. Override the **OnClick** event in your button class to alter the **IsChecked** runtime property to set the checked state.
 ```xml
 <button id="AppCustomization_CheckedButton" caption="Lock" className="MyCheckedButton" loadOnClick="false" >

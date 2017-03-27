@@ -3,7 +3,7 @@
 * [Samples](../../arcgis-pro-sdk-community-samples)
 * [ProSnippets](ProSnippets)  
 
-###Developing with ArcGIS Pro
+### Developing with ArcGIS Pro
 
 * [Requirements](Home#requirements)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
@@ -15,7 +15,7 @@
 
 --------------------------
 
-###Framework
+### Framework
 
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProConcepts: Framework](ProConcepts-Framework)
@@ -58,26 +58,26 @@
 
 -------------------------
 
-###Content
+### Content
 
 * [ProSnippets: Content](ProSnippets-content)
 
 --------------------------
 
-###CoreHost
+### CoreHost
 
 * [ProSnippets: CoreHost](ProSnippets-CoreHost)
 * [ProConcepts: CoreHost](proconcepts-CoreHost)
 
 --------------------------
 
-###DataReviewer
+### DataReviewer
 
 * [ProConcepts: DataReviewer](proconcepts-DataReviewer)
 
 --------------------------
 
-###Editing
+### Editing
 
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
@@ -85,14 +85,14 @@
 
 --------------------------
 
-###Geodatabase
+### Geodatabase
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 
 --------------------------
 
-###Geometry
+### Geometry
 
 * [ProSnippets: Geometry](ProSnippets-Geometry)
 * [ProConcepts: Geometry](ProConcepts-Geometry)
@@ -104,27 +104,27 @@
 
 --------------------------
 
-###Geoprocessing
+### Geoprocessing
 
 * [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 * [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
 
 --------------------------
 
-###Layouts
+### Layouts
 
 * [ProSnippets: Layouts](ProSnippets-Layouts)
 
 --------------------------
 
-###Map Authoring
+### Map Authoring
 
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 
 --------------------------
 
-###Map Exploration
+### Map Exploration
 
 * [ProSnippets: Map Exploration](ProSnippets-MapExploration)
 * [ProConcept: Map Exploration](ProConcepts-Map-Exploration)
@@ -140,27 +140,27 @@
  
 -------------------------
 
-###Sharing
+### Sharing
 
 * [ProSnippets: Sharing](ProSnippets-sharing)
 
 --------------------------
 
-###Tasks
+### Tasks
 
 * [ProSnippets: Tasks](ProSnippets-Tasks)
 * [ProConcepts: Tasks](ProConcepts-Tasks)
 
 --------------------------
 
-###Workflow Manager
+### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-Workflow-Manager)
 * [ProConcept: Workflow Manager](ProConcepts-Workflow-Manager)
 
 --------------------------
 
-###Reference
+### Reference
 
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>

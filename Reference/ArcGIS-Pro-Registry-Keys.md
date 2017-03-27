@@ -12,18 +12,18 @@ The following registry keys can be set to configure ArcGIS Pro and ArcGIS Pro Ad
 
 Note: Equivalent settings in an [ArcGISPro.Config.xml](ArcGIS-Pro-Config-XML-Reference) file take precedence over their registry key counterparts.
 
-###HKey Local Machine
+### HKey Local Machine
 
 These are administrator settings. They are located at `HKLM\Software\ESRI\ArcGISPro\Settings`
 
-####Settings <u>_Values_</u>
+#### Settings <u>_Values_</u>
 
 <b>CheckForUpdatesAtStartup</b><br/>
 
 REG_DWORD. Set to 0x01 (True) to check for Pro Updates at start up and 0x0 (False) to prevent the check. True is the default if no registry key is set.
 
 <br/>
-#####BlockCustomizeDialog
+##### BlockCustomizeDialog
 
 REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and 0x0 (False) to allow the Customize the Ribbon property sheet. False is the default if no registry key is set. The Customize the Ribbon property sheet is accessed via the Project options, Option button.
 
@@ -37,7 +37,7 @@ blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is remo
 
 <br/>
 
-#####BlockAddIns
+##### BlockAddIns
 
 REG_DWORD. Use the following table of values:
 
@@ -68,7 +68,7 @@ The BlockAddIns security levels are equivalent to the following Add-In Manager O
 
 REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **BlockAddIns** security level (via the Add-In Manager or the HKCU BlockAddIns Key). False is the default if no registry key is set.
 
-####Settings <u>_Keys_</u>
+#### Settings <u>_Keys_</u>
 
 <b>Add-In Folders</b><br/>
 
@@ -78,11 +78,11 @@ In this example, two additional Add-in folders have been added: `C:\Data\AddinFo
 
 <div><span title="Add-in Folders Registry Key"><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/Reference/AddInFoldersRegKey.png"></span></div>
 
-###HKey Current User
+### HKey Current User
 
 These are per user settings. They are located at `HKCU\Software\ESRI\ArcGISPro\Settings`
 
-####Settings <u>_Values_</u>
+#### Settings <u>_Values_</u>
 
 <b>BlockAddIns</b><br/>
 
@@ -93,7 +93,7 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 *If a user sets the BlockAddIns security level to a level less than an Administrator BlockAddIns security level it is ignored.
 
-####Settings <u>_Keys_</u>
+#### Settings <u>_Keys_</u>
 
 <b>Add-In Folders</b><br/>
 

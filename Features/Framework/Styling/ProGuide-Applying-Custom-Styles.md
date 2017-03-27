@@ -10,21 +10,21 @@ ArcGIS Pro:    1.4
 Visual Studio: 2015
 ```
 
-###Background
+### Background
 At 1.4 ArcGIS Pro will support 2 themes: Light and Dark. In order for your Add-ins to blend seamlessly with the UI of Pro, they will need to likewise support a Light and Dark mode. In general, ensuring that all UI content either inherits the correct ESRI style (which is the case for Checkbox, Radio, Listbox) or applies the correct ESRI style (eg TextBlock, TextBox, Label, Button, Tooltips) is sufficient. Consult [ProGuide Style Guide](proguide-style-guide) for general guidelines on styling your Add-ins within Pro.
 
 However, there may be situations or scenarios where you cannot use the available ESRI styles and colors - perhaps because your content requires custom styling (eg you roll your own brushes, colors, highlights, drop shadows, etc.) or you are consuming a 3rd party control which requires custom styling. There may be other situations. In this case, you take full responsibility for providing the styling and ensuring it "flips" to the correct Light or Dark mode depending on the current theme in use by Pro. 
 
 This guide walks you through the process of authoring a custom UserControl with both Light and Dark styling. The control flips to the appropriate custom light or dark style to match the current theme in use within Pro.
 
-####High Contrast Mode
+#### High Contrast Mode
 In addition to the Light and Dark themes within Pro, at 1.4, Pro also supports the Windows High Contrast mode. High Contrast mode is an OS setting for users who need a high degree of color contrast to read text on their screen. High Contrast mode can be turned on via the Control Panel or the key combination: **left Alt+left Shift+Print Screen**.
 
 ![HighContrast](http://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/HighContrast.png "High Contrast")
 
 Pro bases its High Contrast mode theme off Dark Mode and for the purpose of this ProGuide it is assumed that if you put your OS in High Contrast mode then your custom dark theme will be applied.
 
-####Enabling Themes in Pro
+#### Enabling Themes in Pro
 ArcGIS Pro light or dark theme is selected off the pro Backstage, Options, Application settings, General. Scroll down to the *Personalize* section and select the Light or Dark theme. 
 
 ![ThemeOptions](http://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/ThemeOptions.png "Theme Options")

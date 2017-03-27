@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Get the active map's name
+## Get the active map's name
 ```cs
 public string GetActiveMapName()
 {
@@ -27,7 +27,7 @@ public string GetActiveMapName()
 
 ```
   
-##Select all feature layers in TOC
+## Select all feature layers in TOC
 ```cs
 public void SelectAllFeatureLayersInTOC()
 {
@@ -43,7 +43,7 @@ public void SelectAllFeatureLayersInTOC()
 
 ```
   
-##Flash selected features
+## Flash selected features
 ```cs
 public Task FlashSelectedFeaturesAsync()
 {
@@ -66,7 +66,7 @@ public Task FlashSelectedFeaturesAsync()
 
 ```
   
-##Test if the view is 3D
+## Test if the view is 3D
 ```cs
 public bool IsView3D()
 {
@@ -82,7 +82,7 @@ public bool IsView3D()
 
 ```
   
-##Rotate the map view
+## Rotate the map view
 ```cs
 public void RotateView(double heading)
 {
@@ -99,7 +99,7 @@ public void RotateView(double heading)
 
 ```
   
-##Show a pop-up for a feature
+## Show a pop-up for a feature
 ```cs
 public void ShowPopup(MapMember mapMember, long objectID)
 {
@@ -113,7 +113,7 @@ public void ShowPopup(MapMember mapMember, long objectID)
 
 ```
   
-##Show a custom pop-up
+## Show a custom pop-up
 ```cs
 public void ShowCustomPopup()
 {
@@ -132,7 +132,7 @@ public void ShowCustomPopup()
 
 ```
   
-##Zoom to an extent
+## Zoom to an extent
 ```cs
 public async Task<bool> ZoomToExtentAsync(double xMin, double yMin, double xMax, double yMax,
     ArcGIS.Core.Geometry.SpatialReference spatialReference)
@@ -155,7 +155,7 @@ public async Task<bool> ZoomToExtentAsync(double xMin, double yMin, double xMax,
 
 ```
   
-##Zoom to visible layers
+## Zoom to visible layers
 ```cs
 public Task<bool> ZoomToVisibleLayersAsync()
 {
@@ -171,7 +171,7 @@ public Task<bool> ZoomToVisibleLayersAsync()
 
 ```
   
-##Zoom to selected layers in TOC
+## Zoom to selected layers in TOC
 ```cs
 public Task<bool> ZoomToTOCSelectedLayersAsync()
 {
@@ -187,7 +187,7 @@ public Task<bool> ZoomToTOCSelectedLayersAsync()
 
 ```
   
-##Zoom to previous camera
+## Zoom to previous camera
 ```cs
 public Task<bool> ZoomToPreviousCameraAsync()
 {
@@ -205,7 +205,7 @@ public Task<bool> ZoomToPreviousCameraAsync()
 
 ```
   
-##Zoom to a bookmark with a given name
+## Zoom to a bookmark with a given name
 ```cs
 public Task<bool> ZoomToBookmarkAsync(string bookmarkName)
 {
@@ -228,7 +228,7 @@ public Task<bool> ZoomToBookmarkAsync(string bookmarkName)
 
 ```
   
-##Create a new bookmark using the active map view
+## Create a new bookmark using the active map view
 ```cs
 public Task<Bookmark> AddBookmarkAsync(string name)
 {
@@ -246,7 +246,7 @@ public Task<Bookmark> AddBookmarkAsync(string name)
 
 ```
   
-##Remove bookmark with a given name
+## Remove bookmark with a given name
 ```cs
 public Task RemoveBookmarkAsync(Map map, string name)
 {
@@ -264,7 +264,7 @@ public Task RemoveBookmarkAsync(Map map, string name)
 
 ```
   
-##Get the collection of bookmarks for the project
+## Get the collection of bookmarks for the project
 ```cs
 public Task<ReadOnlyObservableCollection<Bookmark>> GetProjectBookmarksAsync()
 {
@@ -274,7 +274,7 @@ public Task<ReadOnlyObservableCollection<Bookmark>> GetProjectBookmarksAsync()
 
 ```
   
-##Change the thumbnail for a bookmark
+## Change the thumbnail for a bookmark
 ```cs
 public Task SetThumbnailAsync(Bookmark bookmark, string imagePath)
 {
@@ -285,7 +285,7 @@ public Task SetThumbnailAsync(Bookmark bookmark, string imagePath)
 
 ```
   
-##Project camera into a new spatial reference
+## Project camera into a new spatial reference
 ```cs
 public Task<Camera> ProjectCamera(Camera camera, ArcGIS.Core.Geometry.SpatialReference spatialReference)
 {
@@ -311,7 +311,7 @@ public Task<Camera> ProjectCamera(Camera camera, ArcGIS.Core.Geometry.SpatialRef
 
 ```
   
-##Step forward in time by 1 month
+## Step forward in time by 1 month
 ```cs
 public void StepMapTime()
 {
@@ -327,7 +327,7 @@ public void StepMapTime()
 
 ```
   
-##Graphic Overlay
+## Graphic Overlay
 ```cs
 public async void GraphicOverlaySnippetTest()
 {
@@ -362,7 +362,7 @@ public async void GraphicOverlaySnippetTest()
 }
 ```
   
-##Change symbol for a sketch tool
+## Change symbol for a sketch tool
 ```cs
 internal class SketchTool_WithSymbol : MapTool
 {
@@ -390,7 +390,7 @@ internal class SketchTool_WithSymbol : MapTool
 
 ```
   
-##Create a tool to the return coordinates of the point clicked in the map
+## Create a tool to the return coordinates of the point clicked in the map
 ```cs
 internal class GetMapCoordinates : MapTool
 {
@@ -414,7 +414,7 @@ internal class GetMapCoordinates : MapTool
 
 ```
   
-##Create a tool to identify the featutes that intersect the sketch geometry
+## Create a tool to identify the featutes that intersect the sketch geometry
 ```cs
 internal class CustomIdentify : MapTool
 {

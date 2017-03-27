@@ -10,7 +10,7 @@ ArcGIS Pro:    1.4
 Visual Studio: 2013, 2015
 ```
 
-###Background
+### Background
 At 10.x, add-ins implemented the `IExtensionConfig` interface to create a "configurable extension". A configurable extension in 10.x is listed on the ArcMap Extensions dialog box where users can toggle its enabled state on or off. Configurable extensions can execute their own proprietary licensing logic to determine their enabled state within their respective `IExtensionConfig` implementations.
 
 In ArcGIS Pro, the configurable extension mechanism is likewise supported. Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension. 

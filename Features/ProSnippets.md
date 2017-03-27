@@ -30,7 +30,7 @@ The following ProSnippets are available:
 
 
 
-###Framework Snippets
+### Framework Snippets
 * [Execute a command](ProSnippets-Framework#execute-a-command)<br>
 * [Set the current tool](ProSnippets-Framework#set-the-current-tool)<br>
 * [Activate a tab](ProSnippets-Framework#activate-a-tab)<br>
@@ -56,7 +56,7 @@ The following ProSnippets are available:
 * [Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>
 * [Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
   
-###Content Snippets
+### Content Snippets
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
 * [New project using a particular template](ProSnippets-Content#new-project-using-a-particular-template)<br>
@@ -94,12 +94,12 @@ The following ProSnippets are available:
 * [Get The List of Installed Templates](ProSnippets-Content#get-the-list-of-installed-templates)<br>
 * [Create Project With Template](ProSnippets-Content#create-project-with-template)<br>
   
-###CoreHost Snippets
+### CoreHost Snippets
 * [Initializing Core Host](ProSnippets-CoreHost#initializing-core-host)<br>
   
-###DataReviewer Snippets
+### DataReviewer Snippets
   
-###Editing Snippets
+### Editing Snippets
 * [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
 * [Create feature from modified inspector](ProSnippets-Editing#create-feature-from-modified-inspector)<br>
@@ -126,7 +126,7 @@ The following ProSnippets are available:
 * [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Change default edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
   
-###Geodatabase Snippets
+### Geodatabase Snippets
 * [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
 * [Opening a File Geodatabase given the path](ProSnippets-Geodatabase#opening-a-file-geodatabase-given-the-path)<br>
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
@@ -167,7 +167,7 @@ The following ProSnippets are available:
 * [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
   
-###Geometry Snippets
+### Geometry Snippets
 * [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
 * [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
@@ -300,13 +300,13 @@ The following ProSnippets are available:
 * [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit---convert-between-hectares-and-square-miles)<br>
 * [AreaUnit - Convert to LinearUnit](ProSnippets-Geometry#areaunit---convert-to-linearunit)<br>
     
-###Geoprocessing Snippets
+### Geoprocessing Snippets
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
 * [Open a script tool dialog in Geoprocessing pane](ProSnippets-Geoprocessing#open-a-script-tool-dialog-in-geoprocessing-pane)<br>
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
   
-###Layouts Snippets
+### Layouts Snippets
 * [Retrieve layout project items](ProSnippets-Layouts#retrieve-layout-project-items)<br>
 * [Change layout properties](ProSnippets-Layouts#change-layout-properties)<br>
 * [Find an element](ProSnippets-Layouts#find-an-element)<br>
@@ -324,7 +324,7 @@ The following ProSnippets are available:
 * [Export a map frame](ProSnippets-Layouts#export-a-map-frame)<br>
 * [Export the active Mapview](ProSnippets-Layouts#export-the-active-mapview)<br>
   
-###MapAuthoring Snippets
+### MapAuthoring Snippets
 * [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
 * [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
 * [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
@@ -402,7 +402,7 @@ The following ProSnippets are available:
 * [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
 * [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
   
-###MapExploration Snippets
+### MapExploration Snippets
 * [Get the active map's name](ProSnippets-MapExploration#get-the-active-map-s-name)<br>
 * [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
@@ -426,7 +426,7 @@ The following ProSnippets are available:
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>
 * [Create a tool to identify the featutes that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-featutes-that-intersect-the-sketch-geometry)<br>
   
-###Sharing Snippets
+### Sharing Snippets
 * [ArcGISPortalManager: Get the Current Active Portal](ProSnippets-Sharing#arcgisportalmanager-get-the-current-active-portal)<br>
 * [ArcGISPortalManager: Get a list of all your Portals](ProSnippets-Sharing#arcgisportalmanager-get-a-list-of-all-your-portals)<br>
 * [ArcGISPortalManager: Add a portal to the list of portals](ProSnippets-Sharing#arcgisportalmanager-add-a-portal-to-the-list-of-portals)<br>
@@ -438,7 +438,7 @@ The following ProSnippets are available:
 * [EsriHttpClient: Get a Web Map for the Current User and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-web-map-for-the-current-user-and-add-it-to-pro)<br>
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
   
-###Tasks Snippets
+### Tasks Snippets
 * [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
 * [Open a Task File (*.esriTasks)](ProSnippets-Tasks#open-a-task-file-esritasks)<br>
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
@@ -447,7 +447,7 @@ The following ProSnippets are available:
 * [Get Task Item information](ProSnippets-Tasks#get-task-item-information)<br>
 * [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
   
-###Workflow Manager Snippets
+### Workflow Manager Snippets
 * [Get managers objects](ProSnippets-Workflow Manager#how-to-get-managers-objects)<br>
 * [Get groups](ProSnippets-Workflow Manager#how-to-get-groups)<br>
 * [Get users](ProSnippets-Workflow Manager#how-to-get-users)<br>

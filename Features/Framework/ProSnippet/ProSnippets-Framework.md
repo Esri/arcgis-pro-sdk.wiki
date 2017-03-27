@@ -12,7 +12,7 @@ Visual Studio:         2013, 2015
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-##Execute a command
+## Execute a command
 ```cs
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_ShowAttributes");
 var command = wrapper as ICommand; // tool and command(Button) supports this
@@ -22,7 +22,7 @@ if ((command != null) && command.CanExecute(null))
 
 ```
   
-##Set the current tool
+## Set the current tool
 ```cs
 // use SetCurrentToolAsync
 FrameworkApplication.SetCurrentToolAsync("esri_mapping_selectByRectangleTool");
@@ -33,12 +33,12 @@ if ((cmd != null) && cmd.CanExecute(null))
   cmd.Execute(null);
 ```
   
-##Activate a tab
+## Activate a tab
 ```cs
 FrameworkApplication.ActivateTab("esri_mapping_insertTab");
 ```
   
-##Activate/Deactivate a state - to modify a condition
+## Activate/Deactivate a state - to modify a condition
 ```cs
 // Define the condition in the DAML file based on the state 
 if (activate)
@@ -47,7 +47,7 @@ else
   FrameworkApplication.State.Deactivate("someState");
 ```
   
-##Determine if the application is busy
+## Determine if the application is busy
 ```cs
 // The application is considered busy if a task is currently running on the main worker thread or any 
 // pane or dock pane reports that it is busy or intiializing.   
@@ -58,7 +58,7 @@ else
 bool isbusy = FrameworkApplication.IsBusy;
 ```
   
-##Get the Application main window
+## Get the Application main window
 ```cs
 System.Windows.Window window = FrameworkApplication.Current.MainWindow;
 
@@ -69,19 +69,19 @@ FrameworkApplication.Current.MainWindow.Top = rect.Top + (rect.Height - Framewor
 
 ```
   
-##Close ArcGIS Pro
+## Close ArcGIS Pro
 ```cs
 FrameworkApplication.Close();
 ```
   
-##Find a dockpane
+## Find a dockpane
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 
 ```
   
-##Dockpane properties and methods
+## Dockpane properties and methods
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
@@ -103,7 +103,7 @@ pane.Hide();
 
 ```
   
-##Dockpane undo / redo
+## Dockpane undo / redo
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_contentsDockPane");
@@ -126,7 +126,7 @@ if (manager != null)
 }
 ```
   
-##Find a dockpane and obtain its ViewModel
+## Find a dockpane and obtain its ViewModel
 ```cs
 // in order to find a dockpane you need to know it's DAML id.  
 
@@ -142,12 +142,12 @@ if (manager != null)
 Dockpane1ViewModel vm = FrameworkApplication.DockPaneManager.Find("MySample_Dockpane") as Dockpane1ViewModel;
 ```
   
-##Display a Pro MessageBox
+## Display a Pro MessageBox
 ```cs
 ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Some Message", "Some title", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes);
 ```
   
-##Add a toast notification
+## Add a toast notification
 ```cs
 Notification notification = new Notification();
 notification.Title = FrameworkApplication.Title;
@@ -157,7 +157,7 @@ notification.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;compon
 ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification(notification);
 ```
   
-##Change a buttons caption or image
+## Change a buttons caption or image
 ```cs
 private void ChangeCaptionImage()
 {
@@ -187,7 +187,7 @@ private Uri PackUriForResource(string resourceName)
 
 ```
   
-##Subscribe to Active Tool Changed Event
+## Subscribe to Active Tool Changed Event
 ```cs
 private void SubscribeEvent()
 {
@@ -204,7 +204,7 @@ private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs a
 }
 ```
   
-##Progressor - Simple and non-cancelable
+## Progressor - Simple and non-cancelable
 ```cs
 public async Task Progressor_NonCancelable()
 {
@@ -217,7 +217,7 @@ public async Task Progressor_NonCancelable()
 
 ```
   
-##Progressor - Cancelable
+## Progressor - Cancelable
 ```cs
 public async Task Progressor_Cancelable()
 {
@@ -253,7 +253,7 @@ public async Task Progressor_Cancelable()
 }
 ```
   
-##Get an Image Resource from the Current Assembly
+## Get an Image Resource from the Current Assembly
 ```cs
 
 public static void ExampleUsage() {
@@ -276,7 +276,7 @@ public static Uri PackUriForResource(string resourceName, string folderName = "I
 
 ```
   
-##Prevent ArcGIS Pro from Closing
+## Prevent ArcGIS Pro from Closing
 ```cs
 // There are two ways to prevent ArcGIS Pro from closing
 // 1. Override the CanUnload method on your add-in's module and return false.
@@ -312,7 +312,7 @@ internal class Module1 : Module
 }
 ```
   
-##How to position an embeddable control inside a MapView
+## How to position an embeddable control inside a MapView
 ```cs
 public ProSnippetMapTool()
 {
@@ -342,13 +342,13 @@ protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
 
 <!-- Manually modify page only after this tag -->
 
-###Start ArcGIS Pro from the command line
+### Start ArcGIS Pro from the command line
 
 ```c#
 C:\>"C:\Program Files\ArcGIS Pro\bin\ArcGISPro.exe"
 ```
 
-###Get Command Line Arguments
+### Get Command Line Arguments
 
 If your Add-in requires the use of custom command line arguments your arguments must be of the form "/argument" - note the forward slash "/". There must be no white space. If the command line contains a project to be opened (see Open project from command line) then custom arguments or switches must be placed before the project filename argument.
 
@@ -360,7 +360,7 @@ If your Add-in requires the use of custom command line arguments your arguments 
    }
 ```
 
-###Application Accelerators (Shortcut Keys)
+### Application Accelerators (Shortcut Keys)
 
 Application accelerators can be added to your Add-in config.daml using an accelerators/insertAccelerator DAML element with the refID of the element to which you are associating the accelerator (i.e. short cut).
 
@@ -375,7 +375,7 @@ Note: Use the deleteAccelerator and updateAccelerator DAML elements within an up
 Flags can be one of: Shift, Ctrl, Alt, Ctrl+Shift, Alt+Shift, Ctrl+Alt, Ctrl+Alt+Shift
 
 
-###Defining controls in DAML with Pro Styles
+### Defining controls in DAML with Pro Styles
 
 There are many ArcGIS Pro styles defined which can be applied to buttons, labels and other controls on your panes and dockpanes to make your add-ins look and feel seamless with ArcGIS Pro.  Some of the most common styles are listed below.  For more styles and colors see the Styling-With-ArcGIS-Pro sample in the Community Samples repo.
 

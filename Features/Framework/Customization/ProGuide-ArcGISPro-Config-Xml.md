@@ -10,7 +10,7 @@ Visual Studio: 2013, 2015
 
 This ProGuide explains how to use the Splashscreen and DAML customization options in the `ArcGISPro.Config.xml` file. The `ArcGISPro.Config.xml` must be located in the same folder as the ArcGISPro.exe executable (which, by default, is `C:\Program Files\ArcGIS\Pro\bin\ArcGISPro.exe`). Please refer to the [ArcGISPro.Config.xml reference](ArcGIS-Pro-Config-XML-Reference)
 
-#####In this topic
+##### In this topic
 
 [How to Customize the Splash Screen](#how-to-customize-the-splash-screen)<br/>
 [How to Apply a DAML Customization](#how-to-apply-a-daml-customization)<br/>
@@ -18,7 +18,7 @@ This ProGuide explains how to use the Splashscreen and DAML customization option
 
 ***
 
-###How to Customize the Splash Screen
+### How to Customize the Splash Screen
 
 You can change the ArcGIS Pro application splash screen to your own custom splash screen by following these steps
 
@@ -79,7 +79,7 @@ Run ArcGIS Pro. You should see your splash screen at start up.
 If you do not see your splash screen when you start ArcGIS Pro, double check the contents of your ArcGISPro.Config.xml file to ensure that you have the assembly name, image path and image name specified correctly. Check that you set the Build Action of your splash screen png to "Resource".
 
 <p/>
-###How to Apply a DAML Customization
+### How to Apply a DAML Customization
 
 <b>Step 1.</b></br>
 
