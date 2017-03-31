@@ -277,9 +277,6 @@ Available Styles:
 <table class="tg table table-bordered table-striped">
 <tr><th>Style name</th><th>Expander</th></tr>
 <tr>
-<td><i>Esri_ExpanderHeader</i></td><td>Header can be defined as a string or element in expander</td>
-</tr>
-<tr>
 <td><i>Esri_ExpanderNoBorder</i></td><td>Expander without a border</td> 
 </tr>
 <tr>
