@@ -1,6 +1,6 @@
 * [Category](#Category_DAML_ID_Reference)
 * Controls
-	* [Buttons](#Button_DAML_ID_Reference)
+	* [Buttons](Button_DAML_ID_Reference)
 	* [Check box](#check_box_DAML_ID_Reference)
 	* [Combo box](#combo_box_DAML_ID_Reference)
 	* [Custom control](#custom_control_DAML_ID_Reference) 
