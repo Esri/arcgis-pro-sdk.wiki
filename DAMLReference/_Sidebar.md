@@ -1,6 +1,6 @@
 ### [Home](../wiki)
 
-**[ArcGIS Pro DAML ID Reference](ArcGIS Pro DAML ID Reference)**
+**[ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)**
 
 * [Category](Category_DAML_ID_Reference)
 * Controls
