@@ -18,54 +18,50 @@ Visual Studio: 2013, 2015
 <br><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Show Basemap<br><i>esri_core_previewShowBasemap</i> 
-                    
-                    <br>Condition: <i>esri_core_previewShowBasemapCondition</i></td > 
+<td>Show Basemap<br><i>esri_core_previewShowBasemap</i>Condition: <i>esri_core_previewShowBasemapCondition</i></td > 
 </tr>
 <tr>
-<td>Show Details<br><i>esri_core_projectViewLayoutCheckBoxOpen</i> 
-                    <br>Show the Details panel in the Project view, e.g. to see metadata or style items; on ribbon
-                    <br>Condition: <i>esri_core_projectItem_openCloseDetails</i></td > 
+<td>Show Details<br/><i>esri_core_projectViewLayoutCheckBoxOpen</i> 
+                    <br/>Show the Details panel in the Project view, e.g. to see metadata or style items; on ribbon
+                    <br/>Condition: <i>esri_core_projectItem_openCloseDetails</i></td > 
 </tr>
 <tr>
-<td>Search My Organization<br><i>esri_core_projectViewOptionsSearchOrg</i> 
-                    <br>When searching portal items in the Project view, only search items from your organization; on ribbon
+<td>Search My Organization<br/><i>esri_core_projectViewOptionsSearchOrg</i> 
+                    <br/>When searching portal items in the Project view, only search items from your organization; on ribbon
                     <i></i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Show one division before zero<br><i>esri_layouts_divisionsBeforeZero</i></td > 
+<td>Show one division before zero<br/><i>esri_layouts_divisionsBeforeZero</i></td > 
 </tr>
 <tr>
-<td>Fixed frame<br><i>esri_layouts_fixedFrame</i></td > 
+<td>Fixed frame<br/><i>esri_layouts_fixedFrame</i></td > 
 </tr>
 <tr>
-<td>Use fractional characters<br><i>esri_layouts_numbersFractionalCharecter</i></td > 
+<td>Use fractional characters<br/><i>esri_layouts_numbersFractionalCharecter</i></td > 
 </tr>
 <tr>
-<td>Guides<br><i>esri_layouts_showHideGuidesCheck</i></td > 
+<td>Guides<br/><i>esri_layouts_showHideGuidesCheck</i></td > 
 </tr>
 <tr>
-<td>Rulers<br><i>esri_layouts_showHideRulersCheck</i></td > 
+<td>Rulers<br/><i>esri_layouts_showHideRulersCheck</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Label Features In This Class<br><i>esri_mapping_labelClassEnableCheckBox</i> 
-                    
-                    <br>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
+<td>Label Features In This Class<br/><i>esri_mapping_labelClassEnableCheckBox</i>Condition: <i>esri_mapping_labeledLayerSelectedCondition</i></td > 
 </tr>
 <tr>
-<td>Single Value<br><i>esri_mapping_rangeSingleValueCheckBox</i></td > 
+<td>Single Value<br/><i>esri_mapping_rangeSingleValueCheckBox</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Buffer Points<br><i>esri_workflow_bufferPointsCheckBox</i></td > 
+<td>Buffer Points<br/><i>esri_workflow_bufferPointsCheckBox</i></td > 
 </tr>
 </table>
 
