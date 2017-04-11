@@ -23,8 +23,7 @@ Visual Studio: 2013, 2015
 <tr>
 <td><i>esri_browseDialogFilters</i> 
                     
-                    <i></i></td> 
-</tr>
+                    <i></i></td></tr>
 <tr>
 <td><i>esri_browsePlaces</i> 
                     
