@@ -18,9 +18,7 @@ Visual Studio: 2013, 2015
 <br><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Project<br><i>esri_core_viewsPalette</i> 
-                    
-                    <i></i></td > 
+<td>Project<br><i>esri_core_viewsPalette</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
@@ -54,9 +52,7 @@ Visual Studio: 2013, 2015
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Measure<br><i>esri_mapping_measureToolPalette</i> 
-                    
-                    <i></i></td > 
+<td>Measure<br><i>esri_mapping_measureToolPalette</i></td > 
 </tr>
 <tr>
 <td>New Map<br><i>esri_mapping_newMapPalette</i> 
@@ -64,9 +60,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>New Item<br><i>esri_mapping_newStyleItem</i> 
-                    
-                    <i></i></td > 
+<td>New Item<br><i>esri_mapping_newStyleItem</i></td > 
 </tr>
 <tr>
 <td>Select<br><i>esri_mapping_rasterLayerSelectionMenu</i> 
@@ -74,9 +68,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Operations<br><i>esri_mapping_rasterLayerSelectionOperationMenu</i> 
-                    
-                    <i></i></td > 
+<td>Operations<br><i>esri_mapping_rasterLayerSelectionOperationMenu</i></td > 
 </tr>
 <tr>
 <td>Select<br><i>esri_mapping_selectToolPalette</i> 
@@ -84,14 +76,10 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Sort <br><i>esri_mapping_styleSortToolPalette</i> 
-                    
-                    <i></i></td > 
+<td>Sort <br><i>esri_mapping_styleSortToolPalette</i></td > 
 </tr>
 <tr>
-<td>View <br><i>esri_mapping_styleViewToolPalette</i> 
-                    
-                    <i></i></td > 
+<td>View <br><i>esri_mapping_styleViewToolPalette</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>

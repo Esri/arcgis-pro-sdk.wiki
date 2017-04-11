@@ -52,37 +52,25 @@ Visual Studio: 2013, 2015
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Edit Commands<br><i>esri_editing_editablityDynamicMenu</i> 
-                    
-                    <i></i></td > 
+<td>Edit Commands<br><i>esri_editing_editablityDynamicMenu</i></td > 
 </tr>
 <tr>
-<td>Edit Commands<br><i>esri_editing_EFW_CommandsDynamicMenu</i> 
-                    
-                    <i></i></td > 
+<td>Edit Commands<br><i>esri_editing_EFW_CommandsDynamicMenu</i></td > 
 </tr>
 <tr>
-<td>Topology Fix Commands<br><i>esri_editing_topology_fixTool_DynamicMenu</i> 
-                    
-                    <i></i></td > 
+<td>Topology Fix Commands<br><i>esri_editing_topology_fixTool_DynamicMenu</i></td > 
 </tr>
 <tr>
-<td>Topology Commands<br><i>esri_editing_topology_RowDynamicMenu</i> 
-                    
-                    <i></i></td > 
+<td>Topology Commands<br><i>esri_editing_topology_RowDynamicMenu</i></td > 
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Spatial ETL Tool<br><i>esri_geoprocessing_NewETLTool</i> 
-                    
-                    <i></i></td > 
+<td>Spatial ETL Tool<br><i>esri_geoprocessing_NewETLTool</i></td > 
 </tr>
 <tr>
-<td>Python Toolbox<br><i>esri_geoprocessing_PythonToolboxEncryptionMenu</i> 
-                    
-                    <i></i></td > 
+<td>Python Toolbox<br><i>esri_geoprocessing_PythonToolboxEncryptionMenu</i></td > 
 </tr>
 <tr>
 <td>Connect<br><i>esri_modelbuilder_connectElementsDynamicMenu</i> 
@@ -138,9 +126,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Change Basemap Layer Type<br><i>esri_mapping_setBasemapLayerTypeMenu</i> 
-                    
-                    <i></i></td > 
+<td>Change Basemap Layer Type<br><i>esri_mapping_setBasemapLayerTypeMenu</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_updateBookmarksMenu"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>

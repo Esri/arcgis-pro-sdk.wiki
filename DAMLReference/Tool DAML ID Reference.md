@@ -365,9 +365,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_newPictureTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Picture32.png"></span></td>
-<td>Picture<br><i>esri_layouts_newPictureTool</i> 
-                    
-                    <i></i></td > 
+<td>Picture<br><i>esri_layouts_newPictureTool</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_newPointTextTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText32.png"></span></td>
@@ -495,9 +493,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_FlickerTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td>
-<td>Flicker<br><i>esri_mapping_FlickerTool</i> 
-                    
-                    <i></i></td > 
+<td>Flicker<br><i>esri_mapping_FlickerTool</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_graphicalSelectTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionProperties32.png"></span></td>

@@ -313,9 +313,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Open tool<br><i>esri_geoprocessing_openSubTool</i> 
-                    
-                    <i></i></td > 
+<td>Open tool<br><i>esri_geoprocessing_openSubTool</i></td > 
 </tr>
 <tr>
 <td><span title="esri_itemInfoAddPackageToProjectButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
@@ -361,9 +359,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_AddOnlineStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>Add To Project<br><i>esri_mapping_AddOnlineStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>Add To Project<br><i>esri_mapping_AddOnlineStyleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_AGSUserConnectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISAdd32.png"></span></td>
@@ -671,9 +667,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_core_previewZoomFullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td>
-<td>Zoom Full Extent<br><i>esri_core_previewZoomFullButton</i> 
-                    
-                    <i></i></td > 
+<td>Zoom Full Extent<br><i>esri_core_previewZoomFullButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_core_previewZoomToSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected16.png"></span></td>
@@ -749,9 +743,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_core_unlinkPortalItemButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOverlayLinked16.png"></span></td>
-<td>Unlink<br><i>esri_core_unlinkPortalItemButton</i> 
-                    
-                    <i></i></td > 
+<td>Unlink<br><i>esri_core_unlinkPortalItemButton</i></td > 
 </tr>
 </table>
 <h4><a id="datareviewer">DataReviewer</a></h4>
@@ -901,9 +893,7 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_editing_AbsoluteXYZContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZAbsoluteContructor32.png"></span></td>
-<td>Absolute X,Y,Z...<br><i>esri_editing_AbsoluteXYZContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Absolute X,Y,Z...<br><i>esri_editing_AbsoluteXYZContextMenuItem</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -937,9 +927,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_AngleCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonNull32.png"></span></td>
-<td>Angle...<br><i>esri_editing_AngleCommand</i> 
-                    
-                    <i></i></td > 
+<td>Angle...<br><i>esri_editing_AngleCommand</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ArcConstructor"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingArcConstructor32.png"></span></td>
@@ -949,15 +937,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_AddNewToRelationshipContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRelationshipSelect32.png"></span></td>
-<td>Add New To Relationship<br><i>esri_editing_Attributes_AddNewToRelationshipContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Add New To Relationship<br><i>esri_editing_Attributes_AddNewToRelationshipContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_AddSelectedToRelationshipContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectRelatedRecords32.png"></span></td>
-<td>Add Selected To Relationship<br><i>esri_editing_Attributes_AddSelectedToRelationshipContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Add Selected To Relationship<br><i>esri_editing_Attributes_AddSelectedToRelationshipContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_AddToMapContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
@@ -973,9 +957,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_CopyAttributesContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
-<td>Copy Attributes<br><i>esri_editing_Attributes_CopyAttributesContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Copy Attributes<br><i>esri_editing_Attributes_CopyAttributesContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_DeleteSelectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
@@ -991,21 +973,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_LayerPropertiesContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Layer Properties<br><i>esri_editing_Attributes_LayerPropertiesContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_editing_Attributes_LayerPropertiesContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingNewTemplateFromFeature32.png"></span></td>
-<td>New Template From Feature<br><i>esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>New Template From Feature<br><i>esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_OnlySelectThisContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectUnselect32.png"></span></td>
-<td>Only Select This<br><i>esri_editing_Attributes_OnlySelectThisContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Only Select This<br><i>esri_editing_Attributes_OnlySelectThisContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_OpenTableContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen32.png"></span></td>
@@ -1027,21 +1003,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_PasteAttributesContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
-<td>Paste Attributes<br><i>esri_editing_Attributes_PasteAttributesContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Paste Attributes<br><i>esri_editing_Attributes_PasteAttributesContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_RemoveAllFromRelationshipContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRelationshipRemove32.png"></span></td>
-<td>Remove All From Relationship<br><i>esri_editing_Attributes_RemoveAllFromRelationshipContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Remove All From Relationship<br><i>esri_editing_Attributes_RemoveAllFromRelationshipContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_RemoveFromRelationshipContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRelationshipRemove32.png"></span></td>
-<td>Remove From Relationship<br><i>esri_editing_Attributes_RemoveFromRelationshipContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Remove From Relationship<br><i>esri_editing_Attributes_RemoveFromRelationshipContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_SelectContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
@@ -1051,15 +1021,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_StandaloneTablePropertiesContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Standalone Table Properties<br><i>esri_editing_Attributes_StandaloneTablePropertiesContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Standalone Table Properties<br><i>esri_editing_Attributes_StandaloneTablePropertiesContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_UnselectContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td>
-<td>Unselect<br><i>esri_editing_Attributes_UnselectContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Unselect<br><i>esri_editing_Attributes_UnselectContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Attributes_ZoomToSelectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected16.png"></span></td>
@@ -1129,21 +1095,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_DeflectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDeflectionConstructor32.png"></span></td>
-<td>Deflection...<br><i>esri_editing_DeflectionContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Deflection...<br><i>esri_editing_DeflectionContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DeleteAllTemplates"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
-<td>Delete all templates<br><i>esri_editing_DeleteAllTemplates</i> 
-                    
-                    <i></i></td > 
+<td>Delete all templates<br><i>esri_editing_DeleteAllTemplates</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DeleteVertexContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
-<td>Delete Vertex<br><i>esri_editing_DeleteVertexContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Delete Vertex<br><i>esri_editing_DeleteVertexContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DelSelFeaturesBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
@@ -1153,21 +1113,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_DeltaXYZContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
-<td>Delta X,Y,Z...<br><i>esri_editing_DeltaXYZContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Delta X,Y,Z...<br><i>esri_editing_DeltaXYZContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DirectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDirectionConstructor32.png"></span></td>
-<td>Direction...<br><i>esri_editing_DirectionContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Direction...<br><i>esri_editing_DirectionContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DirectionDistanceContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceDirectionConstructor32.png"></span></td>
-<td>Direction/Distance...<br><i>esri_editing_DirectionDistanceContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Direction/Distance...<br><i>esri_editing_DirectionDistanceContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DiscardEditsBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDiscardEdits32.png"></span></td>
@@ -1177,9 +1131,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_DistanceContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceConstructor32.png"></span></td>
-<td>Distance...<br><i>esri_editing_DistanceContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Distance...<br><i>esri_editing_DistanceContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_DuplicateVerticalCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDuplicateVertical32.png"></span></td>
@@ -1261,21 +1213,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorMapExtentFilter"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FilterMapExtent16.png"></span></td>
-<td>Map Extent<br><i>esri_editing_errorInspectorMapExtentFilter</i> 
-                    
-                    <i></i></td > 
+<td>Map Extent<br><i>esri_editing_errorInspectorMapExtentFilter</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorMarkAsErrors"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ClearException32.png"></span></td>
-<td>Clear Exception<br><i>esri_editing_errorInspectorMarkAsErrors</i> 
-                    
-                    <i></i></td > 
+<td>Clear Exception<br><i>esri_editing_errorInspectorMarkAsErrors</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorMarkAsExceptions"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorException32.png"></span></td>
-<td>Mark As Exception<br><i>esri_editing_errorInspectorMarkAsExceptions</i> 
-                    
-                    <i></i></td > 
+<td>Mark As Exception<br><i>esri_editing_errorInspectorMarkAsExceptions</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorPanToButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToRow16.png"></span></td>
@@ -1297,9 +1243,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorSelectErrorFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectTopologyFeatures16.png"></span></td>
-<td>Features<br><i>esri_editing_errorInspectorSelectErrorFeatures</i> 
-                    
-                    <i></i></td > 
+<td>Features<br><i>esri_editing_errorInspectorSelectErrorFeatures</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorSelectRowButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectUnselect16.png"></span></td>
@@ -1315,27 +1259,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Show Shape Length/Area<br><i>esri_editing_errorInspectorToggleShapeLengthArea</i> 
-                    
-                    <i></i></td > 
+<td>Show Shape Length/Area<br><i>esri_editing_errorInspectorToggleShapeLengthArea</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorTopologyRuleFilter"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Filter16.png"></span></td>
-<td>Rules<br><i>esri_editing_errorInspectorTopologyRuleFilter</i> 
-                    
-                    <i></i></td > 
+<td>Rules<br><i>esri_editing_errorInspectorTopologyRuleFilter</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Topology Rule...<br><i>esri_editing_errorInspectorTopologyShowRuleButton</i> 
-                    
-                    <i></i></td > 
+<td>Topology Rule...<br><i>esri_editing_errorInspectorTopologyShowRuleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorValidateExtent"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateExtent16.png"></span></td>
-<td>Validate Extent<br><i>esri_editing_errorInspectorValidateExtent</i> 
-                    
-                    <i></i></td > 
+<td>Validate Extent<br><i>esri_editing_errorInspectorValidateExtent</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_errorInspectorZoomToButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoRow16.png"></span></td>
@@ -1411,9 +1347,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_HeightContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingHeight32.png"></span></td>
-<td>Height...<br><i>esri_editing_HeightContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Height...<br><i>esri_editing_HeightContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_HeightGrabber"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGetZFromView32.png"></span></td>
@@ -1423,9 +1357,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_InsertVertexContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>Add Vertex<br><i>esri_editing_InsertVertexContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Add Vertex<br><i>esri_editing_InsertVertexContextMenuItem</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -1453,9 +1385,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Make Right...<br><i>esri_editing_MakeRightAngleContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Make Right...<br><i>esri_editing_MakeRightAngleContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_MergeFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFeatureMerge32.png"></span></td>
@@ -1465,15 +1395,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_MoveContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
-<td>Move...<br><i>esri_editing_MoveContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Move...<br><i>esri_editing_MoveContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_MoveToContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZAbsoluteContructor32.png"></span></td>
-<td>Move To...<br><i>esri_editing_MoveToContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Move To...<br><i>esri_editing_MoveToContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_MoveToFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTo32.png"></span></td>
@@ -1501,15 +1427,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_ParallelContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingConstrainParallel32.png"></span></td>
-<td>Parallel<br><i>esri_editing_ParallelContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Parallel<br><i>esri_editing_ParallelContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_PerpendicularContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingConstrainPerpendicular32.png"></span></td>
-<td>Perpendicular<br><i>esri_editing_PerpendicularContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Perpendicular<br><i>esri_editing_PerpendicularContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_PlanarizeLineFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPlanarize32.png"></span></td>
@@ -1519,9 +1441,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_RadiusContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRadius32.png"></span></td>
-<td>Radius...<br><i>esri_editing_RadiusContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Radius...<br><i>esri_editing_RadiusContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_rematchAllAddresses"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
@@ -1609,15 +1529,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Restart showing the constant elevation plane<br><i>esri_editing_RestartShowingConstantZPlane</i> 
-                    
-                    <i></i></td > 
+<td>Restart showing the constant elevation plane<br><i>esri_editing_RestartShowingConstantZPlane</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ReverseDirectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFlipLine32.png"></span></td>
-<td>Reverse Direction<br><i>esri_editing_ReverseDirectionContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Reverse Direction<br><i>esri_editing_ReverseDirectionContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_SaveEditsBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
@@ -1627,15 +1543,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_ScaleFactorCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonNull32.png"></span></td>
-<td>Scale...<br><i>esri_editing_ScaleFactorCommand</i> 
-                    
-                    <i></i></td > 
+<td>Scale...<br><i>esri_editing_ScaleFactorCommand</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_SegmentDeflectionContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSegmentDeflectionConstructor32.png"></span></td>
-<td>Segment Deflection...<br><i>esri_editing_SegmentDeflectionContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Segment Deflection...<br><i>esri_editing_SegmentDeflectionContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ShowAttributes"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td>
@@ -1669,9 +1581,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_ShowErrorInspector"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
-<td>Error Inspector<br><i>esri_editing_ShowErrorInspector</i> 
-                    
-                    <i></i></td > 
+<td>Error Inspector<br><i>esri_editing_ShowErrorInspector</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ShowManageTemplatesBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingOrganizeTemplates32.png"></span></td>
@@ -1687,9 +1597,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_ShowTopologyErrorInspectorBtn"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
-<td>Error Inspector<br><i>esri_editing_ShowTopologyErrorInspectorBtn</i> 
-                    
-                    <i></i></td > 
+<td>Error Inspector<br><i>esri_editing_ShowTopologyErrorInspectorBtn</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -1717,39 +1625,27 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_SquareAndFinishCommand"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchSquareAndFinish32.png"></span></td>
-<td>Square and Finish<br><i>esri_editing_SquareAndFinishCommand</i> 
-                    
-                    <i></i></td > 
+<td>Square and Finish<br><i>esri_editing_SquareAndFinishCommand</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Start Grabbing Height From View<br><i>esri_editing_StartGrabbingCurrentZ</i> 
-                    
-                    <i></i></td > 
+<td>Start Grabbing Height From View<br><i>esri_editing_StartGrabbingCurrentZ</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Start Quick Selection mode<br><i>esri_editing_StartQuickSelection</i> 
-                    
-                    <i></i></td > 
+<td>Start Quick Selection mode<br><i>esri_editing_StartQuickSelection</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Stop Grabbing Height From View<br><i>esri_editing_StopGrabbingCurrentZ</i> 
-                    
-                    <i></i></td > 
+<td>Stop Grabbing Height From View<br><i>esri_editing_StopGrabbingCurrentZ</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Start Quick Selection mode<br><i>esri_editing_StopQuickSelection</i> 
-                    
-                    <i></i></td > 
+<td>Start Quick Selection mode<br><i>esri_editing_StopQuickSelection</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Stop showing the constant elevation plane<br><i>esri_editing_StopShowingConstantZPlane</i> 
-                    
-                    <i></i></td > 
+<td>Stop showing the constant elevation plane<br><i>esri_editing_StopShowingConstantZPlane</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_StretchTopology"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStretchProportional32.png"></span></td>
@@ -1819,21 +1715,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Clear Sort<br><i>esri_editing_table_tableClearSortButton</i> 
-                    
-                    <i></i></td > 
+<td>Clear Sort<br><i>esri_editing_table_tableClearSortButton</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Copy Selected Rows<br><i>esri_editing_table_tableCopySelectedRowsButton</i> 
-                    
-                    <i></i></td > 
+<td>Copy Selected Rows<br><i>esri_editing_table_tableCopySelectedRowsButton</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Custom Sort<br><i>esri_editing_table_tableCustomSortButton</i> 
-                    
-                    <i></i></td > 
+<td>Custom Sort<br><i>esri_editing_table_tableCustomSortButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_table_timeFilterButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime16.png"></span></td>
@@ -2131,27 +2021,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_TracingOptions"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
-<td>Trace Options...<br><i>esri_editing_TracingOptions</i> 
-                    
-                    <i></i></td > 
+<td>Trace Options...<br><i>esri_editing_TracingOptions</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Trace Selected Features<br><i>esri_editing_TracingStartTraceSelected</i> 
-                    
-                    <i></i></td > 
+<td>Trace Selected Features<br><i>esri_editing_TracingStartTraceSelected</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Trace Selected Features<br><i>esri_editing_TracingStopTraceSelected</i> 
-                    
-                    <i></i></td > 
+<td>Trace Selected Features<br><i>esri_editing_TracingStopTraceSelected</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Toggle Tracing Side<br><i>esri_editing_TracingToggleSide</i> 
-                    
-                    <i></i></td > 
+<td>Toggle Tracing Side<br><i>esri_editing_TracingToggleSide</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_Transform"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAdjustmentAdjust32.png"></span></td>
@@ -2167,15 +2049,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_TraverseOptions"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
-<td>Traverse Options...<br><i>esri_editing_TraverseOptions</i> 
-                    
-                    <i></i></td > 
+<td>Traverse Options...<br><i>esri_editing_TraverseOptions</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_TrimToLengthContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimToLengthConstructor32.png"></span></td>
-<td>Trim to Length...<br><i>esri_editing_TrimToLengthContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Trim to Length...<br><i>esri_editing_TrimToLengthContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_ValidateTopology"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateAll32.png"></span></td>
@@ -2191,15 +2069,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_editing_VerticalContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingZDirectionConstuctor32.png"></span></td>
-<td>Vertical<br><i>esri_editing_VerticalContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Vertical<br><i>esri_editing_VerticalContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editing_WidthContextMenuItem"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingWidth32.png"></span></td>
-<td>Width...<br><i>esri_editing_WidthContextMenuItem</i> 
-                    
-                    <i></i></td > 
+<td>Width...<br><i>esri_editing_WidthContextMenuItem</i></td > 
 </tr>
 <tr>
 <td><span title="esri_editor_ConflictManagerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionConflictsWindow32.png"></span></td>
@@ -2243,9 +2117,7 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_datainterop_newETLTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FMEgpTool16.png"></span></td>
-<td>Spatial ETL Tool<br><i>esri_datainterop_newETLTool</i> 
-                    
-                    <i></i></td > 
+<td>Spatial ETL Tool<br><i>esri_datainterop_newETLTool</i></td > 
 </tr>
 <tr>
 <td><span title="esri_datainterop_startWorkbench"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FME_WB32.png"></span></td>
@@ -2279,21 +2151,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Add To Analysis Gallery<br><i>esri_geoprocessing_addToGallery</i> 
-                    
-                    <i></i></td > 
+<td>Add To Analysis Gallery<br><i>esri_geoprocessing_addToGallery</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Add To Model<br><i>esri_geoprocessing_addToModelBuilder</i> 
-                    
-                    <i></i></td > 
+<td>Add To Model<br><i>esri_geoprocessing_addToModelBuilder</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_addToolboxButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolBoxAdd32.png"></span></td>
-<td>Add Toolbox<br><i>esri_geoprocessing_addToolboxButton</i> 
-                    
-                    <i></i></td > 
+<td>Add Toolbox<br><i>esri_geoprocessing_addToolboxButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_addToolboxFromFolderButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
@@ -2303,15 +2169,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_cadDefineProjectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolbox_Management.png"></span></td>
-<td>Define Projection<br><i>esri_geoprocessing_cadDefineProjectionButton</i> 
-                    
-                    <i></i></td > 
+<td>Define Projection<br><i>esri_geoprocessing_cadDefineProjectionButton</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Check Syntax...<br><i>esri_geoprocessing_checkPythonToolboxSyntax</i> 
-                    
-                    <i></i></td > 
+<td>Check Syntax...<br><i>esri_geoprocessing_checkPythonToolboxSyntax</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -2321,9 +2183,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Copy Python command<br><i>esri_geoprocessing_copy_snippetHistory</i> 
-                    
-                    <i></i></td > 
+<td>Copy Python command<br><i>esri_geoprocessing_copy_snippetHistory</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -2333,9 +2193,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Decrypt...<br><i>esri_geoprocessing_decryptPyt</i> 
-                    
-                    <i></i></td > 
+<td>Decrypt...<br><i>esri_geoprocessing_decryptPyt</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_deleteTool"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
@@ -2387,9 +2245,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Encrypt...<br><i>esri_geoprocessing_encryptPyt</i> 
-                    
-                    <i></i></td > 
+<td>Encrypt...<br><i>esri_geoprocessing_encryptPyt</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_environmentsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingEnvironmentSettings32.png"></span></td>
@@ -2411,39 +2267,27 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_ItemUnpackOpenButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>Add to Project<br><i>esri_geoprocessing_ItemUnpackOpenButton</i> 
-                    
-                    <i></i></td > 
+<td>Add to Project<br><i>esri_geoprocessing_ItemUnpackOpenButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_modelBuilderButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel32.png"></span></td>
-<td>ModelBuilder<br><i>esri_geoprocessing_modelBuilderButton</i> 
-                    
-                    <i></i></td > 
+<td>ModelBuilder<br><i>esri_geoprocessing_modelBuilderButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_newPythonToolboxButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxPythonNew32.png"></span></td>
-<td>New Python Toolbox<br><i>esri_geoprocessing_newPythonToolboxButton</i> 
-                    
-                    <i></i></td > 
+<td>New Python Toolbox<br><i>esri_geoprocessing_newPythonToolboxButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_newSelectionLayerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionLayerCreate32.png"></span></td>
-<td>New Selection Layer<br><i>esri_geoprocessing_newSelectionLayerButton</i> 
-                    
-                    <i></i></td > 
+<td>New Selection Layer<br><i>esri_geoprocessing_newSelectionLayerButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_newToolboxButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td>
-<td>New Toolbox<br><i>esri_geoprocessing_newToolboxButton</i> 
-                    
-                    <i></i></td > 
+<td>New Toolbox<br><i>esri_geoprocessing_newToolboxButton</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Geoprocessing Options<br><i>esri_geoprocessing_openGPOptionsButton</i> 
-                    
-                    <i></i></td > 
+<td>Geoprocessing Options<br><i>esri_geoprocessing_openGPOptionsButton</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -2477,9 +2321,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_pythonButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td>
-<td>Python<br><i>esri_geoprocessing_pythonButton</i> 
-                    
-                    <i></i></td > 
+<td>Python<br><i>esri_geoprocessing_pythonButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_rasterSelectByAttributeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByAttributes32.png"></span></td>
@@ -2519,27 +2361,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>10.0 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox100</i> 
-                    
-                    <i></i></td > 
+<td>10.0 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox100</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>10.1/10.2 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox102</i> 
-                    
-                    <i></i></td > 
+<td>10.1/10.2 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox102</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>10.3 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox103</i> 
-                    
-                    <i></i></td > 
+<td>10.3 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox103</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>10.4 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox104</i> 
-                    
-                    <i></i></td > 
+<td>10.4 Toolbox...<br><i>esri_geoprocessing_saveAsToolbox104</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_selectByAttributeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByAttributes32.png"></span></td>
@@ -2585,27 +2419,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableAddGeometryAttributesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/CalculateGeometry32.png"></span></td>
-<td>New Geometry Attributes<br><i>esri_geoprocessing_tableAddGeometryAttributesButton</i> 
-                    
-                    <i></i></td > 
+<td>New Geometry Attributes<br><i>esri_geoprocessing_tableAddGeometryAttributesButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableAddJoinButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableJoinsAdd16.png"></span></td>
-<td>Add Join<br><i>esri_geoprocessing_tableAddJoinButton</i> 
-                    
-                    <i></i></td > 
+<td>Add Join<br><i>esri_geoprocessing_tableAddJoinButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableAddRelateButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatesAdd16.png"></span></td>
-<td>Add Relate<br><i>esri_geoprocessing_tableAddRelateButton</i> 
-                    
-                    <i></i></td > 
+<td>Add Relate<br><i>esri_geoprocessing_tableAddRelateButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableCalculateFieldButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableCalculateField32.png"></span></td>
-<td>Calculate Field<br><i>esri_geoprocessing_tableCalculateFieldButton</i> 
-                    
-                    <i></i></td > 
+<td>Calculate Field<br><i>esri_geoprocessing_tableCalculateFieldButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableDeleteFieldButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableDeleteField32.png"></span></td>
@@ -2633,27 +2459,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableRemoveAllJoinsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableJoinsRemove16.png"></span></td>
-<td>Remove All Joins<br><i>esri_geoprocessing_tableRemoveAllJoinsButton</i> 
-                    
-                    <i></i></td > 
+<td>Remove All Joins<br><i>esri_geoprocessing_tableRemoveAllJoinsButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableRemoveAllRelatesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatesRemove16.png"></span></td>
-<td>Remove All Relates<br><i>esri_geoprocessing_tableRemoveAllRelatesButton</i> 
-                    
-                    <i></i></td > 
+<td>Remove All Relates<br><i>esri_geoprocessing_tableRemoveAllRelatesButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableRemoveJoinButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableJoinsRemove16.png"></span></td>
-<td>Remove Join<br><i>esri_geoprocessing_tableRemoveJoinButton</i> 
-                    
-                    <i></i></td > 
+<td>Remove Join<br><i>esri_geoprocessing_tableRemoveJoinButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableRemoveRelateButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatesRemove16.png"></span></td>
-<td>Remove Relate<br><i>esri_geoprocessing_tableRemoveRelateButton</i> 
-                    
-                    <i></i></td > 
+<td>Remove Relate<br><i>esri_geoprocessing_tableRemoveRelateButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessing_tableSummarizeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableSummary32.png"></span></td>
@@ -2999,9 +2817,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_modelbuilder_NewModelButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td>
-<td>New<br><i>esri_modelbuilder_NewModelButton</i> 
-                    
-                    <i></i></td > 
+<td>New<br><i>esri_modelbuilder_NewModelButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_modelbuilder_nextExtentButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail16.png"></span></td>
@@ -3153,21 +2969,15 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_layouts_activateMap"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ActivateMapFrame32.png"></span></td>
-<td>Activate<br><i>esri_layouts_activateMap</i> 
-                    
-                    <i></i></td > 
+<td>Activate<br><i>esri_layouts_activateMap</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Add Guide<br><i>esri_layouts_addGuide</i> 
-                    
-                    <i></i></td > 
+<td>Add Guide<br><i>esri_layouts_addGuide</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Add Guides...<br><i>esri_layouts_addGuides</i> 
-                    
-                    <i></i></td > 
+<td>Add Guides...<br><i>esri_layouts_addGuides</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_addToSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd16.png"></span></td>
@@ -3177,45 +2987,31 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_alignBottom"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignBottom16.png"></span></td>
-<td>Align Bottom<br><i>esri_layouts_alignBottom</i> 
-                    
-                    <i></i></td > 
+<td>Align Bottom<br><i>esri_layouts_alignBottom</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_alignCenter"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignCenter16.png"></span></td>
-<td>Align Center<br><i>esri_layouts_alignCenter</i> 
-                    
-                    <i></i></td > 
+<td>Align Center<br><i>esri_layouts_alignCenter</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_alignLeft"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignLeft16.png"></span></td>
-<td>Align Left<br><i>esri_layouts_alignLeft</i> 
-                    
-                    <i></i></td > 
+<td>Align Left<br><i>esri_layouts_alignLeft</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_alignMiddle"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignMiddle16.png"></span></td>
-<td>Align Middle<br><i>esri_layouts_alignMiddle</i> 
-                    
-                    <i></i></td > 
+<td>Align Middle<br><i>esri_layouts_alignMiddle</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_alignRight"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignRight16.png"></span></td>
-<td>Align Right<br><i>esri_layouts_alignRight</i> 
-                    
-                    <i></i></td > 
+<td>Align Right<br><i>esri_layouts_alignRight</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_alignTop"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignTop16.png"></span></td>
-<td>Align Top<br><i>esri_layouts_alignTop</i> 
-                    
-                    <i></i></td > 
+<td>Align Top<br><i>esri_layouts_alignTop</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Align to Page<br><i>esri_layouts_alignToPage</i> 
-                    
-                    <i></i></td > 
+<td>Align to Page<br><i>esri_layouts_alignToPage</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_andSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodSelect16.png"></span></td>
@@ -3243,9 +3039,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_colorNullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>No Fill Color<br><i>esri_layouts_colorNullButton</i> 
-                    
-                    <i></i></td > 
+<td>No Fill Color<br><i>esri_layouts_colorNullButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_colorSelectorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td>
@@ -3255,9 +3049,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_ConvertToGraphicsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutConvertToGraphics16.png"></span></td>
-<td>Convert To Graphics<br><i>esri_layouts_ConvertToGraphicsButton</i> 
-                    
-                    <i></i></td > 
+<td>Convert To Graphics<br><i>esri_layouts_ConvertToGraphicsButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_createNewSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodNew16.png"></span></td>
@@ -3285,9 +3077,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_deactivateMap"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutUnfocusDataFrame32.png"></span></td>
-<td>Close Activation<br><i>esri_layouts_deactivateMap</i> 
-                    
-                    <i></i></td > 
+<td>Close Activation<br><i>esri_layouts_deactivateMap</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_defaultLineStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
@@ -3339,15 +3129,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_distributeHorizontally"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDistributeHorizontally16.png"></span></td>
-<td>Distribute Horizontally<br><i>esri_layouts_distributeHorizontally</i> 
-                    
-                    <i></i></td > 
+<td>Distribute Horizontally<br><i>esri_layouts_distributeHorizontally</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_distributeVertically"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDistributeVertically16.png"></span></td>
-<td>Distribute Vertically<br><i>esri_layouts_distributeVertically</i> 
-                    
-                    <i></i></td > 
+<td>Distribute Vertically<br><i>esri_layouts_distributeVertically</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_editCopyButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
@@ -3387,9 +3173,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_exportMapSeries"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport16.png"></span></td>
-<td>Export to File...<br><i>esri_layouts_exportMapSeries</i> 
-                    
-                    <i></i></td > 
+<td>Export to File...<br><i>esri_layouts_exportMapSeries</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_groupSelectedElementsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementGroup16.png"></span></td>
@@ -3399,9 +3183,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Import a layout file...<br><i>esri_layouts_importLayoutFile</i> 
-                    
-                    <i></i></td > 
+<td>Import a layout file...<br><i>esri_layouts_importLayoutFile</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_layoutPropertiesButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
@@ -3477,9 +3259,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_outlineColorNullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>No Outline Color<br><i>esri_layouts_outlineColorNullButton</i> 
-                    
-                    <i></i></td > 
+<td>No Outline Color<br><i>esri_layouts_outlineColorNullButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_outlineColorSelectorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td>
@@ -3501,9 +3281,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_pageNavigate"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementsZoomToSelected16.png"></span></td>
-<td>Navigate to page<br><i>esri_layouts_pageNavigate</i> 
-                    
-                    <i></i></td > 
+<td>Navigate to page<br><i>esri_layouts_pageNavigate</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_pageNavigateButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td>
@@ -3597,9 +3375,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Remove All Guides<br><i>esri_layouts_removeAllGuides</i> 
-                    
-                    <i></i></td > 
+<td>Remove All Guides<br><i>esri_layouts_removeAllGuides</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_removeExtentIndicatorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
@@ -3621,9 +3397,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Remove Guide<br><i>esri_layouts_removeGuide</i> 
-                    
-                    <i></i></td > 
+<td>Remove Guide<br><i>esri_layouts_removeGuide</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_removeLegendItemButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
@@ -3699,15 +3473,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_showBackgroundStyleDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format Background<br><i>esri_layouts_showBackgroundStyleDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format Background<br><i>esri_layouts_showBackgroundStyleDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showBorderStyleDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format Border<br><i>esri_layouts_showBorderStyleDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format Border<br><i>esri_layouts_showBorderStyleDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showElementDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
@@ -3729,21 +3499,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Guides<br><i>esri_layouts_showHideGuides</i> 
-                    
-                    <i></i></td > 
+<td>Guides<br><i>esri_layouts_showHideGuides</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Rulers<br><i>esri_layouts_showHideRulers</i> 
-                    
-                    <i></i></td > 
+<td>Rulers<br><i>esri_layouts_showHideRulers</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showLeader"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Leader16.png"></span></td>
-<td>Show/Hide Leader<br><i>esri_layouts_showLeader</i> 
-                    
-                    <i></i></td > 
+<td>Show/Hide Leader<br><i>esri_layouts_showLeader</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showLineSymbolDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
@@ -3753,9 +3517,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_showNorthArrowStyleDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format North Arrow<br><i>esri_layouts_showNorthArrowStyleDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format North Arrow<br><i>esri_layouts_showNorthArrowStyleDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showPointSymbolDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
@@ -3771,27 +3533,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_showScaleBarStyleDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format Scale Bar<br><i>esri_layouts_showScaleBarStyleDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format Scale Bar<br><i>esri_layouts_showScaleBarStyleDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showShadowStyleDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format Shadow<br><i>esri_layouts_showShadowStyleDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format Shadow<br><i>esri_layouts_showShadowStyleDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_showTextSymbolDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
-<td>Format Text Symbol<br><i>esri_layouts_showTextSymbolDockPaneButton</i> 
-                    
-                    <i></i></td > 
+<td>Format Text Symbol<br><i>esri_layouts_showTextSymbolDockPaneButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_textColorNullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>No Text Color<br><i>esri_layouts_textColorNullButton</i> 
-                    
-                    <i></i></td > 
+<td>No Text Color<br><i>esri_layouts_textColorNullButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_layouts_textColorSelectorButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td>
@@ -3925,9 +3679,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_addCoreStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd16.png"></span></td>
-<td>Add System Style<br><i>esri_mapping_addCoreStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>Add System Style<br><i>esri_mapping_addCoreStyleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_addCoverageDataButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataAdd32.png"></span></td>
@@ -4039,9 +3791,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_annotateSelectedButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionAnnotateSelected32.png"></span></td>
-<td>Annotate Selected<br><i>esri_mapping_annotateSelectedButton</i> 
-                    
-                    <i></i></td > 
+<td>Annotate Selected<br><i>esri_mapping_annotateSelectedButton</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -4087,9 +3837,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_ClearFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ClearFeatureCache32.png"></span></td>
-<td>Clear Feature Cache<br><i>esri_mapping_ClearFeatureCacheButton</i> 
-                    
-                    <i></i></td > 
+<td>Clear Feature Cache<br><i>esri_mapping_ClearFeatureCacheButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_clearLayerSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td>
@@ -4099,9 +3847,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_ClearMapReferenceScale"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleClear32.png"></span></td>
-<td>Clear Reference Scale<br><i>esri_mapping_ClearMapReferenceScale</i> 
-                    
-                    <i></i></td > 
+<td>Clear Reference Scale<br><i>esri_mapping_ClearMapReferenceScale</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_clearSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected16.png"></span></td>
@@ -4147,15 +3893,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_createBookmark"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreateStar32.png"></span></td>
-<td>New Bookmark...<br><i>esri_mapping_createBookmark</i> 
-                    
-                    <i></i></td > 
+<td>New Bookmark...<br><i>esri_mapping_createBookmark</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>New Mosaic<br><i>esri_mapping_createMosaicDatasetButton</i> 
-                    
-                    <i></i></td > 
+<td>New Mosaic<br><i>esri_mapping_createMosaicDatasetButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_createNewVersionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionCreate32.png"></span></td>
@@ -4165,9 +3907,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_createThumbnail"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
-<td>Create Thumbnail<br><i>esri_mapping_createThumbnail</i> 
-                    
-                    <i></i></td > 
+<td>Create Thumbnail<br><i>esri_mapping_createThumbnail</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_createThumbnailButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
@@ -4177,9 +3917,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Custom<br><i>esri_mapping_customBandCombinationButton</i> 
-                    
-                    <i></i></td > 
+<td>Custom<br><i>esri_mapping_customBandCombinationButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_cutStyleItemButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
@@ -4207,15 +3945,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_DisableFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DisableFeatureCache32.png"></span></td>
-<td>Disable Feature Cache<br><i>esri_mapping_DisableFeatureCacheButton</i> 
-                    
-                    <i></i></td > 
+<td>Disable Feature Cache<br><i>esri_mapping_DisableFeatureCacheButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_disablePopupsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PopupCancel16.png"></span></td>
-<td>Disable Pop-ups<br><i>esri_mapping_disablePopupsButton</i> 
-                    
-                    <i></i></td > 
+<td>Disable Pop-ups<br><i>esri_mapping_disablePopupsButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_edgeSnappingButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingEdge32.png"></span></td>
@@ -4237,9 +3971,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_EnableFeatureCacheButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EnableFeatureCache32.png"></span></td>
-<td>Enable Feature Cache<br><i>esri_mapping_EnableFeatureCacheButton</i> 
-                    
-                    <i></i></td > 
+<td>Enable Feature Cache<br><i>esri_mapping_EnableFeatureCacheButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_enablePopupsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool16.png"></span></td>
@@ -4387,9 +4119,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_importThumbnail"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
-<td>Import Thumbnail<br><i>esri_mapping_importThumbnail</i> 
-                    
-                    <i></i></td > 
+<td>Import Thumbnail<br><i>esri_mapping_importThumbnail</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -4633,9 +4363,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_lockToSelectedRastersButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLockYellow32.png"></span></td>
-<td>Lock To Selection<br><i>esri_mapping_lockToSelectedRastersButton</i> 
-                    
-                    <i></i></td > 
+<td>Lock To Selection<br><i>esri_mapping_lockToSelectedRastersButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_makeOnlySelectableLayerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/OnlySelectableLayer32.png"></span></td>
@@ -4651,9 +4379,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_ManageStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/CogWheel16.png"></span></td>
-<td>Manage<br><i>esri_mapping_ManageStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>Manage<br><i>esri_mapping_ManageStyleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_map2DViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Map32.png"></span></td>
@@ -4669,9 +4395,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenu_SaveAsWebMap"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td>
-<td>Save As Web Map...<br><i>esri_mapping_mapContextMenu_SaveAsWebMap</i> 
-                    
-                    <i></i></td > 
+<td>Save As Web Map...<br><i>esri_mapping_mapContextMenu_SaveAsWebMap</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuContainmentViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ContainmentMap32.png"></span></td>
@@ -4687,15 +4411,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuConvertTo3DButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/3D2DDisplay32.png"></span></td>
-<td>Convert To Scene<br><i>esri_mapping_mapContextMenuConvertTo3DButton</i> 
-                    
-                    <i></i></td > 
+<td>Convert To Scene<br><i>esri_mapping_mapContextMenuConvertTo3DButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuConvertToBasemapButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BasemapMap32.png"></span></td>
-<td>Convert To Basemap<br><i>esri_mapping_mapContextMenuConvertToBasemapButton</i> 
-                    
-                    <i></i></td > 
+<td>Convert To Basemap<br><i>esri_mapping_mapContextMenuConvertToBasemapButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuConvertToMapButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BasemapMap32.png"></span></td>
@@ -4705,9 +4425,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuGlobe3DViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGlobe32.png"></span></td>
-<td>Open Global View<br><i>esri_mapping_mapContextMenuGlobe3DViewButton</i> 
-                    
-                    <i></i></td > 
+<td>Open Global View<br><i>esri_mapping_mapContextMenuGlobe3DViewButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuMap2DViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Map32.png"></span></td>
@@ -4729,9 +4447,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_mapContextMenuScene3DViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcScene32.png"></span></td>
-<td>Open Local View<br><i>esri_mapping_mapContextMenuScene3DViewButton</i> 
-                    
-                    <i></i></td > 
+<td>Open Local View<br><i>esri_mapping_mapContextMenuScene3DViewButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_mapConvertButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/3D2DDisplay32.png"></span></td>
@@ -4759,9 +4475,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_navigationOptionsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
-<td>Navigation Options<br><i>esri_mapping_navigationOptionsButton</i> 
-                    
-                    <i></i></td > 
+<td>Navigation Options<br><i>esri_mapping_navigationOptionsButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_new2DGroupLayerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroupNew16.png"></span></td>
@@ -4783,15 +4497,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_newColor"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td>
-<td>Color<br><i>esri_mapping_newColor</i> 
-                    
-                    <i></i></td > 
+<td>Color<br><i>esri_mapping_newColor</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newColorScheme"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ColorRamp32.png"></span></td>
-<td>Color Scheme<br><i>esri_mapping_newColorScheme</i> 
-                    
-                    <i></i></td > 
+<td>Color Scheme<br><i>esri_mapping_newColorScheme</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newGroupLayerButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroupNew16.png"></span></td>
@@ -4801,9 +4511,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_newLineSymbol"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCurve32.png"></span></td>
-<td>Line Symbol<br><i>esri_mapping_newLineSymbol</i> 
-                    
-                    <i></i></td > 
+<td>Line Symbol<br><i>esri_mapping_newLineSymbol</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newMapButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapNew32.png"></span></td>
@@ -4813,15 +4521,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_newMaplexLabelPlacement"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingProperties32.png"></span></td>
-<td>Maplex Label Placement<br><i>esri_mapping_newMaplexLabelPlacement</i> 
-                    
-                    <i></i></td > 
+<td>Maplex Label Placement<br><i>esri_mapping_newMaplexLabelPlacement</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newPointSymbol"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementMarker32.png"></span></td>
-<td>Point Symbol<br><i>esri_mapping_newPointSymbol</i> 
-                    
-                    <i></i></td > 
+<td>Point Symbol<br><i>esri_mapping_newPointSymbol</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newPolygonSymbol"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygon32.png"></span></td>
@@ -4837,15 +4541,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_newStandardLabelPlacement"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingProperties32.png"></span></td>
-<td>Standard Label Placement<br><i>esri_mapping_newStandardLabelPlacement</i> 
-                    
-                    <i></i></td > 
+<td>Standard Label Placement<br><i>esri_mapping_newStandardLabelPlacement</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_newStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileNew16.png"></span></td>
-<td>New Style<br><i>esri_mapping_newStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>New Style<br><i>esri_mapping_newStyleButton</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -4951,9 +4651,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Label Placement Properties<br><i>esri_mapping_placementPropertiesButton</i> 
-                    
-                    <i></i></td > 
+<td>Label Placement Properties<br><i>esri_mapping_placementPropertiesButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_pointSnappingButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingPoint32.png"></span></td>
@@ -4993,9 +4691,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_rasterMnuViewOneToOne"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageAnalysisZoomOnetoOne32.png"></span></td>
-<td>Zoom To Source Resolution<br><i>esri_mapping_rasterMnuViewOneToOne</i> 
-                    
-                    <i></i></td > 
+<td>Zoom To Source Resolution<br><i>esri_mapping_rasterMnuViewOneToOne</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_rasterSelectAllLayerSelectionButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll32.png"></span></td>
@@ -5041,9 +4737,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_reselectPrimaryButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ReselectPrimaryRasters32.png"></span></td>
-<td>Deselect overviews<br><i>esri_mapping_reselectPrimaryButton</i> 
-                    
-                    <i></i></td > 
+<td>Deselect overviews<br><i>esri_mapping_reselectPrimaryButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_saveToStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_16.png"></span></td>
@@ -5137,27 +4831,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_SetMapReferenceScale"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapReferenceScale32.png"></span></td>
-<td>Set Reference Scale<br><i>esri_mapping_SetMapReferenceScale</i> 
-                    
-                    <i></i></td > 
+<td>Set Reference Scale<br><i>esri_mapping_SetMapReferenceScale</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_showBookmarksWindow"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkDockWindow32.png"></span></td>
-<td>Manage Bookmarks<br><i>esri_mapping_showBookmarksWindow</i> 
-                    
-                    <i></i></td > 
+<td>Manage Bookmarks<br><i>esri_mapping_showBookmarksWindow</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Data Source<br><i>esri_mapping_showDataSourceTOC</i> 
-                    
-                    <i></i></td > 
+<td>Data Source<br><i>esri_mapping_showDataSourceTOC</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Drawing Order<br><i>esri_mapping_showDrawingOrderTOC</i> 
-                    
-                    <i></i></td > 
+<td>Drawing Order<br><i>esri_mapping_showDrawingOrderTOC</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_showKMLPopup"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
@@ -5185,9 +4871,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Ortho Mapping<br><i>esri_mapping_showOrthoMappingTOC</i> 
-                    
-                    <i></i></td > 
+<td>Ortho Mapping<br><i>esri_mapping_showOrthoMappingTOC</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_showProjectDockPane"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow32.png"></span></td>
@@ -5233,15 +4917,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_styleSortByID"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
-<td>By ID<br><i>esri_mapping_styleSortByID</i> 
-                    
-                    <i></i></td > 
+<td>By ID<br><i>esri_mapping_styleSortByID</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_styleSortByName"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SortAscendingAZ32.png"></span></td>
-<td>By Name<br><i>esri_mapping_styleSortByName</i> 
-                    
-                    <i></i></td > 
+<td>By Name<br><i>esri_mapping_styleSortByName</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_StyleUnreferenceButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
@@ -5251,9 +4931,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_styleViewIcon"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ViewGallery32.png"></span></td>
-<td>Icon<br><i>esri_mapping_styleViewIcon</i> 
-                    
-                    <i></i></td > 
+<td>Icon<br><i>esri_mapping_styleViewIcon</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_styleViewList"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ViewDetails_B_32.png"></span></td>
@@ -5281,33 +4959,23 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_syncCenterAndScaleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SyncExtent32.png"></span></td>
-<td>Center And Scale<br><i>esri_mapping_syncCenterAndScaleButton</i> 
-                    
-                    <i></i></td > 
+<td>Center And Scale<br><i>esri_mapping_syncCenterAndScaleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_syncCenterButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SyncCenter32.png"></span></td>
-<td>Center<br><i>esri_mapping_syncCenterButton</i> 
-                    
-                    <i></i></td > 
+<td>Center<br><i>esri_mapping_syncCenterButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_syncNoCenterButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonNull32.png"></span></td>
-<td>None<br><i>esri_mapping_syncNoCenterButton</i> 
-                    
-                    <i></i></td > 
+<td>None<br><i>esri_mapping_syncNoCenterButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_SyncStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOnlineSync16.png"></span></td>
-<td>Sync<br><i>esri_mapping_SyncStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>Sync<br><i>esri_mapping_SyncStyleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_syncTimeButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SyncTime32.png"></span></td>
-<td>Time<br><i>esri_mapping_syncTimeButton</i> 
-                    
-                    <i></i></td > 
+<td>Time<br><i>esri_mapping_syncTimeButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_tangentSnappingButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingTangent32.png"></span></td>
@@ -5329,9 +4997,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Use Service Cache<br><i>esri_mapping_toggleImageServiceViewMode</i> 
-                    
-                    <i></i></td > 
+<td>Use Service Cache<br><i>esri_mapping_toggleImageServiceViewMode</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -5341,9 +5007,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_UpgradeStyleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade16.png"></span></td>
-<td>Upgrade<br><i>esri_mapping_UpgradeStyleButton</i> 
-                    
-                    <i></i></td > 
+<td>Upgrade<br><i>esri_mapping_UpgradeStyleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_versionViewButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager32.png"></span></td>
@@ -5359,9 +5023,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_zoomFullButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td>
-<td>Zoom Full Extent<br><i>esri_mapping_zoomFullButton</i> 
-                    
-                    <i></i></td > 
+<td>Zoom Full Extent<br><i>esri_mapping_zoomFullButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_zoomToCandidateLocation"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric_B_32.png"></span></td>
@@ -5377,9 +5039,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_zoomToMakeVisibleButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomToMakeVisible32.png"></span></td>
-<td>Zoom To Make Visible<br><i>esri_mapping_zoomToMakeVisibleButton</i> 
-                    
-                    <i></i></td > 
+<td>Zoom To Make Visible<br><i>esri_mapping_zoomToMakeVisibleButton</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_zoomToSelectedKMLFeatures"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/KMLZoomToNode32.png"></span></td>
@@ -5585,9 +5245,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Move to Next Step<br><i>esri_tasks_MoveToNextStep</i> 
-                    
-                    <i></i></td > 
+<td>Move to Next Step<br><i>esri_tasks_MoveToNextStep</i></td > 
 </tr>
 <tr>
 <td><span title="esri_tasks_NewPalette"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskNewPalette16.png"></span></td>
@@ -5669,9 +5327,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Run Step<br><i>esri_tasks_RunStep</i> 
-                    
-                    <i></i></td > 
+<td>Run Step<br><i>esri_tasks_RunStep</i></td > 
 </tr>
 <tr>
 <td><span title="esri_tasks_SaveAsTaskFile"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskFile32.png"></span></td>
@@ -5693,15 +5349,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_tasks_ShowTasks"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TaskAssistant32.png"></span></td>
-<td>Tasks<br><i>esri_tasks_ShowTasks</i> 
-                    
-                    <i></i></td > 
+<td>Tasks<br><i>esri_tasks_ShowTasks</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Skip Step<br><i>esri_tasks_SkipStep</i> 
-                    
-                    <i></i></td > 
+<td>Skip Step<br><i>esri_tasks_SkipStep</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -5781,21 +5433,15 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_workflow_createAttachment"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClipNew32.png"></span></td>
-<td>New Attachment...<br><i>esri_workflow_createAttachment</i> 
-                    
-                    <i></i></td > 
+<td>New Attachment...<br><i>esri_workflow_createAttachment</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_createJobContextMenuFavorite"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd32.png"></span></td>
-<td>Add to Favorites<br><i>esri_workflow_createJobContextMenuFavorite</i> 
-                    
-                    <i></i></td > 
+<td>Add to Favorites<br><i>esri_workflow_createJobContextMenuFavorite</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_createJobContextMenuUnfavorite"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove32.png"></span></td>
-<td>Remove from Favorites<br><i>esri_workflow_createJobContextMenuUnfavorite</i> 
-                    
-                    <i></i></td > 
+<td>Remove from Favorites<br><i>esri_workflow_createJobContextMenuUnfavorite</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -5811,9 +5457,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_workflow_defineAOISaveAndClose"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericApply32.png"></span></td>
-<td>Save and Close<br><i>esri_workflow_defineAOISaveAndClose</i> 
-                    
-                    <i></i></td > 
+<td>Save and Close<br><i>esri_workflow_defineAOISaveAndClose</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_deleteJobsButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DeleteJob32.png"></span></td>
@@ -5925,9 +5569,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_workflow_manageAttachments"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td>
-<td>Manage Attachments<br><i>esri_workflow_manageAttachments</i> 
-                    
-                    <i></i></td > 
+<td>Manage Attachments<br><i>esri_workflow_manageAttachments</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_openJobPropertiesDockPaneButton"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Job32.png"></span></td>

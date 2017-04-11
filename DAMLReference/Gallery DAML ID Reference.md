@@ -33,9 +33,7 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_dataReviewer_newRulesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerBatchChecksAdd32.png"></span></td>
-<td>New Rule<br><i>esri_dataReviewer_newRulesGallery</i> 
-                    
-                    <i></i></td > 
+<td>New Rule<br><i>esri_dataReviewer_newRulesGallery</i></td > 
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
@@ -53,9 +51,7 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_cadToolsGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
-<td>Cad Tool Gallery<br><i>esri_cadToolsGallery</i> 
-                    
-                    <i></i></td > 
+<td>Cad Tool Gallery<br><i>esri_cadToolsGallery</i></td > 
 </tr>
 <tr>
 <td><span title="esri_geoprocessingGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool32.png"></span></td>
@@ -195,9 +191,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_layouts_seriesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/MapSeries32.png"></span></td>
-<td><i>esri_layouts_seriesGallery</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_layouts_seriesGallery</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -229,9 +223,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_animationOverlayGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/OverlayMain32.png"></span></td>
-<td>Add Overlay<br><i>esri_mapping_animationOverlayGallery</i> 
-                    
-                    <i></i></td > 
+<td>Add Overlay<br><i>esri_mapping_animationOverlayGallery</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_basemapGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>
@@ -241,9 +233,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_bookmarksNavigateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreate32.png"></span></td>
-<td>Bookmarks<br><i>esri_mapping_bookmarksNavigateGallery</i> 
-                    
-                    <i></i></td > 
+<td>Bookmarks<br><i>esri_mapping_bookmarksNavigateGallery</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_bookmarksUpdateGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
@@ -253,9 +243,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_importToKeyframeGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/AnimImport32.png"></span></td>
-<td>Import<br><i>esri_mapping_importToKeyframeGallery</i> 
-                    
-                    <i></i></td > 
+<td>Import<br><i>esri_mapping_importToKeyframeGallery</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_labelPlacementStyleGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement32.png"></span></td>
@@ -355,9 +343,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_tableRelatesGallery"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatedData32.png"></span></td>
-<td>Related Data<br><i>esri_mapping_tableRelatesGallery</i> 
-                    
-                    <i></i></td > 
+<td>Related Data<br><i>esri_mapping_tableRelatesGallery</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -383,9 +369,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_workflow_jobModifyAttachments"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td>
-<td>Attachments<br><i>esri_workflow_jobModifyAttachments</i> 
-                    
-                    <i></i></td > 
+<td>Attachments<br><i>esri_workflow_jobModifyAttachments</i></td > 
 </tr>
 <tr>
 <td><span title="esri_workflow_jobModifyHolds"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/GenericWarning32.png"></span></td>

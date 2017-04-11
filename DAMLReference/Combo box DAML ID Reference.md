@@ -51,9 +51,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Label Position<br><i>esri_layouts_labelPosition</i> 
-                    
-                    <i></i></td > 
+<td>Label Position<br><i>esri_layouts_labelPosition</i></td > 
 </tr>
 <tr>
 <td>Frequency<br><i>esri_layouts_marksFrequencyComboBox</i> 
@@ -121,9 +119,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Units<br><i>esri_layouts_unitsComboBox</i> 
-                    
-                    <i></i></td > 
+<td>Units<br><i>esri_layouts_unitsComboBox</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -169,14 +165,10 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Renderer:<br><i>esri_mapping_rasterLayerRenderer</i> 
-                    
-                    <i></i></td > 
+<td>Renderer:<br><i>esri_mapping_rasterLayerRenderer</i></td > 
 </tr>
 <tr>
-<td>Show: <br><i>esri_mapping_StyleClassCombobox</i> 
-                    
-                    <i></i></td > 
+<td>Show: <br><i>esri_mapping_StyleClassCombobox</i></td > 
 </tr>
 <tr>
 <td>Owner:<br><i>esri_versionview_versionOwnerComboBox</i> 

@@ -93,9 +93,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_geoprocessingAnalysisButton_readytouse"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysis32.png"></span></td>
-<td>Ready To Use Tools<br><i>esri_geoprocessingAnalysisButton_readytouse</i> 
-                    
-                    <i></i></td > 
+<td>Ready To Use Tools<br><i>esri_geoprocessingAnalysisButton_readytouse</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -142,51 +140,35 @@ Visual Studio: 2013, 2015
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td></td> 
-<td>Append Options<br><i>esri_mapping_animationAppendControl</i> 
-                    
-                    <i></i></td > 
+<td>Append Options<br><i>esri_mapping_animationAppendControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Keyframe Edit<br><i>esri_mapping_animationKeyframeControl</i> 
-                    
-                    <i></i></td > 
+<td>Keyframe Edit<br><i>esri_mapping_animationKeyframeControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Overlay Options<br><i>esri_mapping_animationOverlayControl</i> 
-                    
-                    <i></i></td > 
+<td>Overlay Options<br><i>esri_mapping_animationOverlayControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Animation Playback<br><i>esri_mapping_animationPlaybackControl</i> 
-                    
-                    <i></i></td > 
+<td>Animation Playback<br><i>esri_mapping_animationPlaybackControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Current Range<br><i>esri_mapping_currentRangeControl</i> 
-                    
-                    <i></i></td > 
+<td>Current Range<br><i>esri_mapping_currentRangeControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Current Time<br><i>esri_mapping_currentTimeControl</i> 
-                    
-                    <i></i></td > 
+<td>Current Time<br><i>esri_mapping_currentTimeControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Full Range<br><i>esri_mapping_fullRangeControl</i> 
-                    
-                    <i></i></td > 
+<td>Full Range<br><i>esri_mapping_fullRangeControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Full Time<br><i>esri_mapping_fullTimeControl</i> 
-                    
-                    <i></i></td > 
+<td>Full Time<br><i>esri_mapping_fullTimeControl</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -244,9 +226,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td><span title="esri_mapping_layerMasking"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerMasking32.png"></span></td>
-<td>Masking<br><i>esri_mapping_layerMasking</i> 
-                    
-                    <i></i></td > 
+<td>Masking<br><i>esri_mapping_layerMasking</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_layerOutBeyondComboBox"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMin16.png"></span></td>
@@ -262,15 +242,11 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Range Playback<br><i>esri_mapping_rangePlaybackSpeedControl</i> 
-                    
-                    <i></i></td > 
+<td>Range Playback<br><i>esri_mapping_rangePlaybackSpeedControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Range Step<br><i>esri_mapping_rangeStepControl</i> 
-                    
-                    <i></i></td > 
+<td>Range Step<br><i>esri_mapping_rangeStepControl</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -280,9 +256,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>DRA<br><i>esri_mapping_rasterStretchDRA</i> 
-                    
-                    <i></i></td > 
+<td>DRA<br><i>esri_mapping_rasterStretchDRA</i></td > 
 </tr>
 <tr>
 <td></td> 
@@ -292,27 +266,19 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Time Playback<br><i>esri_mapping_TimePlaybackSpeedControl</i> 
-                    
-                    <i></i></td > 
+<td>Time Playback<br><i>esri_mapping_TimePlaybackSpeedControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Time Snapping<br><i>esri_mapping_timeSnappingControl</i> 
-                    
-                    <i></i></td > 
+<td>Time Snapping<br><i>esri_mapping_timeSnappingControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Time Step<br><i>esri_mapping_TimeStepControl</i> 
-                    
-                    <i></i></td > 
+<td>Time Step<br><i>esri_mapping_TimeStepControl</i></td > 
 </tr>
 <tr>
 <td></td> 
-<td>Time Zone<br><i>esri_mapping_timeZoneControl</i> 
-                    
-                    <i></i></td > 
+<td>Time Zone<br><i>esri_mapping_timeZoneControl</i></td > 
 </tr>
 </table>
 

@@ -17,19 +17,13 @@ Visual Studio: 2013, 2015
 <br><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_core_editPasteSplitButton</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_core_editPasteSplitButton</i></td > 
 </tr>
 <tr>
-<td><i>esri_core_redoSplitButton</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_core_redoSplitButton</i></td > 
 </tr>
 <tr>
-<td><i>esri_core_undoSplitButton</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_core_undoSplitButton</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>

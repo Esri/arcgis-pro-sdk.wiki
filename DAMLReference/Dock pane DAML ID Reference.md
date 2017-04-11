@@ -22,27 +22,19 @@ Visual Studio: 2013, 2015
 <br><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Contents<br><i>esri_core_contentsDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Contents<br><i>esri_core_contentsDockPane</i></td > 
 </tr>
 <tr>
-<td>Project<br><i>esri_core_projectDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Project<br><i>esri_core_projectDockPane</i></td > 
 </tr>
 </table>
 <h4><a id="datareviewer">DataReviewer</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Update Results<br><i>esri_dataReviewer_ResultsPaneAttributeEditor</i> 
-                    
-                    <i></i></td > 
+<td>Update Results<br><i>esri_dataReviewer_ResultsPaneAttributeEditor</i></td > 
 </tr>
 <tr>
-<td>Reviewer Results<br><i>esri_dataReviewer_reviewerResultsDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Reviewer Results<br><i>esri_dataReviewer_reviewerResultsDockPane</i></td > 
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
@@ -86,14 +78,10 @@ Visual Studio: 2013, 2015
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Python<br><i>esri_geoprocessing_pythonWindow</i> 
-                    
-                    <i></i></td > 
+<td>Python<br><i>esri_geoprocessing_pythonWindow</i></td > 
 </tr>
 <tr>
-<td>Geoprocessing<br><i>esri_geoprocessing_toolBoxes</i> 
-                    
-                    <i></i></td > 
+<td>Geoprocessing<br><i>esri_geoprocessing_toolBoxes</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
@@ -160,14 +148,10 @@ Visual Studio: 2013, 2015
 <h4><a id="taskassistant">TaskAssistant</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Tasks<br><i>esri_taskassistant_TaskAssistantDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Tasks<br><i>esri_taskassistant_TaskAssistantDockPane</i></td > 
 </tr>
 <tr>
-<td>Task Designer<br><i>esri_taskassistant_TaskDesignerDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Task Designer<br><i>esri_taskassistant_TaskDesignerDockPane</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
@@ -188,9 +172,7 @@ Visual Studio: 2013, 2015
                     <br>Condition: <i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i></td > 
 </tr>
 <tr>
-<td>Workflow<br><i>esri_workflow_workerDockPane</i> 
-                    
-                    <i></i></td > 
+<td>Workflow<br><i>esri_workflow_workerDockPane</i></td > 
 </tr>
 </table>
 

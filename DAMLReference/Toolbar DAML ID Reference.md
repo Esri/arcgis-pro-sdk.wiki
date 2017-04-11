@@ -19,76 +19,52 @@ Visual Studio: 2013, 2015
 <br><h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_editing_CurrentZToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_editing_CurrentZToolbar</i></td > 
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_modelbuilder_labelTextFontToolBar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_modelbuilder_labelTextFontToolBar</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_layouts_textSymbolFontToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_layouts_textSymbolFontToolbar</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_mapping_kmlLabelTextSymbolFontToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_kmlLabelTextSymbolFontToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_labelClassExpressionToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_labelClassExpressionToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_labelClassNameToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_labelClassNameToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_labelTextSymbolFontToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_labelTextSymbolFontToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_layerEffectsToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_layerEffectsToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_layerExtrusionToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_layerExtrusionToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_rangeAliasLayerSourceToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_rangeAliasLayerSourceToolbar</i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_rangeNameToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_rangeNameToolbar</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_workflow_bufferPointsToolbar</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_workflow_bufferPointsToolbar</i></td > 
 </tr>
 </table>
 

@@ -17,9 +17,7 @@ Visual Studio: 2013, 2015
 <br><h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Division Value<br><i>esri_layouts_divisionsEditBox</i> 
-                    
-                    <i></i></td > 
+<td>Division Value<br><i>esri_layouts_divisionsEditBox</i></td > 
 </tr>
 <tr>
 <td>Label<br><i>esri_layouts_label</i> 
@@ -27,14 +25,10 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Calculated Angle<br><i>esri_layouts_northCalculatedAngleEditBox</i> 
-                    
-                    <i></i></td > 
+<td>Calculated Angle<br><i>esri_layouts_northCalculatedAngleEditBox</i></td > 
 </tr>
 <tr>
-<td>Calibration Angle<br><i>esri_layouts_northCalibrationAngleEditBox</i> 
-                    
-                    <i></i></td > 
+<td>Calibration Angle<br><i>esri_layouts_northCalibrationAngleEditBox</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>

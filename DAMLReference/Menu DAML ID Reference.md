@@ -103,9 +103,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Portal Tool<br><i>esri_geoprocessing_subToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>Portal Tool<br><i>esri_geoprocessing_subToolMenu</i></td > 
 </tr>
 <tr>
 <td>Excel Sheet<br><i>excelItemTableTypeMenu</i> 
@@ -501,9 +499,7 @@ Visual Studio: 2013, 2015
 <h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>-<br><i>esri_projectDefaultContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>-<br><i>esri_projectDefaultContextMenu</i></td > 
 </tr>
 </table>
 <h4><a id="datareviewer">DataReviewer</a></h4>
@@ -572,452 +568,274 @@ Visual Studio: 2013, 2015
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Properties<br><i>esri_editing_ActiveTemplate_AttributesContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_ActiveTemplate_AttributesContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_ActiveTemplate_GroupTemplateContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_ActiveTemplate_GroupTemplateContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_ActiveTemplate_MpModelsContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_ActiveTemplate_MpModelsContextMenu</i></td > 
 </tr>
 <tr>
-<td>Feature<br><i>esri_editing_Attributes_FeatureContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Feature<br><i>esri_editing_Attributes_FeatureContextMenu</i></td > 
 </tr>
 <tr>
-<td>Layer<br><i>esri_editing_Attributes_LayerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Layer<br><i>esri_editing_Attributes_LayerContextMenu</i></td > 
 </tr>
 <tr>
-<td>Feature<br><i>esri_editing_Attributes_NonFeatureRowContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Feature<br><i>esri_editing_Attributes_NonFeatureRowContextMenu</i></td > 
 </tr>
 <tr>
-<td>Feature<br><i>esri_editing_Attributes_RelatedFeatureContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Feature<br><i>esri_editing_Attributes_RelatedFeatureContextMenu</i></td > 
 </tr>
 <tr>
-<td>Feature<br><i>esri_editing_Attributes_RelatedNonFeatureRowContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Feature<br><i>esri_editing_Attributes_RelatedNonFeatureRowContextMenu</i></td > 
 </tr>
 <tr>
-<td>Relationship<br><i>esri_editing_Attributes_RelationshipLayerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Relationship<br><i>esri_editing_Attributes_RelationshipLayerContextMenu</i></td > 
 </tr>
 <tr>
-<td>Relationship<br><i>esri_editing_Attributes_RelationshipNotInMapContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Relationship<br><i>esri_editing_Attributes_RelationshipNotInMapContextMenu</i></td > 
 </tr>
 <tr>
-<td>Relationship<br><i>esri_editing_Attributes_RelationshipStandaloneTableContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Relationship<br><i>esri_editing_Attributes_RelationshipStandaloneTableContextMenu</i></td > 
 </tr>
 <tr>
-<td>Selection<br><i>esri_editing_Attributes_SimpleSelectionContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Selection<br><i>esri_editing_Attributes_SimpleSelectionContextMenu</i></td > 
 </tr>
 <tr>
-<td>Standalone Table<br><i>esri_editing_Attributes_TableContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Standalone Table<br><i>esri_editing_Attributes_TableContextMenu</i></td > 
 </tr>
 <tr>
-<td>Topology Options<br><i>esri_editing_burgerMenu_topologySource_errorInspector</i> 
-                    
-                    <i></i></td > 
+<td>Topology Options<br><i>esri_editing_burgerMenu_topologySource_errorInspector</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_CFW_FeatureTemplateContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_CFW_FeatureTemplateContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_CFW_GroupTemplateContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_CFW_GroupTemplateContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_CFW_MpModelSelectorContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_CFW_MpModelSelectorContextMenu</i></td > 
 </tr>
 <tr>
-<td>Change Segment<br><i>esri_editing_ChangeSegmentMenu</i> 
-                    
-                    <i></i></td > 
+<td>Change Segment<br><i>esri_editing_ChangeSegmentMenu</i></td > 
 </tr>
 <tr>
-<td>Circle Sketch Context Menu<br><i>esri_editing_CircleToolContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Circle Sketch Context Menu<br><i>esri_editing_CircleToolContextMenu</i></td > 
 </tr>
 <tr>
-<td>Data<br><i>esri_editing_data</i> 
-                    
-                    <i></i></td > 
+<td>Data<br><i>esri_editing_data</i></td > 
 </tr>
 <tr>
-<td>Edit Commands<br><i>esri_editing_EFW_CommandsMenu</i> 
-                    
-                    <i></i></td > 
+<td>Edit Commands<br><i>esri_editing_EFW_CommandsMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu_topologySource</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_errorInspectorRowContextMenu_topologySource</i></td > 
 </tr>
 <tr>
-<td>Editing Options<br><i>esri_editing_FavoriteCommandsBurgerMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing Options<br><i>esri_editing_FavoriteCommandsBurgerMenu</i></td > 
 </tr>
 <tr>
-<td>Grid<br><i>esri_editing_GridContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Grid<br><i>esri_editing_GridContextMenu</i></td > 
 </tr>
 <tr>
-<td>Sketch Context Menu<br><i>esri_editing_menu_PushPullTool</i> 
-                    
-                    <i></i></td > 
+<td>Sketch Context Menu<br><i>esri_editing_menu_PushPullTool</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_MFT_FeatureTemplateContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_MFT_FeatureTemplateContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_MFT_GroupTemplateContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_MFT_GroupTemplateContextMenu</i></td > 
 </tr>
 <tr>
-<td>Group Layer<br><i>esri_editing_MFT_LayerContainerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Group Layer<br><i>esri_editing_MFT_LayerContainerContextMenu</i></td > 
 </tr>
 <tr>
-<td>Layer<br><i>esri_editing_MFT_LayerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Layer<br><i>esri_editing_MFT_LayerContextMenu</i></td > 
 </tr>
 <tr>
-<td>Map<br><i>esri_editing_MFT_MapContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Map<br><i>esri_editing_MFT_MapContextMenu</i></td > 
 </tr>
 <tr>
-<td>Table<br><i>esri_editing_MFT_StandaloneTableContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Table<br><i>esri_editing_MFT_StandaloneTableContextMenu</i></td > 
 </tr>
 <tr>
-<td>Multipatch Sketch Context Menu<br><i>esri_editing_MultipatchSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Multipatch Sketch Context Menu<br><i>esri_editing_MultipatchSketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Multipoint Sketch Context Menu<br><i>esri_editing_MultipointSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Multipoint Sketch Context Menu<br><i>esri_editing_MultipointSketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Part<br><i>esri_editing_PartMenu</i> 
-                    
-                    <i></i></td > 
+<td>Part<br><i>esri_editing_PartMenu</i></td > 
 </tr>
 <tr>
-<td>Point Sketch Context Menu<br><i>esri_editing_PointSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Point Sketch Context Menu<br><i>esri_editing_PointSketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Rectangle/Ellipse Sketch Context Menu<br><i>esri_editing_Rectangle_EllipseToolContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Rectangle/Ellipse Sketch Context Menu<br><i>esri_editing_Rectangle_EllipseToolContextMenu</i></td > 
 </tr>
 <tr>
-<td>RematchAddress<br><i>esri_editing_rematchAddressContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>RematchAddress<br><i>esri_editing_rematchAddressContextMenu</i></td > 
 </tr>
 <tr>
-<td>Predefined Queries<br><i>esri_editing_rematchQueriesMenu</i> 
-                    
-                    <i></i></td > 
+<td>Predefined Queries<br><i>esri_editing_rematchQueriesMenu</i></td > 
 </tr>
 <tr>
-<td>Segment Sketch Context Menu<br><i>esri_editing_SegmentSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Segment Sketch Context Menu<br><i>esri_editing_SegmentSketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Line/Polygon Sketch Context Menu<br><i>esri_editing_SketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Line/Polygon Sketch Context Menu<br><i>esri_editing_SketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing Options<br><i>esri_editing_SystemCommandsBurgerMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing Options<br><i>esri_editing_SystemCommandsBurgerMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_tableColumnContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_tableColumnContextMenu</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_editing_tableRowContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_editing_tableRowContextMenu</i></td > 
 </tr>
 <tr>
-<td>Select/Deselect<br><i>esri_editing_tableSelectionMenu</i> 
-                    
-                    <i></i></td > 
+<td>Select/Deselect<br><i>esri_editing_tableSelectionMenu</i></td > 
 </tr>
 <tr>
-<td>Sort<br><i>esri_editing_tableSortMenu</i> 
-                    
-                    <i></i></td > 
+<td>Sort<br><i>esri_editing_tableSortMenu</i></td > 
 </tr>
 <tr>
-<td>Template Tool Context Menu<br><i>esri_editing_TemplateToolContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Template Tool Context Menu<br><i>esri_editing_TemplateToolContextMenu</i></td > 
 </tr>
 <tr>
-<td>Fix Tool<br><i>esri_editing_topology_FixToolContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Fix Tool<br><i>esri_editing_topology_FixToolContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Boundary Must be Covered By<br><i>esri_editing_topology_RuleAreaAreaBoundaryCoveredByLineContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Boundary Must be Covered By<br><i>esri_editing_topology_RuleAreaAreaBoundaryCoveredByLineContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Cover Each Other<br><i>esri_editing_topology_RuleAreaAreaCoverEachOtherContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Cover Each Other<br><i>esri_editing_topology_RuleAreaAreaCoverEachOtherContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Area Boundary Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleAreaBoundaryCoveredByAreaBoundaryContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Area Boundary Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleAreaBoundaryCoveredByAreaBoundaryContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Contains One Point<br><i>esri_editing_topology_RuleAreaContainOnePointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Contains One Point<br><i>esri_editing_topology_RuleAreaContainOnePointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Contains Point<br><i>esri_editing_topology_RuleAreaContainPointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Contains Point<br><i>esri_editing_topology_RuleAreaContainPointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleAreaCoveredByAreaClassContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleAreaCoveredByAreaClassContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Covered By<br><i>esri_editing_topology_RuleAreaCoveredByAreaContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Covered By<br><i>esri_editing_topology_RuleAreaCoveredByAreaContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Have Gaps<br><i>esri_editing_topology_RuleAreaNoGapsContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Have Gaps<br><i>esri_editing_topology_RuleAreaNoGapsContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleAreaNoOverlapAreaContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleAreaNoOverlapAreaContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleAreaNoOverlapContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleAreaNoOverlapContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Larger Than Cluster Tolerance<br><i>esri_editing_topology_RuleFeatureLargerThanClusterToleranceContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Larger Than Cluster Tolerance<br><i>esri_editing_topology_RuleFeatureLargerThanClusterToleranceContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleLineCoveredByAreaBoundaryOfContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RuleLineCoveredByAreaBoundaryOfContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleLineCoveredByLineClassContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Covered By Feature Class Of<br><i>esri_editing_topology_RuleLineCoveredByLineClassContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Endpoint Must Be Covered By<br><i>esri_editing_topology_RuleLineEndpointCoveredByPointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Endpoint Must Be Covered By<br><i>esri_editing_topology_RuleLineEndpointCoveredByPointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Inside<br><i>esri_editing_topology_RuleLineInsideAreaContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Inside<br><i>esri_editing_topology_RuleLineInsideAreaContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Have Dangles<br><i>esri_editing_topology_RuleLineNoDanglesContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Have Dangles<br><i>esri_editing_topology_RuleLineNoDanglesContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Intersect<br><i>esri_editing_topology_RuleLineNoIntersectionContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Intersect<br><i>esri_editing_topology_RuleLineNoIntersectionContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Intersect With<br><i>esri_editing_topology_RuleLineNoIntersectLineContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Intersect With<br><i>esri_editing_topology_RuleLineNoIntersectLineContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior With<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchLineContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior With<br><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchLineContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Single Part<br><i>esri_editing_topology_RuleLineNoMultipartContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Single Part<br><i>esri_editing_topology_RuleLineNoMultipartContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleLineNoOverlapContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Overlap<br><i>esri_editing_topology_RuleLineNoOverlapContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleLineNoOverlapLineContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Overlap With<br><i>esri_editing_topology_RuleLineNoOverlapLineContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Have Pseudo Nodes<br><i>esri_editing_topology_RuleLineNoPseudosContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Have Pseudo Nodes<br><i>esri_editing_topology_RuleLineNoPseudosContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Self-Intersect (Point)<br><i>esri_editing_topology_RuleLineNoSelfIntersect_PointErrorContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Self-Intersect (Point)<br><i>esri_editing_topology_RuleLineNoSelfIntersect_PointErrorContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Self-Intersect<br><i>esri_editing_topology_RuleLineNoSelfIntersectContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Self-Intersect<br><i>esri_editing_topology_RuleLineNoSelfIntersectContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Not Self-Overlap<br><i>esri_editing_topology_RuleLineNoSelfOverlapContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Not Self-Overlap<br><i>esri_editing_topology_RuleLineNoSelfOverlapContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Point Must Coincide With<br><i>esri_editing_topology_RulePointCoincidePointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Point Must Coincide With<br><i>esri_editing_topology_RulePointCoincidePointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RulePointCoveredByAreaBoundaryContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Covered By Boundary Of<br><i>esri_editing_topology_RulePointCoveredByAreaBoundaryContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Point Must Be Covered By Endpoint Of<br><i>esri_editing_topology_RulePointCoveredByEndPointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Point Must Be Covered By Endpoint Of<br><i>esri_editing_topology_RulePointCoveredByEndPointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Point Must Be Covered By Line<br><i>esri_editing_topology_RulePointCoveredByLineContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Point Must Be Covered By Line<br><i>esri_editing_topology_RulePointCoveredByLineContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Point Must Be Disjoint<br><i>esri_editing_topology_RulePointDisjointContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Point Must Be Disjoint<br><i>esri_editing_topology_RulePointDisjointContextMenu</i></td > 
 </tr>
 <tr>
-<td>Editing GDB Topology Error Must Be Properly Inside<br><i>esri_editing_topology_RulePointProperlyInsideAreaContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Editing GDB Topology Error Must Be Properly Inside<br><i>esri_editing_topology_RulePointProperlyInsideAreaContextMenu</i></td > 
 </tr>
 <tr>
-<td>Line/Polygon Tracing Sketch Context Menu<br><i>esri_editing_TracingSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Line/Polygon Tracing Sketch Context Menu<br><i>esri_editing_TracingSketchContextMenu</i></td > 
 </tr>
 <tr>
-<td>Traverse<br><i>esri_editing_traverseMenu</i> 
-                    
-                    <i></i></td > 
+<td>Traverse<br><i>esri_editing_traverseMenu</i></td > 
 </tr>
 <tr>
-<td>Vertex Sketch Context Menu<br><i>esri_editing_VertexSketchContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Vertex Sketch Context Menu<br><i>esri_editing_VertexSketchContextMenu</i></td > 
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Gallery Items<br><i>esri_geoprocessing_CadGalleryItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>Gallery Items<br><i>esri_geoprocessing_CadGalleryItemMenu</i></td > 
 </tr>
 <tr>
-<td>Tool Item<br><i>esri_geoprocessing_CustomToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>Tool Item<br><i>esri_geoprocessing_CustomToolMenu</i></td > 
 </tr>
 <tr>
-<td>Favorites Tool Item<br><i>esri_geoprocessing_FavoritesItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>Favorites Tool Item<br><i>esri_geoprocessing_FavoritesItemMenu</i></td > 
 </tr>
 <tr>
-<td>Gallery Item<br><i>esri_geoprocessing_GalleryItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>Gallery Item<br><i>esri_geoprocessing_GalleryItemMenu</i></td > 
 </tr>
 <tr>
-<td>History<br><i>esri_geoprocessing_historyContainerMenu</i> 
-                    
-                    <i></i></td > 
+<td>History<br><i>esri_geoprocessing_historyContainerMenu</i></td > 
 </tr>
 <tr>
 <td>History<br><i>esri_geoprocessing_historyItemMenu</i> 
@@ -1030,69 +848,43 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Joins and Relates<br><i>esri_geoprocessing_JoinsRelatesMenu</i> 
-                    
-                    <i></i></td > 
+<td>Joins and Relates<br><i>esri_geoprocessing_JoinsRelatesMenu</i></td > 
 </tr>
 <tr>
-<td>Progress Menu<br><i>esri_geoprocessing_mainProgressMenu</i> 
-                    
-                    <i></i></td > 
+<td>Progress Menu<br><i>esri_geoprocessing_mainProgressMenu</i></td > 
 </tr>
 <tr>
-<td>Package<br><i>esri_geoprocessing_packageMenu</i> 
-                    
-                    <i></i></td > 
+<td>Package<br><i>esri_geoprocessing_packageMenu</i></td > 
 </tr>
 <tr>
-<td>GP Toolbox Project Item<br><i>esri_geoprocessing_PythonToolboxMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Toolbox Project Item<br><i>esri_geoprocessing_PythonToolboxMenu</i></td > 
 </tr>
 <tr>
-<td>GP Python Toolbox Project Item<br><i>esri_geoprocessing_PythonToolboxProjectMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Python Toolbox Project Item<br><i>esri_geoprocessing_PythonToolboxProjectMenu</i></td > 
 </tr>
 <tr>
-<td>Python Toolbox Tool<br><i>esri_geoprocessing_PythonToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>Python Toolbox Tool<br><i>esri_geoprocessing_PythonToolMenu</i></td > 
 </tr>
 <tr>
-<td>Recent Tool Item<br><i>esri_geoprocessing_RecentItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>Recent Tool Item<br><i>esri_geoprocessing_RecentItemMenu</i></td > 
 </tr>
 <tr>
-<td>Search Tool Item<br><i>esri_geoprocessing_SearchItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>Search Tool Item<br><i>esri_geoprocessing_SearchItemMenu</i></td > 
 </tr>
 <tr>
-<td>GP Server Toolbox Project Item<br><i>esri_geoprocessing_ServerToolboxMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Server Toolbox Project Item<br><i>esri_geoprocessing_ServerToolboxMenu</i></td > 
 </tr>
 <tr>
-<td>SystemTools Item<br><i>esri_geoprocessing_SystemScriptToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>SystemTools Item<br><i>esri_geoprocessing_SystemScriptToolMenu</i></td > 
 </tr>
 <tr>
-<td>SystemTools Item<br><i>esri_geoprocessing_SystemToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>SystemTools Item<br><i>esri_geoprocessing_SystemToolMenu</i></td > 
 </tr>
 <tr>
-<td>Joins<br><i>esri_geoprocessing_tableJoinsMenu</i> 
-                    
-                    <i></i></td > 
+<td>Joins<br><i>esri_geoprocessing_tableJoinsMenu</i></td > 
 </tr>
 <tr>
-<td>Relates<br><i>esri_geoprocessing_tableRelatesMenu</i> 
-                    
-                    <i></i></td > 
+<td>Relates<br><i>esri_geoprocessing_tableRelatesMenu</i></td > 
 </tr>
 <tr>
 <td>New<br><i>esri_geoprocessing_Toolbox_AddMenu</i> 
@@ -1105,49 +897,31 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>GP Toolbox Project Item<br><i>esri_geoprocessing_ToolboxMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Toolbox Project Item<br><i>esri_geoprocessing_ToolboxMenu</i></td > 
 </tr>
 <tr>
-<td>GP Toolbox Project Item<br><i>esri_geoprocessing_ToolboxProjectItemMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Toolbox Project Item<br><i>esri_geoprocessing_ToolboxProjectItemMenu</i></td > 
 </tr>
 <tr>
-<td>GP Dialog Title Menu<br><i>esri_geoprocessing_ToolDialogTitleMenu</i> 
-                    
-                    <i></i></td > 
+<td>GP Dialog Title Menu<br><i>esri_geoprocessing_ToolDialogTitleMenu</i></td > 
 </tr>
 <tr>
-<td>Tool Item<br><i>esri_geoprocessing_ToolMenu</i> 
-                    
-                    <i></i></td > 
+<td>Tool Item<br><i>esri_geoprocessing_ToolMenu</i></td > 
 </tr>
 <tr>
-<td>Tool Model Item<br><i>esri_geoprocessing_ToolModelMenu</i> 
-                    
-                    <i></i></td > 
+<td>Tool Model Item<br><i>esri_geoprocessing_ToolModelMenu</i></td > 
 </tr>
 <tr>
-<td>Toolset menu<br><i>esri_geoprocessing_ToolsetMenu</i> 
-                    
-                    <i></i></td > 
+<td>Toolset menu<br><i>esri_geoprocessing_ToolsetMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_addToDisplayVariableMenu</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_addToDisplayVariableMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_addToDisplayVariableMenuSelectedItem</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_addToDisplayVariableMenuSelectedItem</i></td > 
 </tr>
 <tr>
-<td>Connect<br><i>esri_modelbuilder_connectMenu</i> 
-                    
-                    <i></i></td > 
+<td>Connect<br><i>esri_modelbuilder_connectMenu</i></td > 
 </tr>
 <tr>
 <td>Tool<br><i>esri_modelbuilder_editToolMenu</i> 
@@ -1160,64 +934,40 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Group<br><i>esri_modelbuilder_groupContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Group<br><i>esri_modelbuilder_groupContextMenu</i></td > 
 </tr>
 <tr>
-<td>Group<br><i>esri_modelbuilder_groupContextMenuFolded</i> 
-                    
-                    <i></i></td > 
+<td>Group<br><i>esri_modelbuilder_groupContextMenuFolded</i></td > 
 </tr>
 <tr>
-<td>Connection<br><i>esri_modelbuilder_inputConnectionMenu</i> 
-                    
-                    <i></i></td > 
+<td>Connection<br><i>esri_modelbuilder_inputConnectionMenu</i></td > 
 </tr>
 <tr>
-<td>Model<br><i>esri_modelbuilder_modelMenu</i> 
-                    
-                    <i></i></td > 
+<td>Model<br><i>esri_modelbuilder_modelMenu</i></td > 
 </tr>
 <tr>
-<td>Model<br><i>esri_modelbuilder_modelMenu2</i> 
-                    
-                    <i></i></td > 
+<td>Model<br><i>esri_modelbuilder_modelMenu2</i></td > 
 </tr>
 <tr>
-<td>Connection<br><i>esri_modelbuilder_outputConnectionMenu</i> 
-                    
-                    <i></i></td > 
+<td>Connection<br><i>esri_modelbuilder_outputConnectionMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_parameterAddToDisplayVariableMenu</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_parameterAddToDisplayVariableMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_parameterAddToDisplayVariableMenuSelectedItem</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_parameterAddToDisplayVariableMenuSelectedItem</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_parameterVariableMenu</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_parameterVariableMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_parameterVariableMenuSelectedItem</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_parameterVariableMenuSelectedItem</i></td > 
 </tr>
 <tr>
-<td>Filter<br><i>esri_modelbuilder_searchFilterContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Filter<br><i>esri_modelbuilder_searchFilterContextMenu</i></td > 
 </tr>
 <tr>
-<td>Create Variable<br><i>esri_modelbuilder_toolCreateVariableMenu</i> 
-                    
-                    <i></i></td > 
+<td>Create Variable<br><i>esri_modelbuilder_toolCreateVariableMenu</i></td > 
 </tr>
 <tr>
 <td>Tool<br><i>esri_modelbuilder_toolMenu</i> 
@@ -1230,14 +980,10 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_variableMenu</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_variableMenu</i></td > 
 </tr>
 <tr>
-<td>Variable<br><i>esri_modelbuilder_variableMenuSelectedItem</i> 
-                    
-                    <i></i></td > 
+<td>Variable<br><i>esri_modelbuilder_variableMenuSelectedItem</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
@@ -1273,9 +1019,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><i>esri_layouts_groupElementContextMenu</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_layouts_groupElementContextMenu</i></td > 
 </tr>
 <tr>
 <td>Guide<br><i>esri_layouts_guideContextMenu</i> 
@@ -1366,9 +1110,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Band Combinations<br><i>esri_mapping_bandCombinationMenu</i> 
-                    
-                    <i></i></td > 
+<td>Band Combinations<br><i>esri_mapping_bandCombinationMenu</i></td > 
 </tr>
 <tr>
 <td>View<br><i>esri_mapping_basemapContextMenu</i> 
@@ -1411,9 +1153,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_kmlFeatureContextMenu</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_kmlFeatureContextMenu</i></td > 
 </tr>
 <tr>
 <td><i>esri_mapping_kmlLayerContextMenu</i> 
@@ -1421,9 +1161,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td><i>esri_mapping_kmlNonGeographicFeatureContextMenu</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_mapping_kmlNonGeographicFeatureContextMenu</i></td > 
 </tr>
 <tr>
 <td><i>esri_mapping_labelClassMenu</i> 
@@ -1431,9 +1169,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>More<br><i>esri_mapping_labelingOptionsMenu</i> 
-                    
-                    <i></i></td > 
+<td>More<br><i>esri_mapping_labelingOptionsMenu</i></td > 
 </tr>
 <tr>
 <td>Labeling<br><i>esri_mapping_labelingOptionsSubMenu</i> 
@@ -1446,9 +1182,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Locate Candidate<br><i>esri_mapping_layercandidate_menu</i> 
-                    
-                    <i></i></td > 
+<td>Locate Candidate<br><i>esri_mapping_layercandidate_menu</i></td > 
 </tr>
 <tr>
 <td><i>esri_mapping_layerContextMenu</i> 
@@ -1461,9 +1195,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Locate Candidate<br><i>esri_mapping_locatecandidate_menu</i> 
-                    
-                    <i></i></td > 
+<td>Locate Candidate<br><i>esri_mapping_locatecandidate_menu</i></td > 
 </tr>
 <tr>
 <td>View<br><i>esri_mapping_map2DContextMenu</i> 
@@ -1639,19 +1371,13 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Task Options<br><i>esri_taskassistant_BurgerMenu</i> 
-                    
-                    <i></i></td > 
+<td>Task Options<br><i>esri_taskassistant_BurgerMenu</i></td > 
 </tr>
 <tr>
-<td>Options<br><i>esri_taskassistant_ContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Options<br><i>esri_taskassistant_ContextMenu</i></td > 
 </tr>
 <tr>
-<td>Task Designer Options<br><i>esri_taskassistant_DesignerBurgerMenu</i> 
-                    
-                    <i></i></td > 
+<td>Task Designer Options<br><i>esri_taskassistant_DesignerBurgerMenu</i></td > 
 </tr>
 <tr>
 <td>Contents<br><i>esri_taskassistant_DesignerContentsContextMenu</i> 
@@ -1659,9 +1385,7 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Designer Options<br><i>esri_taskassistant_DesignerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Designer Options<br><i>esri_taskassistant_DesignerContextMenu</i></td > 
 </tr>
 <tr>
 <td>Make this layer the only<br><i>esri_tasks_LayerContentsContextMenu</i> 
@@ -1674,14 +1398,10 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Export To File<br><i>esri_tasks_ShareProjectItemContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Export To File<br><i>esri_tasks_ShareProjectItemContextMenu</i></td > 
 </tr>
 <tr>
-<td>Tasks Container<br><i>TaskAssistantFileContainerContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Tasks Container<br><i>TaskAssistantFileContainerContextMenu</i></td > 
 </tr>
 <tr>
 <td>Task File<br><i>TaskAssistantFileItemContextMenu</i> 
@@ -1689,47 +1409,31 @@ Visual Studio: 2013, 2015
                     <i></i></td > 
 </tr>
 <tr>
-<td>Task Item<br><i>TaskAssistantProjectItemContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Task Item<br><i>TaskAssistantProjectItemContextMenu</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>CreateJob<br><i>esri_workflow_createJobContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>CreateJob<br><i>esri_workflow_createJobContextMenu</i></td > 
 </tr>
 <tr>
-<td>CreateJobFavorite<br><i>esri_workflow_createJobFavContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>CreateJobFavorite<br><i>esri_workflow_createJobFavContextMenu</i></td > 
 </tr>
 <tr>
-<td>Export<br><i>esri_workflow_exportMenu</i> 
-                    
-                    <i></i></td > 
+<td>Export<br><i>esri_workflow_exportMenu</i></td > 
 </tr>
 <tr>
-<td>Job<br><i>esri_workflow_jobContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>Job<br><i>esri_workflow_jobContextMenu</i></td > 
 </tr>
 <tr>
-<td>WorkflowConnection<br><i>esri_workflow_workflowConnectionContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>WorkflowConnection<br><i>esri_workflow_workflowConnectionContextMenu</i></td > 
 </tr>
 <tr>
-<td>WorkflowStepAction<br><i>esri_workflow_workflowDiagramContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>WorkflowStepAction<br><i>esri_workflow_workflowDiagramContextMenu</i></td > 
 </tr>
 <tr>
-<td>WorkflowConnections<br><i>esri_workflow_workflowFolderContextMenu</i> 
-                    
-                    <i></i></td > 
+<td>WorkflowConnections<br><i>esri_workflow_workflowFolderContextMenu</i></td > 
 </tr>
 </table>
 

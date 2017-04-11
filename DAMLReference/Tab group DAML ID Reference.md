@@ -18,118 +18,76 @@ Visual Studio: 2013, 2015
 <br><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_core_previewTabGroup</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_core_previewTabGroup</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>ACTIVATED MAP FRAME<br><i>esri_layouts_activatedMapTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>ACTIVATED MAP FRAME<br><i>esri_layouts_activatedMapTabGroup</i></td > 
 </tr>
 <tr>
-<td>LAYOUT<br><i>esri_layouts_layoutTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>LAYOUT<br><i>esri_layouts_layoutTabGroup</i></td > 
 </tr>
 <tr>
-<td>SELECTION<br><i>esri_layouts_selectionTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>SELECTION<br><i>esri_layouts_selectionTabGroup</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>ANNOTATION LAYER<br><i>esri_mapping_annotationLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>ANNOTATION LAYER<br><i>esri_mapping_annotationLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>CAD LAYER<br><i>esri_mapping_cadLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>CAD LAYER<br><i>esri_mapping_cadLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>DATA SOURCE<br><i>esri_mapping_DataSourceTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>DATA SOURCE<br><i>esri_mapping_DataSourceTabGroup</i></td > 
 </tr>
 <tr>
-<td>DIMENSION LAYER<br><i>esri_mapping_dimensionLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>DIMENSION LAYER<br><i>esri_mapping_dimensionLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>FEATURE LAYER<br><i>esri_mapping_featureLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>FEATURE LAYER<br><i>esri_mapping_featureLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>IMAGE SERVICE LAYER<br><i>esri_mapping_imageServiceLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>IMAGE SERVICE LAYER<br><i>esri_mapping_imageServiceLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>KML LAYER<br><i>esri_mapping_kmlLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>KML LAYER<br><i>esri_mapping_kmlLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>LEGEND CLASS<br><i>esri_mapping_legendClassTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>LEGEND CLASS<br><i>esri_mapping_legendClassTabGroup</i></td > 
 </tr>
 <tr>
-<td>MAP<br><i>esri_mapping_mapTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>MAP<br><i>esri_mapping_mapTabGroup</i></td > 
 </tr>
 <tr>
-<td>LAYER<br><i>esri_mapping_mixedLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>LAYER<br><i>esri_mapping_mixedLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>MOSAIC LAYER<br><i>esri_mapping_mosaicLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>MOSAIC LAYER<br><i>esri_mapping_mosaicLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>RASTER LAYER<br><i>esri_mapping_rasterLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>RASTER LAYER<br><i>esri_mapping_rasterLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>STANDALONE TABLE<br><i>esri_mapping_tableLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>STANDALONE TABLE<br><i>esri_mapping_tableLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>TABLE<br><i>esri_mapping_TableViewTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>TABLE<br><i>esri_mapping_TableViewTabGroup</i></td > 
 </tr>
 <tr>
-<td>VECTOR TILE LAYER<br><i>esri_mapping_vectorTileLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>VECTOR TILE LAYER<br><i>esri_mapping_vectorTileLayerTabGroup</i></td > 
 </tr>
 <tr>
-<td>LAYER<br><i>esri_mapping_wmsSubLayerTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>LAYER<br><i>esri_mapping_wmsSubLayerTabGroup</i></td > 
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>WORKFLOW<br><i>esri_workflow_workflowTabGroup</i> 
-                    
-                    <i></i></td > 
+<td>WORKFLOW<br><i>esri_workflow_workflowTabGroup</i></td > 
 </tr>
 </table>
 

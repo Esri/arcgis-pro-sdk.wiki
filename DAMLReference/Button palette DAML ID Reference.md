@@ -25,24 +25,16 @@ Visual Studio: 2013, 2015
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_geoprocessing_selectByPalette</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_geoprocessing_selectByPalette</i></td > 
 </tr>
 <tr>
-<td>Logical<br><i>esri_modelbuilder_conditionalPalette</i> 
-                    
-                    <i></i></td > 
+<td>Logical<br><i>esri_modelbuilder_conditionalPalette</i></td > 
 </tr>
 <tr>
-<td>Iterators<br><i>esri_modelbuilder_iteratorPalette</i> 
-                    
-                    <i></i></td > 
+<td>Iterators<br><i>esri_modelbuilder_iteratorPalette</i></td > 
 </tr>
 <tr>
-<td>Utilities<br><i>esri_modelbuilder_utilitiesPalette</i> 
-                    
-                    <i></i></td > 
+<td>Utilities<br><i>esri_modelbuilder_utilitiesPalette</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>

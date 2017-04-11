@@ -16,14 +16,10 @@ Visual Studio: 2013, 2015
 <br><h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Divisions<br><i>esri_layouts_numDivisionsSpinner</i> 
-                    
-                    <i></i></td > 
+<td>Divisions<br><i>esri_layouts_numDivisionsSpinner</i></td > 
 </tr>
 <tr>
-<td>Subdivisions<br><i>esri_layouts_numSubDivisionsSpinner</i> 
-                    
-                    <i></i></td > 
+<td>Subdivisions<br><i>esri_layouts_numSubDivisionsSpinner</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -37,9 +33,7 @@ Visual Studio: 2013, 2015
 </tr>
 <tr>
 <td></td> 
-<td>Angle:<br><i>esri_mapping_rasterRotateAngleSpinner</i> 
-                    
-                    <i></i></td > 
+<td>Angle:<br><i>esri_mapping_rasterRotateAngleSpinner</i></td > 
 </tr>
 <tr>
 <td><span title="esri_mapping_spinner_layerTransparency"><img src="http://ArcGIS.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>

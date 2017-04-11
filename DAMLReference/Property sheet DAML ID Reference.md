@@ -21,247 +21,157 @@ Visual Studio: 2013, 2015
 <br><h4><a id="catalog">Catalog</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Database Properties<br><i>esri_catalog_databasePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Database Properties<br><i>esri_catalog_databasePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_featureClassPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_featureClassPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_featureDatasetPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_featureDatasetPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_networkDatasetPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_networkDatasetPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_networkDiagramPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_networkDiagramPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_relationshipClassPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_relationshipClassPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_tablePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_tablePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Properties<br><i>esri_catalog_topologyPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Properties<br><i>esri_catalog_topologyPropertySheet</i></td > 
 </tr>
 </table>
 <h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Options<br><i>esri_core_optionsPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Options<br><i>esri_core_optionsPropertySheet</i></td > 
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Editing Settings<br><i>esri_editing_settingsPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Editing Settings<br><i>esri_editing_settingsPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Feature Template Properties<br><i>esri_editing_templatePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Feature Template Properties<br><i>esri_editing_templatePropertySheet</i></td > 
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_geoprocessing_dataInterop_ToolPropertyEditor</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_geoprocessing_dataInterop_ToolPropertyEditor</i></td > 
 </tr>
 <tr>
-<td>Toolbox Properties<br><i>esri_geoprocessing_toolboxProperties</i> 
-                    
-                    <i></i></td > 
+<td>Toolbox Properties<br><i>esri_geoprocessing_toolboxProperties</i></td > 
 </tr>
 <tr>
-<td><i>esri_geoprocessing_ToolEditor</i> 
-                    
-                    <i></i></td > 
+<td><i>esri_geoprocessing_ToolEditor</i></td > 
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Map Frame Properties<br><i>esri_layouts_MapFrameMultiPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Map Frame Properties<br><i>esri_layouts_MapFrameMultiPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Map Frame Properties<br><i>esri_layouts_mapFramePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Map Frame Properties<br><i>esri_layouts_mapFramePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layout Properties<br><i>esri_layouts_propertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layout Properties<br><i>esri_layouts_propertySheet</i></td > 
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Layer Properties<br><i>esri_mapping_dynamicServiceLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_dynamicServiceLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Feature Layer Properties<br><i>esri_mapping_featureLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Feature Layer Properties<br><i>esri_mapping_featureLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Feature Layer Properties<br><i>esri_mapping_featureMosaicSubLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Feature Layer Properties<br><i>esri_mapping_featureMosaicSubLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Group Layer Properties<br><i>esri_mapping_groupLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Group Layer Properties<br><i>esri_mapping_groupLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Scale Properties<br><i>esri_mapping_heightSettingsPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Scale Properties<br><i>esri_mapping_heightSettingsPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Image Service Layer Properties<br><i>esri_mapping_imageMosaicSubLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Image Service Layer Properties<br><i>esri_mapping_imageMosaicSubLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Image Service Layer Properties<br><i>esri_mapping_imageServiceLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Image Service Layer Properties<br><i>esri_mapping_imageServiceLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_kmlLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_kmlLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_layerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_layerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Locator Properties<br><i>esri_mapping_locatorCompositePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Locator Properties<br><i>esri_mapping_locatorCompositePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Locator Properties<br><i>esri_mapping_locatorPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Locator Properties<br><i>esri_mapping_locatorPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Map Properties<br><i>esri_mapping_mapPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Map Properties<br><i>esri_mapping_mapPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Mosaic Layer Properties<br><i>esri_mapping_mosaicLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Mosaic Layer Properties<br><i>esri_mapping_mosaicLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Feature Layer Properties<br><i>esri_mapping_multiFeatureLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Feature Layer Properties<br><i>esri_mapping_multiFeatureLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_multiLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_multiLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Multiple Map Properties<br><i>esri_mapping_multiMapPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Multiple Map Properties<br><i>esri_mapping_multiMapPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Standalone Table Properties<br><i>esri_mapping_multiStandaloneTablePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Standalone Table Properties<br><i>esri_mapping_multiStandaloneTablePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Network Analysis Layer Properties<br><i>esri_mapping_naLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Network Analysis Layer Properties<br><i>esri_mapping_naLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Network Dataset Layer Properties<br><i>esri_mapping_ndsLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Network Dataset Layer Properties<br><i>esri_mapping_ndsLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Network Diagram Layer Properties<br><i>esri_mapping_networkDiagramLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Network Diagram Layer Properties<br><i>esri_mapping_networkDiagramLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Raster Layer Properties<br><i>esri_mapping_rasterLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Raster Layer Properties<br><i>esri_mapping_rasterLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Scale Properties<br><i>esri_mapping_scaleSettingsPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Scale Properties<br><i>esri_mapping_scaleSettingsPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_simpleLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_simpleLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Standalone Table Properties<br><i>esri_mapping_standaloneTablePropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Standalone Table Properties<br><i>esri_mapping_standaloneTablePropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_tiledServiceLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_tiledServiceLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Utility Network Layer Properties<br><i>esri_mapping_utilityNetworkLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Utility Network Layer Properties<br><i>esri_mapping_utilityNetworkLayerPropertySheet</i></td > 
 </tr>
 <tr>
-<td>Layer Properties<br><i>esri_mapping_vectorTileLayerPropertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Layer Properties<br><i>esri_mapping_vectorTileLayerPropertySheet</i></td > 
 </tr>
 </table>
 <h4><a id="taskassistant">TaskAssistant</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Task Item Properties<br><i>esri_tasks_propertySheet</i> 
-                    
-                    <i></i></td > 
+<td>Task Item Properties<br><i>esri_tasks_propertySheet</i></td > 
 </tr>
 </table>
 
