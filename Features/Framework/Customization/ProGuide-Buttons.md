@@ -82,22 +82,22 @@ In addition to controlling the enabled state of a button, you can also add a cus
 </button>
 ```
  
-![disabled_tool_tooltip](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/disabled_tool_tooltip.png)
+![disabled_tool_tooltip](http://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip.png)
 
 ### Set the extended caption for a button
 Many captions are ambiguous and duplicated many times, for example, FORMAT. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
 The **extendedCaption** appears alongside the caption—in parentheses—in the Customize and Task dialog boxes.
  
-![extended_caption](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/extended_caption.png)
+![extended_caption](http://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/extended_caption.png)
 
 ### Add a key tip to a button
 The ribbon control allows keyboard access to ribbon tabs, groups and items by means of Key Tips.  Using the ALT key you can see the key tips associated with various tabs and buttons. 
 
 Key tips for the application (using ALT)
-![keytips](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/keytips.png)
+![keytips](http://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips.png)
 
 Key tips for the View tab (using ALT+V)<br>
-![keytips_ViewTab](http://Esri.github.io/arcgis-pro-sdk/images/How to Work with Buttons/keytips_ViewTab.png)
+![keytips_ViewTab](http://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab.png)
 
 Use the **keyTip** attribute to add a key tip to your custom button (if required).  You will need to ensure that the key tip chosen is unique for the tab on which it will appear. 
 ```xml

@@ -295,7 +295,7 @@ For the polyline shown below, the set of points comprising the boundary is shown
 
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C2.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
 
 
 
@@ -313,7 +313,7 @@ Similarly, if you were to walk counter-clockwise along an inner ring, the area t
 
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C8.jpg)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
 
 
 
@@ -325,11 +325,11 @@ The predefined relational operations in GeometryEngine are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/C1.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
 
 * Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture6.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
 
 
 * Disjoint—Two geometries are disjoint if they don’t have any points in common.
@@ -337,13 +337,13 @@ The predefined relational operations in GeometryEngine are
 
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture7.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
 
 
 * Equals—Two geometries are equal if they occupy the same space. 
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture8.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
 
 
 
@@ -351,7 +351,7 @@ The predefined relational operations in GeometryEngine are
 
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture9.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
 
 
 
@@ -359,26 +359,26 @@ The predefined relational operations in GeometryEngine are
 * Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture10.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
 
 
 * Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture11.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture12.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
 
 
 
 * Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture13.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/Performing relational Operations/Capture14.PNG)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
 
 
 ### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)

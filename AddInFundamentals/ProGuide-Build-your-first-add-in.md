@@ -14,7 +14,7 @@ Visual Studio: 2013, 2015
 
 Open Visual Studio and select New Project.
 
-![New Project](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/new-project.png "New Project")
+![New Project](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/new-project.png "New Project")
 
 **Step 2**
 
@@ -24,13 +24,13 @@ On the New Project dialog box, expand the Templates\Visual C#\ArcGIS or Template
 
 The ArcGIS Pro Module Add-in Visual Studio project item template displays. Select it and type _ProAppModule_ for the name. Change the location or accept the default. Click OK.
 
-![pro-app-module](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/pro-app-module.png "Module")
+![pro-app-module](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/pro-app-module.png "Module")
 
 **Step 4**
 
 Visual Studio creates a new Visual C# or Visual Basic project for you. For the purposes of this document, Visual C# will be assumed; however, the procedure is almost identical for Visual Basic. You will notice the following content in your new project:
 
-![project-content](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/project-content.png "Add-in Project content")
+![project-content](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/project-content.png "Add-in Project content")
 
 
 The Config.daml file opens (by default) in Visual Studio. The Module1.cs file contains your add-in module code. The code will be similar to this:
@@ -77,20 +77,20 @@ Open Windows Explorer. Navigate to the `C:\Users\<Your user name>\Documents\ArcG
 ```
 Double-click the folder. You will see your add-in file within the folder.
 
-![guid-folder](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/guid-folder.png "Add-in guid")
+![guid-folder](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/guid-folder.png "Add-in guid")
 
 **Step 7**
 Right-click the project title within Visual Studio and select Add > New Item from the Project Context menu.
 
-![new-item](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/new-item.png "Add new item")
+![new-item](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/new-item.png "Add new item")
 
 From the Visual Studio Add New Item dialog box, choose ArcGIS Pro Button from the list of available ArcGIS Pro SDK Item templates. Keep the default name Button1.cs and click OK.
 
-![item-templates.png](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/item-templates.png "Item template")
+![item-templates.png](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/item-templates.png "Item template")
 
 <!--Note: If your Config.daml file is open in Visual Studio, you get the following prompt:
 
-![config-daml-warning](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/config-daml-warning.png "DAML warning")
+![config-daml-warning](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/config-daml-warning.png "DAML warning")
 
 Click Yes or Yes to All. -->
 
@@ -117,26 +117,26 @@ Build and compile your add-in.
 
 Place a breakpoint in the margin of your OnClick method and run your add-in in the Visual Studio debugger.
 
-![debug](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/debug.png "Break point")
+![debug](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/debug.png "Break point")
 
 **Step 11**
 
 ArcGIS Pro starts. Log in with your Organization ID when prompted, and allow ArcGIS Pro to complete its initialization. Create a new empty project using the template of your choice or open one of your existing projects.
-![new-pro-project](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/new-pro-project.png "New ArcGIS Pro Project")
+![new-pro-project](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/new-pro-project.png "New ArcGIS Pro Project")
 
 **Step 12**
 
 Click ADD-IN tab and click the Button 1 add-in button.
 
-![add-in-tab](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/add-in-tab.png "Add-in tab")
+![add-in-tab](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/add-in-tab.png "Add-in tab")
 
-![new-button](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/new-button.png "New button")
+![new-button](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/new-button.png "New button")
 
 **Step 14**
 
 Your breakpoint will be hit in Visual Studio. Press F5 or click the Continue button to continue execution. The following message box displays.
 
-![code-break-point](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/code-break-point.png "Code break point")
-![msg-box](http://Esri.github.io/arcgis-pro-sdk/images/How to Build an Add-in with the ArcGIS Pro SDK for .NET/msg-box.png "Message Box")
+![code-break-point](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/code-break-point.png "Code break point")
+![msg-box](http://Esri.github.io/arcgis-pro-sdk/images/HowtoBuildanAdd-inwiththeArcGISProSDKfor.NET/msg-box.png "Message Box")
 
 Click OK. Stop debugging.

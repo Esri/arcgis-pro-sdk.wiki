@@ -45,7 +45,7 @@ The Add-In Manager dialog box—accessible from ArcGIS Pro, by clicking  Project
 
 Along with other add-in file information, the digital signature status displays in the area indicated in the following screen capture:
 
-![Add-in-manager](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/add-in-manager.png)
+![Add-in-manager](http://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
 
 The signature status is determined as shown in the following table:
 
@@ -61,7 +61,7 @@ On the Options tab of the Add-In Manager dialog box, users can view and change o
 * Require add-ins to be digitally signed by a trusted publisher
 * Load all add-ins without restrictions (least secure)
 
-![add-in-manager-options.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/add-in-manager-options.png)
+![add-in-manager-options.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
 
 Users without administrator privileges cannot modify these settings in a way that makes 
 the system less secure than the settings an administrator has already established on 
@@ -71,7 +71,7 @@ the machine. Options that are not available to non-administrators are disabled o
 
 Although add-in files can be installed by copying them to an appropriate well-known folder, doing so without first verifying the source and contents of the file is not recommended. Double-clicking an add-in file link from within a web browser, an email client, or Windows Explorer automatically opens the Esri ArcGIS Add-In Installation Utility dialog box. 
 
-![Add-Installation Utility](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/dig-sign-install.png)
+![Add-Installation Utility](http://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
 
 This dialog box displays pertinent add-in information, such as the name, date, author, version, and description of the add-in. If the add-in file is digitally signed, signature information also displays in this dialog box. If any of the presented information is unsatisfactory, the installation process can be cancelled by the user and the add-in file will not be installed.
 
@@ -85,11 +85,11 @@ The utility, ArcGISSignAddIn.exe, is provided in the ArcGIS Pro installation fol
 
 **Step 1** <br>
 Open your ArcGIS Pro add-in/configuration project in Visual Studio. Right-click the project context menu and choose Unload Project. <br>
-![unload-project.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/unload-project.png)
+![unload-project.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/unload-project.png)
 
 **Step 2**<br>
 Right-click the project context menu again and choose Edit Project. The .csproj or .vbproj file opens in the Visual Studio editor.
-![edit-project.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitally signed add ins/edit-project.png)
+![edit-project.png](http://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
 
 **Step 3**<br>
 Add the following lines of code to the bottom of the project file before the closing project tag `</Project>`. 
