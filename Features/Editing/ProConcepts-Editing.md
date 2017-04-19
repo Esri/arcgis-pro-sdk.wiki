@@ -78,7 +78,7 @@ Every add-in creates a module that you can add custom code to. In an editing con
 
 ## Performing Edits with EditOperation##
 
-All edits within Pro should be performed through the [EditOperation] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) class and its members. 
+All edits within Pro should be performed through the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) class and its members. 
 
 Edit operations perform 3 key functions:
 
@@ -733,9 +733,9 @@ An error will be thrown upon the following scenarios:
 
 #### Aborting EditOperation Callbacks ####
 
-Edit Operations can be aborted only if the Callback method is used to edit datasets from [datastores] (/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore). 
+Edit Operations can be aborted only if the Callback method is used to edit datasets from [datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore). 
 
-To abort an edit operation, use the [Abort] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9471.html) method on the EditOperation object. This causes the transaction to abort (i.e., all changes are rolled back, and the edit operation result will be false with the error message having the value specified when the abort was made). 
+To abort an edit operation, use the [Abort](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9471.html) method on the EditOperation object. This causes the transaction to abort (i.e., all changes are rolled back, and the edit operation result will be false with the error message having the value specified when the abort was made). 
 
 ```C#
     ArcGIS.Core.Data.Dataset dataset1 = null; 
@@ -768,9 +768,9 @@ In the above code, the result will be false, and the ErrorMessage would be "This
 
 #### Refreshing the Map ####
 
-Refreshing the map (or the attributes table) is only needed when the Callback method is used to edit datasets from [datastores] (/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore).
+Refreshing the map (or the attributes table) is only needed when the Callback method is used to edit datasets from [datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore).
  
-To refresh the map to reflect changes made in the data, call the [IEditContext.Invalidate] (http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9474.html) method on the IEditContext parameter on the Action delegate passed into the callback. 
+To refresh the map to reflect changes made in the data, call the [IEditContext.Invalidate](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9474.html) method on the IEditContext parameter on the Action delegate passed into the callback. 
 
 ```C#
 public MakeEdits()

@@ -18,7 +18,7 @@ This guide contains advanced concepts regarding ArcGIS Add-ins.
   * [2. Admin well-known folders](#2-admin-well-known-folders)
   * [3. Current User well-known folders](#3-current-user-well-known-folders)
   * [4. Default folder](#4-default-folder)
-  * [Control order of loading using DAML] (#control-order-of-loading-using-daml)
+  * [Control order of loading using DAML](#control-order-of-loading-using-daml)
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
 
 ********

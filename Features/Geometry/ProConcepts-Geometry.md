@@ -18,15 +18,15 @@ Visual Studio: 2013, 2015
 
  * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
-    * [Building a polygon from points] (#building-a-polygon-from-points)
+    * [Building a polygon from points](#building-a-polygon-from-points)
     * [Changing segments in a geometry](#changing-segments-in-a-geometry)
- * [GeometryEngine] (#geometryengine)
-	* [Performing spatial operations] (#performing-spatial-operations)
+ * [GeometryEngine](#geometryengine)
+	* [Performing spatial operations](#performing-spatial-operations)
         * [Performing relational operations](#performing-relational-operations)
         * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
- * [Datum transformation] (#datum-transformation)
-    * [Geographic transformation] (#geographic-transformation)
-    * [Vertical transformation] (#vertical-transformation)
+ * [Datum transformation](#datum-transformation)
+    * [Geographic transformation](#geographic-transformation)
+    * [Vertical transformation](#vertical-transformation)
  * [Summary](#summary)
  
 
