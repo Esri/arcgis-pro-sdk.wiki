@@ -1904,7 +1904,7 @@ You can optionally change the drag adorner, which is a transparent image that sh
   uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
-#Configurable Extensions
+# Configurable Extensions
 
 Add-in developers wanting to implement proprietary licensing logic can do so by implementing a **_Configurable Extension_**. Configurable extensions were introduced in 10.x and allowed developers to add their Add-ins to the Arcmap Extensions dialog box. ArcGIS Pro provides the same framework for Pro Add-in developers.
 
@@ -1946,7 +1946,7 @@ The add-in developer is responsible for determining how the corresponding extens
 
 For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
 
-#Working with multithreading in ArcGIS Pro 
+# Working with multithreading in ArcGIS Pro 
 
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  
 

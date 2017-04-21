@@ -166,7 +166,7 @@ Windows Registry Editor Version 5.00
 
 The folder `\\NetworkShare\public\add-in-hklm` would be searched before user specified well-known folders but after any well-known folders declared within a (active) configuration.
 
-####3. Current User well-known folders
+#### 3. Current User well-known folders
 
 At the user level, you can define well-known folders via the Add-In manager on the ArcGIS Pro backstage. In the Add-In Manager, click on Options > Add Folder... The folders defined here will be stored under [HKEY_CURRENT_USER\SOFTWARE\ESRI\ArcGISPro\Settings\Add-In Folders] in the registry. ArcGIS Pro will search any user-specified well-known folders at start up after any well-known folders declared within a configuration and any well-known folders specified in `HKLM\...\Add-In Folders`. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-values-1).
 

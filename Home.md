@@ -185,19 +185,19 @@ These release notes describe details of the ArcGIS Pro 1.4 SDK for .NET release.
 
 The following functionality is available at the ArcGIS Pro 1.4 SDK for .NET release:
 
-#####1. Configurations.
+##### 1. Configurations.
 
 The [Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations-Manager) is a brand new add-in pattern and template for customizing the Pro UI/UX at start-up. Managed Configurations are implemented by overriding the new `ArcGIS.Desktop.Framework.Contracts.ConfigurationManager` class. A step by step ProGuide on customizing Pro with a [Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Configurations-Manager) is also available.
 
-#####2. Light and Dark Theme
+##### 2. Light and Dark Theme
 
 With the new light and dark theme capability at Pro 1.4, the SDK provides the ability to [style your add-ins and configurations](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-style-guide) for whichever theme you choose. Styling your add-ins and configurations for Windows' High Contrast mode (for vision impaired users) is also supported.
 
-#####3. API Enhancements
+##### 3. API Enhancements
 
 Pro API enhancements include support for geodatabase joins, database SQL syntax, horizontal/vertical datums, new UI controls. For a detailed list of changes to the ArcGIS Pro API refer to the [What's new for developers at 1.4](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) topic in the [ArcGIS Pro  API Reference Guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic1.html).
 
-#####4. SDK Resources
+##### 4. SDK Resources
 
 There are many new ProConcepts, ProGuide, ProSnippets, and samples to help you get up and running with the new SDK features including:
 
@@ -207,7 +207,7 @@ There are many new ProConcepts, ProGuide, ProSnippets, and samples to help you g
   * [ProGuide Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles)
   * [ProConcepts Advanced Topics](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics)
 
-#####5. Other
+##### 5. Other
 
 **Deprecation Notice:** Tool and Sketch tool item templates are no longer available. 
 
