@@ -47,10 +47,7 @@ Note: [ArcGIS Pro system requirements](http://pro.arcgis.com/en/pro-app/get-star
 
 ## Installing ArcGIS Pro SDK for .NET
 
-ArcGIS Pro SDK for .NET can be downloaded and installed using either one of the following options:
-
-* Download and install from within Visual Studio (recommended option)
-* Download from MyEsri.com
+ArcGIS Pro SDK for .NET can be downloaded and installed from within Visual Studio.
 
 Read the [ProGuide: Installation and Upgrade](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.
 
