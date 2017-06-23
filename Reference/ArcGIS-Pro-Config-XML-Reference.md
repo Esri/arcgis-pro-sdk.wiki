@@ -1,5 +1,5 @@
 
-![Deprecated](http://Esri.github.io/arcgis-pro-sdk/images/common/deprecated.png "Deprecated")**This feature will be deprecated in 2.1. Please use [Configurations](ProConcepts-Configurations) instead**
+![Deprecated](http://Esri.github.io/arcgis-pro-sdk/images/Common/deprecated.png "Deprecated")**This feature will be deprecated in 2.1. Please use [Configurations](ProConcepts-Configurations) instead**
 
 ```
 Language:      C# and Visual Basic
