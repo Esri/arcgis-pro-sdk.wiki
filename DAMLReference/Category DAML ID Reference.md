@@ -3,11 +3,11 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/5/2017
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          6/23/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
-<br>
+<br/>
 <ul>
 <li><a href="#core">Core</a></li>
 <li><a href="#editing">Editing</a></li>
@@ -18,118 +18,133 @@ Visual Studio: 2013, 2015
 <li><a href="#workflow">Workflow</a></li>
 </ul>
 
-<br><h4><a id="core">Core</a></h4>
+<br/><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_browseDialogFilters</i></td > 
+<td><i>esri_browseDialogFilters</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_browsePlaces</i></td > 
+<td><i>esri_browsePlaces</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_core_dataTemplates</i></td > 
+<td><i>esri_core_dataTemplates</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_core_itemCategories</i></td > 
+<td><i>esri_core_itemCategories</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_core_multiSelectRecognizer</i></td > 
+<td><i>esri_core_multiSelectRecognizer</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_core_projectContainers</i></td > 
+<td><i>esri_core_projectContainers</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_embeddableControls</i></td > 
+<td><i>esri_core_projectViewProviders</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_itemInfoType</i></td > 
+<td><i>esri_embeddableControls</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_itemInfoType</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_sharingCategory</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_tasks_embeddableControls</i><i></i></td>
 </tr>
 </table>
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_editing_CommandList</i></td > 
+<td><i>esri_editing_CommandList</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_multipatch</i></td > 
+<td><i>esri_editing_construction_annotation</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_multipoint</i></td > 
+<td><i>esri_editing_construction_multipatch</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_point</i></td > 
+<td><i>esri_editing_construction_multipoint</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_polygon</i></td > 
+<td><i>esri_editing_construction_point</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_polyline</i></td > 
+<td><i>esri_editing_construction_polygon</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_construction_tool_group</i></td > 
+<td><i>esri_editing_construction_polyline</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_ErrorInspector_ErrorTypes</i></td > 
+<td><i>esri_editing_construction_tool_group</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_ErrorInspector_Tabs</i></td > 
+<td><i>esri_editing_ErrorInspector_ErrorTypes</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_editing_TemplateGroup_BuilderMethods</i></td > 
+<td><i>esri_editing_ErrorInspector_Tabs</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_editing_TemplateGroup_BuilderMethods</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_editing_tool_options</i><i></i></td>
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_gpDefaultCadGalleryTools</i></td > 
+<td><i>esri_gpDefaultCadGalleryTools</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_gpDefaultGalleryTools</i></td > 
+<td><i>esri_gpDefaultGalleryTools</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_gpDefaultProjectTools</i></td > 
+<td><i>esri_gpDefaultProjectTools</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_gpGuidToControl</i></td > 
+<td><i>esri_gpGuidToControl</i><i></i></td>
 </tr>
 <tr>
-<td><i>gpDataTypeFilters</i></td > 
+<td><i>gpDataTypeFilters</i><i></i></td>
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_layouts_tocViews</i></td > 
+<td><i>esri_layouts_tocViews</i><i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_mapping_fieldValueEditTemplate</i></td > 
+<td><i>esri_mapping_fieldValueEditTemplate</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_layerFactories</i></td > 
+<td><i>esri_mapping_layerFactories</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_mapViews</i></td > 
+<td><i>esri_mapping_mapViews</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_tocViews</i></td > 
+<td><i>esri_mapping_tocViews</i><i></i></td>
 </tr>
 </table>
 <h4><a id="taskassistant">TaskAssistant</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_tasks_paneCleanupList</i></td > 
+<td><i>esri_tasks_paneCleanupList</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_tasks_recordingCommandSkipList</i></td > 
+<td><i>esri_tasks_recordingCommandSkipList</i><i></i></td>
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_workflow_userConfigurationViews</i></td > 
+<td><i>esri_workflow_userConfigurationViews</i><i></i></td>
 </tr>
 </table>
 

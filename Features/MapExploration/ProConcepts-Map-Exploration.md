@@ -8,9 +8,9 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -37,9 +37,9 @@ A project can contain multiple maps, either 2D or 3D, and each defines the colle
  
 There can be multiple map views open at a given time, but there can only be one active map view. The active map view will set the context for the ribbon and many of the dock panes in the application. For example, the map Contents pane will reflect the layers of the active map view's map. The instance of the active map view can be accessed via the static [Active](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12030.html) property on [MapView](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11943.html). The active property will return null if there is no active map view. This is useful when writing commands designed to interact with the active map.
 
-![Active Map View](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/ActiveMapView.png)
+![Active Map View](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/ActiveMapView2.png)
 
-The map view also provides the context for the selected items in the Contents pane. For example, the [GetSelectedLayers](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11957.html) method returns the collection of layers that are currently selected in the Contents pane. This context is used to determine which contextual tabs to show, for example, when one or more feature layers are selected, the Feature Layer tab group will display, and the commands will act on the selected feature layers. This is useful when writing commands to work with the selected items in the Contents pane.
+The map view also provides the context for the selected items in the Contents pane (a.k.a. "TOC"). For example, the [GetSelectedLayers](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11957.html) method returns the collection of layers that are currently selected in the Contents pane. This context is used to determine which contextual tabs to show, for example, when one or more feature layers are selected, the Feature Layer tab group will display, and the commands will act on the selected feature layers. This is useful when writing commands to work with the selected items in the Contents pane.
 
 ### Navigation
 The map view's camera defines the area being displayed in the map. The camera can be accessed via the [Camera](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12032.html) property on the map view. You can set the map view's camera by using the [ZoomTo(Camera)](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12009.html) method. In addition to directly setting the camera, there are several overload methods for [ZoomTo](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12008.html) and [PanTo](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11968.html) that can be used to zoom to the extent of a layer, the definition of a bookmark, a specific geometry, and so on. 
@@ -115,8 +115,8 @@ The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of th
 ### Using Conditions
 
 Enabled/Disabled status of a map tool can be controlled by adding a condition attribute on the tool daml element. The condition can be:
-* An existing Pro condition (find a complete list in the [ArcGIS Pro DAML ID Reference](https://github.com/esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference)&#41;
-* A custom condition (learn about making custom conditions in [ProGuide Code Your Own States and Conditions](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions)&#41;
+* An existing Pro condition (find a complete list in the [ArcGIS Pro DAML ID Reference](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference)&#41;
+* A custom condition (learn about making custom conditions in [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions)&#41;
 * The daml id of a pane. 
 
 If the condition of a tool is set to be the daml id of a pane then only when instances of that type of pane are activated will your tool be enabled. The default condition for a map tool is set by the SDK Map Tool template as  `condition="esri_mapping_mapPane"` where `esri_mapping_mapPane` is the daml id for the Pro MapView pane element.

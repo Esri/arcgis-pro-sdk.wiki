@@ -5,9 +5,9 @@ Language:      C# 5.0
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 ### Background
@@ -25,7 +25,7 @@ This ProGuide steps you through the process of implementing a configurable exten
 
 **Prerequisite**
 
-Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
+Create a new add-in. Add a button control to the add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in).
 
 **Step 1**
 
@@ -54,7 +54,7 @@ Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. Thi
 
 **Step 2**
 
-Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#condition-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
+Next, you'll create a corresponding condition in your module whose enabled/disabled state will be based on whether or not your add-in is correctly authorized. Pro uses conditions to control the enabled state and/or visibility of the UI. You'll use a custom condition to propagate the enabled/disabled state of your add-in to your custom UI. Conditions are described in detail in the Pro SDK [ProConcepts for Framework](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework#conditions-and-state) and [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
 
 ```xml
 
@@ -76,7 +76,7 @@ Next, you'll create a corresponding condition in your module whose enabled/disab
 
 ```
 
-Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
+Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
 
 **Step 3**
 
@@ -367,6 +367,6 @@ Once you enter a valid product ID, it will be cached for the duration of the ses
 
 Notice that when your add-in is enabled via backstage, the Select Features button (on the Add In tab) is enabled (via the activated "acme_module_licensed" condition) if you have a 2D map as the active map in your project.
 
-![Licensing_8_Button](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_8_Button.png "Licensing button") 
+![Licensing_8_Button2](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_8_Button2.png "Licensing button") 
 
 Click the Select Features button to select all the features in the active view.

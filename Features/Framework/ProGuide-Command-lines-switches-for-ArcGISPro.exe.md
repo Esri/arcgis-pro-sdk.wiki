@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide explains the command line switches that can be used with ArcGISPro.exe. The command line switches can be used in any order or combination with the exception of project filename. If a project file name is specified, it must be last:
@@ -32,15 +32,15 @@ project filename      Fullpath to an .aprx file to be opened by default
 
 ### Run the named Managed Configuration
 
-ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration'. Managed configurations are installed to well known folders (same as add-ins) or to the default _ArcGIS\ArcGISPro\Configurations_ subfolder in the machine's `CommonDocuments` folder (usually the physical location `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`). Only one configuration at a time can be loaded by Pro and which configuration to load is specified using the `/config:config_name` command line argument. 
+ArcGIS Pro supports a special type of Add-in called a 'Managed Configuration' or Configuration for short. Managed configurations are installed to a well known folder (see [ConfigurationFolder](ArcGIS-Pro-Registry-Keys#configurationfolder)) or to the default location: `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`. Only one configuration can be loaded by Pro per session and is specified using the `/config:config_name` command line argument. 
 
-The `/config:` switch must be the **first** argument on the command line or it will be ignored. The name of the configuration archive without the .proConfigX suffix should be specified as the `config_name` argument. `config_name` **is** case sensitive and it cannot contain spaces.
+The `/config:` switch must be the **first** argument on the ArcGISPro.exe command line or it will be ignored. The name of the configuration archive without the .proConfigX suffix should be specified as the `config_name` argument. `config_name` **is** case sensitive and it cannot contain spaces.
 
 ```
 ArcGISPro.exe /config:ProConfiguration1
 ```
 
-loads the configuration `ProConfiguration1.proConfigX` from either a well-known folder or the default configurations location at Pro startup.
+loads the configuration `ProConfiguration1.proConfigX` at Pro startup.
 
 ### Enable dynamic mode event logging
 

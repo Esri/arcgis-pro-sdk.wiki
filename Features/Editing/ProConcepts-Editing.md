@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/01/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -76,7 +76,7 @@ You can use the ArcGIS Pro Construction Tool template in Visual Studio to create
 ### Modules ###
 Every add-in creates a module that you can add custom code to. In an editing context, this can be used to set up event listeners for editing or application events when the module loads, assuming AutoLoad is true in the module configuration. See the Events section in this topic for more information on working with events.
 
-## Performing Edits with EditOperation##
+## Performing Edits with EditOperation ##
 
 All edits within Pro should be performed through the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) class and its members. 
 
@@ -97,27 +97,27 @@ EditOperations are commonly used in conjunction with MapTools that sketch or are
 This example illustrates a create edit operation being executed inside the callback of a Construction tool.
 
 ```c#
-protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
-            if (CurrentTemplate == null || geometry == null)
-                return Task.FromResult(false);
+  protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
+    if (CurrentTemplate == null || geometry == null)
+      return Task.FromResult(false);
 
-            // Create an edit operation
-            var createOperation = new EditOperation();
-            createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
-            createOperation.SelectNewFeatures = true;
+    // Create an edit operation
+    var createOperation = new EditOperation();
+    createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
+    createOperation.SelectNewFeatures = true;
 
-            // Queue feature creation
-            createOperation.Create(CurrentTemplate, geometry);
+    // Queue feature creation
+    createOperation.Create(CurrentTemplate, geometry);
 
-            // Execute the operation
-            return createOperation.ExecuteAsync();
-        }
+    // Execute the operation
+    return createOperation.ExecuteAsync();
+  }
 
 ```
 
 Note: this is the default code generated "out of the box" by the Construction tool template that comes with the Pro SDK. `CurrentTemplate` is a property of MapTool which is automatically set to the current Editing Template (based on the template selected on the Create Features dockpane).
 
-In this example, a new feature is being created using a feature layer selected from the current map. A dictionary is being used because we want to set default values for two of the attributes as well as the feature geometry:
+In the following example, a new feature is being created using a feature layer selected from the current map. A dictionary is being used because we want to set default values for two of the attributes as well as the feature geometry:
 
 
 ```c#
@@ -204,7 +204,7 @@ In this example, an edit operation is defined that edits two different feature l
 
 ```
 
-If either of the modify fails or the reshape fails the entire operation is failed. On success, an undo-able operation "Update Streets and Zipcode" is placed on the undo/redo stack.
+If either the modify or the reshape fails the entire operation is failed. On success, an undo-able operation "Update Streets and Zipcode" is placed on the undo/redo stack.
 
 Refer to the [ProSnippets Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
@@ -236,7 +236,7 @@ Edits can be undone or redone via the `OperationManager` class. To access the op
 
 MapViews with the same underlying map or scene always share the operation manager. Access `MapView.Active.Map.OperationManager` to get the operation manager instance associated with the currently active view. This is important if your edit code is executing as part of a MapTool or other component that always works on data in whichever map or scene is active.
 
-### Versioned and Non-Versioned Edits###
+### Versioned and Non-Versioned Edits ###
 
 #### Versioned and File Geodatabase Edits ####
 
@@ -244,9 +244,9 @@ When editing a feature layer using versioned data or data from a file geodatabas
 
 &nbsp;&nbsp;![EditingException.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/EditingException.png "Edit operation failed")
 
-#### Non-Versioned Edits####
+#### Non-Versioned Edits ####
 
-Within enterprise geodatabases it is possible maintain non-versioned datasets. When editing MapMembers using non-versioned data any edits are applied immediately to the non-versioned data. They cannot be undone. An edit session is not started and individual edits are automatically saved (or failed) when they are executed (in reality, an edit session _is_ started for the non-versioned edit but it is completed with an automatic save or rollback on failure of each individual non-versioned edit). Attempting to execute a non-versioned edit when there are pending versioned or file geodatabase edits will throw an exception (see above).
+Within enterprise geodatabases it is possible to maintain non-versioned datasets. When editing MapMembers using non-versioned data any edits are applied immediately to the non-versioned data. They cannot be undone. An edit session is not started and individual edits are automatically saved (or failed) when they are executed (in reality, an edit session _is_ started for the non-versioned edit but it is completed with an automatic save or rollback on failure of each individual non-versioned edit). Attempting to execute a non-versioned edit when there are pending versioned or file geodatabase edits will throw an exception (see above).
 
 Non-versioned edits should not be mixed in the same edit operation as versioned and file geodatabase edits. However it is, technically, possible if the non-versioned edits are executed _first_ before there are any pending edits for versioned and file geodatabase data.
 
@@ -280,11 +280,11 @@ In general, the correct pattern for performing non-versioned edits is as follows
    op.Reshape(nonVersionedLayer, oid, polyLine);
    await op.ExecuteAsync();//Execute the edits. They are not undo-able!
 
-  //Note: Project.Current.HasEdits will be false, there is nothing to save
+  //Note: Project.Current.HasEdits will be false after executing the EditOperation, there is nothing to save
 
 ```
 
-### Feature Inspector and Working with Attributes###
+### Feature Inspector and Working with Attributes ###
 
 For updating attribute values of features, the Editor extension provides a convenient utility class called  [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) class. The basic pattern for using inspector is: 
 
@@ -323,7 +323,7 @@ Feature geometry can be updated as well as attributes simply by setting the `"SH
   inspector["NAME"] = "New name";
 
   inspector.Shape = poly;
-  //Or...where "SHAPE" must be the name of the shape field
+  //Or...where "SHAPE" is the name of the shape field
   //inspector["SHAPE"] = poly;
 
   //Elsewhere
@@ -395,7 +395,7 @@ In this example a _set_ of features for a specified subtype are all loaded into 
         op.Name = "Change Subtype";
         op.Modify(inspector);
         op.Execute();
-        return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+        return new Tuple<bool, string>(op.IsSucceeded, op.ErrorMessage);
     });
 ```
 
@@ -448,10 +448,10 @@ Snapping.SetSnapMode(SnapMode.Point,true);
 Snapping.SetSnapModes(SnapMode.Edge, SnapMode.Point);
       
 //Set snapping options via get/set options
-var snapOptions = await Snapping.GetOptionsAsync(myMap);
+var snapOptions = Snapping.GetOptions(myMap);
 snapOptions.SnapToSketchEnabled = true;
 snapOptions.XYTolerance = 100;
-await Snapping.SetOptionsAsync(myMap,snapOptions);
+Snapping.SetOptions(myMap,snapOptions);
 ```
 
 The following example shows setting some general snapping options and set snapping availability for all polyline layers in the current map:
@@ -512,7 +512,7 @@ namespace TestEditEvents {
           ...
         }
 
-        protected Task onEditComplete(EditCompletedEventArgs args) {
+        protected Task OnEditComplete(EditCompletedEventArgs args) {
    
           //These are all 'IReadOnlyDictionary<MapMember, IReadOnlyCollection<long>>'
           var creates = args.Creates;
@@ -764,7 +764,7 @@ To abort an edit operation, use the [Abort](http://pro.arcgis.com/en/pro-app/sdk
     }
 ```
 
-In the above code, the result will be false, and the ErrorMessage would be "This is the ErrorMessage".
+In the above code, the ExecuteAsync result will be false, and the ErrorMessage would be "This is the ErrorMessage".
 
 #### Refreshing the Map ####
 
@@ -773,7 +773,7 @@ Refreshing the map (or the attributes table) is only needed when the Callback me
 To refresh the map to reflect changes made in the data, call the [IEditContext.Invalidate](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9474.html) method on the IEditContext parameter on the Action delegate passed into the callback. 
 
 ```C#
-public MakeEdits()
+public async Task MakeEdits()
 {
    EditOperation editOperation = new EditOperation();
    editOperation.Callback(Edits(), dataset1, dataset2……);   //Nothing happens at the transaction level when this executes
@@ -816,15 +816,15 @@ There are also overloads for Dataset and Datastore to perform invalidate when th
 
 As described before, [Project.Current.HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, this would be true if there are edits to data in any datasource.
 
-In order to provide this info at a more granular level, the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14324.html) method on the [Datastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) provides capability to find out if there are edits to data within a specific datastore. It should be noted that the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14324.html) is an indication of whether there are edit operations executed in the current edit session that have not been saved yet. This means that when a short edit operation is executed, the HasEdits will be false at the end of the execution because the edit session is saved implicitly. But, once the first long edit operation is executed successfully, the HasEdits will be returned as true until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called.
+In order to provide this info at a more granular level, the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) method on the [Datastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) provides capability to find out if there are edits to data within a specific datastore. It should be noted that the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) is an indication of whether there are edit operations executed in the current edit session that have not been saved yet. This means that when a short edit operation is executed, the HasEdits will be false at the end of the execution because the edit session is saved implicitly. But, once the first long edit operation is executed successfully, the HasEdits will be returned as true until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called.
 
 
-#### Exceptions####
+#### Exceptions
 
 * Although it's recommended that file geodatabase and versioned enterprise geodatabase datasets should be edited in long edit operations, in future releases, the ability to perform edits on file geodatabase and versioned enterprise geodatabase datasets in short edit operations may be added.
 * Although it's recommended that, in a long edit operation, only file geodatabase and versioned enterprise geodatabase datasets be edited, and all the datasets being edited in the edit operation have to pass in as arguments to the callback, you could omit passing in a non-versioned dataset to the callback while actually editing that dataset in the edit operation. This will not fail, but undo or discard will not rollback the changes made to the non-versioned dataset.
 * Currently, there are no events being raised for Relationship class edits. This also includes the foreign key of the destination being changed or deleted.
-* For file geodatabase datasets, within the first edit operation, the HasEdits method will return false till the edit operation is complete. 
+* For file geodatabase datasets, within the first edit operation, the HasEdits method will return false until the edit operation is complete. 
 
 ### Edit Session ###
 
@@ -838,7 +838,7 @@ The ability to save or discard an edit session is accessible through the ArcGIS.
 
 For undoable edit sessions, the edit session stays active until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called. Until then, long edit operations can be undone or redone. Once the session is saved or discarded, the undo stack is cleared of these operations.
 
-With short edit operations, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack. Even though you can call `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsyn`, they are effectively no-ops. Thus, calling undo or redo will also be no-ops because the edit session will be completed at the end of each non-undoable edit operation. This is technically a short transaction, but since the edit is committed immediately, the editor can start a new transaction, long or short, with the next edit.
+With short edit operations, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack. Even though you can call `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsyn`, they are effectively no-ops. Calling undo or redo will also be no-ops because the edit session will be completed at the end of each non-undoable edit operation. This is technically a short transaction, but since the edit is committed immediately, the editor can start a new transaction, long or short, with the next edit.
 
 
 ### Edit Events ###
@@ -907,7 +907,7 @@ In this example, you select two features from a feature layer and delete them:
 
 ```
 
-The `op.ExecuteAsync()` will result in one EditCompletedEvent and two RowDeletedEvents publshed. 
+The `op.ExecuteAsync()` will result in one EditCompletedEvent and two RowDeletedEvents being published. 
 
 The row events are published _during_ the execution of the edit operation, whereas the EditCompletedEvent is published _after_ the entire edit operation has completed. You can cancel the edit operation during the row events but not in the EditCompletedEvent. In each event type, the EventArgs object provides more information about the edit itself. In your customization, you can choose which event to subscribe to according to your needs.
 

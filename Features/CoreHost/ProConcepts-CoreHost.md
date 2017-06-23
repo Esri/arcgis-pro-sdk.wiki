@@ -8,9 +8,9 @@ Language:      C# and Visual Basic
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 #### In this topic 
@@ -33,14 +33,18 @@ This topic walks you through the procedure for configuring your app to run ArcGI
 
 1. ArcGIS Pro must be installed on either the developer machine or the host machine on which your program will be run.
 2. You must configure your ArcGIS Pro license settings in one of the following ways:
-   * Check the Authorize ArcGIS Pro to work offline check box on the Backstage tab.
-   * Check the Sign me in automatically check box on the ArcGIS Sign In pop-up.
+   * Single Use License
+   * Concurrent Use License
+   * Named User License --and--
+     * Either:
+     * Check the Authorize ArcGIS Pro to work offline check box on the Backstage tab --or--
+     * Check the Sign me in automatically check box on the ArcGIS Sign In pop-up.
 
 **Backstage** Authorize ArcGIS Pro to work offline
 
-![Authorize ArcGIS Pro to work offline](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/licensing.png)
+![Licensing options dialog](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/Licensing2.png)
 
-**ArcGIS Sign In** Sign me in automatically
+**ArcGIS Sign In** Sign me in automatically (for Named User License)
 
 ![Sign me in automatically](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/signin.png)
 
@@ -51,7 +55,7 @@ In Visual Studio, create a new console application. Add references to the follow
 * ArcGIS.CoreHost.dll
 * ArcGIS.Core.dll
 
-Note: Ensure your target framework is set to 4.5 or later.
+Note: Ensure your target framework is set to 4.6.1 or later.
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 
@@ -98,7 +102,7 @@ Any failure in the initialization sequence will result in a ```System.Exception`
 
 ### Automating Pro
 
-Automating ArcGIS Pro Mapping is supported in **arcpy.mp**. You can find more information in [what-is-arcpy-.htm](http://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm) and in this tutorial: [ArcGIS Pro map automation with python](http://video.arcgis.com/watch/4454/arcgis-pro-map-automation-with-python) from the ESRI Developer Summit 2015. There are no plans to provide an ArcEngine equivalent for ArcGIS Pro.
+Automating ArcGIS Pro Mapping is supported in **arcpy.mp**. You can find more information in [What is ArcPy?](http://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-arcpy-.htm).
 
 ### Editing Geodatabase Datasets
 

@@ -1,5 +1,5 @@
 The ArcGIS.Core.Geometry namespace contains the geometry classes and members for creating, modifying, deleting, and converting geometry objects as well as spatial operators 
-and methods to manipulate ArcGIS.Core.Geometry geometry instances within a public static class, GeometryEngine.
+and methods to manipulate ArcGIS.Core.Geometry geometry instances using GeometryEngine.Instance.
 
 ArcGIS.Core.dll
 
@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          04/27/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -20,7 +20,8 @@ Visual Studio: 2013, 2015
  * [Building geometries](#building-geometries)
     * [Building a polygon from points](#building-a-polygon-from-points)
     * [Changing segments in a geometry](#changing-segments-in-a-geometry)
- * [GeometryEngine](#geometryengine)
+ * [Representing geometries as JSON objects](#representing-geometries-with-curves-as-json-objects)
+ * [GeometryEngine.Instance](#geometryengineinstance)
 	* [Performing spatial operations](#performing-spatial-operations)
         * [Performing relational operations](#performing-relational-operations)
         * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
@@ -46,7 +47,7 @@ If you know the entire state of the geometry up front, you can use static conven
 a geometry in a step-by-step workflow, you can use the geometry builder classes to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
 
 In this topic, you'll learn how to create `Polygon` and `Polyline` geometries from scratch using `Coordinate` and `MapPoint` geometries. You'll learn how to access the segments of a polygon and how to change
-its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine` class to form a new polygon.
+its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine.Instance` to form a new polygon.
 
 ### Building a polygon from points
 
@@ -55,20 +56,7 @@ modifying geometries, the API provides builder classes for each type of geometry
 
 The polygon you're going to build is a rectangle:
 
-```
-    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
-	    Point 2  o----------segment 2---------->o Point 3
-				 ^                              |
-				 |                              |
-				 |                              |
-				 |                              |
-			  segment 1	    [Part 1]         segment 3
-				 |                              |
-				 |                              |
-				 |                              v
-		Point 1	 o<---------segment 4-----------o Point 4
-	(-13046167.65, 4036393.78)    (-13046161.693, 4036393.78)
-```
+![Build A Rectangle](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.png "Build a Rectangle")
 
 The polygon consists of four points with four linear segments connecting the points. The points are described by their coordinates containing the x and y values for
 the location using the Web Mercator spatial reference.
@@ -80,9 +68,9 @@ The polygon is described by the four corners, so you need to create the points f
 of type `MapPointBuilder`. The `MapPoint` class contains the location values and the spatial reference information. The `SpatialReference` is immutable as well and
 uses a similar builder approach as the other types of geometry.
 
-Light-weight alternatives, `Coordinate` and `Coordinate2D`, are also available. These structs are useful when you want to avoid the overhead of creating a `MapPoint` for use in the 
-construction of a higher-level geometry such as `Polygon` or `Polyline`. Because they are structs, `Coordinate` and `Coordinate2D` possess the same advantages as immutable geometries with
-respect to thread safety. `Coordinate` and `Coordinate2D` can be freely passed to any thread within ArcGIS Pro. 
+Light-weight alternatives, `Coordinate2D` and `Coordinate3D`, are also available. These structs are useful when you want to avoid the overhead of creating a `MapPoint` for use in the 
+construction of a higher-level geometry such as `Polygon` or `Polyline`. Because they are structs, `Coordinate2D` and `Coordinate3D` possess the same advantages as immutable geometries with
+respect to thread safety. `Coordinate2D` and `Coordinate3D` can be freely passed to any thread within ArcGIS Pro. 
 
 With this information, you can now create the polygon with the following code using `Coordinate2D`:
 
@@ -92,7 +80,7 @@ With this information, you can now create the polygon with the following code us
 var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
 
 // Create a list of coordinates describing the polygon vertices.
-var vertices = new List<Coordinate>();
+var vertices = new List<Coordinate2D>();
 vertices.Add(new Coordinate2D(-13046167.65, 4036393.78));
 vertices.Add(new Coordinate2D(-13046167.65, 4036404.5));
 vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
@@ -138,7 +126,7 @@ Based on the previous explanation, consider the difference if you used a polylin
 var mercatorSR = SpatialReferenceBuilder.CreateSpatialReference(3857);
 
 // Create a list of coordinates describing the polyline vertices.
-var vertices = new List<Coordinate>();
+var vertices = new List<Coordinate2D>();
 vertices.Add(new Coordinate2D(-13046167.65, 4036393.78));
 vertices.Add(new Coordinate2D(-13046167.65, 4036404.5));
 vertices.Add(new Coordinate2D(-13046161.693, 4036404.5));
@@ -150,20 +138,7 @@ var polyline = PolylineBuilder.CreatePolyline(vertices, mercatorSR);
 
 The result is now the following:
 
-```
-    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
-	    Point 2  o----------segment 2---------->o Point 3
-				 ^                              |
-				 |                              |
-				 |                              |
-				 |                              |
-			  segment 1	    [Part 1]         segment 3
-				 |                              |
-				 |                              |
-				 |                              v
-		Point 1	 o                              o Point 4
-	(-13046167.65, 4036393.78)    (-13046161.693, 4036393.78)
-```
+![Rectangle with PolylineBuilder](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BiuldARectangle.png "Rectangle with PolylineBuilder")
 
 The line geometry still has one part, but now it has only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
 
@@ -191,47 +166,120 @@ polygonFromBuilder.AddSegment(arcSegment);
 
 The resulting polygon looks like this:
 
+![Resulting polygon](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAGeometry.png "Resulting polygon")
+
+## Representing geometries with curves as JSON objects
+
+For a  description of the JSON representation for points, multipoints, and linear segment based polylines and polygons, please refer to the [ArcGIS REST API](http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Geometry_objects/02r3000000n1000000/) documentation. 
+
+In ArcGISPro Geometry SDK , a circular arc, an elliptic arc and a Bézier curve can be represented as a JSON curve object. 
+A curve object is given in a compact “curve to” manner with the first element representing the “to” (end) point. The “from” (start) point is derived from the previous segment or curve object. 
+
+The supported curve objects are as follows:
+* Circular Arc "c"  
+    Converted to EllipticArcSegment class  
+    Defined by end point and an interior point where interior point is a point on the arc between the start point and the end point 
+
+  `{"c": [[x, y, &lt;z&gt;, &lt;m&gt;], [interior_x, interior_y]]}`
+
+* Arc "a"
+  * Elliptic Arc  
+    Converted to EllipticArcSegment class  
+    Defined by   
+    * end point
+    * center point
+    * minor: 1 if the arc is minor, 0 if the arc is major
+    * clockwise: 1 if the arc is oriented clockwise, 0 if the arc is oriented counterclockwise
+    * rotation: angle of rotation of major axis in radians with a positive value being counterclockwise
+    * axis: length of the semi-major axis
+    * ratio: ratio of minor axis to major axis
+  
+    `{"a": [[x, y, <z>, <m>], [center_x, center_y], minor, clockwise, rotation, axis, ratio]}`
+
+  * Circular Arc (old format)  
+    Special case of elliptic arc  
+    Converted to EllipticArcSegment class  
+    Exclude rotation, axis, ratio
+
+    `{"a": [[x, y, <z>, <m>], [center_x, center_y], minor, clockwise]}`
+
+* Bézier Curve "b"    
+    Converted to CubicBezierSegment class  
+    Defined by end point and two control points
+
+  `{"b": [[x, y, &lt;z&gt;, &lt;m&gt;], [x, y], [x, y]]}`
+
+ ###   Polyline with Curves
+A JSON string representing a polyline with curves contains an array of curvePaths and an optional "spatialReference". Each curve path is represented as an array containing points and curve objects. 
+
+` {"curvePaths": [start point, next point or curve object, … ] }`
+
+#### Examples
+1. A polyline which is a circular arc from (0, 0) to (3, 3) through (1, 4).
+```
+{"curvePaths": [[[0,0], {"c": [[3,3], [1,4]]}]]}
+```
+![Polyline 1](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
+
+2. A polyline containing a line segment from (6, 3) to (5, 3), a Bézier curve from (5, 3) to (3, 2) with control points (6, 1) and (2, 4), a line segment from (3, 2) to (1, 2) and an elliptic arc from (1, 2) to 
+(0, 2) with center point (0, 3), minor = 0, clockwise = 0, rotation = 2.094395102393195 (120 degrees), semi-major axis = 1.78, ratio = 0.323.
+```
+{
+  "curvePaths": 
+  [[
+    [6,3], [5,3],
+    {"b": [[3,2], [6,1], [2,4]]},
+    [1,2],
+    {"a": [[0,2], [0,3],0,0,2.094395102393195,1.78,0.323]}
+  ]]
+}
+```
+![Polyline 2](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
+
+### Polygon with Curves
+A JSON string representing a polygon with curves contains an array of curveRings and an optional spatialReference. Each curve ring is represented as an array containing points and curve objects. 
+
+`{"curveRings": [ [ start point, next point or curve object, … ] ] }`
+
+#### Example
+A multipart polygon with m-values. The first part contains three line segments, a Bézier curve from (11, 12) to (15, 15) with control points (10, 17) and (18, 20) which is closed with a line segment to (11, 11). The second part contains a circular arc from (22, 16) to (17, 15) through (22, 14) which is closed with a line segment to (22, 16). 
 
 ```
-    (-13046167.65, 4036404.5)     (-13046161.693, 4036404.5)
-	    Point 2  o----------segment 2---------->o Point 3
-				 ^                              |
-				 |                              |
-				 |                              |
-				 |                              |
-			  segment 1	    [Part 1]         segment 3
-				 |                              |
-				 |                              |
-				 |                              v
-		Point 1	 o                              o Point 4
-	            '                                -
-              ,-                                  `.
-			 ,                                      `
-			/	                                     \
-			|	                                     |
-			|	                                     |
-  			\                                       ,/
-             `.                                    ,
-			   '.                                ,-
-				 '.                            ,-
-				   '-...... segment 4......'-
+{
+  "hasM": true,
+  "curveRings": 
+  [
+    [
+      [11,11,1], [10,10,2], [10,11,3], [11,12,4],
+      {"b": [[15,15,5], [10,17], [18,20]]},
+      [11,11,1]
+    ],
+    [
+      [22,16,1],
+      {"c": [[17,15,2], [22,14]]},
+      [22,16,1]
+    ]
+  ] 
+}
 ```
 
-## GeometryEngine
+![Polygon](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
 
-`GeometryEngine` is a utility class for performing geometric operations. The static methods of this class allow the user to discover relations between two geometries (for example, `Touches`, `Within`, `Contains`, and so on) as well as to 
+## GeometryEngine.Instance
+
+Use `GeometryEngine.Instance` for performing geometric operations. The methods of this interface allow the user to discover relations between two geometries (for example, `Touches`, `Within`, `Contains`, and so on) as well as to 
 construct new geometries based on topological relationships between existing geometries (for example, `Union`, `ConvexHull`, `Cut`, and so on). The result of each operation is a new geometry instance.
 
 ### Performing spatial operations
 
 `Polyline` and `Polygon` inherit from `Geometry.Multipart`, meaning they can be comprised of more than one part. In the first step, you created a polygon from an instance of a polygon builder.
 
-You will now use the `GeometryEngine` class to create new geometries, which you'll assemble in a final geometry.
+You will now use `GeometryEngine.Instance` to create new geometries, which you'll assemble in a final geometry.
 First, you move your polygon by 15 points (or 15 meters based on the units of the spatial reference) in the y-direction.
 
 ```c#
 // Move an existing polygon in the y-direction.
-var movedPolygon = GeometryEngine.Move(polygon, 0, 15) as Polygon;
+var movedPolygon = GeometryEngine.Instance.Move(polygon, 0, 15) as Polygon;
 ```
 
 Because geometries are immutable, the resulting `movedPolygon` is a new geometry instance.
@@ -241,7 +289,7 @@ Here's another example. You create a polygon that is half the size of the origin
 ```c#
 // Scale an existing polygon around the label point, 
 // i.e., reduce the polygon by 50%.
-var smallerPolygon = GeometryEngine.Scale(polygon, GeometryEngine.LabelPoint(polygon), .5, .5);
+var smallerPolygon = GeometryEngine.Instance.Scale(polygon, GeometryEngine.Instance.LabelPoint(polygon), .5, .5);
 ```
 
 Add the moved polygon as a new part into the `polygonFromBuilder` instance.
@@ -252,11 +300,11 @@ polygonFromBuilder.AddPart(movedPolygon.Points);
 ```
 
 As a last step, you'll perform a topological operation by calculating the difference between the shrunken polygon, `smallerPolygon`, and the composite two-part polygon created from your original points and the `movedPolygon`.
- Since `GeometryEngine` is expecting a geometry instance, you need to convert (or build) the current state of the builder into an instance by calling its `ToGeometry()` method.
+ Since a geometry is expected, you need to convert (or build) the current state of the builder into an instance by calling its `ToGeometry()` method.
 
 ```c#
-// Use GeometryEngine to cut a hole out of the first part.
-var finalPolygon = GeometryEngine.Difference(polygonFromBuilder.ToGeometry(), smallerPolygon);
+// Use GeometryEngine.Instance to cut a hole out of the first part.
+var finalPolygon = GeometryEngine.Instance.Difference(polygonFromBuilder.ToGeometry(), smallerPolygon);
 ```
 
 The difference operation will cut a hole out of the `polygonFromBuilder` geometry. You'll use the subtracted area of the hole as your third part of the `finalPolygon` geometry describing an interior part.
@@ -268,7 +316,7 @@ The resulting polygon geometry and the orientation of the segments looks like th
 
 ### Performing relational operations
 
-The predefined relational operations in GeometryEngine are Contains, Crosses, Disjoint, Equal, Intersects, Overlaps, Touches, and Within. At 1.2, GeometryEngine has a new method called Relate, which allows you to create custom relational operations. You can read more about the Relate method at [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). 
+The predefined relational operations in GeometryEngine.Instance are Contains, Crosses, Disjoint, Equal, Intersects, Overlaps, Touches, and Within. At 1.2, GeometryEngine.Instance has a new method called Relate, which allows you to create custom relational operations. You can read more about the Relate method at [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im). 
 
 To see how the relational operations work, first review the definitions of dimensionality, interiors, boundaries, and exteriors for the basic geometry types. 
 
@@ -306,7 +354,7 @@ For the polyline shown below, the set of points comprising the boundary is shown
 The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
 
 
-![](http://Esri.github.io/arcgis-pro-sdk/images//Performing relational Operations/C7.jpg)
+![](http://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
 
 
 Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
@@ -321,7 +369,7 @@ In the following images, the blue geometry is A, and the red geometry is B.
 
 #### Predefined relational operations
 
-The predefined relational operations in GeometryEngine are
+The predefined relational operations in GeometryEngine.Instance are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
 
@@ -383,21 +431,15 @@ The predefined relational operations in GeometryEngine are
 
 ### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
 
-At 1.2, GeometryEngine has a new method called Relate, which allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. Note that at this time, the GeometryEngine.Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
+At 1.2, GeometryEngine.Instance has a new method called Relate, which allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. Note that at this time, the GeometryEngine.Instance.Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
 
-All of the predefined relational operations can be defined (to include Contains, Crosses, Disjoint, Equals, Intersects, Overlaps, Touches, and Within) using the GeometryEngine.Relate method, but it offers much more. A review of the predefined relational operations can be found at [Performing relational operations](#performing-relational-operations).
+All of the predefined relational operations can be defined (to include Contains, Crosses, Disjoint, Equals, Intersects, Overlaps, Touches, and Within) using the GeometryEngine.Instance.Relate method, but it offers much more. A review of the predefined relational operations can be found at [Performing relational operations](#performing-relational-operations).
 
 An explanation of DE-9IM, as well as examples, are given below. More information about DE-9IM can be found at https://en.wikipedia.org/wiki/DE-9IM or by downloading the OGC specification “OpenGIS Simple Features Specification For SQL Revision 1.1” from http://www.opengis.org.
 
 For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
                          
-
-          |  I(B)      |      B(B)   |	    	    E(B)
-:--------|:----------------------|:---------------|:------------|:-------------|:
-<b>I(A)</b>  |	dim(I(A)∩I(B))  |   dim(I(A)∩B(B))  |	dim(I(A)∩E(B))
-<b>B(A)</b>  |  dim(B(A)∩I(B))	|   dim(B(A)∩B(B))  |	dim(B(A)∩E(B))
-<b>E(A)</b>|	dim(E(A)∩I(B))	|    dim(E(A)∩B(B)) |	dim(E(A)∩E(B))
-
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
                             
                
 For example, consider two overlapping polygons and the associated DE-9IM. 
@@ -408,11 +450,7 @@ For example, consider two overlapping polygons and the associated DE-9IM.
                      
 
 
-                                             | 	I(B) |	B(B)  |	E(B)  |
-                                         :-------|:--------------|:----------|:---------|
-                                         <b>I(A)</b> |	2  |	1   |	2
-                                         <b>B(A)</b> |	1  |	0   |	1
-                                         <b>E(A)</b> |	2  |	1   |	2   
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
 
 
 
@@ -428,7 +466,7 @@ A pattern matrix represents all acceptable values for the DE-9IM of a spatial re
 
 The pattern matrix can be represented as a string of nine characters listed row by row from left to right.  For example, the pattern matrix given above for overlapping polygons can be represented by the string “212101212”. The string representing two geometries, not necessarily polygons, that overlap is “T\*T\*\*\*T\*\*”   .  
 
-The GeometryEngine.Relate method has the following signature:
+The GeometryEngine.Instance.Relate method has the following signature:
 > bool Relate(Geometry geometry1, Geometry geometry2, string relateString)
 
 where relateString is a string representation of a pattern matrix. 
@@ -443,19 +481,15 @@ Recall that Geometry A contains Geometry B if:
 
 Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing the intersection of the interiors must not be empty. Also, if no part of B is outside of A, the intersection of the exterior of A with the interior of B and the boundary of B should be empty. In other words, E(A)∩I(B) must be empty, and E(A)∩B(B) must be empty. There are no other requirements, so the rest of the cells are filled with *. 
 	      
-                                      |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	T  |	*  |	*
-                                    <b>B(A)</b>  |	*  |	*  |	*
-                                    <b>E(A)</b>  |	F  |	F  |	*         
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
 
  
 **Pattern matrix for Contains relationship**
 
 
-The string that you pass to the GeometryEngine.Relate method is “T\*\*\*\*\*FF\*”. 
+The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\*\*\*\*FF\*”. 
 #### Example 2: Does Geometry A completely contain Geometry B?
-The power of the GeometryEngine.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
+The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
  	 
 
 ![](http://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
@@ -469,15 +503,11 @@ As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be e
 Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
 
 
-                                      |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b> |	T  |	*  |	*
-                                    <b>B(A)</b>  |	F  |	F  |	*
-                                    <b>E(A)</b>  |	F  |	F  |	*
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
 
  **Pattern matrix for Completely Contains relationship**
 
-The string that you pass to the GeometryEngine.Relate method is now “T\*\*FF\*FF\*”.
+The string that you pass to the GeometryEngine.Instance.Relate method is now “T\*\*FF\*FF\*”.
 #### Example 3: Does Geometry A touch Geometry B?
 Recall that two geometries, A and B, touch if the intersection of their interiors is empty, but the intersection of A and B is not empty. The first requirement is that the intersection of their interiors, I(A)∩I(B), is empty. Given the first requirement, what does it mean to say that the intersection of A and B is not empty? It means that one of the following must be true:
 * Boundary of A intersect interior of B is not empty
@@ -490,15 +520,11 @@ Recall that two geometries, A and B, touch if the intersection of their interior
 The DE-9IM matrix for this case is:
 
 
-                                      |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	*  |	*
-                                    <b>B(A)</b>  |	T  |	*  |	*
-                                    <b>E(A)</b>  |	*  |	*  |	* 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
 
 
 
-The string that you pass to the GeometryEngine.Relate method is “F\*\*T\*\*\*\*\*”.
+The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*T\*\*\*\*\*”.
 
 What geometry types does this case apply to? The boundary of A is not empty, so you know that A is not a point or a multipoint. Therefore, A is a polygon or a polyline. B cannot be a polygon because then the interiors would intersect. If A is a polygon, then B must be a point or multipoint. If A is a polyline, then B must be a point, multipoint, or polyline. 
 
@@ -528,14 +554,10 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 The DE-9IM matrix for this case is:
 
 
-                                              |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	T  |	*
-                                    <b>B(A)</b>  |	*  |	*  |	*
-                                    <b>E(A)</b>  |	*  |	*  |	* 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
 
 
-The string that you pass to the GeometryEngine.Relate method is “FT\*\*\*\*\*\*\*”.
+The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*\*\*\*\*\*\*”.
 
 Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygon, then A is a point or multipoint. If B is a polyline, then A is a point, multipoint, or a polyline. 
 
@@ -543,14 +565,10 @@ Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygo
 
 The DE-9IM matrix for this case is:
                                 
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	*  |	*
-                                    <b>B(A)</b>  |	*  |	T  |	*
-                                    <b>E(A)</b>  |	*  |	*  |	* 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
 
 
-The string that you pass to the GeometryEngine.Relate method is “F\*\*\*T\*\*\*\*”.
+The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*T\*\*\*\*”.
 
 What geometry types does this example apply to? Neither A nor B has an empty boundary, so both A and B must be a polygon or a polyline. 
  	 	 
@@ -560,7 +578,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
 
 
 
-The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*” or “F\*\*\*T\*\*\*\*”. Which string you use depends on the geometry types. For example, to find out if Point A touches Polygon B, you pass the string “FT\*\*\*\*\*\*\*” to the GeometryEngine.Relate method. 
+The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*” or “F\*\*\*T\*\*\*\*”. Which string you use depends on the geometry types. For example, to find out if Point A touches Polygon B, you pass the string “FT\*\*\*\*\*\*\*” to the GeometryEngine.Instance.Relate method. 
 
 #### Example 4: Polygon A touches Polygon B at points only
 
@@ -574,14 +592,10 @@ From Example 3, you know that the relate string for Polygon A touches Polygon B 
 The DE-9IM matrix for this example is:
  
 
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	*  |	*
-                                    <b>B(A)</b>  |	*  |	1  |	*
-                                    <b>E(A)</b>  |	*  |	*  |	* 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
 
 
-The string that you pass to the GeometryEngine.Relate method is “F\*\*\*1\*\*\*\*”.
+The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*1\*\*\*\*”.
 
 #### Example 5: Polyline A is disjoint from Multipoint B
 
@@ -592,60 +606,33 @@ In this example, you want to know if Geometry A and Geometry B are disjoint but 
 
 Clearly, the interiors and boundaries must not intersect. This is the matrix so far: 
 
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	F  |	?
-                                    <b>B(A)</b>  |	F  |	F  |	?
-                                    <b>E(A)</b>  |	?  |	?  |	? 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
 
 Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
 
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	F  |	1
-                                    <b>B(A)</b>  |	F  |	F  |	?
-                                    <b>E(A)</b>  |	?  |	?  |	?
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
  
 The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
 
 
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	F  |	1
-                                    <b>B(A)</b>  |	F  |	F  |	0
-                                    <b>E(A)</b>  |	?  |	?  |	? 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
 
 
 Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
 
 The completed DE-9IM matrix is:
 
-
-                                             |	I(B)  |	B(B)  |	E(B)
-                                :-------|:-------|:--------|:-----------:
-                                    <b>I(A)</b>  |	F  |	F  |	1
-                                    <b>B(A)</b>  |	F  |	F  |	0
-                                    <b>E(A)</b>  |	0  |	F  |	2 
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
 
 
-The string that you pass to the GeometryEngine.Relate method is “FF1FF00F2”.
+The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
 
 ## Datum transformation
 ### Geographic transformation
 
 The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
 
-```
-Projected Coordinate                              Projected Coordinate (x, y)
-  System A1                                            System B2
-     |                                                    ^
-	 |                                                    |
-Projection                                            Projection
-     |                                                    |
-	 v                                                    |
-Geographic Coordinate  __ Geographic      ___\  Geographic Coordinate  (lon, lat)
-System A                  Transformation     /  System B               (λ,φ) 
-```
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
 
 When the spheroids are different, you need to first unproject from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then you convert the latitude and the longitude
 values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2.
@@ -669,7 +656,7 @@ ProjectionTransformation transformation = ProjectionTransformation.Create(etrs_u
 var mapPointInGermany = MapPointBuilder.CreateMapPoint(32693081.69, 5364738.25, SpatialReferenceBuilder.CreateSpatialReference(5652));
 
 // Perform the projection of the initial map point.
-var projectedPoint = GeometryEngine.ProjectEx(mapPointInGermany, transformation);
+var projectedPoint = GeometryEngine.Instance.ProjectEx(mapPointInGermany, transformation);
 ```
 
 ### Vertical Transformation
@@ -682,9 +669,9 @@ In order to project the z-coordinates of a geometry, the input and output spatia
 Some transformations require grid files that are not installed by default and require a separate installation. Download the "ArcGIS Pro Coordinate Systems Data" setup from [my.esri.com](http://my.esri.com/) and choose which grid files to install. 
 
 #### Modifications to the ArcGIS.Core.Geometry namespace
-To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and you must call the ```GeometryEngine.ProjectEx``` method and pass a ProjectionTransformation object.
+To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and you must call the ```GeometryEngine.Instance.ProjectEx``` method and pass a ProjectionTransformation object.
 
-Two new classes have been added to the ```ArcGIS.Core.Geometry``` namespace, ```HVDatumTransformation``` and ```CompositeHVDatumTransformation```. A ```CompositeHVDatumTransformation``` contains one or more ```HVDatumTransformation``` objects. Either a ```HVDatumTransformation``` or a ```CompositeHVDatumTransformation``` can be used to create a ```ProjectionTransformation``` object which is then passed to the ```GeometryEngine.ProjectEx``` method. 
+Two new classes have been added to the ```ArcGIS.Core.Geometry``` namespace, ```HVDatumTransformation``` and ```CompositeHVDatumTransformation```. A ```CompositeHVDatumTransformation``` contains one or more ```HVDatumTransformation``` objects. Either a ```HVDatumTransformation``` or a ```CompositeHVDatumTransformation``` can be used to create a ```ProjectionTransformation``` object which is then passed to the ```GeometryEngine.Instance.ProjectEx``` method. 
 
 If the required transformation is unknown, create the ```ProjectionTransformation``` from the input and output spatial references and, possibly, an extent of interest. A default transformation is selected based on the spatial references and extent of interest.
 
@@ -704,12 +691,12 @@ Here is a code sample to perform the projection.
 SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 5798);
 
 // Create the polyline to project
-List<Coordinate> coordinates = new List<Coordinate>()
+List<Coordinate3D> coordinates = new List<Coordinate3D>()
 {
-  new Coordinate(-160.608606, 21.705238, 3000),
-  new Coordinate(-159.426811, 21.075439, 5243),
-  new Coordinate(-156.151956, 20.765497, 10023),
-  new Coordinate(-155.511224, 19.526748, 13803)
+  new Coordinate3D(-160.608606, 21.705238, 3000),
+  new Coordinate3D(-159.426811, 21.075439, 5243),
+  new Coordinate3D(-156.151956, 20.765497, 10023),
+  new Coordinate3D(-155.511224, 19.526748, 13803)
 };
 
 Polyline polyline = PolylineBuilder.CreatePolyline(coordinates, inSR);
@@ -730,7 +717,7 @@ CompositeHVDatumTransformation compositeHVTransform = CompositeHVDatumTransforma
 ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateEx(inSR, outSR, compositeHVTransform);
 
 // Now project the polyline. Call ProjectEx to transform the z-coordinates as well as the xy-coordinates.
-Polyline projectedPolyline = GeometryEngine.ProjectEx(polyline, projectionTransformation) as Polyline;
+Polyline projectedPolyline = GeometryEngine.Instance.ProjectEx(polyline, projectionTransformation) as Polyline;
 
 // Print the coordinates of the projected polyline
 Console.WriteLine("Input polyline: ");
@@ -785,7 +772,7 @@ SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 56
 ProjectionTransformation projectionTransformation = ProjectionTransformation.CreateWithVertical(inSR, outSR);
 
 // Now project the point. Call ProjectEx to transform the z-coordinate.
-MapPoint projectedPoint = GeometryEngine.ProjectEx(point, projectionTransformation) as MapPoint;
+MapPoint projectedPoint = GeometryEngine.Instance.ProjectEx(point, projectionTransformation) as MapPoint;
 
 // Print the coordinates of the points
 Console.WriteLine("Input point: (" + point.X + ", " + point.Y + ", " + point.Z + ")");
@@ -805,5 +792,5 @@ Output point: (50, 41, 18)
 * Polygon and Polyline are multipart geometries, and each part contains one or more segments and two or more points.
 * SegmentCollection can be any mix of two point lines, elliptic arcs, or cubic Beziers.
 * Polygon parts are always closed, so the end point of the very last segment of each part or ring coincides with the start point of the first segment of that part or ring.
-* GeometryEngine contains convenience methods for performing spatial (relational and topological) operations.
+* GeometryEngine.Instance contains convenience methods for performing spatial (relational and topological) operations.
 * To project the height or z-coordinates of a geometry, both the input and output spatial references must have vertical coordinate systems, and Geometry.ProjectEx with an argument of type ProjectionTransformation must be called. If the transformation is unknown, create the ProjectionTransformation from the input and output spatial references and, possibly, the extent of interest. A transformation will be picked based on the spatial references and extent of interest.

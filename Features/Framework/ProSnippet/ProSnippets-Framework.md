@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -142,6 +142,30 @@ if (manager != null)
 Dockpane1ViewModel vm = FrameworkApplication.DockPaneManager.Find("MySample_Dockpane") as Dockpane1ViewModel;
 ```
   
+## Open the Backstage tab
+```cs
+//Opens the Backstage to the "About ArcGIS Pro" tab.
+FrameworkApplication.OpenBackstage("esri_core_aboutTab");
+```
+  
+## Access the current theme
+```cs
+//Gets the application's theme
+var theme = FrameworkApplication.ApplicationTheme;
+//ApplicationTheme enumeration
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Dark) {
+    //Dark theme
+}
+
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.HighContrast){
+    //High Contrast
+}
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default) {
+    //Light/Default theme
+}
+
+```
+  
 ## Display a Pro MessageBox
 ```cs
 ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Some Message", "Some title", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes);
@@ -255,7 +279,6 @@ public async Task Progressor_Cancelable()
   
 ## Get an Image Resource from the Current Assembly
 ```cs
-
 public static void ExampleUsage() {
     //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
     var img = ForImage("Dino32.png");
@@ -341,7 +364,6 @@ protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
 
 
 <!-- Manually modify page only after this tag -->
-
 ### Start ArcGIS Pro from the command line
 
 ```c#

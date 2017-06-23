@@ -43,7 +43,7 @@
 * [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
 * [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
 * [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
-* [Find a layers using partial name search](ProSnippets-MapAuthoring#find-a-layers-using-partial-name-search)<br>
+* [Find layers using partial name search](ProSnippets-MapAuthoring#find-layers-using-partial-name-search)<br>
 * [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
@@ -55,12 +55,26 @@
 * [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
 * [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
 * [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
+* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
 * [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
+* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
+* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
+* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
 * [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
 * [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
 * [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
 * [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
+* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
 * [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>

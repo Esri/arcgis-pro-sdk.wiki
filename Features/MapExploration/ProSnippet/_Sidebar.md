@@ -2,7 +2,7 @@
 
 ### ProSnippets: MapExploration
 
-* [Get the active map's name](ProSnippets-MapExploration#get-the-active-map-s-name)<br>
+* [Get the active map's name](ProSnippets-MapExploration#get-the-active-maps-name)<br>
 * [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>

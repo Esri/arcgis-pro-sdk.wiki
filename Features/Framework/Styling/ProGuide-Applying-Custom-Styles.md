@@ -6,7 +6,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          12/06/2016
-ArcGIS Pro:    1.4
+ArcGIS Pro:    2.0
 Visual Studio: 2015
 ```
 
@@ -36,7 +36,7 @@ To toggle themes, the application must be restarted. Note: the selected theme se
 
 **Prerequisite**
 
-Create a new add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in if need be. Call your Addin project 'CustomStyling'. Add the following project folders (within visual studio):
+Create a new add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in if need be. Call your Addin project 'CustomStyling'. Add the following project folders (within visual studio):
 
   * Resources
   * Themes

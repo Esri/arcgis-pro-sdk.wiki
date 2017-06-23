@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 

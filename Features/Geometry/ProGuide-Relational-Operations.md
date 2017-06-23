@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          04/27/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express existing relational operations.
@@ -63,8 +63,8 @@ In the previous image, consider the relationship of interiors, boundaries, and e
 //  E(A) |  T   |  *   |  *
 
 // returns true, as polygon A and B do overlap
-bool doTheyOverlap = GeometryEngine.Relate(polygonA, polygonB, "T*T***T**");
+bool doTheyOverlap = GeometryEngine.Instance.Relate(polygonA, polygonB, "T*T***T**");
 
 // returns false, as polygon A and C do not overlap
-doTheyOverlap = GeometryEngine.Relate(polygonA, polygonC, "T*T***T**");
+doTheyOverlap = GeometryEngine.Instance.Relate(polygonA, polygonC, "T*T***T**");
 ```

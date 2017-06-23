@@ -4,17 +4,17 @@ Language:      C# 6.0
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/12/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-This guide demonstrates how to create a map tool that uses a custom pop-up. You use the tool to select a set of features and display their feature content using HTML5/JavaScript in the custom pop-up control. See [ProConcepts Map Exploration, MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a map tool that uses a custom pop-up. You use the tool to select a set of features and display their feature content using HTML5/JavaScript in the custom pop-up control. See [ProConcepts Map Exploration, MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithCustomPopup. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithCustomPopup. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item CustomPopupTool.
 
 
@@ -29,7 +29,7 @@ Modify the Config.daml file tool item as follows:
 <tool id="CustomPopup_CustomPopupTool" caption="Pop-up (Customized)" 
      className="CustomPopupTool" loadOnClick="true" 
      smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png" 
-     condition="esri_mapping_mapPane">
+     condition="esri_mapping_mapPane" keytip="z2">
   <tooltip heading="Pop-up (Customized)">
     Shows a custom pop-up for features in the map.<disabledText /></tooltip>
 </tool>
@@ -276,4 +276,4 @@ Try the custom pop-up tool, and select some states as shown here:
 
 ![5MapTool2D.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D.png "MapTool 2D Custom Pop-up") 
 
-![5MapTool2D-2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D-2.png "MapTool 2D Custom Pop-up Complete") 
+![5MapTool2D_2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/5MapTool2D_2.png "MapTool 2D Custom Pop-up Complete") 

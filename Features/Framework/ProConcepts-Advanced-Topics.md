@@ -3,13 +3,13 @@ Language:              C# and Visual Basic
 Subject:               Framework 
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  12/30/2016  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Date:                  5/24/2016  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015  , 2017
 .NET Target Framework: 4.6.1  
 ```
 
-This guide contains advanced concepts regarding ArcGIS Add-ins.
+This guide contains advanced concepts regarding ArcGIS Add-ins and Configurations.
 
 * [Configure build server to build add-ins and configurations](#configure-build-server-to-build-add-ins-and-configurations)
 * [Add-in versioning](#add-in-versioning)
@@ -19,7 +19,9 @@ This guide contains advanced concepts regarding ArcGIS Add-ins.
   * [3. Current User well-known folders](#3-current-user-well-known-folders)
   * [4. Default folder](#4-default-folder)
   * [Control order of loading using DAML](#control-order-of-loading-using-daml)
+* [Configuration loading scheme](#configurations-loading-scheme)
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
+* [Obfuscation](#obfuscation)
 
 ********
 
@@ -27,9 +29,9 @@ This guide contains advanced concepts regarding ArcGIS Add-ins.
 
 The standard build process of an ArcGIS Pro add-in and configuration will install the add-in or configuration for debugging purposes after the compilation completes. The installation process will fail if ArcGIS Pro is not installed on the build machine resulting in a build failure. Although not an issue for developers actively coding, compiling, debugging, etc. on their own machines, requiring an install of ArcGIS Pro can be a problem for a build server environment.
 
-Therefore, starting with ArcGIS Pro SDK 1.4, build servers can be configured to compile add-ins and configurations without installing ArcGIS Pro. It is still necessary to deploy the ArcGIS Pro extension assemblies, etc. to the build server in their correct locations to satisfy compilation requirements. To configure your build server without installing ArcGIS Pro, follow these steps: 
+Therefore, since version 1.4, build servers can be configured to compile add-ins and configurations without installing ArcGIS Pro. It is still necessary to deploy the ArcGIS Pro extension assemblies, etc. to the build server in their correct locations to satisfy compilation requirements. 
 
-Note: Substitute `C:\Program Files\ArcGIS\Pro\bin` for the path to your ArcGIS Pro bin folder location.
+To configure your build server without installing ArcGIS Pro, follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
 
 1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration depends upon to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively. 
 
@@ -103,15 +105,17 @@ The versions are stored as attributes on the DAML AddInInfo element:
 These attributes are required.
 
 **desktopVersion**  
-This is the minimum version of ArcGIS Pro that is required to load a particular add-in or configuration. It is generated when the add-in or configuration Visual Studio project is created. It should **not** be changed. 
+This is the minimum version of ArcGIS Pro that is required to load a particular add-in or configuration. It is generated when the add-in or configuration Visual Studio project is created. It should **not** be changed unless you intend to migrate your add-in or configuration to a different version of Pro. 
 
-Add-ins and configurations are **forwards** compatible across all minor versions of ArcGIS Pro. Add-ins and configurations are not forwards compatible across major versions (eg 2.x, 3.x, etc). Add-ins and configurations are not backwards compatible across **any** versions of ArcGIS Pro.
+Add-ins and configurations are **forwards** compatible across all minor versions of ArcGIS Pro. Add-ins and configurations are not forward compatible across major versions (eg 2.x, 3.x, etc). Add-ins and configurations are not backwards compatible across **any** versions of ArcGIS Pro.
 
 For example: 
 
 An add-in was created with a desktopVersion=`1.2.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 1.2 to load but can additionally be loaded by ArcGIS Pro 1.3 and ArcGIS Pro 1.4 (and a 1.5, 1.6, etc.). It **cannot** be loaded by ArcGIS Pro 1.1 (no backward compatibility). It **cannot** be loaded by an ArcGIS Pro 2.0 or later (forwards compatible across minor versions only).
 
 An add-in was created with a desktopVersion=`1.4.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 1.4 to load but could additionally be loaded by a ArcGIS Pro 1.5, 1.6, etc. It **cannot** be loaded by ArcGIS Pro 1.3 or earlier (no backward compatibility). It **cannot** be loaded by an ArcGIS Pro 2.0 or later (forwards compatible across minor versions only).
+
+Consult [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) if you need to migrate your 1.x add-in or configuration to 2.0.
 
 **version**  
 `version` is the version of the add-in or configuration and is metadata provided to the add-in or configuration author for their own use. It should be edited by hand as necessary. 
@@ -128,7 +132,7 @@ Assuming no issues with `desktopVersion`: Two versions of an add-in are installe
 
 ArcGIS Pro framework will detect and load add-ins from "well-known" folders and the logged on user's default folder at start-up. The order of precedence in processing well-known folders and the default folder for add-ins is as follows:
 
- 1. Well-known folders declared within the DAML of a Configuration. See [Addins Child Elements](ProConcepts-Configurations-Manager#addins-child-elements)
+ 1. Well-known folders declared within the DAML of a Configuration. See [Addins Child Elements](ProConcepts-Configurations#addins-child-elements)
  1. Admin well-known folders. See [HKLM Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys)
  1. Current user well-known folders. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys-1)
  1. Default folder
@@ -137,7 +141,7 @@ Add-ins within a given well-known folder are loaded in alphabetical order determ
 
 #### 1. Configurations defined well-known folders
 
-If you are running an [ArcGIS Pro Managed Configuration](ProConcepts-Configurations-Manager) you can define well-known folders for add-ins as part of your configuration DAML definition. Configurations are defined in DAML using a `Configuration` top-level element. Within the configuration DAML, add an `AddIns` child element that, in turn, can contain a collection of `AdditionalWellKnownFolder` elements, 1 per well-known folder. Any well-known folder specified as part of a configuration will be processed before any others (admin, user, default). See [Addins Child Elements](ProConcepts-Configurations-Manager#addins-child-elements) for more details.
+If you are running an [ArcGIS Pro Managed Configuration](ProConcepts-Configurations) you can define well-known folders for add-ins as part of your configuration DAML definition. Configurations are defined in DAML using a `Configuration` top-level element. Within the configuration DAML, add an `AddIns` child element that, in turn, can contain a collection of `AdditionalWellKnownFolder` elements, 1 per well-known folder. Any well-known folder specified as part of a configuration will be processed before any others (admin, user, default). See [ProConcepts Configurations, AdditionalWellKnownFolder](ProConcepts-Configurations#addins-child-elements) for more details.
 
 In the following DAML snippet a managed configuration has been defined that defines one additional well-known folder `\\NetworkShare\public\add-ins-config`. When ArcGIS Pro runs this particular configuration it will scan its well-known folder first for any add-ins.
 
@@ -211,9 +215,16 @@ For example:
 
 In this case, the given add-in, "Add-in A", will load after its add-in dependency, "Add-in B", regardless of their location within any well-known folders or default folder.
 
+### Configurations Loading Scheme
+
+When a configuration is specified on the [command line](ProGuide-Command-lines-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
+
+ 1. A well-known folder declared within the [ConfigurationFolder](ArcGIS-Pro-Registry-Keys#configurationfolder) registry key.
+ 1. The default configuration folder: `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`
+
+Only one configuration can be loaded per session.
+
 ### Loading 3rd Party Assembly References
-
-
 
 In certain cases, your Add-in or Configuration may need to reference 3rd party assemblies for added functionality. This may be to integrate additional UI controls (such as Telerik), Nugets, utility libraries, etc. Pro probes the following locations, in order, when attempting to resolve references within your Add-in or Configuration:
 
@@ -223,11 +234,16 @@ In certain cases, your Add-in or Configuration may need to reference 3rd party a
 4. The Add-in or Configuration assembly cache folder*
 5. The GAC**
 
-*When your Add-in or Configuration is compiled, any 3rd party assembly references are added to the .esriAddinX archive or .proConfigX archive respectively within a folder called "Install". At runtime, the contents of the archive's Install folder along with the Add-in or Configuration dll itself are copied to the ArcGIS Pro assembly cache. The assembly cache is updated whenever the date of the Add-in or Configuration archive is more recent than the date of its assembly cache folder.
+*3rd party assembly references are added to the .esriAddinX archive or .proConfigX archive respectively within a folder called "Install" during compilation. At runtime, the archive's Install folder contents along with the Add-in or Configuration dll are copied to the ArcGIS Pro assembly cache. The assembly cache is updated by Pro Framework on start-up whenever the date of an Add-in or Configuration archive being loaded is more recent than the date of its corresponding assembly cache folder.
 
-The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro\AssemblyCache` folder but is hidden by default (within Windows Explorer). Change your folder view settings to see the `AssemblyCache` directory (uncheck 'Hide protected operating system files' in Folder Options). Each archive's Install content is copied to a subfolder within the AssemblyCache named with the GUID id of its parent Add-in or Configuration. Note: `<user_name>` in the path corresponds to the `<user_name>` of the current logged-on user.
+Each archive's Install content is copied to a subfolder within the AssemblyCache named with the GUID id of its parent Add-in or Configuration. When an Add-in or Configuration is loaded, 3rd party assemblies in its assembly cache are also loaded (on demand, when types within them are referenced).
 
-When an Add-in or Configuration is loaded, 3rd party assemblies in its assembly cache are also loaded (on demand, when types within them are referenced). 
+The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro\AssemblyCache` folder but is hidden by default (within Windows Explorer). Change your folder view settings to see the `AssemblyCache` directory (uncheck 'Hide protected operating system files' in Folder Options).  
 
 **The GAC is probed for strong named assemblies only.
 
+### Obfuscation
+
+Obfuscation helps to protect the intellectual property contained in .NET Framework applications. Obfuscation tools rearrange code blocks to complicate decompiling. They also might encrypt strings that contain sensitive data. ArcGIS Pro add-ins and configurations can be obfuscated using any 3rd party obfuscating tools. However there are certain guidelines to follow while obfuscating the add-ins and configurations so that you do not encounter run-time issues.
+
+All classes that derive from [ArcGIS.Desktop.Framework.Contracts](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  

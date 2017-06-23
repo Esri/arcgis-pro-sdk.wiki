@@ -4,17 +4,17 @@ Language:      C# 6.0
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/12/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-This guide demonstrates how to create a simple map tool for feature selection. See [ProConcepts Map Exploration, MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a simple map tool for feature selection. See [ProConcepts Map Exploration, MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project MapToolSelect. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project MapToolSelect. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolSelect.  
 ![1MapTool.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool.png "Add MapTool Item") 
 
@@ -93,4 +93,4 @@ Try the selection tool on the 3D scene as shown here:
 
 Verify the updated feature selection.
 
-![1MapTool3D-2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D-2.png "MapTool 3D Selection Completed") 
+![1MapTool3D_2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D_2.png "MapTool 3D Selection Completed") 

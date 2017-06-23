@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -25,28 +25,28 @@ StyleProjectItem style = ProjectStyles.First(x => x.Name == "NameOfTheStyle");
 ```cs
 //Full path for the new style file (.stylx) to be created
 string styleToCreate = @"C:\Temp\NewStyle.stylx";
-await Project.Current.CreateStyleAsync(styleToCreate);
+await QueuedTask.Run(() => StyleHelper.CreateStyle(Project.Current, styleToCreate));
 ```
   
 ## How to add a style to project
 ```cs
 //For ArcGIS Pro system styles, just pass in the name of the style to add to the project
-await Project.Current.AddStyleAsync("3D Vehicles");
+await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, "3D Vehicles"));
 
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.AddStyleAsync(customStyleToAdd);
+await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, customStyleToAdd));
 
 ```
   
 ## How to remove a style from project
 ```cs
-//For ArcGIS Pro system styles,, just pass in the name of the style to remove from the project
-await Project.Current.RemoveStyleAsync("3D Vehicles");
+//For ArcGIS Pro system styles, just pass in the name of the style to remove from the project
+await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, "3D Vehicles"));
 
 //For custom styles, pass in the full path to the style file on disk
-string customStyleToRemove = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.RemoveStyleAsync(customStyleToRemove);
+string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
+await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, customStyleToAdd));
 
 ```
   
@@ -86,11 +86,11 @@ public Task RemoveStyleItemAsync(StyleProjectItem style, StyleItem itemToRemove)
 public async Task<bool> CanUpgradeStyleAsync(string stylePath)
 {
   //Add the style to the current project
-  await Project.Current.AddStyleAsync(stylePath);
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
   StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
 
   //returns true if style can be upgraded
-  return style.CanBeUpgraded();
+  return style.CanUpgrade;
 }
 ```
   
@@ -100,11 +100,11 @@ public async Task<bool> CanUpgradeStyleAsync(string stylePath)
 public async Task<bool> IsReadOnly(string stylePath)
 {
   //Add the style to the current project
-  await Project.Current.AddStyleAsync(stylePath);
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
   StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
 
   //returns true if style is read-only
-  return style.IsReadOnly();
+  return style.IsReadOnly;
 }
 ```
   
@@ -114,11 +114,11 @@ public async Task<bool> IsReadOnly(string stylePath)
 public async Task<bool> IsCurrent(string stylePath)
 {
   //Add the style to the current project
-  await Project.Current.AddStyleAsync(stylePath);
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
   StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
 
   //returns true if style matches the current Pro version
-  return style.IsCurrent();
+  return style.IsCurrent;
 }
 ```
   
@@ -130,13 +130,13 @@ public async Task<bool> UpgradeStyleAsync(string stylePath)
   bool success = false;
 
   //Add the style to the current project
-  await Project.Current.AddStyleAsync(stylePath);
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
   StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
 
   //Verify that style can be upgraded
-  if (style.CanBeUpgraded())
+  if (style.CanUpgrade)
   {
-    success = await StyleHelper.UpgradeStyleAsync(style);
+    success = await QueuedTask.Run(() => StyleHelper.UpgradeStyle(style));
   }
   //return true if style was upgraded
   return success;
@@ -147,7 +147,7 @@ public async Task<bool> UpgradeStyleAsync(string stylePath)
 ```cs
 await QueuedTask.Run(() =>
 {
-  CIMPointSymbol pointSymbol = SymbolFactory.ConstructPointSymbol(ColorFactory.RedRGB, 10.0);
+  CIMPointSymbol pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0);
 });
 ```
   
@@ -155,7 +155,7 @@ await QueuedTask.Run(() =>
 ```cs
 await QueuedTask.Run(() =>
 {
-  CIMPointSymbol starPointSymbol = SymbolFactory.ConstructPointSymbol(ColorFactory.RedRGB, 10.0, SimpleMarkerStyle.Star);
+  CIMPointSymbol starPointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
 });
 ```
   
@@ -163,57 +163,57 @@ await QueuedTask.Run(() =>
 ```cs
 await QueuedTask.Run(() =>
 {
-  CIMMarker marker = SymbolFactory.ConstructMarker(ColorFactory.GreenRGB, 8.0, SimpleMarkerStyle.Pushpin);
-  CIMPointSymbol pointSymbolFromMarker = SymbolFactory.ConstructPointSymbol(marker);
+  CIMMarker marker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.GreenRGB, 8.0, SimpleMarkerStyle.Pushpin);
+  CIMPointSymbol pointSymbolFromMarker = SymbolFactory.Instance.ConstructPointSymbol(marker);
 });
 ```
   
 ## How to construct a point symbol from a file on disk
 ```cs
 //The following file formats can be used to create the marker: DAE, 3DS, FLT, EMF, JPG, PNG, BMP, GIF
-CIMMarker markerFromFile = await SymbolFactory.ConstructMarkerFromFileAsync(@"C:\Temp\fileName.dae");
+CIMMarker markerFromFile = await QueuedTask.Run(() => SymbolFactory.Instance.ConstructMarkerFromFile(@"C:\Temp\fileName.dae"));
 
-CIMPointSymbol pointSymbolFromFile = SymbolFactory.ConstructPointSymbol(markerFromFile);
+CIMPointSymbol pointSymbolFromFile = SymbolFactory.Instance.ConstructPointSymbol(markerFromFile);
 
 ```
   
 ## How to construct a polygon symbol of specific color and fill style
 ```cs
-CIMPolygonSymbol polygonSymbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid);
+CIMPolygonSymbol polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
 
 ```
   
 ## How to construct a polygon symbol of specific color, fill style and outline
 ```cs
-CIMStroke outline = SymbolFactory.ConstructStroke(ColorFactory.BlueRGB, 2.0, SimpleLineStyle.Solid);
-CIMPolygonSymbol fillWithOutline = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid, outline);
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
+CIMPolygonSymbol fillWithOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, outline);
 
 ```
   
 ## How to construct a polygon symbol without an outline
 ```cs
-CIMPolygonSymbol fillWithoutOutline = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid, null);
+CIMPolygonSymbol fillWithoutOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, null);
 
 ```
   
 ## How to construct a line symbol of specific color, size and line style
 ```cs
-CIMLineSymbol lineSymbol = SymbolFactory.ConstructLineSymbol(ColorFactory.BlueRGB, 4.0, SimpleLineStyle.Solid);
+CIMLineSymbol lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
 
 ```
   
 ## How to construct a line symbol from a stroke
 ```cs
-CIMStroke stroke = SymbolFactory.ConstructStroke(ColorFactory.BlackRGB, 2.0);
-CIMLineSymbol lineSymbolFromStroke = SymbolFactory.ConstructLineSymbol(stroke);
+CIMStroke stroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2.0);
+CIMLineSymbol lineSymbolFromStroke = SymbolFactory.Instance.ConstructLineSymbol(stroke);
 
 ```
   
 ## How to construct a multilayer line symbol with circle markers on the line ends
 ```cs
 //These methods must be called within the lambda passed to QueuedTask.Run
-var lineStrokeRed = SymbolFactory.ConstructStroke(ColorFactory.RedRGB, 4.0);
-var markerCircle = SymbolFactory.ConstructMarker(ColorFactory.RedRGB, 12, SimpleMarkerStyle.Circle);
+var lineStrokeRed = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 4.0);
+var markerCircle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Circle);
 markerCircle.MarkerPlacement = new CIMMarkerPlacementOnVertices()
 {
   AngleToLine = true,
@@ -230,14 +230,14 @@ var lineSymbolWithCircles = new CIMLineSymbol()
 ## How to construct a multilayer line symbol with an arrow head on the end
 ```cs
 //These methods must be called within the lambda passed to QueuedTask.Run
-var markerTriangle = SymbolFactory.ConstructMarker(ColorFactory.RedRGB, 12, SimpleMarkerStyle.Triangle);
+var markerTriangle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Triangle);
 markerTriangle.Rotation = -90; // or -90
 markerTriangle.MarkerPlacement = new CIMMarkerPlacementOnLine() { AngleToLine = true, RelativeTo = PlacementOnLineRelativeTo.LineEnd };
 
 var lineSymbolWithArrow = new CIMLineSymbol()
 {
   SymbolLayers = new CIMSymbolLayer[2] { markerTriangle,
-              SymbolFactory.ConstructStroke(ColorFactory.RedRGB, 2)
+              SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 2)
           }
 };
 
@@ -245,7 +245,7 @@ var lineSymbolWithArrow = new CIMLineSymbol()
   
 ## How to get symbol reference from a symbol
 ```cs
-CIMPolygonSymbol symbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB);
+CIMPolygonSymbol symbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB);
 
 //Get symbol reference from the symbol
 CIMSymbolReference symbolReference = symbol.MakeSymbolReference();
@@ -276,7 +276,7 @@ public Task<IList<SymbolStyleItem>> GetPointSymbolsFromStyleAsync(StyleProjectIt
     throw new System.ArgumentNullException();
 
   //Search for point symbols
-  return style.SearchSymbolsAsync(StyleItemType.PointSymbol, searchString);
+  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PointSymbol, searchString));
 }
 ```
   
@@ -288,37 +288,37 @@ public Task<IList<SymbolStyleItem>> GetLineSymbolsFromStyleAsync(StyleProjectIte
     throw new System.ArgumentNullException();
 
   //Search for line symbols
-  return style.SearchSymbolsAsync(StyleItemType.LineSymbol, searchString);
+  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.LineSymbol, searchString));
 }
 ```
   
 ## How to search for polygon symbols in a style
 ```cs
-public Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
+public async Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
 {
   if (style == null)
     throw new System.ArgumentNullException();
 
   //Search for polygon symbols
-  return style.SearchSymbolsAsync(StyleItemType.PolygonSymbol, searchString);
+  return await QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PolygonSymbol, searchString));
 }
 ```
   
 ## How to search for colors in a style
 ```cs
-public Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem style, string searchString)
+public async Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem style, string searchString)
 {
   if (style == null)
     throw new System.ArgumentNullException();
 
   //Search for colors
-  return style.SearchColorsAsync(searchString);
+  return await QueuedTask.Run(() => style.SearchColors(searchString));
 }
 ```
   
 ## How to search for color ramps in a style
 ```cs
-public Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectItem style, string searchString)
+public async Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectItem style, string searchString)
 {
   //StyleProjectItem can be "ColorBrewer Schemes (RGB)", "ArcGIS 2D"...
   if (style == null)
@@ -326,7 +326,7 @@ public Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectI
 
   //Search for color ramps
   //Color Ramp searchString can be "Spectral (7 Classes)", "Pastel 1 (3 Classes)", "Red-Gray (10 Classes)"..
-  return style.SearchColorRampsAsync(searchString);
+  return await QueuedTask.Run(() => style.SearchColorRamps(searchString));
 }
 ```
   
@@ -338,7 +338,7 @@ public Task<IList<NorthArrowStyleItem>> GetNorthArrowsFromStyleAsync(StyleProjec
     throw new System.ArgumentNullException();
 
   //Search for north arrows
-  return style.SearchNorthArrowsAsync(searchString);
+  return QueuedTask.Run(() => style.SearchNorthArrows(searchString));
 }
 ```
   
@@ -350,7 +350,7 @@ public Task<IList<ScaleBarStyleItem>> GetScaleBarsFromStyleAsync(StyleProjectIte
     throw new System.ArgumentNullException();
 
   //Search for scale bars
-  return style.SearchScaleBarsAsync(searchString);
+  return QueuedTask.Run(() => style.SearchScaleBars(searchString));
 }
 ```
   
@@ -362,7 +362,7 @@ public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(Sty
     throw new System.ArgumentNullException();
 
   //Search for standard label placement
-  return style.SearchLabelPlacementsAsync(StyleItemType.StandardLabelPlacement, searchString);
+  return QueuedTask.Run(() => style.SearchLabelPlacements(StyleItemType.StandardLabelPlacement, searchString));
 }
 ```
   
@@ -432,32 +432,32 @@ public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, Symbo
 //         .Where(fl => fl.ShapeType == esriGeometryType.esriGeometryPoint);
 //   await ApplySymbolToFeatureLayerAsync(pointFeatureLayer.FirstOrDefault(), "Fire Station");
 
-    public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string symbolName)
-    {                       
-        return QueuedTask.Run(async () =>
-        {
-            //Get the ArcGIS 2D System style from the Project
-            var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string symbolName)
+{
+  return QueuedTask.Run(async () =>
+  {
+          //Get the ArcGIS 2D System style from the Project
+          var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
 
-            //Search for the symbolName style items within the ArcGIS 2D style project item.
-            var items = await arcGIS2DStyle.SearchSymbolsAsync(StyleItemType.PointSymbol, symbolName);
+          //Search for the symbolName style items within the ArcGIS 2D style project item.
+          var items = await QueuedTask.Run(() => arcGIS2DStyle.SearchSymbols(StyleItemType.PointSymbol, symbolName));
 
-            //Gets the CIMSymbol
-            CIMSymbol symbol = items.FirstOrDefault().Symbol;
+          //Gets the CIMSymbol
+          CIMSymbol symbol = items.FirstOrDefault().Symbol;
 
-            //Get the renderer of the point feature layer
-            CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+          //Get the renderer of the point feature layer
+          CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
 
-            //Set symbol's real world setting to be the same as that of the feature layer
-            symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
+          //Set symbol's real world setting to be the same as that of the feature layer
+          symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
 
-            //Apply the symbol to the feature layer's current renderer
-            renderer.Symbol = symbol.MakeSymbolReference();
+          //Apply the symbol to the feature layer's current renderer
+          renderer.Symbol = symbol.MakeSymbolReference();
 
-            //Appy the renderer to the feature layer
-            featureLayer.SetRenderer(renderer);
-        });            
-    }
+          //Appy the renderer to the feature layer
+          featureLayer.SetRenderer(renderer);
+  });
+}
 ```
   
 ## How to apply a color ramp from a style to a feature layer
@@ -471,7 +471,7 @@ public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields
     StyleProjectItem style =
       Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ColorBrewer Schemes (RGB)");
     if (style == null) return;
-    var colorRampList = await style.SearchColorRampsAsync("Red-Gray (10 Classes)");
+    var colorRampList = await QueuedTask.Run(() => style.SearchColorRamps("Red-Gray (10 Classes)"));
     if (colorRampList == null || colorRampList.Count == 0) return;
     CIMColorRamp cimColorRamp = null;
     CIMRenderer renderer = null;
@@ -496,7 +496,7 @@ Map map = MapView.Active.Map;
 ```cs
 await QueuedTask.Run(() =>
     {
-var map = MapFactory.CreateMap(mapName, basemap: Basemap.ProjectDefault);
+var map = MapFactory.Instance.CreateMap(mapName, basemap: Basemap.ProjectDefault);
 //TODO: use the map...
 
     });
@@ -535,9 +535,9 @@ Map map = null;
 //Assume we get the selected webmap from the Project pane's Portal tab
 if (Project.Current.SelectedItems.Count > 0)
 {
-  if (MapFactory.CanCreateMapFrom(Project.Current.SelectedItems[0]))
+  if (MapFactory.Instance.CanCreateMapFrom(Project.Current.SelectedItems[0]))
   {
-    map = await MapFactory.CreateMapAsync(Project.Current.SelectedItems[0]);
+    map = MapFactory.Instance.CreateMapFromItem(Project.Current.SelectedItems[0]);
     await ProApp.Panes.CreateMapPaneAsync(map);
   }
 }
@@ -546,9 +546,10 @@ if (Project.Current.SelectedItems.Count > 0)
   
 ## Get Map Panes
 ```cs
-public static IEnumerable<IMapPane> GetMapPanes() {
-    //Sorted by Map Uri
-    return ProApp.Panes.OfType<IMapPane>().OrderBy((mp) => mp.MapView.Map.URI ?? mp.MapView.Map.Name);
+public static IEnumerable<IMapPane> GetMapPanes()
+{
+  //Sorted by Map Uri
+  return ProApp.Panes.OfType<IMapPane>().OrderBy((mp) => mp.MapView.Map.URI ?? mp.MapView.Map.Name);
 }
 ```
   
@@ -556,20 +557,20 @@ public static IEnumerable<IMapPane> GetMapPanes() {
 ```cs
 public static IReadOnlyList<Map> GetMapsFromMapPanes()
 {
-    //Gets the unique list of Maps from all the MapPanes.
-    //Note: The list of maps retrieved from the MapPanes
-    //maybe less than the total number of Maps in the project.
-    //It depends on what maps the user has actually opened.
-    var mapPanes = ProApp.Panes.OfType<IMapPane>()
-                .GroupBy((mp) => mp.MapView.Map.URI).Select(grp => grp.FirstOrDefault());
-    List<Map> uniqueMaps = new List<Map>();
-    foreach (var pane in mapPanes)
-        uniqueMaps.Add(pane.MapView.Map);
-    return uniqueMaps;
+  //Gets the unique list of Maps from all the MapPanes.
+  //Note: The list of maps retrieved from the MapPanes
+  //maybe less than the total number of Maps in the project.
+  //It depends on what maps the user has actually opened.
+  var mapPanes = ProApp.Panes.OfType<IMapPane>()
+              .GroupBy((mp) => mp.MapView.Map.URI).Select(grp => grp.FirstOrDefault());
+  List<Map> uniqueMaps = new List<Map>();
+  foreach (var pane in mapPanes)
+    uniqueMaps.Add(pane.MapView.Map);
+  return uniqueMaps;
 }
 ```
   
-## Find a layers using partial name search
+## Find layers using partial name search
 ```cs
 Map map = MapView.Active.Map;
 IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.IndexOf(partialName, StringComparison.CurrentCultureIgnoreCase) >= 0);
@@ -591,14 +592,14 @@ IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.In
 string url = @"c:\data\project.gdb\roads";  //FeatureClass of a FileGeodatabase
 
 Uri uri = new Uri(url);
-await QueuedTask.Run(() => LayerFactory.CreateLayer(uri, MapView.Active.Map));
+await QueuedTask.Run(() => LayerFactory.Instance.CreateLayer(uri, MapView.Active.Map));
 
 ```
   
 ## Create a feature layer with class breaks renderer with defaults
 ```cs
 await QueuedTask.Run(() =>
-  LayerFactory.CreateFeatureLayer(
+  LayerFactory.Instance.CreateFeatureLayer(
     new Uri(@"c:\data\countydata.gdb\counties"),
     MapView.Active.Map,
     layerName: "Population Density (sq mi) Year 2010",
@@ -612,7 +613,10 @@ await QueuedTask.Run(() =>
 string colorBrewerSchemesName = "ColorBrewer Schemes (RGB)";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
 string colorRampName = "Greens (Continuous)";
-IList<ColorRampStyleItem> colorRampList = await style.SearchColorRampsAsync(colorRampName);
+IList<ColorRampStyleItem> colorRampList = await QueuedTask.Run(() =>
+{
+  return style.SearchColorRamps(colorRampName);
+});
 ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
@@ -623,15 +627,15 @@ await QueuedTask.Run(() =>
     ClassificationMethod = ArcGIS.Core.CIM.ClassificationMethod.NaturalBreaks,
     BreakCount = 6,
     ColorRamp = colorRamp.ColorRamp,
-    SymbolTemplate = SymbolFactory.ConstructPolygonSymbol(
-                      ColorFactory.Green, SimpleFillStyle.Solid, null).MakeSymbolReference(),
+    SymbolTemplate = SymbolFactory.Instance.ConstructPolygonSymbol(
+                      ColorFactory.Instance.GreenRGB, SimpleFillStyle.Solid, null).MakeSymbolReference(),
     ExclusionClause = "CROP_ACR07 = -99",
-    ExclusionSymbol = SymbolFactory.ConstructPolygonSymbol(
-                      ColorFactory.Red, SimpleFillStyle.Solid, null).MakeSymbolReference(),
+    ExclusionSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+                      ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, null).MakeSymbolReference(),
     ExclusionLabel = "No yield",
   };
 
-  LayerFactory.CreateFeatureLayer(new Uri(@"c:\Data\CountyData.gdb\Counties"),
+  LayerFactory.Instance.CreateFeatureLayer(new Uri(@"c:\Data\CountyData.gdb\Counties"),
       MapView.Active.Map, layerName: "Crop", rendererDefinition: gcDef);
 });
 
@@ -642,11 +646,11 @@ await QueuedTask.Run(() =>
 await QueuedTask.Run(() =>
 {
   String[] fields = new string[] { "Type" }; //field to be used to retrieve unique values
-  CIMPointSymbol pointSym = SymbolFactory.ConstructPointSymbol(
-            ColorFactory.Green, 16.0, SimpleMarkerStyle.Pushpin);  //construting a point symbol as a template symbol
+  CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(
+            ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Pushpin);  //constructing a point symbol as a template symbol
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
-  //constructing rederer definition for unique value renderer
+  //constructing renderer definition for unique value renderer
   UniqueValueRendererDefinition uniqueValueRendererDef = new UniqueValueRendererDefinition(fields, symbolPointTemplate);
 
   //creating a unique value renderer
@@ -672,7 +676,7 @@ await QueuedTask.Run(() =>
     Srid = "102008",
     SqlQuery = "select * from MySDE.dbo.STATES"
   };
-  FeatureLayer flyr = (FeatureLayer)LayerFactory.CreateLayer(sqldc, map, layerName: "States");
+  FeatureLayer flyr = (FeatureLayer)LayerFactory.Instance.CreateLayer(sqldc, map, layerName: "States");
 });
 ```
   
@@ -756,117 +760,392 @@ MessageBox.Show(String.Format("Total features that matched the search criteria: 
 ## Create a raster layer
 ```cs
 string url = @"C:\Images\Italy.tif";
-RasterLayer rasterLayer = (RasterLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
+await QueuedTask.Run(() =>
+{
+  // Create a raster layer using a path to an image.
+  // Note: You can create a raster layer from a url, project item, or data connection.
+  rasterLayer = (RasterLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+});
 ```
   
 ## Update the raster colorizer on a raster layer
 ```cs
-// Get the colorizer from the raster layer
-CIMRasterColorizer rasterColorizer = rasterLayer.GetColorizer();
-// Update raster colorizer properties
-rasterColorizer.Brightness = 10;
-rasterColorizer.Contrast = -5;
-rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
-// Update the raster layer with the changed colorizer
-rasterLayer.SetColorizer(rasterColorizer);
+await QueuedTask.Run(() =>
+{
+  // Get the colorizer from the raster layer.
+  CIMRasterColorizer rasterColorizer = rasterLayer.GetColorizer();
+  // Update raster colorizer properties.
+  rasterColorizer.Brightness = 10;
+  rasterColorizer.Contrast = -5;
+  rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
+  // Update the raster layer with the changed colorizer.
+  rasterLayer.SetColorizer(rasterColorizer);
+});
 ```
   
 ## Update the RGB colorizer on a raster layer
 ```cs
-// Get the colorizer from the raster layer
-CIMRasterColorizer rColorizer = rasterLayer.GetColorizer();
-// Check if the colorizer is an RGB colorizer
-if (rColorizer is CIMRasterRGBColorizer)
+await QueuedTask.Run(() =>
 {
+  // Get the colorizer from the raster layer.
+  CIMRasterColorizer rColorizer = rasterLayer.GetColorizer();
+  // Check if the colorizer is an RGB colorizer.
+  if (rColorizer is CIMRasterRGBColorizer)
+  {
     CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
-    // Update RGB colorizer properties
+    // Update RGB colorizer properties.
     rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
-    // Update the raster layer with the changed colorizer
+    // Update the raster layer with the changed colorizer.
     rasterLayer.SetColorizer((CIMRasterColorizer)rasterRGBColorizer);
-}
+  }
+});
+```
+  
+## Check if a certain colorizer can be applied to a raster layer
+```cs
+await QueuedTask.Run(() =>
+{
+  // Get the list of colorizers that can be applied to the raster layer.
+  IEnumerable<RasterColorizerType> applicableColorizerList = rasterLayer.GetApplicableColorizers();
+  // Check if the RGB colorizer is part of the list.
+  bool isTrue_ContainTheColorizerType = 
+    applicableColorizerList.Contains(RasterColorizerType.RGBColorizer);
+  });
+```
+  
+## Create a new colorizer based on a default colorizer definition and apply it to the raster layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Check if the Stretch colorizer can be applied to the raster layer.
+  if (rasterLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch Colorizer Definition using the default constructor.
+    StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
+    // Create a new Stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_default = 
+      await rasterLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the raster layer.
+    rasterLayer.SetColorizer(newStretchColorizer_default);
+  }
+});
+```
+  
+## Create a new colorizer based on a custom colorizer definition and apply it to the raster layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Check if the Stretch colorizer can be applied to the raster layer.
+  if (rasterLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch Colorizer Definition specifying parameters 
+    // for band index, stretch type, gamma and color ramp.
+    StretchColorizerDefinition stretchColorizerDef_custom = 
+      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+    // Create a new stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_custom = 
+      await rasterLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the raster layer.
+    rasterLayer.SetColorizer(newStretchColorizer_custom);
+  }
+});
+```
+  
+## Create a raster layer with a new colorizer definition
+```cs
+// Create a new stretch colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create a raster layer using the colorizer definition created above.
+  // Note: You can create a raster layer from a url, project item, or data connection.
+  RasterLayer rasterLayerfromURL =
+    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as RasterLayer;
+});
 ```
   
 ## Create a mosaic layer
 ```cs
+MosaicLayer mosaicLayer = null;
 string url = @"C:\Images\countries.gdb\Italy";
-MosaicLayer mosaicLayer = (MosaicLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
+await QueuedTask.Run(() =>
+{
+  // Create a mosaic layer using a path to a mosaic dataset.
+  // Note: You can create a mosaic layer from a url, project item, or data connection.
+  mosaicLayer = (MosaicLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+});
+```
+  
+## Update the raster colorizer on a mosaic layer
+```cs
+await QueuedTask.Run(() =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageMosaicSubLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer();
+  // Get the colorizer from the image sub-layer.
+  CIMRasterColorizer rasterColorizer = mosaicImageSubLayer.GetColorizer();
+  // Update raster colorizer properties.
+  rasterColorizer.Brightness = 10;
+  rasterColorizer.Contrast = -5;
+  rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
+  // Update the image sub-layer with the changed colorizer.
+  mosaicImageSubLayer.SetColorizer(rasterColorizer);
+});
+```
+  
+## Update the RGB colorizer on a mosaic layer
+```cs
+await QueuedTask.Run(() =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageMosaicSubLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer();
+  // Get the colorizer from the image sub-layer.
+  CIMRasterColorizer rColorizer = mosaicImageSubLayer.GetColorizer();
+  // Check if the colorizer is an RGB colorizer.
+  if (rColorizer is CIMRasterRGBColorizer)
+  {
+    // Cast colorizer type from CIMRasterColorizer into CIMRasterRGBColorizer.
+    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
+    // Update RGB colorizer properties.
+    rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
+    // Update the image sub-layer with the changed colorizer.
+    mosaicImageSubLayer.SetColorizer((CIMRasterColorizer)rasterRGBColorizer);
+  }
+});
+```
+  
+## Check if a certain colorizer can be applied to a mosaic layer
+```cs
+await QueuedTask.Run(() =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageMosaicSubLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer();
+  // Get the list of colorizers that can be applied to the image sub-layer.
+  IEnumerable<RasterColorizerType> applicableColorizerList = 
+    mosaicImageSubLayer.GetApplicableColorizers();
+  // Check if the RGB colorizer is part of the list.
+  bool isTrue_ContainTheColorizerType =
+    applicableColorizerList.Contains(RasterColorizerType.RGBColorizer);
+});
+```
+  
+## Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageMosaicSubLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer();
+  // Check if the Stretch colorizer can be applied to the image sub-layer.
+  if (mosaicImageSubLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch Colorizer Definition using the default constructor.
+    StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
+    // Create a new Stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_default =
+      await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the image sub-layer.
+    mosaicImageSubLayer.SetColorizer(newStretchColorizer_default);
+  }
+});
+```
+  
+## Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageMosaicSubLayer mosaicImageSubLayer = mosaicLayer.GetImageLayer();
+  // Check if the Stretch colorizer can be applied to the image sub-layer.
+  if (mosaicImageSubLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch colorizer definition specifying parameters
+    // for band index, stretch type, gamma and color ramp.
+    StretchColorizerDefinition stretchColorizerDef_custom =
+      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+    // Create a new stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_custom =
+      await mosaicImageSubLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the image sub-layer.
+    mosaicImageSubLayer.SetColorizer(newStretchColorizer_custom);
+  }
+});
+```
+  
+## Create a mosaic layer with a new colorizer definition
+```cs
+// Create a new colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create a mosaic layer using the colorizer definition created above.
+  // Note: You can create a mosaic layer from a url, project item, or data connection.
+  MosaicLayer newMosaicLayer =
+    LayerFactory.Instance.CreateMosaicLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as MosaicLayer;
+});
 ```
   
 ## Update the sort order (mosaic method) on a mosaic layer
 ```cs
-// Get the Image sub-layer of the mosaic
-ImageServiceLayer mosaicImageSubLayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
-// Get the mosaic rule
-CIMMosaicRule mosaicingRule = mosaicImageSubLayer.GetMosaicRule();
-// Set the Mosaic Method to Center
-mosaicingRule.MosaicMethod = RasterMosaicMethod.Center;
-// Update the mosaic with the changed mosaic rule
-mosaicImageSubLayer.SetMosaicRule(mosaicingRule);
+await QueuedTask.Run(() =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageServiceLayer mosaicImageSubLayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
+  // Get the mosaic rule.
+  CIMMosaicRule mosaicingRule = mosaicImageSubLayer.GetMosaicRule();
+  // Set the Mosaic Method to Center.
+  mosaicingRule.MosaicMethod = RasterMosaicMethod.Center;
+  // Update the mosaic with the changed mosaic rule.
+  mosaicImageSubLayer.SetMosaicRule(mosaicingRule);
+});
 ```
   
 ## Update the resolve overlap (mosaic operator) on a mosaic layer
 ```cs
-// Get the Image sub-layer of the mosaic
-ImageServiceLayer mosaicImageSublayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
-// Get the mosaic rule
-CIMMosaicRule mosaicRule = mosaicImageSublayer.GetMosaicRule();
-// Set the Mosaic Operator to Mean
-mosaicRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
-// Update the mosaic with the changed mosaic rule
-mosaicImageSublayer.SetMosaicRule(mosaicRule);
+await QueuedTask.Run(() =>
+{
+  // Get the image sub-layer from the mosaic layer.
+  ImageServiceLayer mosaicImageSublayer = (ImageServiceLayer)mosaicLayer.GetImageLayer();
+  // Get the mosaic rule.
+  CIMMosaicRule mosaicRule = mosaicImageSublayer.GetMosaicRule();
+  // Set the Mosaic Operator to Mean.
+  mosaicRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
+  // Update the mosaic with the changed mosaic rule.
+  mosaicImageSublayer.SetMosaicRule(mosaicRule);
+});
 ```
   
 ## Create an image service layer
 ```cs
-string url = @"http://imagery.arcgisonline.com/arcgis/services/LandsatGLS/GLS2010_Enhanced/ImageServer";
-ImageServiceLayer isLayer = (ImageServiceLayer)LayerFactory.CreateLayer(new Uri(url), aMap);
+ImageServiceLayer isLayer = null;
+string url = 
+@"http://imagery.arcgisonline.com/arcgis/services/LandsatGLS/GLS2010_Enhanced/ImageServer";
+await QueuedTask.Run(() =>
+{
+  // Create an image service layer using the url for an image service.
+  isLayer = (ImageServiceLayer)LayerFactory.Instance.CreateLayer(new Uri(url), aMap);
+});
 ```
   
 ## Update the raster colorizer on an image service layer
 ```cs
-// Get the colorizer from the image service layer
-CIMRasterColorizer rasterColorizer = isLayer.GetColorizer();
-// Update the colorizer properties
-rasterColorizer.Brightness = 10;
-rasterColorizer.Contrast = -5;
-rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
-// Update the image service layer with the changed colorizer
-isLayer.SetColorizer(rasterColorizer);
+await QueuedTask.Run(() =>
+{
+  // Get the colorizer from the image service layer.
+  CIMRasterColorizer rasterColorizer = isLayer.GetColorizer();
+  // Update the colorizer properties.
+  rasterColorizer.Brightness = 10;
+  rasterColorizer.Contrast = -5;
+  rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
+  // Update the image service layer with the changed colorizer.
+  isLayer.SetColorizer(rasterColorizer);
+});
 ```
   
 ## Update the RGB colorizer on an image service layer
 ```cs
-// Get the colorizer from the image service layer
-CIMRasterColorizer rColorizer = isLayer.GetColorizer();
-// Check if the colorizer is an RGB colorizer
-if (rColorizer is CIMRasterRGBColorizer)
+await QueuedTask.Run(() =>
 {
-    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)isLayer.GetColorizer();
-    // Update RGB colorizer properties
+  // Get the colorizer from the image service layer.
+  CIMRasterColorizer rColorizer = isLayer.GetColorizer();
+  // Check if the colorizer is an RGB colorizer.
+  if (rColorizer is CIMRasterRGBColorizer)
+  {
+    // Cast colorizer type from CIMRasterColorizer to CIMRasterRGBColorizer.
+    CIMRasterRGBColorizer rasterRGBColorizer = (CIMRasterRGBColorizer)rColorizer;
+    // Update RGB colorizer properties.
     rasterRGBColorizer.StretchType = RasterStretchType.ESRI;
-    // Update the image service layer with the changed colorizer
+    // Update the image service layer with the changed colorizer.
     isLayer.SetColorizer((CIMRasterColorizer)rasterRGBColorizer);
-}
+  }
+});
+```
+  
+## Check if a certain colorizer can be applied to an image service layer
+```cs
+await QueuedTask.Run(() =>
+{
+  // Get the list of colorizers that can be applied to the imager service layer.
+  IEnumerable<RasterColorizerType> applicableColorizerList = isLayer.GetApplicableColorizers();
+  // Check if the RGB colorizer is part of the list.
+  bool isTrue_ContainTheColorizerType =
+    applicableColorizerList.Contains(RasterColorizerType.RGBColorizer);
+});
+```
+  
+## Create a new colorizer based on a default colorizer definition and apply it to the image service layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Check if the Stretch colorizer can be applied to the image service layer.
+  if (isLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch Colorizer Definition using the default constructor.
+    StretchColorizerDefinition stretchColorizerDef_default = new StretchColorizerDefinition();
+    // Create a new Stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_default =
+      await isLayer.CreateColorizerAsync(stretchColorizerDef_default) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the image service layer.
+    isLayer.SetColorizer(newStretchColorizer_default);
+  }
+});
+```
+  
+## Create a new colorizer based on a custom colorizer definition and apply it to the image service layer
+```cs
+await QueuedTask.Run(async () =>
+{
+  // Check if the Stretch colorizer can be applied to the image service layer.
+  if (isLayer.GetApplicableColorizers().Contains(RasterColorizerType.StretchColorizer))
+  {
+    // Create a new Stretch Colorizer Definition specifying parameters
+    // for band index, stretch type, gamma and color ramp. 
+    StretchColorizerDefinition stretchColorizerDef_custom =
+      new StretchColorizerDefinition(1, RasterStretchType.ESRI, 2, colorRamp);
+    // Create a new stretch colorizer using the colorizer definition created above.
+    CIMRasterStretchColorizer newStretchColorizer_custom =
+      await isLayer.CreateColorizerAsync(stretchColorizerDef_custom) as CIMRasterStretchColorizer;
+    // Set the new colorizer on the image service layer.
+    isLayer.SetColorizer(newStretchColorizer_custom);
+  }
+});
+```
+  
+## Create an image service layer with a new colorizer definition
+```cs
+// Create a new colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create an image service layer using the colorizer definition created above.
+  ImageServiceLayer imageServiceLayer =
+    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as ImageServiceLayer;
+});
 ```
   
 ## Update the sort order (mosaic method) on an image service layer
 ```cs
-// Get the mosaic rule of the image service
-CIMMosaicRule mosaicRule = isLayer.GetMosaicRule();
-// Set the Mosaic Method to Center
-mosaicRule.MosaicMethod = RasterMosaicMethod.Center;
-// Update the image service with the changed mosaic rule
-isLayer.SetMosaicRule(mosaicRule);
+await QueuedTask.Run(() =>
+{
+  // Get the mosaic rule of the image service.
+  CIMMosaicRule mosaicRule = isLayer.GetMosaicRule();
+  // Set the Mosaic Method to Center.
+  mosaicRule.MosaicMethod = RasterMosaicMethod.Center;
+  // Update the image service with the changed mosaic rule.
+  isLayer.SetMosaicRule(mosaicRule);
+});
 ```
   
 ## Update the resolve overlap (mosaic operator) on an image service layer
 ```cs
-// Get the mosaic rule of the image service
-CIMMosaicRule mosaicingRule = isLayer.GetMosaicRule();
-// Set the Mosaic Operator to Mean
-mosaicingRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
-// Update the image service with the changed mosaic rule
-isLayer.SetMosaicRule(mosaicingRule);
+await QueuedTask.Run(() =>
+{
+  // Get the mosaic rule of the image service.
+  CIMMosaicRule mosaicingRule = isLayer.GetMosaicRule();
+  // Set the Mosaic Operator to Mean.
+  mosaicingRule.MosaicOperatorType = RasterMosaicOperatorType.Mean;
+  // Update the image service with the changed mosaic rule.
+  isLayer.SetMosaicRule(mosaicingRule);
+});
 ```
   
 ## Create a Heatmap Renderer
@@ -874,7 +1153,10 @@ isLayer.SetMosaicRule(mosaicingRule);
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
 string colorRampName = "Heat Map 4 - Semitransparent";
-IList<ColorRampStyleItem> colorRampList = await style.SearchColorRampsAsync(colorRampName);
+IList<ColorRampStyleItem> colorRampList = await QueuedTask.Run(() =>
+{
+  return style.SearchColorRamps(colorRampName);
+});
 ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
@@ -901,24 +1183,29 @@ await QueuedTask.Run(() =>
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
 string colorRampName = "Heat Map 4 - Semitransparent";
-IList<ColorRampStyleItem> colorRampList = await style.SearchColorRampsAsync(colorRampName);
+IList<ColorRampStyleItem> colorRampList = await QueuedTask.Run(() =>
+{
+  return style.SearchColorRamps(colorRampName);
+});
 ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
 {
-  CIMPointSymbol pointSym = SymbolFactory.ConstructPointSymbol(ColorFactory.GreenRGB, 16.0, SimpleMarkerStyle.Diamond);
+  CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 16.0, SimpleMarkerStyle.Diamond);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
   //defining an unclassed renderer with custom upper and lower stops
   //all features with value >= 5,000,000 will be drawn with the upper color from the color ramp
   //all features with value <= 50,000 will be drawn with the lower color from the color ramp
   UnclassedColorsRendererDefinition unclassRndrDef = new UnclassedColorsRendererDefinition
-                        ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000);
+                              ("Population", symbolPointTemplate, colorRamp.ColorRamp, "Highest", "Lowest", 5000000, 50000)
+  {
 
-  //drawing features with null values with a different symbol
-  unclassRndrDef.ShowNullValues = true;
-  unclassRndrDef.NullValueLabel = "Unknown";
-  CIMPointSymbol nullSym = SymbolFactory.ConstructPointSymbol(ColorFactory.RedRGB, 16.0, SimpleMarkerStyle.Circle);
+    //drawing features with null values with a different symbol
+    ShowNullValues = true,
+    NullValueLabel = "Unknown"
+  };
+  CIMPointSymbol nullSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 16.0, SimpleMarkerStyle.Circle);
   unclassRndrDef.NullValueSymbol = nullSym.MakeSymbolReference();
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
   CIMClassBreaksRenderer cbRndr = (CIMClassBreaksRenderer)flyr.CreateRenderer(unclassRndrDef);
@@ -931,21 +1218,25 @@ await QueuedTask.Run(() =>
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
 string colorRampName = "Heat Map 4 - Semitransparent";
-IList<ColorRampStyleItem> colorRampList = await style.SearchColorRampsAsync(colorRampName);
+IList<ColorRampStyleItem> colorRampList = await QueuedTask.Run(() =>
+{
+  return style.SearchColorRamps(colorRampName);
+});
 ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
 {
-  CIMPointSymbol pointSym = SymbolFactory.ConstructPointSymbol(ColorFactory.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
+  CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
   //minimum symbol size is capped to 4 point while the maximum symbol size is set to 50 point
-  ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", symbolPointTemplate, 4, 50, true);
-  
-  //setting upper and lower size stops to stop symbols growing or shrinking beyond those thresholds
-  prDef.UpperSizeStop = 5000000;  //features with values >= 5,000,000 will be drawn with maximum symbol size
-  prDef.LowerSizeStop = 50000;    //features with values <= 50,000 will be drawn with minimum symbol size
+  ProportionalRendererDefinition prDef = new ProportionalRendererDefinition("POPULATION", symbolPointTemplate, 4, 50, true)
+  {
 
+    //setting upper and lower size stops to stop symbols growing or shrinking beyond those thresholds
+    UpperSizeStop = 5000000,  //features with values >= 5,000,000 will be drawn with maximum symbol size
+    LowerSizeStop = 50000    //features with values <= 50,000 will be drawn with minimum symbol size
+  };
   FeatureLayer flyr = MapView.Active.Map.Layers[0] as FeatureLayer;
   CIMProportionalRenderer propRndr = (CIMProportionalRenderer)flyr.CreateRenderer(prDef);
   flyr.SetRenderer(propRndr);
@@ -958,12 +1249,15 @@ await QueuedTask.Run(() =>
 string colorBrewerSchemesName = "ArcGIS Colors";
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(s => s.Name == colorBrewerSchemesName);
 string colorRampName = "Heat Map 4 - Semitransparent";
-IList<ColorRampStyleItem> colorRampList = await style.SearchColorRampsAsync(colorRampName);
+IList<ColorRampStyleItem> colorRampList = await QueuedTask.Run(() =>
+{
+  return style.SearchColorRamps(colorRampName);
+});
 ColorRampStyleItem colorRamp = colorRampList[0];
 
 await QueuedTask.Run(() =>
 {
-  CIMPointSymbol pointSym = SymbolFactory.ConstructPointSymbol(ColorFactory.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
+  CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB, 1.0, SimpleMarkerStyle.Circle);
   CIMSymbolReference symbolPointTemplate = pointSym.MakeSymbolReference();
 
   //Defining proportional renderer where size of symbol will be same as its value in field used in the renderer.
@@ -1004,78 +1298,84 @@ IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
 ## Enable labeling on a layer
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // toggle the label visibility
-    featureLayer.SetLabelVisibility(!featureLayer.IsLabelVisible);
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // toggle the label visibility
+  featureLayer.SetLabelVisibility(!featureLayer.IsLabelVisible);
 });
 ```
   
 ## Access the display field for a layer
 ```cs
-var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // get the CIM definition from the layer
-    var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
-    // get the view of the source table underlying the layer
-    var cimDisplayTable = cimFeatureDefinition.FeatureTable;
-    // this field is used as the 'label' to represent the row
-    var displayField = cimDisplayTable.DisplayField;
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // get the CIM definition from the layer
+  var cimFeatureDefinition = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
+  // get the view of the source table underlying the layer
+  var cimDisplayTable = cimFeatureDefinition.FeatureTable;
+  // this field is used as the 'label' to represent the row
+  var displayField = cimDisplayTable.DisplayField;
 });
 ```
   
 ## Find connected attribute field for rotation
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // get the CIM renderer from the layer
-    var cimRenderer = featureLayer.GetRenderer() as ArcGIS.Core.CIM.CIMSimpleRenderer;
-    // get the collection of connected attributes for rotation
-    var cimRotationVariable = cimRenderer.VisualVariables.OfType<ArcGIS.Core.CIM.CIMRotationVisualVariable>().FirstOrDefault();
-    // the z direction is describing the heading rotation
-    var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
-    var rotationExpression = rotationInfoZ.Expression; // this expression stores the field name  
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // get the CIM renderer from the layer
+  var cimRenderer = featureLayer.GetRenderer() as ArcGIS.Core.CIM.CIMSimpleRenderer;
+  // get the collection of connected attributes for rotation
+  var cimRotationVariable = cimRenderer.VisualVariables.OfType<ArcGIS.Core.CIM.CIMRotationVisualVariable>().FirstOrDefault();
+  // the z direction is describing the heading rotation
+  var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
+  var rotationExpression = rotationInfoZ.Expression; // this expression stores the field name  
 });
 ```
   
 ## Toggle "Scale layer symbols when reference scale is set"
 ```cs
-var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // get the CIM layer definition
-    var cimFeatureLayer = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMFeatureLayer;
-    // turn on the option to scale the symbols in this layer based in the map's reference scale
-    cimFeatureLayer.ScaleSymbols = true;
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // get the CIM layer definition
+  var cimFeatureLayer = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMFeatureLayer;
+  // turn on the option to scale the symbols in this layer based in the map's reference scale
+  cimFeatureLayer.ScaleSymbols = true;
 });
 ```
   
 ## Set the layer cache
 ```cs
 var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // change the layer cache type to maximum age
-    featureLayer.SetDisplayCacheType(ArcGIS.Core.CIM.DisplayCacheType.MaxAge);
-    // change from the default 5 min to 2 min
-    featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // change the layer cache type to maximum age
+  featureLayer.SetDisplayCacheType(ArcGIS.Core.CIM.DisplayCacheType.MaxAge);
+  // change from the default 5 min to 2 min
+  featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));
 });
 ```
   
 ## Change the layer selection color
 ```cs
-var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(); 
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => {
-    // get the CIM definition of the layer
-    var layerDef = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
-    // disable the default symbol
-    layerDef.UseSelectionSymbol = false;
-    // assign a new color
-    layerDef.SelectionColor = ColorFactory.RedRGB;
-    // apply the definition to the layer
-    featureLayer.SetDefinition(layerDef);
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // get the CIM definition of the layer
+  var layerDef = featureLayer.GetDefinition() as ArcGIS.Core.CIM.CIMBasicFeatureLayer;
+  // disable the default symbol
+  layerDef.UseSelectionSymbol = false;
+  // assign a new color
+  layerDef.SelectionColor = ColorFactory.Instance.RedRGB;
+  // apply the definition to the layer
+  featureLayer.SetDefinition(layerDef);
 
-    if (!featureLayer.IsVisible) featureLayer.SetVisibility(true);
-    //Do a selection
+  if (!featureLayer.IsVisible) featureLayer.SetVisibility(true);
+  //Do a selection
 
-    MapView.Active.SelectFeatures(MapView.Active.Extent);
+  MapView.Active.SelectFeatures(MapView.Active.Extent);
 });
 ```
   

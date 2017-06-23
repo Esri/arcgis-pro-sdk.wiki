@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          04/27/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express custom relational operations.
@@ -76,13 +76,13 @@ In the previous image, consider the relationship of the interiors, the boundarie
 //  E(L) |  *   |  *   |  *
 
 // returns false, as testing polygon A and the cutLine
-bool doCrossCompletely = GeometryEngine.Relate(cutLine, polygonA, "TT*F*****");
+bool doCrossCompletely = GeometryEngine.Instance.Relate(cutLine, polygonA, "TT*F*****");
 
 // returns true, as testing polygon B and the cutLine
-doCrossCompletely = GeometryEngine.Relate(cutLine, polygonB, "TT*F*****");
+doCrossCompletely = GeometryEngine.Instance.Relate(cutLine, polygonB, "TT*F*****");
 
 // returns false, as testing polygon C and the cutLine
-doCrossCompletely = GeometryEngine.Relate(cutLine, polygonC, "TT*F*****");
+doCrossCompletely = GeometryEngine.Instance.Relate(cutLine, polygonC, "TT*F*****");
 ```
 
 When you write code, for an editing tool for example, you might use the test for spatial relationships in conjunction with a LINQ statement. In the following example, you have a list of polygons called ```parcels``` resulting from an interactive selection. The result of the LINQ statement is a collection of geometries that are completely crossed by the polyline.
@@ -90,7 +90,7 @@ When you write code, for an editing tool for example, you might use the test for
 ```c#
 // combine the relate method with a LINQ query to find matching geometries
 List<Geometry> parcels = new List<Geometry>(new [] { polygonA, polygonB, polygonC });
-IEnumerable<Geometry> polygonToCut = parcels.Where(poly => GeometryEngine.Relate(cutLine, poly, "TT*F*****"));
+IEnumerable<Geometry> polygonToCut = parcels.Where(poly => GeometryEngine.Instance.Relate(cutLine, poly, "TT*F*****"));
 
 // there is only one geometry that fits the spatial relationship
 int numberOfGeometries = polygonToCut.Count();

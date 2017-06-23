@@ -3,6 +3,7 @@
 ### ProSnippets: Layouts
 
 * [Retrieve layout project items](ProSnippets-Layouts#retrieve-layout-project-items)<br>
+* [Add a layout to the project](ProSnippets-Layouts#add-a-layout-to-the-project)<br>
 * [Change layout properties](ProSnippets-Layouts#change-layout-properties)<br>
 * [Find an element](ProSnippets-Layouts#find-an-element)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>

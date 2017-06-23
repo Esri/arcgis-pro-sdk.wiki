@@ -8,9 +8,9 @@ Language:      C# and Visual Basic
 Subject:       Tasks
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          04/27/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -18,6 +18,7 @@ Visual Studio: 2013, 2015
  * [Task items](#task-items)
  * [.esriTasks files](#esritasks-files)
  * [Task item information](#task-item-information)
+ * [Task events](#task-events)
 
 
 
@@ -27,10 +28,10 @@ A project can contain multiple task items, and each item defines a collection of
 You retrieve the task items in a project using the `Project.Current.GetItems` method:
 
 ```c#
-IEnumerable<TaskProjectItem> tasks = Project.Current.GetItems<TaskProjectItem>();
+IEnumerable<TaskProjectItem> taskItemss = Project.Current.GetItems<TaskProjectItem>();
 ```
 
-A `TaskProjectItem` has all the methods and properties inherited from its parent `ArcGIS.Desktop.Core.ProjectItem`. It also has two additional properties, `TaskGuid` and `IsOpen`. The TaskGuid property returns the unique GUID of the task item and is passed as the parameter to the OpenTaskItemAsync, CloseTaskAsync, and ExportTaskAsync methods. `IsOpen` is used to determine the task item currently open in the Tasks pane.
+A `TaskProjectItem` has all the methods and properties inherited from its parent `ArcGIS.Desktop.Core.Item`. It also has two additional properties, `TaskItemGuid` and `IsOpen`. The TaskItemGuid property returns the unique GUID of the task item and is passed as the parameter to the OpenTaskItemAsync, CloseTaskAsync, and ExportTaskAsync methods. `IsOpen` is used to determine the task item currently open in the Tasks pane.
 
 
 ## .esriTasks files
@@ -46,7 +47,7 @@ if (taskItem == null)
 try
 {
   // Export the task item to the c:\Temp folder
-  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskGuid, @"c:\temp");
+  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, @"c:\temp");
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
 }
 catch (ExportTaskException e)
@@ -104,4 +105,34 @@ catch (TaskFileVersionException e)
 }        
 ```
 
+## Task events
+Tasks supports two events; `TaskStartedEvent` and `TaskEndedEvent`.  The TaskStartedEvent is raised when execution of a task commences; the TaskEndedEvent is raised when execution of a task is completed or cancelled.  
 
+```
+public void MainMethodCode()
+{
+  TaskStartedEvent.Subscribe(OnTaskStarted);
+  TaskEndedEvent.Subscribe(OnTaskCompletedOrCancelled);
+}
+
+private void OnTaskStarted(TaskStartedEventArgs args)
+{
+   // do something
+
+   // TaskStartedEventArgs contains information regarding the task 
+   // item and task that was commenced including the UserID who 
+   // executed the task and start time.
+
+}
+
+private void OnTaskCompletedOrCancelled(TaskEndedEventArgs args)
+{
+   // do something
+
+   // TaskEndedEventArgs contains information regarding the task 
+   // item and task that was ended including whether the task was 
+   // completed or cancelled, the UserID who executed the task, 
+   // start time, end time, duration. 
+
+}
+```

@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/03/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 
@@ -17,7 +17,7 @@ Visual Studio: 2013, 2015
 
 * [Performing analysis and geoprocessing](#performing-analysis-and-geoprocessing)
 
-* [Before calling the ExecuteToolAsync method](#before-calling-executetoolasync-method)
+* [Before calling the ExecuteToolAsync method](#before-calling-the-executetoolasync-method)
    * [Refer to the tool documentation page](#refer-to-the-tool-documentation-page)
    * [Create the array of parameter values](#create-the-array-of-parameter-values)
    * [Create an array of environment settings - (optional)](#create-an-array-of-environment-settings)
@@ -25,14 +25,14 @@ Visual Studio: 2013, 2015
    * [Decide which ExecuteToolAsync to use](#decide-which-executetoolasync-to-use)
 
 * [Executing geoprocessing tools](#executing-geoprocessing-tools)
-   * [Executing a tool with event handling](#executing-tool-with-event-handling)
-   * [Executing a tool with the progress dialog](#executing-tool-with-progress-dialog)
+   * [Executing a tool with event handling](#executing-a-tool-with-event-handling)
+   * [Executing a tool with the progress dialog](#executing-a-tool-with-the-progress-dialog)
    * [Executing model and script tools](#executing-model-and-script-tools)
-   * [Executing a geoprocessing service](#executing-geoprocessing-service)
+   * [Executing a geoprocessing service](#executing-a-geoprocessing-service)
    * [Adding results to Map and Project history](#adding-results-to-map-and-project-history)
-   * [Open a tool dialog in the geoprocessing pane](#open-tool-dialog-in-geoprocessing-pane)
+   * [Open the tool dialog in the geoprocessing pane](#open-the-tool-dialog-in-the-geoprocessing-pane)
 
-* [After execution of the geoprocessing tools is complete](#after-execution-of-geoprocessing-tools-is-complete)
+* [After execution of the geoprocessing tools is complete](#after-execution-of-the-geoprocessing-tools-is-complete)
    * [Using result and message objects](#using-result-and-message-objects)
 
 * [Running ArcPy Python from Pro Addin](#running-arcpy-python-from-pro-addin)
@@ -79,7 +79,7 @@ var sr = await QueuedTask.Run(() => {
     return SpatialReferenceBuilder.CreateSpatialReference(3857);
 });
 // must maintain the sequence and position of each parameter value
-var parameters = Geoprocessing.MakeValueArray(outpath, fcname, "POINT", "", "", "", sr)
+var parameters = Geoprocessing.MakeValueArray(outpath, fcname, "POINT", "", "", "", sr);
 ```
 
 ##### Create an array of environment settings
@@ -116,31 +116,29 @@ var spatial_ref = await QueuedTask.Run(() => {
     return SpatialReferenceBuilder.CreateSpatialReference(3857);
 });
 // call MakeValueArray on spatial_ref so that ExecuteToolAsync can internally use the object
-var sr_param = Geoprocessing.MakeValueArray(spatial_ref)
+var sr_param = Geoprocessing.MakeValueArray(spatial_ref);
 ```
 
 ##### Decide which ExecuteToolAsync to use
-ExecuteToolAsync is overloaded; there are two methods having the same name with different parameter signature. To handle geoprocessing events, use ExecuteToolAsync with a parameter of type GPToolExecuteEventHandler. To show the progressor dialog, use the one with a parameter of type CalcelableProgressor.
+ExecuteToolAsync is overloaded; there are two methods having the same name with different parameter signature. To handle geoprocessing events, use ExecuteToolAsync with a parameter of type GPToolExecuteEventHandler. To show the progressor dialog, use the one with a parameter of type CancelableProgressor.
 
 ## Executing geoprocessing tools
 
 ##### Executing a tool with event handling
 One of the overloaded ExecuteToolAsync methods has a delegate parameter of type GPToolExecuteEventHandler. To handle various events—such as OnValidate, OnProgressMessage, OnBeginExecute, OnProgressPos, OnBeginExecute, and OnEndExecute—pass a callback (for the fifth parameter) as shown in the following code example:
 ```csharp
-// cancellation token variable is declared as a class member
-System.Threading.CancellationTokenSource _cts;
-
 // code in the implementing method that Button's OnClick can call
 string ozone_points = @"C:\data\ca_ozone.gdb\MarchValues";
 
 var args = Geoprocessing.MakeValueArray(ozone_points, "OZONE", "", "in_memory\\raster", "300", "EMPIRICAL", 
                "300", "5", "5000",
                "NBRTYPE=StandardCircular RADIUS=310833.272442914 ANGLE=0 NBR_MAX=10 SECTOR_TYPE=ONE_SECTOR",
-               "PREDICTION", "0.5", "EXCEED", "", "K_BESSEL" };
+               "PREDICTION", "0.5", "EXCEED", "", "K_BESSEL" );
 
 string tool_path = "ga.EmpiricalBayesianKriging";
 
-_cts = new System.Threading.CancellationTokenSource();
+// cancellation token variable is declared as a class member
+System.Threading.CancellationTokenSource _cts = new System.Threading.CancellationTokenSource();
 
 var result = Geoprocessing.ExecuteToolAsync(tool_path, args, null, _cts.Token,
     (event_name, o) =>  // implement delegate and handle events, o is message object.
@@ -214,7 +212,7 @@ string in_point = @"C:\MyProject\MyProject.gdb\apoint";
 var result = await Geoprocessing.ExecuteToolAsync(tool_path, Geoprocessing.MakeValueArray(in_point, "3 9 12"));
 ```
 ##### Adding results to Map and Project history
-The type of the last parameter of the ExecuteToolAsync method is GPExecuteToolFlags. Use one of the following values as needed. Using Default adds outputs to map and refreshes project items.
+The type of the last parameter of the ExecuteToolAsync method is GPExecuteToolFlags. Use one of the following values as needed. Using GPExecuteToolFlags.Default adds outputs to map and refreshes project items.
 ```csharp
 GPExecuteToolFlags.AddOutputsToMap
 GPExecuteToolFlags.AddToHistory

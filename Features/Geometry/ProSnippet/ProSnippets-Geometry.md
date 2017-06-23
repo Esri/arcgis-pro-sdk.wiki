@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -18,8 +18,9 @@ Visual Studio:         2013, 2015
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // use the builder constructor
-  SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857);
-  SpatialReference sr3857 = srBuilder.ToSpatialReference();
+  SpatialReference sr3857 = null;
+  using (SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857))
+    sr3857 = srBuilder.ToSpatialReference();
 
   // or use the convenience method
   SpatialReference sr_3857 = SpatialReferenceBuilder.CreateSpatialReference(3857);
@@ -34,8 +35,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   string wkt = "GEOGCS[\"MyGCS84\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Radian\",1.0]]";
 
   // use the builder constructor
-  SpatialReferenceBuilder builder = new SpatialReferenceBuilder(wkt);
-  SpatialReference sr = builder.ToSpatialReference();
+  using (SpatialReferenceBuilder builder = new SpatialReferenceBuilder(wkt))
+  {
+    SpatialReference sr = builder.ToSpatialReference();
+  }
 
   // or use the convenience method
   SpatialReference anotherSR = SpatialReferenceBuilder.CreateSpatialReference(wkt);
@@ -60,14 +63,21 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // use the builder constructor
   // 4326 = GCS_WGS_1984
   // 115700 = vertical WGS_1984
-  SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 115700);
-  SpatialReference sr = sb.ToSpatialReference();
+  using (SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 115700))
+  {
+    SpatialReference sr = sb.ToSpatialReference();
+
+    // spatialReferenceBuilder properties
+    int wkid = sb.Wkid;
+    string wkt = sb.Wkt;
+    string name = sb.Name;
+    int vcsWkid = sb.VcsWkid;
+    string vcsWkt = sb.VcsWkt;
+  }
 
   // or use the convenience method
   SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, 115700);
 });
-
-// test creation with wkid, vwkid
 
 ```
   
@@ -79,12 +89,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // custom VCS - use vertical shift of -1.23 instead of 0
   string custom_vWkt = @"VERTCS[""SHD_height"",VDATUM[""Singapore_Height_Datum""],PARAMETER[""Vertical_Shift"",-1.23],PARAMETER[""Direction"",-1.0],UNIT[""Meter"",1.0]]";
 
-  SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, custom_vWkt);
-  SpatialReference sr = sb.ToSpatialReference();
+  using (SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, custom_vWkt))
+  {
+    SpatialReference sr = sb.ToSpatialReference();
 
-  int wkid = sr.Wkid;             // wkid = 4326
-  int vert_wkid = sr.VcsWkid;     // vert_wkid = 0
-  string vert_wkt = sr.VcsWkt;    // vert_wkt = custom_vWkt
+    int wkid = sr.Wkid;             // wkid = 4326
+    int vert_wkid = sr.VcsWkid;     // vert_wkid = 0
+    string vert_wkt = sr.VcsWkt;    // vert_wkt = custom_vWkt
+
+    bool hasVcs = sr.HasVcs;
+  }
 
   // or use the convenience method
   SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, custom_vWkt);
@@ -98,56 +112,171 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // use the builder constructor
-  SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857);
+  using (SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857))
+  {
+    // spatialReferenceBuilder properties
+    int wkid = srBuilder.Wkid;
+    string wkt = srBuilder.Wkt;
+    string name = srBuilder.Name;
 
-  // spatialReferenceBuilder properties
-  int wkid = srBuilder.Wkid;
-  string wkt = srBuilder.Wkt;
-  string name = srBuilder.Name;
+    double xyScale = srBuilder.XYScale;
+    double xyTolerance = srBuilder.XYTolerance;
+    double xyResolution = srBuilder.XYResolution;
+    Unit unit = srBuilder.Unit;
 
-  double xyScale = srBuilder.XYScale;
-  double xyTolerance = srBuilder.XYTolerance;
-  double xyResolution = srBuilder.XYResolution;
-  Unit unit = srBuilder.Unit;
+    double zScale = srBuilder.ZScale;
+    double zTolerance = srBuilder.ZTolerance;
+    Unit zUnit = srBuilder.ZUnit;
 
-  double zScale = srBuilder.ZScale;
-  double zTolerance = srBuilder.ZTolerance;
-  Unit zUnit = srBuilder.ZUnit;
+    double mScale = srBuilder.MScale;
+    double mTolerance = srBuilder.MTolerance;
 
-  double mScale = srBuilder.MScale;
-  double mTolerance = srBuilder.MTolerance;
+    double falseX = srBuilder.FalseX;
+    double falseY = srBuilder.FalseY;
+    double falseZ = srBuilder.FalseZ;
+    double falseM = srBuilder.FalseM;
 
-  double falseX = srBuilder.FalseX;
-  double falseY = srBuilder.FalseY;
-  double falseZ = srBuilder.FalseZ;
-  double falseM = srBuilder.FalseM;
+    // get the spatial reference
+    SpatialReference sr3857 = srBuilder.ToSpatialReference();
 
-  // get the spatial reference
-  SpatialReference sr3857 = srBuilder.ToSpatialReference();
+    // spatial reference properties
+    wkid = sr3857.Wkid;
+    wkt = sr3857.Wkt;
+    name = sr3857.Name;
 
-  // spatial reference properties
-  wkid = sr3857.Wkid;
-  wkt = sr3857.Wkt;
-  name = sr3857.Name;
+    xyScale = sr3857.XYScale;
+    xyTolerance = sr3857.XYTolerance;
+    xyResolution = sr3857.XYResolution;
+    unit = sr3857.Unit;
 
-  xyScale = sr3857.XYScale;
-  xyTolerance = sr3857.XYTolerance;
-  xyResolution = sr3857.XYResolution;
-  unit = sr3857.Unit;
+    zScale = sr3857.ZScale;
+    zTolerance = sr3857.ZTolerance;
+    zUnit = sr3857.ZUnit;
 
-  zScale = sr3857.ZScale;
-  zTolerance = sr3857.ZTolerance;
-  zUnit = sr3857.ZUnit;
+    mScale = sr3857.MScale;
+    mTolerance = sr3857.MTolerance;
 
-  mScale = sr3857.MScale;
-  mTolerance = sr3857.MTolerance;
+    falseX = sr3857.FalseX;
+    falseY = sr3857.FalseY;
+    falseZ = sr3857.FalseZ;
+    falseM = sr3857.FalseM;
 
-  falseX = sr3857.FalseX;
-  falseY = sr3857.FalseY;
-  falseZ = sr3857.FalseZ;
-  falseM = sr3857.FalseM;
+    bool hasVcs = sr3857.HasVcs;
+  }
 });
 
+```
+  
+## Import and Export Spatial Reference
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 6916);
+  SpatialReference sr = sb.ToSpatialReference();
+
+  string xml = sr.ToXML();
+  SpatialReference importedSR = SpatialReferenceBuilder.FromXML(xml);
+  // importedSR.Wkid = 4326
+  // importedSR.VcsWkid = 6916
+
+  string json = sr.ToJson();
+  importedSR = SpatialReferenceBuilder.FromJson(json);
+  // importedSR.Wkid = 4326
+  // importedSR.VcsWkid = 6916
+
+});
+
+```
+  
+## Vector Polar Coordinates
+```cs
+Coordinate3D polarVector = new Coordinate3D(0, 7, 0);
+Tuple<double, double, double> polarComponents = polarVector.QueryPolarComponents();
+// polarComponents.Item1 = 0  (azimuth)
+// polarComponents.Item2 = 0 (inclination)
+// polarComponents.Item3 = 7 (magnitude)
+
+polarVector.SetPolarComponents(Math.PI / 4, Math.PI / 2, 8);
+polarComponents = polarVector.QueryComponents();
+// polarComponents.Item1 = 0 (x)
+// polarComponents.Item2 = 0 (y)
+// polarComponents.Item3 = 7 (z)
+
+```
+  
+## Getting vector inclination
+```cs
+Coordinate3D v = new Coordinate3D(0, 0, 7);
+double inclination = v.Inclination;         // inclination = PI/2
+
+v.SetComponents(-2, -3, 0);
+inclination = v.Inclination;                // inclination = 0
+
+v.SetComponents(0, 0, -2);
+inclination = v.Inclination;                // inclination = -PI/2
+
+```
+  
+## Getting vector azimuth
+```cs
+Coordinate3D vector = new Coordinate3D(0, 7, 0);
+double azimuth = vector.Azimuth;      // azimuth = 0
+
+vector.SetComponents(1, 1, 42);
+azimuth = vector.Azimuth;
+double degrees = AngularUnit.Degrees.ConvertFromRadians(azimuth);       // degrees = 45
+
+vector.SetComponents(-8, 8, 2);
+azimuth = vector.Azimuth;
+degrees = AngularUnit.Degrees.ConvertFromRadians(azimuth);              // degrees = 315
+
+```
+  
+## Vector Operations
+```cs
+// Easy 3D vectors
+Coordinate3D v = new Coordinate3D(0, 1, 0);
+// v.Magnitude = 1
+
+Coordinate3D other = new Coordinate3D(-1, 0, 0);
+// other.Magnitude = -1
+
+double dotProduct = v.DotProduct(other);      // dotProduct = 0
+
+Coordinate3D crossProduct = v.CrossProduct(other);
+// crossProduct.X = 0
+// crossProduct.Y = 0
+// crossProduct.Z = 1
+
+Coordinate3D addVector = v.AddCoordinate3D(other);
+// addVector.X = -1
+// addVector.Y = 1
+// addVector.Z = 0
+
+// Rotate around x-axis
+Coordinate3D w = v;
+w.Rotate(Math.PI, other);
+// w.X = 0
+// w.Y = -1
+// w.Z = 0
+
+w.Scale(0.5);
+// w.X = 0
+// w.Y = -0.5
+// w.Z = 0
+
+w.Scale(-4);
+// w.X = 0
+// ww.Y = 2
+// w.Z = 0
+// w.Magnitude = 2
+
+w.Move(3, 2, 0);
+// w.X = 3
+// w.Y = 4
+// w.Z = 0
+// w.Magnitude = 5
 ```
   
 ## Builder Properties
@@ -172,17 +301,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   bool hasID = polylineWithAttrs.HasID;        // hasID = true
 
   // will not have attributes because it is passed something other than an attributed polyline
-  PolylineBuilder polylineB = new PolylineBuilder(points);
-  hasZ = polylineB.HasZ;                      // hasZ = false
-  hasM = polylineB.HasM;                      // hasM = false
-  hasID = polylineB.HasID;                    // hasID = false
+  using (PolylineBuilder polylineB = new PolylineBuilder(points))
+  {
+    hasZ = polylineB.HasZ;                      // hasZ = false
+    hasM = polylineB.HasM;                      // hasM = false
+    hasID = polylineB.HasID;                    // hasID = false
+  }
 
   // will have attributes because it is passed an attributed polyline
-  polylineB = new PolylineBuilder(polylineWithAttrs);
-  hasZ = polylineB.HasZ;                      // hasZ = true
-  hasM = polylineB.HasM;                      // hasM = true
-  hasID = polylineB.HasID;                    // hasID = true
-
+  using (PolylineBuilder polylineB = new PolylineBuilder(polylineWithAttrs))
+  {
+    hasZ = polylineB.HasZ;                      // hasZ = true
+    hasM = polylineB.HasM;                      // hasM = true
+    hasID = polylineB.HasID;                    // hasID = true
+  }
 
   // will have attributes because it is created with convenience method
   Polygon polygonWithAttrs = PolygonBuilder.CreatePolygon(points);
@@ -191,16 +323,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   hasID = polygonWithAttrs.HasID;             // hasID = true
 
   // will not have attributes because it is passed something other than an attributed polygon
-  PolygonBuilder polygonB = new PolygonBuilder(points);
-  hasZ = polygonB.HasZ;                       // hasZ = false
-  hasM = polygonB.HasM;                       // hasM = false
-  hasID = polygonB.HasID;                     // hasID = false
+  using (PolygonBuilder polygonB = new PolygonBuilder(points))
+  {
+    hasZ = polygonB.HasZ;                       // hasZ = false
+    hasM = polygonB.HasM;                       // hasM = false
+    hasID = polygonB.HasID;                     // hasID = false
+  }
 
   // will have attributes because it is passed an attributed polygon
-  polygonB = new PolygonBuilder(polygonWithAttrs);
-  hasZ = polygonB.HasZ;                       // hasZ = true
-  hasM = polygonB.HasM;                       // hasM = true
-  hasID = polygonB.HasID;                     // hasID = true
+  using (PolygonBuilder polygonB = new PolygonBuilder(polygonWithAttrs))
+  {
+    hasZ = polygonB.HasZ;                       // hasZ = true
+    hasM = polygonB.HasM;                       // hasM = true
+    hasID = polygonB.HasID;                     // hasID = true
+  }
 });
 
 ```
@@ -212,15 +348,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // create a 3d point with M
   // use the builder constructor
-  MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0, 4.0);
-  MapPoint ptWithM = mb.ToGeometry();
+  using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0, 4.0))
+  {
+    MapPoint ptWithM = mb.ToGeometry();
 
-  MapPoint clone = ptWithM.Clone() as MapPoint;
+    MapPoint clone = ptWithM.Clone() as MapPoint;
 
-  // or use the convenience methods
-  MapPoint anotherPt = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 4.0);
+    // or use the convenience methods
+    MapPoint anotherPt = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 4.0);
 
-  MapPoint anotherM = MapPointBuilder.CreateMapPoint(ptWithM);
+    MapPoint anotherM = MapPointBuilder.CreateMapPoint(ptWithM);
+  }
 });
 
 ```
@@ -230,30 +368,32 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0);
-  bool hasZ = mb.HasZ;          // hasZ = true
-  bool hasM = mb.HasM;          // hasM = false
-  bool hasID = mb.HasID;        // hasID = false
+  using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0))
+  {
+    bool hasZ = mb.HasZ;          // hasZ = true
+    bool hasM = mb.HasM;          // hasM = false
+    bool hasID = mb.HasID;        // hasID = false
 
-  MapPoint pt = mb.ToGeometry();
-  double x = pt.X;                  // x = 1.0
-  double y = pt.Y;                  // y = 2.0
-  double z = pt.Z;                  // z = 3.0
-  double m = pt.M;                  // m = Nan
-  int ID = pt.ID;                   // ID = 0
-  hasZ = pt.HasZ;                   // hasZ = true
-  hasM = pt.HasM;                   // hasM = false
-  hasID = pt.HasID;                 // hasID = false
-  bool isEmpty = pt.IsEmpty;        // isEmpty = false
+    MapPoint pt = mb.ToGeometry();
+    double x = pt.X;                  // x = 1.0
+    double y = pt.Y;                  // y = 2.0
+    double z = pt.Z;                  // z = 3.0
+    double m = pt.M;                  // m = Nan
+    int ID = pt.ID;                   // ID = 0
+    hasZ = pt.HasZ;                   // hasZ = true
+    hasM = pt.HasM;                   // hasM = false
+    hasID = pt.HasID;                 // hasID = false
+    bool isEmpty = pt.IsEmpty;        // isEmpty = false
 
-  MapPoint pt2 = MapPointBuilder.CreateMapPoint(pt);
-  x = pt.X;                   // x = 1.0
-  y = pt.Y;                   // y = 2.0
-  z = pt.Z;                   // z = 3.0
-  m = pt.M;                   // m = Nan
-  hasZ = pt2.HasZ;            // hasZ = true
-  hasM = pt2.HasM;            // hasM = false
-  hasID = pt2.HasID;          // hasID = false
+    MapPoint pt2 = MapPointBuilder.CreateMapPoint(pt);
+    x = pt.X;                   // x = 1.0
+    y = pt.Y;                   // y = 2.0
+    z = pt.Z;                   // z = 3.0
+    m = pt.M;                   // m = Nan
+    hasZ = pt2.HasZ;            // hasZ = true
+    hasM = pt2.HasM;            // hasM = false
+    hasID = pt2.HasID;          // hasID = false
+  }
 });
 
 ```
@@ -306,9 +446,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(endPt);
 
   // use the builder constructor
-  PolylineBuilder pb = new PolylineBuilder(list);
-  pb.SpatialReference = SpatialReferences.WGS84;
-  Polyline polyline1 = pb.ToGeometry();
+  using (PolylineBuilder pb = new PolylineBuilder(list))
+  {
+    pb.SpatialReference = SpatialReferences.WGS84;
+    Polyline polyline1 = pb.ToGeometry();
+  }
 
   // or use the convenience method
   Polyline polyline2 = PolylineBuilder.CreatePolyline(list, SpatialReferences.WGS84);
@@ -325,7 +467,7 @@ int numPts = polyline.PointCount;
 IEnumerator<MapPoint> enumPts = polyline.Points.GetEnumerator();
 
 // get the point coordinates as a readonly list
-IReadOnlyList<Coordinate> coordinates = polyline.CopyCoordinatesToList();
+IReadOnlyList<Coordinate2D> coordinates = polyline.Copy2DCoordinatesToList();
 ```
   
 ## Get the parts of a Polyline
@@ -370,9 +512,11 @@ while (segments.MoveNext())
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  PolylineBuilder polylineBuilder = new PolylineBuilder(polyline);
-  polylineBuilder.ReverseOrientation();
-  Polyline reversedPolyline = polylineBuilder.ToGeometry();
+  using (PolylineBuilder polylineBuilder = new PolylineBuilder(polyline))
+  {
+    polylineBuilder.ReverseOrientation();
+    Polyline reversedPolyline = polylineBuilder.ToGeometry();
+  }
 });
 ```
   
@@ -393,15 +537,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   nextPoints.Add(MapPointBuilder.CreateMapPoint(12.0, 2.0));
   nextPoints.Add(MapPointBuilder.CreateMapPoint(12.0, 1.0));
 
-  PolylineBuilder pBuilder = new PolylineBuilder(firstPoints);
-  pBuilder.AddPart(nextPoints);
+  using (PolylineBuilder pBuilder = new PolylineBuilder(firstPoints))
+  {
+    pBuilder.AddPart(nextPoints);
 
-  Polyline p = pBuilder.ToGeometry();
-  // polyline p has 2 parts
+    Polyline p = pBuilder.ToGeometry();
+    // polyline p has 2 parts
 
-  pBuilder.RemovePart(0);
-  p = pBuilder.ToGeometry();
-  // polyline p has 1 part
+    pBuilder.RemovePart(0);
+    p = pBuilder.ToGeometry();
+    // polyline p has 1 part
+  }
 });
 
 ```
@@ -420,34 +566,35 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(endPt);
 
   // use the PolylineBuilder as we wish to manipulate the geometry
-  PolylineBuilder polylineBuilder = new PolylineBuilder(list);
-  // split at a distance 0.75
-  polylineBuilder.SplitAtDistance(0.75, false);
-  // get the polyline
-  Polyline p = polylineBuilder.ToGeometry();
+  using (PolylineBuilder polylineBuilder = new PolylineBuilder(list))
+  {
+    // split at a distance 0.75
+    polylineBuilder.SplitAtDistance(0.75, false);
+    // get the polyline
+    Polyline p = polylineBuilder.ToGeometry();
+    // polyline p should have 3 points  (1,1), (1.75, 1), (2,1)
 
-  // polyline p should have 3 points  (1,1), (1.75, 1), (2,1)
+    // add another path
+    MapPoint p1 = MapPointBuilder.CreateMapPoint(4.0, 1.0);
+    MapPoint p2 = MapPointBuilder.CreateMapPoint(6.0, 1.0);
+    MapPoint p3 = MapPointBuilder.CreateMapPoint(7.0, 1.0);
+    List<MapPoint> pts = new List<MapPoint>();
+    pts.Add(p1);
+    pts.Add(p2);
+    pts.Add(p3);
 
-  // add another path
-  MapPoint p1 = MapPointBuilder.CreateMapPoint(4.0, 1.0);
-  MapPoint p2 = MapPointBuilder.CreateMapPoint(6.0, 1.0);
-  MapPoint p3 = MapPointBuilder.CreateMapPoint(7.0, 1.0);
-  List<MapPoint> pts = new List<MapPoint>();
-  pts.Add(p1);
-  pts.Add(p2);
-  pts.Add(p3);
+    polylineBuilder.AddPart(pts);
+    p = polylineBuilder.ToGeometry();
 
-  polylineBuilder.AddPart(pts);
-  p = polylineBuilder.ToGeometry();
+    // polyline p has 2 parts.  Each part has 3 points
 
-  // polyline p has 2 parts.  Each part has 3 points
+    // split the 2nd path half way - dont create a new path
+    polylineBuilder.SplitPartAtDistance(1, 0.5, true, false);
 
-  // split the 2nd path half way - dont create a new path
-  polylineBuilder.SplitPartAtDistance(1, 0.5, true, false);
+    p = polylineBuilder.ToGeometry();
 
-  p = polylineBuilder.ToGeometry();
-
-  // polyline p still has 2 parts; but now has 7 points 
+    // polyline p still has 2 parts; but now has 7 points 
+  }
 });
 
 ```
@@ -469,9 +616,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(pt4);
 
   // use the builder constructor
-  PolygonBuilder pb = new PolygonBuilder(list);
-  pb.SpatialReference = SpatialReferences.WGS84;
-  Polygon polygon = pb.ToGeometry();
+  using (PolygonBuilder pb = new PolygonBuilder(list))
+  {
+    pb.SpatialReference = SpatialReferences.WGS84;
+    Polygon polygon = pb.ToGeometry();
+  }
 
   // or use the convenience method
   Polygon anotherPolygon = PolygonBuilder.CreatePolygon(list, SpatialReferences.WGS84);
@@ -504,7 +653,7 @@ ReadOnlyPointCollection pts = poly.Points;
 IEnumerator<MapPoint> enumPts = poly.Points.GetEnumerator();
 
 // get the point coordinates as a readonly list
-IReadOnlyList<Coordinate> coordinates = poly.CopyCoordinatesToList();
+IReadOnlyList<Coordinate3D> coordinates = poly.Copy3DCoordinatesToList();
 ```
   
 ## Get the parts of a Polygon
@@ -542,23 +691,25 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   outerCoordinates.Add(new Coordinate2D(20.0, 10.0));
 
   // use the PolygonBuilder as we wish to manipulate the parts
-  PolygonBuilder pb = new PolygonBuilder(outerCoordinates);
-  Polygon donut = pb.ToGeometry();
-  double area = donut.Area;       // area = 100
+  using (PolygonBuilder pb = new PolygonBuilder(outerCoordinates))
+  {
+    Polygon donut = pb.ToGeometry();
+    double area = donut.Area;       // area = 100
 
-  // define the inner polygon as anti-clockwise
-  List<Coordinate2D> innerCoordinates = new List<Coordinate2D>();
-  innerCoordinates.Add(new Coordinate2D(13.0, 13.0));
-  innerCoordinates.Add(new Coordinate2D(17.0, 13.0));
-  innerCoordinates.Add(new Coordinate2D(17.0, 17.0));
-  innerCoordinates.Add(new Coordinate2D(13.0, 17.0));
+    // define the inner polygon as anti-clockwise
+    List<Coordinate2D> innerCoordinates = new List<Coordinate2D>();
+    innerCoordinates.Add(new Coordinate2D(13.0, 13.0));
+    innerCoordinates.Add(new Coordinate2D(17.0, 13.0));
+    innerCoordinates.Add(new Coordinate2D(17.0, 17.0));
+    innerCoordinates.Add(new Coordinate2D(13.0, 17.0));
 
-  pb.AddPart(innerCoordinates);
-  donut = pb.ToGeometry();
+    pb.AddPart(innerCoordinates);
+    donut = pb.ToGeometry();
 
-  area = donut.Area;    // area = 84.0
+    area = donut.Area;    // area = 84.0
 
-  area = GeometryEngine.Area(donut);    // area = 84.0
+    area = GeometryEngine.Instance.Area(donut);    // area = 84.0
+  }
 });
 
 ```
@@ -571,8 +722,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint minPt = MapPointBuilder.CreateMapPoint(1.0, 1.0);
   MapPoint maxPt = MapPointBuilder.CreateMapPoint(2.0, 2.0);
 
-  EnvelopeBuilder ev = new EnvelopeBuilder(minPt, maxPt);
-  Envelope env = ev.ToGeometry();
+  using (EnvelopeBuilder ev = new EnvelopeBuilder(minPt, maxPt))
+  {
+    Envelope env = ev.ToGeometry();
+  }
 });
 
 ```
@@ -611,6 +764,15 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // shrink the envelope by 50%
   Envelope result = envelope.Expand(0.5, 0.5, true);
+
+  // or use the builder
+  using (EnvelopeBuilder eBuilder = new EnvelopeBuilder(100.0, 100.0, 500.0, 500.0))
+  {
+    // shrink by 50%
+    eBuilder.Expand(0.5, 0.5, true);
+
+    result = eBuilder.ToGeometry();
+  }
 });
 
 ```
@@ -627,8 +789,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(MapPointBuilder.CreateMapPoint(2.0, 1.0));
 
   // use the builder constructor
-  MultipointBuilder mpb = new MultipointBuilder(list);
-  Multipoint mPt = mpb.ToGeometry();
+  using (MultipointBuilder mpb = new MultipointBuilder(list))
+  {
+    Multipoint mPt = mpb.ToGeometry();
+  }
 
   // or use the convenience method
   Multipoint multiPoint = MultipointBuilder.CreateMultipoint(list);
@@ -644,19 +808,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // assume a multiPoint has been built from 4 points
   // the modified multiPoint will have the first point removed and the last point moved
 
-  MultipointBuilder mpb = new MultipointBuilder(multiPt);
+  using (MultipointBuilder mpb = new MultipointBuilder(multiPt))
+  {
+    // remove the first point
+    mpb.RemovePoint(0);
 
-  // remove the first point
-  mpb.RemovePoint(0);
+    // modify the coordinates of the last point
+    MapPoint pt = mpb.GetMapPoint(mpb.PointCount - 1);
+    mpb.RemovePoint(mpb.PointCount - 1);
 
-  // modify the coordinates of the last point
-  MapPoint pt = mpb.GetMapPoint(mpb.PointCount-1);
-  mpb.RemovePoint(mpb.PointCount - 1);
+    MapPoint newPt = MapPointBuilder.CreateMapPoint(pt.X + 1.0, pt.Y + 2.0);
+    mpb.Add(newPt);
 
-  MapPoint newPt = MapPointBuilder.CreateMapPoint(pt.X + 1.0, pt.Y + 2.0);
-  mpb.Add(newPt);
-
-  Multipoint modifiedMultiPoint = mpb.ToGeometry();
+    Multipoint modifiedMultiPoint = mpb.ToGeometry();
+  }
 });
 
 ```
@@ -670,8 +835,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint endPt = MapPointBuilder.CreateMapPoint(2.0, 1.0);
 
   // use the builder constructor
-  LineBuilder lb = new LineBuilder(startPt, endPt);
-  LineSegment line = lb.ToSegment();
+  using (LineBuilder lb = new LineBuilder(startPt, endPt))
+  {
+    LineSegment line = lb.ToSegment();
+  }
 
   // or use the convenience method
   LineSegment anotherLine = LineBuilder.CreateLineSegment(startPt, endPt);
@@ -683,15 +850,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  Coordinate startPt = new Coordinate(1.0, 1.0, 3.0);
-  Coordinate endPt = new Coordinate(2.0, 2.0, 3.0);
+  MapPoint startPt = MapPointBuilder.CreateMapPoint(1.0, 1.0, 3.0);
+  MapPoint endPt = MapPointBuilder.CreateMapPoint(2.0, 2.0, 3.0);
 
   Coordinate2D ctrl1Pt = new Coordinate2D(1.0, 2.0);
   Coordinate2D ctrl2Pt = new Coordinate2D(2.0, 1.0);
 
   // use the builder constructor 
-  CubicBezierBuilder cbb = new CubicBezierBuilder(startPt, ctrl1Pt, ctrl2Pt, endPt, SpatialReferences.WGS84);
-  CubicBezierSegment bezier = cbb.ToSegment();
+  using (CubicBezierBuilder cbb = new CubicBezierBuilder(startPt, ctrl1Pt, ctrl2Pt, endPt))
+  {
+    CubicBezierSegment bezier = cbb.ToSegment();
+  }
 
   // or use the convenience method
   CubicBezierSegment anotherBezier = CubicBezierBuilder.CreateCubicBezierSegment(startPt, ctrl1Pt, ctrl2Pt, endPt, SpatialReferences.WGS84);
@@ -711,8 +880,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint ctrl2Pt = MapPointBuilder.CreateMapPoint(2.0, 1.0, SpatialReferences.WGS84);
 
   // use the builder constructor
-  CubicBezierBuilder cbb = new CubicBezierBuilder(startPt, ctrl1Pt, ctrl2Pt, endPt);
-  CubicBezierSegment bezier = cbb.ToSegment();
+  using (CubicBezierBuilder cbb = new CubicBezierBuilder(startPt, ctrl1Pt, ctrl2Pt, endPt))
+  {
+    CubicBezierSegment bezier = cbb.ToSegment();
+  }
 
   // or use the convenience method
   CubicBezierSegment anotherBezier = CubicBezierBuilder.CreateCubicBezierSegment(startPt, ctrl1Pt, ctrl2Pt, endPt);
@@ -737,8 +908,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   listMapPoints.Add(endPt);
 
   // use the builder constructor
-  CubicBezierBuilder cbb = new CubicBezierBuilder(listMapPoints);
-  CubicBezierSegment bezier = cbb.ToSegment();
+  using (CubicBezierBuilder cbb = new CubicBezierBuilder(listMapPoints))
+  {
+    CubicBezierSegment bezier = cbb.ToSegment();
+  }
 
   // or use the convenience method
   CubicBezierSegment anotherBezier = CubicBezierBuilder.CreateCubicBezierSegment(listMapPoints);
@@ -751,14 +924,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // retrieve the bezier curve's control points
-  CubicBezierBuilder cbb = new CubicBezierBuilder(bezierSegment);
-  MapPoint startPt = cbb.StartPoint;
-  Coordinate2D ctrlPt1 = cbb.ControlPoint1;
-  Coordinate2D ctrlPt2 = cbb.ControlPoint2;
-  MapPoint endPt = cbb.EndPoint;
+  using (CubicBezierBuilder cbb = new CubicBezierBuilder(bezierSegment))
+  {
+    MapPoint startPt = cbb.StartPoint;
+    Coordinate2D ctrlPt1 = cbb.ControlPoint1;
+    Coordinate2D ctrlPt2 = cbb.ControlPoint2;
+    MapPoint endPt = cbb.EndPoint;
 
-  // or use the QueryCoords method
-  cbb.QueryCoords(out startPt, out ctrlPt1, out ctrlPt2, out endPt);
+    // or use the QueryCoords method
+    cbb.QueryCoords(out startPt, out ctrlPt1, out ctrlPt2, out endPt);
+  }
 });
 
 ```
@@ -798,16 +973,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // Construct a circular arc from (2, 1) to (1, 2) with interior pt (1 + sqrt(2)/2, 1 + sqrt(2)/2).
 
-  Coordinate fromPt = new Coordinate(2, 1);
-  Coordinate toPt = new Coordinate(1, 2);
+  MapPoint fromPt = MapPointBuilder.CreateMapPoint(2, 1);
+  MapPoint toPt = MapPointBuilder.CreateMapPoint(1, 2);
   Coordinate2D interiorPt = new Coordinate2D(1 + Math.Sqrt(2) / 2, 1 + Math.Sqrt(2) / 2);
 
   // use the builder constructor
-  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt.ToMapPoint(), toPt.ToMapPoint(), interiorPt);
-  EllipticArcSegment circularArc = cab.ToSegment();
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, toPt, interiorPt))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+  }
 
   // or use the convenience method
-  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt.ToMapPoint(), toPt.ToMapPoint(), interiorPt);
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt, toPt, interiorPt);
 });
 ```
   
@@ -827,15 +1004,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MinorOrMajor minorOrMajor = MinorOrMajor.Minor;
 
   // use the builder constructor
-  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, chordLength, chordBearing, radius, orientation, minorOrMajor);
-  EllipticArcSegment circularArc = cab.ToSegment();
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, chordLength, chordBearing, radius, orientation, minorOrMajor))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+  }
 
   // or use the convenience method
   EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt, chordLength, chordBearing, radius, orientation, minorOrMajor);
 });
 ```
   
-## Construct a Circular Arc - using a center point and angle
+## Construct a Circular Arc - using a center point, angle and radius
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -852,11 +1031,41 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   double radius = 1;
 
   // use the builder constructor
-  EllipticArcBuilder cab = new EllipticArcBuilder(fromAngle, centralAngle, centerPt, radius, sr4326);
-  EllipticArcSegment circularArc = cab.ToSegment();
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(fromAngle, centralAngle, centerPt, radius, sr4326))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+  }
 
   // or use the convenience method
   EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromAngle, centralAngle, centerPt, radius, sr4326);
+});
+```
+  
+## Construct a Circular Arc - using a center point and rotation angle
+```cs
+//  methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+
+  // Construct an elliptic arc centered at (1,1), startAngle = 0, centralAngle = PI/2, 
+  // rotationAngle = 0, semiMajorAxis = 1, minorMajorRatio = 0.5
+
+  Coordinate2D centerPt = new Coordinate2D(1, 1);
+
+  // use the builder constructor
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(centerPt, 0, Math.PI / 2, 0, 1, 0.5))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+  }
+
+  // or use the convenience method
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(centerPt, 0, Math.PI / 2, 0, 1, 0.5);
+
+  double semiMajor;
+  double semiMinor;
+  anotherCircularArc.GetAxes(out semiMajor, out semiMinor);
+  // semiMajor = 1, semiMinor = 0.5
+
 });
 ```
   
@@ -864,21 +1073,56 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+
+    // Construct a circular arc from (2, 1) to (1, 2) 
+    // with center point at (1, 1) and orientation counterclockwise.
+
+    MapPoint fromPt = MapPointBuilder.CreateMapPoint(2, 1);
+    MapPoint toPt = MapPointBuilder.CreateMapPoint(1, 2);
+    Coordinate2D centerPtCoord = new Coordinate2D(1, 1);
+
+    // use the builder constructor
+    using (EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, toPt, centerPtCoord, esriArcOrientation.esriArcCounterClockwise))
+    {
+      EllipticArcSegment circularArc = cab.ToSegment();
+    }
+
+    // or use the convenience method
+    EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt, toPt, centerPtCoord, esriArcOrientation.esriArcCounterClockwise);
+  });
+```
+  
+## Construct a Circular Arc - using two segments and radius
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
+  // Construct a segment from (100, 100) to (50, 50) and another segment from (100, 100) to (150, 50).
 
-  // Construct a circular arc from (2, 1) to (1, 2) 
-  // with center point at (1, 1) and orientation counterclockwise.
+  LineSegment segment1 = LineBuilder.CreateLineSegment(new Coordinate2D(100, 100), new Coordinate2D(50, 50));
+  LineSegment segment2 = LineBuilder.CreateLineSegment(new Coordinate2D(100, 100), new Coordinate2D(150, 50));
 
-  Coordinate fromPt = new Coordinate(2, 1);
-  Coordinate toPt = new Coordinate(1, 2);
-  Coordinate2D centerPtCoord = new Coordinate2D(1, 1);
+  // Construct the hint point to determine where the arc will be constructed.
+
+  Coordinate2D hintPoint = new Coordinate2D(100, 75);
+
+  // Call QueryFilletRadius to get the minimum and maximum radii that can be used with these segments.
+
+  var minMaxRadii = EllipticArcBuilder.QueryFilletRadiusRange(segment1, segment2, hintPoint);
+
+  // Use the maximum radius to create the arc.
+
+  double maxRadius = minMaxRadii.Item2;
 
   // use the builder constructor
-  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt.ToMapPoint(), toPt.ToMapPoint(), centerPtCoord, esriArcOrientation.esriArcCounterClockwise);
-  EllipticArcSegment circularArc = cab.ToSegment();
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(segment1, segment2, maxRadius, hintPoint))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+  }
 
   // or use the convenience method
-  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt.ToMapPoint(), toPt.ToMapPoint(), centerPtCoord, esriArcOrientation.esriArcCounterClockwise);
+  EllipticArcSegment anotherCircularArc = EllipticArcBuilder.CreateEllipticArcSegment(segment1, segment2, maxRadius, hintPoint);
 });
 ```
   
@@ -892,8 +1136,25 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Coordinate2D centerPtCoord = new Coordinate2D(-1, -1);
 
   // use the builder constructor
-  EllipticArcBuilder builder = new EllipticArcBuilder(centerPtCoord, 2, esriArcOrientation.esriArcClockwise);
-  EllipticArcSegment circle = builder.ToSegment();
+  using (EllipticArcBuilder builder = new EllipticArcBuilder(centerPtCoord, 2, esriArcOrientation.esriArcClockwise))
+  {
+    EllipticArcSegment circle = builder.ToSegment();
+    // circle.IsCircular = true
+    // circle.IsCounterClockwise = false
+    // circle.IsMinor = false
+
+    double startAngle, centralAngle, rotationAngle;
+    double semiMajor, semiMinor;
+    Coordinate2D actualCenterPt;
+    circle.QueryCoords(out actualCenterPt, out startAngle, out centralAngle, out rotationAngle, out semiMajor, out semiMinor);
+
+    // semiMajor = 2.0
+    // semiMinor = 2.0
+    // startAngle = PI/2
+    // centralAngle = -2*PI
+    // rotationAngle = 0
+    // endAngle = PI/2
+  }
 
   // or use the convenience method
   EllipticArcSegment anotherCircle = EllipticArcBuilder.CreateEllipticArcSegment(centerPtCoord, 2, esriArcOrientation.esriArcClockwise);
@@ -911,8 +1172,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Coordinate2D centerPt = new Coordinate2D(1, 2);
 
   // use the builder constructor
-  EllipticArcBuilder builder = new EllipticArcBuilder(centerPt, -1 * Math.PI / 6, 5, 0.2, esriArcOrientation.esriArcClockwise);
-  EllipticArcSegment ellipse = builder.ToSegment();
+  using (EllipticArcBuilder builder = new EllipticArcBuilder(centerPt, -1 * Math.PI / 6, 5, 0.2, esriArcOrientation.esriArcClockwise))
+  {
+    EllipticArcSegment ellipse = builder.ToSegment();
+  }
 
   // or use the convenience method
   EllipticArcSegment anotherEllipse = EllipticArcBuilder.CreateEllipticArcSegment(centerPt, -1 * Math.PI / 6, 5, 0.2, esriArcOrientation.esriArcClockwise);
@@ -925,13 +1188,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // retrieve the curve's control points
-  EllipticArcBuilder builder = new EllipticArcBuilder(arcSegment);
-  MapPoint startPt = builder.StartPoint;
-  MapPoint endPt = builder.EndPoint;
-  Coordinate2D centerPt = builder.CenterPoint;
-  bool isCircular = builder.IsCircular;
-  bool isMinor = builder.IsMinor;
-   
+  using (EllipticArcBuilder builder = new EllipticArcBuilder(arcSegment))
+  {
+    MapPoint startPt = builder.StartPoint;
+    MapPoint endPt = builder.EndPoint;
+    Coordinate2D centerPt = builder.CenterPoint;
+    bool isCircular = builder.IsCircular;
+    bool isMinor = builder.IsMinor;
+    double startAngle = builder.StartAngle;
+    double endAngle = builder.EndAngle;
+    double centralAngle = builder.CentralAngle;
+    double rotationAngle = builder.RotationAngle;
+  }
 });
 
 ```
@@ -958,15 +1226,6 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ## Get the individual parts of a multipart feature
 ```cs
-/// <summary>
-/// This method takes an input multi part geometry and breaks the parts into individual standalone geometries.
-/// This method must be called on the MCT. Use QueuedTask.Run.
-/// </summary>
-/// <param name="inputGeometry">The geometry to be exploded into the individual parts.</param>
-/// <returns>An enumeration of individual parts as standalone geometries. The type of geometry is maintained, i.e.
-/// if the input geometry is of type Polyline then each geometry in the return is of type Polyline as well.
-/// If the input geometry is of type Unknown then an empty list is returned.</returns>
-/// <remarks>This method must be called on the MCT. Use QueuedTask.Run.</remarks>
 public IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
 {
   // list holding the part(s) of the input geometry
@@ -1030,19 +1289,11 @@ public IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
   
 ## Get the outermost rings of a polygon
 ```cs
-/// <summary>
-/// The methods retrieves the outer ring(s) of the input polygon.
-/// This method must be called on the MCT. Use QueuedTask.Run.
-/// </summary>
-/// <param name="inputPolygon">Input Polygon.</param>
-/// <returns>The outer most (exterior, clockwise) ring(s) of the polygon. If the input is null or empty, a null pointer is returned.</returns>
-/// <remarks>This method must be called on the MCT. Use QueuedTask.Run.</remarks>
 public Polygon GetOutermostRings(Polygon inputPolygon)
 {
   if (inputPolygon == null || inputPolygon.IsEmpty)
     return null;
 
-  PolygonBuilder outerRings = new PolygonBuilder();
   List<Polygon> internalRings = new List<Polygon>();
 
   // explode the parts of the polygon into a list of individual geometries
@@ -1064,7 +1315,7 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
 
     foreach (var item in internalRings)
     {
-      if (GeometryEngine.Within(part, item))
+      if (GeometryEngine.Instance.Within(part, item))
         isWithin = true;
     }
 
@@ -1074,26 +1325,23 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
       internalRings.Add(part as Polygon);
   }
 
-  // now assemble a new polygon geometry based on the internal polygon collection
-  foreach (var ring in internalRings)
+  using (PolygonBuilder outerRings = new PolygonBuilder())
   {
-    outerRings.AddParts(ring.Parts);
-  }
+    // now assemble a new polygon geometry based on the internal polygon collection
+    foreach (var ring in internalRings)
+    {
+      outerRings.AddParts(ring.Parts);
+    }
 
-  // return the final geometry of the outer rings
-  return outerRings.ToGeometry();
+    // return the final geometry of the outer rings
+    return outerRings.ToGeometry();
 }
+    }
 
 ```
   
 ## Determine if a polygon ring is an outer ring or an inner ring
 ```cs
-/// <summary>
-/// Based on the shoelace formula (or aka Gauss's area formula) https://en.wikipedia.org/wiki/Shoelace_formula
-/// It computes the area of a polygon by determining the area of ordered coordinate pairs.
-/// This method is more efficient than using the Polygon.Area methodology.
-/// </summary>
-/// <param name="PolyToCheck">The geometry to investigate.</param>
 private void FindOrientationSimple(Polygon PolyToCheck)
 {
   foreach (var part in PolyToCheck.Parts)
@@ -1153,38 +1401,42 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   try
   {
     // open a gdb
-    ArcGIS.Core.Data.Geodatabase gdb = new ArcGIS.Core.Data.Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"c:\Temp\MyDatabase.gdb")));
-
-    //Open a featureClass 
-    ArcGIS.Core.Data.FeatureClass featureClass = gdb.OpenDataset<ArcGIS.Core.Data.FeatureClass>("Polygon");
-
-    // find a field 
-    ArcGIS.Core.Data.FeatureClassDefinition featureClassDefinition = featureClass.GetDefinition();
-    int fldIndex = featureClassDefinition.FindField("SomeField");
-    if (fldIndex == -1)
+    using (ArcGIS.Core.Data.Geodatabase gdb = new ArcGIS.Core.Data.Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"c:\Temp\MyDatabase.gdb"))))
     {
-      return;
-    }
+      //Open a featureClass 
+      using (ArcGIS.Core.Data.FeatureClass featureClass = gdb.OpenDataset<ArcGIS.Core.Data.FeatureClass>("Polygon"))
+      {
+        // find a field 
+        ArcGIS.Core.Data.FeatureClassDefinition featureClassDefinition = featureClass.GetDefinition();
+        int fldIndex = featureClassDefinition.FindField("SomeField");
+        if (fldIndex == -1)
+        {
+          return;
+        }
 
-    ArcGIS.Core.Data.QueryFilter filter = new ArcGIS.Core.Data.QueryFilter
-    {
-      WhereClause = "OBJECTID = 6"
-    };
+        ArcGIS.Core.Data.QueryFilter filter = new ArcGIS.Core.Data.QueryFilter
+        {
+          WhereClause = "OBJECTID = 6"
+        };
 
-    // get the row
-    ArcGIS.Core.Data.RowCursor rowCursor = featureClass.Search(filter, false);
-    while (rowCursor.MoveNext())
-    {
-      long oid = rowCursor.Current.GetObjectID();
+        // get the row
+        using (ArcGIS.Core.Data.RowCursor rowCursor = featureClass.Search(filter, false))
+        {
+          while (rowCursor.MoveNext())
+          {
+            long oid = rowCursor.Current.GetObjectID();
 
-      // get the shape from the row
-      ArcGIS.Core.Data.Feature feature = rowCursor.Current as ArcGIS.Core.Data.Feature;
-      Polygon polygon = feature.GetShape() as Polygon;
+            // get the shape from the row
+            ArcGIS.Core.Data.Feature feature = rowCursor.Current as ArcGIS.Core.Data.Feature;
+            Polygon polygon = feature.GetShape() as Polygon;
 
-      // get the attribute from the row (assume it's a double field)
-      double value = (double)rowCursor.Current.GetOriginalValue(fldIndex);
+            // get the attribute from the row (assume it's a double field)
+            double value = (double)rowCursor.Current.GetOriginalValue(fldIndex);
 
-      // do something here
+            // do something here
+          }
+        }
+      }
     }
   }
   catch (Exception ex)
@@ -1208,8 +1460,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   WKTImportFlags importFlags = WKTImportFlags.wktImportDefaults;
 
   // export and import
-  string wktString = GeometryEngine.ExportToWKT(exportFlags, point);
-  MapPoint importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  string wktString = GeometryEngine.Instance.ExportToWKT(exportFlags, point);
+  MapPoint importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
   double x = importPoint.X;       // x = 100
   double y = importPoint.Y;       // y = 200
@@ -1220,20 +1472,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // export without z
   WKTExportFlags exportFlagsNoZ = WKTExportFlags.wktExportStripZs;
-  wktString = GeometryEngine.ExportToWKT(exportFlags, point);
-  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
   x = importPoint.X;        // x = 100
   y = importPoint.Y;        // y = 200
   hasZ = importPoint.HasZ;  // hasZ = false
-  z = importPoint.Z;        // z = Nan
+  z = importPoint.Z;        // z = 0
   hasM = importPoint.HasM;  // hasM = true
   m = importPoint.M;        // m = 400
 
   // export without m
   WKTExportFlags exportFlagsNoM = WKTExportFlags.wktExportStripMs;
-  wktString = GeometryEngine.ExportToWKT(exportFlags, point);
-  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoM, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
   x = importPoint.X;        // x = 100
   y = importPoint.Y;        // y = 200
@@ -1243,13 +1495,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   m = importPoint.M;        // m = Nan
 
   // export without z, m
-  wktString = GeometryEngine.ExportToWKT(exportFlagsNoZ | exportFlagsNoM, point);
-  importPoint = GeometryEngine.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ | exportFlagsNoM, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
   x = importPoint.X;        // x = 100
   y = importPoint.Y;        // y = 200
   hasZ = importPoint.HasZ;  // hasZ = false
-  z = importPoint.Z;        // z = Nan
+  z = importPoint.Z;        // z = 0
   hasM = importPoint.HasM;  // hasM = false
   m = importPoint.M;        // m = Nan
 
@@ -1277,18 +1529,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   WKBImportFlags importFlags = WKBImportFlags.wkbImportDefaults;
 
   // export and import
-  byte[] buffer = GeometryEngine.ExportToWKB(exportFlags, polyline);
-  Geometry geometry = GeometryEngine.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84);
+  byte[] buffer = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline);
+  Geometry geometry = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84);
   Polyline importPolyline = geometry as Polyline;
 
 
   // alternatively, determine the size for the buffer
-  int bufferSize = GeometryEngine.GetWKBSize(exportFlags, polyline);
+  int bufferSize = GeometryEngine.Instance.GetWKBSize(exportFlags, polyline);
   buffer = new byte[bufferSize];
   // export
-  bufferSize = GeometryEngine.ExportToWKB(exportFlags, polyline, ref buffer);
+  bufferSize = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline, ref buffer);
   // import
-  importPolyline = GeometryEngine.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84) as Polyline;
+  importPolyline = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84) as Polyline;
 
 });
 
@@ -1301,12 +1553,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // create an envelope
-  List<Coordinate> coordsZM = new List<Coordinate> 
+  List<MapPoint> coordsZM = new List<MapPoint> 
   {
-    new Coordinate(1001, 1002, 1003, 1004), 
-    new Coordinate(2001, 2002, Double.NaN, 2004),
-    new Coordinate(3001, -3002, 3003, 3004),
-    new Coordinate(1001, -4002, 4003, 4004)
+    MapPointBuilder.CreateMapPoint(1001, 1002, 1003, 1004), 
+    MapPointBuilder.CreateMapPoint(2001, 2002, Double.NaN, 2004),
+    MapPointBuilder.CreateMapPoint(3001, -3002, 3003, 3004),
+    MapPointBuilder.CreateMapPoint(1001, -4002, 4003, 4004)
   };
 
   Envelope envelope = EnvelopeBuilder.CreateEnvelope(coordsZM[0], coordsZM[2], SpatialReferences.WGS84);
@@ -1315,25 +1567,32 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // export and import
   EsriShapeExportFlags exportFlags = EsriShapeExportFlags.esriShapeExportDefaults;
   EsriShapeImportFlags importFlags = EsriShapeImportFlags.esriShapeImportDefaults;
-  byte[] buffer = GeometryEngine.ExportToEsriShape(exportFlags, envelope);
-  Polygon importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
+  byte[] buffer = GeometryEngine.Instance.ExportToEsriShape(exportFlags, envelope);
+  Polygon importedPolygon = GeometryEngine.Instance.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
   Envelope importedEnvelope = importedPolygon.Extent;
 
   // export without z,m
-  buffer = GeometryEngine.ExportToEsriShape(EsriShapeExportFlags.esriShapeExportStripZs | EsriShapeExportFlags.esriShapeExportStripMs, envelope);
-  importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, SpatialReferences.WGS84) as Polygon;
+  buffer = GeometryEngine.Instance.ExportToEsriShape(EsriShapeExportFlags.esriShapeExportStripZs | EsriShapeExportFlags.esriShapeExportStripMs, envelope);
+  importedPolygon = GeometryEngine.Instance.ImportFromEsriShape(importFlags, buffer, SpatialReferences.WGS84) as Polygon;
   importedEnvelope = importedPolygon.Extent;
 
   bool hasZ = importedEnvelope.HasZ;      // hasZ = false
   bool hasM = importedEnvelope.HasM;      // hasM = false
 
   // export with shapeSize
-  int bufferSize = GeometryEngine.GetEsriShapeSize(exportFlags, envelope);
+  int bufferSize = GeometryEngine.Instance.GetEsriShapeSize(exportFlags, envelope);
   buffer = new byte[bufferSize];
 
-  bufferSize = GeometryEngine.ExportToEsriShape(exportFlags, envelope, ref buffer);
-  importedPolygon = GeometryEngine.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
+  bufferSize = GeometryEngine.Instance.ExportToEsriShape(exportFlags, envelope, ref buffer);
+  importedPolygon = GeometryEngine.Instance.ImportFromEsriShape(importFlags, buffer, envelope.SpatialReference) as Polygon;
   importedEnvelope = importedPolygon.Extent;
+
+
+  // or use the envelope and envelopeBuilder classes
+  buffer = envelope.ToEsriShape();
+  // buffer represents a polygon as there is not an envelope Esri shape buffer
+  // EnvelopeBuilder.FromEsriShape takes a polygon Esri shape buffer and returns the extent of the polygon.
+  importedEnvelope = EnvelopeBuilder.FromEsriShape(buffer);
 });
 
 ```
@@ -1344,27 +1603,42 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // MapPoint
-  MapPoint point = MapPointBuilder.CreateMapPoint(1, 2, SpatialReferences.WGS84);
   string inputString = "{\"x\":1,\"y\":2,\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326}}";
-  Geometry geometry = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString);
+  Geometry geometry = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString);
 
   MapPoint importPoint = geometry as MapPoint;
   // importPoint = 1, 2
   // importPoint.SpatialReference.WKid = 4326
 
-  string outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportDefaults, point);
+  // use the MapPointBuilder convenience method
+  MapPoint importPoint2 = MapPointBuilder.FromJson(inputString);
+  // importPoint2 = 1, 2
+  // impointPoint2.SpatialReference.Wkid = 4326
+
+  string outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportDefaults, importPoint);
   // outputString =  "{\"x\":1,\"y\":2,\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326}}"
 
-  inputString = "{\"spatialReference\":{\"wkid\":4326},\"z\":3,\"m\":4,\"x\":1,\"y\":2}";
-  point = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString) as MapPoint;
-  // point.HasM = true
-  // point.HasZ = true
-  // point.M = 4
-  // point.Z = 3
+  string outputString2 = importPoint.ToJson();
 
-  // skip spatial reference
-  outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, point);
+
+  inputString = "{\"spatialReference\":{\"wkid\":4326},\"z\":3,\"m\":4,\"x\":1,\"y\":2}";
+  importPoint = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString) as MapPoint;
+  // importPoint.HasM = true
+  // importPoint.HasZ = true
+  // importPoint.X = 1
+  // importPoint.Y = 2
+  // importPoint.M = 4
+  // importPoint.Z = 3
+
+  importPoint2 = MapPointBuilder.FromJson(inputString);
+
+  // export to json - skip spatial reference
+  outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, importPoint);
   // outputString = "{\"x\":1,\"y\":2,\"z\":3,\"m\":4}"
+
+  // export from mappoint, skipping the sr - same as GeometryEngine.Instance.ExportToJSON w JSONExportFlags.jsonExportSkipCRS
+  outputString2 = importPoint.ToJson(true);
+
 
   //
   // Multipoint
@@ -1380,11 +1654,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Multipoint multipoint = MultipointBuilder.CreateMultipoint(coords, SpatialReferences.WebMercator);
 
   inputString = "{\"points\":[[100,200],[201,300],[301,400],[401,500]],\"spatialReference\":{\"wkid\":3857}}";
-  Multipoint importMultipoint = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString) as Multipoint;
+  Multipoint importMultipoint = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, inputString) as Multipoint;
   // importMultipoint.IsEqual(multipoint) = true
-
-  outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportDefaults, multipoint);
-  // outputString = inputString
 
   ReadOnlyPointCollection points = importMultipoint.Points;
   // points.Count = 4
@@ -1393,15 +1664,30 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // points[2] = 301, 400
   // points[3] = 401, 500
 
+  // use the Multipointbuilder convenience method
+  Multipoint importMultipoint2 = MultipointBuilder.FromJson(inputString);
+  // importMultipoint2.IsEqual(multipoint) = true
+
+  // export to json
+  outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportDefaults, multipoint);
+  // outputString = inputString
+
+  // or use the multipoint itself
+  outputString2 = multipoint.ToJson();
+
+
   //
   // Polyline
   //
   Polyline polyline = PolylineBuilder.CreatePolyline(coords, SpatialReferences.WebMercator);
 
-  outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, polyline);
-  geometry = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString);
+  // export without the spatial reference
+  outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, polyline);
+  // import
+  geometry = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString);
   Polyline importPolyline = geometry as Polyline;
   // importPolyline.SpatialReference = null
+
 
   points = importPolyline.Points;
   // points.Count = 4
@@ -1410,23 +1696,41 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // points[2] = 301, 400
   // points[3] = 401, 500
 
+  // use the polylineBuilder convenience method 
+  Polyline importPolyline2 = PolylineBuilder.FromJson(outputString);
+  // importPolyline2 = importPolyline
+
+  outputString2 = importPolyline2.ToJson();
+  // outputString2 = outputString
+
+
   //
   // Polygon
   //
   Polygon polygon = PolygonBuilder.CreatePolygon(coords, SpatialReferences.WebMercator);
 
-  outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, polygon);
-  geometry = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString);
+  // export without the spatial reference
+  outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportSkipCRS, polygon);
+  // import
+  geometry = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString);
 
   Polygon importPolygon = geometry as Polygon;
+  // importPolygon.SpatialReference = null
   points = importPolygon.Points;
   // points.Count = 5
+
+  // polygonBuilder convenience method
+  Polygon importPolyon2 = PolygonBuilder.FromJson(outputString);
+  // importPolygon2 = importPolygon
+
+  // export from the polygon
+  outputString2 = importPolyon2.ToJson(true);
 
 
   // Empty polygon
   polygon = PolygonBuilder.CreatePolygon(SpatialReferences.WebMercator);
-  outputString = GeometryEngine.ExportToJSON(JSONExportFlags.jsonExportDefaults, polygon);
-  importPolygon = GeometryEngine.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString) as Polygon;
+  outputString = GeometryEngine.Instance.ExportToJSON(JSONExportFlags.jsonExportDefaults, polygon);
+  importPolygon = GeometryEngine.Instance.ImportFromJSON(JSONImportFlags.jsonImportDefaults, outputString) as Polygon;
 
   // importPolygon.IsEmpty = true
   // importPolygon.SpatialReference.Wkid = 3857
@@ -1434,16 +1738,62 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
+## Import and Export Geometries to XML
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+
+  MapPoint minPoint = MapPointBuilder.CreateMapPoint(1, 1, 1, 1, 3);
+  MapPoint maxPoint = MapPointBuilder.CreateMapPoint(5, 5, 5);
+
+  // 
+  //  mapPoint
+  // 
+  string xml = minPoint.ToXML();
+  MapPoint minPointImport = MapPointBuilder.FromXML(xml);
+  // minPointImport = minPoint
+
+  //
+  // envelope
+  //
+  Envelope envelopeWithID = EnvelopeBuilder.CreateEnvelope(minPoint, maxPoint);
+
+  // Envelopes don't have IDs
+  // envelopeWithID.HasID = false
+  // envelopeWithID.HasM = true
+  // envelopeWithID.HasZ = true
+
+  xml = envelopeWithID.ToXML();
+  Envelope envelopeImport = EnvelopeBuilder.FromXML(xml);
+
+  //
+  // multipoint
+  //
+  List<MapPoint> list = new List<MapPoint>();
+  list.Add(minPoint);
+  list.Add(maxPoint);
+
+  Multipoint multiPoint = MultipointBuilder.CreateMultipoint(list);
+
+  xml = multiPoint.ToXML();
+  Multipoint multipointImport = MultipointBuilder.FromXML(xml);
+  // multipointImport.PointCount == 2
+  // multipointImport.HasID = true
+  // multipointImport.HasM = true
+  // multipointImport.HasZ= true
+});
+```
+  
 ## Determine area of a polygon
 ```cs
-
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   var g1 = PolygonBuilder.FromJson("{\"rings\": [ [ [0, 0], [10, 0], [10, 10], [0, 10] ] ] }");
-  double d = GeometryEngine.Area(g1);
+  double d = GeometryEngine.Instance.Area(g1);
   // d = -100.0         //negative due to wrong ring orientation
-  d = GeometryEngine.Area(GeometryEngine.SimplifyAsFeature(g1));
+  d = GeometryEngine.Instance.Area(GeometryEngine.Instance.SimplifyAsFeature(g1));
   // d = 100.0        // feature has been simplifed; ring orientation is correct
 });
 
@@ -1469,15 +1819,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   innerPts.Add(new Coordinate2D(13.0, 17.0));
 
   // add the outer points
-  PolygonBuilder pb = new PolygonBuilder(outerPts);
-  // add the inner points (note they are defined anticlockwise)
-  pb.AddPart(innerPts);
-  // get the polygon
-  Polygon donut = pb.ToGeometry();
+  using (PolygonBuilder pb = new PolygonBuilder(outerPts))
+  {
+    // add the inner points (note they are defined anticlockwise)
+    pb.AddPart(innerPts);
+    // get the polygon
+    Polygon donut = pb.ToGeometry();
 
-  // get the boundary 
-  Geometry g = GeometryEngine.Boundary(donut);
-  Polyline boundary = g as Polyline;
+    // get the boundary 
+    Geometry g = GeometryEngine.Instance.Boundary(donut);
+    Polyline boundary = g as Polyline;
+  }
 });
 
 ```
@@ -1489,7 +1841,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // buffer a point
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 1.0, SpatialReferences.WGS84);
-  Geometry ptBuffer = GeometryEngine.Buffer(pt, 5.0);
+  Geometry ptBuffer = GeometryEngine.Instance.Buffer(pt, 5.0);
   Polygon buffer = ptBuffer as Polygon;
 });
 ```
@@ -1500,15 +1852,15 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // create the circular arc
-  Coordinate fromPt = new Coordinate(2, 1);
-  Coordinate toPt = new Coordinate(1, 2);
+  MapPoint fromPt = MapPointBuilder.CreateMapPoint(2, 1);
+  MapPoint toPt = MapPointBuilder.CreateMapPoint(1, 2);
   Coordinate2D interiorPt = new Coordinate2D(1 + Math.Sqrt(2) / 2, 1 + Math.Sqrt(2) / 2);
 
-  EllipticArcSegment circularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt.ToMapPoint(), toPt.ToMapPoint(), interiorPt);
+  EllipticArcSegment circularArc = EllipticArcBuilder.CreateEllipticArcSegment(fromPt, toPt, interiorPt);
 
   // buffer the arc
   Polyline polyline = PolylineBuilder.CreatePolyline(circularArc);
-  Geometry lineBuffer = GeometryEngine.Buffer(polyline, 10);
+  Geometry lineBuffer = GeometryEngine.Instance.Buffer(polyline, 10);
 });
 
 ```
@@ -1526,7 +1878,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   pts.Add(MapPointBuilder.CreateMapPoint(2.0, 2.0));
   pts.Add(MapPointBuilder.CreateMapPoint(2.0, 1.0));
 
-  Geometry ptsBuffer = GeometryEngine.Buffer(pts, 0.25);
+  Geometry ptsBuffer = GeometryEngine.Instance.Buffer(pts, 0.25);
   Polygon bufferResult = ptsBuffer as Polygon;      // bufferResult will have 4 parts
 });
 
@@ -1534,7 +1886,6 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ## Buffer many different Geometry Types
 ```cs
-
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -1554,7 +1905,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     PolygonBuilder.CreatePolygon(new List<Coordinate2D>(){coords[6], coords[7], coords[8]})
   };
 
-  Geometry manyGeomBuffer = GeometryEngine.Buffer(manyGeometries, 0.25);
+  Geometry manyGeomBuffer = GeometryEngine.Instance.Buffer(manyGeometries, 0.25);
 });
 
 ```
@@ -1564,14 +1915,14 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coords2 = new List<Coordinate>()
+  List<Coordinate3D> coords2 = new List<Coordinate3D>()
   {
-    new Coordinate(0, 0, 0),
-    new Coordinate(0, 1000),
-    new Coordinate(1000, 1000, 50),
-    new Coordinate(1000, 1000, 76),
-    new Coordinate(0, 1000),
-    new Coordinate(0, 0, 0)
+    new Coordinate3D(0, 0, 0),
+    new Coordinate3D(0, 1000, double.NaN),
+    new Coordinate3D(1000, 1000, 50),
+    new Coordinate3D(1000, 1000, 76),
+    new Coordinate3D(0, 1000, double.NaN),
+    new Coordinate3D(0, 0, 0)
   };
 
   SpatialReference sr = SpatialReferences.WebMercator;
@@ -1584,7 +1935,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // polyline.Points[4].HasZ = true
   // polyline.Points[4].Z  = NaN   
 
-  Polyline polylineNoNaNZs = GeometryEngine.CalculateNonSimpleZs(polyline, 0) as Polyline;
+  Polyline polylineNoNaNZs = GeometryEngine.Instance.CalculateNonSimpleZs(polyline, 0) as Polyline;
 
   // polylineNoNaNZs.Points[1].HasZ = true
   // polylineNoNaNZs.Points[1].Z = 25  (halfway between 0 and 50)
@@ -1598,11 +1949,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coords = new List<Coordinate>()
+  List<MapPoint> coords = new List<MapPoint>()
   {
-    new Coordinate(0, 0, 0, 0),
-    new Coordinate(0, 1000),
-    new Coordinate(1000, 1000, 10, 50)
+    MapPointBuilder.CreateMapPoint(0, 0, 0, 0),
+    MapPointBuilder.CreateMapPoint(0, 1000),
+    MapPointBuilder.CreateMapPoint(1000, 1000, 10, 50)
   };
 
   SpatialReference sr2 = SpatialReferences.WebMercator;
@@ -1613,7 +1964,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // polygon.Points[1].HasM = true
   // polygon.Points[1].M = NaN
 
-  Polygon polygonNoNaNMs = GeometryEngine.CalculateNonSimpleMs(polygon, 0) as Polygon;
+  Polygon polygonNoNaNMs = GeometryEngine.Instance.CalculateNonSimpleMs(polygon, 0) as Polygon;
 
   // polygonNoNaNMs.Points[1].HasM = true
   // polygonNoNaNMs.Points[1].M = 25  (halfway between 0 and 50)
@@ -1628,7 +1979,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   Envelope env = EnvelopeBuilder.CreateEnvelope(1.0, 1.0, 5.0, 5.0);
-  Envelope centered = GeometryEngine.CenterAt(env, 2.0, 2.0);
+  Envelope centered = GeometryEngine.Instance.CenterAt(env, 2.0, 2.0);
 
   // centered.Center.X = 2.0
   // centered.Center.Y = 2.0
@@ -1662,9 +2013,9 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polygon polygon = PolygonBuilder.CreatePolygon(list2D, SpatialReferences.WGS84);
 
   // verify it is simple
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polygon);
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
   // find the centroid
-  MapPoint centroid = GeometryEngine.Centroid(polygon);
+  MapPoint centroid = GeometryEngine.Instance.Centroid(polygon);
   // centroid.X = 1
   // centroid.Y = 1
 
@@ -1675,7 +2026,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // pt1.HasZ = true
   // pt1.HasM = true
-  centroid = GeometryEngine.Centroid(pt1);
+  centroid = GeometryEngine.Instance.Centroid(pt1);
   // centroid.HasZ = true
   // centroid.HasM = true
   // pt1.IsEqual(centroid) = true
@@ -1687,7 +2038,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // multipoint.HasZ = true
   // multipoint.HasM = true
 
-  centroid = GeometryEngine.Centroid(multipoint);
+  centroid = GeometryEngine.Instance.Centroid(multipoint);
   // centroid.X = 3
   // centroid.Y = 2
   // centroid.HasZ = false
@@ -1703,10 +2054,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // clip a polyline by an envelope
 
   Envelope env = EnvelopeBuilder.CreateEnvelope(2.0, 2.0, 4.0, 4.0);
-  LineSegment line = LineBuilder.CreateLineSegment(new Coordinate(0, 3), new Coordinate(5.0, 3.0));
+  LineSegment line = LineBuilder.CreateLineSegment(new Coordinate2D(0, 3), new Coordinate2D(5.0, 3.0));
   Polyline polyline = PolylineBuilder.CreatePolyline(line);
 
-  Geometry clipGeom = GeometryEngine.Clip(polyline, env);
+  Geometry clipGeom = GeometryEngine.Instance.Clip(polyline, env);
 });
 ```
   
@@ -1727,7 +2078,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   LineSegment crossingLine = LineBuilder.CreateLineSegment(MapPointBuilder.CreateMapPoint(0, 3), MapPointBuilder.CreateMapPoint(5.0, 3.0));
   Polyline p = PolylineBuilder.CreatePolyline(crossingLine);
-  Geometry geometry = GeometryEngine.Clip(p, polygon.Extent);
+  Geometry geometry = GeometryEngine.Instance.Clip(p, polygon.Extent);
 });
 ```
   
@@ -1748,10 +2099,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // test if an inner point is contained
   MapPoint innerPt = MapPointBuilder.CreateMapPoint(1.5, 1.5);
-  bool contains = GeometryEngine.Contains(poly, innerPt);   // contains = true
+  bool contains = GeometryEngine.Instance.Contains(poly, innerPt);   // contains = true
 
   // test a point on a boundary
-  contains = GeometryEngine.Contains(poly, poly.Points[0]);     // contains = false
+  contains = GeometryEngine.Instance.Contains(poly, poly.Points[0]);     // contains = false
 
   // test an interior line
   MapPoint innerPt2 = MapPointBuilder.CreateMapPoint(1.25, 1.75);
@@ -1761,7 +2112,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // test an inner polyline
   Polyline polyline = PolylineBuilder.CreatePolyline(innerLinePts);
-  contains = GeometryEngine.Contains(poly, polyline);   // contains = true
+  contains = GeometryEngine.Instance.Contains(poly, polyline);   // contains = true
 
   // test a line that crosses the boundary
   MapPoint outerPt = MapPointBuilder.CreateMapPoint(3, 1.5);
@@ -1770,11 +2121,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   crossingLinePts.Add(outerPt);
 
   polyline = PolylineBuilder.CreatePolyline(crossingLinePts);
-  contains = GeometryEngine.Contains(poly, polyline);     // contains = false
+  contains = GeometryEngine.Instance.Contains(poly, polyline);     // contains = false
 
   // test a polygon in polygon
   Envelope env = EnvelopeBuilder.CreateEnvelope(innerPt, innerPt2);
-  contains = GeometryEngine.Contains(poly, env);      // contains = true
+  contains = GeometryEngine.Instance.Contains(poly, env);      // contains = true
 });
 ```
   
@@ -1788,7 +2139,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   //
 
   MapPoint pt = MapPointBuilder.CreateMapPoint(2.0, 2.0);
-  Geometry hull = GeometryEngine.ConvexHull(pt);
+  Geometry hull = GeometryEngine.Instance.ConvexHull(pt);
   MapPoint hullPt = hull as MapPoint;
   // nullPt.X = 2
   // hullPt.Y = 2
@@ -1807,7 +2158,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // build a multiPoint
   Multipoint multiPoint = MultipointBuilder.CreateMultipoint(list);
 
-  hull = GeometryEngine.ConvexHull(multiPoint);
+  hull = GeometryEngine.Instance.ConvexHull(multiPoint);
   Polygon hullPoly = hull as Polygon;
   // hullPoly.Area = 1
   // hullPoly.PointCount = 5
@@ -1823,7 +2174,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // 2 point straight line
   Polyline polyline = PolylineBuilder.CreatePolyline(polylineList);
-  hull = GeometryEngine.ConvexHull(polyline);
+  hull = GeometryEngine.Instance.ConvexHull(polyline);
   Polyline hullPolyline = hull as Polyline;
   // hullPolyline.Length = Math.Sqrt(2)
   // hullPolyline.PointCount = 2
@@ -1831,7 +2182,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // 3 point angular line
   polylineList.Add(MapPointBuilder.CreateMapPoint(2.0, 1.0));
   polyline = PolylineBuilder.CreatePolyline(polylineList);
-  hull = GeometryEngine.ConvexHull(polyline);
+  hull = GeometryEngine.Instance.ConvexHull(polyline);
   hullPoly = hull as Polygon;
   // hullPoly.Length = 2 + Math.Sqrt(2)
   // hullPoly.Area = 0.5
@@ -1844,7 +2195,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // simple polygon
   Polygon poly = PolygonBuilder.CreatePolygon(list);
-  hull = GeometryEngine.ConvexHull(poly);
+  hull = GeometryEngine.Instance.ConvexHull(poly);
   hullPoly = hull as Polygon;
   
   // hullPoly.Length = 4.0
@@ -1863,7 +2214,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   funkyList.Add(MapPointBuilder.CreateMapPoint(1.0, 1.0));
 
   Polygon funkyPoly = PolygonBuilder.CreatePolygon(funkyList);
-  hull = GeometryEngine.ConvexHull(funkyPoly);
+  hull = GeometryEngine.Instance.ConvexHull(funkyPoly);
   hullPoly = hull as Polygon;
   // hullPoly.Length = 4.0
   // hullPoly.Area = 1.0
@@ -1888,8 +2239,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 1.0);
   MapPoint pt2 = MapPointBuilder.CreateMapPoint(2.0, 2.0);
 
-  bool crosses = GeometryEngine.Crosses(pt, pt2);         // crosses = false
-  crosses = GeometryEngine.Crosses(pt, pt);               // crosses = false
+  bool crosses = GeometryEngine.Instance.Crosses(pt, pt2);         // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(pt, pt);               // crosses = false
 
   // 
   // pt and line
@@ -1901,10 +2252,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(MapPointBuilder.CreateMapPoint(5.0, 1.0));
 
   Polyline line1 = PolylineBuilder.CreatePolyline(list);
-  crosses = GeometryEngine.Crosses(line1, pt2);           // crosses = false
-  crosses = GeometryEngine.Crosses(pt2, line1);           // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(line1, pt2);           // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(pt2, line1);           // crosses = false
   // end pt of line
-  crosses = GeometryEngine.Crosses(line1, pt);            // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(line1, pt);            // crosses = false
 
   //
   // pt and polygon
@@ -1916,8 +2267,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   polyPts.Add(MapPointBuilder.CreateMapPoint(6.0, 2.0));
 
   Polygon poly1 = PolygonBuilder.CreatePolygon(polyPts);
-  crosses = GeometryEngine.Crosses(poly1, pt);              // crosses = false
-  crosses = GeometryEngine.Crosses(pt, poly1);              // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(poly1, pt);              // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(pt, poly1);              // crosses = false
 
   // 
   // line and line
@@ -1928,19 +2279,19 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list2.Add(MapPointBuilder.CreateMapPoint(5.0, 3.0));
 
   Polyline line2 = PolylineBuilder.CreatePolyline(list2);
-  crosses = GeometryEngine.Crosses(line1, line2);           // crosses = true
+  crosses = GeometryEngine.Instance.Crosses(line1, line2);           // crosses = true
 
   //
   // line and polygon
   //
-  crosses = GeometryEngine.Crosses(poly1, line1);           // crosses = true
+  crosses = GeometryEngine.Instance.Crosses(poly1, line1);           // crosses = true
 
   //
   // polygon and polygon
   //
   Envelope env = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(1.0, 1.0), MapPointBuilder.CreateMapPoint(4, 4));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env);
-  crosses = GeometryEngine.Crosses(poly1, poly2);           // crosses = false
+  crosses = GeometryEngine.Instance.Crosses(poly1, poly2);           // crosses = false
 });
 
 ```
@@ -1965,8 +2316,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // polyline
   Polyline polyline = PolylineBuilder.CreatePolyline(list);
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polyline);
-  cutGeometries = GeometryEngine.Cut(polyline, cutter) as List<Geometry>;
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polyline);
+  cutGeometries = GeometryEngine.Instance.Cut(polyline, cutter) as List<Geometry>;
 
   Polyline leftPolyline = cutGeometries[0] as Polyline;
   Polyline rightPolyline = cutGeometries[1] as Polyline;
@@ -1991,8 +2342,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // polygon 
   Polygon polygon = PolygonBuilder.CreatePolygon(list);
-  isSimple = GeometryEngine.IsSimpleAsFeature(polygon);
-  cutGeometries = GeometryEngine.Cut(polygon, cutter) as List<Geometry>;
+  isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
+  cutGeometries = GeometryEngine.Instance.Cut(polygon, cutter) as List<Geometry>;
 });
 ```
   
@@ -2007,21 +2358,22 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   LineSegment line = LineBuilder.CreateLineSegment(startPt, endPt);
   Polyline polyline = PolylineBuilder.CreatePolyline(line);
 
-  Geometry geom = GeometryEngine.DensifyByLength(polyline, 2);
+  Geometry geom = GeometryEngine.Instance.DensifyByLength(polyline, 2);
   Polyline result = geom as Polyline;
 
   
   // densify a circular arc
-  Coordinate fromPt = new Coordinate(2, 1);
-  Coordinate toPt = new Coordinate(1, 2);
+  MapPoint fromPt = MapPointBuilder.CreateMapPoint(2, 1);
+  MapPoint toPt = MapPointBuilder.CreateMapPoint(1, 2);
   Coordinate2D interiorPt = new Coordinate2D(1 + Math.Sqrt(2) / 2, 1 + Math.Sqrt(2) / 2);
 
-  EllipticArcBuilder cab = new EllipticArcBuilder(fromPt.ToMapPoint(), toPt.ToMapPoint(), interiorPt);
-  EllipticArcSegment circularArc = cab.ToSegment();
-  polyline = PolylineBuilder.CreatePolyline(line);
-
-  geom = GeometryEngine.DensifyByLength(polyline, 2);
-  result = geom as Polyline;
+  using (EllipticArcBuilder cab = new EllipticArcBuilder(fromPt, toPt, interiorPt))
+  {
+    EllipticArcSegment circularArc = cab.ToSegment();
+    polyline = PolylineBuilder.CreatePolyline(circularArc);
+    geom = GeometryEngine.Instance.DensifyByLength(polyline, 2);
+    result = geom as Polyline;
+  }
 });
 
 ```
@@ -2042,11 +2394,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(1.0, 1.0), MapPointBuilder.CreateMapPoint(4, 4));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env);
 
-  Geometry result = GeometryEngine.Difference(poly1, poly2);
+  Geometry result = GeometryEngine.Instance.Difference(poly1, poly2);
   Polygon polyResult = result as Polygon;
   // polyResult.Area = 10.0
 
-  result = GeometryEngine.Difference(poly2, poly1);
+  result = GeometryEngine.Instance.Difference(poly2, poly1);
   polyResult = result as Polygon;
   // polyResult.Area = 7.0
 
@@ -2066,14 +2418,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 1.0);
   MapPoint pt2 = MapPointBuilder.CreateMapPoint(2.0, 2.5);
 
-  bool disjoint = GeometryEngine.Disjoint(pt, pt2);       // result is true
+  bool disjoint = GeometryEngine.Instance.Disjoint(pt, pt2);       // result is true
 
-  MultipointBuilder mpb = new MultipointBuilder();
-  mpb.Add(pt);
-  mpb.Add(pt2);
-  Multipoint multiPoint = mpb.ToGeometry();
+  using (MultipointBuilder mpb = new MultipointBuilder())
+  {
+    mpb.Add(pt);
+    mpb.Add(pt2);
+    Multipoint multiPoint = mpb.ToGeometry();
 
-  disjoint = GeometryEngine.Disjoint(multiPoint, pt);     // result is false
+    disjoint = GeometryEngine.Instance.Disjoint(multiPoint, pt);     // result is false
+  }
 
   // 
   // pt and line
@@ -2085,12 +2439,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(MapPointBuilder.CreateMapPoint(5.0, 1.0));
 
   Polyline line1 = PolylineBuilder.CreatePolyline(list);
-  disjoint = GeometryEngine.Disjoint(line1, pt2);       // result is true
+  disjoint = GeometryEngine.Instance.Disjoint(line1, pt2);       // result is true
 
-  disjoint = GeometryEngine.Disjoint(pt2, line1);       // result is true
+  disjoint = GeometryEngine.Instance.Disjoint(pt2, line1);       // result is true
 
   // end pt of line
-  disjoint = GeometryEngine.Disjoint(line1, pt);        // result is false
+  disjoint = GeometryEngine.Instance.Disjoint(line1, pt);        // result is false
 
   //
   // pt and polygon
@@ -2102,8 +2456,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   polyPts.Add(MapPointBuilder.CreateMapPoint(6.0, 2.0));
 
   Polygon poly1 = PolygonBuilder.CreatePolygon(polyPts);
-  disjoint = GeometryEngine.Disjoint(poly1, pt);          // result is true
-  disjoint = GeometryEngine.Disjoint(pt, poly1);          // result is true
+  disjoint = GeometryEngine.Instance.Disjoint(poly1, pt);          // result is true
+  disjoint = GeometryEngine.Instance.Disjoint(pt, poly1);          // result is true
 
   // 
   // line and line
@@ -2115,13 +2469,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list2.Add(MapPointBuilder.CreateMapPoint(5.0, 3.0));
 
   Polyline line2 = PolylineBuilder.CreatePolyline(list2);
-  disjoint = GeometryEngine.Disjoint(line1, line2);         // result is false
+  disjoint = GeometryEngine.Instance.Disjoint(line1, line2);         // result is false
 
   //
   // line and polygon
   //
-  disjoint = GeometryEngine.Disjoint(poly1, line1);         // result is false
-  disjoint = GeometryEngine.Disjoint(line1, poly1);         // result is false
+  disjoint = GeometryEngine.Instance.Disjoint(poly1, line1);         // result is false
+  disjoint = GeometryEngine.Instance.Disjoint(line1, poly1);         // result is false
 
   //
   // polygon and polygon
@@ -2129,7 +2483,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(1.0, 1.0), MapPointBuilder.CreateMapPoint(4, 4));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env);
 
-  disjoint = GeometryEngine.Disjoint(poly1, poly2);         // result is false
+  disjoint = GeometryEngine.Instance.Disjoint(poly1, poly2);         // result is false
 
 
   // disjoint3D
@@ -2140,20 +2494,21 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt3D_2 = MapPointBuilder.CreateMapPoint(2, 2, 2, sr);
   MapPoint pt3D_3 = MapPointBuilder.CreateMapPoint(1, 1, 2, sr);
 
-  mpb = new MultipointBuilder();
-  mpb.Add(pt3D_1);
-  mpb.Add(pt3D_2);
-  mpb.HasZ = true;
+  using (MultipointBuilder mpb = new MultipointBuilder())
+  {
+    mpb.Add(pt3D_1);
+    mpb.Add(pt3D_2);
+    mpb.HasZ = true;
 
-  multiPoint = mpb.ToGeometry();
-  disjoint = GeometryEngine.Disjoint3D(multiPoint, pt3D_2);     // disjoint = false
-  disjoint = GeometryEngine.Disjoint3D(multiPoint, pt3D_3);     // disjoint = true
+    Multipoint multiPoint = mpb.ToGeometry();
+    disjoint = GeometryEngine.Instance.Disjoint3D(multiPoint, pt3D_2);     // disjoint = false
+    disjoint = GeometryEngine.Instance.Disjoint3D(multiPoint, pt3D_3);     // disjoint = true
+  }
 });
 ```
   
 ## Determine distance between two Geometries
 ```cs
-
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -2164,7 +2519,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   //
   // pt and pt 
   //
-  double d = GeometryEngine.Distance(pt1, pt2);         // d = Math.Sqrt(2)
+  double d = GeometryEngine.Instance.Distance(pt1, pt2);         // d = Math.Sqrt(2)
 
   //
   // pt and multipoint
@@ -2173,13 +2528,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   multiPts.Add(pt2);
   multiPts.Add(pt3);
   Multipoint multiPoint = MultipointBuilder.CreateMultipoint(multiPts);
-  d = GeometryEngine.Distance(pt1, multiPoint);         // d = Math.Sqrt(2)
+  d = GeometryEngine.Instance.Distance(pt1, multiPoint);         // d = Math.Sqrt(2)
 
   //
   // pt and envelope
   //
   Envelope env = EnvelopeBuilder.CreateEnvelope(pt1, pt2);
-  d = GeometryEngine.Distance(pt1, env);                // d = 0
+  d = GeometryEngine.Instance.Distance(pt1, env);                // d = 0
 
   //
   // pt and polyline
@@ -2189,19 +2544,19 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   polylinePts.Add(pt2);
   Polyline polyline = PolylineBuilder.CreatePolyline(polylinePts);
 
-  d = GeometryEngine.Distance(pt1, polyline);             // d = 1.0
+  d = GeometryEngine.Instance.Distance(pt1, polyline);             // d = 1.0
 
   //
   // pt and polygon
   //
   Envelope env2 = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(3.0, 3.0), MapPointBuilder.CreateMapPoint(5.0, 5.0));
   Polygon poly = PolygonBuilder.CreatePolygon(env2);
-  d = GeometryEngine.Distance(pt1, poly);                 // d = Math.Sqrt(8)
+  d = GeometryEngine.Instance.Distance(pt1, poly);                 // d = Math.Sqrt(8)
 
   //
   // envelope and polyline
   //
-  d = GeometryEngine.Distance(env, polyline);             // d = 0
+  d = GeometryEngine.Instance.Distance(env, polyline);             // d = 0
 
   //
   // polyline and polyline
@@ -2211,14 +2566,14 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   polylineList.Add(MapPointBuilder.CreateMapPoint(4, 4));
   Polyline polyline2 = PolylineBuilder.CreatePolyline(polylineList);
 
-  d = GeometryEngine.Distance(polyline, polyline2);           // d = Math.Sqrt(5)
+  d = GeometryEngine.Instance.Distance(polyline, polyline2);           // d = Math.Sqrt(5)
 
 
   //
   // polygon and polygon
   //
   Polygon poly2 = PolygonBuilder.CreatePolygon(env);
-  d = GeometryEngine.Distance(poly, poly2);                 // d = Math.Sqrt(2)
+  d = GeometryEngine.Instance.Distance(poly, poly2);                 // d = Math.Sqrt(2)
 });
 
 ```
@@ -2235,13 +2590,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt3 = MapPointBuilder.CreateMapPoint(10, 2, 1);
 
   // pt1 to pt2
-  double d = GeometryEngine.Distance3D(pt1, pt2);        // d = Math.Sqrt(3)
+  double d = GeometryEngine.Instance.Distance3D(pt1, pt2);        // d = Math.Sqrt(3)
 
   // pt1 to pt3
-  d = GeometryEngine.Distance3D(pt1, pt3);        // d = Math.Sqrt(82)
+  d = GeometryEngine.Instance.Distance3D(pt1, pt3);        // d = Math.Sqrt(82)
 
   // pt2 to pt3
-  d = GeometryEngine.Distance3D(pt2, pt3);        // d = Math.Sqrt(65)
+  d = GeometryEngine.Instance.Distance3D(pt2, pt3);        // d = Math.Sqrt(65)
 
 
 
@@ -2261,8 +2616,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   Polyline line2 = PolylineBuilder.CreatePolyline(list2);
 
-  bool intersects = GeometryEngine.Intersects(line1, line2);    // intersects = true
-  d = GeometryEngine.Distance3D(line1, line2);                  // d = 0   (distance is 0 when geomtries intersect)
+  bool intersects = GeometryEngine.Instance.Intersects(line1, line2);    // intersects = true
+  d = GeometryEngine.Instance.Distance3D(line1, line2);                  // d = 0   (distance is 0 when geomtries intersect)
 
 });
 ```
@@ -2275,14 +2630,14 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env = EnvelopeBuilder.CreateEnvelope(100.0, 100.0, 500.0, 500.0);
   // env.HasZ = false
 
-  Envelope result = GeometryEngine.Expand(env, 0.5, 0.5, true);
+  Envelope result = GeometryEngine.Instance.Expand(env, 0.5, 0.5, true);
   // result.Center = 300, 300
   // result.XMin = 200
   // result.YMin = 200
   // result.XMax = 400
   // result.YMax = 400
 
-  result = GeometryEngine.Expand(env, 100, 200, false);
+  result = GeometryEngine.Instance.Expand(env, 100, 200, false);
   // result.Center = 300, 300
   // result.XMin = 0
   // result.YMin = -100
@@ -2292,7 +2647,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   try
   {
     // expand in 3 dimensions
-    result = GeometryEngine.Expand(env, 0.5, 0.5, 0.5, true);
+    result = GeometryEngine.Instance.Expand(env, 0.5, 0.5, 0.5, true);
   }
   catch (InvalidOperationException e)
   {
@@ -2303,18 +2658,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt1 = MapPointBuilder.CreateMapPoint(100, 100, 100);
   MapPoint pt2 = MapPointBuilder.CreateMapPoint(200, 200, 200);
 
-  EnvelopeBuilder eb = new EnvelopeBuilder(pt1, pt2);
-  eb.HasZ = true;
-  env = eb.ToGeometry();
-  result = GeometryEngine.Expand(env, 0.5, 0.5, 0.5, true);
+  using (EnvelopeBuilder eb = new EnvelopeBuilder(pt1, pt2))
+  {
+    eb.HasZ = true;
+    env = eb.ToGeometry();
+    result = GeometryEngine.Instance.Expand(env, 0.5, 0.5, 0.5, true);
 
-  // result.Center = 150, 150, 150
-  // result.XMin = 125
-  // result.YMin = 125
-  // result.ZMin = 125
-  // result.XMax = 175
-  // result.YMax = 175
-  // result.ZMax = 175
+    // result.Center = 150, 150, 150
+    // result.XMin = 125
+    // result.YMin = 125
+    // result.ZMin = 125
+    // result.XMax = 175
+    // result.YMax = 175
+    // result.ZMax = 175
+  }
 });
 ```
   
@@ -2339,7 +2696,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   });
 
   // extend
-  var result = GeometryEngine.Extend(polyline, extender, ExtendFlags.KeepEndAttributes);
+  var result = GeometryEngine.Instance.Extend(polyline, extender, ExtendFlags.KeepEndAttributes);
   Polyline extendedLine = result as Polyline;
   // result.Parts[0].Points[0] = 2, 2, 10, 20
   // result.parts[0].Points[1] = 1, 1, 10, 20
@@ -2348,7 +2705,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // result.Parts[0].Points[4] = 2, -2, 10, 20
 
   // change the flags
-  result = GeometryEngine.Extend(polyline, extender, ExtendFlags.NoEndAttributes);
+  result = GeometryEngine.Instance.Extend(polyline, extender, ExtendFlags.NoEndAttributes);
   extendedLine = result as Polyline;
   // result.Parts[0].Points[0] = 2, 2, 0
   // result.parts[0].Points[1] = 1, 1, 10, 20
@@ -2357,7 +2714,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // result.Parts[0].Points[4] = 2, -2, 0
 
   // extend
-  result = GeometryEngine.Extend(polyline, extender, ExtendFlags.KeepEndAttributes | ExtendFlags.NoExtendAtTo);
+  result = GeometryEngine.Instance.Extend(polyline, extender, ExtendFlags.KeepEndAttributes | ExtendFlags.NoExtendAtTo);
   extendedLine = result as Polyline;
   // result.Parts[0].Points[0] = 2, 2, 10, 20
   // result.parts[0].Points[1] = 1, 1, 10, 20
@@ -2379,7 +2736,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
       MapPointBuilder.CreateMapPoint( 3, 4), 
   });
 
-  result = GeometryEngine.Extend(polyline, extender, ExtendFlags.Default);
+  result = GeometryEngine.Instance.Extend(polyline, extender, ExtendFlags.Default);
   // result = null
 });
 
@@ -2392,18 +2749,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // buffer a point
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 1.0, SpatialReferences.WGS84);
-  Polygon outPolygon = GeometryEngine.GeodesicBuffer(pt, 5) as Polygon;
+  Polygon outPolygon = GeometryEngine.Instance.GeodesicBuffer(pt, 5) as Polygon;
 
   double delta = SpatialReferences.WGS84.XYTolerance * 2 * Math.Sqrt(2);
   ReadOnlyPointCollection points = outPolygon.Points;
   foreach (MapPoint p in points)
   {
-    double d = GeometryEngine.GeodesicDistance(pt, p);
+    double d = GeometryEngine.Instance.GeodesicDistance(pt, p);
     // d = 5 (+- delta)
   }
 
   // buffer of 0 distance produces an empty geometry
-  Geometry g = GeometryEngine.GeodesicBuffer(pt, 0);
+  Geometry g = GeometryEngine.Instance.GeodesicBuffer(pt, 0);
   // g.IsEmpty = true
 
 
@@ -2414,7 +2771,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list.Add(MapPointBuilder.CreateMapPoint(40.0, 40.0));
   list.Add(MapPointBuilder.CreateMapPoint(60.0, 60.0));
 
-  outPolygon = GeometryEngine.GeodesicBuffer(list, 10000) as Polygon;
+  outPolygon = GeometryEngine.Instance.GeodesicBuffer(list, 10000) as Polygon;
   // outPolygon.PartCount = 4
 
 
@@ -2435,23 +2792,22 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     PolygonBuilder.CreatePolygon(new List<Coordinate2D>(){coords[9], coords[10], coords[11]})
   };
 
-  outPolygon = GeometryEngine.GeodesicBuffer(manyGeometries, 20000) as Polygon;
+  outPolygon = GeometryEngine.Instance.GeodesicBuffer(manyGeometries, 20000) as Polygon;
 });
 ```
   
 ## GeodeticDensifyByDeviation - polyline
 ```cs
-
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coords = new List<Coordinate>()
+  List<Coordinate2D> coords = new List<Coordinate2D>()
   {
-    new Coordinate(-80, 0),
-    new Coordinate(-20, 60),
-    new Coordinate(40, 20),
-    new Coordinate(0, -20),
-    new Coordinate(-80, 0)
+    new Coordinate2D(-80, 0),
+    new Coordinate2D(-20, 60),
+    new Coordinate2D(40, 20),
+    new Coordinate2D(0, -20),
+    new Coordinate2D(-80, 0)
   };
 
   SpatialReference sr = SpatialReferences.WGS84;
@@ -2460,12 +2816,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polyline polyline = PolylineBuilder.CreatePolyline(coords, sr);
 
   // densify in km
-  Polyline geodesicPolyline = GeometryEngine.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Kilometers, CurveType.Geodesic) as Polyline;
+  Polyline geodesicPolyline = GeometryEngine.Instance.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Kilometers, GeodeticCurveType.Geodesic) as Polyline;
   // densify in m
-  geodesicPolyline = GeometryEngine.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Meters, CurveType.Geodesic) as Polyline;
+  geodesicPolyline = GeometryEngine.Instance.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Meters, GeodeticCurveType.Geodesic) as Polyline;
 
   // Change curve type to Loxodrome
-  Polyline loxodromePolyline = GeometryEngine.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Meters, CurveType.Loxodrome) as Polyline;
+  Polyline loxodromePolyline = GeometryEngine.Instance.GeodeticDensifyByDeviation(polyline, 200, LinearUnit.Meters, GeodeticCurveType.Loxodrome) as Polyline;
 });
 
 ```
@@ -2475,13 +2831,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coords = new List<Coordinate>()
+  List<Coordinate2D> coords = new List<Coordinate2D>()
   {
-    new Coordinate(-80, 0),
-    new Coordinate(-20, 60),
-    new Coordinate(40, 20),
-    new Coordinate(0, -20),
-    new Coordinate(-80, 0)
+    new Coordinate2D(-80, 0),
+    new Coordinate2D(-20, 60),
+    new Coordinate2D(40, 20),
+    new Coordinate2D(0, -20),
+    new Coordinate2D(-80, 0)
   };
 
   SpatialReference sr = SpatialReferences.WGS84;
@@ -2495,7 +2851,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   foreach (Segment s in segments)
   {
     Polyline line = PolylineBuilder.CreatePolyline(s, sr);
-    double geoLen = GeometryEngine.GeodesicLength(line);
+    double geoLen = GeometryEngine.Instance.GeodesicLength(line);
     geoLengths.Add(geoLen);
   }
 
@@ -2504,11 +2860,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   double maxLen = geoLengths[geoLengths.Count - 1];
 
   // densify the polygon (in meters)
-  Polygon densifiedPoly = GeometryEngine.GeodeticDensifyByLength(polygon, maxLen, LinearUnit.Meters, CurveType.Geodesic) as Polygon;
+  Polygon densifiedPoly = GeometryEngine.Instance.GeodeticDensifyByLength(polygon, maxLen, LinearUnit.Meters, GeodeticCurveType.Geodesic) as Polygon;
 
   // densify the polygon (in km)
   double maxSegmentLength = maxLen / 10000;
-  densifiedPoly = GeometryEngine.GeodeticDensifyByLength(polygon, maxSegmentLength, LinearUnit.Kilometers, CurveType.Geodesic) as Polygon;
+  densifiedPoly = GeometryEngine.Instance.GeodeticDensifyByLength(polygon, maxSegmentLength, LinearUnit.Kilometers, GeodeticCurveType.Geodesic) as Polygon;
 });
 
 ```
@@ -2518,16 +2874,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  GeometryEngine.GeodesicEllipseParameter param = new GeometryEngine.GeodesicEllipseParameter();
+  GeodesicEllipseParameter param = new GeodesicEllipseParameter();
   param.AxisDirection = 4 * Math.PI / 3;
-  param.Center = new Coordinate(-120, 60);
+  param.Center = new Coordinate2D(-120, 60);
   param.LinearUnit = LinearUnit.Meters;
   param.OutGeometryType = GeometryType.Polyline;
   param.SemiAxis1Length = 6500000;
   param.SemiAxis2Length = 1500000;
   param.VertexCount = 800;
 
-  Geometry geometry = GeometryEngine.GeodesicEllipse(param, SpatialReferences.WGS84);
+  Geometry geometry = GeometryEngine.Instance.GeodesicEllipse(param, SpatialReferences.WGS84);
   // geometry.IsEmpty = false
 
   Polyline polyline = geometry as Polyline;
@@ -2545,19 +2901,19 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   var points = new[] { MapPointBuilder.CreateMapPoint(0, 0, sr) };
   double distance = 10;
   double azimuth = Math.PI / 2;
-  var resultPoints = GeometryEngine.GeodeticMove(points, sr, distance, LinearUnit.Meters, azimuth, CurveType.Geodesic);
+  var resultPoints = GeometryEngine.Instance.GeodeticMove(points, sr, distance, LinearUnit.Meters, azimuth, GeodeticCurveType.Geodesic);
 
   // resultPoints.First().X = 10
   // resultPoints.First().Y = 0
   // resultPoints.First().SpatialReference.Wkid = sr.Wkid
 
   // Change LinearUnit to Miles
-  resultPoints = GeometryEngine.GeodeticMove(points, sr, distance, LinearUnit.Miles, azimuth, CurveType.Geodesic);
+  resultPoints = GeometryEngine.Instance.GeodeticMove(points, sr, distance, LinearUnit.Miles, azimuth, GeodeticCurveType.Geodesic);
   // resultPoints.First().X = 16093.44
   // resultPoints.First().Y = 0
 
   // Change curve type
-  resultPoints = GeometryEngine.GeodeticMove(points, sr, distance, LinearUnit.Miles, azimuth, CurveType.Loxodrome);
+  resultPoints = GeometryEngine.Instance.GeodeticMove(points, sr, distance, LinearUnit.Miles, azimuth, GeodeticCurveType.Loxodrome);
   // resultPoints.First().X = 16093.44
   // resultPoints.First().Y = 0
 });
@@ -2568,10 +2924,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  GeometryEngine.GeodesicSectorParameter param = new GeometryEngine.GeodesicSectorParameter();
+  GeodesicSectorParameter param = new GeodesicSectorParameter();
   param.ArcVertexCount = 50;
   param.AxisDirection = Math.PI / 4;
-  param.Center = new Coordinate(0, 0);
+  param.Center = new Coordinate2D(0, 0);
   param.LinearUnit = LinearUnit.Meters;
   param.OutGeometryType = GeometryType.Polygon;
   param.RadiusVertexCount = 10;
@@ -2580,7 +2936,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   param.SemiAxis2Length = 20000;
   param.StartDirection = 11 * Math.PI / 6;
 
-  Geometry geometry = GeometryEngine.GeodesicSector(param, SpatialReferences.WGS84);
+  Geometry geometry = GeometryEngine.Instance.GeodesicSector(param, SpatialReferences.WGS84);
   // geometry.IsEmpty = false
 
   Polygon polygon = geometry as Polygon;
@@ -2593,16 +2949,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ## Retrieve coordinate systems
 ```cs
 // get all the geographic coordinate systems
-IReadOnlyList<CoordinateSystemListEntry> gcs_list = GeometryEngine.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem);
+IReadOnlyList<CoordinateSystemListEntry> gcs_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem);
 
 // get the projected coordinate systems
-IReadOnlyList<CoordinateSystemListEntry> proj_list = GeometryEngine.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.ProjectedCoordinateSystem);
+IReadOnlyList<CoordinateSystemListEntry> proj_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.ProjectedCoordinateSystem);
 
 // get the vertical coordinate systems
-IReadOnlyList<CoordinateSystemListEntry> vert_list = GeometryEngine.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.VerticalCoordinateSystem);
+IReadOnlyList<CoordinateSystemListEntry> vert_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.VerticalCoordinateSystem);
 
 // get geographic and projected coordinate systems
-IReadOnlyList<CoordinateSystemListEntry> combined_list = GeometryEngine.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem | CoordinateSystemFilter.ProjectedCoordinateSystem);
+IReadOnlyList<CoordinateSystemListEntry> combined_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem | CoordinateSystemFilter.ProjectedCoordinateSystem);
 
 ```
   
@@ -2613,16 +2969,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   SpatialReference sr = SpatialReferences.WGS84;
 
-  List<Coordinate> coords = new List<Coordinate>()
+  List<Coordinate2D> coords = new List<Coordinate2D>()
   {
-    new Coordinate(-111, 72),
-    new Coordinate(-108, 68),
-    new Coordinate(-114, 68)
+    new Coordinate2D(-111, 72),
+    new Coordinate2D(-108, 68),
+    new Coordinate2D(-114, 68)
   };
 
   Polyline polyline = PolylineBuilder.CreatePolyline(coords, sr);
 
-  Polyline subCurve = GeometryEngine.GetSubCurve(polyline, 0, 5, GeometryEngine.AsRatioOrLength.AsLength);
+  Polyline subCurve = GeometryEngine.Instance.GetSubCurve(polyline, 0, 5, AsRatioOrLength.AsLength);
   // subCurve.PartCount = 1
   // subCurve.PointCount = 2
 
@@ -2630,7 +2986,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // points[0] = -111, 72
   // points[1] = -108, 68
 
-  subCurve = GeometryEngine.GetSubCurve(polyline, 0, 0.5, GeometryEngine.AsRatioOrLength.AsRatio);
+  subCurve = GeometryEngine.Instance.GetSubCurve(polyline, 0, 0.5, AsRatioOrLength.AsRatio);
   // subCurve.PointCount = 3
 
   points = subCurve.Points;
@@ -2639,18 +2995,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // points[2] = -108.5, 68
 
 
-
-  List<Coordinate> coords3D = new List<Coordinate>()
+  List<Coordinate3D> coords3D = new List<Coordinate3D>()
   {
-    new Coordinate(0, 0, 0),
-    new Coordinate(0, 1, 1),
-    new Coordinate(1, 1, 2),
-    new Coordinate(1, 0, 3)
+    new Coordinate3D(0, 0, 0),
+    new Coordinate3D(0, 1, 1),
+    new Coordinate3D(1, 1, 2),
+    new Coordinate3D(1, 0, 3)
   };
 
   Polygon polygon = PolygonBuilder.CreatePolygon(coords3D, sr);
 
-  subCurve = GeometryEngine.GetSubCurve3D(polygon, 0, 1, GeometryEngine.AsRatioOrLength.AsLength);
+  subCurve = GeometryEngine.Instance.GetSubCurve3D(polygon, 0, 1, AsRatioOrLength.AsLength);
   // subCurve.HasZ = true
 
   points = subCurve.Points;
@@ -2682,8 +3037,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   Polyline line2 = PolylineBuilder.CreatePolyline(pts2);
 
-  bool intersects = GeometryEngine.Intersects(line1, line2);    // intersects = true
-  Geometry g = GeometryEngine.Intersection(line1, line2, GeometryDimension.esriGeometry0Dimension);
+  bool intersects = GeometryEngine.Instance.Intersects(line1, line2);    // intersects = true
+  Geometry g = GeometryEngine.Instance.Intersection(line1, line2, GeometryDimension.esriGeometry0Dimension);
   Multipoint resultMultipoint = g as Multipoint;
 
   // result is a multiPoint that intersects at (2,2) and (4,2)
@@ -2703,7 +3058,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env2 = EnvelopeBuilder.CreateEnvelope(new Coordinate2D(1.0, 1.0), new Coordinate2D(4.0, 4.0));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env2);
 
-  Polygon polyResult = GeometryEngine.Intersection(poly1, poly2) as Polygon;
+  Polygon polyResult = GeometryEngine.Instance.Intersection(poly1, poly2) as Polygon;
 });
 ```
   
@@ -2720,8 +3075,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   list2D.Add(new Coordinate2D(2.0, 1.0));
 
   Polygon polygon = PolygonBuilder.CreatePolygon(list2D);
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polygon);
-  MapPoint pt = GeometryEngine.LabelPoint(polygon); 
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
+  MapPoint pt = GeometryEngine.Instance.LabelPoint(polygon); 
 });
 ```
   
@@ -2732,7 +3087,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 3.0);
 
-  MapPoint ptResult = GeometryEngine.Move(pt, -3.5, 2.5) as MapPoint;
+  MapPoint ptResult = GeometryEngine.Instance.Move(pt, -3.5, 2.5) as MapPoint;
   // ptResult is (-2.5, 5.5)
 });
 ```
@@ -2743,7 +3098,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   MapPoint zPt = MapPointBuilder.CreateMapPoint(1.0, 3.0, 2.0);
-  MapPoint zPtResult = GeometryEngine.Move(zPt, 4, 0.25, 0.5) as MapPoint;
+  MapPoint zPtResult = GeometryEngine.Instance.Move(zPt, 4, 0.25, 0.5) as MapPoint;
   // zPtResult is (5.0, 3.25, 2.5);
 });
 ```
@@ -2760,7 +3115,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   Polyline polyline = PolylineBuilder.CreatePolyline(pts);
 
-  Geometry g = GeometryEngine.Move(polyline, 3, 2);
+  Geometry g = GeometryEngine.Instance.Move(polyline, 3, 2);
   Polyline polylineResult = g as Polyline;
 
   // polylineResult.Points[0] = 4.0, 3.0, 3.0
@@ -2777,58 +3132,58 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   LineSegment line = LineBuilder.CreateLineSegment(MapPointBuilder.CreateMapPoint(0, 3), MapPointBuilder.CreateMapPoint(5.0, 3.0));
   Polyline polyline = PolylineBuilder.CreatePolyline(line);
-  bool simple = GeometryEngine.IsSimpleAsFeature(polyline);
+  bool simple = GeometryEngine.Instance.IsSimpleAsFeature(polyline);
 
   // ratio = false
-  MapPoint pt = GeometryEngine.MovePointAlongLine(polyline, 1.0, false, 0.0, GeometryEngine.SegmentExtension.NoExtension);
+  MapPoint pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 1.0, false, 0.0, SegmentExtension.NoExtension);
   // pt = 1.0, 3.0
 
-  pt = GeometryEngine.MovePointAlongLine(polyline, 1.0, false, -1.0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 1.0, false, -1.0, SegmentExtension.NoExtension);
   // pt = 1.0, 4.0
 
-  pt = GeometryEngine.MovePointAlongLine(polyline, 1.0, false, 2.0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 1.0, false, 2.0, SegmentExtension.NoExtension);
   // pt = 1.0, 1.0
 
   // ratio = true
-  pt = GeometryEngine.MovePointAlongLine(polyline, 0.5, true, 0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 0.5, true, 0, SegmentExtension.NoExtension);
   // pt = 2.5, 3.0
 
   // move past the line
-  pt = GeometryEngine.MovePointAlongLine(polyline, 7, false, 0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 7, false, 0, SegmentExtension.NoExtension);
   // pt = 5.0, 3.0
 
   // move past the line with extension at "to" point
-  pt = GeometryEngine.MovePointAlongLine(polyline, 7, false, 0, GeometryEngine.SegmentExtension.ExtendEmbeddedAtTo);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 7, false, 0, SegmentExtension.ExtendEmbeddedAtTo);
   // pt = 7.0, 3.0
 
   // negative distance with extension at "from" point
-  pt = GeometryEngine.MovePointAlongLine(polyline, -2, false, 0, GeometryEngine.SegmentExtension.ExtendEmbeddedAtFrom);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, -2, false, 0, SegmentExtension.ExtendEmbeddedAtFrom);
   // pt = -2.0, 3.0
 
   // ratio = true
-  pt = GeometryEngine.MovePointAlongLine(polyline, 0.5, true, 0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polyline, 0.5, true, 0, SegmentExtension.NoExtension);
   // pt = 2.5, 3.0
 
 
   // line with Z
-  List<Coordinate> coords3D = new List<Coordinate> { new Coordinate(0, 0, 0), new Coordinate(1113195, 1118890, 5000) };
+  List<Coordinate3D> coords3D = new List<Coordinate3D> { new Coordinate3D(0, 0, 0), new Coordinate3D(1113195, 1118890, 5000) };
   Polyline polylineZ = PolylineBuilder.CreatePolyline(coords3D, SpatialReferences.WebMercator);
   // polylineZ.HasZ = true
 
   // ratio = true, no offset
-  pt = GeometryEngine.MovePointAlongLine(polylineZ, 0.5, true, 0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polylineZ, 0.5, true, 0, SegmentExtension.NoExtension);
   // pt.X = 556597.5
   // pt.Y = 559445
   // pt.Z = 2500
 
   // ratio = true, past the line with "to" extension, no offset
-  pt = GeometryEngine.MovePointAlongLine(polylineZ, 1.5, true, 0, GeometryEngine.SegmentExtension.ExtendEmbeddedAtTo);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polylineZ, 1.5, true, 0, SegmentExtension.ExtendEmbeddedAtTo);
   // pt.X = 1669792.5
   // pt.Y = 1678335
   // pt.Z = 7500
 
   // ratio = true, negative distance past the line with no extension, no offset
-  pt = GeometryEngine.MovePointAlongLine(polylineZ, -1.5, true, 0, GeometryEngine.SegmentExtension.NoExtension);
+  pt = GeometryEngine.Instance.MovePointAlongLine(polylineZ, -1.5, true, 0, SegmentExtension.NoExtension);
   // pt.X = 0
   // pt.Y = 0
   // pt.Z = -7500
@@ -2839,37 +3194,39 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt4 = MapPointBuilder.CreateMapPoint(5, 5, 10);
   List<MapPoint> pts = new List<MapPoint>() { pt3, pt4 };
 
-  PolylineBuilder pb = new PolylineBuilder();
-  pb.SetEmpty();
-  pb.AddPart(pts);
-  pb.HasZ = true;
-  polyline = pb.ToGeometry();
-  // polyline.Length3D = 10
-  // polyline.Length = 0
+  using (PolylineBuilder pb = new PolylineBuilder())
+  {
+    pb.SetEmpty();
+    pb.AddPart(pts);
+    pb.HasZ = true;
+    polyline = pb.ToGeometry();
+    // polyline.Length3D = 10
+    // polyline.Length = 0
 
-  MapPoint result = GeometryEngine.MovePointAlongLine(polyline, 2, false, 0, GeometryEngine.SegmentExtension.NoExtension);
-  // result = 5, 5, 2
+    MapPoint result = GeometryEngine.Instance.MovePointAlongLine(polyline, 2, false, 0, SegmentExtension.NoExtension);
+    // result = 5, 5, 2
 
+    // polyline with length2d = 0 and length3d = 0
+    MapPoint pt5 = MapPointBuilder.CreateMapPoint(5, 5, 10);
+    MapPoint pt6 = MapPointBuilder.CreateMapPoint(5, 5, 10);
+    pts.Clear();
+    pts.Add(pt5);
+    pts.Add(pt6);
 
-  // polyline with length2d = 0 and length3d = 0
-  MapPoint pt5 = MapPointBuilder.CreateMapPoint(5, 5, 10);
-  MapPoint pt6 = MapPointBuilder.CreateMapPoint(5, 5, 10);
-  pts.Clear();
-  pts.Add(pt5);
-  pts.Add(pt6);
+    pb.SetEmpty();
+    pb.AddPart(pts);
+    pb.HasZ = true;
+    polyline = pb.ToGeometry();
+    // polyline.Length3D = 0
+    // polyline.Length = 0
 
-  pb.SetEmpty();
-  pb.AddPart(pts);
-  pb.HasZ = true;
-  polyline = pb.ToGeometry();
-  // polyline.Length3D = 0
-  // polyline.Length = 0
+    result = GeometryEngine.Instance.MovePointAlongLine(polyline, 3, true, 0, SegmentExtension.NoExtension);
+    // result = 5, 5, 10
 
-  result = GeometryEngine.MovePointAlongLine(polyline, 3, true, 0, GeometryEngine.SegmentExtension.NoExtension);
-  // result = 5, 5, 10
+    result = GeometryEngine.Instance.MovePointAlongLine(polyline, 3, true, 0, SegmentExtension.ExtendEmbeddedAtFrom);
+    // result = 5, 5, 10
 
-  result = GeometryEngine.MovePointAlongLine(polyline, 3, true, 0, GeometryEngine.SegmentExtension.ExtendEmbeddedAtFrom);
-  // result = 5, 5, 10
+  }
 
 
   // polyline with Z and M
@@ -2884,11 +3241,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // polylineZM.HasM = true
 
   // ratio = true, no offset
-  MapPoint pointAlong = GeometryEngine.MovePointAlongLine(polylineZM, 0.5, true, 0, GeometryEngine.SegmentExtension.NoExtension);
+  MapPoint pointAlong = GeometryEngine.Instance.MovePointAlongLine(polylineZM, 0.5, true, 0, SegmentExtension.NoExtension);
   // pointAlong = 1, 2, 18, 24
 
   // ratio = true with offset
-  pointAlong = GeometryEngine.MovePointAlongLine(polylineZM, 0.2, true, 2.23606797749979, GeometryEngine.SegmentExtension.NoExtension);
+  pointAlong = GeometryEngine.Instance.MovePointAlongLine(polylineZM, 0.2, true, 2.23606797749979, SegmentExtension.NoExtension);
   // pointAlong = 1, 2, 9, 12
 });
 ```
@@ -2900,19 +3257,19 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   SpatialReference sr = SpatialReferences.WGS84;
   MapPoint pt = MapPointBuilder.CreateMapPoint(5, 5, sr);
 
-  List<Coordinate> coords = new List<Coordinate>()
+  List<Coordinate2D> coords = new List<Coordinate2D>()
   {
-    new Coordinate(10, 1),
-    new Coordinate(10, -4),
-    new Coordinate(0, -4),
-    new Coordinate(0, 1),
-    new Coordinate(10, 1)
+    new Coordinate2D(10, 1),
+    new Coordinate2D(10, -4),
+    new Coordinate2D(0, -4),
+    new Coordinate2D(0, 1),
+    new Coordinate2D(10, 1)
   };
 
   Polygon polygon = PolygonBuilder.CreatePolygon(coords);
 
   // find the nearest point in the polygon geomtry to the pt
-  GeometryEngine.ProximityResult result = GeometryEngine.NearestPoint(polygon, pt);
+  ProximityResult result = GeometryEngine.Instance.NearestPoint(polygon, pt);
   // result.Point = 5, 1
   // result.SegmentIndex = 3
   // result.PartIndex = 0
@@ -2921,7 +3278,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   //result.RightSide = false
 
   // find the nearest vertex in the polgyon geometry to the pt
-  result = GeometryEngine.NearestVertex(polygon, pt);
+  result = GeometryEngine.Instance.NearestVertex(polygon, pt);
   // result.Point = 10, 1
   // result.PointIndex = 0
   // result.SegmentIndex = null
@@ -2943,7 +3300,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   //
   // test pt1 to pt2
   //
-  GeometryEngine.ProximityResult result = GeometryEngine.NearestPoint3D(pt1, pt2);
+  ProximityResult result = GeometryEngine.Instance.NearestPoint3D(pt1, pt2);
   // result.Point = 1,1,1
   // result.Distance = Math.Sqrt(3)
   // result.SegmentIndex = null
@@ -2954,18 +3311,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // 
   // multipoint built from pt1, pt2.   should be closer to pt2
   // 
-  MultipointBuilder mpb = new MultipointBuilder(pt1);
-  mpb.Add(pt2);
-  mpb.HasZ = true;
-  Multipoint multipoint = mpb.ToGeometry();
-  result = GeometryEngine.NearestPoint3D(multipoint, pt3);
+  using (MultipointBuilder mpb = new MultipointBuilder(pt1))
+  {
+    mpb.Add(pt2);
+    mpb.HasZ = true;
+    Multipoint multipoint = mpb.ToGeometry();
+    result = GeometryEngine.Instance.NearestPoint3D(multipoint, pt3);
 
-  // result.Point = 2, 2, 2
-  // result.Distance = Math.Sqrt(65)
-  // result.SegmentIndex = null
-  // result.PartIndex = 1
-  // result.PointIndex = 1
-  // result.RightSide = false
+    // result.Point = 2, 2, 2
+    // result.Distance = Math.Sqrt(65)
+    // result.SegmentIndex = null
+    // result.PartIndex = 1
+    // result.PointIndex = 1
+    // result.RightSide = false
+  }
 });
 ```
   
@@ -2981,8 +3340,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   //
   // point and point overlap
   //
-  bool overlaps = GeometryEngine.Overlaps(pt1, pt2);        // overlaps = false
-  overlaps = GeometryEngine.Overlaps(pt1, pt1);             // overlaps = false
+  bool overlaps = GeometryEngine.Instance.Overlaps(pt1, pt2);        // overlaps = false
+  overlaps = GeometryEngine.Instance.Overlaps(pt1, pt1);             // overlaps = false
   // Two geometries overlap if the region of their intersection is of the same dimension as the geometries involved and 
   // is not equivalent to either of the geometries.  
 
@@ -3000,15 +3359,15 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // pt and line overlap
   //
   Polyline polyline = PolylineBuilder.CreatePolyline(pts);
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polyline);         // isSimple = true
-  overlaps = GeometryEngine.Overlaps(polyline, pt1);                  // overlaps = false
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polyline);         // isSimple = true
+  overlaps = GeometryEngine.Instance.Overlaps(polyline, pt1);                  // overlaps = false
 
   //
   // line and line
   //
   Polyline polyline2 = PolylineBuilder.CreatePolyline(pts2);
-  isSimple = GeometryEngine.IsSimpleAsFeature(polyline2);             // isSimple = true
-  overlaps = GeometryEngine.Overlaps(polyline, polyline2);            // overlaps = true
+  isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polyline2);             // isSimple = true
+  overlaps = GeometryEngine.Instance.Overlaps(polyline, polyline2);            // overlaps = true
 
 });
 ```
@@ -3019,7 +3378,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 3.0, SpatialReferences.WGS84);
-  Geometry result = GeometryEngine.Project(pt, SpatialReferences.WebMercator);
+  Geometry result = GeometryEngine.Instance.Project(pt, SpatialReferences.WebMercator);
   MapPoint projectedPt = result as MapPoint;
 });
 ```
@@ -3038,13 +3397,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   Polygon polygon = PolygonBuilder.CreatePolygon(pts);
   // ensure it is simple
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polygon);
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polygon);
 
   // create the spatial reference to project to
   SpatialReference northPole = SpatialReferenceBuilder.CreateSpatialReference(102018);   // north pole stereographic 
 
   // project
-  Geometry g = GeometryEngine.Project(polygon, northPole);
+  Geometry g = GeometryEngine.Instance.Project(polygon, northPole);
 });
 ```
   
@@ -3058,37 +3417,37 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   linePts.Add(MapPointBuilder.CreateMapPoint(1.0, 1.0, SpatialReferences.WGS84));
   linePts.Add(MapPointBuilder.CreateMapPoint(11.0, 1.0, SpatialReferences.WGS84));
   Polyline polyline = PolylineBuilder.CreatePolyline(linePts);
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polyline);
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polyline);
 
   // Don't extent the segment
-  GeometryEngine.SegmentExtension extension = GeometryEngine.SegmentExtension.NoExtension;
+  SegmentExtension extension = SegmentExtension.NoExtension;
 
   // A point on the line segment
   MapPoint inPoint = MapPointBuilder.CreateMapPoint(2, 1, SpatialReferences.WGS84);
 
   double distanceAlongCurve, distanceFromCurve;
-  GeometryEngine.LeftOrRightSide whichSide;
-  GeometryEngine.AsRatioOrLength asRatioOrLength = GeometryEngine.AsRatioOrLength.AsLength;
+  LeftOrRightSide whichSide;
+  AsRatioOrLength asRatioOrLength = AsRatioOrLength.AsLength;
 
-  MapPoint outPoint = GeometryEngine.QueryPointAndDistance(polyline, extension, inPoint, asRatioOrLength, out distanceAlongCurve, out distanceFromCurve, out whichSide);
+  MapPoint outPoint = GeometryEngine.Instance.QueryPointAndDistance(polyline, extension, inPoint, asRatioOrLength, out distanceAlongCurve, out distanceFromCurve, out whichSide);
   // outPoint = 2, 1
   // distanceAlongCurve = 1
   // distanceFromCurve = 0
-  // whichSide = GeometryEngine.LeftOrRightSide.LeftSide
+  // whichSide = GeometryEngine.Instance.LeftOrRightSide.LeftSide
 
 
   // Extend infinitely in both directions
-  extension = GeometryEngine.SegmentExtension.ExtendTangents;
+  extension = SegmentExtension.ExtendTangents;
 
   // A point on the left side
   inPoint = MapPointBuilder.CreateMapPoint(16, 6, SpatialReferences.WGS84);
-  asRatioOrLength = GeometryEngine.AsRatioOrLength.AsRatio;
+  asRatioOrLength = AsRatioOrLength.AsRatio;
 
-  outPoint = GeometryEngine.QueryPointAndDistance(polyline, extension, inPoint, asRatioOrLength, out distanceAlongCurve, out distanceFromCurve, out whichSide);
+  outPoint = GeometryEngine.Instance.QueryPointAndDistance(polyline, extension, inPoint, asRatioOrLength, out distanceAlongCurve, out distanceFromCurve, out whichSide);
   // outPoint = 16, 1
   // distanceAlongCurve = 1.5
   // distanceFromCurve = 5
-  // whichSide = GeometryEngine.LeftOrRightSide.LeftSide
+  // whichSide = GeometryEngine.Instance.LeftOrRightSide.LeftSide
 
 });
 ```
@@ -3120,28 +3479,28 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polygon polygon = PolygonBuilder.CreatePolygon(polygonCoords, SpatialReferences.WGS84);
 
   // polylines
-  Polyline polyline1 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(-9.1, 0.1), new Coordinate(0, 9)), SpatialReferences.WGS84);
-  Polyline polyline2 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(-5, 5), new Coordinate(0, 5)), SpatialReferences.WGS84);
-  Polyline polyline3 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(2.09, -2.04), new Coordinate(5, 10)), SpatialReferences.WGS84);
-  Polyline polyline4 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(10, -5), new Coordinate(10, 5)), SpatialReferences.WGS84);
+  Polyline polyline1 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate2D(-9.1, 0.1), new Coordinate2D(0, 9)), SpatialReferences.WGS84);
+  Polyline polyline2 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate2D(-5, 5), new Coordinate2D(0, 5)), SpatialReferences.WGS84);
+  Polyline polyline3 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate2D(2.09, -2.04), new Coordinate2D(5, 10)), SpatialReferences.WGS84);
+  Polyline polyline4 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate2D(10, -5), new Coordinate2D(10, 5)), SpatialReferences.WGS84);
 
   List<Segment> segments = new List<Segment>()
   {
-    LineBuilder.CreateLineSegment(new Coordinate(5.05, -2.87), new Coordinate(6.35, 1.57)),
-    LineBuilder.CreateLineSegment(new Coordinate(6.35, 1.57), new Coordinate(4.13, 2.59)),
-    LineBuilder.CreateLineSegment(new Coordinate(4.13, 2.59), new Coordinate(5, 5))
+    LineBuilder.CreateLineSegment(new Coordinate2D(5.05, -2.87), new Coordinate2D(6.35, 1.57)),
+    LineBuilder.CreateLineSegment(new Coordinate2D(6.35, 1.57), new Coordinate2D(4.13, 2.59)),
+    LineBuilder.CreateLineSegment(new Coordinate2D(4.13, 2.59), new Coordinate2D(5, 5))
   };
   Polyline polyline5 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
 
-  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(5, 5), new Coordinate(10, 10)));
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate2D(5, 5), new Coordinate2D(10, 10)));
 
   Polyline polyline6 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
   Polyline polyline7 = PolylineBuilder.CreatePolyline(polyline5);
-  Polyline polyline8 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate(5, 5), new Coordinate(10, 10)), SpatialReferences.WGS84);
+  Polyline polyline8 = PolylineBuilder.CreatePolyline(LineBuilder.CreateLineSegment(new Coordinate2D(5, 5), new Coordinate2D(10, 10)), SpatialReferences.WGS84);
 
   segments.Clear();
-  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(0.6, 3.5), new Coordinate(0.7, 7)));
-  segments.Add(LineBuilder.CreateLineSegment(new Coordinate(0.7, 7), new Coordinate(3, 9)));
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate2D(0.6, 3.5), new Coordinate2D(0.7, 7)));
+  segments.Add(LineBuilder.CreateLineSegment(new Coordinate2D(0.7, 7), new Coordinate2D(3, 9)));
 
   Polyline polyline9 = PolylineBuilder.CreatePolyline(segments, SpatialReferences.WGS84);
 
@@ -3149,37 +3508,37 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // Interior/Interior Intersects
   string scl = "T********";
-  bool related = GeometryEngine.Relate(polygon, polyline1, scl);     // related = true
-  related = GeometryEngine.Relate(point0, point1, scl);              // related = false
-  related = GeometryEngine.Relate(point0, multipoint, scl);          // related = true
-  related = GeometryEngine.Relate(multipoint, polygon, scl);         // related = true
-  related = GeometryEngine.Relate(multipoint, polyline1, scl);       // related = false
-  related = GeometryEngine.Relate(polyline2, point2, scl);           // related = false
-  related = GeometryEngine.Relate(point1, polygon, scl);             // related = true
+  bool related = GeometryEngine.Instance.Relate(polygon, polyline1, scl);     // related = true
+  related = GeometryEngine.Instance.Relate(point0, point1, scl);              // related = false
+  related = GeometryEngine.Instance.Relate(point0, multipoint, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(multipoint, polygon, scl);         // related = true
+  related = GeometryEngine.Instance.Relate(multipoint, polyline1, scl);       // related = false
+  related = GeometryEngine.Instance.Relate(polyline2, point2, scl);           // related = false
+  related = GeometryEngine.Instance.Relate(point1, polygon, scl);             // related = true
 
   // Interior/Boundary Intersects
   scl = "*T*******";
-  related = GeometryEngine.Relate(polygon, polyline2, scl);          // related = true
-  related = GeometryEngine.Relate(polygon, polyline3, scl);          // related = false
-  related = GeometryEngine.Relate(point1, polygon, scl);             // related = false
+  related = GeometryEngine.Instance.Relate(polygon, polyline2, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(polygon, polyline3, scl);          // related = false
+  related = GeometryEngine.Instance.Relate(point1, polygon, scl);             // related = false
 
   // Boundary/Boundary Interior intersects
   scl = "***T*****";
-  related = GeometryEngine.Relate(polygon, polyline4, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(polygon, polyline4, scl);          // related = true
 
   // Overlaps Dim1
   scl = "1*T***T**";
-  related = GeometryEngine.Relate(polygon, polyline5, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(polygon, polyline5, scl);          // related = true
 
   // Crosses Area/Line (LineB crosses PolygonA)
   scl = "1020F1102";
-  related = GeometryEngine.Relate(polygon, polyline6, scl);          // related = false
-  related = GeometryEngine.Relate(polygon, polyline9, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(polygon, polyline6, scl);          // related = false
+  related = GeometryEngine.Instance.Relate(polygon, polyline9, scl);          // related = true
 
   // Boundary/Boundary Touches
   scl = "F***T****";
-  related = GeometryEngine.Relate(polygon, polyline7, scl);          // related = false
-  related = GeometryEngine.Relate(polygon, polyline8, scl);          // related = true
+  related = GeometryEngine.Instance.Relate(polygon, polyline7, scl);          // related = false
+  related = GeometryEngine.Instance.Relate(polygon, polyline8, scl);          // related = true
 });
 
 ```
@@ -3189,17 +3548,17 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coordsZ = new List<Coordinate>() 
+  List<Coordinate3D> coordsZ = new List<Coordinate3D>() 
   { 
-    new Coordinate(1, 2, double.NaN), 
-    new Coordinate(4, 5, 3), 
-    new Coordinate(7, 8, double.NaN) 
+    new Coordinate3D(1, 2, double.NaN), 
+    new Coordinate3D(4, 5, 3), 
+    new Coordinate3D(7, 8, double.NaN) 
   };
 
   Polygon polygon = PolygonBuilder.CreatePolygon(coordsZ);
   // polygon.HasZ = true
 
-  Polygon polygonZReplaced = GeometryEngine.ReplaceNaNZs(polygon, -1) as Polygon;
+  Polygon polygonZReplaced = GeometryEngine.Instance.ReplaceNaNZs(polygon, -1) as Polygon;
 
   // polygonZReplaced.Points[0].Z = -1
   // polygonZReplaced.Points[1].Z = 3
@@ -3221,7 +3580,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   Polygon polygon = PolygonBuilder.CreatePolygon(list2D);
 
-  Geometry g = GeometryEngine.ReverseOrientation(polygon);
+  Geometry g = GeometryEngine.Instance.ReverseOrientation(polygon);
   Polygon gPolygon = g as Polygon;
 
   // gPolygon.Points[0] = 1.0, 1.0
@@ -3241,7 +3600,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 3.0);
   MapPoint rotatePt = MapPointBuilder.CreateMapPoint(3.0, 3.0);
 
-  Geometry result = GeometryEngine.Rotate(pt, rotatePt, Math.PI / 2);
+  Geometry result = GeometryEngine.Instance.Rotate(pt, rotatePt, Math.PI / 2);
   // result point is (3, 1)
 });
 ```
@@ -3262,7 +3621,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   pts.Add(MapPointBuilder.CreateMapPoint(5.0, 1.0));
   Polyline polyline = PolylineBuilder.CreatePolyline(pts);
 
-  Polyline rotated = GeometryEngine.Rotate(polyline, fixedPt, Math.PI / 4) as Polyline;  // rotate 45 deg
+  Polyline rotated = GeometryEngine.Instance.Rotate(polyline, fixedPt, Math.PI / 4) as Polyline;  // rotate 45 deg
 });
 ```
   
@@ -3271,22 +3630,22 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coordsZ = new List<Coordinate>() 
+  List<Coordinate3D> coordsZ = new List<Coordinate3D>() 
   { 
-    new Coordinate(1, 2, 3), 
-    new Coordinate(4, 5, 6), 
-    new Coordinate(7, 8, double.NaN) 
+    new Coordinate3D(1, 2, 3), 
+    new Coordinate3D(4, 5, 6), 
+    new Coordinate3D(7, 8, double.NaN) 
   };
 
   Polyline polyline = PolylineBuilder.CreatePolyline(coordsZ);
   // polyline.HasZ = true
 
-  Polyline polylineSetZ = GeometryEngine.SetConstantZ(polyline, -1) as Polyline;
+  Polyline polylineSetZ = GeometryEngine.Instance.SetConstantZ(polyline, -1) as Polyline;
   // polylineSetZ.Points[0].Z = -1
   // polylineSetZ.Points[1].Z = -1
   // polylineSetZ.Points[2].Z = -1
 
-  polylineSetZ = GeometryEngine.SetConstantZ(polyline, double.NaN) as Polyline;
+  polylineSetZ = GeometryEngine.Instance.SetConstantZ(polyline, double.NaN) as Polyline;
   // polyline.HasZ = true
   // polylineSetZ.Points[0].HasZ = true
   // polylineSetZ.Points[0].Z = NaN
@@ -3295,7 +3654,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // polylineSetZ.Points[2].HasZ = true
   // polylineSetZ.Points[2].Z = NaN
 
-  polylineSetZ = GeometryEngine.SetConstantZ(polyline, double.PositiveInfinity) as Polyline;
+  polylineSetZ = GeometryEngine.Instance.SetConstantZ(polyline, double.PositiveInfinity) as Polyline;
   // polyline.HasZ = true
   // polylineSetZ.Points[0].HasZ = true
   // polylineSetZ.Points[0].Z = double.PositiveInfinity
@@ -3314,7 +3673,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // pt
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 3.0, SpatialReferences.WebMercator);
-  double area = GeometryEngine.ShapePreservingArea(pt);         // area = 0
+  double area = GeometryEngine.Instance.ShapePreservingArea(pt);         // area = 0
 
 
   List<MapPoint> pts = new List<MapPoint>();
@@ -3325,18 +3684,18 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // multipoint
   Multipoint mPt = MultipointBuilder.CreateMultipoint(pts);
-  area = GeometryEngine.ShapePreservingArea(mPt);               // area = 0
+  area = GeometryEngine.Instance.ShapePreservingArea(mPt);               // area = 0
 
   // polyline
   Polyline polyline = PolylineBuilder.CreatePolyline(pts);
-  area = GeometryEngine.ShapePreservingArea(polyline);          // area = 0
+  area = GeometryEngine.Instance.ShapePreservingArea(polyline);          // area = 0
 
   // polygon
   Polygon polygon = PolygonBuilder.CreatePolygon(pts, SpatialReferences.WGS84);
-  area = GeometryEngine.ShapePreservingArea(polygon);
+  area = GeometryEngine.Instance.ShapePreservingArea(polygon);
 
   polygon = PolygonBuilder.CreatePolygon(pts, SpatialReferences.WebMercator);
-  area = GeometryEngine.ShapePreservingArea(polygon);
+  area = GeometryEngine.Instance.ShapePreservingArea(polygon);
 });
 ```
   
@@ -3347,7 +3706,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // pt
   MapPoint pt = MapPointBuilder.CreateMapPoint(1.0, 3.0, SpatialReferences.WebMercator);
-  double len = GeometryEngine.ShapePreservingLength(pt);          // len = 0
+  double len = GeometryEngine.Instance.ShapePreservingLength(pt);          // len = 0
 
 
   List<MapPoint> pts = new List<MapPoint>();
@@ -3358,15 +3717,15 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // multipoint
   Multipoint mPt = MultipointBuilder.CreateMultipoint(pts);
-  len = GeometryEngine.ShapePreservingLength(mPt);                // len = 0
+  len = GeometryEngine.Instance.ShapePreservingLength(mPt);                // len = 0
 
   // polyline
   Polyline polyline = PolylineBuilder.CreatePolyline(pts, SpatialReferences.WGS84);
-  len = GeometryEngine.ShapePreservingLength(polyline);
+  len = GeometryEngine.Instance.ShapePreservingLength(polyline);
 
   // polygon
   Polygon polygon = PolygonBuilder.CreatePolygon(pts, SpatialReferences.WGS84);
-  len = GeometryEngine.ShapePreservingLength(polygon);
+  len = GeometryEngine.Instance.ShapePreservingLength(polygon);
 });
 ```
   
@@ -3387,7 +3746,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polyline polyline = PolylineBuilder.CreatePolyline(pts);
   // polyline.Length = 6
   // polyline.Length3D = 0
-  Geometry g = GeometryEngine.Scale(polyline, midPt, 0.5, 0.5);
+  Geometry g = GeometryEngine.Instance.Scale(polyline, midPt, 0.5, 0.5);
   Polyline resultPolyline = g as Polyline;
   // resultPolyline.length  = 3
   // resultPolyline.Points[0] = 1.25, 1.25, 3
@@ -3397,7 +3756,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // 3D point - scale in 3d
   MapPoint midPtZ = MapPointBuilder.CreateMapPoint(1.5, 1.5, 1);
-  g = GeometryEngine.Scale(polyline, midPtZ, 0.5, 0.5, 0.25);
+  g = GeometryEngine.Instance.Scale(polyline, midPtZ, 0.5, 0.5, 0.25);
   resultPolyline = g as Polyline;
   // resultPolyline.Points[0] = 1.25, 1.25, 1.5
   // resultPolyline.Points[1] = 1.25, 2.25, 1.5
@@ -3407,11 +3766,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## xxxx
+## Simplify a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
+  var g1 = PolygonBuilder.FromJson("{\"rings\": [ [ [0, 0], [10, 0], [10, 10], [0, 10] ] ] }");
+  var result = GeometryEngine.Instance.Area(g1);      // result = -100.0   - negative due to wrong ring orientation
+  // simplify it
+  var result2 = GeometryEngine.Instance.Area(GeometryEngine.Instance.SimplifyAsFeature(g1, true));
+  // result2 = 100.0  - positive due to correct ring orientation (clockwise)
 });
 ```
   
@@ -3420,14 +3784,14 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  List<Coordinate> coords = new List<Coordinate>()
+  List<Coordinate2D> coords = new List<Coordinate2D>()
   {
-    new Coordinate(8, 0),
-    new Coordinate(8, 4),
-    new Coordinate(6, 4),
-    new Coordinate(8, 4),
-    new Coordinate(10, 4),
-    new Coordinate(8, 4)
+    new Coordinate2D(8, 0),
+    new Coordinate2D(8, 4),
+    new Coordinate2D(6, 4),
+    new Coordinate2D(8, 4),
+    new Coordinate2D(10, 4),
+    new Coordinate2D(8, 4)
   };
 
   SpatialReference sr = SpatialReferences.WGS84;
@@ -3441,12 +3805,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   //  note there is a difference between SimpleAsFeature (doesn't detect intersections and overlaps, determines if it's simple enough for gdb storage)
   //  and SimplifyPolyline  (does detect intersections etc)
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(polyline, false);
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(polyline, false);
   // isSimple = true
 
   // simplify it (with force = false)
   // because it has already been deemed 'simple' (previous IsSimpleAsFeature call) no detection of intersections, overlaps occur
-  Polyline simplePolyline = GeometryEngine.SimplifyPolyline(polyline, SimplifyType.Planar, false);
+  Polyline simplePolyline = GeometryEngine.Instance.SimplifyPolyline(polyline, SimplifyType.Planar, false);
   // simplePolyline.PartCount = 1
   ReadOnlyPartCollection simpleParts = simplePolyline.Parts;
   ReadOnlySegmentCollection simpleSegments = simpleParts[0];
@@ -3454,7 +3818,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // simplify it (with force = true)
   // detection of intersections, overlaps occur 
-  simplePolyline = GeometryEngine.SimplifyPolyline(polyline, SimplifyType.Planar, true);
+  simplePolyline = GeometryEngine.Instance.SimplifyPolyline(polyline, SimplifyType.Planar, true);
   // simplePolyline.PartCount = 3
   simpleParts = simplePolyline.Parts;
   simpleSegments = simpleParts[0];
@@ -3474,13 +3838,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env2 = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(1.0, 1.0), MapPointBuilder.CreateMapPoint(5, 5));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env2);
 
-  bool touches = GeometryEngine.Touches(poly1, poly2);    // touches = false
+  bool touches = GeometryEngine.Instance.Touches(poly1, poly2);    // touches = false
 
   // another polygon that touches the first
   Envelope env3 = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(1.0, 1.0), MapPointBuilder.CreateMapPoint(4, 4));
   Polygon poly3 = PolygonBuilder.CreatePolygon(env3);
 
-  touches = GeometryEngine.Touches(poly1, poly3);         // touches = true
+  touches = GeometryEngine.Instance.Touches(poly1, poly3);         // touches = true
 });
 ```
   
@@ -3492,7 +3856,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   MapPoint pt1 = MapPointBuilder.CreateMapPoint(1.0, 1.0);
   MapPoint pt2 = MapPointBuilder.CreateMapPoint(2.0, 2.5);
 
-  Geometry geometry = GeometryEngine.Union(pt1, pt2);
+  Geometry geometry = GeometryEngine.Instance.Union(pt1, pt2);
   Multipoint multipoint = geometry as Multipoint;   // multipoint has point count of 2
 });
 ```
@@ -3511,13 +3875,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   polyPts.Add(MapPointBuilder.CreateMapPoint(6.0, 2.0));
 
   Polygon poly1 = PolygonBuilder.CreatePolygon(polyPts);
-  bool isSimple = GeometryEngine.IsSimpleAsFeature(poly1);
+  bool isSimple = GeometryEngine.Instance.IsSimpleAsFeature(poly1);
 
   Envelope env = EnvelopeBuilder.CreateEnvelope(MapPointBuilder.CreateMapPoint(4.0, 4.0), MapPointBuilder.CreateMapPoint(8, 8));
   Polygon poly2 = PolygonBuilder.CreatePolygon(env);
-  isSimple = GeometryEngine.IsSimpleAsFeature(poly2);
+  isSimple = GeometryEngine.Instance.IsSimpleAsFeature(poly2);
 
-  Geometry g = GeometryEngine.Union(poly1, poly2);
+  Geometry g = GeometryEngine.Instance.Union(poly1, poly2);
   Polygon polyResult = g as Polygon;
 });
 ```
@@ -3545,7 +3909,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     PolylineBuilder.CreatePolyline(new List<Coordinate2D>(){coords[6], coords[7], coords[8]})
   };
 
-  Polyline polyline = GeometryEngine.Union(manyLines) as Polyline;
+  Polyline polyline = GeometryEngine.Instance.Union(manyLines) as Polyline;
 });
 
 ```
@@ -3557,23 +3921,23 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   // union many polygons
 
-  List<Coordinate> coordsZ = new List<Coordinate>()
+  List<Coordinate3D> coordsZ = new List<Coordinate3D>()
   {
-    new Coordinate(1, 2, 0), new Coordinate(3, 4, 1), new Coordinate(4, 2, 2),
-    new Coordinate(5, 6, 3), new Coordinate(7, 8, 4), new Coordinate(8, 4, 5),
-    new Coordinate(9, 10, 6), new Coordinate(11, 12, 7), new Coordinate(12, 8, 8),
-    new Coordinate(10, 8, 9), new Coordinate(12, 12, 10), new Coordinate(14, 10, 11)
+    new Coordinate3D(1, 2, 0), new Coordinate3D(3, 4, 1), new Coordinate3D(4, 2, 2),
+    new Coordinate3D(5, 6, 3), new Coordinate3D(7, 8, 4), new Coordinate3D(8, 4, 5),
+    new Coordinate3D(9, 10, 6), new Coordinate3D(11, 12, 7), new Coordinate3D(12, 8, 8),
+    new Coordinate3D(10, 8, 9), new Coordinate3D(12, 12, 10), new Coordinate3D(14, 10, 11)
   };
 
   // create polygons
   List<Polygon> manyPolygonsZ = new List<Polygon>
   {
-    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[0], coordsZ[1], coordsZ[2]}, SpatialReferences.WGS84),
-    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[3], coordsZ[4], coordsZ[5]}),
-    PolygonBuilder.CreatePolygon(new List<Coordinate>(){coordsZ[6], coordsZ[7], coordsZ[8]})
+    PolygonBuilder.CreatePolygon(new List<Coordinate3D>(){coordsZ[0], coordsZ[1], coordsZ[2]}, SpatialReferences.WGS84),
+    PolygonBuilder.CreatePolygon(new List<Coordinate3D>(){coordsZ[3], coordsZ[4], coordsZ[5]}),
+    PolygonBuilder.CreatePolygon(new List<Coordinate3D>(){coordsZ[6], coordsZ[7], coordsZ[8]})
   };
 
-  Polygon polygon = GeometryEngine.Union(manyPolygonsZ) as Polygon;
+  Polygon polygon = GeometryEngine.Instance.Union(manyPolygonsZ) as Polygon;
 });
 
 ```
@@ -3594,10 +3958,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   // an inner point
   MapPoint innerPt = MapPointBuilder.CreateMapPoint(1.5, 1.5);
-  bool within = GeometryEngine.Within(innerPt, poly);   // within = true
+  bool within = GeometryEngine.Instance.Within(innerPt, poly);   // within = true
 
   // point on a boundary
-  within = GeometryEngine.Within(pts[0], poly);     // within = false
+  within = GeometryEngine.Instance.Within(pts[0], poly);     // within = false
 
   // an interior line
   MapPoint innerPt2 = MapPointBuilder.CreateMapPoint(1.25, 1.75);
@@ -3606,7 +3970,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   innerLinePts.Add(innerPt2);
 
   Polyline polyline = PolylineBuilder.CreatePolyline(innerLinePts);
-  within = GeometryEngine.Within(polyline, poly);   // within = true
+  within = GeometryEngine.Instance.Within(polyline, poly);   // within = true
 
   // a line that crosses the boundary
   MapPoint outerPt = MapPointBuilder.CreateMapPoint(3, 1.5);
@@ -3615,12 +3979,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   crossingLinePts.Add(outerPt);
 
   polyline = PolylineBuilder.CreatePolyline(crossingLinePts);
-  within = GeometryEngine.Within(polyline, poly);     // within = false
+  within = GeometryEngine.Instance.Within(polyline, poly);     // within = false
 
 
   // polygon in polygon
   Envelope env = EnvelopeBuilder.CreateEnvelope(innerPt, innerPt2);
-  within = GeometryEngine.Within(env, poly);      // within = true
+  within = GeometryEngine.Instance.Within(env, poly);      // within = true
 });
 ```
   
@@ -3678,12 +4042,12 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env = EnvelopeBuilder.CreateEnvelope(new Coordinate2D(2, 2), new Coordinate2D(3, 3), sr4267);
 
   // Project with one geo transform 4267 -> 3857
-  Envelope projectedEnvEx = GeometryEngine.ProjectEx(env, projTransFromSRs) as Envelope;
+  Envelope projectedEnvEx = GeometryEngine.Instance.ProjectEx(env, projTransFromSRs) as Envelope;
 
   // Create inverse transformation, 3857 -> 4267
   ProjectionTransformation projTransFromSRsInverse = ArcGIS.Core.Geometry.ProjectionTransformation.Create(sr3857, sr4267);
   // Project the projected envelope back using the inverse transformation
-  Envelope projectedEnvBack = GeometryEngine.ProjectEx(projectedEnvEx, projTransFromSRsInverse) as Envelope;
+  Envelope projectedEnvBack = GeometryEngine.Instance.ProjectEx(projectedEnvEx, projTransFromSRsInverse) as Envelope;
 
   bool isEqual = env.IsEqual(projectedEnvBack);
 });
@@ -3732,6 +4096,134 @@ CompositeHVDatumTransformation inverse_compositehv = another_compositehv.GetInve
 
 ```
   
+## Determine Transformations
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    //
+    // find the first transformation used between spatial references 4267 and 4326
+    //
+    SpatialReference sr4267 = SpatialReferenceBuilder.CreateSpatialReference(4267);
+    SpatialReference sr4326 = SpatialReferences.WGS84;
+
+    List<ProjectionTransformation> transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326);
+    // transformations.Count = 1
+    ProjectionTransformation projTrans = transformations[0];
+    CompositeGeographicTransformation compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    GeographicTransformation gt = compositeGT[0];
+    // gt.Wkid = 15851
+    // gt.Name = "NAD_1927_To_WGS_1984_79_CONUS"
+    // gt.IsForward = true
+
+
+    //
+    // find the first five transformation used between spatial references 4267 and 4326
+    //
+    transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, numResults: 5);
+    // transformations.Count = 5
+    projTrans = transformations[0];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 1
+    // compositeGT[0].Wkid = 15851
+    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_79_CONUS"
+    // compositeGT[0].IsForward = true
+
+    projTrans = transformations[1];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 1
+    // compositeGT[0].Wkid = 1173
+    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_4"
+    // compositeGT[0].IsForward = true
+
+    projTrans = transformations[2];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 1
+    // compositeGT[0].Wkid = 1172
+    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_3"
+    // compositeGT[0].IsForward = true
+
+    projTrans = transformations[3];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 2
+    // compositeGT[0].Wkid = 1241
+    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
+    // compositeGT[0].IsForward = true
+
+    // compositeGT[1].Wkid = 108190
+    // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
+    // compositeGT[1].IsForward = false
+
+    projTrans = transformations[4];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 2
+    // compositeGT[0].Wkid = 1241
+    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
+    // compositeGT[0].IsForward = true
+
+    // compositeGT[1].Wkid = 1515
+    // compositeGT[1].Name = "NAD_1983_To_WGS_1984_5"
+    // compositeGT[1].IsForward = true
+
+
+    //
+    // find the first transformation used between spatial references 4267 and 4326 within Alaska
+    //
+
+    // Alaska
+    Envelope envelope = EnvelopeBuilder.CreateEnvelope(-161, 61, -145, 69);
+    transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, envelope);
+    // transformations.Count = 1
+    projTrans = transformations[0];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 2
+    // compositeGT[0].Wkid = 1243
+    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_Alaska"
+    // compositeGT[0].IsForward = true
+
+    // compositeGT[1].Wkid = 108190
+    // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
+    // compositeGT[1].IsForward = false
+
+
+    //
+    // find the first geographic transformation used between two spatial references with VCS  (use vertical = false)
+    //
+
+    SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4269, 115702);
+    SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 3855);
+
+    // Even though each spatial reference has a VCS, vertical = false should return geographic transformations.
+    transformations = ProjectionTransformation.FindTransformations(inSR, outSR);
+    // transformations.Count = 1
+    projTrans = transformations[0];
+    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+    // compositeGT.Count = 1
+    // compositeGT[0].Wkid = 108190
+    // compositeGT[0].Name = ""WGS_1984_(ITRF00)_To_NAD_1983"
+    // compositeGT[0].IsForward = false
+
+
+    //
+    // find the first vertical transformation used between two spatial references with VCS  (use vertical = true)
+    //
+
+    transformations = ProjectionTransformation.FindTransformations(inSR, outSR, vertical: true);
+    // transformations.Count = 1
+    projTrans = transformations[0];
+
+    CompositeHVDatumTransformation compositeHV = projTrans.Transformation as CompositeHVDatumTransformation;
+    // compositeHV.Count = 2
+    // compositeHV[0].Wkid = 1188
+    // compositeHV[0].Name = "NAD_1983_To_WGS_1984_1"
+    // compositeHV[0].IsForward = true
+
+    // compositeHV[1].Wkid = 110019
+    // compositeHV[1].Name = "WGS_1984_To_WGS_1984_EGM2008_2.5x2.5_Height"
+    // compositeHV[1].IsForward = true
+  });
+```
+  
 ## MapPoint - GeoCoordinateString Conversion
 ```cs
 // methods need to be on the MCT
@@ -3743,7 +4235,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // create some points
   MapPoint point0 = MapPointBuilder.CreateMapPoint(0, 0, sr);
   MapPoint point1 = MapPointBuilder.CreateMapPoint(10, 20, sr);
-  MapPoint point2 = GeometryEngine.Project(point1, sr2) as MapPoint;
+  MapPoint point2 = GeometryEngine.Instance.Project(point1, sr2) as MapPoint;
   MapPoint pointEmpty = MapPointBuilder.CreateMapPoint(sr);
   MapPoint pointwithNoSR = MapPointBuilder.CreateMapPoint(1, 1);
   MapPoint pointZM = MapPointBuilder.CreateMapPoint(1, 2, 3, 4, sr);
@@ -3909,25 +4401,6 @@ double convertedVal = LinearUnit.Centimeters.ConvertTo(10, myLinearUnit);
 
 ```
   
-## LinearUnit - Convert to AreaUnit
-```cs
-try
-{
-  // convert metres to area unit
-  AreaUnit areaUnit = LinearUnit.Meters.ConvertToAreaUnit();
-  double factor = areaUnit.ConversionFactor;             // 1.0
-  string areaName = areaUnit.Name;                        // Square_Meter
-  UnitType unitType = areaUnit.UnitType;                  // UnitType.Area
-
-  // convert back again
-  LinearUnit linearUnit = LinearUnit.CreateFromAreaUnit(areaUnit);
-}
-catch (ArgumentException)
-{
-}
-
-```
-  
 ## AreaUnit - Convert between square feet and square meters
 ```cs
 // convert 700 square meters to square feet
@@ -3950,24 +4423,14 @@ double acres = AreaUnit.Hectares.ConvertTo(2, AreaUnit.Acres);
 double sqMiles = AreaUnit.Hectares.ConvertTo(300, AreaUnit.SquareMiles);
 ```
   
-## AreaUnit - Convert to LinearUnit
+## AreaUnit - How many Square meters in various units
 ```cs
-try
-{
-  // convert square meters to linear unit 
-  LinearUnit linearUnit = AreaUnit.SquareMeters.ConvertToLinearUnit();
-  double factor = linearUnit.ConversionFactor;             
-  string linearName = linearUnit.Name;                        
-  UnitType unitType = linearUnit.UnitType;                  
-
-  // convert back again
-  AreaUnit areaUnit = AreaUnit.CreateFromLinearUnit(linearUnit);
-  double SqMetersPerUnit = areaUnit.SquareMetersPerUnit;
-
-}
-catch (ArgumentException)
-{
-}
+double sqMetersPerUnit = AreaUnit.Acres.SquareMetersPerUnit;
+sqMetersPerUnit = AreaUnit.Ares.SquareMetersPerUnit;
+sqMetersPerUnit = AreaUnit.Hectares.SquareMetersPerUnit;
+sqMetersPerUnit = AreaUnit.SquareKilometers.SquareMetersPerUnit;
+sqMetersPerUnit = AreaUnit.SquareMiles.SquareMetersPerUnit;
+sqMetersPerUnit = AreaUnit.SquareYards.SquareMetersPerUnit;
 
 ```
   

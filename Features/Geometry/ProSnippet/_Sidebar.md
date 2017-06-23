@@ -8,6 +8,11 @@
 * [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-well-known-ids)<br>
 * [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
+* [Import and Export Spatial Reference](ProSnippets-Geometry#import-and-export-spatial-reference)<br>
+* [Vector Polar Coordinates](ProSnippets-Geometry#vector-polar-coordinates)<br>
+* [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
+* [Getting vector azimuth](ProSnippets-Geometry#getting-vector-azimuth)<br>
+* [Vector Operations](ProSnippets-Geometry#vector-operations)<br>
 * [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
@@ -40,8 +45,10 @@
 * [Construct a Polyline (from a Cubic Bezier)](ProSnippets-Geometry#construct-a-polyline-from-a-cubic-bezier)<br>
 * [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
 * [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
-* [Construct a Circular Arc - using a center point and angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-angle)<br>
+* [Construct a Circular Arc - using a center point, angle and radius](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-angle-and-radius)<br>
+* [Construct a Circular Arc - using a center point and rotation angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-rotation-angle)<br>
 * [Construct a Circular Arc - using a center point and orientation](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-orientation)<br>
+* [Construct a Circular Arc - using two segments and radius](ProSnippets-Geometry#construct-a-circular-arc---using-two-segments-and-radius)<br>
 * [Construct a Circle](ProSnippets-Geometry#construct-a-circle)<br>
 * [Construct an Ellipse](ProSnippets-Geometry#construct-an-ellipse)<br>
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
@@ -54,6 +61,7 @@
 * [Import and Export Geometries to Well Known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
+* [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
 * [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
 * [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
 * [Buffer a MapPoint](ProSnippets-Geometry#buffer-a-mappoint)<br>
@@ -107,7 +115,7 @@
 * [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
 * [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
 * [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
-* [Xxxx](ProSnippets-Geometry#xxxx)<br>
+* [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
 * [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
@@ -120,6 +128,7 @@
 * [Create Projection Transformation](ProSnippets-Geometry#create-projection-transformation)<br>
 * [Create HV Datum Transformation](ProSnippets-Geometry#create-hv-datum-transformation)<br>
 * [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
+* [Determine Transformations](ProSnippets-Geometry#determine-transformations)<br>
 * [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint---geocoordinatestring-conversion)<br>
 * [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit---convert-between-degrees-and-radians)<br>
 * [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit---create-an-angularunit-with-a-factory-code)<br>
@@ -128,9 +137,8 @@
 * [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit---convert-between-centimeters-and-millimeters)<br>
 * [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit---create-a-linearunit-with-a-factory-code)<br>
 * [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit---create-a-custom-linearunit)<br>
-* [LinearUnit - Convert to AreaUnit](ProSnippets-Geometry#linearunit---convert-to-areaunit)<br>
 * [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit---convert-between-square-feet-and-square-meters)<br>
 * [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit---convert-between-hectares-and-acres)<br>
 * [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit---convert-between-hectares-and-square-miles)<br>
-* [AreaUnit - Convert to LinearUnit](ProSnippets-Geometry#areaunit---convert-to-linearunit)<br>
+* [AreaUnit - How many Square meters in various units](ProSnippets-Geometry#areaunit---how-many-square-meters-in-various-units)<br>
 

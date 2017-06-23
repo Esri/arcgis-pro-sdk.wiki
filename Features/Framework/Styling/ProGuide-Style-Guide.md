@@ -3,14 +3,22 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This guide is a reference for styling UI Components in your add-in and configuration.  ArcGIS Pro provides developers with various XAML Styles to use for styling WPF UI components. ArcGIS Pro Framework will use the correct styling for the Dark and Light themes when the built-in Pro Styles are used.  Refer to the UI Controls listed below for their available ESRI styles.
 
 Certain UI elements such as TextBlocks, radio buttons, etc do not need any styling. ArcGIS Pro will automatically style them using the "Default" style.  Certain UI elements such as Buttons, ListBoxes will have to be styled so that they work well within ArcGIS Pro.
+
+## Breaking Changes at 2.0
+
+ArcGIS Pro 2.0 is a breaking change release. This includes changes to the SDK styles. If you used Pro SDK styles at 1.4 and earlier, your add-ins and configurations should be changed to use the new 2.0 styles listed in this document. Each of the new 2.0 styles, and the 1.4 styles they replace, are listed, per control, in each section of this document. 
+
+Pro brushes and colors have also changed at 2.0. Consult [available brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) and [available colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) for more information. An overview of the 2.0 migration process can be found in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
+
+## Contents
 
 * [User Control](#user-control)
 * [Windows](#windows)
@@ -84,7 +92,7 @@ public partial class GeocodeWindow : ProWindow
 
 In most cases ArcGIS Pro will set the correct default foreground and background brushes. However, if you do need to explicitly set the foreground or background colors you must use an <a href="http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html" target="_blank">Esri brush</a> . "Esri" brushes will resolve to the correct Light or Dark color variant depending on the corresponding theme of Pro. 
 
-For example, Esri_White uses the color white for Light theme and the color black (the reverse) for Dark theme. Vice versa for Esri_Black. This is true of all the other brushes. Each brush has a light and dark equivalent.
+For example, `Esri_TextMenuBrush` uses the color white(#FFFFFF) for Light theme and dark gray (#D1D1D1) (the reverse) for Dark theme. This is true of all the other brushes. Each brush has a light and dark equivalent.
 
 [Available Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
 
@@ -94,36 +102,36 @@ Default Style: No
 Available Styles:  
 
 <table class="tg table table-bordered table-striped">
-<tr><th>Style name</th><th>Button</th></tr>
+<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Button</th></tr>
 <tr>
-<td><i>Esri_SimpleButton</i></td><td>Simple button with border</td>
+<td><i>Esri_Button</i></td><td><i>Esri_SimpleButton</i></td><td>Simple button with border</td>
 </tr>
 <tr>
-<td><i>Esri_SimpleBorderlessButton</i></td><td> Simple borderless button</td> 
+<td><i>Esri_ButtonBorderless</i></td><td><i>Esri_SimpleBorderlessButton</i></td><td> Simple borderless button</td> 
 </tr>
 <tr>
-<td><i>Esri_CloseButton</i></td><td>Close button</td> 
+<td><i>Esri_ButtonClose</i></td><td><i>Esri_CloseButton</i></td><td>Close button</td> 
 </tr>
 <tr>
-<td><i>Esri_BackButton</i></td><td>Back button</td> 
+<td><i>Esri_ButtonBack</i></td><td><i>Esri_BackButton</i></td><td>Back button</td> 
 </tr>
 <tr>
-<td><i>Esri_BackButtonSmall</i></td><td>Small back button</td>
+<td><i>Esri_ButtonBackSmall</i></td><td><i>Esri_BackButtonSmall</i></td><td>Small back button</td>
 </tr>
 <tr>
-<td><i>Esri_ForwardButtonSmall</i></td> <td>Small forward button</td>
+<td><i>Esri_ButtonForwardSmall</i></td><td><i>Esri_ForwardButtonSmall</i></td><td>Small forward button</td>
 </tr>
 <tr>
-<td><i>Esri_UpButtonSmall</i></td><td>Small up button</td> 
+<td><i>Esri_ButtonUpSmall</i></td><td><i>Esri_UpButtonSmall</i></td><td>Small up button</td> 
 </tr>
 <tr>
-<td><i>Esri_DownButtonSmall</i></td><td>Small down button</td>
+<td><i>Esri_ButtonDownSmall</i></td><td><i>Esri_DownButtonSmall</i></td><td>Small down button</td>
 </tr>
 <tr>
-<td><i>Esri_BorderlessUpButton</i></td><td>Borderless up button</td> 
+<td><i>Esri_ButtonUpSmallBorderless</i></td><td><i>Esri_BorderlessUpButton</i></td><td>Borderless up button</td> 
 </tr>
 <tr>
-<td><i>Esri_ForwardButtonSmall2</i></td> <td>Borderless forward button</td>
+<td><i>Esri_ButtonForwardSmallBorderless</i></td><td><i>Esri_ForwardButtonSmall2</i></td><td>Borderless forward button</td>
 </tr>
 </table>
 
@@ -136,7 +144,7 @@ Do not specify button attributes such as Foreground, Background, unless you want
 
 * Button with border
 ```xml
- <Button Style="{DynamicResource Esri_SimpleButton}">
+ <Button Style="{DynamicResource Esri_Button}">
    Button
  </Button>
 ```
@@ -144,7 +152,7 @@ Do not specify button attributes such as Foreground, Background, unless you want
 * Borderless button
 
 ```xml
- <Button Style="{DynamicResource Esri_SimpleBorderlessButton}">
+ <Button Style="{DynamicResource Esri_ButtonBorderless}">
    Button
  </Button>
 ```
@@ -152,7 +160,7 @@ Do not specify button attributes such as Foreground, Background, unless you want
 * Close button 
 
 ```xml
- <Button Style="{DynamicResource Esri_CloseButton}">
+ <Button Style="{DynamicResource Esri_ButtonClose}">
  </Button>
 ```
 
@@ -162,41 +170,41 @@ Do not specify button attributes such as Foreground, Background, unless you want
 * Large Arrow Button
 
 ```xml
- <Button Style="{DynamicResource Esri_BackButton}">
+ <Button Style="{DynamicResource Esri_ButtonBack}">
  </Button>
 ```
 
 * Small Arrow Buttons
 
 ```xml
- <Button Style="{DynamicResource Esri_BackButtonSmall}">
+ <Button Style="{DynamicResource Esri_ButtonBackSmall}">
  </Button>
 ```
 
 ```xml
- <Button Style="{DynamicResource Esri_ForwardButtonSmall}">
+ <Button Style="{DynamicResource Esri_ButtonForwardSmall}">
  </Button>
 ```
 
 ```xml
- <Button Style="{DynamicResource Esri_UpButtonSmall}">
+ <Button Style="{DynamicResource Esri_ButtonUpSmall}">
  </Button>
 ```
 
 ```xml
- <Button Style="{DynamicResource Esri_DownButtonSmall}">
+ <Button Style="{DynamicResource Esri_ButtonDownSmall}">
  </Button>
 ```
 
 * Borderless Arrows
 
 ```xml
- <Button Style="{DynamicResource Esri_BorderlessUpButton}">
+ <Button Style="{DynamicResource Esri_ButtonUpSmallBorderless}">
  </Button>
 ```
 
 ```xml
- <Button Style="{DynamicResource Esri_ForwardButtonSmall2}">
+ <Button Style="{DynamicResource Esri_ButtonForwardSmallBorderless}">
  </Button>
 ```
 
@@ -204,12 +212,12 @@ Do not specify button attributes such as Foreground, Background, unless you want
 
 Default Style: Yes
 
-If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). FontFamily property will be ignored.
+If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
 
 ```xml
-<CheckBox Content="CheckBox" Background="{DynamicResource Esri_Blue}" 
-        Foreground="{DynamicResource Esri_Green2}" 
-        BorderBrush="{DynamicResource Esri_Red1}"></CheckBox>
+<CheckBox Content="CheckBox" Background="{DynamicResource Esri_BackgroundHoverSelectedBrush}" 
+        Foreground="{DynamicResource Esri_TextMenuBrush}" 
+        BorderBrush="{DynamicResource Esri_BorderHoverBrush}"></CheckBox>
 ```
 
 ### Colors
@@ -221,7 +229,7 @@ In the majority of cases you will be working with brushes, not with WPF Colors. 
 
 
 ```c#
-     <Border BorderBrush="{DynamicResource Esri_Gray155}" BorderThickness="1">
+     <Border BorderBrush="{DynamicResource Esri_TextControlBrush}" BorderThickness="1">
        <Border.Effect>
          <DropShadowEffect Color="{DynamicResource Esri_Color_Gray145}" Opacity="0.4"/>
       </Border.Effect>
@@ -237,11 +245,11 @@ In the majority of cases you will be working with brushes, not with WPF Colors. 
 
 Default Style: Yes
 
-ArcGIS Pro provides default styling for text content of a Combo box control, including mouse over behavior and selection highlight. If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). FontFamily property will be ignored.
+ArcGIS Pro provides default styling for text content of a Combo box control, including mouse over behavior and selection highlight. If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
 
 ```xml
-<ComboBox Background="{DynamicResource Esri_Blue}" 
-          Foreground="{DynamicResource Esri_Green2}">
+<ComboBox Background="{DynamicResource Esri_BackgroundPressedBrush}" 
+          Foreground="{DynamicResource Esri_TextMenuBrush}">
                 <ComboBoxItem >Item1</ComboBoxItem>
                 <ComboBoxItem >Item2</ComboBoxItem>
                 <ComboBoxItem >Item3</ComboBoxItem>
@@ -251,13 +259,38 @@ ArcGIS Pro provides default styling for text content of a Combo box control, inc
 ### DataGrid
 
 Default style: No  
-Available styles: <i>Esri_DataGridStyle</i> 
+Available styles: 
 
-In a DataGrid control, delete any properties setting the AlternateBackgroundColor. The Esri_DataGridStyle sets these properties so they are NOT needed.
+<table class="tg table table-bordered table-striped">
+<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Data grid</th></tr>
+<tr>
+<td><i>Esri_DataGrid</i></td><td><i>Esri_DataGridStyle</i></td><td>Data Grid</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridHeaderless</i></td><td><i>Esri_DataGridStyleNoHeader</i></td><td>Turns off both row and column headers</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridRowHeaderless</i></td><td><i>Esri_DataGridStyleColumnHeader</i></td><td>Turns off Row headers</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridColumnHeader</i></td><td><i>Esri_DataGridColumnHeaderStyle</i></td><td>Applies style to the data grid column header</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridRowHeader</i></td><td><i>Esri_RowHeaderStyle</i></td><td>Applies style to the data grid row header</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridRow</i></td><td><i>Esri_DataGridRowStyle</i></td><td>Applies style for the entire row such selection, mouseover, keyboard focus</td>
+</tr>
+<tr>
+<td><i>Esri_DataGridCell</i></td><td><i>Esri_DataGridCellStyle</i></td><td>Applies style to the individual cell such as selection, mouseover, border</td>
+</tr>
+</table>
+
+In a DataGrid control, delete any properties setting the AlternateBackgroundColor. The `Esri_DataGrid` style sets these properties so they are NOT needed.
 
 
 ```xml
-  <DataGrid Style="{DynamicResource Esri_DataGridStyle}"
+  <DataGrid Style="{DynamicResource Esri_DataGrid}"
           ScrollViewer.CanContentScroll="True"      
           AutoGenerateColumns="True"
           HorizontalAlignment="Stretch"
@@ -275,28 +308,84 @@ Default Style: No
 Available Styles:  
 
 <table class="tg table table-bordered table-striped">
-<tr><th>Style name</th><th>Expander</th></tr>
+<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Expander</th></tr>
 <tr>
-<td><i>Esri_ExpanderNoBorder</i></td><td>Expander without a border</td> 
+<tr>
+<td><i>Esri_ExpanderBorderless</i></td><td><i>Esri_ExpanderNoBorder</i></td><td>Expander without a border</td> 
 </tr>
 <tr>
-<td><i>Esri_ExpanderWithBorder</i></td><td>Expander with a border</td> 
+<td><i>Esri_Expander</i></td><td><i>Esri_ExpanderWithBorder</i></td><td>Expander with a border</td> 
 </tr>
 <tr>
-<td><i>Esri_ExpanderWithGripper</i></td><td>Expander with a gripper</td> 
+<td><i>Esri_ExpanderGripper</i></td><td><i>Esri_ExpanderWithGripper</i></td><td>Expander with a gripper</td> 
 </tr>
 <tr>
-<td><i>Esri_ExpanderWithPlusButton</i></td><td>Expander with a plus button</td>
+<td><i>Esri_ExpanderPlus</i></td><td><i>Esri_ExpanderWithPlusButton</i></td><td>Expander with a plus button</td>
 </tr>
 <tr>
-<td><i>Esri_ExpanderWithPlusButtonAndGripper</i></td> <td>Expander with plus button and gripper</td>
+<td><i>Esri_ExpanderGripperPlus</i></td><td><i>Esri_ExpanderWithPlusButtonAndGripper</i></td> <td>Expander with plus button and gripper</td>
 </tr>
 </table>
+
+![Expanders](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Expanders.png "Expanders")
+
+#### Expanders
+
+* Expander without a border
+
+```xml
+<Expander Style="{DynamicResource Esri_ExpanderBorderless}">
+..
+ </Expander>
+```
+
+* Expander with a border
+
+```xml
+<Expander Style="{DynamicResource Esri_Expander}">
+..
+ </Expander>
+```
+
+* Expander with a gripper
+
+```xml
+<Expander Style="{DynamicResource Esri_ExpanderGripper}">
+..
+ </Expander>
+```
+
+* Expander with a plus button
+
+```xml
+<Expander Style="{DynamicResource Esri_ExpanderPlus}">
+..
+ </Expander>
+```
+
+* Expander with plus button and gripper
+
+```xml
+<Expander Style="{DynamicResource Esri_ExpanderGripperPlus}">
+..
+ </Expander>
+```
 
 ### Galleries
 
 Default Style: Yes  
-Available styles: [_GalleryItemBackground_](#galleryitembackground), [_GalleryItemTextStyle_](#galleryitemtextstyle)
+Available styles: [_Esri_GalleryItemBackgroundBrush_](#esri_galleryitembackgroundbrush), [_Esri_TextGalleryItemBrush_](#esri_textgalleryitembrush)
+
+<table class="tg table table-bordered table-striped">
+<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Gallery</th></tr>
+<tr>
+<tr>
+<td><i>Esri_GalleryItemBackgroundBrush</i></td><td><i>GalleryItemBackground</i></td><td>Background brush of the gallery item</td> 
+</tr>
+<tr>
+<td><i>Esri_TextGalleryItemBrush</i></td><td><i>GalleryItemText</i></td><td>Foreground brush of the gallery item text</td> 
+</tr>
+</table>
 
 #### Default background and text styling for gallery items
 
@@ -308,20 +397,20 @@ By default, each item in a gallery has a transparent background in the light the
 #### Custom background and text styling for gallery items
 In some cases, your gallery items will not display clearly in the Dark theme because the items are also dark. You can use the custom Esri Gallery styling in these cases.  For example, in ArcGIS Pro the North Arrow gallery for Layouts displays all the items with a white background.  If you need a white background for each item in a gallery in dark theme, you can style these items using the following Esri styles:
 
-##### GalleryItemBackground
-Changes the background color of the gallery item to Esri_White in Dark and High Contrast Mode. In the light theme it is transparent.
+##### Esri_GalleryItemBackgroundBrush
+Changes the background brush of the gallery item to 'Esri_ControlBackgroundBrush' (white) in Dark and High Contrast Mode. In the light theme it is transparent.
 
-##### GalleryItemTextStyle
-Changes the foreground color of the text to Esri_Gray155 in Dark theme and in the light theme.  System color is used in High Contrast mode.
+##### Esri_TextGalleryItemBrush
+Changes the foreground brush of the text to a dark gray in light and Dark theme.  System color is used in High Contrast mode.
 
 
 ```xml
 <DataTemplate x:Key="InlineGalleryItemTemplate">
-    <Grid Background="{DynamicResource GalleryItemBackground}" ..>
+    <Grid Background="{DynamicResource Esri_GalleryItemBackgroundBrush}" ..>
         <Grid.RowDefinitions>
            ...
         </Grid.RowDefinitions>         
-          <TextBlock Foreground="{DynamicResource GalleryItemText}" .../>
+          <TextBlock Foreground="{DynamicResource Esri_TextGalleryItemBrush}" .../>
    </Grid>
 </DataTemplate>
 ```
@@ -340,14 +429,14 @@ ArcGIS Pro will automatically style a WPF Hyperlink element in an add-in.  The s
 <th>Type</th>
 <th>Weight*</th>
 <th>Size*</th>
-<th>Brush*</th>
+<th>Color*</th>
 </tr>
 <tr>
 <td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_Links.png" alt="Links"></td>
 <td width="12%">Regular</td>
 <td width="6%">12pt</td>
 <td width="38%">Use XAML Hyperlink element</td>
-<td width="16%">Esri_Green4</td>
+<td width="16%">#548953</td>
 </tr>
 </table>
 
@@ -361,29 +450,38 @@ ArcGIS Pro will automatically style a WPF Hyperlink element in an add-in.  The s
 
 ### Label
 
-Default Style: Yes
+Default Style: Yes  
+Default Font Family: Segoe UI
 
-If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). FontFamily property will be ignored.
+If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). 
 
 ```xml
-<Label Content="My Label" Background="{DynamicResource Esri_Blue}" 
-                          Foreground="{DynamicResource Esri_Green2}"></Label>
+<Label Content="My Label" Background="{DynamicResource Esri_BackgroundPressedBrush}" 
+                          Foreground="{DynamicResource Esri_TextControlBrush}"></Label>
 ```
 
 ### List Box
 
 Default style: No  
-Style name: _Esri_HighlightListBoxItem_
+Style name: _Esri_ListBoxItemHighlightBrush_
 
-A ListBox control has no default Esri style. You have to use the _Esri_HighlightListBoxItem_ Esri style to style a ListBox control. Pro will provide default styling for the list box items if the content is text.  This includes mouse over behavior and selection highlight. If the list box items need to be styled, [Esri brushes](#brushes) and [colors](#colors) should be used.
+<table class="tg table table-bordered table-striped">
+<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>List Box</th></tr>
+<tr>
+<tr>
+<td><i>Esri_ListBoxItemHighlightBrush</i></td><td><i>Esri_HighlightListBoxItem</i></td><td>List box item</td> 
+</tr>
+</table>
+
+A ListBox control has no default Esri style. You have to use the _Esri_ListBoxItemHighlightBrush_ Esri style to style a ListBox control. Pro will provide default styling for the list box items if the content is text.  This includes mouse over behavior and selection highlight. If the list box items need to be styled, [Esri brushes](#brushes) and [colors](#colors) should be used.
 
 ##### List Box with Text items
 
 ![TextOnlyListBox](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TextOnlyListBox.png "ListBox with Text items")
 
 ```xml
-<ListBox ItemContainerStyle="{DynamicResource Esri_HighlightListBoxItem}"
-         BorderBrush="{DynamicResource Esri_Gray160}" BorderThickness="2">
+<ListBox ItemContainerStyle="{DynamicResource Esri_ListBoxItemHighlightBrush}"
+         BorderBrush="{DynamicResource Esri_TextControlBrush}" BorderThickness="2">
          ...
 </ListBox>
 ```
@@ -436,20 +534,22 @@ Message boxes cannot be styled.  Use [ArcGIS.Desktop.Framework.Dialogs.MessageBo
 
 Default Style: Yes
 
-If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). FontFamily property will be ignored.
+If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
+
 
 ```xml
-<RadioButton  Content="Add" Background="{DynamicResource Esri_Blue}" 
-              Foreground="{DynamicResource Esri_Green2}" 
-              BorderBrush="{DynamicResource Esri_Red1}"></RadioButton>
+<RadioButton  Content="Add" Background="{DynamicResource Esri_BackgroundPressedBrush}" 
+              Foreground="{DynamicResource Esri_TextInfoBrush}" 
+              BorderBrush="{DynamicResource Esri_TextStyleSubduedBrush}"></RadioButton>
 ```
 
 ### Textblocks
 
 Default Style:Yes  
+Default Font Family: Segoe UI  
 Style name: [See table below](#available-styles)
 
-If a style is not specified for a textblock element in an add-in, ArcGIS Pro will use the _RegularText_ style.  ArcGIS Pro has many TextBlock styles defined that can be used in an add-in. Refer to the table below for the available styles and the appropriate UI text element for which it should be used.
+If a style is not specified for a textblock element in an add-in, ArcGIS Pro will use the _Esri_TextBlockRegular_ style.  ArcGIS Pro has many TextBlock styles defined that can be used in an add-in. Refer to the table below for the available styles and the appropriate UI text element for which it should be used.
 
 If needed, style the individual properties of the TextBlock such as Background/Foreground by using [Esri brushes](#brushes). 
 
@@ -457,91 +557,367 @@ If needed, style the individual properties of the TextBlock such as Background/F
 
 <table>
 <tr>
-<th>Style</th>
-<th>Type</th>
-<th>Weight*</th>
-<th>Size*</th>
-<th>Brush*</th>
+<th>2.0 Style</th>
+<th>1.4 Style</th>
+<th>Description</th>
 </tr>
 <tr>
-<td width="38%"><i>DockPaneHeader</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_DockpaneHeader.png" alt="Dockpane Header"></td>
-<td width="12%"><small>Light</small></td>
-<td width="6%">18pt</td>
-<td width="16%">Esri_Gray145</td>
+<td><i>Esri_TextBlockRegular</i></td>
+<td><i>RegularText</i></td>
+<td>Default text</td>
 </tr>
 <tr>
-<td width="38%"><i>RegularText</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_Default-font.png" alt="Default Font"></td>
-<td width="12%">Normal</td>
-<td width="6%">12pt</td>
-<td width="16%">Esri_Gray155</td>
+<td><i>Esri_TextBlockH1</i></td>
+<td><i>NA</i></td>
+<td>H1 Content Header</td>
+</tr>
+<td><i>Esri_TextBlockH2</i></td>
+<td><i>NA</i></td>
+<td>H2 Sub Content Header</td>
 </tr>
 <tr>
-<td width="38%"><i>H3TextBlock</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_H3Content-header.png" alt="H3 Content Header"></td>
-<td width="12%"><small>SemiBold</small></td>
-<td width="6%">14pt</td>
-<td width="16%">Esri_Gray155</td>
+<td><i>Esri_TextBlockH3</i></td>
+<td><i>H3TextBlock</i></td>
+<td>H3 Content Header</td>
 </tr>
 <tr>
-<td width="38%"><i>H4TextBlock</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_H4Subcontent-header.png" alt="H4 Sub Content Header"></td>
-<td width="12%">SemiBold</td>
-<td width="6%">13pt</td>
-<td width="16%">Esri_Gray145</td>
-</tr>
-<tr padding="0">
-<td width="38%"><i>H5TextBlock</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_H5Expander-header.png" alt="H5 Expander Header"></td>
-<td width="12%">SemiBold</td>
-<td width="6%">11pt</td>
-<td width="16%">Esri_Gray160</td>
+<td><i>Esri_TextBlockH4</i></td>
+<td><i>H4TextBlock</i></td>
+<td>H4 Sub Content Header</td>
 </tr>
 <tr>
-<td width="38%"><i>H6TextBlock</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_H6Inputfields-tables.png" alt="H6 Input Fields and tables"></td>
-<td width="12%">Normal</td>
-<td width="6%">11pt</td>
-<td width="16%">Esri_Gray155</td>
+<td><i>Esri_TextBlockH5</i></td>
+<td><i>H5TextBlock</i></td>
+<td>H5 Expander Header</td>
 </tr>
 <tr>
-<td width="38%"><i>H7TextBlock</i></td>
-<td width="28%"><img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextStyle_H7Subtext.png" alt="H7 Sub Text"></td>
-<td width="12%">Light</td>
-<td width="6%">11pt</td>
-<td width="16%">Esri_Gray155</td>
+<td><i>Esri_TextBlockH6</i></td>
+<td><i>H6TextBlock</i></td>
+<td>H6 Input Fields and table></td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockH7</i></td>
+<td><i>H7TextBlock</i></td>
+<td>H7 Sub Text</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockDockPaneHeading</i></td>
+<td><i>NA</i></td>
+<td>Dockpane heading</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockDockPaneHeader</i></td>
+<td><i>DockPaneHeader</i></td>
+<td>Dockpane Header</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockDialogHeader</i></td>
+<td><i>NA</i></td>
+<td>Dialog Header</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockDialog</i></td>
+<td><i>NA</i></td>
+<td>Dialog text</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockBackStageTitle</i></td>
+<td><i>NA</i></td>
+<td>Backstage title</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockBackStageHeader</i></td>
+<td><i>NA</i></td>
+<td>Backstage header</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockBackStageSubHeader</i></td>
+<td><i>NA</i></td>
+<td>Backstage sub-header</td>
+</tr>
+<tr>
+<td><i>Esri_TextBlockBackStageGroupHeader</i></td>
+<td"><i>NA</i></td>
+<td>Backstage group header</td>
 </tr>
 </table>
 
 
+#### TextBlocks
+
 _*Brush, Weight and Size are for reference only. Font Styles have the correct color applied and should not be modified._
-<br>
-<br>
 
-![FontUsage](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/FontUsage.png "Font Usage")
+![RegularTextBlocks](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/TextBlocks.png "TextBlocks")
 
-```XML
+* Default text
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>12pt</td></tr>
+<tr><td>Font weight</td><td>Normal</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
 
-<TextBlock Style="{DynamicResource DockPaneHeader}" Text="Dockpane Header" />
-<TextBlock Style="{DynamicResource RegularText}" Text="Default font" />
-<TextBlock Style="{DynamicResource H3TextBlock}" Text="H3 content Header" />
-<TextBlock Style="{DynamicResource H4TextBlock}" Text="H4 Sub content Header" />
-<TextBlock Style="{DynamicResource H5TextBlock}" Text="H5 Expander header" />
-<TextBlock Style="{DynamicResource H6TextBlock}" Text="H6 Input fields and tables" />
-<TextBlock Style="{DynamicResource H7TextBlock}" Text="H7 sub text" />
-       
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockRegular}">Default text</TextBlock>
 ```
+
+* H1 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>20pt</td></tr>
+<tr><td>Font weight</td><td>Bold</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray155</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH1}">H1 TextBlock</TextBlock>
+```
+
+
+* H2 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>15pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH2}">H2 TextBlock</TextBlock>
+```
+
+* H3 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>14pt</td></tr>
+<tr><td>Font weight</td><td>SemiBold</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray155</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH3}">H3 TextBlock</TextBlock>
+```
+
+* H4 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>13pt</td></tr>
+<tr><td>Font weight</td><td>SemiBold</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray145</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH4}">H4 TextBlock</TextBlock>
+```
+
+* H5 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>12pt</td></tr>
+<tr><td>Font weight</td><td>SemiBold</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray160</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH5}">H5 TextBlock</TextBlock>
+```
+
+* H6 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>11pt</td></tr>
+<tr><td>Font weight</td><td>Normal</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray155</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH6}">H6 TextBlock</TextBlock>
+```
+
+* H7 Content Header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>11pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray155</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockH7}">H7 TextBlock</TextBlock>
+```
+
+#### Dockpane TextBlocks
+
+![DockpaneTextBlocks](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DockpaneTextBlocks.png "DockpaneTextBlocks")
+
+* Dockpane heading
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>15pt</td></tr>
+<tr><td>Font weight</td><td>Regular</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockDockPaneHeading}">Dockpane heading</TextBlock>
+```
+
+* Dockpane header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>15pt</td></tr>
+<tr><td>Font weight</td><td>Regular</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockDockPaneHeader}">Dockpane header</TextBlock>
+```
+
+#### Dialog TextBlocks
+
+![DialogTextBlocks](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/DialogTextBlocks.png "DialogTextBlocks")
+
+* Dialog header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>16pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray145</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockDialogHeader}">Dialog header</TextBlock>
+```
+
+* Dialog text
+
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>14pt</td></tr>
+<tr><td>Font weight</td><td>Normal</td></tr>
+<tr><td>Foreground brush</td><td>Esri_Gray155</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockDialog}">Dialog text</TextBlock>
+```
+
+#### Backstage TextBlocks
+
+![BackstageTextBlocks](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/TableFont/Backstage.png "BackstageTextBlocks")
+
+* Backstage title
+
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>42pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextCaptionActiveBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockBackStageTitle}">Backstage title</TextBlock>
+```
+
+
+* Backstage header
+
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>24pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockBackStageHeader}">Backstage header</TextBlock>
+```
+
+* Backstage sub-header
+
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>20pt</td></tr>
+<tr><td>Font weight</td><td>Light</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextCaptionActiveBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockBackStageSubHeader}">Backstage Sub-Header text</TextBlock>
+```
+
+* Backstage group header
+<table>
+<tr>
+<th>Attribute</th><th>Value</th>
+</tr>
+<tr><td>Font Family</td><td>Segoe UI</td></tr>
+<tr><td>Font size</td><td>17pt</td></tr>
+<tr><td>Font weight</td><td>Normal</td></tr>
+<tr><td>Foreground brush</td><td>Esri_TextStyleDefaultBrush</td></tr>
+</table>
+
+```xml
+<TextBlock Style="{DynamicResource Esri_TextBlockBackStageGroupHeader}">Backstage group header</TextBlock>
+```
+
 
 ### Textbox
 
-Default Style: Yes
+Default Style: Yes  
+Default Font Family: Segoe UI
 
-If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes). FontFamily property will be ignored. 
+If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
 
 ```xml
-<TextBox Background="{DynamicResource Esri_Blue}" 
-         Foreground="{DynamicResource Esri_Green2}"></TextBox>
+<TextBox Background="{DynamicResource Esri_BackgroundPressedBrush}" 
+         Foreground="{DynamicResource Esri_TextStyleDefaultBrush}"></TextBox>
 ```
 
 

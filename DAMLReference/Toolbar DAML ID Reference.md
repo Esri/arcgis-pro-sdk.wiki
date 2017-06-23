@@ -3,11 +3,11 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/5/2017
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          6/23/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
-<br>
+<br/>
 <ul>
 <li><a href="#editing">Editing</a></li>
 <li><a href="#geoprocessing">GeoProcessing</a></li>
@@ -16,55 +16,55 @@ Visual Studio: 2013, 2015
 <li><a href="#workflow">Workflow</a></li>
 </ul>
 
-<br><h4><a id="editing">Editing</a></h4>
+<br/><h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_editing_CurrentZToolbar</i></td > 
+<td><i>esri_editing_CurrentZToolbar</i><i></i></td>
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_modelbuilder_labelTextFontToolBar</i></td > 
+<td><i>esri_modelbuilder_labelTextFontToolBar</i><i></i></td>
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_layouts_textSymbolFontToolbar</i></td > 
+<td><i>esri_layouts_textSymbolFontToolbar</i><i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_mapping_kmlLabelTextSymbolFontToolbar</i></td > 
+<td><i>esri_mapping_kmlLabelTextSymbolFontToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_labelClassExpressionToolbar</i></td > 
+<td><i>esri_mapping_labelClassExpressionToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_labelClassNameToolbar</i></td > 
+<td><i>esri_mapping_labelClassNameToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_labelTextSymbolFontToolbar</i></td > 
+<td><i>esri_mapping_labelTextSymbolFontToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_layerEffectsToolbar</i></td > 
+<td><i>esri_mapping_layerEffectsToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_layerExtrusionToolbar</i></td > 
+<td><i>esri_mapping_layerExtrusionToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_rangeAliasLayerSourceToolbar</i></td > 
+<td><i>esri_mapping_rangeAliasLayerSourceToolbar</i><i></i></td>
 </tr>
 <tr>
-<td><i>esri_mapping_rangeNameToolbar</i></td > 
+<td><i>esri_mapping_rangeNameToolbar</i><i></i></td>
 </tr>
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_workflow_bufferPointsToolbar</i></td > 
+<td><i>esri_workflow_bufferToolbar</i><i></i></td>
 </tr>
 </table>
 

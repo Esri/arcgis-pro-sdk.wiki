@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Workflow Manager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -24,6 +24,7 @@ The following ProSnippets are available:
 * [ProSnippets for Layouts](#layouts-snippets)
 * [ProSnippets for MapAuthoring](#mapauthoring-snippets)
 * [ProSnippets for MapExploration](#mapexploration-snippets)
+* [ProSnippets for Raster](#raster-snippets)
 * [ProSnippets for Sharing](#sharing-snippets)
 * [ProSnippets for Tasks](#tasks-snippets)
 * [ProSnippets for Workflow Manager](#workflow-manager-snippets)
@@ -34,7 +35,7 @@ The following ProSnippets are available:
 * [Execute a command](ProSnippets-Framework#execute-a-command)<br>
 * [Set the current tool](ProSnippets-Framework#set-the-current-tool)<br>
 * [Activate a tab](ProSnippets-Framework#activate-a-tab)<br>
-* [Activate/Deactivate a state - to modify a condition](ProSnippets-Framework#activate-deactivate-a-state-to-modify-a-condition)<br>
+* [Activate/Deactivate a state - to modify a condition](ProSnippets-Framework#activatedeactivate-a-state---to-modify-a-condition)<br>
 * [Determine if the application is busy](ProSnippets-Framework#determine-if-the-application-is-busy)<br>
 * [Get the Application main window](ProSnippets-Framework#get-the-application-main-window)<br>
 * [Close ArcGIS Pro](ProSnippets-Framework#close-arcgis-pro)<br>
@@ -42,6 +43,8 @@ The following ProSnippets are available:
 * [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
 * [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo--redo)<br>
 * [Find a dockpane and obtain its ViewModel](ProSnippets-Framework#find-a-dockpane-and-obtain-its-viewmodel)<br>
+* [Open the Backstage tab](ProSnippets-Framework#open-the-backstage-tab)<br>
+* [Access the current theme](ProSnippets-Framework#access-the-current-theme)<br>
 * [Display a Pro MessageBox](ProSnippets-Framework#display-a-pro-messagebox)<br>
 * [Add a toast notification](ProSnippets-Framework#add-a-toast-notification)<br>
 * [Change a buttons caption or image](ProSnippets-Framework#change-a-buttons-caption-or-image)<br>
@@ -51,10 +54,10 @@ The following ProSnippets are available:
 * [Get an Image Resource from the Current Assembly](ProSnippets-Framework#get-an-image-resource-from-the-current-assembly)<br>
 * [Prevent ArcGIS Pro from Closing](ProSnippets-Framework#prevent-arcgis-pro-from-closing)<br>
 * [Position an embeddable control inside a MapView](ProSnippets-Framework#how-to-position-an-embeddable-control-inside-a-mapview)<br>
-* [Start ArcGIS Pro from the command line](ProSnippets-Framework#start-arcgis-pro-from-the-command-line)<br>
-* [Get Command Line Arguments](ProSnippets-Framework#get-command-line-arguments)<br>
-* [Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>
-* [Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
+* [ Start ArcGIS Pro from the command line](ProSnippets-Framework#start-arcgis-pro-from-the-command-line)<br>
+* [ Get Command Line Arguments](ProSnippets-Framework#get-command-line-arguments)<br>
+* [ Application Accelerators (Shortcut Keys)](ProSnippets-Framework#application-accelerators-shortcut-keys)<br>
+* [ Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
   
 ### Content Snippets
 * [New project](ProSnippets-Content#new-project)<br>
@@ -174,6 +177,11 @@ The following ProSnippets are available:
 * [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-well-known-ids)<br>
 * [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
+* [Import and Export Spatial Reference](ProSnippets-Geometry#import-and-export-spatial-reference)<br>
+* [Vector Polar Coordinates](ProSnippets-Geometry#vector-polar-coordinates)<br>
+* [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
+* [Getting vector azimuth](ProSnippets-Geometry#getting-vector-azimuth)<br>
+* [Vector Operations](ProSnippets-Geometry#vector-operations)<br>
 * [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
@@ -206,8 +214,10 @@ The following ProSnippets are available:
 * [Construct a Polyline (from a Cubic Bezier)](ProSnippets-Geometry#construct-a-polyline-from-a-cubic-bezier)<br>
 * [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
 * [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
-* [Construct a Circular Arc - using a center point and angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-angle)<br>
+* [Construct a Circular Arc - using a center point, angle and radius](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-angle-and-radius)<br>
+* [Construct a Circular Arc - using a center point and rotation angle](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-rotation-angle)<br>
 * [Construct a Circular Arc - using a center point and orientation](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-and-orientation)<br>
+* [Construct a Circular Arc - using two segments and radius](ProSnippets-Geometry#construct-a-circular-arc---using-two-segments-and-radius)<br>
 * [Construct a Circle](ProSnippets-Geometry#construct-a-circle)<br>
 * [Construct an Ellipse](ProSnippets-Geometry#construct-an-ellipse)<br>
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
@@ -220,6 +230,7 @@ The following ProSnippets are available:
 * [Import and Export Geometries to Well Known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
+* [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
 * [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
 * [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
 * [Buffer a MapPoint](ProSnippets-Geometry#buffer-a-mappoint)<br>
@@ -273,7 +284,7 @@ The following ProSnippets are available:
 * [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
 * [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
 * [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
-* [Xxxx](ProSnippets-Geometry#xxxx)<br>
+* [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
 * [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
@@ -286,6 +297,7 @@ The following ProSnippets are available:
 * [Create Projection Transformation](ProSnippets-Geometry#create-projection-transformation)<br>
 * [Create HV Datum Transformation](ProSnippets-Geometry#create-hv-datum-transformation)<br>
 * [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
+* [Determine Transformations](ProSnippets-Geometry#determine-transformations)<br>
 * [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint---geocoordinatestring-conversion)<br>
 * [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit---convert-between-degrees-and-radians)<br>
 * [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit---create-an-angularunit-with-a-factory-code)<br>
@@ -294,12 +306,11 @@ The following ProSnippets are available:
 * [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit---convert-between-centimeters-and-millimeters)<br>
 * [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit---create-a-linearunit-with-a-factory-code)<br>
 * [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit---create-a-custom-linearunit)<br>
-* [LinearUnit - Convert to AreaUnit](ProSnippets-Geometry#linearunit---convert-to-areaunit)<br>
 * [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit---convert-between-square-feet-and-square-meters)<br>
 * [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit---convert-between-hectares-and-acres)<br>
 * [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit---convert-between-hectares-and-square-miles)<br>
-* [AreaUnit - Convert to LinearUnit](ProSnippets-Geometry#areaunit---convert-to-linearunit)<br>
-    
+* [AreaUnit - How many Square meters in various units](ProSnippets-Geometry#areaunit---how-many-square-meters-in-various-units)<br>
+  
 ### Geoprocessing Snippets
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
@@ -308,6 +319,7 @@ The following ProSnippets are available:
   
 ### Layouts Snippets
 * [Retrieve layout project items](ProSnippets-Layouts#retrieve-layout-project-items)<br>
+* [Add a layout to the project](ProSnippets-Layouts#add-a-layout-to-the-project)<br>
 * [Change layout properties](ProSnippets-Layouts#change-layout-properties)<br>
 * [Find an element](ProSnippets-Layouts#find-an-element)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>
@@ -366,7 +378,7 @@ The following ProSnippets are available:
 * [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
 * [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
 * [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
-* [Find a layers using partial name search](ProSnippets-MapAuthoring#find-a-layers-using-partial-name-search)<br>
+* [Find layers using partial name search](ProSnippets-MapAuthoring#find-layers-using-partial-name-search)<br>
 * [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
@@ -378,12 +390,26 @@ The following ProSnippets are available:
 * [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
 * [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
 * [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
+* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
 * [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
+* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
+* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
+* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
 * [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
 * [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
 * [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
 * [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
+* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
 * [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
@@ -403,7 +429,7 @@ The following ProSnippets are available:
 * [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
   
 ### MapExploration Snippets
-* [Get the active map's name](ProSnippets-MapExploration#get-the-active-map-s-name)<br>
+* [Get the active map's name](ProSnippets-MapExploration#get-the-active-maps-name)<br>
 * [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
 * [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
@@ -431,12 +457,21 @@ The following ProSnippets are available:
 * [ArcGISPortalManager: Get a list of all your Portals](ProSnippets-Sharing#arcgisportalmanager-get-a-list-of-all-your-portals)<br>
 * [ArcGISPortalManager: Add a portal to the list of portals](ProSnippets-Sharing#arcgisportalmanager-add-a-portal-to-the-list-of-portals)<br>
 * [ArcGISPortalManager: Get a portal and Sign In, Set it Active](ProSnippets-Sharing#arcgisportalmanager-get-a-portal-and-sign-in-set-it-active)<br>
-* [ArcGISPortalManager:Listen for the Portal Events](ProSnippets-Sharing#arcgisportalmanager-listen-for-the-portal-events)<br>
+* [ArcGISPortalManager:Listen for the Portal Events](ProSnippets-Sharing#arcgisportalmanagerlisten-for-the-portal-events)<br>
 * [EsriHttpClient: Get the Current signed on User](ProSnippets-Sharing#esrihttpclient-get-the-current-signed-on-user)<br>
 * [Get the Groups for the Current Signed on User](ProSnippets-Sharing#get-the-groups-for-the-current-signed-on-user)<br>
 * [EsriHttpClient: Query for esri content on the active Portal](ProSnippets-Sharing#esrihttpclient-query-for-esri-content-on-the-active-portal)<br>
 * [EsriHttpClient: Get a Web Map for the Current User and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-web-map-for-the-current-user-and-add-it-to-pro)<br>
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
+  
+### Raster Snippets
+* [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
+* [Open raster dataset in a geodatabase.](ProSnippets-Raster#open-raster-dataset-in-a-geodatabase)<br>
+* [Get the raster dataset definition from a raster dataset.](ProSnippets-Raster#get-the-raster-dataset-definition-from-a-raster-dataset)<br>
+* [Create a raster cursor to iterate through the raster data.](ProSnippets-Raster#create-a-raster-cursor-to-iterate-through-the-raster-data)<br>
+* [Read and Write pixels from and to a raster dataset using pixel blocks.](ProSnippets-Raster#read-and-write-pixels-from-and-to-a-raster-dataset-using-pixel-blocks)<br>
+* [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>
+* [Calculate Raster statistics](ProSnippets-Raster#calculate-raster-statistics)<br>
   
 ### Tasks Snippets
 * [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
@@ -444,8 +479,9 @@ The following ProSnippets are available:
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
 * [Close a Task Item](ProSnippets-Tasks#close-a-task-item)<br>
 * [Export a Task Item](ProSnippets-Tasks#export-a-task-item)<br>
-* [Get Task Item information](ProSnippets-Tasks#get-task-item-information)<br>
+* [Get Task Item Information (.esriTasks file)](ProSnippets-Tasks#get-task-item-information-esritasks-file)<br>
 * [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
+* [Subscribe to Task Events](ProSnippets-Tasks#subscribe-to-task-events)<br>
   
 ### Workflow Manager Snippets
 * [Get managers objects](ProSnippets-Workflow-Manager#how-to-get-managers-objects)<br>

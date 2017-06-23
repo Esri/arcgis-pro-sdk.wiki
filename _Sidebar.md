@@ -13,6 +13,12 @@
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**2.0 Migration**
+
+* [ProSnippets: 2.0 Migration](ProSnippets-Migrating-to-2.0)  
+* [ProSnippets: 2.0 Migration Samples](ProSnippets-2.0-Migration-Samples)  
+* [ProConcepts: 2.0 Migration](ProConcepts-2.0-Migration-Guide)  
+
 --------------------------
 
 ### Framework
@@ -21,25 +27,26 @@
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Commandlines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe)
-* [ProGuide: License your add-in](ProGuide-License-Your-Add-in)
-* [ProGuide: Digitally signed add-ins and configurations](ProGuide-Digitally-signed-add-ins-and-configurations)
+* [ProGuide: Licensing](ProGuide-License-Your-Add-in)
+* [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
+* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
-* [ProConcept: Localization](ProConcept-Localization)
+* [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
-* [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
+
  
 &nbsp;&nbsp;&nbsp;&nbsp;**Configurations**
 
-* [ProConcepts: Configurations Manager](ProConcepts-Configurations-Manager)
-* [ProGuide: Configurations Manager](ProGuide-Configurations-Manager)
+* [ProConcepts: Configurations](ProConcepts-Configurations)
+* [ProGuide: Configurations](ProGuide-Configurations)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
-* [ProGuide: The Ribbon, Tabs and Groups](ProGuide-Ribbon,-Tabs-and-Groups)
+* [ProGuide: The Ribbon, Tabs and Groups](ProGuide-Ribbon-Tabs-and-Groups)
 * [ProGuide: Buttons](ProGuide-Buttons)
 * [ProGuide: Label Controls](ProGuide-Label-Controls)
 * [ProGuide: Checkboxes](ProGuide-Checkboxes)
@@ -52,7 +59,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
-* [ProGuide: Applying custom styles](proguide-applying-custom-styles)
+* [ProGuide: Custom styles](proguide-applying-custom-styles)
 * [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
 * [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
@@ -61,6 +68,7 @@
 ### Content
 
 * [ProSnippets: Content](ProSnippets-content)
+* [ProConcepts: Project Items](ProConcepts-Content-and-Items)
 
 --------------------------
 
@@ -82,6 +90,7 @@
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
+* [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 
 --------------------------
 
@@ -120,6 +129,8 @@
 ### Map Authoring
 
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
+* [ProSnippets: Symbology](ProSnippets-Symbology)
+* [ProSnippets: Renderers](ProSnippets-Renderer)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 
 --------------------------
@@ -127,18 +138,27 @@
 ### Map Exploration
 
 * [ProSnippets: Map Exploration](ProSnippets-MapExploration)
-* [ProConcept: Map Exploration](ProConcepts-Map-Exploration)
+* [ProSnippets: Custom Pane with Contents](ProSnippets-CustomPaneWithContents)
+* [ProConcepts: Map Exploration](ProConcepts-Map-Exploration)
+* [ProGuide: Map Pane Impersonation](ProGuide-Map-Pane-Impersonation)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Map Tools**
 
 * [ProGuide: Feature Selection](ProGuide-Feature-Selection)
 * [ProGuide: Identify](ProGuide-Identify)
 * [ProGuide: MapView Interaction](ProGuide-MapView-Interaction)
-* [ProGuide: Using Embeddable Controls](ProGuide-Using-Embeddable-Controls)
+* [ProGuide: Embeddable Controls](ProGuide-Using-Embeddable-Controls)
 * [ProGuide: Custom Pop-ups](ProGuide-Custom-Pop-ups)
 * [ProGuide: Dynamic Pop-up Menu](ProGuide-Dynamic-Pop-up-Menu)
- 
+
 -------------------------
+
+### Raster
+
+* [ProSnippets: Raster](ProSnippets-Raster)
+* [ProConcepts: Raster](ProConcepts-Raster)
+
+--------------------------
 
 ### Sharing
 
@@ -156,7 +176,7 @@
 ### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-Workflow-Manager)
-* [ProConcept: Workflow Manager](ProConcepts-Workflow-Manager)
+* [ProConcepts: Workflow Manager](ProConcepts-Workflow-Manager)
 
 --------------------------
 

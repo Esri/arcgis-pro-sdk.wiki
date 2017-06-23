@@ -10,9 +10,9 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/04/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -29,7 +29,7 @@ Visual Studio: 2013, 2015
  * [Working with mosaic layers](#working-with-mosaic-layers)
  * [Working with image service layers](#working-with-image-service-layers)
  * [Colorizers](#colorizers)
- * [Querying features or rows using IDisplayTable](#query-features-or-rows-using-idisplaytable)
+ * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
     * [Upgrading styles](#upgrading-styles)
@@ -44,11 +44,11 @@ You can use the `Map` object to access the map and the data it contains. The `Ma
 
 The `Map` object has properties that operate on all layers within the map, such as spatial reference, map scale, and so on, along with methods that manipulate the map's layers. Layers can, if required, handle drawing operations for their associated data, but it is more common for layers to have an associated renderer object. The properties of the renderer object control how the data is displayed in the map. Renderers use symbols for the actual drawing—the renderer matches a particular symbol with the properties of the entity that is to be drawn.
 
-Because of the asynchronize nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. To create a map object, you need to use static methods from the `MapFactory` class. Methods such as `MapFactory.CreateMap()` add the newly created map into the current project. You do not need to write additional code for adding a map to a project.
+Because of the asynchronize nature of the application, a `Map` object cannot be created using its constructor; in fact, the Map class does not have a public constructor. To create a map object, you need to use methods from `MapFactory.Instance`. Methods such as `MapFactory.Instance.CreateMap()` add the newly created map into the current project. You do not need to write additional code for adding a map to a project.
 
 ```c#
 // create a new map with an ArcGIS Online basemap
-Map map = MapFactory.CreateMap("World Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Streets);
+Map map = MapFactory.Instance.CreateMap("World Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Streets);
 ```
 
 ```c#
@@ -79,9 +79,11 @@ A `basemap` is a non-editable layer that provides background, or reference infor
 
 ```c#
 // create custom basemap in your current project
-Map basemap = MapFactory.CreateMap("My basemap", MapType.Basemap);
-// create and add layer to the basemap using LayerFactory class
-Layer lyr = LayerFactory.CreateLayer(@"c:\temp\roads.shp", basemap);
+Map basemap = MapFactory.Instance.CreateMap("My basemap", MapType.Basemap);
+// create and add layer to the basemap using LayerFactory.Instance
+string url = @"c:\temp\roads.shp"; 
+Uri uri = new Uri(url);
+Layer lyr = LayerFactory.Instance.CreateLayer(uri, basemap);
 ```
 
 ## Working with MapMembers
@@ -89,7 +91,6 @@ Layer lyr = LayerFactory.CreateLayer(@"c:\temp\roads.shp", basemap);
 
 ```
 //Generic MapMember class hierarchy
-//ToDo: <insert image here> src: //hoque2008/Public/Mach5_Scrum/ArcGIS Pro SDK/MapMemberOMD.png
 
                                                             MapMember
                                           |--------------------|-----------------|
@@ -105,7 +106,7 @@ Layer lyr = LayerFactory.CreateLayer(@"c:\temp\roads.shp", basemap);
 AnnotationLayer    FeatureLayer  RasterLayer  ImageServiceLayer    GroupLayer  MosaicLayer  (etc.)
 ```
 
-To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods are overloaded, allowing you to search by name or unique layer or table URI. The `FindLayer` method is a member of the `ILayerContainer` interface, which is implemented by `GroupLayer` and `CompositeLayer`, so you can find a layer from a map or a composite layer.
+To find an existing MapMember such as a layer or a stand-alone table, use the `FindLayer` or `FindStandaloneTable` method respectively from a map. These methods allow you to search by unique layer or table URI. The `FindLayer` method is a member of the `ILayerContainer` interface, which is implemented by `GroupLayer` and `CompositeLayer`, so you can find a layer from a map or a composite layer.  Use the 'FindLayers' or 'FindStandaloneTables' methods to find layers or standalone tables by name.
 
 These functions do not support partial searches, but you can achieve that by using the .NET lambda expression.
 ```c#
@@ -129,7 +130,7 @@ Each type of layer object represents different types of data. Examples of layer 
 * RasterLayer
 * GroupLayer
 
-All layers inherit from an abstract class called `Layer`, which inherits from `MapMember`. Layers do not have a public constructor; you cannot create them with a `new` keyword. Instead, you need to use one of the static methods from the `LayerFactory` class to create one. The `LayerFactory` class provides methods, such as `CreateLayer()`, to create any layer and returns an object of `Layer` type or a method such as `CreateFeatureLayer()` or `CreateGroupLayer()` to create specific layers such as `FeatureLayer` or `GroupLayer` respectively.
+All layers inherit from an abstract class called `Layer`, which inherits from `MapMember`. Layers do not have a public constructor; you cannot create them with a `new` keyword. Instead, you need to use one of the methods from `LayerFactory.Instance` to create one. The `LayerFactory.Instance` provides methods, such as `CreateLayer()`, to create any layer and returns an object of `Layer` type or a method such as `CreateFeatureLayer()` or `CreateGroupLayer()` to create specific layers such as `FeatureLayer` or `GroupLayer` respectively.
 
 Layer create methods allow you to use the following:
 * Local or shared paths to shapefiles, FeatureClasses, and so on
@@ -141,15 +142,15 @@ A layer must be part of a `LayerContainer`. Therefore you need to pass in a Laye
 ```c#
 //create a layer from a shapefile
 string uriShp = @"\\Machine\SharedFolder\Census.shp";
-Layer lyr = LayerFactory.CreateLayer(new Uri(uriShp), map);
+Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(uriShp), map);
 
 //create a layer from a feature class off an sde
 string uriSde = @"c:\MyDataConnections\MySDE.sde\Census";
-Layer lyr = LayerFactory.CreateLayer(new Uri(uriSde), map);
+Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(uriSde), map);
 
 //create a layer using a URL
 string url = @"http://sampleserver6.arcgisonline.com/arcgis/rest/services/NapervilleShelters/FeatureServer/0";
-Layer lyr = LayerFactory.CreateLayer(new Uri(url), map);
+Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(url), map);
 ```
 
 ## Working with feature layers
@@ -157,16 +158,16 @@ A FeatureLayer is a layer that is based on vector geographic data, which is typi
 
 ```c#
 //create a feature layer to ONLY cities in California
-FeatureLayer flyr = LayerFactory.CreateFeatureLayer(new Uri(uri), map);
+FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(new Uri(strUri), map);
 flyr.SetDefinitionQuery("state_name = 'California'");
 ```
 
-`LayerFactory.CreateFeatureLayer()` allows you to pass in `RendererDefinition` to create a feature layer with the desired symbology instead of with the default symbology.
+`LayerFactory.Instance.CreateFeatureLayer()` allows you to pass in `RendererDefinition` to create a feature layer with the desired symbology instead of with the default symbology.
 
 ```c#
 //create a feature layer with a graduated color renderer on a numeric field
 RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
-LayerFactory.CreateFeatureLayer(uri, myMap, layerName: "Population Density", rendererDefinition: rd);
+FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(uri, myMap, layerName: "Population Density", rendererDefinition: rd);
 ```
 
 ### Renderers
@@ -199,9 +200,22 @@ The labeling properties of a layer are stored in the `LabelClasses` collection a
 ```C#
 // Create a RasterLayer from an image on disk.
 string url = @"C:\Images\Italy.tif";
-RasterLayer rasterLayer = (RasterLayer)LayerFactory.CreateLayer(new Uri(url), map);
+RasterLayer rasterLayer = (RasterLayer)LayerFactory.Instance.CreateLayer(new Uri(url), map);
 ```
 
+`LayerFactory.Instance.CreateRasterLayer()` allows you to pass in `RasterColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
+
+```C#
+// Create a new stretch colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create a raster layer using the colorizer definition created above.
+  // Note: You can create a raster layer from a url, project item, or data connection.
+  RasterLayer rasterLayerfromURL =
+    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as RasterLayer;
+});
+```
 
 ## Working with mosaic layers
 `MosaicLayer` is a group layer that represents a mosaic dataset. A mosaic dataset is a collection of images that have been seamlessly mosaicked together so that they look like one image. The mosaic layer group layer can contain up to four different sublayers:
@@ -223,7 +237,19 @@ FeatureMosaicSubLayer mosaicBoundarySubLayer = mosaiclayer.GetBoundaryLayer();
 // Get the Seamline sublayer of the mosaic layer.
 FeatureMosaicSubLayer mosaicSeamlineSubLayer = mosaiclayer.GetSeamlineLayer();
 ```
+`LayerFactory.Instance.CreateMosaicLayer()` allows you to pass in `RasterColorizerDefinition` to create a mosaic layer with the desired colorizer instead of with the default colorizer.
 
+```C#
+// Create a new colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create a mosaic layer using the colorizer definition created above.
+  // Note: You can create a mosaic layer from a url, project item, or data connection.
+  MosaicLayer newMosaicLayer =
+    LayerFactory.Instance.CreateMosaicLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as MosaicLayer;
+});
+```
 
 ## Working with image service layers
 `ImageServiceLayer` represents pixel data coming from an image service or a mosaic dataset. Image service layers allow users to change the order in which images are mosaicked together (called the mosaic method) and how the overlapping portions of the images are displayed (called the mosaic operator). The image service layer also allows users to control the compression of the image being transmitted.
@@ -237,9 +263,23 @@ mosaicRule.MosaicMethod = RasterMosaicMethod.Center;
 isLayer.SetMosaicRule(mosaicRule);
 ```
 
+`LayerFactory.Instance.CreateRasterLayer()` allows you to pass in `RasterColorizerDefinition` to create a raster or image service layer with the desired colorizer instead of with the default colorizer.
+
+```C#
+// Create a new colorizer definition using default constructor.
+StretchColorizerDefinition stretchColorizerDef = new StretchColorizerDefinition();
+await QueuedTask.Run(() =>
+{
+  // Create an image service layer using the colorizer definition created above.
+  ImageServiceLayer imageServiceLayer =
+    LayerFactory.Instance.CreateRasterLayer(new Uri(url), aMap, 0, layerName, stretchColorizerDef) as ImageServiceLayer;
+});
+```
 
 ## Colorizers
 Raster, mosaic, and image service layers are drawn based on properties stored in colorizers. Use the `GetColorizer` method on the raster and image service layers to get a `CIMRasterColorizer` object and make modifications accordingly. Use the `SetColorizer` method to apply the changes.
+
+To create colorizers in ArcGIS Pro, it is recommended that you create a `RasterColorizerDefinition` first and then delegate the task of creating the colorizer to a raster, mosaic or image service layer by calling the `CreateColorizer` method.
 
 ```C#
 // Get the colorizer from the raster layer.
@@ -251,7 +291,6 @@ rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 // Update the raster layer with the changed colorizer.
 rasterLayer.SetColorizer(rasterColorizer);
 ```
-
 
 ## Querying features or rows using IDisplayTable
 `FeatureLayers` and `StandaloneTables` are often entry points to accessing and selecting features and data. Both of these classes implement the `IDisplayTable` interface to support accessing, querying, and selecting features or rows. `IDisplayTable` also allows you to get the field list, set or get definition query, and so on. Note that (1) all `IDisplayTable` members are available directly from the `FeatureLayer` and `StandaloneTable` classes, you do not need to cast them to the `IDiplayTable` interface, and (2) these methods work properly when dealing with joined data.
@@ -281,7 +320,7 @@ There are numerous reasons why data sources need to be repaired or redirected to
 
 `FindAndReplaceWorkspacePath`, available on Map, Layer, and StandaloneTable classes, allows you to substitute an entire or partial string for a layer or table's workspace path. It can't be used if the workspace type or dataset name has changed. It is ideal for scenarios where drive letters change, switch to UNC paths, update SDE connection file information, and so on.
 
-`ReplaceWorkspaces` allows you to change the entire workspace path or workspace type.
+`ReplaceDatasource` allows you to change the entire workspace path for all layers and tables that share the workspace path.
 
 The `Map` class also provides the `ChangeVersion` method to switch and view data from a different SDE version.
 
@@ -303,28 +342,28 @@ ArcGIS Pro includes system styles that are installed and available to add to a p
 ```C#
  //Full path for the new style file (.stylx) to be created
  string styleToCreate = @"C:\Temp\NewStyle.stylx";
- await Project.Current.CreateStyleAsync(styleToCreate);
+ Project.Current.CreateStyle(styleToCreate);
 ```
 
 When a new project is created, four system styles (ArcGIS 2D, ArcGIS 3D, ArcGIS Colors, and ColorBrewer Schemes RGB) are added to the project to ensure galleries of versatile symbols, colors, color schemes, and layout elements. You can also add other system styles or custom styles to a project. Galleries include items from all styles added to a project. Styles can be added to a project as follows:
 
 ```C#
 //For ArcGIS Pro system styles, just pass in the name of the style to add to the project
-await Project.Current.AddStyleAsync("3D Vehicles");
+Project.Current.AddStyle("3D Vehicles");
 
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.AddStyleAsync(customStyleToAdd);
+Project.Current.AddStyle(customStyleToAdd);
 ```
 Removing a style from a project does not delete or otherwise change the style or its contents. Styles can be removed from a project as follows: 
 
 ```C#
 //For core ArcGIS Pro styles, just pass in the name of the style to remove from the project
-await Project.Current.RemoveStyleAsync("3D Vehicles");
+roject.Current.RemoveStyle("3D Vehicles");
 
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToRemove = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.RemoveStyleAsync(customStyleToRemove);
+Project.Current.RemoveStyle(customStyleToRemove);
 ```
 ### Upgrading styles
 The underlying structure of symbols and styles may change with successive releases of ArcGIS Pro. That means that styles created in earlier versions may not be current. Styles that are not current can still be used in a project but will be read-only. You can check whether a style is current as follows:
@@ -332,7 +371,7 @@ The underlying structure of symbols and styles may change with successive releas
 ```C#
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.AddStyleAsync(customStyleToAdd);
+Project.Current.AddStyle(customStyleToAdd);
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
 
 //returns true if style matches the current Pro version
@@ -343,13 +382,13 @@ If a style is not current, it can be upgraded. Upgrading will allow you to add, 
 ```C#
 //For custom styles, pass in the full path to the style file on disk
 string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await Project.Current.AddStyleAsync(customStyleToAdd);
+Project.Current.AddStyle(customStyleToAdd);
 StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == customStyleToAdd);
 
 //Upgrade style
 if (style.CanBeUpgraded())
 {
- await StyleHelper.UpgradeStyleAsync(style);
+ StyleHelper.UpgradeStyle(style);
 }
 ```
 ### Style Item
@@ -380,17 +419,17 @@ You can search for a specific type of style items in a style. For example, this 
 
 ```C#
 //Get all point symbols in a style - pass in an empty string for the searchString parameter
-IList<SymbolStyleItem> allPointSymbols = await style.SearchSymbolsAsync(StyleItemType.PointSymbol, "");
+IList<SymbolStyleItem> allPointSymbols = style.SearchSymbols(StyleItemType.PointSymbol, "");
 
 //Get point symbols in a style that satisfy the search criteria
-IList<SymbolStyleItem> pointSymbols = await style.SearchSymbolsAsync(StyleItemType.PointSymbol, "red");
+IList<SymbolStyleItem> pointSymbols = style.SearchSymbols(StyleItemType.PointSymbol, "red");
 ```
 
 Similarly, you can also search for other types of style items. For example, here is how to search for colors in a style:
 
 ```C#
 //Get colors in a style that satisfy the search criteria
-IList<ColorStyleItem> colors = await style.SearchColorsAsync("blue");
+IList<ColorStyleItem> colors = style.SearchColors("blue");
 ```
 
 Each style item in a style has a unique key, and this key can be used to retrieve the specific style item from a style as follows:
@@ -427,7 +466,7 @@ Symbol in a `SymbolStyleItem` can be retrieved as follows:
 //Get symbol from SymbolStyleItem
 CIMSymbol symbol = await QueuedTask.Run<CIMSymbol>(() =>
 {
-      return symbolItem.Symbol;
+      return symbolStyleItem.Symbol;
 });
 
 ```
@@ -448,23 +487,23 @@ The `StyleItem` class is designed to support data binding, which helps in creati
 
 
 ## Creating and editing symbols
-The `SymbolFactory` class provides many static methods and properties to create new symbols. For example, new symbols can be created as follows:
+`SymbolFactory.Instance` provides many static methods and properties to create new symbols. For example, new symbols can be created as follows:
 
 ```C#
 //Construct a point symbol of a specific color, size and shape
 CIMPointSymbol pointSymbol = await QueuedTask.Run<CIMPointSymbol>(() =>
 {
-      return SymbolFactory.ConstructPointSymbol(ColorFactory.Red, 10.0, SimpleMarkerStyle.Star);
+      return SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
 });
 
 //Construct a polygon symbol of specific color and fill style
-CIMPolygonSymbol polygonSymbol = SymbolFactory.ConstructPolygonSymbol(ColorFactory.Red, SimpleFillStyle.Solid);
+CIMPolygonSymbol polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
 
 //Construct a line symbol of specific color, size and line style
-CIMLineSymbol lineSymbol = SymbolFactory.ConstructLineSymbol(ColorFactory.Blue, 4.0, SimpleLineStyle.Solid);
+CIMLineSymbol lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
 ```
 
-`SymbolFactory` class also provides methods for editing some properties of symbols. For example:
+Methods are also provided for editing some properties of symbols. For example:
 
 ```C#
 

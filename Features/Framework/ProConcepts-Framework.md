@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/16/2016  
-ArcGIS Pro:    1.4  
-Visual Studio: 2013, 2015
+Date:          5/22/2017  
+ArcGIS Pro:    2.0  
+Visual Studio: 2015, 2017
  ```
 
 ********
@@ -19,31 +19,45 @@ Visual Studio: 2013, 2015
 * [Add-in extensibility points](#add-in-extensibility-points)
 * [Configurations](#configurations)
 * [Introduction to DAML (Desktop Application Markup Language)](#introduction-to-daml-desktop-application-markup-language)
-* [Plug-ins](#plug-ins)
-	* [Modules](#modules)
-	* [Controls](#controls)
-	    * [Extended Captions](#extended-captions)
-	* [Buttons](#buttons)
-	    * [Delegate Commands](#delegate-commands)
-	* [Check boxes](#check-boxes)
-	* [Custom controls](#custom-controls)
-	* [Tools](#tools)
-	* [Edit boxes](#edit-boxes)
-	* [Combo boxes](#combo-boxes)
-	* [Spinners](#spinners)
-	* [Dynamic menus](#dynamic-menus)
-* [Container controls](#container-controls)
-* [Menus](#menus)
-* [Split buttons](#split-buttons)
-* [Palettes (button and tool)](#palettes-button-and-tool)
-* [Label Control](#labelcontrol)
-* [Galleries](#galleries)
-* [Tabs and groups](#tabs-and-groups)
-* [Tool bars](#toolbars)
-* [Panes](#panes)
-* [Dock panes](#dock-panes)
-* [Property sheets and pages](#property-sheets-and-pages)
-* [Backstage](#backstage)
+  * [Plug-ins](#plug-ins)
+  * [Modules](#modules)
+    * [Declaring Modules in DAML](#declaring-modules-in-daml)
+    * [Delegate Commands](#delegate-commands)
+    * [Configurable Extensions](#configurable-extensions)
+    * [JIT Loading](#jit-loading)
+  * [Conditions and State](#conditions-and-state)
+    * [Declaring State and Condition](#declaring-state-and-condition)
+    * [State Activation](#state-activation)
+    * [Implicit and Explicit State](#implicit-and-explicit-state)
+    * [Locality of State](#locality-of-state)
+  * [Component Categories](#component-categories)
+* [DAML Elements](#daml-elements)
+  * [Backstage](#backstage)
+  * [Container controls](#container-controls)
+    * [Gallery](#gallery)
+    * [Menu](#menu)
+      * [Context menu](#context-menu)
+      * [Retrieving Context](#retrieving-context)
+    * [Palette (button and tool)](#palette-button-and-tool)
+    * [Split button](#split-button)
+  * [Controls](#controls)
+    * [Overview](#overview)
+      * [Extended Captions](#extended-captions)
+    * [Button](#button)
+    * [Check box](#check-box)
+    * [Combo box](#combo-box)
+    * [Custom control](#custom-control)
+    * [Dynamic menu](#dynamic-menu)
+    * [Edit box](#edit-box)
+    * [Label Control](#labelcontrol)
+    * [Spinner](#spinner)
+    * [Tool](#tool)
+  * [Dock pane](#dock-pane)
+  * [Pane](#pane)
+  * [Property sheet and page](#property-sheet-and-page)
+  * [Tab and group](#tab-and-group)
+  * [Tool bar](#toolbar)
+  * [Wizard](#wizard)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
   * [Circular animation](#circular-animation)
@@ -51,41 +65,38 @@ Visual Studio: 2013, 2015
   * [Search textbox](#search-textbox)
   * [Waiting cursor](#waiting-cursor)
 * [Run time API](#runtime-api)
-* [Condition and state](#condition-and-state)
-	* [Declaring state and condition](#declaring-state-and-condition)
-	* [State activation](#state-activation)
-	* [Implicit and explicit state](#implicit-and-explicit-state)
-	* [Locality of state](#locality-of-state)
-* [Events](#events)
-	* [Publishing](#publishing)
-	* [Subscribing](#subscribing)
-	* [Subscribing using strong references](#subscribing-using-strong-references)
-* [Component categories](#component-categories)
-* [Undo/Redo framework](#undoredo-framework)
-* [Drag and drop support](#drag-and-drop-support)
-	* [Drop support](#drop-support)
-	* [Drag support](#drag-support)
-* [Configurable Extensions](#configurable-extensions)
-* [Working with multithreading in ArcGIS Pro](#working-with-multithreading-in-arcgis-pro)
-	* [Challenges for the multithreading programmer](#challenges-for-the-multithreading-programmer)
-	* [The ArcGIS Pro internal threading model](#the-arcgis-pro-internal-threading-model)
-	* [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
-	* [Using Run](#using-run)
-	* [Using QueuedTask](#using-queuedtask)
-	* [Locking Guidelines](#locking-guidelines)
-	* [Progress and cancelation](#progress-and-cancelation)
-	* [Example method implementation using cancelation](#example-method-implementation-using-cancelation)
-	* [Using the integrated progress dialog within asynchronous methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
-	* [Common complications](#common-complications)
-	* [Further reading](#further-reading)
+  * [Events](#events)
+    * [Publishing](#publishing)
+    * [Subscribing](#subscribing)
+    * [Subscribing using Strong References](#subscribing-using-strong-references)
+  * [Undo/Redo framework](#undoredo-framework)
+  * [Drag and drop support](#drag-and-drop-support)
+    * [Drop support](#drop-support)
+      * [Dropping in a pane](#dropping-in-a-pane)
+      * [Dropping in a dock pane](#dropping-in-a-dock-pane)
+      * [Dropping in a WPF window](#dropping-in-a-wpf-window)
+      * [Custom drop handlers](#custom-drop-handlers)
+    * [Drag support](#drag-support)
+  * [Working with Multithreading in ArcGIS Pro](#working-with-multithreading-in-arcgis-pro)
+    * [Challenges for the Multithreading Programmer](#challenges-for-the-multithreading-programmer)
+    * [The ArcGIS Pro Internal Threading Model](#the-arcgis-pro-internal-threading-model)
+    * [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
+    * [Using Run](#using-run)
+    * [Using QueuedTask](#using-queuedtask)
+    * [Locking Guidelines](#locking-guidelines)
+    * [Progress and cancelation](#progress-and-cancelation)
+    * [Example Method Implementation Using Cancelation](#example-method-implementation-using-cancelation)
+    * [Using the Integrated Progress Dialog within Asynchronous Methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
+    * [Common Complications](#common-complications)
+    * [Further Reading](#further-reading)
 
 *********
 ## Add-in extensibility points  
 
-The ArcGIS Pro add-in framework supports a host of extensibility points. The following list shows the most common customizations:  
+The ArcGIS Pro add-in framework supports a host of extensibility points for add-ins. The following list shows the most common customizations:  
 
 * Ribbon
-	* Tabs/Contextual Tabs
+        * Tabs/Contextual Tabs
 	* Groups
 	* Controls
 		* Buttons
@@ -118,11 +129,11 @@ An ArcGIS Pro configuration is an advanced customization of the application. Con
 
 A configuration can also expose new functionality like modules, buttons, and dock panes, exactly like an add-in.
 
-More information on Configurations can be found in [ProConcepts Configurations Manager](ProConcepts-Configurations-Manager) and [ProGuide Configurations Manager](ProGuide-Configurations-Manager)
+More information on Configurations can be found in [ProConcepts Configurations](ProConcepts-Configurations) and [ProGuide Configurations](ProGuide-Configurations)
 
 ## Introduction to DAML (Desktop Application Markup Language)  
 
-As mentioned earlier, add-ins have declarative and active aspects. The declarative portion of an add-in is defined within a DAML file containing a collection of framework elements (plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, ToolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
+Add-ins and configurations have declarative and active aspects. The declarative portion of an add-in and configuration is defined within a DAML file containing a collection of framework elements (mostly plug-ins) that describe the customizations in application terms. For example, an add-in might be comprised of a dock pane and a new tab with two groups and a collection of buttons. These DAML elements also describe the static aspects of the components including their captions, ToolTips, images, and layout (position) details. The declarative portion also contains information needed by the framework to activate (create) the associated objects when appropriate. This portioning into declarative and programmatic aspects increases flexibility, simplifies the deployment and distribution of customizations, decreases the amount of code that needs to be written, and better leverages the just-in-time (JIT) strategy for intelligent activation and resource utilization.  
 
 The following DAML shows the beginnings of a new add-in; in this case, a new tab with a single button is added to the application.  
 
@@ -236,7 +247,7 @@ DAML instructions (insertions, updates, and deletes) are processed from a variet
   ArcGISPro.exe /dumpcombineddaml
 ```
 
-## Plug-ins
+### Plug-ins
 
 Some customizations, such as menus, are purely declarative—their definition in DAML is all that is necessary for the framework to create and present them. Most customizations, however, have an active (code-behind) component and most of these inherit from the common base class *PlugIn.*  
 
@@ -286,6 +297,17 @@ namespace Acme.Controls
 </button>
 ```
 
+The following Pro UI elements derive from Plugin:
+
+ * Button
+ * ComboBox
+ * CustomControl
+ * DynamicMenu
+ * EditBox
+ * Gallery
+ * Pane
+ * Spinner
+
 ### Modules  
 
 Modules act as the hub and central access point for their subsystem; if you need access to the functionality within a subsystem, you start with the module. Modules are singletons that are instantiated automatically by the framework when access is explicitly requested in executing code, or when the module becomes “relevant” due to a context shift.  All program elements that are part of the module are explicitly declared as such; these elements include ribbon buttons, tools, galleries, combo boxes, edit boxes, palettes, and other controls, as well as application panes and docking panes. The well-defined relationship between a module and its associated components lets the application initialize, un-initialize, and remove entire subsystems as a whole.  
@@ -293,6 +315,8 @@ Modules act as the hub and central access point for their subsystem; if you need
 Most of the logic at the UI level should reside in a module or a helper (non-UI) class that the module directly manages. For example, when writing a button, the button class itself should have no business logic in it; all the logic should be centralized in its parent module. Centralizing the business logic reduces the spaghetti-effect. For example, instead of several buttons each listening to a particular event, it’s better to have one module listen to the event and each button instead polls the module in *OnUpdate*.  
 
 Modules also support several patterns to make centralizing business logic much easier; for instance, modules automatically load whenever one of their plug-ins load. For example, in most cases, a button on the ribbon doesn’t load until it's clicked. When this happens, the button’s parent module is also loaded; similarly, when a dock pane loads, its parent module also loads.  
+
+Modules are loaded automatically when one of their constituent items is created. For example, if a button is created because a user clicked on it, its parent module will also be instantiated. Modules can also be loaded based on context; if a module specifies a condition, the framework will automatically create the module when the application state satisfies its condition. Loading a module based on a condition is helpful in scenarios where you want to load based on an event in the application but you don’t want to create an object (and load your dll) to listen for the event.
 
 Modules also have a pattern for working with panes. Modules are automatically notified whenever one of its panes is activated, deactivated, opened, or closed. This means your module doesn’t have to listen to the framework’s *ActivePaneChanged* event and filter for the relevant panes; instead, modules are given direct notification that one of their panes changed.
 
@@ -310,7 +334,7 @@ To receive notifications, override:
 
 Consult the [ArcGIS Pro API Reference Guide](http://pro.arcgis.com/en/pro-app/sdk/api-reference/) for further information.
 
-#### Declaring modules in DAML
+#### Declaring Modules in DAML
 
 Modules are declared within the root ArcGIS element but must be further enclosed within a module's container element. The *autoLoad* attribute is used to control whether the module is loaded just-in-time (JIT)—the default—or automatically when the application starts. In almost all cases, *autoLoad* should be set to false.  
 
@@ -322,147 +346,10 @@ Modules are declared within the root ArcGIS element but must be further enclosed
     </insertModule>
   </modules>
 ```
-If declaring a new module, all constituent plug-in declarations contained within the *insertModule* element are implicitly inserts, so the insert prefix on element names can be omitted (for example, *insertButton* becomes simply button).  
-
-### Controls
-
-Controls include any of the simple widgets that can appear on the application ribbon, including Button, Tool, CheckBox, ComboBox, EditBox, LabelControl, DynamicMenu, and CustomControl. All simple ribbon controls are declared in a module’s controls element. Although controls are declared in a controls section, they are referenced when defining a group. This allows the same control to appear in multiple groups without having to re-declare the entire control.  
-
-The following declaration includes a few of the most common attributes associated with buttons:  
-
-```xml
-  <insertModule id="acme_MainModule" className="AcmeMain" caption="Acme">
-    <controls>
-      <button id="acme_AddFromFileButton"
-              className=" AddFromFile"
-              caption="From File"
-              largeImage="Images\AddFromFile32.png"
-              smallImage="Images\AddFromFile16.pngg">
-        <tooltip heading="Add from file" image="Images\AddFromFile16.png">
-          Add spatial data files to the project
-          <disabledText>Requires an open project with a map</disabledText>
-        </tooltip>
-      </button>
-    </controls>
-  </insertModule>
-```
-
-As previously stated, framework plug-ins are not permitted to exist untethered and must be linked with a module.  In the case illustrated above, a new button—made by ACME—is declared and added to a module. This logically links the button to the ACME Module. If at some point, the framework determines that the module should be unloaded, the newly added button will also be unloaded.   
-
-Existing controls can also be updated or deleted using a plug-in configuration file, but not all attributes can be updated. Those that might alter the runtime behavior of the plug-in (such as class, assembly, and condition) can only be set through an insert.  
-
-The following example updates the caption on the button added in the previous example:  
-
-```xml
-  <updateModule refID="acme_MainModule">
-    <controls>
-      <updateButton refID=" acme_mapping_AddFromFileButton" caption="New Caption"/>
-    </controls>
-  </updateModule>
-```
-All control elements share several attributes. The *loadOnClick* attribute determines when the button should be created by the framework. By default, controls appear enabled but are not actually instantiated until they are clicked. This simple JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. Non-visible controls are never loaded until they become visible (or are executed programmatically), regardless of the value assigned to *loadOnClick.*  
-
-ToolTips are defined using the ToolTip sub-element and can span as many lines as necessary. The image attribute is used to supply an image that will appear next to the tip text. Command ToolTips also support a *disabledText* element; this string becomes the ToolTip whenever the command is disabled.  
-
-Most controls support multiple sizes in the ribbon. For example, a button can render small (small icon only), middle (small icon with text), and large (large icon over text). Use the *smallImage* and *largeImage* attributes to specify unique images for the different sizes. Images don’t have to be graphics, you can also use XAML. Note, images are not flipped when running right to left; if the image should flip when running in this mode (for example, arrow buttons), set the *flipImageRTL* attribute to true. You can also use *overlayLargeImage* and *overlaySmallImage* to draw a graphic or XAML overtop of the corresponding images.
-
-The following image shows three buttons (in blue squares) in the three supported sizes:  
-
-![Ribbon1.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon1.png "Button sizes")  
-
-```xml
-
- <button refID="esri_mapping_zoomFullButton" size="small" />
- <button refID="esri_core_editCutButton" size="middle" />
- <button refID="esri_geoprocessing_selectByAttributeButton" size="large"/>
-
-```
-
-The *disableIfBusy* element is used to signal that the control should be disabled whenever the primary worker thread is busy. This prevents work from queuing up. This element is true by default. Controls that always need to be enabled should set this to false.  
-
-All control declarations support a *condition* attribute allowing the assignment of a condition. If the specified condition isn’t met, the control will be automatically disabled by the framework. In addition, controls remain unloaded until their condition is met. If no condition is specified, the control is assumed to be always relevant. See the Conditions and state section for more information.  
-
-Controls are implemented by inheriting from the appropriate plug-in derived base class.  
-
-The Button class shown below is typical of controls: The virtual *OnClick* is overridden by the leaf class and used to perform whatever custom behavior is desired.  
-
-```C#
-  sealed class ShowPeopleSheet : ArcGIS.Desktop.Framework.Contracts.Button
-  {
-    protected override void OnClick()
-    {
-      User user = new User();
-      user.FirstName = "Michael";
-      user.LastName = "Faraday";
-      PropertySheet.Show("UserManager", null, user);
-    }
-  }
-```
-
-Controls can update their properties—for example, caption and ToolTip—at run time, and these changes will automatically reflect in the application.   
-
-```C#
-  protected override void OnClick()
-  {
-    this.Caption = "New Caption";
-    this.Tooltip = "New Tooltip";
-    this.Checked = true;
-  }
-```
-All controls can be accessed and updated at run time using the *FrameworkApplication.GetPlugInWrapper* function. The *Checked* property is used by buttons and checkboxes to show a checked appearance.
-
-```C#
-  protected override void OnClick()
-  {
-    IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("acme_ZoomBtn");
-    wrapper.Caption = "New Caption";
-    wrapper.Tooltip = "New Tooltip";
-  }
-```
-To support accessibility, an appropriate *keytip* should be supplied for each control. The character or characters chosen should make sense and should not conflict with any existing keytips (for controls on the same ribbon); keytips can consist of multiple characters to disambiguate if necessary.
-
-#### Extended Captions
-Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To resolve this, use the *extendedCaption* attribute to provide more details. The extendedCaption appears alongside the caption _in parentheses_ in the Customize the Ribbon and Task dialogs.
-
-```c#
-  <tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" condition="esri_layouts_polygonCondition" tabGroupID="esri_layouts_polygonTabGroup">
-      <group refID="esri_layouts_polygonFormatGroup" />
-      <group refID="esri_layouts_textFormatGroup" />
-      <group refID="esri_layouts_sizeAndPositionGroup" />
-  </tab>
-```
-
-### Buttons
-
-Buttons are simple controls that respond to an *OnClick* event. Use the Checked property for a checked appearance.  
-
-```xml
-  <button id="acme_AddFromFileButton"
-      className=" AddFromFile"
-      caption="Add from file"
-      keytip="AF"
-      largeImage="Images\AddFromFile32.png"
-      smallImage="Images\AddFromFile16.pngg">
-    <tooltip heading="Add from file" image="Images\AddFromFile16.png">
-      Add spatial data files to the project
-      <disabledText>Requires an open project with a map</disabledText>
-    </tooltip>
-  </button>
-```
-
-Buttons are implemented by deriving from the Button base class.
-
-```C#
-  sealed class AddFromFile : ArcGIS.Desktop.Framework.Contracts.Button
-  {
-    protected override void OnClick()
-    {
-      base.OnClick();
-    }
-  }
-```
+If declaring a new module, all constituent plug-in declarations contained within the *insertModule* element are implicitly inserts, so the insert prefix on element names can be omitted (for example, *insertButton* becomes simply button). 
 
 #### Delegate Commands
+
 Modules support DelegateCommands which are a pattern for simplifying the creation of buttons in the ribbon. Instead of writing a complete button plug-in class that inherits from the abstract button class, you can instead declare that your button is really just a _static_ method on the module class. 
 
 In the sample below we are implementing a DelegateCommand using a static method (on the Module1 class) named `OnCustomButtonClick`. In the DAML, the button element's className attribute holds the id of the Module plus the name of the static method to call separated by a colon ':'.
@@ -514,426 +401,274 @@ In this example, the OnClick method is called OnCustomButtonClick so the propert
         }
      }
 
-```
+``` 
 
-### Check boxes
+### Configurable Extensions
 
-Check boxes work exactly the same as buttons.  
+Add-in developers wanting to implement proprietary licensing logic can do so by implementing a **_Configurable Extension_**. Configurable extensions were introduced in 10.x and allowed developers to add their Add-ins to the Arcmap Extensions dialog box. ArcGIS Pro provides the same framework for Pro Add-in developers.
+
+Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension.
+
+![Licensing_1_Backstage.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_1_Backstage.png "Licensing backstage")  
+
+When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
+
+![Licensing_2_Enabled.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_2_Enabled.png "Click to enable")
+
+Implementing a configurable extension for you Add-in is a two step process:
+
+1. Add an `<extensionConfig .../>` element to your Config.daml file within the `<insertModule ...></insertModule>` element.
+2. Implement `IExtensionConfig` on your Module class (**_optional_**, it is not required).
+
+The `<extensionConfig .../>` DAML element controls the content of the licensing tab External Extension list entry for your Add-in. Product name and message can be dynamically updated (eg to indicate a status) within your IExtensionConfig implementation. Product name and message are refreshed each time the enabled checkbox (for your list entry) is clicked.
+
+For example, the DAML shown below results in the following External Extension list entry:
+
+![LIcensing_3_Extension.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+
+Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
+
+### JIT Loading
+
+By default, Add-in modules are JIT loaded (`<modules><insertModule .... autoLoad="false">...`). Add-ins that are configurable extensions can also be JIT loaded and do not have to be autoloaded (i.e. `autoLoad="true"`). JIT loaded Add-ins implement custom enabling (or licensing) logic when they are activated. Activation will occur when:
+
+1. Any of your custom UI components is clicked on the UI (button, tab, etc) or shown (e.g. dockpane, pane)
+2. The licensing tab of ArcGIS Pro is opened on the backstage.
+
+A convenient place to execute enabling or licensing logic would be in the constructor of your Add-in module. Add-in extension state can be set to one of three values:
+
+* Enabled: Developers should enable underlying add-in functionality.
+* Disabled: Developers should disable add-in functionality.
+* Unavailable: The extension is disabled and cannot be enabled via backstage. Developers should disable add-in functionality for the entire Pro session (that is, a restart should be required to clear an Unavailable state).
+
+The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
+
+For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](ProGuide-License-Your-Add-in)
+
+### Conditions and State
+
+The framework incorporates a mechanism for triggering the activation of customizations based on user-defined conditions. Unlike classic events or callbacks, the binding between condition and customizations is provided statically—declaratively—using DAML. This mechanism provides a simplified and declarative means for expressing when various GUI elements such as ribbon tabs, dock panes, buttons, and tools should and shouldn’t be visible or enabled within the application. The goal here is to present an uncluttered user interface “tuned” for the activity currently at hand. Using conditions also ensures that code modules and their associated resources are loaded and consumed only when they are relevant. The use of conditions and state also simplifies coding by greatly reducing the need for complex and largely redundant event wiring associated with more traditional models.  
+
+Before discussing how context triggered activation actually works, two important terms need to be defined:  
+
+**State**—States are named Boolean values that symbolize a particular aspect of the application’s overall status; for example, whether a particular view is active, or whether a particular type of feature is selected. States are declared using ordinary character strings. To avoid name collisions, they are typically named using the PlugIn naming convention.   
+
+**Condition**—Conditions are DAML expressions composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by those DAML elements that permit the use of conditions; for instance, a custom ribbon tab can automatically become visible when a map view is active, and hidden when any other type of view is active.   
+
+#### Declaring State and Condition  
+
+State and condition are declared using DAML elements as follows:  
+
+A simple condition (consisting of only one state):
 
 ```xml
-  <checkBox id="acme_AutoSave"
-            className="AutoSave"
-            caption="Auto Save"
-            keytip="AS">
-    <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits.</tooltip>
-  </checkBox
-```
-
-### Custom Controls
-
-To create a custom control, write a general WPF System.Windows.Controls.UserControl and associate it with a customControl tag in the Config.DAML. For example:
-
-```xml
-  <customControl id="Module1_CustomControl1" caption="A Custom Control" 
-                 className="CustomControlViewModel" loadOnClick="false">
-            <content className="CustomControlView"/>
-            <tooltip heading="">Illustrates a Custom Control</tooltip>
-  </customControl>
-
-```
-
-and in the Add-in add the following UserControl xaml:
-
-```xml
-  <UserControl x:Class="CustomControlView"
-               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-               mc:Ignorable="d" 
-               d:DesignHeight="68" d:DesignWidth="90">
-      <Grid>
-          ...
-      </Grid>
-  </UserControl>
-```
-
-Custom controls support an *isDropDown* attribute in DAML which signals the framework draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
-
-### Tools
-
-Tools look very similar to buttons, except they automatically stay checked after being selected. Tools also work in conjunction with the current pane—all unhandled mouse and keyboard events from the active pane are passed to the active tool for processing.  
-
-```xml
-  <tool id="acme_zoomTool"
-        caption="Zoom"
-        className="ZoomTool"
-        keytip="ZT">
-    <tooltip heading="Zoom" image="Images\Zoom16.png">Zoom the map.
-      <disabledText>No active map.</disabledText>
-    </tooltip>
-  </tool>
-```
-Tools are implemented by deriving from the Tool base class.
-
-```C#
-  sealed class ZoomTool : ArcGIS.Desktop.Framework.Contracts.Tool
-  {
-    protected override void OnMouseDown(MouseButtonEventArgs e)
-    {
-      // Do work
-      e.Handled = true;
-    }
+  <conditions>
+    <insertCondition id="aSimpleCondition">
+      <state id="someState"/>
+    </insertCondition>
+  </conditions>
   
-    protected override void OnMouseUp(MouseButtonEventArgs e)
-    {
-      switch (e.ChangedButton)
-      {
-        case MouseButton.Right:
-          e.Handled = true;
-          ContextMenu menu = FrameworkApplication.CreateContextMenu("acme_AddDataMenu");
-          menu.IsOpen = true;
-          break;
-        // etc …
-        }
-    }
-  }
+  A more complex condition:
+  
+  <conditions>
+    <insertCondition id="aMoreComplexCondition">
+      <and>
+        <state id="someState"/>
+        <or>
+          <state id="someOtherState"/>
+          <state id="yetAnotherState"/>
+        </or>
+      </and>
+    </insertCondition>
+  </conditions>
 ```
-A default tool can be assigned when declaring a pane; this tool will be automatically selected when an instance of the pane is created. When working with multiple panes, the active tool may change automatically to reflect the incoming pane. When returning to the original pane, the system will try to re-activate the most recently used tool for the pane type.    
 
-### Edit boxes
+The above condition evaluates to (someState AND (someOtherState OR yetAnotherState)).   
 
-Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. The edit box can be configured to appear with or without a caption. The *sizeString* attribute is used to establish the width of the control through a string that is representative of the kind of input that will appear in the control; the edit hint can also be updated at run time. Use the *DataType* attribute (string, double, or int) to specify the type of edit box and the format attribute to control the representation of numeric values.  
+Conditions are defined at the root level in the DAML file—outside the scope of any module block—since they are simply expressions (without an active aspect) and do not need to be associated with any controlling module. Conditions should be considered global in scope. The Boolean operators And, Or, and Not can be combined recursively to form complex conditional expressions if necessary, but conditions themselves cannot be used (recursively) in place of states within another condition block.    
+
+Conditions are associated with a particular plug-in using the *condition* attribute. The following XML fragment specifies that this tab should appear whenever the active view is a map view:  
 
 ```xml
-  <editBox id="acme_Currency" caption="Currency:"
-           className="CurrencyEditBox"
-           dataType="double"
-           format="C" keytip="CC" 
-           sizeString="$9.99"/>
+  <tab id="myTab" caption="New Tab" condition="esri_mapping_MapView"/>
 ```
 
-Edit box controls are implemented by deriving from the EditBox base class.  
+#### State Activation
 
-```C#
-  sealed class CurrencyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
-  {
-    protected override void OnEnter()
-    {
-      // Do work
-    }
-  }
-```
+The framework defines a fixed set of activation behaviors that can be triggered using conditions. States are maintained in state tables, where state is said to be _activated_ if the state exists in the table, and _deactivated_ otherwise. While the application runs, the state tables within the framework are periodically monitored for changes. When a change is detected, the tables are matched against any conditions currently defined, and the appropriate activation (or deactivation) is triggered in response.  
 
-C# format examples:  
-
-```C#
-  decimal value = 123.456m;
-  Console.WriteLine(value.ToString("C2"));
-  // Displays $123.46
-
-  value = -12345;
-  Console.WriteLine(value.ToString("D"));
-  // Displays -12345
-  Console.WriteLine(value.ToString("D8"));
-  // Displays -00012345
-```
-
-### Combo boxes
-
-The combo box allows users to select an item from a drop-down list or optionally to enter new text in the text box of the control. ComboBox typically contains a collection of ComboBoxItem objects but can contain a collection of objects of any type (such as string or image).
-
-The *IsEditable* and *IsReadOnly* attributes specify how the ComboBox behaves.  
-
+The following table summarizes the currently defined activation behaviors along with the type of Plugins they apply to:  
 
 <table>
-<tr>
-<th></th><th>IsReadOnly true</th><th>IsReadOnly false</th>
-</tr>
-<tr>
-<th rowspan="4">IsEditable true</th>
-<td>Cannot select an item in the ComboBox by entering a string.</td>
-<td>Can select an item in the ComboBox by entering a string.</td>
-</tr>
-<tr>
-<td>Cannot enter a string that does not correspond to an item in the ComboBox.</td>
-<td>Can enter a string that does not correspond to an item in the ComboBox.</td>
-</tr>
-<tr>
-<td>Can select part of the string in the ComboBox text box.</td>
-<td>Can select part of the string in the ComboBox text box. </td>
-</tr>
-<tr>
-<td>Can copy the string in the ComboBox text box but cannot paste a string into the ComboBox text box.</td>
-<td>Can copy or paste the string in the ComboBox text box.</td>
-</tr>
-<tr>
-<th rowspan="4">IsEditable false</th>
-<td>Can select an item in the ComboBox by entering a string. </td>
-<td>Can select an item in the ComboBox by entering a string. </td>
-</tr>
-<tr>
-<td>Cannot enter a string that does not correspond to an item in the ComboBox. </td>
-<td>Cannot enter a string that does not correspond to an item in the ComboBox. </td>
-</tr>
-<tr>
-<td>Cannot select part of the string in the ComboBox. </td>
-<td>Cannot select part of the string in the ComboBox. </td>
-</tr>
-<tr>
-<td>Cannot copy or paste the string in the ComboBox.</td>
-<td>Cannot copy or paste the string in the ComboBox.</td>
-</tr>
+	<tr>
+		<th width ="25%">Plugin Type</th><th width="75%">Framework Provided Activation</th>
+	</tr>
+         <tr>
+		<td>BackStage</td><td>BackStage tabs, like Controls, are disabled if they specify a condition that is not satisfied.</td>
+	</tr>
+        <tr>
+		<td>Controls (Buttons, Tools, etc.)</td><td>Control plug-ins are enabled and disabled based on their associated condition. The Control Plugin object will not be loaded or created until the condition is initially met, and thereafter, OnUpdate will not be called unless the supplied context is currently satisfied. Note that the loadOnClick attribute is checked after the condition, so loadOnClick controls will still appear disabled if their condition hasn’t yet been satisfied. <br> Buttons and check boxes also have a checkedCondition whereby their checked state is automatically set based on their specified condition.</td>
+	</tr>
+        <tr>
+		<td>DockPane</td><td>DockPane is shown based on the associated condition.  The DockPane object will not be loaded or created until the condition is initially met.</td>
+	</tr>
+        <tr>
+		<td>Module</td><td>A module can load based on a condition. Instead of listening for an event which requires an active object, a module can automatically load when a state becomes active. Modules are not unloaded when the state deactivates.</td>
+	</tr>
+        <tr>
+		<td>Property Sheet Page</td><td>Pages that specify a condition will not appear in a property sheet if the condition is not met.</td>
+	</tr>
+	<tr>
+		<td>Ribbon Tab</td><td>Tab is shown or hidden based on the associated condition.  When the tab first appears, other objects that appear on the tab may load if they are visible.</td>
+	</tr>
 </table>
 
-In most cases, combo boxes are filled with **ComboBoxItem** objects, but you can fill them with any object you’d like. When custom items are added to a combo box, a custom item template is usually used.
+#### Implicit and Explicit State  
 
-```xml
-  <comboBox id="acme_ComboBox1" 
-            caption="ComboBox 1" 
-            className="ComboBox1" 
-            itemWidth="140" 
-            isEditable="false"
-            isReadOnly="true" 
-            resizable="true">
-    <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
-  </comboBox>
-```
+States can be either implicit or explicit. Implicit states are those that are intrinsically defined and controlled by the framework itself; these states are activated and deactivated automatically.   
 
-Combo boxes are implemented by deriving from the ComboBox base class.
+The framework currently defines the following implicit states:  
 
-```C#
-  sealed class AcmeCombo : ArcGIS.Desktop.Framework.Contracts.ComboBox
-  {
-    public AcmeCombo()
-    {
-      FillCombo();
-    }
-  
-    private void FillCombo()
-    {
-      // Add 6 items to the combobox
-      for (int i = 0; i < 6; i++)
-      {
-        string name = string.Format("Item {0}", i);
-        Add(new ComboBoxItem(name));
-      }
-  
-      // Select first item
-      SelectedItem = ItemCollection.FirstOrDefault();
-    }
-  
-    protected override void OnSelectionChange(ComboBoxItem item)
-    {
-      // Do work    
-    }
-  }
-```
+<table>
+	<tr>
+		<th width="25%">Implicit State</th><th width="75%"">Details</th>
+	</tr>
+	<tr>
+		<td>Active Pane</td><td>The ID of the active pane is designated as an implicit state and activated when the pane is active.</td>
+	</tr>
+        <tr>
+		<td>Active Tab</td><td>The ID of the active Tab is designated as an implicit state and activated when the tab is active.</td>
+	</tr>
+        <tr>
+		<td>Active Tool</td><td>The ID of the active tool is designated as an implicit state and activated when the tool is active.</td>
+	</tr>
+	<tr>
+		<td>Module Loaded</td><td>When a module is loaded, its ID is designated as an implicit state and activated. When unloaded, its ID is deactivated.</td>
+	</tr>
+</table>
 
-### Spinners
+Explicit states are set manually using developer supplied code. The meanings of these states are usually defined by the developer and used to identify more specific types of context such as custom modes (“I’m editing”) or a custom status (“a raster layer is selected in the TOC”).   
 
-Spinners edit doubles like an edit box, except they additionally provide increment and decrement buttons and support a range established with the *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the format attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
-
-Spinners do not support delay loading with *loadOnClick*, they are instantiated when they become visible.
-
-```xml
-  <spinner id="acme_spinner" 
-           caption="Spin" 
-           className="RotateSpinner" 
-           format="F1" 
-           defaultValue="45"
-           maximum="90" 
-           minimum="0"
-           increment="1" 
-           keytip="dz" 
-           suffix="&#176;">
-    <tooltip image="Images\Angle16.png" heading="Rotate">Specify rotation angle
-      <disabledText>No item selected.</disabledText>
-    </tooltip>
-  </spinner>
-```
-![Spinner.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
-
-Spinner controls are implemented by deriving from the Spinner base class.
+Explicit state changes are made by calling Activate or Deactivate on the State object:  
 
 ```C#
-  sealed class RotateSpinner : ArcGIS.Desktop.Framework.Contracts.Spinner
-  {
-    protected override void OnValueChanged(double? value)
-    {
-      // Do work
-    }
-  }
+  // Called when a raster layer is selected.
+  State.Activate("esri_core_RasterLayerSelected");  
+  
+  // Called when editing mode is exited.
+  State.Deactivate("esri_core_EditingModeExited");  
 ```
 
-### Dynamic menus
+#### Locality of State  
 
-Unlike regular menus, which are purely declarative (defined only in DAML), dynamic menus are populated at run time. Derived classes must add items in their *OnPopup* override, which is invoked before the menu opens. Dynamic menus can contain simple items consisting of a caption and image, or references to existing DAML controls including other dynamic menus. The *OnClick* override is invoked with the specified index when an item is clicked. All menu items are cleared after the pop-up closes.  
+State tables are maintained at two levels within the framework: application level state, and pane level state. Each pane may have state that is relevant only to that instance and should not be altered if the user simply switches to another pane—for example, the current selection or current tool. For this reason, each pane instance maintains its own state table accessible via the Pane class:  
 
-Dynamic menus can reside directly on the ribbon or on other menus. If the dynamic menu is on a menu and the *inline* attribute is set to true, the items will be added directly onto the hosting menu instead of being added to a pull-right submenu.   
+```C#
+  // Deactivate a state associated with a particular view.
+  Pane.State.Deactivate("esri_mapping_FeatureSelected");  
+```
+
+Application level state contains global state relevant to the application as a whole such as the currently active view, or whether a particular module is currently loaded.  Application level state is accessed via the *Application* class.
+
+```C#
+  // Activate a state associated the application as a whole.
+  Application.State.Activate("esri_mapping_DigitizerEnabled");  
+```
+
+During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state). 
+
+Consult the [ConditionQuery](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Framework/ConditionQuery) community sample to find out more about conditions and states. 
+
+### Component Categories
+
+The framework supports a mechanism for registering components in a specific category. This mechanism relies on DAML declarations instead of registry settings. First a category is declared that is purely declarative—it has no active portion (code behind). The following DAML fragment shows an example category declaration:  
 
 ```xml
-  <dynamicMenu caption="Acme Menu"
-                className="DynoMenu"
-                id="acme_dynoMenu"
-                largeImage="Images\MenuImage32.png"
-                smallImage="Images\MenuImage16.png" >
-    <tooltip heading="Heading" image="Images\MenuImage16.png">Some text</tooltip>
-  </dynamicMenu>
+  <categories>
+    <insertCategory id="ProjectContainers"/>
+  </categories>
+  
+  Next, anyone who wants to register a type in a category does so as shown below. A component can optionally have a content subelement where it can define any DAML you want. In the following example, just a few attributes have been added, but this can be any DAML desired:
+  <categories>
+    <updateCategory refID="ProjectContainers">
+      <insertComponent id="MapContainer" className="MapContainer">
+        <content type="Map" displayName="Maps"/>
+      </insertComponent>
+    </updateCategory>
+  </categories>
 ```
 
-Dynamic menus are implemented by deriving from the DynamicMenu base class. The following example shows three types of buttons being added: a delegate menu item, a regular menu item, and several DAML buttons:  
+You can also associate the category to any DAML commands by using ```categoryRefID``` and using the *content* subelement to define any custom data.   
 
 ```xml
-  sealed class DynoMenu : ArcGIS.Desktop.Framework.Contracts.DynamicMenu
-  {
-    internal delegate void MathAction(double number);
-  
-    protected override void OnPopup()
-    {
-      double angle = 28.0;
-  
-      MathAction action = Test;
-  
-      this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, false, action, angle);
-      this.Add("item 2", @"pack://application:,,,/Images/Image2.png");
-      this.AddSeparator();
-      this.AddReference("acme_basicButton");
-      this.AddReference("acme_basicMenu");
-      this.AddReference("acme_basicGallery");
-    }
-  
-    protected override void OnClick(int index)
-    {
-      switch (index)
-      {
-        case 1:
-          System.Windows.MessageBox.Show("2nd item");
-          break;
-      }
-    }
-  
-    private void Test(double angle)
-    {
-      System.Windows.MessageBox.Show(angle.ToString());
-    }
-  }
+  <button id="openMap" caption="Open" className="Controls.Cut" categoryRefID="ProjectContainers">
+    <tooltip/>
+    <content type="Map" displayName="Maps"/>
+  </button>
 ```
+
+At run time, you can use the *GetComponentElements* function to retrieve all the components registered in a particular category. When a component is returned, you can call *GetContent* to get a *Systm.DAML.Linq.XElement* for the content node or *ReadAttribute* to simply read a string attribute. Call *CreateComponent* to instantiate a new instance of the component. Note *CreateComponent* throws exceptions when the category is associated to an existing DAML command.  
+
+```C#
+  Collection<ArcGIS.Desktop.Framework.ComponentElement> components;
+  components = Categories.GetComponentElements("ProjectContainers");
+  
+  // Check the components
+  foreach (ComponentElement component in components)
+  {
+    string value = component.ReadAttribute("type");
+    if (value != key)
+      continue;
+  
+    // ProjectItemContainers have a two stage creation mechanism
+    ProjectItemContainer container = null;
+    try
+    {
+      container = component.CreateComponent() as ProjectItemContainer;
+      if (container == null)
+        return null;
+```
+
+## Daml Elements  
+
+## Backstage  
+
+Backstage is a full-screen user interface view that exposes additional functionality for the application and current project. Backstage consists of tabs and buttons. Each tab is scoped to a particular task and presents its own user interface. Buttons are simply commands that perform an operation and have no additional user interface in the backstage.  
+
+![BackstageNew.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
+ 
+Backstage tabs are also contextual and will appear disabled in they specify a condition that has not been satisfied.  
+
+Like panes, dock panes, and property pages, a custom backstage tab has two components: a component class that derives from *BackstageTab* and a view class that derives from *FrameworkElement*, typically a UserControl. Backstage tabs must be defined in DAML.  
+
+```xml
+  <backstage>
+    <insertButton refID="acme_Save"/>
+    <insertTab id="acme_Open"
+                caption="Open"
+                className="AcmeOpenProjectCmd"
+                keytip="OO">
+      <content className="AcmeOpenProjectView"/>
+    </insertTab>
+    <insertButton refID="acme_Exit"/>
+  </backstage>
+```
+
 ## Container controls
 
-All the ribbon controls you've seen so far have been declared under the controls element as they represent individual controls. The remaining ribbon controls are container controls, meaning they hold a collection of controls. For example, a menu is a list of controls. Each type of container control has its own section in DAML.  
+All the ribbon controls you've seen so far have been declared under the controls element as they represent individual controls. The remaining ribbon controls are container controls, meaning they hold a collection of controls. For example, a menu is a list of controls. Each type of container control has its own section in DAML.
 
-### Menus
-
-Menus are purely declarative and are added under the menus element. Menus can hold a variety of controls including buttons, dynamic menus, galleries, and other menus.  When declared, menus are assigned an ID, a caption, and an image.  
-When initially defined, all menu items are simply listed within the menu element in the order they should appear.
-
-```xml
-  <menu id="acme_mainMenu"
-        caption="Main Menu"
-        largeImage="Images\MenuImage32.png"
-        smallImage="Images\MenuImage16.png">
-    <button refID="acme_paste"/>
-    <button refID="acme_pasteSpecial"/>          
-  </menu>
-```
-
-Existing menus can be easily modified using DAML.  The example below adds a new menu item just after menuItem2
-
-```xml
-  <menus>
-    <updateMenu refID="exampleMenu">
-      <insertButton refID="menuItem2a" placeWith="menuItem2" insert="after"/>
-    </updateMenu>
-  </menus>  
-```
-
-By referencing a menu and setting the attribute *inline*="true", the same menu can be shared by other menus
-
-```xml
-  <menu id="changeCase" caption="Change case">
-    <button refID="bold"/>
-    <gallery refID="pasteGallery" inline="true"/>
-    <button refID="Save"/>
-  </menu>
-  
-  <menu id="mainMenu" caption="MainMenu">
-    <menu refID="changeCase" inline="true"/>
-    <button refID="ShowPeopleSheet" separator="true"/>
-  </menu>
-  <menu id="AnotherMenu" caption="AnotherMenu">
-    <button refID="Save" separator="true" />
-    <gallery refID="pasteGallery"/>
-    <menu refID="changeCase" inline="true"/>
-    <button refID="ShowPeopleSheet" separator="true"/>
-    <dynamicMenu refID="dynoMenu"/>
-  </menu>
-```
-
-### Split buttons
-
-Split buttons group related buttons together. The first button listed should be the most commonly used button in the collection, and it is presented directly on the ribbon. The remaining buttons are used less frequently and are added to a drop-down menu. Split buttons are purely declarative, they have no associated action portion. Each button participating in the control has an active portion but not the split button itself.  
-
-![Paste.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
-
-```xml
-  <splitButtons>
-    <splitButton id="acme_pasteSplitBtn">
-      <button refID="acme_paste" />
-      <button refID="acme_pasteSpecial" />
-      <button refID="acme_pasteWithFormatting" />
-    </splitButton>
-  </splitButtons>
-```
-Instead of a collection of less commonly used buttons, split buttons can instead present a gallery. The first element is still a button. As you’ll see later, galleries can additionally present their own menu of buttons.  
-
-![gallery1.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
-
-```xml 
-  <splitButtons>
-    <splitButton id="acme_pasteSplitBtn">
-      <button refID="acme_paste" />
-      <gallery refID="acme_pasteGallery" />
-    </splitButton>
-  </splitButtons>
-```
-
-### Palettes (button and tool)
-
-Palettes are designed specifically for grouping a set of related buttons or tools together. When a tool is chosen from the palette of tools, it becomes the active tool and is displayed as the new palette button. Like split buttons, palettes are purely declarative, only the actual buttons and tools have an active portion.  
-
-```xml
-  <toolPalettes>
-    <toolPalette id="examplePalette" caption="Example">
-      <tool refID="tool1"/>
-      <tool refID="tool2"/>
-    </toolPalette>
-  </toolPalettes> 
-```
-The first tool listed in the palette is the initial tool displayed in the panel. 
-
-### LabelControl
-
-If you just want to add a string to the ribbon, you can use LabelControl.
-
-```xml
-  <labelControl id="acme_label" 
-                caption="the quick brown fox jumps over the lazy dog" 
-                hasTwoLines="true"/>
-```
-![Addintab.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Addintab.png "LabelControl")  
-
-### Galleries
+### Gallery
 
 A Gallery is a control that displays a collection of related items or commands on the ribbon. If there are too many items in the gallery, an expand arrow is provided to display the rest of the collection in an expanded pane. Galleries typically provide a richer representation of the choices offered, each often representing a preview of the result if chosen. Galleries can be organized to show multiple rows and columns simultaneously and are excellent choices when you don’t want to be constrained by the smaller one dimensional area offered by a menu.  
 
 The following image shows the Basemap drop-down gallery:  
 
-![Basemap.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap.png "Basemap drop-down gallery")  
+![Basemap2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
 
 Galleries can present a condensed grid on the ribbon using the in-line gallery representation. The items presented in this fashion are often either the most common or most recently used items depending on the implementation. The following image shows the Layer Templates in-line gallery:  
 
-![Layertemplates.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layertemplates.png "Layer Templates inline gallery")  
+![LayerTemplates2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
 
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
 
@@ -1124,205 +859,605 @@ To specify tooltips for gallery items and not just the in-ribbon gallery itself,
 
 ```
 
-## Tabs and groups
+### Menu
 
-You’ll note that declaring a control does not establish where and how the control will actually appear. The location of controls on the ribbon, including their size and relative placement, is established using the *group* and *tab* elements.  
-
-ArcGIS Pro uses the ribbon paradigm popularized by newer versions of Microsoft Office. The ribbon consists of a single fixed toolbar containing one or more tabs. The number of available (visible) tabs can vary dynamically depending on the state of the application. Tabs are activated through user interaction (clicks), or when directed by code running within the application.  
-
-Each tab is composed of one or more groups, small rectangular regions having a caption and containing one or more controls. The representation of controls within groups varies depending on how frequently the control is expected to be used, and it is configured declaratively in the DAML. Frequently used controls should be large and obvious, while less frequently used tools should be smaller. In addition, controls are typically paired with a caption to make their function more obvious.  
-
-![Tabs.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs.png "Tab")  
- 
-Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. Groups are declared as lists of controls within a *groups* container element.  
+Menus are purely declarative and are added under the menus element. Menus can hold a variety of controls including buttons, dynamic menus, galleries, and other menus.  When declared, menus are assigned an ID, a caption, and an image.  
+When initially defined, all menu items are simply listed within the menu element in the order they should appear.
 
 ```xml
-  <groups>
-    <group id="esri_mapping_navigateGroup" caption="Navigate" 
-           launcherButtonID="esri_mapping_navigationOptionsButton" 
-           smallImage="Images/3DNavigationTool16.png" 
-           launcherKeytip="NG">
-      <tool refID="esri_mapping_exploreSplitButton" size="large" />
-      <button refID="esri_mapping_zoomFullButton" size="small" />
-      <button refID="esri_mapping_fixedZoomInButton" size="small" />
-      <button refID="esri_mapping_prevExtentButton" size="small" />
-      <button refID="esri_mapping_zoomToSelectionButton" size="small" />
-      <button refID="esri_mapping_fixedZoomOutButton" size="small" />
-      <button refID="esri_mapping_nextExtentButton" size="small" />
-      <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large" />
-    </group>  
-    <group id="esri_mapping_labelingLayerGroup" caption="Layer"
-         smallImage="Images/LabelingRibbonLayer16.png" keytip="ZL">
-      <button refID="esri_mapping_labelLayerEnableButton" size="large" />
-    </group>
-    <group id="esri_mapping_labelingGroup" caption="Labeling"
-           smallImage="Images/MapRibbonLabeling16.png" keytip="ZL">
-      <button refID="esri_mapping_labelPauseButton" size="middle" />
-      <button refID="esri_mapping_labelViewUnplacedButton" size="middle" />
-      <menu refID="esri_mapping_labelingOptionsMenu" size="middle"/>         
-    </group>
-  </groups>
+  <menu id="acme_mainMenu"
+        caption="Main Menu"
+        largeImage="Images\MenuImage32.png"
+        smallImage="Images\MenuImage16.png">
+    <button refID="acme_paste"/>
+    <button refID="acme_pasteSpecial"/>          
+  </menu>
 ```
 
-In the example above, several groups are declared, and each group lists its contents. Note that the elements refer to previously declared controls. Notice how buttons, for example, specify their image in their declaration under controls, but their size is specified in the group. This is because the same control can appear differently in more than one group (large in group A, but small in group B). Use a label control to provide additional textual information for a group; use a separator to segregate multiple controls in the same group.  
-
-The visibility of the group can be controlled via its "condition" attribute. If the associated condition is true then the group will be visible (on a tab or menu when the tab or menu is visible). If the condition is false then the group will not be visible (when the tab or menu is visible). Using conditions on groups, therefore, it is possible to toggle group visibility in response to different actions or events within the Pro session.  
-
-The group element has an "appearsOnAddInTab" attribute. If this attribute is set to "true" all controls defined within that group will be placed in the ADD-IN tab. This is a quick method to get your controls onto the Pro ribbon without the need to define a new Tab.  The code snippet below creates a "Dynamic Menu" group with one "Tool" on the ADD-IN tab.
+Existing menus can be easily modified using DAML.  The example below adds a new menu item just after menuItem2
 
 ```xml
-  <group id="DynamicMenu_Group1" caption="Dynamic Menu" appearsOnAddInTab="true">
-            <!-- host controls within groups -->
-            <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
-  </group>
+  <menus>
+    <updateMenu refID="exampleMenu">
+      <insertButton refID="menuItem2a" placeWith="menuItem2" insert="after"/>
+    </updateMenu>
+  </menus>  
 ```
 
-![appearsOnAddInTab.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/appearsOnAddInTab.png "appearsOnAddInTab")
-
-Like controls, existing groups can be modified in DAML. The following example inserts a new button into an existing group and removes a button:  
+By referencing a menu and setting the attribute *inline*="true", the same menu can be shared by other menus
 
 ```xml
-  <updateModule refID="esri_mapping">
-    <groups>
-      <updateGroup refID="esri_mapping_navigateGroup">
-        <insertButton refID="acme_FullExtent" 
-                      insert="before" 
-                      placeWith="esri_mapping_zoomFullButton" 
-                      separator="true"/>
-        <deleteButton refID="esri_mapping_fixedZoomOutButton"/>
-      </updateGroup>
-    </groups>
+  <menu id="changeCase" caption="Change case">
+    <button refID="bold"/>
+    <gallery refID="pasteGallery" inline="true"/>
+    <button refID="Save"/>
+  </menu>
+  
+  <menu id="mainMenu" caption="MainMenu">
+    <menu refID="changeCase" inline="true"/>
+    <button refID="ShowPeopleSheet" separator="true"/>
+  </menu>
+  <menu id="AnotherMenu" caption="AnotherMenu">
+    <button refID="Save" separator="true" />
+    <gallery refID="pasteGallery"/>
+    <menu refID="changeCase" inline="true"/>
+    <button refID="ShowPeopleSheet" separator="true"/>
+    <dynamicMenu refID="dynoMenu"/>
+  </menu>
+```
+
+#### Context Menu
+
+A context menu is a menu that is retrieved programmatically. It is defined in the DAML using a `<menu ...></menu>` element. Pro context menus can be bound to XAML elements to have the Pro Framework retrieve the context menu. For example, given this context menu definition in the Config.daml:
+
+```xml
+  <!-- in the Config.daml -->
+  <menu id="acme_module_ContextMenu" caption="Context Menu">
+    <button refID="acme_module_Save" separator="true" />
+    ...
+```
+
+we define a context menu property "GetMenu" in our view model
+
+```cs
+ public System.Windows.Controls.ContextMenu GetMenu {
+   //Create the context menu as needed
+   get { return FrameworkApplication.CreateContextMenu("acme_module_ContextMenu"); }
+ }
+```
+
+In our WPF UI (eg a user control on a dock pane) we bind the view model property to the `ContextMenu` of a WPF element (a stackpanel in this case):
+
+
+```xml
+<StackPanel Orientation="Horizontal" ContextMenu="{Binding GetMenu}">
+```
+
+Now, whenever the context menu is requested via the UI (e.g. right click on this element), the context menu defined in our config.daml will be shown. Having the framework create a ContextMenu instead of declaring one inline in XAML, means it can be easily extended with DAML. Consult [FrameworkElement.ContextMenu Property](https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.contextmenu(v=vs.110).aspx) in the MSDN for more information on ContextMenu.
+
+#### Retrieving Context
+
+Context menus can access context ("what is selected") from the Catalog Pane, Catalog View, and the Contents pane (a.k.a "TOC"). The Contents pane provides context only for maps and scenes at 2.0. Layout context is not currently supported.
+
+![ContextPanes.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
+
+To get the catalog context, first retrieve the active window from the framework application. This will be whichever dockpane or view pane currently has focus. Cast the window to `IProjectWindow` (using "as"). If the active window is either the Catalog Pane or a Catalog View, the cast will succeed otherwise the window will be null. 
+`var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;`
+
+What is currently selected can be accessed off the `IProjectWindow.SelectedItems` member. 0 or more items can be selected. Note: If the item(s) is a project content item, it can be further cast to the relevant "ProjectItem" class (i.e. "project items" like map, style, layout, scene, toolbox, etc.). Refer to [ProConcepts Content and Items](ProConcepts-Content-and-Items#project-content).
+
+```cs
+ //get the currently selected item(s) in the catalog pane (note: more
+ //than one item can be selected) window will be null if the ActiveWindow is not the Catalog dock pane 
+ //or a Catalog view.
+ var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;
+ var item = window?.SelectedItems.First();
+
+```
+
+To get the context off the map or scene TOC, use the `MapView.Active.GetSelectedLayers()` member to get the list of currently selected layers and `MapView.Active.GetSelectedStandaloneTables()` to get the currently selected stand-alone tables.
+
+### Palette (button and tool)
+
+Tool palettes are ostensibly menus, but designed specifically for grouping a set of related tools together. When a tool is selected from the palette of tools, it becomes the active tool and is displayed as the new palette button. Like split buttons, palettes are purely declarative, only the actual buttons and tools have an active portion.  
+
+```xml
+  <toolPalettes>
+    <toolPalette id="examplePalette" caption="Example">
+      <tool refID="tool1"/>
+      <tool refID="tool2"/>
+    </toolPalette>
+  </toolPalettes> 
+```
+The first tool listed in the palette is the initial tool displayed in the panel. 
+
+### Split button
+
+Split buttons group related buttons together. The associated group is displayed when the arrow portion of the split button is clicked. The first button listed should be the most commonly used button in the collection, and it is presented directly on the ribbon. The remaining buttons are used less frequently and are added to a drop-down menu. Split buttons are purely declarative, they have no associated action portion. Each button participating in the control has an active portion but not the split button itself.  
+
+![Paste.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
+
+```xml
+  <splitButtons>
+    <splitButton id="acme_pasteSplitBtn">
+      <button refID="acme_paste" />
+      <button refID="acme_pasteSpecial" />
+      <button refID="acme_pasteWithFormatting" />
+    </splitButton>
+  </splitButtons>
+```
+Instead of a collection of less commonly used buttons, split buttons can instead present a gallery. The first element is still a button. As you’ll see later, galleries can additionally present their own menu of buttons.  
+
+![gallery1.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
+
+```xml 
+  <splitButtons>
+    <splitButton id="acme_pasteSplitBtn">
+      <button refID="acme_paste" />
+      <gallery refID="acme_pasteGallery" />
+    </splitButton>
+  </splitButtons>
+```
+
+
+## Controls
+
+### Overview
+Controls include any of the simple widgets that can appear on the application ribbon, including Button, Tool, CheckBox, ComboBox, EditBox, LabelControl, DynamicMenu, and CustomControl. All simple ribbon controls are declared in a module’s controls element. Although controls are declared in a controls section, they are referenced when defining a group. This allows the same control to appear in multiple groups without having to re-declare the entire control.  
+
+The following declaration includes a few of the most common attributes associated with buttons:  
+
+```xml
+  <insertModule id="acme_MainModule" className="AcmeMain" caption="Acme">
+    <controls>
+      <button id="acme_AddFromFileButton"
+              className=" AddFromFile"
+              caption="From File"
+              largeImage="Images\AddFromFile32.png"
+              smallImage="Images\AddFromFile16.pngg">
+        <tooltip heading="Add from file" image="Images\AddFromFile16.png">
+          Add spatial data files to the project
+          <disabledText>Requires an open project with a map</disabledText>
+        </tooltip>
+      </button>
+    </controls>
+  </insertModule>
+```
+
+As previously stated, framework plug-ins are not permitted to exist untethered and must be linked with a module.  In the case illustrated above, a new button—made by ACME—is declared and added to a module. This logically links the button to the ACME Module. If at some point, the framework determines that the module should be unloaded, the newly added button will also be unloaded.   
+
+Existing controls can also be updated or deleted using a plug-in configuration file, but not all attributes can be updated. Those that might alter the runtime behavior of the plug-in (such as class, assembly, and condition) can only be set through an insert.  
+
+The following example updates the caption on the button added in the previous example:  
+
+```xml
+  <updateModule refID="acme_MainModule">
+    <controls>
+      <updateButton refID=" acme_mapping_AddFromFileButton" caption="New Caption"/>
+    </controls>
   </updateModule>
 ```
+All control elements share several attributes. The *loadOnClick* attribute determines when the button should be created by the framework. By default, controls appear enabled but are not actually instantiated until they are clicked. This simple JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. Non-visible controls are never loaded until they become visible (or are executed programmatically), regardless of the value assigned to *loadOnClick.*  
 
-Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, the previously declared groups are added to a new tab labeled “Home”:  
+ToolTips are defined using the ToolTip sub-element and can span as many lines as necessary. The image attribute is used to supply an image that will appear next to the tip text. Command ToolTips also support a *disabledText* element; this string becomes the ToolTip whenever the command is disabled.  
 
-```xml
-  <tabs>
-    <tab id="esri_mapping_homeTab" 
-         caption="MAP" 
-         condition="esri_mapping_pane_core" 
-         keytip="M">
-      <group refID="esri_core_clipboardGroup" />
-      <group refID="esri_mapping_navigateGroup" />
-      <group refID="esri_mapping_mapGroup" />
-      <group refID="esri_mapping_selectionGroup" />
-      <group refID="esri_mapping_inquiryGroup" />
-      <group refID="esri_mapping_labelingGroup" />
-    </tab>
-  </tabs>
-```
+Most controls support multiple sizes in the ribbon. For example, a button can render small (small icon only), middle (small icon with text), and large (large icon over text). Use the *smallImage* and *largeImage* attributes to specify unique images for the different sizes. Images don’t have to be graphics, you can also use XAML. Note, images are not flipped when running right to left; if the image should flip when running in this mode (for example, arrow buttons), set the *flipImageRTL* attribute to true. You can also use *overlayLargeImage* and *overlaySmallImage* to draw a graphic or XAML overtop of the corresponding images.
 
-Like controls, a tab’s relevance can be governed using a condition. The condition attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab will always be visible.  
+The following image shows three buttons (in red squares) in the three supported sizes:  
 
-Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. On the ribbon displayed below, there is a tab group containing three tabs:   
-
-![Featurelayer.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Featurelayer.png "Tab group")  
-
-Tab groups are declared within a *tabGroups* collection element and consist of an id, color, and caption. Tabs are associated with a tab group using the *tabGroupID* attribute.  
+![Ribbon2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
 
 ```xml
-  <tabGroups>
-    <tabGroup caption="FEATURE LAYER" id="esri_mapping_featureLayerTabGroup">
-      <color A="255" R="238" G="170" B="90" />
-      <borderColor A="0" R="251" G="226" B="195" />
-    </tabGroup>
-  </tabGroups>
-  
-  <tab id="esri_mapping_featureLayerAppearanceTab" 
-       caption="APPEARANCE" 
-       condition="esri_mapping_onlyFeatureLayersSelectedCondition" 
-       tabGroupID="esri_mapping_featureLayerTabGroup" 
-       keytip="JA">
-    <group refID="esri_mapping_layerScaleVisibilityGroup"/>
-    <group refID="esri_mapping_layerEffectsGroup" />
-    <group refID="esri_mapping_layerSymbology" />
-    <group refID="esri_mapping_layerExtrusion" />
-    <group refID="esri_mapping_layer3DGroup" />
-  </tab>
-```
-Tab groups are typically used in situations where the user temporarily enters a mode, such as “editing graphic elements.” Tab groups are not usually used with tabs that are perpetually visible (global tabs). Tabs in a tab group should have the same *condition*. If any tab in a tab group has a relevant condition, the entire tab group is displayed.  
 
-## Toolbars
+ <button refID="esri_mapping_zoomFullButton" size="small" />
+ <button refID="esri_core_editCutButton" size="middle" />
+ <button refID="esri_geoprocessing_selectByAttributeButton" size="large"/>
 
-The ribbon group supports an inner collection/grouping of controls into a toolbar. Toolbars are purely declarative, and their definition describes what the toolbar looks like according to how much space is available on the ribbon. Toolbars are designed to draw as one long control; if there are size constraints, the toolbar will stack its groups to save real estate. For example, when there is a lot of room on the ribbon, such as when the user expands the main window, all of the toolbar’s groups appear in one long row. As the application shrinks, the toolbar will move successive groups under one another. Only one toolbar should be declared in a group. The following example shows a toolbar with several combo boxes and buttons:  
-
-```xml
-  <toolbars>
-    <toolbar id="esri_mapping_labelTextSymbolFontToolbar">
-      <group>
-        <comboBox refID="esri_mapping_labelTextSymbolFontFamilyComboBox" />
-        <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox"/>
-        <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton"/>
-        <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" />
-      </group>
-      <group>
-        <comboBox refID="esri_mapping_labelTextSymbolFontStyleComboBox" />
-        <customControl refID="esri_mapping_labelTextSymbolColorPicker"/>
-      </group>
-    </toolbar>
-  </toolbars>
 ```
 
-## Panes
+The *disableIfBusy* element is used to signal that the control should be disabled whenever the primary worker thread is busy. This prevents work from queuing up. This element is true by default. Controls that always need to be enabled should set this to false.  
 
-The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated.   
+All control declarations support a *condition* attribute allowing the assignment of a condition. If the specified condition isn’t met, the control will be automatically disabled by the framework. In addition, controls remain unloaded until their condition is met. If no condition is specified, the control is assumed to be always relevant. See the Conditions and state section for more information.  
 
-![Dockpane.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Dockpane.png "Multiple panes")  
- 
-Panes are declared within a panes collection element:  
+Controls are implemented by inheriting from the appropriate plug-in derived base class.  
 
-```xml
-  <panes>
-    <pane id="acme_MapPane" 
-          caption="Map" 
-          className="MapPane" 
-          smallImage="Images\Map16.png" 
-          loadingMessage="Initialize..."
-          defaultTab="acme_MapTab" 
-          defaultTool="acme_ZoomTool">
-      <content className="MapPaneView"/>
-    </pane>
-  </panes>
-```
-
-Panes can be associated with a default tab, and/or a default tool, so that if no other relevant tool or tab is already selected, the default will automatically be selected when the pane is activated.   
-
-Panes are composed of three parts: a DAML definition, a controller, and a view. The controller is similar to what you’ve seen with custom controls and must inherit from the framework Pane base class. The view component is the custom appearance of the control, and this class typically derives from a WPF UserControl. The DAML *className* attribute defines the controller, and the content element defines the view. When the pane in instantiated, the controller is set as the data context of the view. This allows for a view/view-model relationship and all the benefits that accompany this pattern.  
+The Button class shown below is typical of controls: The virtual *OnClick* is overridden by the leaf class and used to perform whatever custom behavior is desired.  
 
 ```C#
-  class MapPane : ArcGIS.Desktop.Framework.Contracts.Pane
+  sealed class ShowPeopleSheet : ArcGIS.Desktop.Framework.Contracts.Button
   {
-    protected override Task InitializeAsync()
+    protected override void OnClick()
     {
-      // Initialize instance...
-      return Task.FromResult(0);
-    }
-  
-    protected override Task UninitializeAsync()
-    {
-      // Uninitialize instance...
-      return Task.FromResult(0);
-    }
-  
-    protected override void OnActivate(bool isActive)
-    {
-      // Called when activated/deactivated
+      User user = new User();
+      user.FirstName = "Michael";
+      user.LastName = "Faraday";
+      PropertySheet.Show("UserManager", null, user);
     }
   }
 ```
 
-Panes are managed by the *PaneCollection* class, which is available via *FrameworkApplication.Panes*. Panes are created programmatically using the *PaneCollection.Create* method. This method has an additional overload that allows the caller to pass user defined data; the appropriate constructor will be called on the pane derived class depending on which version of Create is called. After the pane’s constructor is called, the pane’s *InitializeAsync* function is called to give it a chance to initialize asynchronously if necessary. Similarly, when a pane is closed, its *UninitializeAsync* function is called. The *PaneCollection* class also holds the *ActivePane* and has methods for finding and activating existing panes.  
+Controls can update their properties—for example, caption and ToolTip—at run time, and these changes will automatically reflect in the application.   
 
-Each pane instance has an associated instance identifier *(InstanceID)* that allows users to differentiate between multiple instances of the same pane. Panes can further override *ContentID* to provide a custom identifier.  
+```C#
+  protected override void OnClick()
+  {
+    this.Caption = "New Caption";
+    this.Tooltip = "New Tooltip";
+    this.Checked = true;
+  }
+```
+All controls can be accessed and updated at run time using the *FrameworkApplication.GetPlugInWrapper* function. The *Checked* property is used by buttons and checkboxes to show a checked appearance.
 
-Panes directly receive mouse and keyboard events; if not handled, the events are forwarded to the current tool if active.  
+```C#
+  protected override void OnClick()
+  {
+    IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("acme_ZoomBtn");
+    wrapper.Caption = "New Caption";
+    wrapper.Tooltip = "New Tooltip";
+  }
+```
+To support accessibility, an appropriate *keytip* should be supplied for each control. The character or characters chosen should make sense and should not conflict with any existing keytips (for controls on the same ribbon); keytips can consist of multiple characters to disambiguate if necessary.
 
-As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes play a critical role in governing application operations.  
+#### Extended Captions
+Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To resolve this, use the *extendedCaption* attribute to provide more details. The extendedCaption appears alongside the caption _in parentheses_ in the Customize the Ribbon and Task dialogs.
 
-## Dock panes
+```c#
+  <tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" condition="esri_layouts_polygonCondition" tabGroupID="esri_layouts_polygonTabGroup">
+      <group refID="esri_layouts_polygonFormatGroup" />
+      <group refID="esri_layouts_textFormatGroup" />
+      <group refID="esri_layouts_sizeAndPositionGroup" />
+  </tab>
+```
 
-In addition to panes, the framework also supports dock panes, which often supplement panes by providing more context. Dock panes are modeless dialog boxes that can be docked at the top, right, left, or bottom of the view area within the application. Dock panes can also be grouped with other dock panes and docked relative to each other (that is, below, above, and so on) and can also be un-docked and floated. Finally, dock panes support being pinned and un-pinned so that they slide back into the application frame to save space. The application framework persists and preserves the docking state of each dock pane so that when shown in subsequent sessions, they appear in the same position.  
+### Button
+
+Buttons are simple controls that respond to an *OnClick* event. Use the Checked property for a checked appearance.  
+
+```xml
+  <button id="acme_AddFromFileButton"
+      className=" AddFromFile"
+      caption="Add from file"
+      keytip="AF"
+      largeImage="Images\AddFromFile32.png"
+      smallImage="Images\AddFromFile16.pngg">
+    <tooltip heading="Add from file" image="Images\AddFromFile16.png">
+      Add spatial data files to the project
+      <disabledText>Requires an open project with a map</disabledText>
+    </tooltip>
+  </button>
+```
+
+Buttons are implemented by deriving from the Button base class.
+
+```C#
+  sealed class AddFromFile : ArcGIS.Desktop.Framework.Contracts.Button
+  {
+    protected override void OnClick()
+    {
+      base.OnClick();
+    }
+  }
+```
+
+### Check box
+
+Check boxes work exactly the same as buttons.  
+
+```xml
+  <checkBox id="acme_AutoSave"
+            className="AutoSave"
+            caption="Auto Save"
+            keytip="AS">
+    <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits.</tooltip>
+  </checkBox
+```
+
+### Combo box
+
+The combo box allows users to select an item from a drop-down list or optionally to enter new text in the text box of the control. ComboBox typically contains a collection of ComboBoxItem objects but can contain a collection of objects of any type (such as string or image).
+
+The *IsEditable* and *IsReadOnly* attributes specify how the ComboBox behaves.  
+
+
+<table>
+<tr>
+<th></th><th>IsReadOnly true</th><th>IsReadOnly false</th>
+</tr>
+<tr>
+<th rowspan="4">IsEditable true</th>
+<td>Cannot select an item in the ComboBox by entering a string.</td>
+<td>Can select an item in the ComboBox by entering a string.</td>
+</tr>
+<tr>
+<td>Cannot enter a string that does not correspond to an item in the ComboBox.</td>
+<td>Can enter a string that does not correspond to an item in the ComboBox.</td>
+</tr>
+<tr>
+<td>Can select part of the string in the ComboBox text box.</td>
+<td>Can select part of the string in the ComboBox text box. </td>
+</tr>
+<tr>
+<td>Can copy the string in the ComboBox text box but cannot paste a string into the ComboBox text box.</td>
+<td>Can copy or paste the string in the ComboBox text box.</td>
+</tr>
+<tr>
+<th rowspan="4">IsEditable false</th>
+<td>Can select an item in the ComboBox by entering a string. </td>
+<td>Can select an item in the ComboBox by entering a string. </td>
+</tr>
+<tr>
+<td>Cannot enter a string that does not correspond to an item in the ComboBox. </td>
+<td>Cannot enter a string that does not correspond to an item in the ComboBox. </td>
+</tr>
+<tr>
+<td>Cannot select part of the string in the ComboBox. </td>
+<td>Cannot select part of the string in the ComboBox. </td>
+</tr>
+<tr>
+<td>Cannot copy or paste the string in the ComboBox.</td>
+<td>Cannot copy or paste the string in the ComboBox.</td>
+</tr>
+</table>
+
+In most cases, combo boxes are filled with **ComboBoxItem** objects, but you can fill them with any object you’d like. When custom items are added to a combo box, a custom item template is usually used.
+
+```xml
+  <comboBox id="acme_ComboBox1" 
+            caption="ComboBox 1" 
+            className="ComboBox1" 
+            itemWidth="140" 
+            isEditable="false"
+            isReadOnly="true" 
+            resizable="true">
+    <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+  </comboBox>
+```
+
+Combo boxes are implemented by deriving from the ComboBox base class.
+
+```C#
+  sealed class AcmeCombo : ArcGIS.Desktop.Framework.Contracts.ComboBox
+  {
+    public AcmeCombo()
+    {
+      FillCombo();
+    }
+  
+    private void FillCombo()
+    {
+      // Add 6 items to the combobox
+      for (int i = 0; i < 6; i++)
+      {
+        string name = string.Format("Item {0}", i);
+        Add(new ComboBoxItem(name));
+      }
+  
+      // Select first item
+      SelectedItem = ItemCollection.FirstOrDefault();
+    }
+  
+    protected override void OnSelectionChange(ComboBoxItem item)
+    {
+      // Do work    
+    }
+  }
+```
+
+### Custom Control
+
+To create a custom control, write a general WPF System.Windows.Controls.UserControl and associate it with a customControl tag in the Config.DAML. For example:
+
+```xml
+  <customControl id="Module1_CustomControl1" caption="A Custom Control" 
+                 className="CustomControlViewModel" loadOnClick="false">
+            <content className="CustomControlView"/>
+            <tooltip heading="">Illustrates a Custom Control</tooltip>
+  </customControl>
+
+```
+
+and in the Add-in add the following UserControl xaml:
+
+```xml
+  <UserControl x:Class="CustomControlView"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+               mc:Ignorable="d" 
+               d:DesignHeight="68" d:DesignWidth="90">
+      <Grid>
+          ...
+      </Grid>
+  </UserControl>
+```
+
+Custom controls support an *isDropDown* attribute in DAML which signals the framework to draw the custom control as the pop-up window part of a drop down button. This is very similar to a drop down gallery except the author has complete control over the pop-up UI. Custom control should have a height of 22 pixels for the small group item size and 68 pixels for the large group item size.
+
+### Dynamic menu
+
+Unlike regular menus, which are purely declarative (defined only in DAML), dynamic menus are populated at run time. Derived classes must add items in their *OnPopup* override, which is invoked before the menu opens. Dynamic menus can contain simple items consisting of a caption and image, or references to existing DAML controls including other dynamic menus. The *OnClick* override is invoked with the specified index when an item is clicked. All menu items are cleared after the pop-up closes.  
+
+Dynamic menus can reside directly on the ribbon or on other menus. If the dynamic menu is on a menu and the *inline* attribute is set to true, the items will be added directly onto the hosting menu instead of being added to a pull-right submenu.   
+
+```xml
+  <dynamicMenu caption="Acme Menu"
+                className="DynoMenu"
+                id="acme_dynoMenu"
+                largeImage="Images\MenuImage32.png"
+                smallImage="Images\MenuImage16.png" >
+    <tooltip heading="Heading" image="Images\MenuImage16.png">Some text</tooltip>
+  </dynamicMenu>
+```
+
+Dynamic menus are implemented by deriving from the DynamicMenu base class. The following example shows three types of buttons being added: a delegate menu item, a regular menu item, and several DAML buttons:  
+
+```xml
+  sealed class DynoMenu : ArcGIS.Desktop.Framework.Contracts.DynamicMenu
+  {
+    internal delegate void MathAction(double number);
+  
+    protected override void OnPopup()
+    {
+      double angle = 28.0;
+  
+      MathAction action = Test;
+  
+      this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, false, action, angle);
+      this.Add("item 2", @"pack://application:,,,/Images/Image2.png");
+      this.AddSeparator();
+      this.AddReference("acme_basicButton");
+      this.AddReference("acme_basicMenu");
+      this.AddReference("acme_basicGallery");
+    }
+  
+    protected override void OnClick(int index)
+    {
+      switch (index)
+      {
+        case 1:
+          System.Windows.MessageBox.Show("2nd item");
+          break;
+      }
+    }
+  
+    private void Test(double angle)
+    {
+      System.Windows.MessageBox.Show(angle.ToString());
+    }
+  }
+```
+
+### Edit box
+
+Edit boxes provide a convenient means for users to enter text within a control on a ribbon tab. The edit box can be configured to appear with or without a caption. The *sizeString* attribute is used to establish the width of the control through a string that is representative of the kind of input that will appear in the control; the edit hint can also be updated at run time. Use the *DataType* attribute (string, double, or int) to specify the type of edit box and the format attribute to control the representation of numeric values.  
+
+```xml
+  <editBox id="acme_Currency" caption="Currency:"
+           className="CurrencyEditBox"
+           dataType="double"
+           format="C" keytip="CC" 
+           sizeString="$9.99"/>
+```
+
+Edit box controls are implemented by deriving from the EditBox base class.  
+
+```C#
+  sealed class CurrencyEditBox : ArcGIS.Desktop.Framework.Contracts.EditBox
+  {
+    protected override void OnEnter()
+    {
+      // Do work
+    }
+  }
+```
+
+C# format examples:  
+
+```C#
+  decimal value = 123.456m;
+  Console.WriteLine(value.ToString("C2"));
+  // Displays $123.46
+
+  value = -12345;
+  Console.WriteLine(value.ToString("D"));
+  // Displays -12345
+  Console.WriteLine(value.ToString("D8"));
+  // Displays -00012345
+```
+
+### LabelControl
+
+If you just want to add a string to the ribbon, you can use LabelControl.
+
+```xml
+  <labelControl id="acme_label" 
+                caption="the quick brown fox jumps over the lazy dog" 
+                hasTwoLines="true"/>
+```
+![AddinTab2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
+
+
+### Spinner
+
+The Spinner control edits doubles like an edit box, except it additionally provides increment and decrement buttons and supports a range established with *minimum* and *maximum* attributes. You can also specify default and *increment* values. Use the format attribute to control how the double is displayed. For example, use "C" to present a currency or F4 for a double with four decimals. In addition, use the *suffix* attribute to tag on a trailing string such as a percent sign (%).  
+
+Spinners do not support delay loading with *loadOnClick*, they are instantiated when they become visible.
+
+```xml
+  <spinner id="acme_spinner" 
+           caption="Spin" 
+           className="RotateSpinner" 
+           format="F1" 
+           defaultValue="45"
+           maximum="90" 
+           minimum="0"
+           increment="1" 
+           keytip="dz" 
+           suffix="&#176;">
+    <tooltip image="Images\Angle16.png" heading="Rotate">Specify rotation angle
+      <disabledText>No item selected.</disabledText>
+    </tooltip>
+  </spinner>
+```
+![Spinner.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
+
+Spinner controls are implemented by deriving from the Spinner base class.
+
+```C#
+  sealed class RotateSpinner : ArcGIS.Desktop.Framework.Contracts.Spinner
+  {
+    protected override void OnValueChanged(double? value)
+    {
+      // Do work
+    }
+  }
+```
+
+### Tool
+
+Tools look very similar to buttons, except they automatically stay checked after being selected. Tools also work in conjunction with the current pane.
+
+```xml
+  <tool id="acme_zoomTool"
+        caption="Zoom"
+        className="ZoomTool"
+        keytip="ZT">
+    <tooltip heading="Zoom" image="Images\Zoom16.png">Zoom the map.
+      <disabledText>No active map.</disabledText>
+    </tooltip>
+  </tool>
+```
+Tools are implemented by deriving from the Tool base class. Tools can opt to override the mouse and keyboard events if need be. In this example, the Tool wants to receive the `OnMouseUp` event so it must first signal to Pro that it is handling the `OnMouseDown` otherwise Pro will consume the message.
+
+```C#
+  sealed class ZoomTool : ArcGIS.Desktop.Framework.Contracts.Tool
+  {
+    protected override void OnMouseDown(MouseButtonEventArgs e)
+    {
+      // Do work - set handled to true to receive mouse messages
+      e.Handled = true;
+    }
+  
+    protected override void OnMouseUp(MouseButtonEventArgs e)
+    {
+      switch (e.ChangedButton)
+      {
+        case MouseButton.Right:
+          e.Handled = true;
+          ContextMenu menu = FrameworkApplication.CreateContextMenu("acme_AddDataMenu");
+          menu.IsOpen = true;
+          break;
+        // etc …
+        }
+    }
+  }
+```
+A default tool can be assigned when declaring a pane; this tool will be automatically selected when an instance of the pane is created. When working with multiple panes, the active tool may change automatically to reflect the incoming pane. When returning to the original pane, the system will try to re-activate the most recently used tool for the pane type.    
+
+## Dock pane
+
+Dock panes are modeless dialog boxes that can be docked at the top, right, left, or bottom of the view area within the application. Dock panes can also be grouped with other dock panes and docked relative to each other (that is, below, above, and so on) and can also be un-docked and floated. Finally, dock panes support being pinned and un-pinned so that they slide back into the application frame to save space. The application framework persists and preserves the docking state of each dock pane so that when shown in subsequent sessions, they appear in the same position.  
 
 Dock panes are singletons—there is never more than one instance of a particular dock pane—and once created, they are not destroyed until the application is closed.  
 
@@ -1368,11 +1503,68 @@ All dock panes must derive from the *DockPane* base class which in turn inherits
   }
 ```
 
-## Property sheets and pages
+## Pane
+
+The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated.   
+
+![DockPane2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
+ 
+Panes are declared within a panes collection element:  
+
+```xml
+  <panes>
+    <pane id="acme_MapPane" 
+          caption="Map" 
+          className="MapPane" 
+          smallImage="Images\Map16.png" 
+          loadingMessage="Initialize..."
+          defaultTab="acme_MapTab" 
+          defaultTool="acme_ZoomTool">
+      <content className="MapPaneView"/>
+    </pane>
+  </panes>
+```
+
+Panes can be associated with a default tab, and/or a default tool, so that if no other relevant tool or tab is already selected, the default will automatically be selected when the pane is activated.   
+
+Panes are composed of three parts: a DAML definition, a controller, and a view. The controller is similar to what you’ve seen with custom controls and must inherit from the framework Pane base class. The view component is the custom appearance of the control, and this class typically derives from a WPF UserControl. The DAML *className* attribute defines the controller, and the content element defines the view. When the pane in instantiated, the controller is set as the data context of the view. This allows for a view/view-model relationship and all the benefits that accompany this pattern.  
+
+```C#
+  class MapPane : ArcGIS.Desktop.Framework.Contracts.Pane
+  {
+    protected override Task InitializeAsync()
+    {
+      // Initialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override Task UninitializeAsync()
+    {
+      // Uninitialize instance...
+      return Task.FromResult(0);
+    }
+  
+    protected override void OnActivate(bool isActive)
+    {
+      // Called when activated/deactivated
+    }
+  }
+```
+
+Panes are managed by the *PaneCollection* class, which is available via *FrameworkApplication.Panes*. Panes are created programmatically using the *PaneCollection.Create* method. This method has an additional overload that allows the caller to pass user defined data; the appropriate constructor will be called on the pane derived class depending on which version of Create is called. After the pane’s constructor is called, the pane’s *InitializeAsync* function is called to give it a chance to initialize asynchronously if necessary. Similarly, when a pane is closed, its *UninitializeAsync* function is called. The *PaneCollection* class also holds the *ActivePane* and has methods for finding and activating existing panes.  
+
+Each pane instance has an associated instance identifier `InstanceID` that allows users to differentiate between multiple instances of the same pane. Panes can further override `ContentID` to provide a custom identifier. `ContentID` correlates to the id defined on the `<pane ...></pane>` element in the DAML.
+
+Panes directly receive mouse and keyboard events; if not handled, the events are forwarded to the current tool if active.  
+
+As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes play a critical role in governing application operations.  
+
+
+## Property sheet and page
 
 Property sheets hold a collection of individual unrelated property pages. Each page contains controls for setting a group of related properties. A property sheet can be shown modal or modeless. 
 
-![Layerproperties.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties.png "Property sheet and pages")   
+![Layerproperties2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
 
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 
@@ -1402,32 +1594,185 @@ The property sheet dialog box includes a title bar and several buttons: OK, Canc
 
 Finally, when a property sheet closes, each loaded page will have its *Page.Uninitialize* invoked where it can perform any necessary cleanup.
 
-## Backstage  
 
-Backstage is a full-screen user interface view that exposes additional functionality for the application and current project. Backstage consists of tabs and buttons. Each tab is scoped to a particular task and presents its own user interface. Buttons are simply commands that perform an operation and have no additional user interface in the backstage.  
+## Tab and group
 
-![Backstage.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Backstage.png "Backstage tabs and buttons")  
+You’ll note that declaring a control does not establish where and how the control will actually appear. The location of controls on the ribbon, including their size and relative placement, is established using the *group* and *tab* elements.  
+
+ArcGIS Pro uses the ribbon paradigm popularized by newer versions of Microsoft Office. The ribbon consists of a single fixed toolbar containing one or more tabs. The number of available (visible) tabs can vary dynamically depending on the state of the application. Tabs are activated through user interaction (clicks), or when directed by code running within the application.  
+
+Each tab is composed of one or more groups, small rectangular regions having a caption and containing one or more controls. The representation of controls within groups varies depending on how frequently the control is expected to be used, and it is configured declaratively in the DAML. Frequently used controls should be large and obvious, while less frequently used tools should be smaller. In addition, controls are typically paired with a caption to make their function more obvious.  
+
+![Tabs2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
  
-Backstage tabs are also contextual and will appear disabled in they specify a condition that has not been satisfied.  
-
-Like panes, dock panes, and property pages, a custom backstage tab has two components: a component class that derives from *BackstageTab* and a view class that derives from *FrameworkElement*, typically a UserControl. Backstage tabs must be defined in DAML.  
+Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. Groups are declared as lists of controls within a *groups* container element.  
 
 ```xml
-  <backstage>
-    <insertButton refID="acme_Save"/>
-    <insertTab id="acme_Open"
-                caption="Open"
-                className="AcmeOpenProjectCmd"
-                keytip="OO">
-      <content className="AcmeOpenProjectView"/>
-    </insertTab>
-    <insertButton refID="acme_Exit"/>
-  </backstage>
+  <groups>
+    <group id="esri_mapping_navigateGroup" caption="Navigate" 
+           launcherButtonID="esri_mapping_navigationOptionsButton" 
+           smallImage="Images/3DNavigationTool16.png" 
+           launcherKeytip="NG">
+      <tool refID="esri_mapping_exploreSplitButton" size="large" />
+      <button refID="esri_mapping_zoomFullButton" size="small" />
+      <button refID="esri_mapping_fixedZoomInButton" size="small" />
+      <button refID="esri_mapping_prevExtentButton" size="small" />
+      <button refID="esri_mapping_zoomToSelectionButton" size="small" />
+      <button refID="esri_mapping_fixedZoomOutButton" size="small" />
+      <button refID="esri_mapping_nextExtentButton" size="small" />
+      <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large" />
+    </group>  
+    <group id="esri_mapping_labelingLayerGroup" caption="Layer"
+         smallImage="Images/LabelingRibbonLayer16.png" keytip="ZL">
+      <button refID="esri_mapping_labelLayerEnableButton" size="large" />
+    </group>
+    <group id="esri_mapping_labelingGroup" caption="Labeling"
+           smallImage="Images/MapRibbonLabeling16.png" keytip="ZL">
+      <button refID="esri_mapping_labelPauseButton" size="middle" />
+      <button refID="esri_mapping_labelViewUnplacedButton" size="middle" />
+      <menu refID="esri_mapping_labelingOptionsMenu" size="middle"/>         
+    </group>
+  </groups>
+```
+
+In the example above, several groups are declared, and each group lists its contents. Note that the elements refer to previously declared controls. Notice how buttons, for example, specify their image in their declaration under controls, but their size is specified in the group. This is because the same control can appear differently in more than one group (large in group A, but small in group B). Use a label control to provide additional textual information for a group; use a separator to segregate multiple controls in the same group.  
+
+The visibility of the group can be controlled via its "condition" attribute. If the associated condition is true then the group will be visible (on a tab or menu when the tab or menu is visible). If the condition is false then the group will not be visible (when the tab or menu is visible). Using conditions on groups, therefore, it is possible to toggle group visibility in response to different actions or events within the Pro session.  
+
+The group element has an "appearsOnAddInTab" attribute. If this attribute is set to "true" all controls defined within that group will be placed in the ADD-IN tab. This is a quick method to get your controls onto the Pro ribbon without the need to define a new Tab.  The code snippet below creates a "Dynamic Menu" group with one "Tool" on the ADD-IN tab.
+
+```xml
+  <group id="DynamicMenu_Group1" caption="Dynamic Menu" appearsOnAddInTab="true">
+            <!-- host controls within groups -->
+            <tool refID="DynamicMenu_FeatureSelectionDynamic" size="large" />
+  </group>
+```
+
+Like controls, existing groups can be modified in DAML. The following example inserts a new button into an existing group and removes a button:  
+
+```xml
+  <updateModule refID="esri_mapping">
+    <groups>
+      <updateGroup refID="esri_mapping_navigateGroup">
+        <insertButton refID="acme_FullExtent" 
+                      insert="before" 
+                      placeWith="esri_mapping_zoomFullButton" 
+                      separator="true"/>
+        <deleteButton refID="esri_mapping_fixedZoomOutButton"/>
+      </updateGroup>
+    </groups>
+  </updateModule>
+```
+
+Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, the previously declared groups are added to a new tab labeled “Home”:  
+
+```xml
+  <tabs>
+    <tab id="esri_mapping_homeTab" 
+         caption="MAP" 
+         condition="esri_mapping_pane_core" 
+         keytip="M">
+      <group refID="esri_core_clipboardGroup" />
+      <group refID="esri_mapping_navigateGroup" />
+      <group refID="esri_mapping_mapGroup" />
+      <group refID="esri_mapping_selectionGroup" />
+      <group refID="esri_mapping_inquiryGroup" />
+      <group refID="esri_mapping_labelingGroup" />
+    </tab>
+  </tabs>
+```
+
+Like controls, a tab’s relevance can be governed using a condition. The condition attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab will always be visible.  
+
+Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. On the ribbon displayed below, there is a tab group containing three tabs:   
+
+![FeatureLayer2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/FeatureLayer2.png "Tab group")  
+
+Tab groups are declared within a *tabGroups* collection element and consist of an id, color, and caption. Tabs are associated with a tab group using the *tabGroupID* attribute.  
+
+```xml
+  <tabGroups>
+    <tabGroup caption="FEATURE LAYER" id="esri_mapping_featureLayerTabGroup">
+      <color A="255" R="238" G="170" B="90" />
+      <borderColor A="0" R="251" G="226" B="195" />
+    </tabGroup>
+  </tabGroups>
+  
+  <tab id="esri_mapping_featureLayerAppearanceTab" 
+       caption="APPEARANCE" 
+       condition="esri_mapping_onlyFeatureLayersSelectedCondition" 
+       tabGroupID="esri_mapping_featureLayerTabGroup" 
+       keytip="JA">
+    <group refID="esri_mapping_layerScaleVisibilityGroup"/>
+    <group refID="esri_mapping_layerEffectsGroup" />
+    <group refID="esri_mapping_layerSymbology" />
+    <group refID="esri_mapping_layerExtrusion" />
+    <group refID="esri_mapping_layer3DGroup" />
+  </tab>
+```
+Tab groups are typically used in situations where the user temporarily enters a mode, such as “editing graphic elements.” Tab groups are not usually used with tabs that are perpetually visible (global tabs). Tabs in a tab group should have the same *condition*. If any tab in a tab group has a relevant condition, the entire tab group is displayed.  
+
+## Toolbar
+
+The ribbon group supports an inner collection/grouping of controls into a toolbar. Toolbars are purely declarative, and their definition describes what the toolbar looks like according to how much space is available on the ribbon. Toolbars are designed to draw as one long control; if there are size constraints, the toolbar will stack its groups to save real estate. For example, when there is a lot of room on the ribbon, such as when the user expands the main window, all of the toolbar’s groups appear in one long row. As the application shrinks, the toolbar will move successive groups under one another. Only one toolbar should be declared in a group. The following example shows a toolbar with several combo boxes and buttons:  
+
+```xml
+  <toolbars>
+    <toolbar id="esri_mapping_labelTextSymbolFontToolbar">
+      <group>
+        <comboBox refID="esri_mapping_labelTextSymbolFontFamilyComboBox" />
+        <comboBox refID="esri_mapping_labelTextSymbolFontSizeComboBox"/>
+        <button refID="esri_mapping_labelTextSymbolIncreaseSizeButton"/>
+        <button refID="esri_mapping_labelTextSymbolDecreaseSizeButton" />
+      </group>
+      <group>
+        <comboBox refID="esri_mapping_labelTextSymbolFontStyleComboBox" />
+        <customControl refID="esri_mapping_labelTextSymbolColorPicker"/>
+      </group>
+    </toolbar>
+  </toolbars>
+```
+
+## Wizard
+
+Wizards are somewhat like Property sheets, they are declared at the root level (outside of a module). Wizards are themselves purely declarative, you just have to create and list the pages. You cannot update a wizard. Wizards can either hide or show a list of their page constituents (see graphics below). If the list of pages is visible, users can jump to any page at any time unless CanJumpTo on the target page objects. A subtle red underscore indicates the currently invalid pages – the page tooltips also signal invalidity. When the page list is hidden, users cannot advance to the next page until the current page is valid. Finish is enabled only when all the pages are valid.
+
+This DAML example shows the definition for the geodatabase "New Feature Class" wizard:
+
+```xml
+<wizards>
+    <insertWizard id="esri_Geodatabase_FeatureClassWizard" caption="New Feature Class"
+                  pageHeight="400" pageWidth="600"
+                  isPageListVisible="true"
+                  resizable="true">
+      <page id="esri_Geodatabase_FeatureClassPage1" caption="Name" className="Wizards.WizardPage1">
+        <tooltip>Step 1</tooltip>
+        <content className="Wizards.WizardView1"/>
+      </page>
+  </wizards>
+```
+
+![wizard](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
+
+Use the static `FrameworkApplication.ShowWizard` method to open a wizard. Pass the id as well as any data you want the pages to work with. If the wizard is cancelled, false is returned; Finish returns true.
+
+```cs
+protected override void OnClick()
+{
+  bool? success = FrameworkApplication.ShowWizard("esri_Geodatabase_FeatureClassWizard", new TestData());
+  ...
+```
+
+You create pages for the wizard by inheriting from WizardPage
+
+```cs
+internal class CustomWizardPage1 : ArcGIS.Desktop.Framework.Contracts.WizardPage {
+
 ```
 
 ## UI controls
 
-#### Burger button
+### Burger button
 
 ArcGIS Pro has a few UI controls that can be used in your add-ins and configurations.  They are listed below:
 
@@ -1448,7 +1793,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ![burgercontrol](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 
-#### Circular animation
+### Circular animation
 
 The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs as when we rotate the ring.
 
@@ -1460,7 +1805,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ![CircularAnimation](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
-#### Message label
+### Message label
 
 [ArcGIS message label control](http://pro.arcgis.com/en/pro-app/sdk/api- reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
 
@@ -1475,7 +1820,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 ![MessageLabel](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
 
 
-#### Search textbox
+### Search textbox
 
 The [Search TextBox control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides optional search history menu.
 
@@ -1493,7 +1838,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ![SearchTextBox-Auto](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
 
-#### Waiting cursor
+### Waiting cursor
 
 The [waiting cursor control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15067.html) is a custom waiting indicator control in ArcGIS.Desktop.Framework.dll. The animation starts when the control is loaded and stops when invisible or unloaded.
 
@@ -1503,134 +1848,6 @@ The [waiting cursor control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/
 
 ![WaitingCursor](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
-### Runtime API
-The main object in the framework graph is the FrameworkApplication object, which represents the running application. From FrameworkApplication, you can access the PaneCollection, which holds the currently open Panes and allows you to create new ones. FrameworkApplication also provides a reference to DockPaneManager, which allows you to find and create DockPanes. The PropertySheet class has static methods to show a specified sheet. The Categories class exposes a static method to get components registered in a particular category.  
-
-![RuntmeAPI.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/RuntimeAPI.png "Runtime API")  
- 
-## Condition and state
-
-The framework incorporates a mechanism for triggering the activation of customizations based on user-defined conditions. Unlike classic events or callbacks, the binding between condition and customizations is provided statically—declaratively—using DAML. This mechanism provides a simplified and declarative means for expressing when various GUI elements such as ribbon tabs, dock panes, buttons, and tools should and shouldn’t be visible or enabled within the application. The goal here is to present an uncluttered user interface “tuned” for the activity currently at hand. Using conditions also ensures that code modules and their associated resources are loaded and consumed only when they are relevant. The use of conditions and state also simplifies coding by greatly reducing the need for complex and largely redundant event wiring associated with more traditional models.  
-
-Before discussing how context triggered activation actually works, two important terms need to be defined:  
-
-**State**—States are named Boolean values that symbolize a particular aspect of the application’s overall status; for example, whether a particular view is active, or whether a particular type of feature is selected. States are declared using ordinary character strings. To avoid name collisions, they are typically named using the PlugIn naming convention.   
-
-**Condition**—Conditions are DAML expressions composed of one or more states, such as (A or B), where both A and B are states. Conditions themselves are named so that they can be referenced by those DAML elements that permit the use of conditions; for instance, a custom ribbon tab can automatically become visible when a map view is active, and hidden when any other type of view is active.   
-
-### Declaring state and condition  
-
-State and condition are declared using DAML elements as follows:  
-
-A simple condition (consisting of only one state):
-
-```xml
-  <conditions>
-    <insertCondition id="aSimpleCondition">
-      <state id="someState"/>
-    </insertCondition>
-  </conditions>
-  
-  A more complex condition:
-  
-  <conditions>
-    <insertCondition id="aMoreComplexCondition">
-      <and>
-        <state id="someState"/>
-        <or>
-          <state id="someOtherState"/>
-          <state id="yetAnotherState"/>
-        </or>
-      </and>
-    </insertCondition>
-  </conditions>
-```
-
-The above condition evaluates to (someState AND (someOtherState OR yetAnotherState)).   
-
-Conditions are defined at the root level in the DAML file—outside the scope of any module block—since they are simply expressions (without an active aspect) and do not need to be associated with any controlling module. Conditions should be considered global in scope. The Boolean operators And, Or, and Not can be combined recursively to form complex conditional expressions if necessary, but conditions themselves cannot be used (recursively) in place of states within another condition block.    
-
-Conditions are associated with a particular plug-in using the *condition* attribute. The following XML fragment specifies that this tab should appear whenever the active view is a map view:  
-
-```xml
-  <tab id="myTab" caption="New Tab" condition="esri_mapping_MapView"/>
-```
-
-### State activation
-
-The framework defines a fixed set of activation behaviors that can be triggered using conditions. States are maintained in state tables, where state is said to be activated if the state exists in the table, and deactivated otherwise. While the application runs, the state tables within the framework are periodically monitored for changes. When a change is detected, the tables are matched against any conditions currently defined, and the appropriate activation (or deactivation) is triggered in response.  
-
-The following table summarizes the currently defined activation behaviors along with the type of Plugins they apply to:  
-
-<table>
-
-	<tr>
-		<th width ="25%">Plugin Type</th><th width="75%">Framework Provided Activation</th>
-	</tr>
-	<tr>
-		<td>Ribbon Tab</td><td>Tab is shown or hidden based on the associated condition.  When the tab first appears, other objects that appear on the tab may load if they are visible.</td>
-	</tr>
-	<tr>
-		<td>DockPane</td><td>DockPane is shown based on the associated condition.  The DockPane object will not be loaded or created until the condition is initially met.</td>
-	</tr>
-	<tr>
-		<td>Controls (Buttons, Tools, etc.)</td><td>Control plug-ins are enabled and disabled based on their associated condition. The Control Plugin object will not be loaded or created until the condition is initially met, and thereafter, OnUpdate will not be called unless the supplied context is currently satisfied. Note that the loadOnClick attribute is checked after the condition, so loadOnClick controls will still appear disabled if their condition hasn’t yet been satisfied. <br> Buttons and check boxes also have a checkedCondition whereby their checked state is automatically set based on their specified condition.</td>
-	</tr>
-	<tr>
-		<td>BackStage</td><td>BackStage tabs, like Controls, are disabled if they specify a condition that is not satisfied.</td>
-	</tr>
-	<tr>
-		<td>Property Sheet Page</td><td>Pages that specify a condition will not appear in a property sheet if the condition is not met.</td>
-	</tr>
-</table>
-
-### Implicit and explicit state  
-
-States can be either implicit or explicit. Implicit states are those that are intrinsically defined and controlled by the framework itself; these states are activated and deactivated automatically.   
-
-The framework currently defines the following implicit states:  
-
-<table>
-	<tr>
-		<th width="25%">Implicit State</th><th width="75%"">Details</th>
-	</tr>
-	<tr>
-		<td>Active Pane</td><td>The ID of the active pane is designated as an implicit state and activated when the pane is active.</td>
-	</tr>
-	<tr>
-		<td>Module Loaded</td><td>When a module is loaded, its ID is designated as an implicit state and activated. When unloaded, its ID is deactivated.</td>
-	</tr>
-</table>
-
-Explicit states are set manually using developer supplied code. The meanings of these states are usually defined by the developer and used to identify more specific types of context such as custom modes (“I’m editing”) or a custom status (“a raster layer is selected in the TOC”).   
-
-Explicit state changes are made by calling Activate or Deactivate on the State object:  
-
-```C#
-  // Called when a raster layer is selected.
-  State.Activate("esri_core_RasterLayerSelected");  
-  
-  // Called when editing mode is exited.
-  State.Deactivate("esri_core_EditingModeExited");  
-```
-
-### Locality of state  
-
-State tables are maintained at two levels within the framework: application level state, and pane level state. Each pane may have state that is relevant only to that instance and should not be altered if the user simply switches to another pane—for example, the current selection or current tool. For this reason, each pane instance maintains its own state table accessible via the Pane class:  
-
-```C#
-  // Deactivate a state associated with a particular view.
-  Pane.State.Deactivate("esri_mapping_FeatureSelected");  
-```
-
-Application level state contains global state relevant to the application as a whole such as the currently active view, or whether a particular module is currently loaded.  Application level state is accessed via the *Application* class.
-
-```C#
-  // Activate a state associated the application as a whole.
-  Application.State.Activate("esri_mapping_DigitizerEnabled");  
-```
-
-During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state).  
 
 ## Events
 
@@ -1650,7 +1867,6 @@ Publishers raise an event by retrieving the event from the **EventAggregator** a
 
 The PublishAsync method returns the caller a Task that does not need to process immediately. This is useful in cases where the event sinks need to make asynchronous calls in reaction to the event, and you as the publisher need to wait until all of the child tasks have completed and responded before continuing.  
 
-
 ### Subscribing
 
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
@@ -1664,7 +1880,7 @@ For a minimal or default subscription, the subscriber must provide a callback me
   }
 ```
 
-### Subscribing using strong references
+### Subscribing using Strong References
 
 If you're raising multiple events in a short period of time and have noticed performance concerns with them, you may need to subscribe with strong delegate references and manually unsubscribe from the event when disposing the subscriber.  
 
@@ -1674,55 +1890,7 @@ If you're raising multiple events in a short period of time and have noticed per
   FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
 ```
 
-## Component categories
 
-The framework supports a mechanism for registering components in a specific category. This mechanism relies on DAML declarations instead of registry settings. First a category is declared that is purely declarative—it has no active portion (code behind). The following DAML fragment shows an example category declaration:  
-
-```xml
-  <categories>
-    <insertCategory id="ProjectContainers"/>
-  </categories>
-  
-  Next, anyone who wants to register a type in a category does so as shown below. A component can optionally have a content subelement where it can define any DAML you want. In the following example, just a few attributes have been added, but this can be any DAML desired:
-  <categories>
-    <updateCategory refID="ProjectContainers">
-      <insertComponent id="MapContainer" className="MapContainer">
-        <content type="Map" displayName="Maps"/>
-      </insertComponent>
-    </updateCategory>
-  </categories>
-```
-
-You can also associate the category to any DAML commands by using ```categoryRefID``` and using the *content* subelement to define any custom data.   
-
-```xml
-  <button id="openMap" caption="Open" className="Controls.Cut" categoryRefID="ProjectContainers">
-    <tooltip/>
-    <content type="Map" displayName="Maps"/>
-  </button>
-```
-
-At run time, you can use the *GetComponentElements* function to retrieve all the components registered in a particular category. When a component is returned, you can call *GetContent* to get a *Systm.DAML.Linq.XElement* for the content node or *ReadAttribute* to simply read a string attribute. Call *CreateComponent* to instantiate a new instance of the component. Note *CreateComponent* throws exceptions when the category is associated to an existing DAML command.  
-
-```C#
-  Collection<ArcGIS.Desktop.Framework.ComponentElement> components;
-  components = Categories.GetComponentElements("ProjectContainers");
-  
-  // Check the components
-  foreach (ComponentElement component in components)
-  {
-    string value = component.ReadAttribute("type");
-    if (value != key)
-      continue;
-  
-    // ProjectItemContainers have a two stage creation mechanism
-    ProjectItemContainer container = null;
-    try
-    {
-      container = component.CreateComponent() as ProjectItemContainer;
-      if (container == null)
-        return null;
-```
 ## Undo/Redo framework
 
 To participate in the undo/redo framework, an operation must be created and added to the appropriate **ArcGIS.Desktop.Framework.OperationManager**. There isn't one operation stack for the application, each pane and dock pane determines how its operations are managed. For example, different maps have their own operation stack; deleting a feature in one map will not be undoable if the focus switches to a different map. Although each pane and dock pane are given the opportunity to provide their own *OperationManager*, they can elect to share the same one. For example, all map panes rely on an *OperationManager* managed by a Map object. This way, all the map panes for the same map share the same *OperationManager*. In this case, deleting a feature will show up in the undo/redo stack for all map panes showing this map.  
@@ -1904,53 +2072,11 @@ You can optionally change the drag adorner, which is a transparent image that sh
   uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
-# Configurable Extensions
-
-Add-in developers wanting to implement proprietary licensing logic can do so by implementing a **_Configurable Extension_**. Configurable extensions were introduced in 10.x and allowed developers to add their Add-ins to the Arcmap Extensions dialog box. ArcGIS Pro provides the same framework for Pro Add-in developers.
-
-Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension.
-
-![Licensing_1_Backstage.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_1_Backstage.png "Licensing backstage")  
-
-When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
-
-![Licensing_2_Enabled.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/Licensing_2_Enabled.png "Click to enable")
-
-Implementing a configurable extension for you Add-in is a two step process:
-
-1. Add an `<extensionConfig .../>` element to your Config.daml file within the `<insertModule ...></insertModule>` element.
-2. Implement `IExtensionConfig` on your Module class (**_optional_**, it is not required).
-
-The `<extensionConfig .../>` DAML element controls the content of the licensing tab External Extension list entry for your Add-in. Product name and message can be dynamically updated (eg to indicate a status) within your IExtensionConfig implementation. Product name and message are refreshed each time the enabled checkbox (for your list entry) is clicked.
-
-For example, the DAML shown below results in the following External Extension list entry:
-
-![LIcensing_3_Extension.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
-
-Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
-
-### JIT Loading
-
-By default, Add-in modules are JIT loaded (`<modules><insertModule .... autoLoad="false">...`). Add-ins that are configurable extensions can also be JIT loaded and do not have to be autoloaded (i.e. `autoLoad="true"`). JIT loaded Add-ins implement custom enabling (or licensing) logic when they are activated. Activation will occur when:
-
-1. Any of your custom UI components is clicked on the UI (button, tab, etc) or shown (e.g. dockpane, pane)
-2. The licensing tab of ArcGIS Pro is opened on the backstage.
-
-A convenient place to execute enabling or licensing logic would be in the constructor of your Add-in module. Add-in extension state can be set to one of three values:
-
-* Enabled: Developers should enable underlying add-in functionality.
-* Disabled: Developers should disable add-in functionality.
-* Unavailable: The extension is disabled and cannot be enabled via backstage. Developers should disable add-in functionality for the entire Pro session (that is, a restart should be required to clear an Unavailable state).
-
-The add-in developer is responsible for determining how the corresponding extension state is propagated within the add-in. The recommended method is to use a condition to enable or disable your Add-in functionality.
-
-For more information on how to implement a configurable extension please consult [ProGuide License Your Add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in)
-
-# Working with multithreading in ArcGIS Pro 
+## Working with Multithreading in ArcGIS Pro 
 
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  
 
-## Challenges for the multithreading programmer  
+### Challenges for the Multithreading Programmer  
 
 The following four key differences distinguish any multithreaded application—including ArcGIS Pro—from a classic single threaded application:  
 
@@ -1964,7 +2090,7 @@ The following four key differences distinguish any multithreaded application—i
 
 A full treatment of multithreaded programming is beyond the scope of this document, but the following information will cover the most common patterns along with how Esri’s APIs and threading model should be used to tackle each of the previously listed challenges.
 
-## The ArcGIS Pro internal threading model
+### The ArcGIS Pro internal threading model
 
 Esri engineers have placed a high priority on making ArcGIS Pro as easy to program against as possible in the new multithreaded architecture. To this end, ArcGIS Pro incorporates the latest asynchronous language features from Microsoft along with new application-specific threading infrastructure tailored to reduce coding complexity.  
 
@@ -1972,7 +2098,7 @@ In most cases, add-in developers should only need to contend with two threads: t
 
 ![Threadingmodel.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
 
-## Tasks and the task asynchronous pattern
+### Tasks and the task asynchronous pattern
 
 Methods within ArcGIS Pro SDK fall into three categories:
 
@@ -2017,7 +2143,7 @@ Note that the author now accomplishes the original goal with very little change,
   }
 ```
 
-## Using Run
+### Using Run
 
 When an asynchronous function is unavailable, you can easily write your own wrapper functions that internally execute one or more synchronous methods. The following sample uses the static Run method to queue the execution of the function WorkFunc to a random thread in the Task thread pool. Note that the click method immediately returns to the caller, while the WorkFunc continues to execute on the worker thread.  
 
@@ -2073,7 +2199,7 @@ The **await** operator can also be used in-line to obtain the result of the asyn
 ```
 There is a small overhead associated with **await**, so it’s always more efficient to call multiple synchronous methods within your own lambda than to call many asynchronous functions using await. This is particularly true when coding loops, where the cost of using await through hundreds or thousands of iterations will become substantial.  
 
-## Using QueuedTask   
+### Using QueuedTask   
 
 While Tasks are a regular fixture within any add-in code, Tasks need to be *dispatched* in ArcGIS Pro differently from traditional TAP. The framework provides a custom Task scheduler that should be used when dispatching Tasks that make calls to synchronous methods within ArcGIS Pro SDK. Rather than calling Task.Run however, add-in developers should call QueuedTask.Run instead.  
 
@@ -2110,7 +2236,7 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
 
-## Locking Guidelines
+### Locking Guidelines
 
 Here are a few basic recommendations for using locks safely.  This is not a definitive list and there are exceptions to some of these rules in very particular scenarios, but adherence will reduce the risk of problems such as GUI hangs, deadlocks, and crashes.
 
@@ -2152,7 +2278,7 @@ CancelableProgressors require an additional argument that specifies what the can
   public CancelableProgressorSource(string message, string cancelMessage, bool delayedShow = false)
 ```
 
-## Example method implementation using cancelation  
+### Example Method Implementation Using Cancelation  
 
 The specialized CancelableProgressor exposes a CancellationToken property that can be used to communicate cancellation. Within the method’s implementation, code running in loops should check the IsCancellationRequested property and exit the method by throwing an OperationCanceledException (which acknowledges the request for cancellation) as demonstrated below:    
 
@@ -2176,7 +2302,7 @@ The specialized CancelableProgressor exposes a CancellationToken property that c
   }
 ```
 
-## Using the integrated progress dialog within asynchronous methods  
+### Using the Integrated Progress Dialog within Asynchronous Methods  
 
 If the Progressor has been configured to show progress, the running task can update what information is displayed on the progress dialog box using the progressor (both Progressor and CancelableProgressor support progress dialogs):  
 
@@ -2199,7 +2325,7 @@ If the Progressor has been configured to show progress, the running task can upd
   }
 ```
  
-## Common complications
+### Common complications
 
 **Constant state assumptions**
 
@@ -2324,6 +2450,7 @@ If an exception is thrown from the worker and you didn’t provide a try/catch a
 Unobserved exceptions usually show up only when the exception object is collected by .NET’s garbage collection thread, nowhere near where the exception actually occurred. If you get one of these, examine the inner exception to obtain the faulting call stack. In VisualStudio’s watch window, you can use the $exception pseudo variable to examine the current exception object.  
 
 **Freezable Objects**
+
 WPF defines a pattern where certain kinds of objects can be “frozen.”  Once an object is frozen, changes cannot be made to the object without generating an exception.  Freezing objects can improve performance in some situations, and it also lets you share the object between threads (see thread affinity).  For example, if a BitmapImage is created on a worker thread, you cannot later use it on the GUI thread unless you freeze it first.  
 
 Consider a common case where databinding is used in conjunction with images that have been generated on a worker thread.  The example class VM below, is exposes a property called **Img**:
@@ -2369,7 +2496,7 @@ In the process of rendering the user interface, WPF will attempt to access the b
 
 Note: not all classes that inherit from System.Windows.Freezable can be frozen.  Use the CanFreeze property to verify.
 
-## Further reading
+### Further reading
 
 [Task Asynchronous Pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh873175%28v=vs.110%29.aspx "Task Asynchronous Pattern - MSDN")
 

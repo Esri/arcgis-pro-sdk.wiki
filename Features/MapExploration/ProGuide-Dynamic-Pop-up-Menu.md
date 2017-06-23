@@ -4,17 +4,17 @@ Language:      C# 6.0
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:                  6/16/2016  
-ArcGIS Pro:            1.3  
-Visual Studio: 2013, 2015
+Date:          5/12/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-This guide demonstrates how to create a map tool that uses a dynamic pop-up menu. You use the tool to select (by point click) a single feature on a map where multiple features overlap each other. See [ProConcepts Map Exploration, MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a map tool that uses a dynamic pop-up menu. You use the tool to select (by point click) a single feature on a map where multiple features overlap each other. See [ProConcepts Map Exploration, MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithDynamicMenu. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithDynamicMenu. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolShowMenu.
 * There is no template to construct a dynamic pop-up menu, so you will construct the class from scratch in Step 1 and Step 3.
 
@@ -32,7 +32,7 @@ Modify the Config.daml file tool item as follows:
 <tool id="MapToolWithDynamicMenu_MapToolShowMenu" caption="Show Selection Pop-up" 
               className="MapToolShowMenu" loadOnClick="true" 
               smallImage="Images\GenericButtonRed16.png" 
-              largeImage="Images\GenericButtonRed32.png" condition="esri_mapping_mapPane">
+              largeImage="Images\GenericButtonRed32.png" condition="esri_mapping_mapPane" keytip="z2">
   <tooltip heading="Show Selection Pop-up">
     Click on overlapping point features on this map to pop-up a feature selection menu.
     <disabledText />
@@ -58,14 +58,14 @@ Next, SketchOutputMode in the constructor is changed to SketchOutputMode.Screen.
 
 ```cs
 public MapToolShowMenu()
-{triple
+{
   IsSketchTool = true;
   SketchType = SketchGeometryType.Point;
   SketchOutputMode = SketchOutputMode.Screen;
 }
 ```
 
-The OnSketchCompleteAsync method can be overwritten to implement the required selection functionality.  Since you "await" functions within your identify implementation, you have to add the "async" keyword to the OnSketchCompleteAsync method declaration. The MapTool base class provides an ActiveMapView property that provides a link to the current active map view. The MapView, in turn, provides a method that can be used to get all features that intersect a given geometry.  The resulting features' **BasicFeatureLayer Name**, the **Object ID field Name**, and the **object id** are stored in a list of triple tuple objects.  This list of triple tuples is then passed into **ShowContextMenu**, which creates and displays the dynamic pop-up menu.
+The OnSketchCompleteAsync method can be overwritten to implement the required selection functionality.  Since you "await" functions within your identify implementation, you have to add the "async" keyword to the OnSketchCompleteAsync method declaration. The MapTool base class provides an ActiveMapView property that provides a link to the current active map view. The MapView, in turn, provides a method GetFeatures that can be used to get all features that intersect a given geometry.  The resulting features are manipulated into a list of triple tuple objects consisting of **BasicFeatureLayer Name**, the **Object ID field Name**, and the **object id**.  This list of triple tuples is then passed into **ShowContextMenu**, which creates and displays the dynamic pop-up menu.
 
 ```cs
 protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
@@ -113,7 +113,7 @@ protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
 }
 ```
 
-Finally, you need to add a method that performs the actual display of the dynamic menu (with the Id **DynamicMenu_SelectPoint** specified in config.daml under the **dynamicMenu** tag).  First, use the FrameworkApplication's **CreateContextMenu** method to create an instance of your **DynamicMenu_SelectPoint** pop-up menu.  The resulting contextMenu object is of the type **ActiproSoftware.Windows.Controls.Ribbon.Controls.ContextMenu**, and there are a few events and properties in this class that are noteworthy: **contextMenu.Closed** allows you to hook an event when the pop-up menu is closed, and the **IsOpen** property displays the pop-up menu when set to true.  The code behind class for **DynamicMenu_SelectPoint** is specified in the config.daml file as shown below in the **className** attribute:
+Finally, you need to add a method that performs the actual display of the dynamic menu (with the Id **DynamicMenu_SelectPoint** specified in config.daml under the **dynamicMenu** tag).  First, use the FrameworkApplication's **CreateContextMenu** method to create an instance of your **DynamicMenu_SelectPoint** pop-up menu.  The resulting contextMenu object is of the type **System.Windows.Controls.ContextMenu**, and there are a few events and properties in this class that are noteworthy: **contextMenu.Closed** allows you to hook an event when the pop-up menu is closed, and the **IsOpen** property displays the pop-up menu when set to true.  The class for **DynamicMenu_SelectPoint** is specified in the config.daml file as shown below in the **className** attribute:
 ```XML
 <dynamicMenu id="DynamicMenu_SelectPoint" className="DynamicSelectPointMenu" ... />
 ```
@@ -211,4 +211,4 @@ Try the selection tool over a map area with a high point feature density as show
 
 ![6MapTool2D.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D.png "MapTool 2D Dynamic Menu Pop-up") 
 
-![6MapTool2D-2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D-2.png "MapTool 2D Dynamic Menu Complete") 
+![6MapTool2D_2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D_2.png "MapTool 2D Dynamic Menu Complete") 

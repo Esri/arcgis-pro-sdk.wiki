@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -55,15 +55,15 @@ var gpItems = CoreModule.CurrentProject.Items.OfType<GeoprocessingProjectItem>()
 // go through all the available toolboxes
 foreach (var gpItem in gpItems)
 {
-    var itemsInsideToolBox = await gpItem.GetItemsAsync();
+  var itemsInsideToolBox = gpItem.GetItems();
 
-    // then for each toolbox list the tools inside
-    foreach (var toolItem in itemsInsideToolBox)
-    {
-        string newTool = String.Join(";", new string[] { toolItem.Path, toolItem.Name });
-        // do something with the newTool
-        // for example, add to a list to track or use them later
-    }
+  // then for each toolbox list the tools inside
+  foreach (var toolItem in itemsInsideToolBox)
+  {
+    string newTool = String.Join(";", new string[] { toolItem.Path, toolItem.Name });
+    // do something with the newTool
+    // for example, add to a list to track or use them later
+  }
 }
 ```
   

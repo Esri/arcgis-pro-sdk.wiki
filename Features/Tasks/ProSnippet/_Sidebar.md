@@ -7,6 +7,7 @@
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
 * [Close a Task Item](ProSnippets-Tasks#close-a-task-item)<br>
 * [Export a Task Item](ProSnippets-Tasks#export-a-task-item)<br>
-* [Get Task Item information](ProSnippets-Tasks#get-task-item-information)<br>
+* [Get Task Item Information (.esriTasks file)](ProSnippets-Tasks#get-task-item-information-esritasks-file)<br>
 * [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
+* [Subscribe to Task Events](ProSnippets-Tasks#subscribe-to-task-events)<br>
 

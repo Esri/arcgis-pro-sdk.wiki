@@ -3,14 +3,12 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-The following registry keys can be set to configure ArcGIS Pro and ArcGIS Pro Add-ins.
-
-Note: Equivalent settings in an [ArcGISPro.Config.xml](ArcGIS-Pro-Config-XML-Reference) file take precedence over their registry key counterparts.
+The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
 
 ### HKey Local Machine
 
@@ -18,24 +16,9 @@ These are administrator settings. They are located at `HKLM\Software\ESRI\ArcGIS
 
 #### Settings <u>_Values_</u>
 
-<b>CheckForUpdatesAtStartup</b><br/>
+##### AdminAddInLock  
 
-REG_DWORD. Set to 0x01 (True) to check for Pro Updates at start up and 0x0 (False) to prevent the check. True is the default if no registry key is set.
-
-<br/>
-##### BlockCustomizeDialog
-
-REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and 0x0 (False) to allow the Customize the Ribbon property sheet. False is the default if no registry key is set. The Customize the Ribbon property sheet is accessed via the Project options, Option button.
-
-blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
-
-<div><span title="blockCustomizeDialog False"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
-
-blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
-
-<div><span title="blockCustomizeDialog True"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
-
-<br/>
+REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **BlockAddIns** security level (via the Add-In Manager or the HKCU BlockAddIns Key). False is the default if no registry key is set.
 
 ##### BlockAddIns
 
@@ -46,7 +29,7 @@ REG_DWORD. Use the following table of values:
 <tr><td>0 (default)</td><td>Load all add-ins regardless of whether or not they have digital signatures</td></tr>
 <tr><td>1</td><td>Only load and use add-ins that are digitally signed by a trusted certificate authority</td></tr>
 <tr><td>2</td><td>Only load and use add-ins that have been published by ESRI</td></tr>
-<tr><td>3</td><td>Only load add-ins from the administrator folders</td></tr>
+<tr><td>3</td><td>Load add-ins only from the administrator folders and all add-ins published by Esri</td></tr>
 <tr><td>4*</td><td>Do not load or execute any add-ins in this application*</td></tr>
 </table>
 
@@ -63,14 +46,33 @@ The BlockAddIns security levels are equivalent to the following Add-In Manager O
 <tr><td>Load only Esri provided Add-Ins (Most Secure)</td><td>2</td></tr>
 </table>
 
-<br/>
-<b>AdminAddInLock</b><br/>
+##### BlockCustomizeDialog  
 
-REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **BlockAddIns** security level (via the Add-In Manager or the HKCU BlockAddIns Key). False is the default if no registry key is set.
+REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and 0x0 (False) to allow the Customize the Ribbon property sheet. False is the default if no registry key is set. The Customize the Ribbon property sheet is accessed via the Project options, Option button.
+
+blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
+
+<div><span title="blockCustomizeDialog False"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+
+blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
+
+<div><span title="blockCustomizeDialog True"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+
+##### CheckForUpdatesAtStartup  
+
+REG_DWORD. Set to 0x01 (True) to check for Pro Updates at start up and 0x0 (False) to prevent the check. True is the default if no registry key is set.
+
+##### ConfigurationFolder
+
+A string value (REG_SZ) whose value is the path to a local directory or share to search for configurations (.proConfigX). `ConfigurationFolder` will always be searched first before the default folder location at `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`. Note: only one path can be specified in `ConfigurationFolder`.
+
+##### ConfigurationName
+
+A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified (whether on the command line or in the ArcGISPro.Config.xml.
 
 #### Settings <u>_Keys_</u>
 
-<b>Add-In Folders</b><br/>
+##### Add-In Folders  
 
 Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Add-ins. The Value data will be empty. Folders that are logical drive path letters only (e.g. "C:\", "D:\", "E:\", etc.) are **not** allowed.
 
@@ -78,13 +80,18 @@ In this example, two additional Add-in folders have been added: `C:\Data\AddinFo
 
 <div><span title="Add-in Folders Registry Key"><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/Reference/AddInFoldersRegKey.png"></span></div>
 
+<br/>
+<br/>
+
+Note: Within a configuration, in the Config.daml `AdditionalWellKnownFolders` can be specified which will be probed for add-ins before the folders specified in the registry. Consult [ProConcepts Configurations, AdditionalWellKnownFolder](wiki/ProConcepts-Configurations#addIns-child-elements) for details.
+
 ### HKey Current User
 
 These are per user settings. They are located at `HKCU\Software\ESRI\ArcGISPro\Settings`
 
 #### Settings <u>_Values_</u>
 
-<b>BlockAddIns</b><br/>
+##### BlockAddIns
 
 REG_DWORD. BlockAddIns security level can be set by the user under the following conditions:
 
@@ -95,6 +102,6 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 #### Settings <u>_Keys_</u>
 
-<b>Add-In Folders</b><br/>
+##### Add-In Folders
 
 Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Add-ins. This is in addition to any Administrator folder locations specified in `HKLM\Software\ESRI\ArcGISPro\Settings\Add-In Folders`. This is equivalent to adding additional folders via the Add-In Manager Options in ArcGIS Pro.

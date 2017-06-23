@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/05/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide explains the step by step process on how to declare palettes and split buttons. However this is for reference only. **The recommended approach is to run the [palette and split button item templates](home#arcgis-pro-sdk-for-net-templates).** 
@@ -72,7 +72,7 @@ Rotation of the linked views dynamically changes to match the rotation of the ac
 </palettes> 
 ```
 
-Set the **menuStyle** attribute to true, if you want your palette to appear as a menu.
+Set the **menuStyle** attribute to true, if you want your palette to appear as a menu. Set **showItemCaption** to true to show button captions.
 
 ### How to declare a split button
 Similar to button palettes, split buttons group related buttons together. The associated group displays when the arrow portion of the split button is clicked. Once a control is selected from the drop-down list, it becomes the active control in the split button. Split buttons can contain either basic button controls or galleries.

@@ -1,11 +1,14 @@
+
+![Deprecated](http://Esri.github.io/arcgis-pro-sdk/images/common/deprecated.png "Deprecated")**This feature will be deprecated in 2.1. Please use [Configurations](ProConcepts-Configurations) instead**
+
 ```
 Language:      C# and Visual Basic
 Subject:       ArcGISPro.Config.xml
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0 (deprecated with 2.1)
+Visual Studio: 2015, 2017
 ```
 
 At start up, ArcGISPro.exe will read a configuration file named ArcGISPro.Config.xml co-located in the ArcGIS Pro bin folder &#40;this should not be confused with the [Application Configuration File](https://msdn.microsoft.com/en-us/library/aa374182(v=vs.85).aspx) &quot;_ArcGISPro.exe.config_&quot; used by .NET to control assembly binding&#41;.

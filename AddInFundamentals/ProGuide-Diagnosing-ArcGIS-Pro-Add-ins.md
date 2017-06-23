@@ -3,9 +3,9 @@ Language:              C# and Visual Basic
 Subject:               Framework
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  12/30/2016  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Date:                  5/24/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -18,9 +18,10 @@ In this guide, you'll find solutions to the following issues sometimes encounter
 * [Assembly name mismatch causes Visual Studio to display a compile warning](#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning)
 * [Namespace mismatch causes controls to not work or disappear](#namespace-mismatch-causes-controls-to-not-work-or-disappear)
 * [Error in Visual Studio Designer while working with ArcGIS Pro controls](#error-in-visual-studio-designer-while-working-with-arcgis-pro-controls)
-* Utilities to troubleshoot add-ins
- * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
- * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
+* [ArcGIS Pro SDK Templates not found in Visual Studio](#arcgis-pro-sdk-templates-not-found-in-visual-studio)
+* Utilities to troubleshoot add-ins:
+  * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
+  * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
 
 
@@ -41,7 +42,21 @@ From the Visual Studio Build menu, click the Rebuild Solution menu item. This cr
 When you Build the add-in project, Visual Studio performs an incremental build. This means that if there are no code changes since the last build, the assemblies and add-ins are not recreated. Since you've deleted the add-in file (\*.esriAddinX file) from the C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro folder, ArcGIS Pro cannot load it.  A Rebuild in Visual Studio will remove all the intermediary and compiled files (including C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\\*.esriAddinX file) and recreate them after compilation.
 
 ###### Cause 2   
-The add-in you are attempting to load has a higher (newer) desktopVersion attribute value in the config.daml file than the ArcGIS Pro version on your machine. For example, you have ArcGIS Pro 1.2 on your machine, but the add-in you're loading was created using ArcGIS Pro 1.3 SDK. You can find the version of the add-in from the desktopVersion attribute value in the config.daml file.
+You have installed ArcGIS Pro 2.0. The add-in you are attempting to load has a `desktopVersion` attribute value in the config.daml file of 1.4 or earlier. Add-ins are only forwards compatible across minor releases. You can find the version of the add-in from the `desktopVersion` attribute value in the config.daml file.
+
+```xml
+...
+ <AddInInfo id="{979319f4-267c-4bf9-981b-a7e41c0cc9cc}" version="1.0" desktopVersion="1.4.xxxx">
+    <Name>ProAppModule1</Name>   
+    <Description>ProAppModule2 description</Description>
+    <Image>Images\AddinDesktop32.png</Image>
+```
+
+###### Solution  
+You must migrate your add-in to 2.0. 2.0 is a breaking change release. You may incur compiler errors when migrating your add-in that will have to be fixed. Consult the [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) for the migration procedure.
+
+###### Cause 3   
+The add-in you are attempting to load has a higher (newer) `desktopVersion` attribute value in the config.daml file than the ArcGIS Pro version on your machine. For example, you have ArcGIS Pro 1.2 on your machine, but the add-in you're loading was created using ArcGIS Pro 1.3 SDK. You can find the version of the add-in from the `desktopVersion` attribute value in the config.daml file.
 
 ```xml
 ...
@@ -59,7 +74,7 @@ Upgrade the ArcGIS Pro version on your machine to match the add-in version. The 
 > * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
 > * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
-###### Cause 3
+###### Cause 4
 The add-in you are attempting to load might not be digitally signed.  ArcGIS Pro on your system could be configured to load only digitally signed add-ins.  These settings are defined in ArcGIS Pro using the Add-In Manager. Add-In Manager can be accessed from Pro's backstage.  Using the Add-In Manager you can configure ArcGIS Pro to load only digitally signed add-ins.  
 
 ###### Solution  
@@ -78,7 +93,7 @@ When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWro
 ![called-on-wrong-thread-exception.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 ###### Cause   
-If a method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework wiki](ProConcepts-Framework).
+If an API method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework](ProConcepts-Framework).
 
 ###### Solution  
 The ArcGIS Pro framework provides a custom Task scheduler that should be used when dispatching Tasks that make calls to synchronous methods within ArcGIS Pro SDK. Add-in developers should call QueuedTask.Run.
@@ -202,3 +217,20 @@ If you are having problems viewing these controls in the Visual Studio Designer,
 * ArcGIS.Desktop.DataGrid.Contrib.Wpf.dll
 * Esri.ArcGIS.itemIndex.dll
 * System.Web.dll
+
+#### ArcGIS Pro SDK Templates not found in Visual Studio
+
+###### Issue
+
+In Visual Studio, when you attempt to create a new Add-in\Configurations project you are not able to see the templates listed under the ArcGIS Pro Add-ins folder.
+
+![NETfwkReqWrong.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqWrong.png ".NET Framework version wrong")
+
+###### Cause  
+
+The .NET Framework version selected in the New Project dialog does not meet the minimum required version for the ArcGIS Pro SDK.
+
+###### Solution
+ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, select .NET Framework 4.6.1 in the combo box. You will now be able to see the ArcGIS Pro Add-in project types.
+
+![NETfwkReqCorrect.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqCorrect.png ".NET Framework version")

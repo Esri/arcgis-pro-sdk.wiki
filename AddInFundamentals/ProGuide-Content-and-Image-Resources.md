@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 Often you need to include content and resources within your add-in. For example, you need to distribute a PDF or text file with your add-in, or your controls and custom UI will commonly reference image content. To include content in your ArcGIS Pro add-in, follow the steps shown in these examples:
@@ -36,7 +36,7 @@ Embedded resources are not really useful for ArcGIS Pro add-ins. However, if you
 
 _AddinContent_ is a custom Build Action introduced to use with add-ins. It is **_exclusively_** intended for image resources referenced by Addin controls in DAML.
 
-Because of the delay load capability of add-ins, the images associated with a button, tool, menu item, and so on, need to be shown on the UI **_before_** the add-in assembly that contains them is loaded (images are accessed in WPF from resources in a _loaded_ assembly).
+Because of the delay load capability of add-ins, the images associated with a button, tool, menu item, and so on, on the Pro Ribbon, need to be shown on the UI **_before_** the add-in assembly that contains them is loaded (images are accessed in WPF from resources in a _loaded_ assembly).
 
 Resources with a Build Action of AddinContent are added to your add-in archive root when your add-in is built. They are accessed directly from within the add-in archive by Pro so that the add-in assembly does not have to be loaded to render the add-ins on the UI.
 
@@ -63,7 +63,9 @@ using System.IO.Compression;
 //AddinContent is ESRI custom build action. Cannot use without Addin
 BitmapImage forAddinContent = new BitmapImage();
 string id = "{49545510-2f4a-4e9c-bc12-3ea79a330fa0}";//From your module
-using (ZipArchive zip = ZipFile.OpenRead(@"C:\Users\my_username\Documents\ArcGIS\AddIns\ArcGISPro1.0\" + id + @"\AddinContent.esriAddInX")) {
+using (ZipArchive zip = ZipFile.OpenRead(
+     @"C:\Users\my_username\Documents\ArcGIS\AddIns\ArcGISPro\" + id + 
+     @"\AddinContent.esriAddInX")) {
 	ZipArchiveEntry zipEntry = zip.GetEntry("Images\AddInDesktop32.png");
 	MemoryStream ms = new MemoryStream();
 	using (Stream stmZip = zipEntry.Open()) {
@@ -81,15 +83,16 @@ ZipArchive and ZipArchiveEntry can be found in System.IO.Compression. Add refere
 
 #### Using image as resource for add-in control content
 
-If you do want to use an image in your assembly with a Build Action of Resource and **not** AddinContent as the image for a button, tool, and so on, your add-in assembly must load at startup (and not delay load). Set the **insertModule** autoLoad attribute to **true** in your Config.daml (the default is false for delay loading).
+If you do want to use an image in your assembly with a Build Action of Resource and **not** AddinContent as the image for a button, tool, and so on, on the Pro Ribbon, your add-in assembly must load at startup (and not delay load). Set the **insertModule** autoLoad attribute to **true** in your Config.daml (the default is false for delay loading).
 
 ```XML
 <!-- in your Config.daml: note autoLoad attribute -->
-<insertModule id="ProModule_Module1" className="Module1" autoLoad="true" caption="Module1">
+<insertModule id="ProModule_Module1" 
+     className="Module1" autoLoad="true" caption="Module1">
 
 <!-- now you can use a pack uri on your control DAML declaration -->
 <button id="ProModule_Button1" caption="Button1" className="Button1" loadOnClick="true"
-          largeImage="pack://application:,,,/Module1;component/images/AddinDesktop32.png"/>
+      largeImage="pack://application:,,,/Module1;component/images/AddinDesktop32.png"/>
 
 ```
 
@@ -102,18 +105,20 @@ Add the image to your Visual Studio project and:
 
 (Refer to [MSDN](http://msdn.microsoft.com/en-us/library/0c6xyb66(v=vs.100).aspx) for more information on Build Action settings for images.)
 
-Image resources can be accessed in code or in XAML. For example, given an image called Resource32.png in a project folder called Images in an add-in assembly called AddinContent.dll. To access:
+Image resources can be accessed in code or in XAML. For example, given an image called Resource32.png in a project folder called Images in an add-in assembly called Module1.dll. To access:
 
 **In code:**
 ```C#
-BitmapImage fromResource = new BitmapImage(new Uri("pack://application:,,,/AddinContent;component/Images/Resource32.png", UriKind.Absolute));
+BitmapImage fromResource = new BitmapImage(new Uri(
+  "pack://application:,,,/Module1;component/Images/Resource32.png",UriKind.Absolute));
 
 ```
 
 **In XAML:**
 ```XML
 <!-- Assume we have an Image Control -->
-<Image Stretch="None" Source="pack://application:,,,/AddinContent;component/Images/Resource32.png"/>
+<Image Stretch="None" 
+       Source="pack://application:,,,/Module1;component/Images/Resource32.png"/>
 
 ```
 
@@ -121,15 +126,16 @@ Usually, an image source in your add-in's custom UI binds to an _ImageSource_ pr
 
 ```C#
 public class MyViewModel : INotifyPropertyChanged {
-    private BitmapImage _img = null;
+ private BitmapImage _img = null;
 
-    public ImageSource ContentImageSource {
-        get {
-            if (_img == null)
-                _img = new BitmapImage(new Uri(  "pack://application:,,,/AddinContent;component/Images/Resources32.png", UriKind.Absolute));
-            return _img;
-        }
-    }    
+ public ImageSource ContentImageSource {
+   get {
+     if (_img == null)
+        _img = new BitmapImage(new Uri(  
+          "pack://application:,,,/Module1;component/Images/Resources32.png",UriKind.Absolute));
+     return _img;
+  }
+}    
 ```
 In the control XAML:
 ```XML
@@ -146,7 +152,7 @@ If you do need to use embedded resources with Pro, you can only access them in c
 ```C#
 //Image is defined as Embedded Resource. Copy to Output Directory = Do not copy
 var asm = System.Reflection.Assembly.GetExecutingAssembly();
-var stm = asm.GetManifestResourceStream(this.GetType(), "Images.EmbeddedResource32.png"));
+var stm = asm.GetManifestResourceStream(this.GetType(),"Images.EmbeddedResource32.png"));
 BitmapImage embeddedResource = new BitmapImage();
 embeddedResource .BeginInit();
 embeddedResource .StreamSource = stm;
@@ -169,7 +175,7 @@ Find the URI in ADMapping.daml (located in your ArcGIS Pro bin\Extensions\Mappin
 ```XML
 <!-- Use a Pro image for a custom Add-in button -->
 <button id="acme_module1_Button1" className="Button1" caption="Button1"
-               largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"/>
+ largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"/>
 
 ```
 
@@ -212,7 +218,8 @@ public static string AddinAssemblyLocation() {
 Step 2: Append the relative path to the document content. For example, assume you have a content file called Screenshot_doc.docx in a folder called ThisIsContent that has been deployed as content:
 
 ```C#
-string contentPath = System.IO.Path.Combine(AddinAssemblyLocation(), "ThisIsContent", "Screenshot_doc.docx");
+string contentPath = System.IO.Path.Combine(
+           AddinAssemblyLocation(), "ThisIsContent", "Screenshot_doc.docx");
 //open it
 ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(contentPath);
 psi.UseShellExecute = true;

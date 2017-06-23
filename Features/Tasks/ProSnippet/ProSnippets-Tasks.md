@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -14,8 +14,8 @@ Visual Studio:         2013, 2015
 
 ## Retrieve all the Task Items in a Project
 ```cs
-IEnumerable<TaskProjectItem> tasks = Project.Current.GetItems<TaskProjectItem>();
-foreach (var task in tasks)
+IEnumerable<TaskProjectItem> taskItems = Project.Current.GetItems<TaskProjectItem>();
+foreach (var item in taskItems)
 {
   // do something
 }
@@ -51,7 +51,7 @@ if (taskItem == null)
 try
 {
   // Open it
-  System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskGuid);
+  System.Guid guid = await TaskAssistantModule.OpenTaskItemAsync(taskItem.TaskItemGuid);
 
   // TODO - retain the guid returned for use with CloseTaskAsync
 }
@@ -71,7 +71,7 @@ if (taskItem == null)
 
 // close it
 // NOTE : The task item will also be removed from the project
-TaskAssistantModule.CloseTaskAsync(taskItem.TaskGuid);
+TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
 
 ```
   
@@ -86,7 +86,7 @@ if (taskItem == null)
 try
 {
   // export the task item to the c:\Temp folder
-  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskGuid, @"c:\temp");
+  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, @"c:\temp");
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
 }
 catch (ExportTaskException e)
@@ -95,7 +95,7 @@ catch (ExportTaskException e)
 }
 ```
   
-## Get Task Item information
+## Get Task Item Information (.esriTasks file)
 ```cs
 // TODO - substitute your own .esriTasks file
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
@@ -160,6 +160,49 @@ catch (TaskFileVersionException e)
 {
   // exception thrown if task file does not support returning task information
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+}
+```
+  
+## Subscribe to Task Events
+```cs
+public void TaskEvents()
+{
+    TaskStartedEvent.Subscribe(OnTaskStarted);
+    TaskEndedEvent.Subscribe(OnTaskCompletedOrCancelled);
+}
+
+private void OnTaskStarted(TaskStartedEventArgs args)
+{
+    string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+    string projectName = args.ProjectName;
+
+    Guid taskItemGuid = args.TaskItemGuid;
+    string taskItemName = args.TaskItemName;
+    string taskItemVersion = args.TaskItemVersion;
+
+    Guid taskGuid = args.TaskGuid;
+    string taskName = args.TaskName;
+
+    DateTime startTime = args.StartTime;
+}
+
+private void OnTaskCompletedOrCancelled(TaskEndedEventArgs args)
+{
+    string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+    string projectName = args.ProjectName;
+
+    Guid taskItemGuid = args.TaskItemGuid;
+    string taskItemName = args.TaskItemName;
+    string taskItemVersion = args.TaskItemVersion;
+
+    Guid taskGuid = args.TaskGuid;
+    string taskName = args.TaskName;
+
+    DateTime startTime = args.StartTime;
+    DateTime endTime = args.EndTime;
+    double duration = args.Duration;
+
+    bool completed = args.Completed;    // completed or cancelled
 }
 ```
   

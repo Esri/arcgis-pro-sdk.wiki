@@ -3,16 +3,16 @@ Language:      C# 6.0
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/04/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/01/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
 
 **Prerequisite**
 
-Create a new add-in, and add a construction tool to the add-in called `CutTool.cs`.
+Create a new add-in, and add a map tool to the add-in called `CutTool.cs`.
 
 
 **Step 1**
@@ -48,27 +48,25 @@ protected Task<bool> ExecuteCut(Geometry geometry)
 
 **Step 3**
 
-Open the `Config.daml` file and go to the entry for the tool. The current `categoryRefID` attribute specifies the tool to appear in the **Create Feature** pane for point geometry features.
+Open the `Config.daml` file and go to the entry for the tool. Add a `categoryRefID` attribute setting it to `categoryRefID="esri_editing_CommandList"`. This specifies the tool is to appear in the **Modify Features** pane.  Also add the `content` xml node to the tool specification. The attribute `L_group` creates an entry in the pane with the specified name.  The tool daml should be as below
+
 
 ```xml
-<tool id="ProAppModule1_CutTool" categoryRefID="esri_editing_construction_point" 
+<tool id="ProAppModule1_CutTool" categoryRefID="esri_editing_CommandList" 
       caption="CutTool" className="CutTool" loadOnClick="true" 
       smallImage="Images\GenericButtonRed16.png" 
       largeImage="Images\GenericButtonRed32.png">
-  <!--note: use esri_editing_construction_polyline,  esri_editing_construction_polygon 
-      for categoryRefID as needed-->
   <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+  <content L_group="Pro SDK Samples" gallery2d="true" gallery3d="false" />
 </tool>
 ```
 
-Change the `categoryRefID` attribute to `categoryRefID="esri_editing_CommandList"` so the tool is available in the set of tools to modify existing features. 
-To configure the tool to appear in the **Modify Features** pane, add the `content` xml node to the tool specification. The attribute `L_group` creates an entry in the pane with the specified name.
 
-![ProGuide: Editing - SketchTool L_group](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.PNG "L_group attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool L_group](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.png "L_group attribute for editing tool for the content node.")
 
 The attributes `gallery2d` and `gallery3d` specify whether the tool is automatically added to the gallery for 2D or 3D editing tools on the Edit ribbon. In this guide, you'll add the tool to the 2D gallery.
 
-![ProGuide: Editing - SketchTool gallery2d](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.PNG "gallery2d attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool gallery2d](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.png "gallery2d attribute for editing tool for the content node.")
 
 The modified xml configuration for the editing tool should look similar to the following definition:
 
@@ -85,7 +83,7 @@ The modified xml configuration for the editing tool should look similar to the f
 
 **Step 4**
 
-Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
+Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
 
 ```c#
 // create an edit operation
@@ -120,7 +118,7 @@ For each identified target layer, do the following:
 foreach (FeatureLayer editableFeatureLayer in editableLayers)
 {
     // find the features crossed by the sketch geometry
-    var rowCursor = fc.Search(geometry, SpatialRelationship.Crosses);
+    var rowCursor = editableFeatureLayer.Search(geometry, SpatialRelationship.Crosses);
 
     // get the feature class associated with the layer
     Table fc = editableFeatureLayer.GetTable();
@@ -130,7 +128,7 @@ foreach (FeatureLayer editableFeatureLayer in editableLayers)
     descriptionIndex = fc.GetDefinition().FindField("Description");
 ```
 
-For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
+For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Instance.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
 If the geometry is completely intersected, store its `ObjectID` in a list, and modify the Description attribute as part of the edit operation.
 
 ```c#
@@ -138,11 +136,10 @@ If the geometry is completely intersected, store its `ObjectID` in a list, and m
 while (rowCursor.MoveNext())
 {
     var feature = rowCursor.Current as Feature;
-
     if (feature.GetShape() != null)
     {
         // we are looking for polygons are completely intersected by the cut line
-        if (GeometryEngine.Relate(geometry, feature.GetShape(), "TT*F*****"))
+        if (GeometryEngine.Instance.Relate(geometry, feature.GetShape(), "TT*F*****"))
         {
             // add the current feature to the overall list of features to cut
             cutOIDs.Add(rowCursor.Current.GetObjectID());
@@ -180,7 +177,7 @@ return Task.FromResult(operationResult);
 
 **Step 7**
 
-To emphasize the interactive operation, you may want to change the sketch symbol. You can influence the appearance of the sketch by overriding the `OnSketchModifyAsync` method. In this example, you'll change the style, width, and color of the line sketch after the second vertex.
+To emphasize the interactive operation, you may want to change the sketch symbol. You can influence the appearance of the sketch by overriding the `OnSketchModifiedAsync` method. In this example, you'll change the style, width, and color of the line sketch after the second vertex.
 
 ```c#
 protected override async Task<bool> OnSketchModifiedAsync()
@@ -197,13 +194,13 @@ protected override async Task<bool> OnSketchModifiedAsync()
             var symbolReference = base.SketchSymbol;
             if (symbolReference == null)
             {
-                var cimLineSymbol = SymbolFactory.ConstructLineSymbol(ColorFactory.RedRGB, 
+                var cimLineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB, 
                     3, SimpleLineStyle.DashDotDot);
                 base.SketchSymbol = cimLineSymbol.MakeSymbolReference();
             }
             else
             {
-                symbolReference.Symbol.SetColor(ColorFactory.RedRGB);
+                symbolReference.Symbol.SetColor(ColorFactory.Instance.RedRGB);
                 base.SketchSymbol = symbolReference;
             }
         }

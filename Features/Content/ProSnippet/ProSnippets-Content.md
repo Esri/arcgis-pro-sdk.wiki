@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -22,9 +22,11 @@ await Project.CreateAsync();
 ## New project with specified name
 ```cs
 //Settings used to create a new project
-CreateProjectSettings projectSettings = new CreateProjectSettings();
-//Sets the name of the project that will be created
-projectSettings.Name = @"C:\Data\MyProject1\MyProject1.aprx";
+CreateProjectSettings projectSettings = new CreateProjectSettings()
+{
+  //Sets the name of the project that will be created
+  Name = @"C:\Data\MyProject1\MyProject1.aprx"
+};
 //Create the new project
 await Project.CreateAsync(projectSettings);
 ```
@@ -32,9 +34,11 @@ await Project.CreateAsync(projectSettings);
 ## New project using a particular template
 ```cs
 //Settings used to create a new project
-CreateProjectSettings projectSettings = new CreateProjectSettings();
-//Sets the project template that will be used to create the new project
-projectSettings.TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx";
+CreateProjectSettings projectSettings = new CreateProjectSettings()
+{
+  //Sets the project template that will be used to create the new project
+  TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
+};
 //Create the new project
 await Project.CreateAsync(projectSettings);
 ```
@@ -66,6 +70,7 @@ var projGDBPath = Project.Current.DefaultGeodatabasePath;
 ```cs
 //Saves the project
 await Project.Current.SaveAsync();
+
 ```
   
 ## SaveAs project
@@ -83,23 +88,43 @@ await Project.Current.SaveAsAsync(@"C:\Data\MyProject1\MyNewProject1.aprx");
   
 ## Adds item to the current project
 ```cs
-//Adding a folder connection
-string folderPath = "@C:\\myDataFolder";
-var folder = await Project.Current.AddAsync(ItemFactory.Create(folderPath));
+//Adding a folder connection in Catalog using an existing folder
+string folderPath = @"C:\myDataFolder";
+var folder = await QueuedTask.Run(() => {
+  //Create the folder connection project item
+  Item item = ItemFactory.Instance.Create(folderPath);
+  if (item is IProjectItem)
+  {
+    //If it is successfully added to the project, return it otherwise null
+    return Project.Current.AddItem(item as IProjectItem) ? item as FolderConnectionProjectItem : null;
+  }
+  return null;
+});
 
 //Adding a Geodatabase:
-string gdbPath = "@C:\\myDataFolder\\myData.gdb";
-var newlyAddedGDB = await Project.Current.AddAsync(ItemFactory.Create(gdbPath));            
+string gdbPath = @"C:\myDataFolder\myData.gdb";
+var newlyAddedGDB = await QueuedTask.Run(() => {
+  //Create the File GDB project item
+  Item item = ItemFactory.Instance.Create(gdbPath);
+  if (item is IProjectItem)
+  {
+    //If it is successfully added to the project, return it otherwise null
+    return Project.Current.AddItem(item as IProjectItem) ? item as GDBProjectItem : null;
+  }
+  return null;
+});
 
 ```
   
 ## How to add a new map to a project
 ```cs
 await QueuedTask.Run(() =>
-  {
-    var map = MapFactory.CreateMap("New Map", ArcGIS.Core.CIM.MapType.Map, ArcGIS.Core.CIM.MapViewingMode.Map, Basemap.Oceans);
-    ProApp.Panes.CreateMapPaneAsync(map);
-  });
+{
+  //Note: see also MapFactory in ArcGIS.Desktop.Mapping
+  var map = MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans);
+  ProApp.Panes.CreateMapPaneAsync(map);
+});
+
 ```
   
 ## Check if project needs to be saved
@@ -110,10 +135,10 @@ bool isProjectDirty = Project.Current.IsDirty;
   
 ## Get all the project items
 ```cs
-IEnumerable<ProjectItem> allProjectItems = Project.Current.GetItems<ProjectItem>();
+IEnumerable<Item> allProjectItems = Project.Current.GetItems<Item>();
 foreach (var pi in allProjectItems)
 {
-    //Do Something 
+  //Do Something 
 }
 ```
   
@@ -121,15 +146,14 @@ foreach (var pi in allProjectItems)
 ```cs
 IEnumerable<MapProjectItem> newMapItemsContainer = project.GetItems<MapProjectItem>();
 
-foreach (var mp in newMapItemsContainer)
+await QueuedTask.Run(() =>
 {
+  foreach (var mp in newMapItemsContainer)
+  {
     //Do Something with the map. For Example:
-    await QueuedTask.Run(() =>
-    {
-        Map myMap = mp.GetMap();
-    });
-
-}
+    Map myMap = mp.GetMap();
+  }
+});
 ```
   
 ## Gets a specific "MapProjectItem"
@@ -143,7 +167,7 @@ IEnumerable<StyleProjectItem> newStyleItemsContainer = null;
 newStyleItemsContainer = Project.Current.GetItems<StyleProjectItem>();
 foreach (var styleItem in newStyleItemsContainer)
 {
-    //Do Something with the style.
+  //Do Something with the style.
 }
 ```
   
@@ -153,7 +177,7 @@ var container = Project.Current.GetItems<StyleProjectItem>();
 StyleProjectItem testStyle = container.FirstOrDefault(style => (style.Name == "ArcGIS 3D"));
 StyleItem cone = null;
 if (testStyle != null)
-    cone = testStyle.LookupItem(StyleItemType.PointSymbol, "Cone_Volume_3");
+  cone = testStyle.LookupItem(StyleItemType.PointSymbol, "Cone_Volume_3");
 ```
   
 ## Gets all the "GDBProjectItems"
@@ -162,7 +186,7 @@ IEnumerable<GDBProjectItem> newGDBItemsContainer = null;
 newGDBItemsContainer = Project.Current.GetItems<GDBProjectItem>();
 foreach (var GDBItem in newGDBItemsContainer)
 {
-    //Do Something with the GDB.
+  //Do Something with the GDB.
 }
 ```
   
@@ -177,7 +201,7 @@ IEnumerable<ServerConnectionProjectItem> newServerConnections = null;
 newServerConnections = project.GetItems<ServerConnectionProjectItem>();
 foreach (var serverItem in newServerConnections)
 {
-    //Do Something with the server connection.
+  //Do Something with the server connection.
 }
 ```
   
@@ -192,14 +216,14 @@ ServerConnectionProjectItem serverProjItem = Project.Current.GetItems<ServerConn
 var projectFolders = Project.Current.GetItems<FolderConnectionProjectItem>();
 foreach (var FolderItem in projectFolders)
 {
-    //Do Something with the Folder connection.
+  //Do Something with the Folder connection.
 }
 ```
   
 ## Gets a specific folder connection
 ```cs
 //Gets a specific folder connection in the current project
-ProjectItem myProjectFolder = Project.Current.GetItems<FolderConnectionProjectItem>().FirstOrDefault(folderPI => folderPI.Name.Equals("myDataFolder"));
+FolderConnectionProjectItem myProjectFolder = Project.Current.GetItems<FolderConnectionProjectItem>().FirstOrDefault(folderPI => folderPI.Name.Equals("myDataFolder"));
 ```
   
 ## Remove a specific folder connection
@@ -207,7 +231,7 @@ ProjectItem myProjectFolder = Project.Current.GetItems<FolderConnectionProjectIt
 // Remove a folder connection from a project; the folder stored on the local disk or the network is not deleted
 FolderConnectionProjectItem folderToRemove = Project.Current.GetItems<FolderConnectionProjectItem>().FirstOrDefault(myfolder => myfolder.Name.Equals("PlantSpecies"));
 if (folderToRemove != null)
-    await Project.Current.RemoveAsync(folderToRemove);
+  Project.Current.RemoveItem(folderToRemove as IProjectItem);
 ```
   
 ## Gets a specific "LayoutProjectItem"
@@ -221,7 +245,7 @@ LayoutProjectItem layoutProjItem = Project.Current.GetItems<LayoutProjectItem>()
 var projectLayouts = Project.Current.GetItems<LayoutProjectItem>();
 foreach (var layoutItem in projectLayouts)
 {
-    //Do Something with the layout
+  //Do Something with the layout
 }
 ```
   
@@ -236,7 +260,7 @@ GeoprocessingProjectItem GPProjItem = Project.Current.GetItems<GeoprocessingProj
 var GPItems = Project.Current.GetItems<GeoprocessingProjectItem>();
 foreach (var tbx in GPItems)
 {
-    //Do Something with the toolbox
+  //Do Something with the toolbox
 }
 ```
   
@@ -247,16 +271,16 @@ List<Item> _mxd = new List<Item>();
 var allFoldersItem = Project.Current.GetItems<FolderConnectionProjectItem>();
 if (allFoldersItem != null)
 {
-    //iterate through all the FolderConnectionProjectItems found
-    foreach (var folderItem in allFoldersItem)
-    {
-        //Search for mxd files in that folder connection and add it to the List<T>
-        //Note:ArcGIS Pro automatically creates and dynamically updates a searchable index as you build and work with projects. 
-        //Items are indexed when they are added to a project.
-        //The first time a folder or database is indexed, indexing may take a while if it contains a large number of items. 
-        //While the index is being created, searches will not return any results.
-        _mxd.AddRange(await folderItem.SearchAsync(".mxd"));
-    }
+  //iterate through all the FolderConnectionProjectItems found
+  foreach (var folderItem in allFoldersItem)
+  {
+    //Search for mxd files in that folder connection and add it to the List<T>
+    //Note:ArcGIS Pro automatically creates and dynamically updates a searchable index as you build and work with projects. 
+    //Items are indexed when they are added to a project.
+    //The first time a folder or database is indexed, indexing may take a while if it contains a large number of items. 
+    //While the index is being created, searches will not return any results.
+    _mxd.AddRange(folderItem.GetItems());
+  }
 }
 ```
   
@@ -272,39 +296,42 @@ var defaultProjectPath = System.IO.Path.Combine(
 ## Get Item Categories
 ```cs
 // Get the ItemCategories with which an item is associated
-Item gdb = ItemFactory.Create(@"E:\CurrentProject\RegionalPolling\polldata.gdb");
-List<ItemCategory> gdbItemCategories = gdb.ItemCategories;
+Item gdb = ItemFactory.Instance.Create(@"E:\CurrentProject\RegionalPolling\polldata.gdb");
+if (gdb != null) {
+  List<ItemCategory> gdbItemCategories = gdb.ItemCategories;
+}
 ```
   
 ## Using Item Categories
 ```cs
 // Browse items using an ItemCategory as a filter
-IEnumerable<Item> gdbContents = await gdb.GetItemsAsync();
+IEnumerable<Item> gdbContents = gdb.GetItems();
 IEnumerable<Item> filteredGDBContents1 = gdbContents.Where(item => item.ItemCategories.OfType<ItemCategoryDataSet>().Any());
 IEnumerable<Item> filteredGDBContents2 = new ItemCategoryDataSet().Items(gdbContents);
 ```
   
 ## Method to Return The Default Template Folder
 ```cs
-
-public static string GetDefaultTemplateFolder() {
-    string dir = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location);
-    string root = dir.Split(new string[] { @"\bin" }, StringSplitOptions.RemoveEmptyEntries)[0];
-    return System.IO.Path.Combine(root, @"Resources\ProjectTemplates");
+public static string GetDefaultTemplateFolder()
+{
+  string dir = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location);
+  string root = dir.Split(new string[] { @"\bin" }, StringSplitOptions.RemoveEmptyEntries)[0];
+  return System.IO.Path.Combine(root, @"Resources\ProjectTemplates");
 }
 
 ```
   
 ## Get The List of Installed Templates
 ```cs
-
-public static Task<List<string>> GetDefaultTemplatesAsync() {
-    return Task.Run(() => {
-        string templatesDir = GetDefaultTemplateFolder();
-        return
-            Directory.GetFiles(templatesDir, "*", SearchOption.TopDirectoryOnly)
-                .Where(f => f.EndsWith(".ppkx") || f.EndsWith(".aptx")).ToList();
-    });
+public static Task<List<string>> GetDefaultTemplatesAsync()
+{
+  return Task.Run(() =>
+  {
+    string templatesDir = GetDefaultTemplateFolder();
+    return
+        Directory.GetFiles(templatesDir, "*", SearchOption.TopDirectoryOnly)
+            .Where(f => f.EndsWith(".ppkx") || f.EndsWith(".aptx")).ToList();
+  });
 }
 
 ```
@@ -317,10 +344,11 @@ var projectFolder = System.IO.Path.Combine(
         Environment.SpecialFolder.MyDocuments),
     @"ArcGIS\Projects");
 
-CreateProjectSettings ps = new CreateProjectSettings() {
-    Name = "MyProject",
-    LocationPath = projectFolder,
-    TemplatePath = templates[2]//2D "Map" template
+CreateProjectSettings ps = new CreateProjectSettings()
+{
+  Name = "MyProject",
+  LocationPath = projectFolder,
+  TemplatePath = templates[2]//2D "Map" template
 };
 
 var project = await Project.CreateAsync(ps);

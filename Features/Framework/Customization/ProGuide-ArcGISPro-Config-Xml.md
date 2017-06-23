@@ -1,11 +1,14 @@
+
+![Deprecated](http://Esri.github.io/arcgis-pro-sdk/images/common/deprecated.png "Deprecated")**This feature will be deprecated in 2.1. Please use [Configurations](ProConcepts-Configurations) instead**
+
 ```
 Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          5/16/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide explains how to use the Splashscreen and DAML customization options in the `ArcGISPro.Config.xml` file. The `ArcGISPro.Config.xml` must be located in the same folder as the ArcGISPro.exe executable (which, by default, is `C:\Program Files\ArcGIS\Pro\bin\ArcGISPro.exe`). Please refer to the [ArcGISPro.Config.xml reference](ArcGIS-Pro-Config-XML-Reference)

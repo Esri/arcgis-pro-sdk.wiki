@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/05/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 Check box controls allow you to add a check box on the ribbon. They are declared in DAML using the _checkBox_ element within the _controls_ container. 

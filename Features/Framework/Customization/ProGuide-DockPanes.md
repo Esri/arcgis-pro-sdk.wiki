@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/05/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
 This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -139,10 +139,16 @@ internal class TOCMapViewDropHandler : DropHandlerBase,  IDragSource
    {
       // TODO - add specific code here 
    }
-   public override void OnDrop(DropData dropData)
+   public override void OnDrop(DropInfo dropData)
    {   
       // TODO - add specific code here 
    }
+
+    // IDragSource
+    public void StartDrag(DragInfo dragInfo)
+    {
+      // TODO - add specific code here 
+    }
 }
 
 _tocDropHandler = new TOCMapViewDropHandler(this);

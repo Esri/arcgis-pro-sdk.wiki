@@ -4,17 +4,17 @@ Language:      C# 6.0
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/12/2016
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-This guide demonstrates how to create a map tool with an embeddable control. The coordinates of where you click on the map are displayed in the embeddable control. Note that this map tool does not use sketching (`IsSketchTool` is not set in the constructor). See [ProConcepts Map Exploration, MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a map tool with an embeddable control. The coordinates of where you click on the map are displayed in the embeddable control. Note that this map tool does not use sketching (`IsSketchTool` is not set in the constructor). See [ProConcepts Map Exploration, MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithOverlayControl. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithOverlayControl. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item ShowCoordinatesTool.  
 ![4MapTool.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool.png "Add MapTool Item") 
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Embeddable Control item to the add-in project, and name the item EmbeddedControl.  
@@ -32,7 +32,7 @@ Modify the Config.daml file tool item as follows:
 <tool id="MapToolWithOverlayControl_ShowCoordinatesTool" 
         caption="Show Coordinates" className="ShowCoordinatesTool" 
         loadOnClick="true" smallImage="Images\GenericButtonRed16.png" 
-        largeImage="Images\GenericButtonRed32.png" condition="esri_mapping_mapPane">
+        largeImage="Images\GenericButtonRed32.png" condition="esri_mapping_mapPane" keytip="z2">
     <tooltip heading="Show Coordinates">Tool shows Coordinates of clicked location.
         <disabledText />
     </tooltip>
@@ -42,8 +42,6 @@ Modify the Config.daml file tool item as follows:
 ```
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
-
-![4Tooltip.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4Tooltip.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -109,7 +107,7 @@ protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
   return QueuedTask.Run(() =>
   {
     var mapPoint = ActiveMapView.ClientToMap(e.ClientPoint);
-    var coords = GeometryEngine.Project(mapPoint, SpatialReferences.WGS84) as MapPoint;
+    var coords = GeometryEngine.Instance.Project(mapPoint, SpatialReferences.WGS84) as MapPoint;
     if (coords == null) return;
     var sb = new StringBuilder();
     sb.AppendLine($"X: {coords.X:0.000}");

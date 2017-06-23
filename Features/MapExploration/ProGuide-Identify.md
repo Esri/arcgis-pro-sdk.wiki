@@ -4,19 +4,19 @@ Language:      C# 6.0
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/30/2016
-ArcGIS Pro:    1.4
-Visual Studio: 2013, 2015
+Date:          05/12/2017
+ArcGIS Pro:    2.0
+Visual Studio: 2015, 2017
 ```
 
-This guide demonstrates how to create a map tool for feature identify. The sample tool allows you to view the total number of features by feature layer on a map by drawing a circular selection area over a map. See [ProConcepts Map Exploration, MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
+This guide demonstrates how to create a map tool for feature identify. The sample tool allows you to view the total number of features by feature layer on a map by drawing a circular selection area over a map. See [ProConcepts Map Exploration, MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project MapToolIdentify. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project MapToolIdentify. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolIdentify.  
-![2MapTool.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/2MapTool.png "Add MapTool Item") 
+![2Tooltip.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/2Tooltip.png "Add MapTool Item") 
 
 
 **Step 1**
@@ -39,8 +39,6 @@ Modify the Config.daml file tool item as follows:
 ```
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon:
-
-![2Tooltip.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/2Tooltip.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -107,7 +105,7 @@ Try the Identify tool on the 2D map as shown here:
 
 Verify the Identify result.
 
-![2MapTool2D-2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/2MapTool2D-2.png "MapTool 2D Identify Completed") 
+![2MapTool2D_2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/2MapTool2D_2.png "MapTool 2D Identify Completed") 
 
 Try the Identify tool on the 3D scene as shown here:
 

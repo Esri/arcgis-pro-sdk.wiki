@@ -3,10 +3,10 @@
 Language:              C#  
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  1/5/2017  
-ArcGIS Pro:            1.4  
-Visual Studio:         2013, 2015  
+Organization:          esri, http://www.esri.com  
+Date:                  6/23/2017  
+ArcGIS Pro:            2.0  
+Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -23,7 +23,24 @@ LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().Fir
 if (layoutItem != null)
 {
   // Delete the layout from the project
-  Project.Current.RemoveAsync(layoutItem);
+  Project.Current.RemoveItem(layoutItem);
+}
+```
+  
+## Add a layout to the project
+```cs
+//For example, pathToLayoutFile = @"C:\temp\layouts\ProLayout.pagx"
+public Task<LayoutProjectItem> AddLayoutAsync(string pathToLayoutFile) {
+  return QueuedTask.Run(() => {
+    //Create the layout project item
+    Item item = ItemFactory.Instance.Create(pathToLayoutFile);
+    if (item is IProjectItem)
+    {
+      //If it is successfully added to the project then return it, otherwise null
+      return Project.Current.AddItem(item as IProjectItem) ? item as LayoutProjectItem : null;
+    }
+    return null;
+  });
 }
 ```
   
@@ -47,7 +64,7 @@ if (layoutItem != null)
         page.Height = 11;
         layout.SetPage(page);
 
-        layout.SetName("New Name");             
+        layout.SetName("New Name");
       }
     });
 
@@ -112,7 +129,7 @@ if (element is GroupElement)
 
   StringBuilder sb = new StringBuilder();
   foreach (Element grpItem in grpList)
-      sb.AppendLine(grpItem.Name);
+    sb.AppendLine(grpItem.Name);
 }
 ```
   
@@ -133,14 +150,12 @@ if (layoutItem != null)
       if (txtElm != null)
       {
         // Change placement properties
-        PlacementProperties txtPlacement = txtElm.GetPlacement();
-        txtPlacement.Anchor = ArcGIS.Core.CIM.Anchor.CenterPoint;
-        txtPlacement.X = x;
-        txtPlacement.Y = y;
-        txtElm.SetPlacement(txtPlacement);
+        txtElm.SetAnchor(ArcGIS.Core.CIM.Anchor.CenterPoint);
+        txtElm.SetX(x);
+        txtElm.SetY(y);
 
         // Change TextProperties
-        TextProperties txtProperties = new TextProperties("Hello world", "Times New Roman", 48);
+        TextProperties txtProperties = new TextProperties("Hello world", "Times New Roman", 48, "Regular");
         txtElm.SetTextProperties(txtProperties);
       }
     }
@@ -152,16 +167,16 @@ if (layoutItem != null)
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-    // Reference and load the layout associated with the layout item
-    Layout layout = layoutItem.GetLayout();
-    if (layout != null)
-    {
-      // Reference a picture element by name
-      PictureElement picElm = layout.FindElement("MyPicture") as PictureElement;
-      // Change the path to a new source
-      if (picElm != null)
-        picElm.SetSourcePath(@"D:\MyData\Pics\LakeHuron.jpg");
-    }
+  // Reference and load the layout associated with the layout item
+  Layout layout = layoutItem.GetLayout();
+  if (layout != null)
+  {
+    // Reference a picture element by name
+    PictureElement picElm = layout.FindElement("MyPicture") as PictureElement;
+    // Change the path to a new source
+    if (picElm != null)
+      picElm.SetSourcePath(@"D:\MyData\Pics\somePic.jpg");
+  }
 });
 ```
   
@@ -169,20 +184,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-    // Reference and load the layout associated with the layout item
-    Layout layout = layoutItem.GetLayout();
-    if (layout != null)
-    {
-      // Reference a scale bar element by name
-      MapSurround scaleBar = layout.FindElement("MyScaleBar") as MapSurround;
+  // Reference and load the layout associated with the layout item
+  Layout layout = layoutItem.GetLayout();
+  if (layout != null)
+  {
+    // Reference a scale bar element by name
+    MapSurround scaleBar = layout.FindElement("MyScaleBar") as MapSurround;
 
-      // Reference a map frame element by name
-      MapFrame mf = layout.FindElement("MyMapFrame") as MapFrame;
+    // Reference a map frame element by name
+    MapFrame mf = layout.FindElement("MyMapFrame") as MapFrame;
 
-      if ((scaleBar != null) && (mf != null))
-        //Set the scale bar to the newly referenced map frame
-        scaleBar.SetMapFrame(mf);
-    }
+    if ((scaleBar != null) && (mf != null))
+      //Set the scale bar to the newly referenced map frame
+      scaleBar.SetMapFrame(mf);
+  }
 });
 ```
   
@@ -194,20 +209,20 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-    // Reference and load the layout associated with the layout item
-    Layout layout = layoutItem.GetLayout();
-    if (layout != null)
+  // Reference and load the layout associated with the layout item
+  Layout layout = layoutItem.GetLayout();
+  if (layout != null)
+  {
+    //Reference an element by name
+    Element element = layout.FindElement("MyElement");
+    if (element != null)
     {
-      //Reference an element by name
-      Element element = layout.FindElement("MyElement");
-      if (element != null)
-      {
-        // Modify the Locked property via the CIM
-        ArcGIS.Core.CIM.CIMElement CIMElement = element.Definition as ArcGIS.Core.CIM.CIMElement;
-        CIMElement.Locked = true;
-        element.SetDefinition(CIMElement);
-      }
+      // Modify the Locked property via the CIM
+      ArcGIS.Core.CIM.CIMElement CIMElement = element.GetDefinition() as ArcGIS.Core.CIM.CIMElement;
+      CIMElement.Locked = true;
+      element.SetDefinition(CIMElement);
     }
+  }
 });
 
 ```
@@ -245,14 +260,11 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     GraphicElement graphicElement = layout.FindElement("MyElement") as GraphicElement;
     if (graphicElement != null)
     {
-      // get the placement properties
-      PlacementProperties graPlace = graphicElement.GetPlacement();
 
       // clone and set the new x,y
-      var cloneElement = graphicElement.Clone("Clone");
-      graPlace.X = graPlace.X + xOffset;
-      graPlace.Y = graPlace.Y - yOffset;
-      cloneElement.SetPlacement(graPlace);
+      GraphicElement cloneElement = graphicElement.Clone("Clone");
+      cloneElement.SetX(cloneElement.GetX() + xOffset);
+      cloneElement.SetY(cloneElement.GetY() + yOffset);
     }
   }
 });
@@ -276,32 +288,22 @@ if (layoutItem != null)
     if (mf == null)
       return;
 
-    // get the mapframe's MapView
-    ArcGIS.Desktop.Mapping.MapView mv = mf.MapView;
-    if (mv == null)
-      return;
-
     // get the map and the bookmarks
-    ArcGIS.Desktop.Mapping.Map map = mf.Map;
-    var bookmarks = map.GetBookmarks();
-    if (bookmarks == null)
+    Bookmark bookmark = mf.Map.GetBookmarks().FirstOrDefault(b => b.Name == "Great Lakes");
+    if (bookmark == null)
       return;
 
-    // Loop through each bookmark
-    foreach (var bookmark in bookmarks)
-    {
-      // Set up a PDF format and set its properties
-      ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat();
-      String path = String.Format(@"C:\Temp\{0}.pdf", bookmark.Name);
-      PDF.OutputFileName = path;
+    // Set up a PDF format and set its properties
+    ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat();
+    String path = String.Format(@"C:\Temp\{0}.pdf", bookmark.Name);
+    PDF.OutputFileName = path;
 
-      // Zoom to the bookmark - use 0 just in case the app backstage Navigation Transition Time is > 0 
-      mv.ZoomTo(bookmark, TimeSpan.FromSeconds(0));
+    // Zoom to the bookmark 
+    mf.SetCamera(bookmark);
 
-      // Export to PDF
-      if (PDF.ValidateOutputFilePath())
+    // Export to PDF
+    if (PDF.ValidateOutputFilePath())
         mf.Export(PDF);
-    }
   });
 }
 ```
@@ -319,90 +321,110 @@ if (layoutItem != null)
       return;
 
     // Create BMP format with appropriate settings
-    ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat();
-    BMP.Resolution = 300;
-    BMP.OutputFileName = @"C:\temp\Layout.bmp";
+    ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.bmp"
+    };
     if (BMP.ValidateOutputFilePath())
     {
       layout.Export(BMP);
     }
 
     // Create EMF format with appropriate settings
-    ArcGIS.Desktop.Mapping.EMFFormat EMF = new ArcGIS.Desktop.Mapping.EMFFormat();
-    EMF.Resolution = 300;
-    EMF.OutputFileName = @"C:\temp\Layout.emf";
+    ArcGIS.Desktop.Mapping.EMFFormat EMF = new ArcGIS.Desktop.Mapping.EMFFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.emf"
+    };
     if (EMF.ValidateOutputFilePath())
     {
       layout.Export(EMF);
     }
 
     // create eps format with appropriate settings
-    ArcGIS.Desktop.Mapping.EPSFormat EPS = new ArcGIS.Desktop.Mapping.EPSFormat();
-    EPS.Resolution = 300;
-    EPS.OutputFileName = @"C:\temp\Layout.eps";
+    ArcGIS.Desktop.Mapping.EPSFormat EPS = new ArcGIS.Desktop.Mapping.EPSFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.eps"
+    };
     if (EPS.ValidateOutputFilePath())
     {
       layout.Export(EPS);
     }
 
     // Create GIF format with appropriate settings
-    ArcGIS.Desktop.Mapping.GIFFormat GIF = new ArcGIS.Desktop.Mapping.GIFFormat();
-    GIF.Resolution = 300;
-    GIF.OutputFileName = @"C:\temp\Layout.gif";
+    ArcGIS.Desktop.Mapping.GIFFormat GIF = new ArcGIS.Desktop.Mapping.GIFFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.gif"
+    };
     if (GIF.ValidateOutputFilePath())
     {
       layout.Export(GIF);
     }
 
     // Create JPEG format with appropriate settings
-    ArcGIS.Desktop.Mapping.JPEGFormat JPEG = new ArcGIS.Desktop.Mapping.JPEGFormat();
-    JPEG.Resolution = 300;
-    JPEG.OutputFileName = @"C:\temp\Layout.jpg";
+    ArcGIS.Desktop.Mapping.JPEGFormat JPEG = new ArcGIS.Desktop.Mapping.JPEGFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.jpg"
+    };
     if (JPEG.ValidateOutputFilePath())
     {
       layout.Export(JPEG);
     }
 
     // Create PDF format with appropriate settings
-    ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat();
-    PDF.Resolution = 300;
-    PDF.OutputFileName = @"C:\temp\Layout.pdf";
+    ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.pdf"
+    };
     if (PDF.ValidateOutputFilePath())
     {
       layout.Export(PDF);
     }
 
     // Create PNG format with appropriate settings
-    ArcGIS.Desktop.Mapping.PNGFormat PNG = new ArcGIS.Desktop.Mapping.PNGFormat();
-    PNG.Resolution = 300;
-    PNG.OutputFileName = @"C:\temp\Layout.png";
+    ArcGIS.Desktop.Mapping.PNGFormat PNG = new ArcGIS.Desktop.Mapping.PNGFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.png"
+    };
     if (PNG.ValidateOutputFilePath())
     {
       layout.Export(PNG);
     }
 
     // Create SVG format with appropriate settings
-    ArcGIS.Desktop.Mapping.SVGFormat SVG = new ArcGIS.Desktop.Mapping.SVGFormat();
-    SVG.Resolution = 300;
-    SVG.OutputFileName = @"C:\temp\Layout.svg";
+    ArcGIS.Desktop.Mapping.SVGFormat SVG = new ArcGIS.Desktop.Mapping.SVGFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.svg"
+    };
     if (SVG.ValidateOutputFilePath())
     {
       layout.Export(SVG);
     }
 
     // Create TGA format with appropriate settings
-    ArcGIS.Desktop.Mapping.TGAFormat TGA = new ArcGIS.Desktop.Mapping.TGAFormat();
-    TGA.Resolution = 300;
-    TGA.OutputFileName = @"C:\temp\Layout.tga";
+    ArcGIS.Desktop.Mapping.TGAFormat TGA = new ArcGIS.Desktop.Mapping.TGAFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.tga"
+    };
     if (TGA.ValidateOutputFilePath())
     {
       layout.Export(TGA);
     }
 
     // Create TIFF format with appropriate settings
-    ArcGIS.Desktop.Mapping.TIFFFormat TIFF = new ArcGIS.Desktop.Mapping.TIFFFormat();
-    TIFF.Resolution = 300;
-    TIFF.OutputFileName = @"C:\temp\Layout.tif";
+    ArcGIS.Desktop.Mapping.TIFFFormat TIFF = new ArcGIS.Desktop.Mapping.TIFFFormat()
+    {
+      Resolution = 300,
+      OutputFileName = @"C:\temp\Layout.tif"
+    };
     if (TIFF.ValidateOutputFilePath())
     {
       layout.Export(TIFF);
@@ -420,7 +442,7 @@ if (layoutItem != null)
   ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
     // get the layout 
-    Layout layout = layoutItem.GetLayout(); 
+    Layout layout = layoutItem.GetLayout();
     if (layout == null)
       return;
 
@@ -430,10 +452,12 @@ if (layoutItem != null)
     if (mf != null)
     {
       // Create BMP format with appropriate settings
-      ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat();
-      BMP.HasWorldFile = true;
-      BMP.Resolution = 300;
-      BMP.OutputFileName = @"C:\temp\MapFrame.bmp";
+      ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat()
+      {
+        HasWorldFile = true,
+        Resolution = 300,
+        OutputFileName = @"C:\temp\MapFrame.bmp"
+      };
       if (BMP.ValidateOutputFilePath())
       {
         mf.Export(BMP);
@@ -453,12 +477,14 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   if (MapView.Active != null)
   {
     //Create BMP format with appropriate settings
-    ArcGIS.Desktop.Mapping.BMPFormat bmp = new ArcGIS.Desktop.Mapping.BMPFormat();
-    bmp.Resolution = 300;
-    bmp.Height = 500;
-    bmp.Width = 800;
-    bmp.HasWorldFile = true;
-    bmp.OutputFileName = @"C:\temp\MapView.bmp";
+    ArcGIS.Desktop.Mapping.BMPFormat bmp = new ArcGIS.Desktop.Mapping.BMPFormat()
+    {
+      Resolution = 300,
+      Height = 500,
+      Width = 800,
+      HasWorldFile = true,
+      OutputFileName = @"C:\temp\MapView.bmp"
+    };
 
     //Export active map view
     if (bmp.ValidateOutputFilePath())
