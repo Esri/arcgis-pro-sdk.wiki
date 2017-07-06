@@ -130,13 +130,13 @@ ArcGIS Pro 2.0 is a breaking change release. To get your add-ins and configurati
 
 You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
 
-![Add-inManager.png](https://github.com/ArcGIS/arcgis-pro-sdk/blob/gh-pages/images/Migration/Add-inManager.png "Add-in Manager")
+![Add-inManager.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
 
 #### Why do I get a warning message saying my 1.x add-ins and configurations wouldn't register
 
 ArcGIS Pro 2.0 is a breaking change release. As it is a breaking change release, the major version number of Pro has changed from "1.x" to "2.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your add-ins and configurations at 2.0 you must migrate them to 2.0 first. The migration steps are outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
-![IncompatibleAddin.png](https://github.com/ArcGIS/arcgis-pro-sdk/blob/gh-pages/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 #### Are there breaking changes in the Pro API at 2.0?
 
