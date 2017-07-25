@@ -131,7 +131,7 @@ Deprecated types and members are deleted at 2.0. Use of a deprecated type or mem
 
 ### Other API Changes
 
-At 2.0, there are a number of other API changes that do not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic15120.html).
+At 2.0, there are a number of other API changes that do not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developers at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
 
 ## Changes
 
