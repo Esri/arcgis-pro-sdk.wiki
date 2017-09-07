@@ -1812,7 +1812,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ```xml
 xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 
-< frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
+<frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
 Content="Please enter an integer" Width="300" Visibility="Visible" />
 ```
 
