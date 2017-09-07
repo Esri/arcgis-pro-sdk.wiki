@@ -1807,14 +1807,13 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ### Message label
 
-[ArcGIS message label control](http://pro.arcgis.com/en/pro-app/sdk/api- reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
+[MessageLabel](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
 
 ```xml
 xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 
 < frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
 Content="Please enter an integer" Width="300" Visibility="Visible" />
-
 ```
 
 ![MessageLabel](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
