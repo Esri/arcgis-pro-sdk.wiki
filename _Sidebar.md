@@ -26,6 +26,7 @@
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
+* [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Commandlines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe)
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
