@@ -83,7 +83,7 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 <dockPanes>
    <dockPane id="esri_core_TOCDockPane" caption="Contents" 
              className="TOC.TOCDockPaneViewModel" dock="group" visible="true" 
-			 condition="esri_core_MapPane" dockWith="esri_core_ProjectDockPane">
+			 condition="esri_core_MapPane" dockWith="esri_core_projectDockPane">
       <content className="TOC.TOCDockPane"/>
    </dockPane>
 </dockPanes>
