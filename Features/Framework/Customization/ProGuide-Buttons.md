@@ -42,7 +42,7 @@ The button is referenced on a group using the _button_ control with the **refID*
    </group>
 </groups>
 <controls>
-   <button id="ProAppModule_Button1" caption="Button 1" className="Button1" 
+   <button id="ProAppModule_Button1" caption="Button 1" className="MyCustomButton" 
   largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png">
       <tooltip heading="Tooltip Heading">Show a message box with the project URI<disabledText />
       </tooltip>
@@ -51,7 +51,7 @@ The button is referenced on a group using the _button_ control with the **refID*
 ```
 The button implementation is specified with the **className** attribute. The MyCustomButton class specified above inherits from the **ArcGIS.Desktop.Framework.Contracts.Button** base class. Override the virtual methods **OnClick** and **OnUpdate** to perform whatever custom behavior is desired.
 ```c#
-internal class Button1 : ArcGIS.Desktop.Framework.Contracts.Button
+internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 {
    protected override void OnClick()
    {
