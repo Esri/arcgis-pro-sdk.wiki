@@ -92,7 +92,7 @@ In addition to controlling the enabled state of a button, you can also add a cus
 ![Disabled tooltip](http://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
 
 ### Set the extended caption for a button
-Many captions are ambiguous and duplicated many times, for example, FORMAT. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
+Many captions are ambiguous and duplicated many times, for example, Format. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
 The **extendedCaption** appears alongside the caption—in parentheses—in the Customize and Task dialog boxes.
  
 
