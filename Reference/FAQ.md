@@ -52,7 +52,7 @@ An ArcGIS Pro configuration is an advanced customization of the application as c
 
 Configurations follow a similar deployment model to add-ins. The configuration package (.proConfigX) is deployed to the C:\\Users\\Public\\Documents\\ArcGIS\\ArcGISPro\\Configurations folder.
 
-Consult [ProConcepts Configurations Manager](ProConcepts-Configurations-Manager) for more information.
+Consult [ProConcepts Configurations Manager](ProConcepts-Configurations) for more information.
 
 #### Can I install multiple configurations on a single machine?
 
