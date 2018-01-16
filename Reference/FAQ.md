@@ -56,11 +56,11 @@ Consult [ProConcepts Configurations Manager](ProConcepts-Configurations) for mor
 
 #### Can I install multiple configurations on a single machine?
 
-Yes but only one configuration can be loaded at Pro startup. Consult [ProConcepts-Configurations](ProConcepts-Configurations-Manager) for more information.
+Yes but only one configuration can be loaded at Pro startup. Consult [ProConcepts Configurations Manager](ProConcepts-Configurations) for more information.
 
 #### Can Pro load multiple configurations per session?
 
-No. Only one configuration can be loaded per session. Consult [ProConcepts-Configurations](ProConcepts-Configurations-Manager) for more information.
+No. Only one configuration can be loaded per session. Consult [ProConcepts Configurations Manager](ProConcepts-Configurations) for more information.
 
 #### Does the ArcGIS Pro .NET SDK support stand-alone applications?
 
