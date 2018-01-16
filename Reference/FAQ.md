@@ -270,7 +270,7 @@ Yes. The ArcGIS Pro 2.0 API changed or deleted types and members previously avai
 
 #### Is there a complete list of all the API changes?
 
-Yes. Please consult the [What's New for Developers'](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section.
+Yes. Please consult the [What's New for Developers'](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
 
 #### Will my 1.x add-ins and configurations work with ArcGIS Pro 2.0?
 
