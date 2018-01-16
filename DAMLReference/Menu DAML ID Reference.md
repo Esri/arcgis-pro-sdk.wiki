@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -90,6 +90,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Excel Sheet<br/><i>excelItemTableTypeMenu</i><br/>Context menu for Excel sheets<i></i></td>
+</tr>
+<tr>
+<td>Feature Service Item<br/><i>featureServiceItemMenu</i><br/>Context menu for feature services accessed from the active portal<i></i></td>
 </tr>
 <tr>
 <td>Geodatabase Feature Class<br/><i>fgdbAnnotationItemFeatureClassTypeMenu</i><br/>Context menu for file geodatabase feature classes and utility networks<i></i></td>
@@ -269,6 +272,15 @@ Visual Studio: 2015, 2017
 <td>ArcGIS Pro Map File<br/><i>mapxItemMAPXTypeMenu</i><br/>Context menu for Pro map files<i></i></td>
 </tr>
 <tr>
+<td>Geodatabase Feature Class<br/><i>mgdbItemFeatureClassTypeMenu</i><br/>Context menu for sqlite feature classes<i></i></td>
+</tr>
+<tr>
+<td>Mobile Geodatabase Relationship Class<br/><i>mgdbItemRelationshipClassTypeMenu</i><br/>Context menu for mobile geodatabase relationship classes<i></i></td>
+</tr>
+<tr>
+<td>Mobile Geodatabase Connection<br/><i>MGDBProjectItemMenu</i><br/>Context menu for mobile geodatabases added to a project<i></i></td>
+</tr>
+<tr>
 <td>Generic<br/><i>onlineGenericItemMenu</i><br/>Context menu for portal items that cannot be used in ArcGIS Pro<i></i></td>
 </tr>
 <tr>
@@ -281,10 +293,19 @@ Visual Studio: 2015, 2017
 <td>Package<br/><i>onlineMapPackageItemMenu</i><br/>Context menu for portal map packages<i></i></td>
 </tr>
 <tr>
+<td>ArcGIS Pro Map<br/><i>onlineMapXItemMenu</i><br/>Context menu for Pro Map<i></i></td>
+</tr>
+<tr>
+<td>ArcGIS Pro Layout<br/><i>onlinePageXItemMenu</i><br/>Context menu for Pro Layout<i></i></td>
+</tr>
+<tr>
 <td>Style<br/><i>onlineStyleItemMenu</i><br/>Context menu for styles<i></i></td>
 </tr>
 <tr>
 <td>Online SubLayer Item<br/><i>onlineSubLayerItemMenu</i><br/>Context menu for sub layers accessed from the active portal<i></i></td>
+</tr>
+<tr>
+<td>ArcGIS Task File<br/><i>onlineTaskItemMenu</i><br/>Context menu for Task File<i></i></td>
 </tr>
 <tr>
 <td>ArcGIS Pro Layout File<br/><i>pagxItemPAGXTypeMenu</i><br/>Context menu for Pro Layout files<i></i></td>
@@ -297,9 +318,6 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Raster Product<br/><i>rasterProductItemMenu</i><br/>Context menu for raster products and function rasters<i></i></td>
-</tr>
-<tr>
-<td>Runtime Geodatabase Connection<br/><i>RGDBProjectItemMenu</i><br/>Context menu for runtime geodatabases added to a project<i></i></td>
 </tr>
 <tr>
 <td>Project Servers Container<br/><i>ServerConnectionContainerMenu</i><br/>Context menu for the Servers container in the project<i></i></td>
@@ -358,6 +376,9 @@ Visual Studio: 2015, 2017
 </table>
 <h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Display Type<br/><i>esri_core_projectViewDisplayType</i><i></i></td>
+</tr>
 <tr>
 <td>-<br/><i>esri_favoritesItemDefaultContextMenu</i><i></i></td>
 </tr>
@@ -419,6 +440,12 @@ Visual Studio: 2015, 2017
 <td>Properties<br/><i>esri_editing_ActiveTemplate_MpModelsContextMenu</i><i></i></td>
 </tr>
 <tr>
+<td>Curvature<br/><i>esri_editing_annotationCurvatureMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Annotation Edit tool Context Menu<br/><i>esri_editing_AnnotationEditContextMenu</i><i></i></td>
+</tr>
+<tr>
 <td>Feature<br/><i>esri_editing_Attributes_FeatureContextMenu</i><i></i></td>
 </tr>
 <tr>
@@ -470,7 +497,13 @@ Visual Studio: 2015, 2017
 <td>Data<br/><i>esri_editing_data</i><i></i></td>
 </tr>
 <tr>
+<td>Data<br/><i>esri_editing_data_subtypeGroupLayer</i><i></i></td>
+</tr>
+<tr>
 <td>Edit Commands<br/><i>esri_editing_EFW_CommandsMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Rectangle/Ellipse Sketch Context Menu<br/><i>esri_editing_EllipseToolContextMenu</i><i></i></td>
 </tr>
 <tr>
 <td>Properties<br/><i>esri_editing_errorInspectorRowContextMenu</i><i></i></td>
@@ -518,7 +551,10 @@ Visual Studio: 2015, 2017
 <td>Point Sketch Context Menu<br/><i>esri_editing_PointSketchContextMenu</i><i></i></td>
 </tr>
 <tr>
-<td>Rectangle/Ellipse Sketch Context Menu<br/><i>esri_editing_Rectangle_EllipseToolContextMenu</i><i></i></td>
+<td>Point Sketch Context Menu for AnnotationTemplate<br/><i>esri_editing_PointSketchContextMenuAnnotation</i><i></i></td>
+</tr>
+<tr>
+<td>Rectangle/Ellipse Sketch Context Menu<br/><i>esri_editing_RectangleToolContextMenu</i><i></i></td>
 </tr>
 <tr>
 <td>RematchAddress<br/><i>esri_editing_rematchAddressContextMenu</i><i></i></td>
@@ -533,7 +569,13 @@ Visual Studio: 2015, 2017
 <td>Line/Polygon Sketch Context Menu<br/><i>esri_editing_SketchContextMenu</i><i></i></td>
 </tr>
 <tr>
+<td>Line Sketch Context Menu for Annotation Template<br/><i>esri_editing_SketchContextMenuAnnotation</i><i></i></td>
+</tr>
+<tr>
 <td>Editing Options<br/><i>esri_editing_SystemCommandsBurgerMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Properties<br/><i>esri_editing_tableAllRowContextMenu</i><i></i></td>
 </tr>
 <tr>
 <td>Properties<br/><i>esri_editing_tableColumnContextMenu</i><i></i></td>
@@ -545,7 +587,7 @@ Visual Studio: 2015, 2017
 <td>Relates<br/><i>esri_editing_tableRelatesMenu</i><i></i></td>
 </tr>
 <tr>
-<td>Properties<br/><i>esri_editing_tableRowContextMenu</i><i></i></td>
+<td>Properties<br/><i>esri_editing_tableSelectedRowContextMenu</i><i></i></td>
 </tr>
 <tr>
 <td>Select/Deselect<br/><i>esri_editing_tableSelectionMenu</i><i></i></td>
@@ -612,6 +654,12 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Editing GDB Topology Error Must Not Intersect With<br/><i>esri_editing_topology_RuleLineNoIntersectLineContextMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior (Line)<br/><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouch_LineErrorContextMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Editing GDB Topology Error Must Not Intersect Or Touch Interior (Point)<br/><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouch_PointErrorContextMenu</i><i></i></td>
 </tr>
 <tr>
 <td>Editing GDB Topology Error Must Not Intersect Or Touch Interior<br/><i>esri_editing_topology_RuleLineNoIntersectOrInteriorTouchContextMenu</i><i></i></td>
@@ -764,6 +812,9 @@ Visual Studio: 2015, 2017
 <td>Variable<br/><i>esri_modelbuilder_addToDisplayVariableMenuSelectedItem</i><i></i></td>
 </tr>
 <tr>
+<td>Logical<br/><i>esri_modelbuilder_conditionalPalette</i><i></i></td>
+</tr>
+<tr>
 <td>Connect<br/><i>esri_modelbuilder_connectMenu</i><i></i></td>
 </tr>
 <tr>
@@ -780,6 +831,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Connection<br/><i>esri_modelbuilder_inputConnectionMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Iterators<br/><i>esri_modelbuilder_iteratorPalette</i><i></i></td>
 </tr>
 <tr>
 <td>Model<br/><i>esri_modelbuilder_modelMenu</i><i></i></td>
@@ -813,6 +867,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Tool<br/><i>esri_modelbuilder_toolMenuSelectedItem</i><br/>ModelBuilder<i></i></td>
+</tr>
+<tr>
+<td>Utilities<br/><i>esri_modelbuilder_utilitiesPalette</i><i></i></td>
 </tr>
 <tr>
 <td>Variable<br/><i>esri_modelbuilder_variableMenu</i><i></i></td>
@@ -878,10 +935,31 @@ Visual Studio: 2015, 2017
 <td>Ruler<br/><i>esri_layouts_rulerContextMenu</i><br/>Ruler Options.<i></i></td>
 </tr>
 <tr>
+<td>Table Frame Menu<br/><i>esri_layouts_tableFrameContextMenu</i><br/>Perform operations on a table frame.<i></i></td>
+</tr>
+<tr>
+<td>Field Menu<br/><i>esri_layouts_tableFrameFieldContextMenu</i><br/>Perform operations on table frame fields.<i></i></td>
+</tr>
+<tr>
 <td>Text Menu<br/><i>esri_layouts_textContextMenu</i><br/>Perform operations on a layout text element.<i></i></td>
 </tr>
 <tr>
 <td>Layout Filter<br/><i>esri_mapping_tocLayoutFilterMenu</i><br/>Apply layout filter.<i></i></td>
+</tr>
+<tr>
+<td>Grouping<br/><i>esri_reports_groupingMenu</i><br/>Grouping.<i></i></td>
+</tr>
+<tr>
+<td>New Layout<br/><i>esri_reports_projectContainerMenu</i><br/>Create, paste or import a layout.<i></i></td>
+</tr>
+<tr>
+<td>Report Menu<br/><i>esri_reports_projectItemMenu</i><br/>Perform operation on the report.<i></i></td>
+</tr>
+<tr>
+<td>Statistics<br/><i>esri_reports_statisticsMenu</i><br/>Add statistic control.<i></i></td>
+</tr>
+<tr>
+<td>Statistics<br/><i>esri_reports_statisticsMenu</i><br/>Add statistic control.<i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -902,6 +980,9 @@ Visual Studio: 2015, 2017
 <td>Add<br/><i>esri_mapping_addStyleMenu</i><br/>Open add style menu<i></i></td>
 </tr>
 <tr>
+<td>Annotation sublayer properties<br/><i>esri_mapping_annotationSubLayerContextMenu</i><br/>Open annotation sublayer context menu<i></i></td>
+</tr>
+<tr>
 <td>Band Combinations<br/><i>esri_mapping_bandCombinationMenu</i><i></i></td>
 </tr>
 <tr>
@@ -915,6 +996,15 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Design<br/><i>esri_mapping_designViewMenu</i><br/>Submenu that contains available design views for the selected map member.<i></i></td>
+</tr>
+<tr>
+<td>Line of Sight<br/><i>esri_mapping_exploratoryLOSMenu</i><i></i></td>
+</tr>
+<tr>
+<td>View Dome<br/><i>esri_mapping_exploratoryViewDomeMenu</i><i></i></td>
+</tr>
+<tr>
+<td>Viewshed<br/><i>esri_mapping_exploratoryViewshedMenu</i><i></i></td>
 </tr>
 <tr>
 <td>View<br/><i>esri_mapping_FileStyleContextMenu</i><br/>Open file style context menu<i></i></td>
@@ -953,6 +1043,9 @@ Visual Studio: 2015, 2017
 <td><i>esri_mapping_labelClassMenu</i><br/>Open label class context menu<i></i></td>
 </tr>
 <tr>
+<td>Paste<br/><i>esri_mapping_labelClassPasteMenu</i><br/>Paste label class properties<i></i></td>
+</tr>
+<tr>
 <td>More<br/><i>esri_mapping_labelingOptionsMenu</i><i></i></td>
 </tr>
 <tr>
@@ -974,7 +1067,7 @@ Visual Studio: 2015, 2017
 <td>Locate Candidate<br/><i>esri_mapping_locatecandidate_menu</i><i></i></td>
 </tr>
 <tr>
-<td>View<br/><i>esri_mapping_map2DContextMenu</i><br/>Open project map context menu<i></i></td>
+<td>View<br/><i>esri_mapping_map2DContextMenu</i><br/>Open map content context menu<i></i></td>
 </tr>
 <tr>
 <td>View<br/><i>esri_mapping_map3DContextMenu</i><br/>Open project scene context menu<i></i></td>
@@ -1052,6 +1145,12 @@ Visual Studio: 2015, 2017
 <td><i>esri_mapping_standaloneTableContextMenu</i><br/>Open standalone table context menu<i></i></td>
 </tr>
 <tr>
+<td><i>esri_mapping_standaloneVideoContextMenu</i><br/>Open standalone video context menu<i></i></td>
+</tr>
+<tr>
+<td>View<br/><i>esri_mapping_stereoMapContextMenu</i><br/>Open stereo map content context menu<i></i></td>
+</tr>
+<tr>
 <td>View<br/><i>esri_mapping_styleContainerContextMenu</i><br/>Open style container context menu<i></i></td>
 </tr>
 <tr>
@@ -1062,6 +1161,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Item<br/><i>esri_mapping_StyleItemContextMenu</i><br/>Open style item context menu<i></i></td>
+</tr>
+<tr>
+<td>Item<br/><i>esri_mapping_StyleItemProjectItemContextMenu</i><br/>Open style item context menu<i></i></td>
 </tr>
 <tr>
 <td><i>esri_mapping_subtypeGroupLayerContextMenu</i><br/>Open subtype layer context menu<i></i></td>

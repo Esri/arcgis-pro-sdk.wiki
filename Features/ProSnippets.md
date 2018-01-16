@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Workflow Manager  
+Subject:               WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -27,7 +27,8 @@ The following ProSnippets are available:
 * [ProSnippets for Raster](#raster-snippets)
 * [ProSnippets for Sharing](#sharing-snippets)
 * [ProSnippets for Tasks](#tasks-snippets)
-* [ProSnippets for Workflow Manager](#workflow-manager-snippets)
+* [ProSnippets for Utility Network](#utilitynetwork-snippets)
+* [ProSnippets for Workflow Manager](#workflowmanager-snippets)
 
 
 
@@ -96,6 +97,14 @@ The following ProSnippets are available:
 * [Method to Return The Default Template Folder](ProSnippets-Content#method-to-return-the-default-template-folder)<br>
 * [Get The List of Installed Templates](ProSnippets-Content#get-the-list-of-installed-templates)<br>
 * [Create Project With Template](ProSnippets-Content#create-project-with-template)<br>
+* [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
+* [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
+* [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+* [Item: Get its IMetadata interface](ProSnippets-Content#item-get-its-imetadata-interface)<br>
+* [Item: Get an item's metadata: GetXML](ProSnippets-Content#item-get-an-items-metadata-getxml)<br>
+* [Item: Set the metadata of an item: SetXML](ProSnippets-Content#item-set-the-metadata-of-an-item-setxml)<br>
+* [Item: Check the metadata can be edited: CanEdit](ProSnippets-Content#item-check-the-metadata-can-be-edited-canedit)<br>
+* [Item: Updates metadata with the current properties of the item: Synchronize](ProSnippets-Content#item-updates-metadata-with-the-current-properties-of-the-item-synchronize)<br>
   
 ### CoreHost Snippets
 * [Initializing Core Host](ProSnippets-CoreHost#initializing-core-host)<br>
@@ -128,6 +137,10 @@ The following ProSnippets are available:
 * [Load the first feature of a layer into the inspector](ProSnippets-Editing#load-the-first-feature-of-a-layer-into-the-inspector)<br>
 * [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Change default edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
+* [Create Annotation Construction Tool](ProSnippets-Editing#create-annotation-construction-tool)<br>
+* [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Editing#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
+* [Rotate or Move the Annotation](ProSnippets-Editing#rotate-or-move-the-annotation)<br>
+* [Change Annotation Text Graphic](ProSnippets-Editing#change-annotation-text-graphic)<br>
   
 ### Geodatabase Snippets
 * [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
@@ -261,6 +274,7 @@ The following ProSnippets are available:
 * [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
 * [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
 * [Retrieve coordinate systems](ProSnippets-Geometry#retrieve-coordinate-systems)<br>
+* [Retrieve system geographic transformations](ProSnippets-Geometry#retrieve-system-geographic-transformations)<br>
 * [Get Sub-curve of a polyline or polygon](ProSnippets-Geometry#get-sub-curve-of-a-polyline-or-polygon)<br>
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
@@ -287,6 +301,8 @@ The following ProSnippets are available:
 * [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
+* [Transform2D](ProSnippets-Geometry#transform2d)<br>
+* [Transform3D](ProSnippets-Geometry#transform3d)<br>
 * [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
 * [Union two Polygons](ProSnippets-Geometry#union-two-polygons)<br>
 * [Union many Polylines](ProSnippets-Geometry#union-many-polylines)<br>
@@ -318,13 +334,35 @@ The following ProSnippets are available:
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
   
 ### Layouts Snippets
-* [Retrieve layout project items](ProSnippets-Layouts#retrieve-layout-project-items)<br>
-* [Add a layout to the project](ProSnippets-Layouts#add-a-layout-to-the-project)<br>
-* [Change layout properties](ProSnippets-Layouts#change-layout-properties)<br>
-* [Find an element](ProSnippets-Layouts#find-an-element)<br>
+* [Reference layout project items](ProSnippets-Layouts#reference-layout-project-items)<br>
+* [Open a layout project item in a new view](ProSnippets-Layouts#open-a-layout-project-item-in-a-new-view)<br>
+* [Activate an already open layout view](ProSnippets-Layouts#activate-an-already-open-layout-view)<br>
+* [Reference the active layout view](ProSnippets-Layouts#reference-the-active-layout-view)<br>
+* [Create a new, basic layout and open it](ProSnippets-Layouts#create-a-new-basic-layout-and-open-it)<br>
+* [Create a new layout using a modified CIM and open it](ProSnippets-Layouts#create-a-new-layout-using-a-modified-cim-and-open-it)<br>
+* [Import a pagx into a project](ProSnippets-Layouts#import-a-pagx-into-a-project)<br>
+* [Remove a layout project item](ProSnippets-Layouts#remove-a-layout-project-item)<br>
+* [Create point graphic with symbology](ProSnippets-Layouts#create-point-graphic-with-symbology)<br>
+* [Create line graphic with symbology](ProSnippets-Layouts#create-line-graphic-with-symbology)<br>
+* [Create rectangle graphic with simple symbology](ProSnippets-Layouts#create-rectangle-graphic-with-simple-symbology)<br>
+* [Create text element with basic font properties](ProSnippets-Layouts#create-text-element-with-basic-font-properties)<br>
+* [Create rectangle text with more advanced symbol settings](ProSnippets-Layouts#create-rectangle-text-with-more-advanced-symbol-settings)<br>
+* [Create a new picture element with advanced symbol settings](ProSnippets-Layouts#create-a-new-picture-element-with-advanced-symbol-settings)<br>
+* [Create a map frame and zoom to a bookmark](ProSnippets-Layouts#create-a-map-frame-and-zoom-to-a-bookmark)<br>
+* [Create a legend for a specifc map frame](ProSnippets-Layouts#create-a-legend-for-a-specifc-map-frame)<br>
+* [Creating group elements](ProSnippets-Layouts#creating-group-elements)<br>
+* [Create scale bar](ProSnippets-Layouts#create-scale-bar)<br>
+* [Create NorthArrow](ProSnippets-Layouts#create-northarrow)<br>
+* [Create dynamic text](ProSnippets-Layouts#create-dynamic-text)<br>
+* [Create dynamic table](ProSnippets-Layouts#create-dynamic-table)<br>
+* [Change layout page size](ProSnippets-Layouts#change-layout-page-size)<br>
+* [Create a Spatial Map Series for a Layout](ProSnippets-Layouts#create-a-spatial-map-series-for-a-layout)<br>
+* [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>
-* [Delete an element](ProSnippets-Layouts#delete-an-element)<br>
-* [Group elements](ProSnippets-Layouts#group-elements)<br>
+* [Get element selection count](ProSnippets-Layouts#get-element-selection-count)<br>
+* [Set element selection](ProSnippets-Layouts#set-element-selection)<br>
+* [Clear the layout selection](ProSnippets-Layouts#clear-the-layout-selection)<br>
+* [Delete an element or elements on a layout](ProSnippets-Layouts#delete-an-element-or-elements-on-a-layout)<br>
 * [Update Text Element properties](ProSnippets-Layouts#update-text-element-properties)<br>
 * [Update a picture element](ProSnippets-Layouts#update-a-picture-element)<br>
 * [Update a map surround](ProSnippets-Layouts#update-a-map-surround)<br>
@@ -378,7 +416,7 @@ The following ProSnippets are available:
 * [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
 * [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
 * [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
-* [Find layers using partial name search](ProSnippets-MapAuthoring#find-layers-using-partial-name-search)<br>
+* [Find a layers using partial name search](ProSnippets-MapAuthoring#find-a-layers-using-partial-name-search)<br>
 * [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
@@ -458,11 +496,36 @@ The following ProSnippets are available:
 * [ArcGISPortalManager: Add a portal to the list of portals](ProSnippets-Sharing#arcgisportalmanager-add-a-portal-to-the-list-of-portals)<br>
 * [ArcGISPortalManager: Get a portal and Sign In, Set it Active](ProSnippets-Sharing#arcgisportalmanager-get-a-portal-and-sign-in-set-it-active)<br>
 * [ArcGISPortalManager:Listen for the Portal Events](ProSnippets-Sharing#arcgisportalmanagerlisten-for-the-portal-events)<br>
+* [Portal: Get the Current signed in User from the active portal](ProSnippets-Sharing#portal-get-the-current-signed-in-user-from-the-active-portal)<br>
+* [Portal: Get the "online" portal view for the current user](ProSnippets-Sharing#portal-get-the-online-portal-view-for-the-current-user)<br>
+* [Portal: Get the portal view of online for the current user](ProSnippets-Sharing#portal-get-the-portal-view-of-online-for-the-current-user)<br>
+* [Portal: Get the organization id for the current user](ProSnippets-Sharing#portal-get-the-organization-id-for-the-current-user)<br>
+* [Portal: Get the user content for the active user from the active portal](ProSnippets-Sharing#portal-get-the-user-content-for-the-active-user-from-the-active-portal)<br>
+* [Portal: Download any package items in the user content](ProSnippets-Sharing#portal-download-any-package-items-in-the-user-content)<br>
+* [Portal: Get the groups for the specified user](ProSnippets-Sharing#portal-get-the-groups-for-the-specified-user)<br>
+* [Portal: Execute a portal search](ProSnippets-Sharing#portal-execute-a-portal-search)<br>
 * [EsriHttpClient: Get the Current signed on User](ProSnippets-Sharing#esrihttpclient-get-the-current-signed-on-user)<br>
 * [Get the Groups for the Current Signed on User](ProSnippets-Sharing#get-the-groups-for-the-current-signed-on-user)<br>
 * [EsriHttpClient: Query for esri content on the active Portal](ProSnippets-Sharing#esrihttpclient-query-for-esri-content-on-the-active-portal)<br>
 * [EsriHttpClient: Get a Web Map for the Current User and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-web-map-for-the-current-user-and-add-it-to-pro)<br>
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
+  
+### UtilityNetwork Snippets
+* [Get a Utility Network from a Table](ProSnippets-UtilityNetwork#get-a-utility-network-from-a-table)<br>
+* [Get a Utility Network from a Layer](ProSnippets-UtilityNetwork#get-a-utility-network-from-a-layer)<br>
+* [Find a Tier given a Domain Network Name and Tier Name](ProSnippets-UtilityNetwork#find-a-tier-given-a-domain-network-name-and-tier-name)<br>
+* [Update all dirty subnetworks in a tier](ProSnippets-UtilityNetwork#update-all-dirty-subnetworks-in-a-tier)<br>
+* [Creating a DownstreamTracer](ProSnippets-UtilityNetwork#creating-a-downstreamtracer)<br>
+* [Create a Trace Argument](ProSnippets-UtilityNetwork#create-a-trace-argument)<br>
+* [Create a Condition to compare a Network Attribute against a set of values](ProSnippets-UtilityNetwork#create-a-condition-to-compare-a-network-attribute-against-a-set-of-values)<br>
+* [Create a Function](ProSnippets-UtilityNetwork#create-a-function)<br>
+* [Create a FunctionBarrier](ProSnippets-UtilityNetwork#create-a-functionbarrier)<br>
+* [Creating an output condition](ProSnippets-UtilityNetwork#creating-an-output-condition)<br>
+* [Creating a Propagator](ProSnippets-UtilityNetwork#creating-a-propagator)<br>
+* [Using Function Results](ProSnippets-UtilityNetwork#using-function-results)<br>
+* [Get a list of Inconsistent Network Diagrams](ProSnippets-UtilityNetwork#get-a-list-of-inconsistent-network-diagrams)<br>
+* [Retrieving Diagram Elements](ProSnippets-UtilityNetwork#retrieving-diagram-elements)<br>
+* [Changing the Layout of a Network Diagram](ProSnippets-UtilityNetwork#changing-the-layout-of-a-network-diagram)<br>
   
 ### Raster Snippets
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
@@ -483,16 +546,16 @@ The following ProSnippets are available:
 * [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
 * [Subscribe to Task Events](ProSnippets-Tasks#subscribe-to-task-events)<br>
   
-### Workflow Manager Snippets
-* [Get managers objects](ProSnippets-Workflow-Manager#how-to-get-managers-objects)<br>
-* [Get groups](ProSnippets-Workflow-Manager#how-to-get-groups)<br>
-* [Get users](ProSnippets-Workflow-Manager#how-to-get-users)<br>
-* [Get job types](ProSnippets-Workflow-Manager#how-to-get-job-types)<br>
-* [Create a job](ProSnippets-Workflow-Manager#how-to-create-a-job)<br>
-* [Get a job](ProSnippets-Workflow-Manager#how-to-get-a-job)<br>
-* [Close a job](ProSnippets-Workflow-Manager#how-to-close-a-job)<br>
-* [Access job info and change it](ProSnippets-Workflow-Manager#how-to-access-job-info-and-change-it)<br>
-* [Execute a step on a job](ProSnippets-Workflow-Manager#how-to-execute-a-step-on-a-job)<br>
-* [Execute a Query](ProSnippets-Workflow-Manager#how-to-execute-a-query)<br>
+### WorkflowManager Snippets
+* [Get managers objects](ProSnippets-WorkflowManager#how-to-get-managers-objects)<br>
+* [Get groups](ProSnippets-WorkflowManager#how-to-get-groups)<br>
+* [Get users](ProSnippets-WorkflowManager#how-to-get-users)<br>
+* [Get job types](ProSnippets-WorkflowManager#how-to-get-job-types)<br>
+* [Create a job](ProSnippets-WorkflowManager#how-to-create-a-job)<br>
+* [Get a job](ProSnippets-WorkflowManager#how-to-get-a-job)<br>
+* [Close a job](ProSnippets-WorkflowManager#how-to-close-a-job)<br>
+* [Access job info and change it](ProSnippets-WorkflowManager#how-to-access-job-info-and-change-it)<br>
+* [Execute a step on a job](ProSnippets-WorkflowManager#how-to-execute-a-step-on-a-job)<br>
+* [Execute a Query](ProSnippets-WorkflowManager#how-to-execute-a-query)<br>
   
 

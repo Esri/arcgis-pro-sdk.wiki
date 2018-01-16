@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -71,6 +71,134 @@ ArcGIS.Desktop.Core.Events.ArcGISPortalRemovedEvent.Subscribe((args) =>
   var old_uri = args.RemovedPortalUri;
   //etc
 });
+
+```
+  
+## Portal: Get the Current signed in User from the active portal
+```cs
+var portal = ArcGISPortalManager.Current.GetActivePortal();
+//Force login
+if (!portal.IsSignedOn()) {
+  portal.SignIn();
+}
+var user = portal.GetSignOnUsername();
+
+```
+  
+## Portal: Get the "online" portal view for the current user
+```cs
+//If no-one is signed in, this will be the default view for
+//the anonymous user.
+var online = ArcGISPortalManager.Current.GetPortal(new Uri("http://www.arcgis.com"));
+var portalInfo = await online.GetPortalInfoAsync();
+
+```
+  
+## Portal: Get the portal view of online for the current user
+```cs
+//If no-one is signed in, this will be the default view for
+//the anonymous user.
+var online = ArcGISPortalManager.Current.GetPortal(new Uri("http://www.arcgis.com"));
+var portalInfo = await online.GetPortalInfoAsync();
+
+```
+  
+## Portal: Get the organization id for the current user
+```cs
+var portal = ArcGISPortalManager.Current.GetPortal(new Uri(portalUri));
+var portalInfo = await portal.GetPortalInfoAsync();
+var orgid = portalInfo.OrganizationId;
+
+```
+  
+## Portal: Get the user content for the active user from the active portal
+```cs
+var portal = ArcGISPortalManager.Current.GetActivePortal();
+var owner = portal.GetSignOnUsername();
+var userContent = await portal.GetUserContentAsync(owner);
+//Get content for a specific folder (identified by its folder id)
+//var userContent = await portal.GetUserContentAsync(owner, folderId);
+
+//Get all the folders
+foreach (var pf in userContent.PortalFolders) {
+  //Do something with the folders
+
+}
+
+//Get all the content items
+foreach (var pi in userContent.PortalItems) {
+  //Do something with the portal items
+}
+
+```
+  
+## Portal: Download any package items in the user content
+```cs
+//user content previously from...
+//var userContent = await portal.GetUserContentAsync(owner);
+
+var packages = new List<PortalItemType>
+{
+  PortalItemType.BasemapPackage,
+  PortalItemType.GeoprocessingPackage,
+  PortalItemType.LayerPackage,
+  PortalItemType.LocatorPackage,
+  PortalItemType.MapPackage,
+  PortalItemType.ProjectPackage,
+  PortalItemType.ScenePackage,
+  PortalItemType.RulePackage,
+  PortalItemType.VectorTilePackage
+};
+var folder = @"E:\Temp\PortalAPITest\";
+foreach (var di in userContent.PortalItems.Where(pi => packages.Contains(pi.PortalItemType))) {
+  var path = System.IO.Path.Combine(folder, di.Name);
+  await di.GetItemDataAsync(path);
+}
+
+```
+  
+## Portal: Get the groups for the specified user
+```cs
+//elsewhere...
+//var owner = portal.GetSignOnUsername();
+var groups = await portal.GetGroupsFromUserAsync(owner);
+foreach (var group in groups) {
+  //Do something with the portal groups
+}
+
+```
+  
+## Portal: Execute a portal search
+```cs
+var portal = ArcGISPortalManager.Current.GetPortal(portalUri);
+var owner = portal.GetSignOnUsername();
+var portalInfo = await portal.GetPortalInfoAsync();
+
+//1. Get all web maps
+var query1 = PortalQueryParameters.CreateForItemsOfType(PortalItemType.WebMap);
+
+//2. Get all web maps and map services - include user, organization
+// and "usa" in the title
+var query2 = PortalQueryParameters.CreateForItemsOfTypes(new List<PortalItemType>() {
+  PortalItemType.WebMap, PortalItemType.MapService}, owner, "", "title:usa");
+query2.OrganizationId = portalInfo.OrganizationId;
+
+//retrieve in batches of up to a 100 each time
+query2.Limit = 100;
+
+//Loop until done
+var portalItems = new List<PortalItem>();
+while (query2 != null) {
+  //run the search
+  PortalQueryResultSet<PortalItem> results = await portal.SearchForContentAsync(query2);
+  portalItems.AddRange(results.Results);
+  query2 = results.NextQueryParameters;
+}
+
+//process results
+foreach (var pi in portalItems) {
+  //Do something with the portal items
+}
 
 ```
   

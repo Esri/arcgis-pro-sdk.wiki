@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -50,6 +50,10 @@ Visual Studio: 2015, 2017
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
+<td><span title="esri_geoprocessing_MBReportPane"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel16.png"></span></td>
+<td>ModelReport<br/><i>esri_geoprocessing_MBReportPane</i><i></i></td>
+</tr>
+<tr>
 <td><span title="esri_geoprocessing_modelBuilderPane"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel16.png"></span></td>
 <td>ModelBuilder<br/><i>esri_geoprocessing_modelBuilderPane</i><i></i></td>
 </tr>
@@ -60,6 +64,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_layouts_layoutPane"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layout16.png"></span></td>
 <td>Layout<br/><i>esri_layouts_layoutPane</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Report<br/><i>esri_reports_reportPane</i><i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>

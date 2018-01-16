@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -59,6 +59,9 @@ Visual Studio: 2015, 2017
 <tr>
 <td>Edit<br/><i>esri_editing_EditingTab</i><br/>Condition: <i>esri_editing_EditingCondition</i></td>
 </tr>
+<tr>
+<td>Record<br/><i>esri_editing_parcelTab</i><br/>Condition: <i>esri_editing_HasParcelFabricCondition</i></td>
+</tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
@@ -84,7 +87,7 @@ Visual Studio: 2015, 2017
 <td>Analysis<br/><i>esri_layouts_analysisTab</i><br/>Condition: <i>esri_layouts_layoutPane</i></td>
 </tr>
 <tr>
-<td>Format<br/><i>esri_layouts_FormatTab</i><br/>Element Formatting<br/>Condition: <i>esri_layouts_selectedElementOrPartsCondition</i></td>
+<td>Format<br/><i>esri_layouts_FormatTab</i><br/>Condition: <i>esri_layouts_selectedElementOrPartsCondition</i></td>
 </tr>
 <tr>
 <td>Layout<br/><i>esri_layouts_homeTab</i><br/>Condition: <i>esri_layouts_layoutPane</i></td>
@@ -93,16 +96,28 @@ Visual Studio: 2015, 2017
 <td>Insert<br/><i>esri_layouts_insertTab</i><br/>Condition: <i>esri_layouts_layoutPane</i></td>
 </tr>
 <tr>
-<td>Design<br/><i>esri_layouts_multiMapSurroundDesignTab</i><br/>Multiple Map Surrounds<br/>Condition: <i>esri_layouts_multiMapSurroundDesignCondition</i></td>
+<td>Design<br/><i>esri_layouts_multiMapSurroundDesignTab</i><br/>Condition: <i>esri_layouts_multiMapSurroundDesignCondition</i></td>
 </tr>
 <tr>
-<td>Design<br/><i>esri_layouts_northArrowDesignTab</i><br/>North Arrow<br/>Condition: <i>esri_layouts_northArrowDesignCondition</i></td>
+<td>Design<br/><i>esri_layouts_northArrowDesignTab</i><br/>Condition: <i>esri_layouts_northArrowDesignCondition</i></td>
 </tr>
 <tr>
-<td>Design<br/><i>esri_layouts_scaleBarDesignTab</i><br/>Scale Bar<br/>Condition: <i>esri_layouts_scaleBarDesignCondition</i></td>
+<td>Design<br/><i>esri_layouts_scaleBarDesignTab</i><br/>Condition: <i>esri_layouts_scaleBarDesignCondition</i></td>
 </tr>
 <tr>
 <td>View<br/><i>esri_layouts_viewTab</i><br/>Condition: <i>esri_layouts_layoutPane</i></td>
+</tr>
+<tr>
+<td>Analysis<br/><i>esri_reports_analysisTab</i><br/>Condition: <i>esri_reports_reportPane</i></td>
+</tr>
+<tr>
+<td>Report<br/><i>esri_reports_homeTab</i><br/>Condition: <i>esri_reports_reportPane</i></td>
+</tr>
+<tr>
+<td>Insert<br/><i>esri_reports_insertTab</i><br/>Condition: <i>esri_reports_reportPane</i></td>
+</tr>
+<tr>
+<td>View<br/><i>esri_reports_viewTab</i><br/>Condition: <i>esri_reports_reportPane</i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -202,6 +217,18 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Appearance<br/><i>esri_mapping_sceneLayerAppearanceTab</i><br/>Condition: <i>esri_mapping_only3DObjectLayersOr3DPointLayersSelectedCondition</i></td>
+</tr>
+<tr>
+<td>Data<br/><i>esri_mapping_sceneLayerDataTab</i><br/>Condition: <i>esri_mapping_only3DObjectLayersOr3DPointLayersSelectedCondition</i></td>
+</tr>
+<tr>
+<td>Appearance<br/><i>esri_mapping_streamLayerAppearanceTab</i><br/>Condition: <i>esri_mapping_onlyStreamLayersSelectedCondition</i></td>
+</tr>
+<tr>
+<td>Data<br/><i>esri_mapping_streamLayerDataTab</i><br/>Condition: <i>esri_mapping_onlyStreamLayersSelectedCondition</i></td>
+</tr>
+<tr>
+<td>Labeling<br/><i>esri_mapping_streamLayerLabelingTab</i><br/>Condition: <i>esri_mapping_onlyStreamLayersSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Appearance<br/><i>esri_mapping_subtypeGroupLayerAppearanceTab</i><br/>Condition: <i>esri_mapping_subtypeGroupLayerSelectedCondition</i></td>

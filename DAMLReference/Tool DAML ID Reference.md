@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -37,12 +37,20 @@ Visual Studio: 2015, 2017
 <td>Buffer<br/><i>esri_editing_BufferFeaturesTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
+<td></td> 
+<td>Construct Polygons<br/><i>esri_editing_ConstructPolygonsTool</i><br/>Condition: <i>esri_editing_2DMapCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_editing_CreateAndCutFeatures"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateSplitLineTool32.png"></span></td>
 <td>Split<br/><i>esri_editing_CreateAndCutFeatures</i><br/>Create planar line features<br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_DuplicateVerticalTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDuplicateVertical32.png"></span></td>
 <td>Duplicate Vertical<br/><i>esri_editing_DuplicateVerticalTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_ElevationPicker"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGetZFromView32.png"></span></td>
+<td>Get Z From View<br/><i>esri_editing_ElevationPicker</i><br/>Get elevation by clicking in a Map or Scene view.<br/>Condition: <i>esri_editing_ElevationPickerEnabled</i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_ExplodeFeaturesTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
@@ -67,6 +75,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_editing_GridSetRotation"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
 <td>Set Rotation<br/><i>esri_editing_GridSetRotation</i><br/>Grid Set Rotation<br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_InteractiveExplodeTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
+<td>Explode<br/><i>esri_editing_InteractiveExplodeTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_ModifyEdgeTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditTopologyVerticesTool32.png"></span></td>
@@ -105,6 +117,10 @@ Visual Studio: 2015, 2017
 <td>Reshape<br/><i>esri_editing_ReshapeFeature</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
+<td><span title="esri_editing_RightAngleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRightAngleConstructor32.png"></span></td>
+<td>Right Angle<br/><i>esri_editing_RightAngleTool</i><br/>Condition: <i>esri_editing_2DMapCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_editing_SelectTopologyTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSelectTopology32.png"></span></td>
 <td>Select Topology<br/><i>esri_editing_SelectTopologyTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
@@ -125,6 +141,10 @@ Visual Studio: 2015, 2017
 <td>Circle Polygon Tool<br/><i>esri_editing_SketchCirclePolygonTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
+<td></td> 
+<td>Curved Annotation Tool<br/><i>esri_editing_SketchCurvedAnnoTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_editing_SketchEllipseLineTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td>
 <td>Ellipse Tool<br/><i>esri_editing_SketchEllipseLineTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
@@ -139,6 +159,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_editing_SketchFreehandPolygonTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td>
 <td>Freehand Polygon Tool<br/><i>esri_editing_SketchFreehandPolygonTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_SketchHorizontalAnnoTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAnnoHorizontalTool32.png"></span></td>
+<td>Horizontal Annotation Tool<br/><i>esri_editing_SketchHorizontalAnnoTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_SketchLineTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineTool32.png"></span></td>
@@ -217,6 +241,10 @@ Visual Studio: 2015, 2017
 <td>Right Angle Polygon Tool<br/><i>esri_editing_SketchRightPolygonTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
+<td></td> 
+<td>Straight Annotation Tool<br/><i>esri_editing_SketchStraightAnnoTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_editing_SketchTraceLineTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
 <td>Trace Line Tool<br/><i>esri_editing_SketchTraceLineTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
@@ -237,16 +265,16 @@ Visual Studio: 2015, 2017
 <td>Split Line<br/><i>esri_editing_SplitLineTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 <tr>
+<td><span title="esri_editing_SplitTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitFeaturesTool32.png"></span></td>
+<td>Split<br/><i>esri_editing_SplitTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_editing_TopologyFixTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FixError32.png"></span></td>
 <td>Fix Error<br/><i>esri_editing_TopologyFixTool</i><br/>Condition: <i>esri_editing_TopologyGDBCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_TraceTraverseTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTraceTool32.png"></span></td>
 <td>Trace Traverse Tool<br/><i>esri_editing_TraceTraverseTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
-</tr>
-<tr>
-<td><span title="SketchHorizontalAnnoTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAnnoHorizontalTool32.png"></span></td>
-<td>Horizontal Annotation Tool<br/><i>SketchHorizontalAnnoTool</i><br/>Condition: <i>esri_editing_EditingMapCondition</i></td>
 </tr>
 </table>
 <h4><a id="layouts">Layouts</a></h4>
@@ -262,11 +290,11 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_layouts_newCircleParagraphTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircleText32.png"></span></td>
-<td>Circle<br/><i>esri_layouts_newCircleParagraphTool</i><br/>Create a new layout circle paragraph.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Circle<br/><i>esri_layouts_newCircleParagraphTool</i><br/>Create a new layout circle paragraph.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newCircleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td>
-<td>Circle<br/><i>esri_layouts_newCircleTool</i><br/>Create new layout circle.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Circle<br/><i>esri_layouts_newCircleTool</i><br/>Create new layout circle.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newDynamicTextTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangleText32.png"></span></td>
@@ -274,15 +302,15 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_layouts_newEllipseParagraphTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipseText32.png"></span></td>
-<td>Ellipse<br/><i>esri_layouts_newEllipseParagraphTool</i><br/>Create a new layout ellipse paragraph.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Ellipse<br/><i>esri_layouts_newEllipseParagraphTool</i><br/>Create a new layout ellipse paragraph.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newEllipseTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td>
-<td>Ellipse<br/><i>esri_layouts_newEllipseTool</i><br/>Create new layout ellipse.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Ellipse<br/><i>esri_layouts_newEllipseTool</i><br/>Create new layout ellipse.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newLassoTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLasso32.png"></span></td>
-<td>Lasso<br/><i>esri_layouts_newLassoTool</i><br/>Create new layout lasso.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Lasso<br/><i>esri_layouts_newLassoTool</i><br/>Create new layout lasso.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newLegendTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Legend32.png"></span></td>
@@ -290,11 +318,11 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_layouts_newLineTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLine32.png"></span></td>
-<td>Line<br/><i>esri_layouts_newLineTool</i><br/>Create new layout line.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Line<br/><i>esri_layouts_newLineTool</i><br/>Create new layout line.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newOpenLassoTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td>
-<td>Freehand<br/><i>esri_layouts_newOpenLassoTool</i><br/>Create new layout freehand line.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Freehand<br/><i>esri_layouts_newOpenLassoTool</i><br/>Create new layout freehand line.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newPictureTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture32.png"></span></td>
@@ -302,31 +330,35 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_layouts_newPointTextTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText32.png"></span></td>
-<td>Text<br/><i>esri_layouts_newPointTextTool</i><br/>Create new layout text by clicking a point.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Text<br/><i>esri_layouts_newPointTextTool</i><br/>Create new layout text by clicking a point.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newPointTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementMarker32.png"></span></td>
-<td>Point<br/><i>esri_layouts_newPointTool</i><br/>Create new layout point.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Point<br/><i>esri_layouts_newPointTool</i><br/>Create new layout point.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newPolygonParagraphTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygonText32.png"></span></td>
-<td>Polygon<br/><i>esri_layouts_newPolygonParagraphTool</i><br/>Create a new layout polygon paragraph.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Polygon<br/><i>esri_layouts_newPolygonParagraphTool</i><br/>Create a new layout polygon paragraph.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newPolygonTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygon32.png"></span></td>
-<td>Polygon<br/><i>esri_layouts_newPolygonTool</i><br/>Create new layout polygon.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Polygon<br/><i>esri_layouts_newPolygonTool</i><br/>Create new layout polygon.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newRectangleParagraphTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangleText32.png"></span></td>
-<td>Rectangle<br/><i>esri_layouts_newRectangleParagraphTool</i><br/>Create a new layout rectangle paragraph.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Rectangle<br/><i>esri_layouts_newRectangleParagraphTool</i><br/>Create a new layout rectangle paragraph.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newRectangleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td>
-<td>Rectangle<br/><i>esri_layouts_newRectangleTool</i><br/>Create new layout rectangle.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Rectangle<br/><i>esri_layouts_newRectangleTool</i><br/>Create new layout rectangle.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newSplinedTextTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementSplinedText32.png"></span></td>
 <td>Curved Text<br/><i>esri_layouts_newSplinedTextTool</i><br/>Create a new layout line text.<i></i></td>
+</tr>
+<tr>
+<td><span title="esri_layouts_newTableFrameTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen32.png"></span></td>
+<td>Table Frame<br/><i>esri_layouts_newTableFrameTool</i><br/>Condition: <i>esri_layouts_tableCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_pageNavigateTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td>
@@ -358,31 +390,39 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_layouts_selectByCircleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectCircleTool32.png"></span></td>
-<td>Circle<br/><i>esri_layouts_selectByCircleTool</i><br/>Select layout elements using a circle.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Circle<br/><i>esri_layouts_selectByCircleTool</i><br/>Select layout elements using a circle.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_selectByLassoTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectLassoTool32.png"></span></td>
-<td>Lasso<br/><i>esri_layouts_selectByLassoTool</i><br/>Select layout elements using a lasso.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Lasso<br/><i>esri_layouts_selectByLassoTool</i><br/>Select layout elements using a lasso.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_selectByLineTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectLineTool32.png"></span></td>
-<td>Line<br/><i>esri_layouts_selectByLineTool</i><br/>Select layout elements using a line.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Line<br/><i>esri_layouts_selectByLineTool</i><br/>Select layout elements using a line.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_selectByPolygonTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectPolygonTool32.png"></span></td>
-<td>Polygon<br/><i>esri_layouts_selectByPolygonTool</i><br/>Select layout elements using a polygon.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Polygon<br/><i>esri_layouts_selectByPolygonTool</i><br/>Select layout elements using a polygon.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_selectByRectangleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool32.png"></span></td>
-<td>Rectangle<br/><i>esri_layouts_selectByRectangleTool</i><br/>Select layout elements using a rectangle.<br/>Condition: <i>esri_layouts_layoutPane</i></td>
+<td>Rectangle<br/><i>esri_layouts_selectByRectangleTool</i><br/>Select layout elements using a rectangle.<br/>Condition: <i>esri_layouts_layoutPaneCondition</i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
+<td></td> 
+<td>Exploratory Analysis<br/><i>esri_mapping_exploratoryAnalysisInteractionTool</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Exploratory Analysis<br/><i>esri_mapping_exploratoryAnalysisTool</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_mapping_exploreTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool32.png"></span></td>
-<td>Explore<br/><i>esri_mapping_exploreTool</i><br/>Explore active view<i></i></td>
+<td>Explore<br/><i>esri_mapping_exploreTool</i><br/>Explore active view<br/>Condition: <i>esri_mapping_mapPane</i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_FlickerTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td>
@@ -399,6 +439,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_mapping_layerSwipeTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsSwipe32.png"></span></td>
 <td>Swipe<br/><i>esri_mapping_layerSwipeTool</i><br/>Condition: <i>esri_mapping_EnableSwipeCondition</i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Line of Sight<br/><i>esri_mapping_lineOfSightTool</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_measureAreaTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MeasureArea32.png"></span></td>
@@ -467,6 +511,14 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_mapping_selectLasPointsByRectangleTool"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td>
 <td>Rectangle<br/><i>esri_mapping_selectLasPointsByRectangleTool</i><br/>Select by rectangle<br/>Condition: <i>esri_mapping_mapPane</i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Threat Dome<br/><i>esri_mapping_threatDomeTool</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Viewshed<br/><i>esri_mapping_viewshedTool</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
 </tr>
 </table>
 

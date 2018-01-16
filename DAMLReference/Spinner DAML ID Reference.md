@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -16,10 +16,10 @@ Visual Studio: 2015, 2017
 <br/><h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Divisions<br/><i>esri_layouts_numDivisionsSpinner</i><i></i></td>
+<td><i>esri_layouts_numDivisionsSpinner</i><br/>Set the number of divisions.<i></i></td>
 </tr>
 <tr>
-<td>Subdivisions<br/><i>esri_layouts_numSubDivisionsSpinner</i><i></i></td>
+<td><i>esri_layouts_numSubDivisionsSpinner</i><br/>Set the number of subdivisions.<i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -27,15 +27,15 @@ Visual Studio: 2015, 2017
 <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <td><span title="esri_mapping_layerFlickerSpinner"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker16.png"></span></td>
-<td>Flicker Spinner<br/><i>esri_mapping_layerFlickerSpinner</i><br/>Set flicker transparency spinner<i></i></td>
+<td>Set flicker transparency spinner<br/><i>esri_mapping_layerFlickerSpinner</i><br/>            Flicker time in milliseconds.<i></i></td>
 </tr>
 <tr>
 <td></td> 
-<td>Angle:<br/><i>esri_mapping_rasterRotateAngleSpinner</i><i></i></td>
+<td><i>esri_mapping_rasterRotateAngleSpinner</i><br/>            Change the rotation angle.<i></i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_spinner_layerTransparency"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td>
-<td>Transparency spinner<br/><i>esri_mapping_spinner_layerTransparency</i><br/>Set layer transparency spinner<br/>Condition: <i>esri_mapping_SubtypeValueLayerNotSelectedCondition</i></td>
+<td>Set layer transparency spinner<br/><i>esri_mapping_spinner_layerTransparency</i><br/>            Set the transparency of the layer.<i></i></td>
 </tr>
 </table>
 

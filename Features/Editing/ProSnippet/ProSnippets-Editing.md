@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -519,9 +519,6 @@ await inspector.ApplyAsync();
 ```
   
 ## Change default edit tool for a template
-  
-Requires **C# 6.0** to compile.  
-
 ```cs
 public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer flayer, string toolContentGUID,
                                      string templateName) {
@@ -551,9 +548,16 @@ public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer f
             }
         }
     });
-}
+    }
 ```
   
 
-
 <!-- Manually modify page only after this tag -->
+#### [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)
+
+#### [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)
+  
+#### [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)
+  
+#### [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)
+

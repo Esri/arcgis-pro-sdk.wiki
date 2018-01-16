@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -19,7 +19,7 @@ Visual Studio: 2015, 2017
 <br/><h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td><i>esri_editing_CurrentZToolbar</i><i></i></td>
+<td><i>esri_editing_parcelRecordToolbar</i><i></i></td>
 </tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>

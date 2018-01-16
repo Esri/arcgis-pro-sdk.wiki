@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -88,30 +88,22 @@ await Project.Current.SaveAsAsync(@"C:\Data\MyProject1\MyNewProject1.aprx");
   
 ## Adds item to the current project
 ```cs
-//Adding a folder connection in Catalog using an existing folder
-string folderPath = @"C:\myDataFolder";
+//Adding a folder connection
+string folderPath = "@C:\\myDataFolder";
 var folder = await QueuedTask.Run(() => {
   //Create the folder connection project item
-  Item item = ItemFactory.Instance.Create(folderPath);
-  if (item is IProjectItem)
-  {
-    //If it is successfully added to the project, return it otherwise null
-    return Project.Current.AddItem(item as IProjectItem) ? item as FolderConnectionProjectItem : null;
-  }
-  return null;
+  var item = ItemFactory.Instance.Create(folderPath) as IProjectItem;
+  //If it is succesfully added to the project, return it otherwise null
+  return Project.Current.AddItem(item) ? item as FolderConnectionProjectItem : null;
 });
 
 //Adding a Geodatabase:
-string gdbPath = @"C:\myDataFolder\myData.gdb";
+string gdbPath = "@C:\\myDataFolder\\myData.gdb";
 var newlyAddedGDB = await QueuedTask.Run(() => {
   //Create the File GDB project item
-  Item item = ItemFactory.Instance.Create(gdbPath);
-  if (item is IProjectItem)
-  {
-    //If it is successfully added to the project, return it otherwise null
-    return Project.Current.AddItem(item as IProjectItem) ? item as GDBProjectItem : null;
-  }
-  return null;
+  var item = ItemFactory.Instance.Create(gdbPath) as IProjectItem;
+  //If it is succesfully added to the project, return it otherwise null
+  return Project.Current.AddItem(item) ? item as GDBProjectItem : null;
 });
 
 ```
@@ -297,9 +289,7 @@ var defaultProjectPath = System.IO.Path.Combine(
 ```cs
 // Get the ItemCategories with which an item is associated
 Item gdb = ItemFactory.Instance.Create(@"E:\CurrentProject\RegionalPolling\polldata.gdb");
-if (gdb != null) {
-  List<ItemCategory> gdbItemCategories = gdb.ItemCategories;
-}
+List<ItemCategory> gdbItemCategories = gdb.ItemCategories;
 ```
   
 ## Using Item Categories
@@ -352,6 +342,120 @@ CreateProjectSettings ps = new CreateProjectSettings()
 };
 
 var project = await Project.CreateAsync(ps);
+```
+  
+## Select project containers (for use with SelectItemAsync)
+```cs
+//Use Project.Current.ProjectItemContainers
+var folderContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "FolderConnection");
+var gdbContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "GDB");
+var mapContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "Map");
+var layoutContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "Layout");
+var toolboxContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "GP");
+//etc.
+
+//or...use Project.Current.GetProjectItemContainer
+
+folderContainer = Project.Current.GetProjectItemContainer("FolderConnection");
+gdbContainer = Project.Current.GetProjectItemContainer("GDB");
+mapContainer = Project.Current.GetProjectItemContainer("Map");
+layoutContainer = Project.Current.GetProjectItemContainer("Layout");
+toolboxContainer = Project.Current.GetProjectItemContainer("GP");
+//etc.
+
+```
+  
+## ProjectItem: Get an Item or Find an Item
+```cs
+//GetItems searches project content
+var map = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "Map1");
+var layout = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(m => m.Name == "Layout1");
+var folders = Project.Current.GetItems<FolderConnectionProjectItem>();
+var style = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 3D");
+
+//Find item uses a catalog path. The path can be to a file or dataset
+var fcPath = @"C:\Pro\CommunitySampleData\Interacting with Maps\Interacting with Maps.gdb\Crimes";
+var pdfPath = @"C:\Temp\Layout1.pdf";
+var imgPath = @"C:\Temp\AddinDesktop16.png";
+
+var fc = Project.Current.FindItem(fcPath);
+var pdf = Project.Current.FindItem(pdfPath);
+var img = Project.Current.FindItem(imgPath);
+
+```
+  
+## Select an item in the Catalog pane
+```cs
+//Get the catalog pane
+ArcGIS.Desktop.Core.IProjectWindow projectWindow = Project.GetCatalogPane();
+//or get the active catalog view...
+//ArcGIS.Desktop.Core.IProjectWindow projectWindow = Project.GetActiveCatalogWindow();
+
+//eg Find a toolbox in the project
+string gpName = "Interacting with Maps.tbx";
+var toolbox = Project.Current.GetItems<GeoprocessingProjectItem>().FirstOrDefault(tbx => tbx.Name == gpName);
+//Select it under Toolboxes
+projectWindow.SelectItemAsync(toolbox, true, true, null);//null selects it in the first container - optionally await
+//Note: Project.Current.GetProjectItemContainer("GP") would get toolbox container...
+
+//assume toolbox is also under Folders container. Select it under Folders instead of Toolboxes
+var foldersContainer = Project.Current.ProjectItemContainers.First(c => c.Path == "FolderConnection");
+//We must specify the container because Folders comes second (after Toolboxes)
+projectWindow.SelectItemAsync(toolbox, true, true, foldersContainer);//optionally await
+
+//Find a map and select it
+var mapItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "Map");
+//Map only occurs under "Maps" so the container need not be specified
+projectWindow.SelectItemAsync(mapItem, true, false, null);
+
+```
+  
+## Item: Get its IMetadata interface
+```cs
+Item gdbItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\regionFive.gdb");
+IMetadata gdbMetadataItem = gdbItem as IMetadata;
+
+```
+  
+## Item: Get an item's metadata: GetXML
+```cs
+string gdbXMLMetadataXmlAsString = string.Empty;
+gdbXMLMetadataXmlAsString = await QueuedTask.Run(() => gdbMetadataItem.GetXml());
+//check metadata was returned
+if (!string.IsNullOrEmpty(gdbXMLMetadataXmlAsString))
+{
+  //use the metadata
+}
+
+```
+  
+## Item: Set the metadata of an item: SetXML
+```cs
+await QueuedTask.Run(() =>
+{
+  var xml = System.IO.File.ReadAllText(@"E:\Data\Metadata\MetadataForFeatClass.xml");
+  //Will throw InvalidOperationException if the metadata cannot be changed
+  //so check "CanEdit" first
+  if (featureClassMetadataItem.CanEdit())
+    featureClassMetadataItem.SetXml(xml);
+});
+     
+
+```
+  
+## Item: Check the metadata can be edited: CanEdit
+```cs
+bool canEdit1;
+//Call CanEdit before calling SetXml
+await QueuedTask.Run(() => canEdit1 = metadataItemToCheck.CanEdit());
+
+```
+  
+## Item: Updates metadata with the current properties of the item: Synchronize
+```cs
+string syncedMetadataXml = string.Empty;
+await QueuedTask.Run(() => syncedMetadataXml = metadataItemToSync.Synchronize());
+
 ```
   
 

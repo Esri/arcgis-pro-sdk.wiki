@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -461,9 +461,6 @@ public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string sym
 ```
   
 ## How to apply a color ramp from a style to a feature layer
-  
-Requires **C# 6.0** to compile.  
-
 ```cs
 public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields)
 {
@@ -570,7 +567,7 @@ public static IReadOnlyList<Map> GetMapsFromMapPanes()
 }
 ```
   
-## Find layers using partial name search
+## Find a layers using partial name search
 ```cs
 Map map = MapView.Active.Map;
 IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.IndexOf(partialName, StringComparison.CurrentCultureIgnoreCase) >= 0);
@@ -674,7 +671,8 @@ await QueuedTask.Run(() =>
     GeometryType = esriGeometryType.esriGeometryPolygon,
     OIDFields = "OBJECTID",
     Srid = "102008",
-    SqlQuery = "select * from MySDE.dbo.STATES"
+    SqlQuery = "select * from MySDE.dbo.STATES",
+    Dataset = "States"
   };
   FeatureLayer flyr = (FeatureLayer)LayerFactory.Instance.CreateLayer(sqldc, map, layerName: "States");
 });

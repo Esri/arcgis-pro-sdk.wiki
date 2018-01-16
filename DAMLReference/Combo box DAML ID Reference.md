@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -27,24 +27,6 @@ Visual Studio: 2015, 2017
 <h4><a id="layouts">Layouts</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
-<td>Rounding<br/><i>esri_layouts_backgroundCornerRoundingComboBox</i><br/>Corner rounding of the layout element's background.<i></i></td>
-</tr>
-<tr>
-<td>Gap X<br/><i>esri_layouts_backgroundGapXComboBox</i><br/>Horizontal gap of the layout element's background.<i></i></td>
-</tr>
-<tr>
-<td>Gap Y<br/><i>esri_layouts_backgroundGapYComboBox</i><br/>Vertical gap of the layout element's background.<i></i></td>
-</tr>
-<tr>
-<td>Rounding<br/><i>esri_layouts_borderCornerRoundingComboBox</i><br/>Corner rounding of the layout element's border.<i></i></td>
-</tr>
-<tr>
-<td>Gap X<br/><i>esri_layouts_borderGapXComboBox</i><br/>Horizontal gap of the layout element's border.<i></i></td>
-</tr>
-<tr>
-<td>Gap Y<br/><i>esri_layouts_borderGapYComboBox</i><br/>Vertical gap of the layout element's border.<i></i></td>
-</tr>
-<tr>
 <td>Label Position<br/><i>esri_layouts_labelPosition</i><i></i></td>
 </tr>
 <tr>
@@ -64,15 +46,6 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Resize Behavior<br/><i>esri_layouts_resizeBehaviorComboBox</i><br/>Choose the resize behavior of scale bar in the layout.<i></i></td>
-</tr>
-<tr>
-<td>Rounding<br/><i>esri_layouts_shadowCornerRoundingComboBox</i><br/>Corner rounding of the layout element's shadow.<i></i></td>
-</tr>
-<tr>
-<td>Offset X<br/><i>esri_layouts_shadowOffsetXComboBox</i><br/>Horizontal size of the layout element's shadow.<i></i></td>
-</tr>
-<tr>
-<td>Offset Y<br/><i>esri_layouts_shadowOffsetYComboBox</i><br/>Vertical size of layout element's shadow.<i></i></td>
 </tr>
 <tr>
 <td>Element Part<br/><i>esri_layouts_subElementComboBox</i><br/>Layout element part selection.<i></i></td>
@@ -106,12 +79,6 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Layer Definition Query<br/><i>esri_mapping_layerDefQueryComboBox</i><br/>Set definition query for layer or table<br/>Condition: <i>esri_mapping_queryDefSupportedLayersSelectedCondition</i></td>
-</tr>
-<tr>
-<td>Extrusion Expression<br/><i>esri_mapping_layerExtrusionExpressionComboBox</i><br/>Set extrusion expression<br/>Condition: <i>esri_mapping_layerExtrusionCondition</i></td>
-</tr>
-<tr>
-<td>Extrusion Unit<br/><i>esri_mapping_layerExtrusionUnitComboBox</i><br/>Set extrusion unit<br/>Condition: <i>esri_mapping_layerExtrusionCondition</i></td>
 </tr>
 <tr>
 <td>Alias Source<br/><i>esri_mapping_rangeAliasLayerSourceComboBox</i><br/>Select layer with alias definitions.<i></i></td>

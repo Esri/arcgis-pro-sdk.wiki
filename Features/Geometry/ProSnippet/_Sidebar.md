@@ -92,6 +92,7 @@
 * [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
 * [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
 * [Retrieve coordinate systems](ProSnippets-Geometry#retrieve-coordinate-systems)<br>
+* [Retrieve system geographic transformations](ProSnippets-Geometry#retrieve-system-geographic-transformations)<br>
 * [Get Sub-curve of a polyline or polygon](ProSnippets-Geometry#get-sub-curve-of-a-polyline-or-polygon)<br>
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
@@ -118,6 +119,8 @@
 * [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
+* [Transform2D](ProSnippets-Geometry#transform2d)<br>
+* [Transform3D](ProSnippets-Geometry#transform3d)<br>
 * [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
 * [Union two Polygons](ProSnippets-Geometry#union-two-polygons)<br>
 * [Union many Polylines](ProSnippets-Geometry#union-many-polylines)<br>

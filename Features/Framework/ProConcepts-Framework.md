@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/22/2017  
-ArcGIS Pro:    2.0  
+Date:          11/6/2017  
+ArcGIS Pro:    2.1  
 Visual Studio: 2015, 2017
  ```
 
@@ -1795,7 +1795,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 
 ### Circular animation
 
-The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs as when we rotate the ring.
+The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
@@ -1807,13 +1807,14 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ### Message label
 
-[MessageLabel](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
+[ArcGIS message label control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15049.html) is a custom label control for displaying Error, Warning, Confirmation and Information messages.
 
 ```xml
 xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 
 <frameworkControls:MessageLabel MessageType="Confirmation" Severity="High" ShowHelp="True" 
 Content="Please enter an integer" Width="300" Visibility="Visible" />
+
 ```
 
 ![MessageLabel](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
@@ -1821,7 +1822,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 
 ### Search textbox
 
-The [Search TextBox control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides optional search history menu.
+The [Search TextBox control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) is a custom search control in ArcGIS.Desktop.Framework.dll that provides an optional search history menu.
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"

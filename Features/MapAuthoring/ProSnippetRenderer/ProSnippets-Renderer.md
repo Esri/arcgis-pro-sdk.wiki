@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  1/3/2018  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -23,9 +23,9 @@ Visual Studio:         2015, 2017
  ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 ```cs
-internal static async Task CBRendererGraduatedColors(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         GraduatedColorsRendererDefinition gcDef = new GraduatedColorsRendererDefinition()
         {                    
@@ -46,9 +46,9 @@ internal static async Task CBRendererGraduatedColors(FeatureLayer featureLayer)
  ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 ```cs
-internal static async Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         GraduatedSymbolsRendererDefinition gsDef = new GraduatedSymbolsRendererDefinition()
         {                   
@@ -71,9 +71,9 @@ internal static async Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
  ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 ```cs
-internal static async Task UnclassedRenderer(FeatureLayer featureLayer)
+internal static Task UnclassedRenderer(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {                
         //Gets the first numeric field of the feature layer
         var firstNumericFieldOfFeatureLayer = SDKHelpers.GetNumericField(featureLayer);
@@ -100,7 +100,7 @@ internal static async Task UnclassedRenderer(FeatureLayer featureLayer)
   ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
  
 ```cs
-internal static async Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
+internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
 {
     //Change these class breaks to be appropriate for your data. These class breaks defined below apply to the US States feature class
     List<CIMClassBreak> listClassBreaks = new List<CIMClassBreak>
@@ -131,7 +131,7 @@ internal static async Task CBGraduatedColorsManualBreaks(FeatureLayer featureLay
             UpperBound = 576594
         }
     };
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         CIMClassBreaksRenderer cimClassBreakRenderer = new CIMClassBreaksRenderer
         {
@@ -155,9 +155,9 @@ internal static async Task CBGraduatedColorsManualBreaks(FeatureLayer featureLay
  ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 ```cs
-internal static async Task HeatMapRenderersAsync(FeatureLayer featureLayer)
+internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         //defining a heatmap renderer that uses values from Population field as the weights
         HeatMapRendererDefinition heatMapDef = new HeatMapRendererDefinition()
@@ -183,9 +183,9 @@ internal static async Task HeatMapRenderersAsync(FeatureLayer featureLayer)
  ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 ```cs
-internal static async Task ProportionalRenderer(FeatureLayer featureLayer)
+internal static Task ProportionalRenderer(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         //Gets the first numeric field of the feature layer
         var firstNumericFieldOfFeatureLayer = SDKHelpers.GetNumericField(featureLayer);
@@ -213,9 +213,9 @@ internal static async Task ProportionalRenderer(FeatureLayer featureLayer)
  ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 ```cs
-internal async static Task SimpleRendererPolygon(FeatureLayer featureLayer)
+internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
 {            
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         //Creating a polygon with a red fill and blue outline.
         CIMStroke outline = SymbolFactory.Instance.ConstructStroke(
@@ -241,9 +241,9 @@ internal async static Task SimpleRendererPolygon(FeatureLayer featureLayer)
  ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 ```cs
-internal async static Task SimpleRendererPoint(FeatureLayer featureLayer)
+internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
 {            
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         //Create a circle marker
         var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 8, SimpleMarkerStyle.Circle);
@@ -267,9 +267,9 @@ internal async static Task SimpleRendererPoint(FeatureLayer featureLayer)
  ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 ```cs
-internal async static Task SimpleRendererLine(FeatureLayer featureLayer)
+internal static Task SimpleRendererLine(FeatureLayer featureLayer)
 {            
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {
         //Create a circle marker
         var lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.RedRGB, 2, SimpleLineStyle.DashDotDot);
@@ -295,9 +295,9 @@ internal async static Task SimpleRendererLine(FeatureLayer featureLayer)
  ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
-internal static async Task UniqueValueRenderer(FeatureLayer featureLayer)
+internal static Task UniqueValueRenderer(FeatureLayer featureLayer)
 {
-    await QueuedTask.Run(() =>
+    return QueuedTask.Run(() =>
     {                
         //construct unique value renderer definition                
         UniqueValueRendererDefinition uvr = new

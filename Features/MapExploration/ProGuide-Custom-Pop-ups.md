@@ -1,11 +1,11 @@
  
 ```
-Language:      C# 6.0
+Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/12/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -466,8 +466,12 @@ int numPts = polyline.PointCount;
 // get an enumeration of the points
 IEnumerator<MapPoint> enumPts = polyline.Points.GetEnumerator();
 
-// get the point coordinates as a readonly list
+// get the point coordinates as a readonly list of Coordinate2D
 IReadOnlyList<Coordinate2D> coordinates = polyline.Copy2DCoordinatesToList();
+
+// get the point coordinates as a readonly list of Coordinate3D
+IReadOnlyList<Coordinate3D> coordinates3D = polyline.Copy3DCoordinatesToList();
+
 ```
   
 ## Get the parts of a Polyline
@@ -652,7 +656,7 @@ ReadOnlyPointCollection pts = poly.Points;
 // get an enumeration of the points
 IEnumerator<MapPoint> enumPts = poly.Points.GetEnumerator();
 
-// get the point coordinates as a readonly list
+// get the point coordinates as a readonly list of Coordinate3D
 IReadOnlyList<Coordinate3D> coordinates = poly.Copy3DCoordinatesToList();
 ```
   
@@ -2962,6 +2966,15 @@ IReadOnlyList<CoordinateSystemListEntry> combined_list = GeometryEngine.Instance
 
 ```
   
+## Retrieve system geographic transformations
+```cs
+// a geographic transformation is the definition of how to project from one spatial reference to another
+IReadOnlyList<GeographicTransformationListEntry> list = GeometryEngine.Instance.GetPredefinedGeographicTransformationList();
+
+// a GeographicTransformationListEntry consists of Name, Wkid, the From SpatialReference Wkid, the To SpatialReference Wkid
+
+```
+  
 ## Get Sub-curve of a polyline or polygon
 ```cs
 // methods need to run on the MCT
@@ -3845,6 +3858,105 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Polygon poly3 = PolygonBuilder.CreatePolygon(env3);
 
   touches = GeometryEngine.Instance.Touches(poly1, poly3);         // touches = true
+});
+```
+  
+## Transform2D
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // Not all of the input points are transformed as some of them are outside of the GCS horizon.
+  Coordinate2D[] inCoords2D = new Coordinate2D[]
+  {
+    new Coordinate2D(-1, -1),
+    new Coordinate2D(-2, -5),
+    new Coordinate2D(-5, -11),
+    new Coordinate2D(-10, -19),
+    new Coordinate2D(-17, -29),
+    new Coordinate2D(-26, -41),
+    new Coordinate2D(-37, -5),
+    new Coordinate2D(-50, -21),
+    new Coordinate2D(-65, -39),
+    new Coordinate2D(-82, -9)
+  };
+
+  int arraySize = inCoords2D.Length;
+
+  ProjectionTransformation projTrans = ProjectionTransformation.Create(SpatialReferences.WGS84, SpatialReferenceBuilder.CreateSpatialReference(24891));
+
+  Coordinate2D[] outCoords2D = new Coordinate2D[arraySize];
+
+  // transform and choose to remove the clipped coordinates
+  int numPointsTransformed = GeometryEngine.Instance.Transform2D(inCoords2D, projTrans, ref outCoords2D, true);
+
+  // numPointsTransformed = 4
+  // outCoords2D.Length = 4
+
+  // outCoords2D[0] = {5580417.6876455201, 1328841.2376554986}
+  // outCoords2D[1] = {3508774.290814558, -568027.23444226268}
+  // outCoords2D[2] = {1568096.0886155984, -2343435.4394415971}
+  // outCoords2D[3] = {57325.827391741652, 1095146.8917508761}
+
+
+
+  // transform and don't remove the clipped coordinates
+  numPointsTransformed = GeometryEngine.Instance.Transform2D(inCoords2D, projTrans, ref outCoords2D, false);
+
+  // numPointsTransformed = 4
+  // outCoords2D.Length = 10
+
+  // outCoords2D[0] = {double.Nan, double.Nan}
+  // outCoords2D[1] = {double.Nan, double.Nan}
+  // outCoords2D[2] = {double.Nan, double.Nan}
+  // outCoords2D[3] = {double.Nan, double.Nan}
+  // outCoords2D[4] = {double.Nan, double.Nan}
+  // outCoords2D[5] = {double.Nan, double.Nan}
+  // outCoords2D[6] = {5580417.6876455201, 1328841.2376554986}
+  // outCoords2D[7] = {3508774.290814558, -568027.23444226268}
+  // outCoords2D[8] = {1568096.0886155984, -2343435.4394415971}
+  // outCoords2D[9] = {57325.827391741652, 1095146.8917508761}
+});
+
+```
+  
+## Transform3D
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // Not all of the input points are transformed as some of them are outside of the GCS horizon.
+  Coordinate3D[] inCoords3D = new Coordinate3D[]
+  {
+      new Coordinate3D(-1, -1, 0),
+      new Coordinate3D(-2, -5, 1),
+      new Coordinate3D(-5, -11, 2),
+      new Coordinate3D(-10, -19, 3),
+      new Coordinate3D(-17, -29, 4),
+      new Coordinate3D(-26, -41, 5),
+      new Coordinate3D(-37, -5, 6),
+      new Coordinate3D(-50, -21, 7),
+      new Coordinate3D(-65, -39, 8),
+      new Coordinate3D(-82, -9, 9)
+  };
+
+  int arraySize = inCoords3D.Length;
+
+  ProjectionTransformation projTrans = ProjectionTransformation.Create(SpatialReferences.WGS84, SpatialReferenceBuilder.CreateSpatialReference(24891));
+
+  Coordinate3D[] outCoords3D = new Coordinate3D[arraySize];
+
+  // transform and choose to remove the clipped coordinates
+  int numPointsTransformed = GeometryEngine.Instance.Transform3D(inCoords3D, projTrans, ref outCoords3D);
+
+  // numPointsTransformed = 4
+  // outCoords2D.Length = 4
+
+  // outCoords2D[0] = {5580417.6876455201, 1328841.2376554986, 7}
+  // outCoords2D[1] = {3508774.290814558, -568027.23444226268, 8}
+  // outCoords2D[2] = {1568096.0886155984, -2343435.4394415971, 9}
+  // outCoords2D[3] = {57325.827391741652, 1095146.8917508761, 10}
+
 });
 ```
   

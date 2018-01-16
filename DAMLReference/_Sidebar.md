@@ -4,7 +4,7 @@
 
 * Backstage
     * [Buttons](Backstage-button-DAML-ID-Reference)
-    * [Tabs](Backstage-tab-DAML-ID-Reference)
+    * [Tabs](Backstage-tab-DAML-ID-Reference)	
 * [Category](Category_DAML_ID_Reference)
 * Controls
 	* [Buttons](Button_DAML_ID_Reference)

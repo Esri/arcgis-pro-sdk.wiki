@@ -4,90 +4,480 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Retrieve layout project items
+## Reference layout project items
 ```cs
-// get all the layouts
+//A layout project item is an item that appears in the Layouts folder in the Catalog pane
+
+//Reference all the layout project items
 IEnumerable<LayoutProjectItem> layouts = Project.Current.GetItems<LayoutProjectItem>();
 
-
-// or get a specific layout (by name)
+//Or reference a specific layout project item by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
-if (layoutItem != null)
+```
+  
+## Open a layout project item in a new view
+```cs
+//A layout project item may be in a project but it may not be open in a view and/or active        
+//First get the layout associated with the layout project item
+Layout layout = layoutItem.GetLayout();
+//Open a new pane
+ILayoutPane iNewLayoutPane = await ProApp.Panes.CreateLayoutPaneAsync(layout);
+```
+  
+## Activate an already open layout view
+```cs
+//A layout view may exist but it may not be active
+
+//Iterate through each pane in the application and check to see if the layout is already open and if so, activate it
+foreach (var pane in ProApp.Panes)
 {
-  // Delete the layout from the project
-  Project.Current.RemoveItem(layoutItem);
+  var layoutPane = pane as ILayoutPane;
+  if (layoutPane == null)  //if not a layout view, continue to the next pane
+    continue;
+  if (layoutPane.LayoutView.Layout == layout) //if there is a match, activate the view
+  {
+    (layoutPane as Pane).Activate();
+    return;
+  }
 }
 ```
   
-## Add a layout to the project
+## Reference the active layout view
 ```cs
-//For example, pathToLayoutFile = @"C:\temp\layouts\ProLayout.pagx"
-public Task<LayoutProjectItem> AddLayoutAsync(string pathToLayoutFile) {
-  return QueuedTask.Run(() => {
-    //Create the layout project item
-    Item item = ItemFactory.Instance.Create(pathToLayoutFile);
-    if (item is IProjectItem)
+//First check to see if the current, active view is a layout view.  If it is, use it
+LayoutView activeLayoutView = LayoutView.Active;
+if (activeLayoutView != null)
+{
+  // use activeLayoutView
+}
+```
+  
+## Create a new, basic layout and open it
+```cs
+//Create a new layout project item layout in the project
+Layout newLayout = await QueuedTask.Run<Layout>(() =>
+{
+  newLayout = LayoutFactory.Instance.CreateLayout(8.5, 11, LinearUnit.Inches);
+  newLayout.SetName("New 8.5x11 Layout");
+  return newLayout;
+});
+//Open new layout on the GUI thread
+await ProApp.Panes.CreateLayoutPaneAsync(newLayout);
+```
+  
+## Create a new layout using a modified CIM and open it
+```cs
+//Create a new layout project item layout in the project
+Layout newCIMLayout = await QueuedTask.Run<Layout>(() =>
+{
+  //Set up a CIM page
+  CIMPage newPage = new CIMPage
+  {
+    //required parameters
+    Width = 8.5,
+    Height = 11,
+    Units = LinearUnit.Inches,
+
+    //optional rulers
+    ShowRulers = true,
+    SmallestRulerDivision = 0.5,
+
+    //optional guides
+    ShowGuides = true
+  };
+  CIMGuide guide1 = new CIMGuide
+  {
+    Position = 1,
+    Orientation = Orientation.Vertical
+  };
+  CIMGuide guide2 = new CIMGuide
+  {
+    Position = 6.5,
+    Orientation = Orientation.Vertical
+  };
+  CIMGuide guide3 = new CIMGuide
+  {
+    Position = 1,
+    Orientation = Orientation.Horizontal
+  };
+  CIMGuide guide4 = new CIMGuide
+  {
+    Position = 10,
+    Orientation = Orientation.Horizontal
+  };
+
+  List<CIMGuide> guideList = new List<CIMGuide>
+  {
+    guide1,
+    guide2,
+    guide3,
+    guide4
+  };
+  newPage.Guides = guideList.ToArray();
+
+  //Create a new page
+  newCIMLayout = LayoutFactory.Instance.CreateLayout(newPage);
+  newCIMLayout.SetName("New 8.5x11 Layout");
+  return newCIMLayout;
+});
+//Open new layout on the GUI thread
+await ProApp.Panes.CreateLayoutPaneAsync(newCIMLayout);
+```
+  
+## Import a pagx into a project
+```cs
+//Create a layout project item from importing a pagx file
+IProjectItem pagx = ItemFactory.Instance.Create(@"C:\Temp\Layout.pagx") as IProjectItem;
+Project.Current.AddItem(pagx);
+```
+  
+## Remove a layout project item
+```cs
+//Remove a layout from the project completely
+Project.Current.RemoveItem(layoutItem);
+```
+  
+## Create point graphic with symbology
+```cs
+//Create a simple 2D point graphic and apply an existing point style item as the symbology.
+//An alternative simple symbol is also provided below.  This would completely elminate the 4 lines of code that reference a style.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D point geometry  
+  Coordinate2D coord2D = new Coordinate2D(2.0, 10.0);
+
+  //Reference a point symbol in a style
+  StyleProjectItem ptStylePrjItm = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  SymbolStyleItem ptSymStyleItm = ptStylePrjItm.SearchSymbols(StyleItemType.PointSymbol, "City Hall")[0];
+  CIMPointSymbol pointSym = ptSymStyleItm.Symbol as CIMPointSymbol;
+  pointSym.SetSize(50);
+
+  //Set symbolology, create and add element to layout
+  //CIMPointSymbol pointSym = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 25.0, SimpleMarkerStyle.Star);  //Alternative simple symbol
+  GraphicElement ptElm = LayoutElementFactory.Instance.CreatePointGraphicElement(layout, coord2D, pointSym);
+  ptElm.SetName("New Point");
+});
+```
+  
+## Create line graphic with symbology
+```cs
+//Create a simple 2D line graphic and apply an existing line style item as the symbology.
+//An alternative simple symbol is also provided below.  This would completely elminate the 4 lines of code that reference a style.
+
+QueuedTask.Run(() =>
+{ 
+  //Build 2d line geometry
+  List<Coordinate2D> plCoords = new List<Coordinate2D>();
+  plCoords.Add(new Coordinate2D(1, 8.5));
+  plCoords.Add(new Coordinate2D(1.66, 9));
+  plCoords.Add(new Coordinate2D(2.33, 8.1));
+  plCoords.Add(new Coordinate2D(3, 8.5));
+  Polyline linePl = PolylineBuilder.CreatePolyline(plCoords);
+
+  //Reference a line symbol in a style
+  StyleProjectItem lnStylePrjItm = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(item => item.Name == "ArcGIS 2D");
+  SymbolStyleItem lnSymStyleItm = lnStylePrjItm.SearchSymbols(StyleItemType.LineSymbol, "Line with 2 Markers")[0];
+  CIMLineSymbol lineSym = lnSymStyleItm.Symbol as CIMLineSymbol;
+  lineSym.SetSize(20);
+
+  //Set symbolology, create and add element to layout
+  //CIMLineSymbol lineSym = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);  //Alternative simple symbol
+  GraphicElement lineElm = LayoutElementFactory.Instance.CreateLineGraphicElement(layout, linePl, lineSym);
+  lineElm.SetName("New Line");
+});
+```
+  
+## Create rectangle graphic with simple symbology
+```cs
+//Create a simple 2D rectangle graphic and apply simple fill and outline symbols.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D envelope geometry
+  Coordinate2D rec_ll = new Coordinate2D(1.0, 4.75);
+  Coordinate2D rec_ur = new Coordinate2D(3.0, 5.75);
+  Envelope rec_env = EnvelopeBuilder.CreateEnvelope(rec_ll, rec_ur);
+
+  //Set symbolology, create and add element to layout
+  CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 5.0, SimpleLineStyle.Solid);
+  CIMPolygonSymbol polySym = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.GreenRGB, SimpleFillStyle.DiagonalCross, outline);
+  GraphicElement recElm = LayoutElementFactory.Instance.CreateRectangleGraphicElement(layout, rec_env, polySym);
+  recElm.SetName("New Rectangle");
+});
+```
+  
+## Create text element with basic font properties
+```cs
+//Create a simple point text element and assign basic symbology as well as basic text settings.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D point geometry
+  Coordinate2D coord2D = new Coordinate2D(3.5, 10);
+
+  //Set symbolology, create and add element to layout
+  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.RedRGB, 32, "Arial", "Regular");
+  string textString = "Point text";
+  GraphicElement ptTxtElm = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, coord2D, textString, sym);
+  ptTxtElm.SetName("New Point Text");
+
+  //Change additional text properties
+  ptTxtElm.SetAnchor(Anchor.CenterPoint);
+  ptTxtElm.SetX(4.5);
+  ptTxtElm.SetY(9.5);
+  ptTxtElm.SetRotation(45);
+});
+```
+  
+## Create rectangle text with more advanced symbol settings
+```cs
+//Create rectangle text with background and border symbology.  Also notice how formatting tags are using within the text string.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D polygon geometry
+  List<Coordinate2D> plyCoords = new List<Coordinate2D>();
+  plyCoords.Add(new Coordinate2D(3.5, 7));
+  plyCoords.Add(new Coordinate2D(4.5, 7));
+  plyCoords.Add(new Coordinate2D(4.5, 6.7));
+  plyCoords.Add(new Coordinate2D(5.5, 6.7));
+  plyCoords.Add(new Coordinate2D(5.5, 6.1));
+  plyCoords.Add(new Coordinate2D(3.5, 6.1));
+  Polygon poly = PolygonBuilder.CreatePolygon(plyCoords);
+
+  //Set symbolology, create and add element to layout
+  CIMTextSymbol sym = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.GreyRGB, 10, "Arial", "Regular");
+  string text = "Some Text String that is really long and is <BOL>forced to wrap to other lines</BOL> so that we can see the effects." as String;
+  GraphicElement polyTxtElm = LayoutElementFactory.Instance.CreatePolygonParagraphGraphicElement(layout, poly, text, sym);
+  polyTxtElm.SetName("New Polygon Text");
+
+  //(Optionally) Modify paragraph border 
+  CIMGraphic polyTxtGra = polyTxtElm.Graphic;
+  CIMParagraphTextGraphic cimPolyTxtGra = polyTxtGra as CIMParagraphTextGraphic;
+  cimPolyTxtGra.Frame.BorderSymbol = new CIMSymbolReference();
+  cimPolyTxtGra.Frame.BorderSymbol.Symbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.GreyRGB, 1.0, SimpleLineStyle.Solid);
+  polyTxtElm.SetGraphic(polyTxtGra);
+});
+```
+  
+## Create a new picture element with advanced symbol settings
+```cs
+//Create a picture element and also set background and border symbology.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D envelope geometry
+  Coordinate2D pic_ll = new Coordinate2D(6, 1);
+  Coordinate2D pic_ur = new Coordinate2D(8, 2);
+  Envelope env = EnvelopeBuilder.CreateEnvelope(pic_ll, pic_ur);
+
+  //Create and add element to layout
+  string picPath = @"C:\Temp\WhitePass.jpg";
+  GraphicElement picElm = LayoutElementFactory.Instance.CreatePictureGraphicElement(layout, env, picPath);
+  picElm.SetName("New Picture");
+
+  //(Optionally) Modify the border and shadow 
+  CIMGraphic picGra = picElm.Graphic;
+  CIMPictureGraphic cimPicGra = picGra as CIMPictureGraphic;
+  cimPicGra.Frame.BorderSymbol = new CIMSymbolReference();
+  cimPicGra.Frame.BorderSymbol.Symbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
+
+  cimPicGra.Frame.ShadowSymbol = new CIMSymbolReference();
+  cimPicGra.Frame.ShadowSymbol.Symbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.BlackRGB, SimpleFillStyle.Solid);
+
+  picElm.SetGraphic(picGra);
+});
+```
+  
+## Create a map frame and zoom to a bookmark
+```cs
+//Create a map frame and also sets its extent by zooming the the extent of an existing bookmark.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D envelope geometry
+  Coordinate2D mf_ll = new Coordinate2D(6.0, 8.5);
+  Coordinate2D mf_ur = new Coordinate2D(8.0, 10.5);
+  Envelope mf_env = EnvelopeBuilder.CreateEnvelope(mf_ll, mf_ur);
+
+  //Reference map, create MF and add to layout
+  MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map"));
+  Map mfMap = mapPrjItem.GetMap();
+  MapFrame mfElm = LayoutElementFactory.Instance.CreateMapFrame(layout, mf_env, mfMap);
+  mfElm.SetName("New Map Frame");
+
+  //Zoom to bookmark
+  Bookmark bookmark = mfElm.Map.GetBookmarks().FirstOrDefault(b => b.Name == "Great Lakes");
+  mfElm.SetCamera(bookmark);
+});
+```
+  
+## Create a legend for a specifc map frame
+```cs
+//Create a legend for an associated map frame.
+
+QueuedTask.Run(() =>
+{
+  //Build 2D envelope geometry
+  Coordinate2D leg_ll = new Coordinate2D(6, 2.5);
+  Coordinate2D leg_ur = new Coordinate2D(8, 4.5);
+  Envelope leg_env = EnvelopeBuilder.CreateEnvelope(leg_ll, leg_ur);
+
+  //Reference MF, create legend and add to layout
+  MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+  if (mf == null)
+  {
+    ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Map frame not found", "WARNING");
+    return;
+  }
+  Legend legendElm = LayoutElementFactory.Instance.CreateLegend(layout, leg_env, mf);
+  legendElm.SetName("New Legend");
+});
+```
+  
+## Creating group elements
+```cs
+//Create an empty group element at the root level of the contents pane
+//Note: call within QueuedTask.Run()
+GroupElement grp1 = LayoutElementFactory.Instance.CreateGroupElement(layout);
+grp1.SetName("Group");
+
+//Create a group element inside another group element
+//Note: call within QueuedTask.Run()
+GroupElement grp2 = LayoutElementFactory.Instance.CreateGroupElement(grp1);
+grp2.SetName("Group in Group");
+```
+  
+## Create scale bar
+```cs
+Coordinate2D llScalebar = new Coordinate2D(6, 2.5);
+MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+//Note: call within QueuedTask.Run()
+LayoutElementFactory.Instance.CreateScaleBar(layout, llScalebar, mf);
+```
+  
+## Create NorthArrow
+```cs
+Coordinate2D llNorthArrow = new Coordinate2D(6, 2.5);
+MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+//Note: call within QueuedTask.Run()
+var northArrow = LayoutElementFactory.Instance.CreateNorthArrow(layout, llNorthArrow, mf);
+```
+  
+## Create dynamic text
+```cs
+var title = @"<dyn type = ""page"" property = ""name"" />";
+Coordinate2D llTitle = new Coordinate2D(6, 2.5);
+//Note: call within QueuedTask.Run()
+var titleGraphics = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, llTitle, null) as TextElement;
+titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
+```
+  
+## Create dynamic table
+```cs
+QueuedTask.Run(() =>
+{
+  //Build 2D envelope geometry
+  Coordinate2D tab_ll = new Coordinate2D(6, 2.5);
+  Coordinate2D tab_ur = new Coordinate2D(12, 6.5);
+  Envelope tab_env = EnvelopeBuilder.CreateEnvelope(tab_ll, tab_ur);
+  MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+  // get the layer
+  MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map"));
+  Map theMap = mapPrjItem?.GetMap();
+  var lyrs = theMap?.FindLayers("Inspection Point Layer", true);
+  if (lyrs?.Count > 0) {
+    Layer lyr = lyrs[0];
+    var table1 = LayoutElementFactory.Instance.CreateTableFrame(layout, tab_env, mf, lyr, new string[] { "No", "Type", "Description" });
+  }
+});
+
+```
+  
+## Change layout page size
+```cs
+//Get the project item
+LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+if (layoutItem != null)
+{
+  QueuedTask.Run(() =>
     {
-      //If it is successfully added to the project then return it, otherwise null
-      return Project.Current.AddItem(item as IProjectItem) ? item as LayoutProjectItem : null;
+      //Get the layout
+      Layout layout = layoutItem.GetLayout();
+      if (layout != null)
+      {
+        //Change properties
+        CIMPage page = layout.GetPage();
+        page.Width = 8.5;
+        page.Height = 11;
+        layout.SetPage(page);
+      }
+    });
+}
+```
+  
+## Create a Spatial Map Series for a Layout
+```cs
+//Get the project item
+LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
+if (layoutItem != null)
+{
+  QueuedTask.Run(() =>
+  {
+    //Get the layout
+    Layout layout = layoutItem.GetLayout();
+    if (layout != null)
+    {
+      // Define CIMSpatialMapSeries in CIMLayout
+      CIMLayout layCIM = layout.GetDefinition();
+
+      layCIM.MapSeries = new CIMSpatialMapSeries();
+      CIMSpatialMapSeries ms = layCIM.MapSeries as CIMSpatialMapSeries;
+      ms.Enabled = true;
+      ms.MapFrameName = "Railroad Map Frame";
+      ms.StartingPageNumber = 1;
+      ms.CurrentPageID = 1;
+      ms.IndexLayerURI = "CIMPATH=map/railroadmaps.xml";
+      ms.NameField = "ServiceAreaName";
+      ms.SortField = "SeqId";
+      ms.RotationField = "Angle";
+      ms.SortAscending = true;
+      ms.ScaleRounding = 1000;
+      ms.ExtentOptions = ExtentFitType.BestFit;
+      ms.MarginType = ArcGIS.Core.CIM.UnitType.Percent;
+      ms.Margin = 2;
+
+      layout.SetDefinition(layCIM);
     }
-    return null;
   });
 }
 ```
   
-## Change layout properties
-```cs
-// get the project item
-LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
-
-// Check for layoutItem
-if (layoutItem != null)
-{
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-    {
-      // get the layout
-      Layout layout = layoutItem.GetLayout();
-      if (layout != null)
-      {
-        // change properties
-        ArcGIS.Core.CIM.CIMPage page = layout.GetPage();
-        page.Width = 8.5;
-        page.Height = 11;
-        layout.SetPage(page);
-
-        layout.SetName("New Name");
-      }
-    });
-
-}
-```
-  
-## Find an element
+## Find an element on a layout
 ```cs
 // Reference a layoutitem in a project by name
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  QueuedTask.Run(() =>
   {
     // Reference and load the layout associated with the layout item
     Layout layout = layoutItem.GetLayout();
-
     if (layout != null)
     {
-      // find a single specific element
+      //Find a single specific element
       Element rect = layout.FindElement("Rectangle") as Element;
 
-      // or use the Elements collection
+      //Or use the Elements collection
       Element rect2 = layout.Elements.FirstOrDefault(item => item.Name.Equals("Rectangle"));
     }
   });
@@ -96,41 +486,74 @@ if (layoutItem != null)
   
 ## Update element properties
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
-  // update the name
+  // update an element's name
   element.SetName("New Name");
 
-  // update visibility
+  // update and element's visibility
   element.SetVisible(true);
 });
 ```
   
-## Delete an element
+## Get element selection count
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+//Count the number of selected elements on the active layout view
+LayoutView activeLayoutView = LayoutView.Active;
+if (activeLayoutView != null)
 {
-  // delete a specific element
-  myLayout.DeleteElement(element);
-
-  // or delete a group of elements
-  myLayout.DeleteElements(item => item.Name.Contains("Clone"));
-});
-
-
+  var selectedElements = activeLayoutView.GetSelectedElements();
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show($@"Selected elements: {selectedElements.Count}");
+}
 ```
   
-## Group elements
+## Set element selection
 ```cs
-if (element is GroupElement)
+//The the active layout view's selection to include 2 rectangle elements
+LayoutView activeLayoutView = LayoutView.Active;
+if (activeLayoutView != null)
 {
-  var grpElement = element as GroupElement;
-  var grpList = grpElement.Elements;
+  QueuedTask.Run(() =>
+  {
+    Layout lyt = activeLayoutView.Layout;
 
-  StringBuilder sb = new StringBuilder();
-  foreach (Element grpItem in grpList)
-    sb.AppendLine(grpItem.Name);
+    Element rec = lyt.FindElement("Rectangle");
+    Element rec2 = lyt.FindElement("Rectangle 2");
+
+    List<Element> elmList = new List<Element>
+    {
+      rec,
+      rec2
+    };
+
+    activeLayoutView.SelectElements(elmList);
+  });
 }
+```
+  
+## Clear the layout selection
+```cs
+//If the a layout view is active, the clear its selection
+LayoutView activeLayoutView = LayoutView.Active;
+if (activeLayoutView != null)
+{          
+  activeLayoutView.ClearElementSelection();
+}
+```
+  
+## Delete an element or elements on a layout
+```cs
+QueuedTask.Run(() =>
+{
+  //Delete a specific element on a layout
+  aLayout.DeleteElement(elm);
+ 
+  //Or delete a group of elements using a filter
+  aLayout.DeleteElements(item => item.Name.Contains("Clone"));
+
+  //Or delete all elements on a layout
+  aLayout.DeleteElements(item => true);
+});
 ```
   
 ## Update Text Element properties
@@ -139,7 +562,7 @@ if (element is GroupElement)
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  QueuedTask.Run(() =>
   {
     // Reference and load the layout associated with the layout item
     Layout layout = layoutItem.GetLayout();
@@ -150,7 +573,7 @@ if (layoutItem != null)
       if (txtElm != null)
       {
         // Change placement properties
-        txtElm.SetAnchor(ArcGIS.Core.CIM.Anchor.CenterPoint);
+        txtElm.SetAnchor(Anchor.CenterPoint);
         txtElm.SetX(x);
         txtElm.SetY(y);
 
@@ -165,7 +588,7 @@ if (layoutItem != null)
   
 ## Update a picture element
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
   // Reference and load the layout associated with the layout item
   Layout layout = layoutItem.GetLayout();
@@ -182,7 +605,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ## Update a map surround
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
   // Reference and load the layout associated with the layout item
   Layout layout = layoutItem.GetLayout();
@@ -207,7 +630,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 // If locked the element can't be selected in the layout using the graphic 
 // selection tools.
 
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
   // Reference and load the layout associated with the layout item
   Layout layout = layoutItem.GetLayout();
@@ -218,7 +641,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     if (element != null)
     {
       // Modify the Locked property via the CIM
-      ArcGIS.Core.CIM.CIMElement CIMElement = element.GetDefinition() as ArcGIS.Core.CIM.CIMElement;
+      CIMElement CIMElement = element.GetDefinition() as CIMElement;
       CIMElement.Locked = true;
       element.SetDefinition(CIMElement);
     }
@@ -229,7 +652,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ## Update an elements transparency
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
   // Reference and load the layout associated with the layout item
   Layout layout = layoutItem.GetLayout();
@@ -240,7 +663,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     if (graphicElement != null)
     {
       // Modify the Transparency property that exists only in the CIMGraphic class.
-      ArcGIS.Core.CIM.CIMGraphic CIMGraphic = graphicElement.Graphic as ArcGIS.Core.CIM.CIMGraphic;
+      CIMGraphic CIMGraphic = graphicElement.Graphic as CIMGraphic;
       CIMGraphic.Transparency = 50;             // mark it 50% transparent
       graphicElement.SetGraphic(CIMGraphic);
     }
@@ -250,7 +673,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ## Clone an element
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
   // Reference and load the layout associated with the layout item
   Layout layout = layoutItem.GetLayout();
@@ -276,7 +699,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  QueuedTask.Run(() =>
   {
     // Reference and load the layout associated with the layout item
     Layout layout = layoutItem.GetLayout();
@@ -294,7 +717,7 @@ if (layoutItem != null)
       return;
 
     // Set up a PDF format and set its properties
-    ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat();
+    PDFFormat PDF = new PDFFormat();
     String path = String.Format(@"C:\Temp\{0}.pdf", bookmark.Name);
     PDF.OutputFileName = path;
 
@@ -314,14 +737,14 @@ if (layoutItem != null)
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  QueuedTask.Run(() =>
   {
     Layout layout = layoutItem.GetLayout();
     if (layout == null)
       return;
 
     // Create BMP format with appropriate settings
-    ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat()
+    BMPFormat BMP = new BMPFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.bmp"
@@ -332,7 +755,7 @@ if (layoutItem != null)
     }
 
     // Create EMF format with appropriate settings
-    ArcGIS.Desktop.Mapping.EMFFormat EMF = new ArcGIS.Desktop.Mapping.EMFFormat()
+    EMFFormat EMF = new EMFFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.emf"
@@ -343,7 +766,7 @@ if (layoutItem != null)
     }
 
     // create eps format with appropriate settings
-    ArcGIS.Desktop.Mapping.EPSFormat EPS = new ArcGIS.Desktop.Mapping.EPSFormat()
+    EPSFormat EPS = new EPSFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.eps"
@@ -354,7 +777,7 @@ if (layoutItem != null)
     }
 
     // Create GIF format with appropriate settings
-    ArcGIS.Desktop.Mapping.GIFFormat GIF = new ArcGIS.Desktop.Mapping.GIFFormat()
+    GIFFormat GIF = new GIFFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.gif"
@@ -365,7 +788,7 @@ if (layoutItem != null)
     }
 
     // Create JPEG format with appropriate settings
-    ArcGIS.Desktop.Mapping.JPEGFormat JPEG = new ArcGIS.Desktop.Mapping.JPEGFormat()
+    JPEGFormat JPEG = new JPEGFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.jpg"
@@ -376,7 +799,7 @@ if (layoutItem != null)
     }
 
     // Create PDF format with appropriate settings
-    ArcGIS.Desktop.Mapping.PDFFormat PDF = new ArcGIS.Desktop.Mapping.PDFFormat()
+    PDFFormat PDF = new PDFFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.pdf"
@@ -387,7 +810,7 @@ if (layoutItem != null)
     }
 
     // Create PNG format with appropriate settings
-    ArcGIS.Desktop.Mapping.PNGFormat PNG = new ArcGIS.Desktop.Mapping.PNGFormat()
+    PNGFormat PNG = new PNGFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.png"
@@ -398,7 +821,7 @@ if (layoutItem != null)
     }
 
     // Create SVG format with appropriate settings
-    ArcGIS.Desktop.Mapping.SVGFormat SVG = new ArcGIS.Desktop.Mapping.SVGFormat()
+    SVGFormat SVG = new SVGFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.svg"
@@ -409,7 +832,7 @@ if (layoutItem != null)
     }
 
     // Create TGA format with appropriate settings
-    ArcGIS.Desktop.Mapping.TGAFormat TGA = new ArcGIS.Desktop.Mapping.TGAFormat()
+    TGAFormat TGA = new TGAFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.tga"
@@ -420,7 +843,7 @@ if (layoutItem != null)
     }
 
     // Create TIFF format with appropriate settings
-    ArcGIS.Desktop.Mapping.TIFFFormat TIFF = new ArcGIS.Desktop.Mapping.TIFFFormat()
+    TIFFFormat TIFF = new TIFFFormat()
     {
       Resolution = 300,
       OutputFileName = @"C:\temp\Layout.tif"
@@ -439,7 +862,7 @@ if (layoutItem != null)
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 if (layoutItem != null)
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  QueuedTask.Run(() =>
   {
     // get the layout 
     Layout layout = layoutItem.GetLayout();
@@ -452,7 +875,7 @@ if (layoutItem != null)
     if (mf != null)
     {
       // Create BMP format with appropriate settings
-      ArcGIS.Desktop.Mapping.BMPFormat BMP = new ArcGIS.Desktop.Mapping.BMPFormat()
+      BMPFormat BMP = new BMPFormat()
       {
         HasWorldFile = true,
         Resolution = 300,
@@ -472,12 +895,13 @@ if (layoutItem != null)
   
 ## Export the active Mapview
 ```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+QueuedTask.Run(() =>
 {
-  if (MapView.Active != null)
+  MapView activeMapView = MapView.Active;
+  if (activeMapView != null)
   {
     //Create BMP format with appropriate settings
-    ArcGIS.Desktop.Mapping.BMPFormat bmp = new ArcGIS.Desktop.Mapping.BMPFormat()
+    BMPFormat bmp = new BMPFormat()
     {
       Resolution = 300,
       Height = 500,
@@ -489,7 +913,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     //Export active map view
     if (bmp.ValidateOutputFilePath())
     {
-      MapView.Active.Export(bmp);
+      activeMapView.Export(bmp);
     }
 
     // emf, eps, gif, jpeg, pdf, png, svg, tga, tiff formats also available for export

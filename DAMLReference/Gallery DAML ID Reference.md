@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -75,7 +75,7 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td></td> 
-<td><i>esri_layouts_lineStyleGallery</i><br/>Choose default symbol for a line in the layout.<i></i></td>
+<td>Symbol<br/><i>esri_layouts_lineStyleGallery</i><br/>Choose default symbol for a line in the layout.<i></i></td>
 </tr>
 <tr>
 <td></td> 
@@ -88,6 +88,14 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_layouts_mapSurroundMapFrameGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td>
 <td>Map Frame<br/><i>esri_layouts_mapSurroundMapFrameGallery</i><br/>Select a map frame for the map surround in the layout.<i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Meter Reference Guide<br/><i>esri_layouts_meterReferenceStyleGallery</i><br/>Create a new meter reference guide by choosing a style in the layout.<i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Meter Reference Guide<br/><i>esri_layouts_meterReferenceStyleGalleryInLine</i><br/>Change the style for the meter reference guide in the layout.<i></i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_newChartGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Generic_Chart32.png"></span></td>
@@ -104,6 +112,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_layouts_newMapGridStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GridsAndGraticulesCreate32.png"></span></td>
 <td>Grid<br/><i>esri_layouts_newMapGridStyleGallery</i><br/>Add a grid to the map frame.<i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Additional Surrounds<br/><i>esri_layouts_newMapSurroundGallery</i><br/>Add an additional map surround to the layout<i></i></td>
 </tr>
 <tr>
 <td><span title="esri_layouts_northArrowStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow32.png"></span></td>
@@ -123,7 +135,7 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td></td> 
-<td><i>esri_layouts_pointStyleGallery</i><br/>Choose default symbol for a point in the layout.<i></i></td>
+<td>Symbol<br/><i>esri_layouts_pointStyleGallery</i><br/>Choose default symbol for a point in the layout.<i></i></td>
 </tr>
 <tr>
 <td></td> 
@@ -131,7 +143,7 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td></td> 
-<td><i>esri_layouts_polygonStyleGallery</i><br/>Choose default symbol for a polygon in the layout.<i></i></td>
+<td>Symbol<br/><i>esri_layouts_polygonStyleGallery</i><br/>Choose default symbol for a polygon in the layout.<i></i></td>
 </tr>
 <tr>
 <td></td> 
@@ -155,11 +167,15 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td></td> 
-<td><i>esri_layouts_textStyleGallery</i><br/>Choose default symbol for text in the layout.<i></i></td>
+<td>Symbol<br/><i>esri_layouts_textStyleGallery</i><br/>Choose default symbol for text in the layout.<i></i></td>
 </tr>
 <tr>
 <td></td> 
 <td>Text<br/><i>esri_layouts_textStyleGalleryInLine</i><br/>Change symbol of text elements in the layout.<i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>New Report<br/><i>esri_reports_gallery</i><br/>Choose a report by choosing a page size.<br/>Condition: <i>esri_mapping_openProjectCondition</i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -179,7 +195,7 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><span title="esri_mapping_bookmarksNavigateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreate32.png"></span></td>
-<td>Bookmarks<br/><i>esri_mapping_bookmarksNavigateGallery</i><i></i></td>
+<td>Bookmarks<br/><i>esri_mapping_bookmarksNavigateGallery</i><br/>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_bookmarksUpdateGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkRefresh16.png"></span></td>
@@ -188,6 +204,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_mapping_importToKeyframeGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimImport32.png"></span></td>
 <td>Import<br/><i>esri_mapping_importToKeyframeGallery</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_mapping_interactiveAnalysisGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewGallery32.png"></span></td>
+<td>Exploratory Analysis<br/><i>esri_mapping_interactiveAnalysisGallery</i><br/>Open exploratory analysis gallery<br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_labelPlacementStyleGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonPlacement32.png"></span></td>
@@ -250,12 +270,12 @@ Visual Studio: 2015, 2017
 <td>Template<br/><i>esri_mapping_rasterTemplateGallery</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
 </tr>
 <tr>
-<td><span title="esri_mapping_simpleLayerGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddSimpleLayer32.png"></span></td>
-<td>Add Preset<br/><i>esri_mapping_simpleLayerGallery</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
+<td></td> 
+<td>Drawing Mode<br/><i>esri_mapping_sceneViewModeGallery</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
 </tr>
 <tr>
-<td><span title="esri_mapping_simpleLayerGallerySubtypeLayer"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddSimpleLayer32.png"></span></td>
-<td>Add Preset<br/><i>esri_mapping_simpleLayerGallerySubtypeLayer</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
+<td><span title="esri_mapping_simpleLayerGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddSimpleLayer32.png"></span></td>
+<td>Add Preset<br/><i>esri_mapping_simpleLayerGallery</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_tableRelatesGallery"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableRelatedData32.png"></span></td>
@@ -280,10 +300,6 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_workflow_jobModifyAttachments"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td>
 <td>Attachments<br/><i>esri_workflow_jobModifyAttachments</i><i></i></td>
-</tr>
-<tr>
-<td><span title="esri_workflow_jobModifyHolds"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericWarning32.png"></span></td>
-<td>Holds<br/><i>esri_workflow_jobModifyHolds</i><br/>Condition: <i>esri_workflow_unimplementedCondition</i></td>
 </tr>
 </table>
 

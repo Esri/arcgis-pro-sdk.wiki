@@ -38,4 +38,12 @@
 * [Method to Return The Default Template Folder](ProSnippets-Content#method-to-return-the-default-template-folder)<br>
 * [Get The List of Installed Templates](ProSnippets-Content#get-the-list-of-installed-templates)<br>
 * [Create Project With Template](ProSnippets-Content#create-project-with-template)<br>
+* [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
+* [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
+* [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+* [Item: Get its IMetadata interface](ProSnippets-Content#item-get-its-imetadata-interface)<br>
+* [Item: Get an item's metadata: GetXML](ProSnippets-Content#item-get-an-items-metadata-getxml)<br>
+* [Item: Set the metadata of an item: SetXML](ProSnippets-Content#item-set-the-metadata-of-an-item-setxml)<br>
+* [Item: Check the metadata can be edited: CanEdit](ProSnippets-Content#item-check-the-metadata-can-be-edited-canedit)<br>
+* [Item: Updates metadata with the current properties of the item: Synchronize](ProSnippets-Content#item-updates-metadata-with-the-current-properties-of-the-item-synchronize)<br>
 

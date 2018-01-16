@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -13,9 +13,6 @@ Visual Studio:         2015, 2017
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ## Obtaining related Feature Classes from a Relationship Class
-  
-Requires **C# 6.0** to compile.  
-
 ```cs
 public async Task GetFeatureClassesInRelationshipClassAsync()
 {

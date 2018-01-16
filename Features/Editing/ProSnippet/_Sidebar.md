@@ -27,4 +27,8 @@
 * [Load the first feature of a layer into the inspector](ProSnippets-Editing#load-the-first-feature-of-a-layer-into-the-inspector)<br>
 * [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Change default edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
+* [Create Annotation Construction Tool](ProSnippets-Editing#create-annotation-construction-tool)<br>
+* [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Editing#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
+* [Rotate or Move the Annotation](ProSnippets-Editing#rotate-or-move-the-annotation)<br>
+* [Change Annotation Text Graphic](ProSnippets-Editing#change-annotation-text-graphic)<br>
 

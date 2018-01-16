@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -20,6 +20,15 @@ Visual Studio: 2015, 2017
 
 <br/><h4><a id="catalog">Catalog</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Add Rules<br/><i>esri_catalog_createTopologyAddRulesPage</i><i></i></td>
+</tr>
+<tr>
+<td>Define<br/><i>esri_catalog_createTopologyDefinePage</i><i></i></td>
+</tr>
+<tr>
+<td>Summary<br/><i>esri_catalog_createTopologySummaryPage</i><i></i></td>
+</tr>
 <tr>
 <td>General<br/><i>esri_catalog_databasePropertiesPropertyPage</i><i></i></td>
 </tr>
@@ -57,7 +66,7 @@ Visual Studio: 2015, 2017
 <td>General<br/><i>esri_catalog_networkDatasetGeneralPropertyPage</i><i></i></td>
 </tr>
 <tr>
-<td>Travel Modes<br/><i>esri_catalog_networkDatasetTravelModesPropertyPage</i><i></i></td>
+<td>Travel Attributes<br/><i>esri_catalog_networkDatasetTravelAttributesPropertyPage</i><i></i></td>
 </tr>
 <tr>
 <td>Diagram Properties<br/><i>esri_catalog_networkDiagramPropertiesPropertyPage</i><i></i></td>
@@ -107,6 +116,9 @@ Visual Studio: 2015, 2017
 </table>
 <h4><a id="editing">Editing</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Annotation<br/><i>esri_editing_annotationTemplatePropertyPage</i><br/>Condition: <i>esri_editing_templatePropertiesAnnotationPage_condition</i></td>
+</tr>
 <tr>
 <td>Attributes<br/><i>esri_editing_attributesTemplatePropertyPage</i><br/>Condition: <i>esri_editing_templatePropertiesAttributesPage_condition</i></td>
 </tr>
@@ -167,6 +179,12 @@ Visual Studio: 2015, 2017
 </table>
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td>Annotation Class<br/><i>esri_mapping_annotationSubLayerAnnotationClassPage</i><i></i></td>
+</tr>
+<tr>
+<td>General<br/><i>esri_mapping_annotationSubLayerGeneralPage</i><i></i></td>
+</tr>
 <tr>
 <td>About the locator<br/><i>esri_mapping_CompositeLocatorGeneralPropertyPage</i><i></i></td>
 </tr>
@@ -264,10 +282,10 @@ Visual Studio: 2015, 2017
 <td>Display<br/><i>esri_mapping_dynamicServiceLayerDisplayPropertyPage</i><br/>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td>
 </tr>
 <tr>
-<td>Elevation Surface<br/><i>esri_mapping_elevationSurfaceMultiMapPropertyPage</i><i></i></td>
+<td>Elevation Surface<br/><i>esri_mapping_elevationSurfaceMultiMapPropertyPage</i><br/>Condition: <i>esri_mapping_notStereoMapViewPane</i></td>
 </tr>
 <tr>
-<td>Elevation Surface<br/><i>esri_mapping_elevationSurfacePropertyPage</i><i></i></td>
+<td>Elevation Surface<br/><i>esri_mapping_elevationSurfacePropertyPage</i><br/>Condition: <i>esri_mapping_notStereoMapViewPane</i></td>
 </tr>
 <tr>
 <td>General<br/><i>esri_mapping_generalGroupLayerPropertyPage</i><i></i></td>
@@ -339,25 +357,28 @@ Visual Studio: 2015, 2017
 <td>General<br/><i>esri_mapping_generalStandaloneTablePropertyPage</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_mapping_generalStandaloneVideoPropertyPage</i><i></i></td>
+</tr>
+<tr>
 <td>Standard Heights<br/><i>esri_mapping_heightListPropertyPage</i><i></i></td>
 </tr>
 <tr>
 <td>Illumination<br/><i>esri_mapping_illuminationPropertyPage</i><i></i></td>
 </tr>
 <tr>
-<td>Joins<br/><i>esri_mapping_joinsPropertyPage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerNotSelectedCondition</i></td>
+<td>Joins<br/><i>esri_mapping_joinsPropertyPage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerAndStreamServiceNotSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Joins<br/><i>esri_mapping_joinsPropertyPage</i><i></i></td>
 </tr>
 <tr>
-<td>Labels<br/><i>esri_mapping_labelGeneralMultiMapPropertyPage</i><i></i></td>
+<td>Labels<br/><i>esri_mapping_labelGeneralMultiMapPropertyPage</i><br/>Condition: <i>esri_mapping_notStereoMapViewPane</i></td>
 </tr>
 <tr>
-<td>Labels<br/><i>esri_mapping_labelGeneralPropertyPage</i><i></i></td>
+<td>Labels<br/><i>esri_mapping_labelGeneralPropertyPage</i><br/>Condition: <i>esri_mapping_notStereoMapViewPane</i></td>
 </tr>
 <tr>
-<td>Cache<br/><i>esri_mapping_layerCachePropertyPage</i><br/>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td>
+<td>Cache<br/><i>esri_mapping_layerCachePropertyPage</i><br/>Condition: <i>esri_mapping_compositeSublayerAndStreamServiceNotSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Cache<br/><i>esri_mapping_layerCachePropertyPage</i><br/>Condition: <i>esri_mapping_compositeSublayerNotSelectedCondition</i></td>
@@ -408,10 +429,16 @@ Visual Studio: 2015, 2017
 <td>Definition Query<br/><i>esri_mapping_layerDefintionQueryPage</i><br/>Condition: <i>esri_mapping_imageServiceLayerWithTableSelectedCondition</i></td>
 </tr>
 <tr>
+<td>Definition Query<br/><i>esri_mapping_layerDefintionQueryPage</i><i></i></td>
+</tr>
+<tr>
 <td>Display<br/><i>esri_mapping_layerDisplayPropertyPage</i><i></i></td>
 </tr>
 <tr>
 <td>Display<br/><i>esri_mapping_layerDisplayPropertyPage</i><i></i></td>
+</tr>
+<tr>
+<td>Elevation<br/><i>esri_mapping_layerElevationPropertyPage</i><br/>Condition: <i>esri_mapping_showLayerElevationCondition</i></td>
 </tr>
 <tr>
 <td>Elevation<br/><i>esri_mapping_layerElevationPropertyPage</i><br/>Condition: <i>esri_mapping_showLayerElevationCondition</i></td>
@@ -552,7 +579,7 @@ Visual Studio: 2015, 2017
 <td>Source<br/><i>esri_mapping_layerSourcePropertyPage</i><br/>Condition: <i>esri_mapping_dataLayerSelectedCondition</i></td>
 </tr>
 <tr>
-<td>Time<br/><i>esri_mapping_layerTimePage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerNotSelectedCondition</i></td>
+<td>Time<br/><i>esri_mapping_layerTimePage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerAndStreamServiceNotSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Time<br/><i>esri_mapping_layerTimePage</i><i></i></td>
@@ -591,6 +618,9 @@ Visual Studio: 2015, 2017
 <td>General<br/><i>esri_mapping_multiGeneralStandaloneTablePropertyPage</i><i></i></td>
 </tr>
 <tr>
+<td>General<br/><i>esri_mapping_multiGeneralStandaloneVideoPropertyPage</i><i></i></td>
+</tr>
+<tr>
 <td>General<br/><i>esri_mapping_multiLayerPropertySheet</i><i></i></td>
 </tr>
 <tr>
@@ -603,7 +633,7 @@ Visual Studio: 2015, 2017
 <td>Query Parameters<br/><i>esri_mapping_queryParametersPropertyPage</i><br/>Condition: <i>esri_mapping_queryDataSourceSelectedCondition</i></td>
 </tr>
 <tr>
-<td>Relates<br/><i>esri_mapping_relatesPropertyPage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerNotSelectedCondition</i></td>
+<td>Relates<br/><i>esri_mapping_relatesPropertyPage</i><br/>Condition: <i>esri_mapping_SubtypeValueLayerAndStreamServiceNotSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Relates<br/><i>esri_mapping_relatesPropertyPage</i><i></i></td>
@@ -636,13 +666,19 @@ Visual Studio: 2015, 2017
 <td>Source<br/><i>esri_mapping_standaloneTableSourcePropertyPage</i><i></i></td>
 </tr>
 <tr>
-<td>Layers<br/><i>esri_mapping_subtypeLayersPropertyPage</i><i></i></td>
+<td>Stereo<br/><i>esri_mapping_stereoScopicPropertyPage</i><br/>Condition: <i>esri_mapping_stereoMapViewPane</i></td>
+</tr>
+<tr>
+<td>Subtype<br/><i>esri_mapping_subtypeLayersPropertyPage</i><i></i></td>
 </tr>
 <tr>
 <td>WMTS<br/><i>esri_mapping_tiledServiceLayerConfigurationPropertyPage</i><br/>Condition: <i>esri_mapping_WMTSServiceLayerSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Transformation<br/><i>esri_mapping_transformationPropertyPage</i><i></i></td>
+</tr>
+<tr>
+<td>WFS<br/><i>esri_mapping_wfsPropertyPage</i><br/>Condition: <i>esri_mapping_WfsLayerSelectedCondition</i></td>
 </tr>
 <tr>
 <td>Layers<br/><i>esri_mapping_WMSLayersPropertyPage</i><br/>Condition: <i>esri_mapping_WMSServiceLayerSelectedCondition</i></td>

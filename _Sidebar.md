@@ -8,16 +8,11 @@
 * [Requirements](Home#requirements)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
+* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
-
-&nbsp;&nbsp;&nbsp;&nbsp;**2.0 Migration**
-
-* [ProSnippets: 2.0 Migration](ProSnippets-Migrating-to-2.0)  
-* [ProSnippets: 2.0 Migration Samples](ProSnippets-2.0-Migration-Samples)  
-* [ProConcepts: 2.0 Migration](ProConcepts-2.0-Migration-Guide)  
 
 --------------------------
 
@@ -92,6 +87,8 @@
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
+* [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
+* [ProGuide: Annotation Editing Tools](ProGuide-Annotation-Editing-Tools)
 
 --------------------------
 
@@ -124,15 +121,21 @@
 ### Layouts
 
 * [ProSnippets: Layouts](ProSnippets-Layouts)
+* [ProConcepts: Layouts](ProConcepts-Layouts)
 
 --------------------------
 
 ### Map Authoring
 
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
-* [ProSnippets: Symbology](ProSnippets-Symbology)
+* [ProSnippets: Annotation](ProSnippets-Annotation)
+* [ProSnippets: Labeling](ProSnippets-Labeling)
 * [ProSnippets: Renderers](ProSnippets-Renderer)
+* [ProSnippets: Symbology](ProSnippets-Symbology)
+* [ProSnippets: Text Symbols](ProSnippets-TextSymbols)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
+* [ProConcepts: Annotation](ProConcepts-Annotation)
+* [ProGuide: Geocoding](ProGuide-Geocoding)
 
 --------------------------
 
@@ -164,6 +167,7 @@
 ### Sharing
 
 * [ProSnippets: Sharing](ProSnippets-sharing)
+* [ProConcepts: Portal](ProConcepts-Portal)
 
 --------------------------
 
@@ -174,9 +178,16 @@
 
 --------------------------
 
+### Utility Network
+* [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
+* [ProConcepts: Utility Network](ProConcepts-Utility-Network)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+
+--------------------------
+
 ### Workflow Manager
 
-* [ProSnippets: Workflow Manager](ProSnippets-Workflow-Manager)
+* [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
 * [ProConcepts: Workflow Manager](ProConcepts-Workflow-Manager)
 
 --------------------------
@@ -189,4 +200,10 @@
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](FAQ)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**2.0 Migration**
+
+* [ProSnippets: 2.0 Migration](ProSnippets-Migrating-to-2.0)  
+* [ProSnippets: 2.0 Migration Samples](ProSnippets-2.0-Migration-Samples)  
+* [ProConcepts: 2.0 Migration](ProConcepts-2.0-Migration-Guide)  
 

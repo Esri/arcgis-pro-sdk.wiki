@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2017  
-ArcGIS Pro:            2.0  
+Date:                  12/22/2017  
+ArcGIS Pro:            2.1  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -23,9 +23,9 @@ Visual Studio:         2015, 2017
  ![LineSymbolAngleMarker](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-marker-angle.png)
  
 ```cs
-internal static async Task<CIMLineSymbol> CreateMyMarkerLineSymbol()
+internal static Task<CIMLineSymbol> CreateMyMarkerLineSymbolAsync()
 {
-    var lineSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMLineSymbol>(() =>
     {
         //Create a marker from the "|" character.  This is the marker that will be used to render the line layer.
         var lineMarker = SymbolFactory.Instance.ConstructMarker(124, "Agency FB", "Regular", 12);
@@ -51,7 +51,6 @@ internal static async Task<CIMLineSymbol> CreateMyMarkerLineSymbol()
 
         return blackSolidLineSymbol;
     });
-    return lineSymbol;
 }
 ```
   
@@ -66,9 +65,9 @@ internal static async Task<CIMLineSymbol> CreateMyMarkerLineSymbol()
  ![LineSymbolTwoMarkers](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 ```cs
-internal static async Task<CIMLineSymbol> CreateLineDashTwoMarkers()
+internal static Task<CIMLineSymbol> CreateLineDashTwoMarkersAync()
 {
-    var lineSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMLineSymbol>(() =>
     {
 
         var dash2MarkersLine = new CIMLineSymbol();
@@ -110,7 +109,6 @@ internal static async Task<CIMLineSymbol> CreateLineDashTwoMarkers()
         dash2MarkersLine.SymbolLayers = mySymbolLyrs;
         return dash2MarkersLine;
     });
-    return lineSymbol;
 }
 private static CIMMarker CreateCircleMarkerPerSpecs()
 {
@@ -149,8 +147,8 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
 ### Dash line with two markers - Method II
 
  Create a line symbol with a dash and two markers. <br/>
- In this pattern of creating this symbol, a [CIMVectorMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic5503.html).
- The circle and square markers created by [ContructMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic6188.html) property of the CIMVectorMarker.
+ In this pattern of creating this symbol, a [CIMVectorMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6176.html) object is created as a new [CIMSymbolLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5503.html).
+ The circle and square markers created by [ContructMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12350.html) method is then assigned to the [MarkerGraphics](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6188.html) property of the CIMVectorMarker.
  When using this method, the CIMVectorMarker's [Frame](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6187.html) property needs to be set to the [CIMMarker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3264.html) object's Frame.
  Similarly, the CIMVectorMarker's [Size](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic3284.html) property needs to be set to the CIMMarker object's size.
  
@@ -161,9 +159,9 @@ private static CIMMarker CreateSquareMarkerPerSpecs()
  ![LineSymbolTwoMarkers](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/line-dash-two-markers.png)
  
 ```cs
-internal static async Task<CIMLineSymbol> CreateLineDashTwoMarkers2()
+internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
 {
-    var lineSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMLineSymbol>(() =>
     {
         //default line symbol that will get modified.
         var dash2MarkersLine = new CIMLineSymbol();
@@ -237,7 +235,6 @@ internal static async Task<CIMLineSymbol> CreateLineDashTwoMarkers2()
         return dash2MarkersLine;
     });
 
-    return lineSymbol;
 }
 ```
   
@@ -251,9 +248,9 @@ internal static async Task<CIMLineSymbol> CreateLineDashTwoMarkers2()
  ![MeshSymbolOrange](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
  
 ```cs
-public static async Task<CIMSymbol> CreateMeshSymbol()
+public static Task<CIMMeshSymbol> CreateMeshSymbolAsync()
 {
-    var meshSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMMeshSymbol>(() =>
    {
        CIMSymbolLayer[] materialSymbolLayer =
       {
@@ -269,7 +266,6 @@ public static async Task<CIMSymbol> CreateMeshSymbol()
        };
        return myMeshSymbol;
    });
-    return meshSymbol;
 }
 ```
   
@@ -280,9 +276,9 @@ public static async Task<CIMSymbol> CreateMeshSymbol()
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
 ```cs
 private static readonly string _rulePkgPath = @"C:\Data\RulePackages\MultipatchTextures.rpk";
-public static async Task<CIMSymbol> CreateProceduralMeshSymbol()
+public static Task<CIMMeshSymbol> CreateProceduralMeshSymbolAsync()
 {
-    var myProceduralSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMMeshSymbol>(() =>
     {                  
         CIMSymbolLayer[] proceduralSymbolLyr =
         {
@@ -300,7 +296,6 @@ public static async Task<CIMSymbol> CreateProceduralMeshSymbol()
 
         return myMeshSymbol;
     });
-    return myProceduralSymbol;
 }
 ```
   
@@ -311,22 +306,22 @@ public static async Task<CIMSymbol> CreateProceduralMeshSymbol()
  ![PointSymbolMarker](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-fill-outline.png)
  
 ```cs
-internal static async Task<CIMPointSymbol> CreatePointSymbol()
+internal static Task<CIMPointSymbol> CreatePointSymbolAsync()
 {
-    var circlePtSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPointSymbol>(() =>
     {
-        return SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlueRGB, 6, SimpleMarkerStyle.Circle);
-        
+         var circlePtSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.BlueRGB, 6, SimpleMarkerStyle.Circle);
+        //Modifying this point symbol with the attributes we want.
+        //getting the marker that is used to render the symbol
+        var marker = circlePtSymbol.SymbolLayers[0] as CIMVectorMarker;
+        //Getting the polygon symbol layers components in the marker
+        var polySymbol = marker.MarkerGraphics[0].Symbol as CIMPolygonSymbol;
+        //modifying the polygon's outline and width per requirements
+        polySymbol.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid); //This is the outline
+        polySymbol.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB); //This is the fill
+        return circlePtSymbol;              
     });           
-    //Modifying this point symbol with the attributes we want.
-    //getting the marker that is used to render the symbol
-    var marker = circlePtSymbol.SymbolLayers[0] as CIMVectorMarker;
-    //Getting the polygon symbol layers components in the marker
-    var polySymbol = marker.MarkerGraphics[0].Symbol as CIMPolygonSymbol;
-    //modifying the polygon's outline and width per requirements
-    polySymbol.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2, SimpleLineStyle.Solid); //This is the outline
-    polySymbol.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB); //This is the fill
-    return circlePtSymbol;
+    
 }
 ```
   
@@ -336,15 +331,15 @@ internal static async Task<CIMPointSymbol> CreatePointSymbol()
  ![PointSymbolFont](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/point-marker.png)
  
 ```cs
-internal static async Task<CIMPointSymbol> CreateMarkerSymbol()
+internal static Task<CIMPointSymbol> CreateMarkerSymbolAsync()
 {           
     //Construct point symbol from marker
-    var ptMarkerPt = await QueuedTask.Run(() => {
+    return QueuedTask.Run<CIMPointSymbol>(() => {
         //creating the marker from the Font selected
         var cimMarker = SymbolFactory.Instance.ConstructMarker(47, "Wingdings 3", "Regular", 12);
         return SymbolFactory.Instance.ConstructPointSymbol(cimMarker);
     });
-    return ptMarkerPt;
+
 }
 ```
   
@@ -355,9 +350,9 @@ internal static async Task<CIMPointSymbol> CreateMarkerSymbol()
  ![PolygonSymbolCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-crosshatch.png)
  
 ```cs
-public static async Task<CIMPolygonSymbol> CreateCrossHatchPolygon()
+public static Task<CIMPolygonSymbol> CreateCrossHatchPolygonAsync()
 {
-    var polyCrossHatch = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         var trans = 50.0;//semi transparent
         CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
@@ -387,7 +382,6 @@ public static async Task<CIMPolygonSymbol> CreateCrossHatchPolygon()
             symbolLayers.Add(fill);
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
     });
-    return polyCrossHatch;
    
 }
 ```
@@ -398,9 +392,9 @@ public static async Task<CIMPolygonSymbol> CreateCrossHatchPolygon()
  ![PolygonSymbolDiagonalCrossHatch](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-diagonal-crosshatch.png)
  
 ```cs
-public async static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygon()
+public static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygonAsync()
 {
-    var polySym = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         var trans = 50.0;//semi transparent
         CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
@@ -430,7 +424,6 @@ public async static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygon()
             symbolLayers.Add(fill);
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
     });
-    return polySym;
 }
 ```
   
@@ -440,9 +433,9 @@ public async static Task<CIMPolygonSymbol> CreateDiagonalCrossPolygon()
  ![PolygonSymbolDashDot](http://Esri.github.io/arcgis-pro-sdk/images/Symbology/polygon-dash-dot.png)
  
 ```cs
-public static async Task<CIMPolygonSymbol> CreateDashDotFill()
+public static Task<CIMPolygonSymbol> CreateDashDotFillAsync()
 {
-    var polyDashDotFill = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         var trans = 50.0;//semi transparent
         CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
@@ -471,8 +464,7 @@ public static async Task<CIMPolygonSymbol> CreateDashDotFill()
         foreach (var fill in solidColorHatch)
             symbolLayers.Add(fill);
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
-    return polyDashDotFill;           
+    });          
 }
 ```
   
@@ -486,9 +478,9 @@ public static async Task<CIMPolygonSymbol> CreateDashDotFill()
  1. Apply both the stroke and fill as a symbol layer array to the new PolygonSymbol
  
 ```cs
-public static async Task<CIMPolygonSymbol> CreateGradientFill()
+public static Task<CIMPolygonSymbol> CreateGradientFillAsync()
 {
-    var polyGradientFill = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         var trans = 50.0;//semi transparent
         CIMStroke outline = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGBColor(0, 0, 0, trans), 2.0, SimpleLineStyle.Solid);
@@ -504,8 +496,7 @@ public static async Task<CIMPolygonSymbol> CreateGradientFill()
         symbolLayers.Add(solidColorHatch);
 
         return new CIMPolygonSymbol() { SymbolLayers = symbolLayers.ToArray() };
-    });
-    return polyGradientFill;            
+    });          
 }
 ```
   
@@ -516,9 +507,9 @@ public static async Task<CIMPolygonSymbol> CreateGradientFill()
  Note: The rule package used in this method can be obtained from the Sample Data included in the arcgis-pro-sdk-community-samples repository.
 ```cs
 private static readonly string _rulePkgPath = @"C:\Data\RulePackages\Venice_2014.rpk";
-public static async Task<CIMSymbol> CreateProceduralPolygonSymbol()
+public static Task<CIMPolygonSymbol> CreateProceduralPolygonSymbolAsync()
 {
-    var myProceduralSymbol = await QueuedTask.Run(() =>
+    return QueuedTask.Run<CIMPolygonSymbol>(() =>
     {
         //Polygon symbol to hold the procedural layer
         var myPolygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(); 
@@ -536,7 +527,6 @@ public static async Task<CIMSymbol> CreateProceduralPolygonSymbol()
         myPolygonSymbol.SymbolLayers = proceduralSymbolLyr;
         return myPolygonSymbol;
     });
-    return myProceduralSymbol;
 }
 ```
   

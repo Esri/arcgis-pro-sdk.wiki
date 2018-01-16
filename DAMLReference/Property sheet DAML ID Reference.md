@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -93,6 +93,9 @@ Visual Studio: 2015, 2017
 <h4><a id="mapping">Mapping</a></h4>
 <table class="tg table table-bordered table-striped">
 <tr>
+<td>Annotation SubLayer Properties<br/><i>esri_mapping_annotationSubLayerPropertySheet</i><i></i></td>
+</tr>
+<tr>
 <td>Layer Properties<br/><i>esri_mapping_dynamicServiceLayerPropertySheet</i><i></i></td>
 </tr>
 <tr>
@@ -144,6 +147,9 @@ Visual Studio: 2015, 2017
 <td>Standalone Table Properties<br/><i>esri_mapping_multiStandaloneTablePropertySheet</i><i></i></td>
 </tr>
 <tr>
+<td>Standalone Video Properties<br/><i>esri_mapping_multiStandvideoTablePropertySheet</i><i></i></td>
+</tr>
+<tr>
 <td>Network Analysis Layer Properties<br/><i>esri_mapping_naLayerPropertySheet</i><i></i></td>
 </tr>
 <tr>
@@ -166,6 +172,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Standalone Table Properties<br/><i>esri_mapping_standaloneTablePropertySheet</i><i></i></td>
+</tr>
+<tr>
+<td>Standalone Video Properties<br/><i>esri_mapping_standaloneVideoPropertySheet</i><i></i></td>
 </tr>
 <tr>
 <td>Layer Properties<br/><i>esri_mapping_subtypeGroupLayerPropertySheet</i><i></i></td>

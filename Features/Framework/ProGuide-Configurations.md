@@ -1,12 +1,12 @@
 
 ```
-Language:      C# 6.0
+Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          01/03/2017
-ArcGIS Pro:    2.0
-Visual Studio: 2015
+Date:          11/6/2017
+ArcGIS Pro:    2.1
+Visual Studio: 2015, 2017
 ```
 
 An ArcGIS Pro Managed Configuration is an advanced customization pattern for the application. Configurations are similar to add-ins except they have several additional opportunities to configure and extend the application. This ProGuide is split into two parts:

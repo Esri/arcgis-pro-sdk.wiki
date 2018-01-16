@@ -1,13 +1,13 @@
 This guide steps you through the process of applying custom styles to Add-in UIs to support Pro's Light and Dark themes. For example, a user control with special styling requirements or a control from a 3rd party library that cannot use the ESRI_XXXXX styles. The code used to illustrate this add-in can be found in the [Custom Styling Sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling).
 
 ```
-Language:      C# 6.0
+Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/06/2016
-ArcGIS Pro:    2.0
-Visual Studio: 2015
+Date:          11/6/2017
+ArcGIS Pro:    2.1
+Visual Studio: 2015, 2017
 ```
 
 ### Background

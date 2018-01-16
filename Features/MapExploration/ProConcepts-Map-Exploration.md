@@ -8,8 +8,8 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/16/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -32,12 +32,15 @@ Visual Studio: 2015, 2017
  * [Animation](#animation)
  * [MapControl](#mapcontrol)
 
+
 ## MapView
 A project can contain multiple maps, either 2D or 3D, and each defines the collection of layers that make up that map. A map view is simply a view of a map. Map views are the primary interface used to display, navigate, select, identify, and edit data in a 2D or 3D map. The [MapView](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11943.html) class provides properties and methods to navigate and interact with layers in the map. The map being visualized in the view can be accessed via the Map property.  
  
 There can be multiple map views open at a given time, but there can only be one active map view. The active map view will set the context for the ribbon and many of the dock panes in the application. For example, the map Contents pane will reflect the layers of the active map view's map. The instance of the active map view can be accessed via the static [Active](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12030.html) property on [MapView](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11943.html). The active property will return null if there is no active map view. This is useful when writing commands designed to interact with the active map.
 
 ![Active Map View](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/ActiveMapView2.png)
+
+Drawing mode of 3D map views can be set via the [SetSceneDrawingMode](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19524.html) method. The scene drawing mode can be either perspective or isometric. Default drawing mode is perspective and new 3D map views always open in perspective mode. Scene's field of view angle can be changed using the [SetFieldOfView](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19523.html) method.
 
 The map view also provides the context for the selected items in the Contents pane (a.k.a. "TOC"). For example, the [GetSelectedLayers](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11957.html) method returns the collection of layers that are currently selected in the Contents pane. This context is used to determine which contextual tabs to show, for example, when one or more feature layers are selected, the Feature Layer tab group will display, and the commands will act on the selected feature layers. This is useful when writing commands to work with the selected items in the Contents pane.
 

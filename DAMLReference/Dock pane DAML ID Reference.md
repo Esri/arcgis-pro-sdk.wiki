@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -23,6 +23,9 @@ Visual Studio: 2015, 2017
 <table class="tg table table-bordered table-striped">
 <tr>
 <td>Contents<br/><i>esri_core_contentsDockPane</i><i></i></td>
+</tr>
+<tr>
+<td>Notifications<br/><i>esri_core_notificationDockPane</i><i></i></td>
 </tr>
 <tr>
 <td>Catalog<br/><i>esri_core_projectDockPane</i><i></i></td>
@@ -56,6 +59,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Manage Templates<br/><i>esri_editing_ManageTemplatesDockPane</i><br/>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td>
+</tr>
+<tr>
+<td>Records<br/><i>esri_editing_RecordsDockPane</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
 </tr>
 <tr>
 <td>Rematch Addresses<br/><i>esri_editing_rematchAddressesDockPane</i><br/>Condition: <i>esri_mapping_FeatureLayerRematchAddressesCondition</i></td>
@@ -103,13 +109,16 @@ Visual Studio: 2015, 2017
 <td>Bookmarks<br/><i>esri_mapping_bookmarksManagerDockPane</i><br/>Condition: <i>esri_mapping_mapProjectItemCondition</i></td>
 </tr>
 <tr>
-<td>Geocode Table<br/><i>esri_mapping_geocodeTableDockPane</i><br/>Batch Geocode selected table<br/>Condition: <i>esri_mapping_onlyTableLayersSelectedCondition</i></td>
+<td>Geocode Table<br/><i>esri_mapping_geocodeTableDockPane</i><br/>Condition: <i>esri_mapping_onlyTableLayersSelectedCondition</i></td>
+</tr>
+<tr>
+<td>Exploratory Analysis<br/><i>esri_mapping_interactiveAnalysisDockPane</i><i></i></td>
 </tr>
 <tr>
 <td>Label Class<br/><i>esri_mapping_labelClassDockPane</i><br/>Condition: <i>esri_mapping_mapPaneOrLayoutPane</i></td>
 </tr>
 <tr>
-<td>Locate<br/><i>esri_mapping_locateDockPane</i><br/>Find addresses, places, or coordinates<br/>Condition: <i>esri_mapping_mapPane</i></td>
+<td>Locate<br/><i>esri_mapping_locateDockPane</i><br/>Condition: <i>esri_mapping_mapPane</i></td>
 </tr>
 <tr>
 <td>Pop-ups<br/><i>esri_mapping_popupsDockPane</i><br/>Condition: <i>esri_mapping_mapPane</i></td>

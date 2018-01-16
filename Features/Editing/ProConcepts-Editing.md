@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/01/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -27,6 +27,7 @@ Visual Studio: 2015, 2017
      * [Non-Versioned Edits](#non-versioned-edits)
    * [Feature Inspector and Working with Attributes](#feature-inspector-and-working-with-attributes)
      * [Editing Subtypes](#editing-subtypes) 
+   * [Annotation Features](#annotation-features)
    * [Chaining EditOperations](#chaining-editoperations)
  * [Snapping](#snapping)
  * [Edit Completed Event](#edit-completed-event)
@@ -94,7 +95,7 @@ Another aspect of editing in Pro that may be new to you if you are coming from A
  
 EditOperations are commonly used in conjunction with MapTools that sketch or are "Construction Tools" being used to create new features. The Create method on the EditOperation has overloads to work with both layers and tables (i.e. MapMembers) or the current EditingTemplate. Create also has overloads to apply a predefined set of attributes to a new feature or row.
 
-This example illustrates a create edit operation being executed inside the callback of a Construction tool.
+This example illustrates a create edit operation being executed inside the OnSketchCompleteAsync method of a Construction tool.
 
 ```c#
   protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
@@ -399,13 +400,166 @@ In this example a _set_ of features for a specified subtype are all loaded into 
     });
 ```
 
+### Annotation Features ###
+
+Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.
+
+Firstly an annotation feature class stores polygon geometry.  This polygon is the bounding box of the text of an annotation feature.  The bounding box is calculated from the text string, font, font size, angle orientation and other text formatting attributes of the feature.  It is automatically updated by the application each time the annotation attributes are modified.  You should never need to access or modify an annotation feature's polygon shape. 
+
+The text attributes of an annotation feature are represented as a [CIMTextGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5720.html).  The CIMTextGraphic contains the text string, text formatting attributes (such as alignment, angle, font, color, etc), and other information (such as callouts and leader lines).  It also has a shape which represents the baseline geometry that the annotation text string sits upon.  For annotation features this CIMTextGraphic shape can be a point, polyline (typically a two point line or Bezier curve), multipoint or geometryBag.  It is this shape that you will typically interact with when developing annotation tools. For example when creating annotation features, the geometry passed to the `EditOperation.Create` method is the CIMTextGraphic geometry. 
+
+Another key concept when dealing with annotation is the annotation feature class schema. In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID**, **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are not guaranteed to exist in the physical schema. This is different from the annotation schema in ArcGIS 10x where all fields existed and were unable to be deleted. In ArcGIS Pro, these text formatting fields are able to be deleted by the user if they exist; they are no longer designated as protected or system fields.  If you are writing or porting tools that create or modify annotation features, it is essential to take this important concept into account.
+
+Due to the complexities of having to cater for possible differences in the annotation schema, the recommended way to access or modify annotation features at ArcGIS Pro 2.1 is to interact with the CIMTextGraphic.  Do **not** use the Inspector object as you would with normal point, polyline or polygon features.  
+
+Two sets of code follow - the first shows how to access an annotation feature and it's CIMTextGraphic in a read-only manner. This should be used only if you are interested in accessing the annotation attributes. The second example should be used if you are wishing to modify the CIMTextGraphic.  These are the patterns required at ArcGIS Pro 2.1.  Further work on the annotation editing API is planned for ArcGIS Pro 2.2 and additional patterns for accessing and modifying annotation attributes will be available at that time.
+
+#### Accessing an annotation feature and its CIMTextGraphic in a read-only manner
+This code snippet references the [BasicFeatureLayer.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11391.html) method which uses a recycling cursor in the search. This is acceptable as we are only accessing the CIMTextGraphic attributes. Cast the search result to an [AnnotationFeature](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17399.html) and use the [GetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17405.html) method to retrieve the CIMTextGraphic.
+
+```cs
+   // must be executed on the MCT - wrap in a QueuedTask.Run
+
+   Geometry textGraphicGeometry = null;
+   string textString = "";
+
+   // query for a feature
+   QueryFilter qf = new QueryFilter();
+   qf.WhereClause = "OBJECTID = " + oid.ToString();
+
+
+   // BasicFeateureLayer.Search uses a recycling cursor 
+   // since we are just retrieving attributes it's ok
+   using (var rowCursor = annoLayer.Search(qf))
+   {
+     rowCursor.MoveNext();
+     if (rowCursor.Current != null)
+     {
+       // cast to an AnnotationFeature
+       ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
+       if (annoFeature != null)
+       {                  
+         // get the graphic
+         var graphic = annoFeature.GetGraphic();
+         // cast to a CIMTextGraphic
+         var textGraphic = graphic as CIMTextGraphic;
+         if (textGraphic != null)
+         {
+           // get the shape
+           textGraphicGeometry = textGraphic.Shape;
+
+           // get the text
+           textString = textGraphic.Text;
+         }
+       }
+     }
+   }
+
+   // do something with textGraphicGeometry and textString
+
+```
+
+#### Modifying the CIMTextGraphic of an annotation feature
+As with standard editing, any edits to annotation features need to wrapped in an EditOperation; at ArcGIS Pro 2.1 you must use the [EditOperation.Callback](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9494.html) method when modifying the CIMTextGraphic.  This methodology also requires the use of a non-recycling cursor via [Table.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html). After the CIMTextGraphic attributes have been modified, don't forget to call [SetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17409.html) on the annotation feature to set the feature with the updated CIMTextGraphic, [Store](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7606.html) to commit the change and invalidate the context to refresh the display cache. 
+
+```cs
+   // must be executed on the MCT - wrap in a QueuedTask.Run
+
+   var op = new EditOperation();
+   op.Name = "Update annotation symbol";
+   op.SelectModifiedFeatures = true;
+   op.SelectNewFeatures = false;
+
+   // use the callback method
+   op.Callback(context =>
+   {
+     // find the feature
+     QueryFilter qf = new QueryFilter();
+     qf.WhereClause = "OBJECTID = " + oid.ToString();
+
+     // get the table
+     using (var table = annoLayer.GetTable())
+     {
+       // make sure you use a non-recycling cursor so you can update
+       using (var rowCursor = table.Search(qf, false))
+       {
+         rowCursor.MoveNext();
+         if (rowCursor.Current != null)
+         {
+           ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
+           if (annoFeature != null)
+           {
+             // get the CIMTextGraphic
+             var textGraphic = annoFeature.GetGraphic() as CIMTextGraphic;
+             if (textGraphic != null)
+             {
+               // change the text 
+               textGraphic.Text = "Hello World";
+
+               // get the symbol reference
+               var cimSymbolReference = textGraphic.Symbol;
+               // get the symbol
+               var cimSymbol = cimSymbolReference.Symbol;
+
+               // change the color
+               cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
+
+               // update the symbol
+               textGraphic.Symbol = cimSymbol.MakeSymbolReference();
+
+               // update the CIMTextGraphic on the annotation feature
+               annoFeature.SetGraphic(textGraphic);
+
+               // store
+               annoFeature.Store();
+
+               // refresh the cache
+               context.Invalidate(annoFeature);
+             }
+           }
+         }
+       }
+     }
+   }, annoLayer.GetTable());
+
+```
+
+Properties exist on the CIMTextGraphic to allow you to alter the text, symbol color, vertical alignment, horizontal alignment, font size etc. 
+
+```cs
+   // change the text 
+   textGraphic.Text = "Hello World";
+
+   // get the symbol reference
+   var cimSymbolReference = textGraphic.Symbol;
+   // get the symbol
+   var cimSymbol = cimSymbolReference.Symbol;
+
+   // change the color
+   cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
+
+   // change the horizontal alignment
+   var cimTextSymbol = cimSymbol as CIMTextSymbol;
+   cimTextSymbol.HorizontalAlignment = HorizontalAlignment.Center;
+
+   // update the symbol
+   textGraphic.Symbol = cimSymbol.MakeSymbolReference();
+```
+
+See the [ProGuide Annotation Construction Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) and the accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) for examples of building construction and editing tools for annotation features that cover some of the concepts discussed above. 
+
 ### Chaining EditOperations ###
 
-In some circumstances, you may need to execute sequential edit operations and still have only one entry on the undo stack (by default, each call to edit operation execute or execute "async" results in an undoable operation on the undo/redo stack).
+As previously mentioned, an edit operation can contain many edits all combined into a single "execute" transaction. For example I can create a new feature, modify a second feature and delete a third feature all within the same EditOperation, thus having one item on the undo/redo stack. Undoing that one item will undo all 3 edits at once. 
 
-The most common scenario for chaining is creating a feature and wanting to add an attachment to that feature _as a single operation_. Adding an attachment requires a mapmember _and_ the oid of a feature to which the attachment should be added (and a path to the attachment). This requires two edit operations. The first creates the feature and gets its object id. The second adds the attachment using the oid of the newly created feature. Normally, this would put two separate entries on the undo stack - one for the create and one for the add attachment. Instead, if we chain the operations we can treat them as a single operation (which will either apply or undo the create and add attachment _together_). 
+In some circumstances your edits may be dependent on the results of a previous edit being committed yet you still want all the edits to be grouped as one entry in the undo/redo stack.  For example you may wish to create a feature and add an attachment to that feature. You cannot queue the Create and AddAttachment methods in the same EditOperation because the AddAttachment method signature requires the objectID of the created feature which does not exist until the Create has been committed to the database. Thus you are restricted to calling these methods in two separate EditOperations.  This causes a problem as each EditOperation will add an item on to the undo/redo stack, which is not your desired solution. 
 
-In the example, the CreateChainedOperation method is combining the Create and AddAttachment edit operations.
+The answer to this is to _chain_ the second edit operation to the first. A chained operation is simply an EditOperation that links to a previous EditOperation allowing all edits from both operations to be part of the same undo/redo item. You use a chained operation when the edit you require is dependent on the results of previous edits being committed and you want the combined group of edits to be linked together and treated as one item on the undo/redo stack.
+
+Returning to the attachment example, the first edit operation creates the feature and obtains the objectID when the operation is executed.  After the first EditOperation has successfully completed, create a chained operation. This second chained operation will add the attachment using the objectID of the newly created feature. Because these operations are linked they are treated as a single operation (which will either apply or undo the creation and add attachment _together_).
+
+
+The code snippet below illustrates this example of a chained edit linking the Create and AddAttachment methods
 
 ```c#
       //create a feature and add an attachment as one operation.
@@ -418,14 +572,21 @@ In the example, the CreateChainedOperation method is combining the Create and Ad
         //create a new feature and return the oid.
         long newFeatureID = -1;
         op1.Create(CurrentTemplate, geometry, oid => newFeatureID = oid);
-        op1.Execute();
+        // newFeatureID is populated when the operation executes
+        bool result = op1.Execute();
 
-        //create a chained operation and add the attachment.
-        var op2 = op1.CreateChainedOperation();
+        if (result)
+        {
+          //create a chained operation from the first
+          var op2 = op1.CreateChainedOperation();
 
-        op2.AddAttachment(CurrentTemplate.Layer, newFeatureID, @"C:\Hydrant.jpg");
-        op2.Execute();
-        return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+          // add the attachment
+          op2.AddAttachment(CurrentTemplate.Layer, newFeatureID, @"C:\Hydrant.jpg");
+          op2.Execute();
+          return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+        }
+
+        return new Tuple<bool, string>(op1.IsSucceeded, op1.ErrorMessage);
       });
 ```
 
@@ -657,7 +818,7 @@ QueuedTask.Run(() =>
 The edit operation defines the transactional scope for multiple edits so that the edits can be performed as a single atomic operation whereby failure in performing any edit within the specified group of edits will cause all other edits in the group to fail to be performed as well.
 
 There are two distinct patterns when performing edits with the edit operation: 
-* Working with layers within maps. This is the most common method for performing edits and uses methods on the EditOperation class (e.g., Create, Delete, Modify, and so on). Refer to [Performing Edits](#performing-edits).
+* Working with layers within maps. This is the most common method for performing edits and uses methods on the EditOperation class (e.g., Create, Delete, Modify, and so on). Refer to [Performing Edits](#performing-edits-with-editoperation).
 
 * Working directly with feature classes and tables in the [datastore](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore)—Using the Callback method and working with [RowCursors](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#search). This is the subject of this topic.
 
@@ -952,7 +1113,7 @@ For example, table1 and table2 are two tables on a geodatabase and Subscribe was
 ```
 Similar to EditOperation.Callback, CountiesChangedEventHandler serves as the delegate/callback to be called when the event is raised. When `RowChangedEvent.Subscribe` is executed, the callback specified is registered with the editor. It is only when the event is raised that the callback code will be executed.
 
-An important point to be noted is that `RowChangedEvent` is raised immediately when Row.Store()/Feature.Store() is executed. This means that, while the edit operation is executing, when the execution reaches the point when Row.Store is called, the execution control will be transferred immediately to the event handlers registered with the editor for RowChangedEvent before the next statement in the edit operation is executed. Effectively, even the event handler code is being executed in the transactional scope, and all the changes made to the datastore in the handler will also be rolled back if the edit operation is aborted. The same is true for `RowCreatedEvent` and `RowDeletedEven`t.
+An important point to be noted is that `RowChangedEvent` is raised immediately when Row.Store()/Feature.Store() is executed. This means that, while the edit operation is executing, when the execution reaches the point when Row.Store is called, the execution control will be transferred immediately to the event handlers registered with the editor for RowChangedEvent before the next statement in the edit operation is executed. Effectively, even the event handler code is being executed in the transactional scope, and all the changes made to the datastore in the handler will also be rolled back if the edit operation is aborted. The same is true for `RowCreatedEvent` and `RowDeletedEvent`.
 
 You can also abort an edit operation from within the event handler. The parameter on Subscribe is of type `EditEventArgs`, which has a `CancelEdit("errormessage")` method. This is equivalent to calling Abort on the EditOperation. 
 
@@ -961,3 +1122,4 @@ The following are a few things to keep in mind:
 * Do not dispose of the row obtained from RowChangedEventArgs/RowCreatedEventArgs/RowDeletedEventArgs. The same row could be used for calling more than one event handler.
 * The subscription must be performed on the MCT within `QueuedTask.Run()`. In the previous example, the Subscribe call is wrapped in QueuedTask.Run, but the actual code of the event handler is not. This is because the event handler will always be invoked on the MCT.
 * It is advisable to unsubscribe at an appropriate point in the code using the subscription token obtained when Subscribe is called.
+

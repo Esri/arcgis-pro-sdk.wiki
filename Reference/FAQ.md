@@ -1,11 +1,10 @@
 
 * [General](#general)
-* [2.0 Migration](#20-migration)
-* [Migration from 10x](#migration-from-10x)
 * [Installation](#installation)
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
-
+* [2.0 Migration](#20-migration)
+* [Migration from 10x](#migration-from-10x)
 
 ### General
 
@@ -120,13 +119,140 @@ Yes. The samples are in the [https://github.com/esri/arcgis-pro-sdk-community-sa
 
 Yes. The samples per release can be accessed here: [https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/releases](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/releases)
 
+#### Why are my Custom Application and Project Settings not saved when I migrate my add-in from Pro 1.x to 2.x?
+Custom settings are not converted from ArcGIS Pro 1.x to ArcGIS 2.x.
+
+
+### Installation
+
+#### I have always installed ArcGIS Pro SDK for .NET using the msi program previously.  How do I install it now?
+
+Starting with version 2.0, ArcGIS Pro SDK for .NET is exclusively available as vsix installer packages only. If you have previously installed ArcGIS Pro SDK for .NET using the msi mechanism, uninstall it from the control panel.  Refer to the [ProGuide: Installation-and-Upgrade](ProGuide-Installation-and-Upgrade) for detailed instruction to install the SDK.
+
+#### How do I know if I have used the VSIX or MSI mechanism to install a previous version of ArcGIS Pro SDK for .NET?
+
+When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able to modify or uninstall it from within Visual Studio's Extensions and Updates dialog. 
+
+* In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
+* Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
+* The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
+	![msi-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
+* If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
+	![vsix-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
+
+#### How to install ArcGIS Pro SDK for .NET?
+
+ArcGIS Pro SDK for .NET templates and utilities are available as Visual Studio extensions (.vsix files) and can be installed from inside Visual Studio. You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. Refer to the [ProGuide: Installation-and-Upgrade](ProGuide-Installation-and-Upgrade) for detailed instruction to install the SDK.
+
+#### How to upgrade to the latest version of ArcGIS Pro SDK for .NET?
+
+ArcGIS Pro SDK for .NET can be upgraded to the latest version using the instructions in this link:
+
+* [Upgrade ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#upgrade-arcgis-pro-sdk-for-net)
+	
+####  Why do I get the message "ArcGIS Pro 2.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
+
+Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 2.1 SDK for .NET requires ArcGIS Pro **2.0** or better. ArcGIS Pro 1.4 SDK requires ArcGIS Pro **1.4** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 2.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 2.x is detected and this message is seen.  
+
+Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
+
+ ![auto-update.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+
+In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
+ 
+#### How do I revert back to an older version of ArcGIS Pro SDK?
+
+Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
+
+
+#### Why can't the ArcGIS Pro SDK for .NET package listed in Extensions and Updates within Visual Studio be uninstalled?
+
+It is likely that you have installed a previous version of ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must use the Control Panel.
+
+![remove-with-control-panel.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
+
+#### Why do I get a message "This extension is already installed to all applicable products" when I double click the proapp-sdk-templates.vsix?
+
+**Scenario 1:** It is likely that you have already installed ArcGIS Pro 2.1 SDK (Final). Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic. Alternatively, you can select Extensions and Updates from the Tools menu in Visual Studio to check if ArcGIS Pro 2.1 SDK is already installed.
+
+**Scenario 2:**  If you have an older (1.4 or previous) version of ArcGIS Pro SDK installed using the MSI program, and you double click the 2.0 or 2.1 version of proapp-sdk-templates.vsix you will get this message.  To fix this, access your Control panel to uninstall the 1.x version of ArcGIS Pro SDK, and then double click the 2.0 or 2.1 version of proapp-sdk-templates.vsix to install it.
+
+#### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
+
+ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
+
+Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
+
+#### How can I distribute ArcGIS Pro SDK for .NET using a private gallery in the intranet?
+
+Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a private gallery](ProGuide-Installation-and-Upgrade#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
+
+### Availability
+
+#### What versions of Visual Studio are supported?
+
+The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2015 and Visual Studio 2017. Please refer to the [Requirements](../wiki#requirements) section for details.
+
+#### What version of C# is supported?
+
+Up to C# v6.0.
+
+#### What is the minimum target .NET Framework?
+
+.Net version 4.6.1
+
+### Diagnosing Issues
+
+#### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgiscorecalledonwrongthreadexception-exception-occurs) for more information on this.
+
+#### Why does ArcGIS Pro not load my add-in?
+
+Check your `desktopVersion` attribute in the Config.daml. Make sure your add-in desktopVersion is compatible with the version of Pro you are trying to run it on. Refer to [ProConcepts Advanced Topics, add-in versioning](ProConcepts-Advanced-Topics#add-in-versioning) for information on add-in versioning. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for other issues. 
+
+Note: 2.0 was a breaking change. Please refer to the [migration section](#20-migration) of this FAQ for more information.
+
+#### Why do I get this compiler warning when I build my add-in? 
+
+"\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
+
+Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning) for more information.
+
+#### Why does my add-in's button disappear when I click on it?
+
+Typically this means that the class your button references in its `className` attribute in the config.daml could either not be found or could not be loaded. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#namespace-mismatch-causes-controls-to-not-work-or-disappear) for more information on this.
+
+#### How do I fix my broken references in your ArcGIS Pro add-in solution?
+
+ArcGIS Pro assemblies are not stored in a GAC. They are referenced via file paths in the add-in's .csproj or .vbproj file. This means that if you share ArcGIS Pro add-ins as Visual Studio projects, your assembly reference paths stored in your .csproj or .vbproj may be different than your colleagues'. For example, some users may install ArcGIS Pro to their C: drive while others install to their D: drive.
+
+To fix the broken ArcGIS Pro references in an add-in, use the Fix ArcGIS Pro Reference utility included in the proapp-sdk-utilities.vsix. The steps below explain how to use the tool.
+
+1.  Install the ArcGIS Pro SDK Utilities vsix package (proapp-sdk-utilities.vsix).  
+2.  Open the add-in project that has broken references.  
+3.  Right-click the add-in project in the Visual Studio Solution Explorer and click **_Pro Fix References_**.  
+4.  Click Yes on the dialog box that asks you to proceed. Your broken references will now be fixed.  
+
+#### I changed the namespace in my ArcGIS Pro add-in project. Now ArcGIS Pro crashes when I attempt to load the add-in.
+
+The Config.daml file also has references to the namespace used in the ArcGIS Pro add-in solution. It is not sufficient to only change the namespace in your class files. The Config.daml file namespace references also need to be changed, even though there will be no compilation errors if they are different.
+
+#### Why is there a warning about keytips in Visual Studio when an ArcGIS Pro add is compiled? 
+
+When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
+
+![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+
+The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
+
 ### 2.0 Migration
 
-ArcGIS Pro 2.0 is a breaking change release.
+ArcGIS Pro 2.0 was a breaking change release.
 
 #### Why did my 1.x add-ins and configurations stop working at ArcGIS Pro 2.0
 
-ArcGIS Pro 2.0 is a breaking change release. To get your add-ins and configurations working again at 2.0 you must follow the steps outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
+ArcGIS Pro 2.0 was a breaking change release. To get your add-ins and configurations working again at 2.0 or later you must follow the steps outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
 You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
 
@@ -134,13 +260,13 @@ You can check if your add-in is out of date by going running Pro and checking th
 
 #### Why do I get a warning message saying my 1.x add-ins and configurations wouldn't register
 
-ArcGIS Pro 2.0 is a breaking change release. As it is a breaking change release, the major version number of Pro has changed from "1.x" to "2.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your add-ins and configurations at 2.0 you must migrate them to 2.0 first. The migration steps are outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
+ArcGIS Pro 2.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "1.x" to "2.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 1.x add-ins and configurations at 2.1 you must migrate them to 2.1 first. The migration steps are outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
 ![IncompatibleAddin.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 #### Are there breaking changes in the Pro API at 2.0?
 
-Yes. The ArcGIS Pro 2.0 API has changed or deleted types and members previously available at 1.x. Please consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/
+Yes. The ArcGIS Pro 2.0 API changed or deleted types and members previously available at 1.x. Please consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/
 /#topic15120.html) page, API Changes section, on the API Reference
 
 #### Is there a complete list of all the API changes?
@@ -149,7 +275,7 @@ Yes. Please consult the [What's New for Developer's at 2.0](http://pro.arcgis.co
 
 #### Will my 1.x add-ins and configurations work with ArcGIS Pro 2.0?
 
-No. ArcGIS Pro 2.0 is a breaking change release. You must migrate your 1.x add-ins and configurations to 2.0 or they will **not** load in Pro 2.0. Please consult the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide) for more details.
+No. ArcGIS Pro 2.0 was a breaking change release. You must migrate your 1.x add-ins and configurations to 2.0 or 2.1. They will **not** load in Pro 2.x. Please consult the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide) for more details.
 
 #### How do I migrate my add-in and configuration code?
 
@@ -157,23 +283,23 @@ A step by step procedure is provided in the [ProConcepts 2.0 Migration Guide mig
 
 #### Why do I get compiler errors when I compile my 1.x add-in or configuration with Pro 2.0?
 
-ArcGIS Pro 2.0 is a breaking change release. Some of its types and members have been changed and deprecated types and members have been deleted. You will need to change fix any compiler errors in your code. There are many resources available to you to help you migrate your 1.x add-ins and configurations. They can be accessed from the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
+ArcGIS Pro 2.0 was a breaking change release. Some of its types and members were changed and deprecated types and members were deleted. You will need to fix any compiler errors in your code. There are many resources available to you to help you migrate your 1.x add-ins and configurations. They can be accessed from the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
 #### Are the ArcGIS Pro .NET assemblies strong named at 2.0?
 
-Yes. Changing the Pro assemblies to strong named is a breaking change. You must recompile your 1.x add-ins and configurations. The complete migration procedure is documented [here](ProConcepts-2.0-Migration-Guide#migration-procedure).
+Yes. Changing the Pro assemblies to strong named was a breaking change. You must recompile your 1.x add-ins and configurations. The complete migration procedure is documented [here](ProConcepts-2.0-Migration-Guide#migration-procedure).
 
-#### Why does Pro 2.0 strong name its .NET assemblies?
+#### Why did Pro 2.0 strong name its .NET assemblies?
 
-Pro now strong names its assemblies to support those 3rd parties who need to strong name their own 3rd party assemblies (that reference Pro APIs). For example, developers may need to deploy multiple versions of their own proprietary assemblies (that reference Pro APIs) with their add-ins.
+Pro strong named its assemblies to support those 3rd parties who needed to strong name their own 3rd party assemblies (that reference Pro APIs). For example, developers may need to deploy multiple versions of their own proprietary assemblies (that reference Pro APIs) with their add-ins.
 
-#### Because Pro 2.0 strong names its .NET assemblies do I need to strong name my add-in or configuration?
+#### Because Pro 2.0+ strong named its .NET assemblies do I need to strong name my add-in or configuration?
 
 No. A weak-named assembly can reference other weak-named _or_ strong named assemblies.
 
 #### Do I need to change my Pro assembly references in my Visual Studio project?
 
-No but you **must** recompile. Recompilation will update the metadata of your add-in assembly to reflect the fact that it uses _specific_ versions of the Pro assemblies (the version, in this case, being 2.0)
+No but you **must** recompile. Recompilation will update the metadata of your add-in assembly to reflect the fact that it uses _specific_ versions of the Pro assemblies (the version, in this case, being 2.1)
 
 #### I recompiled my add-in and it still doesn't load. Why?
 
@@ -224,126 +350,3 @@ No. This is not planned.
 #### Are custom ArcObjects raster functions be supported in Pro?
 
 No. Another mechanism is being determined. However, you can use python to develop your custom functions and then using the existing out of the box python raster function to embed your custom function and use in ArcGIS Pro. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
-
-### Installation
-
-#### I have always installed ArcGIS Pro SDK for .NET using the msi program previously.  How do I install it now?
-
-Starting with version 2.0, ArcGIS Pro SDK for .NET will be exclusively available as vsix installer packages only. If you have previously installed ArcGIS Pro SDK for .NET using the msi mechanism, uninstall it from the control panel.  Refer to the [ProGuide: Installation-and-Upgrade](ProGuide-Installation-and-Upgrade) for detailed instruction to install the SDK.
-
-#### How do I know if I have used the VSIX or MSI mechanism to install a previous version of ArcGIS Pro SDK for .NET?
-
-When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able to modify or uninstall it from within Visual Studio's Extensions and Updates dialog. 
-
-* In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
-* Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
-* The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
-	![msi-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
-* If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
-	![vsix-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
-
-#### How to install ArcGIS Pro SDK for .NET?
-
-ArcGIS Pro SDK for .NET templates and utilities are available as Visual Studio extensions (.vsix files) and can be installed from inside Visual Studio. You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. Refer to the [ProGuide: Installation-and-Upgrade](ProGuide-Installation-and-Upgrade) for detailed instruction to install the SDK.
-
-#### How to upgrade to the latest version of ArcGIS Pro SDK for .NET?
-
-ArcGIS Pro SDK for .NET can be upgraded to the latest version using the instructions in this link:
-
-* [Upgrade ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#upgrade-arcgis-pro-sdk-for-net)
-	
-####  Why do I get the message "ArcGIS Pro 2.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
-
-Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 2.0 SDK for .NET requires ArcGIS Pro **2.0** or better. ArcGIS Pro 1.4 SDK requires ArcGIS Pro **1.4** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 2.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 2.x is detected and this message is seen.  
-
-Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
-
- ![auto-update.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
-
-In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
- 
-#### How do I revert back to an older version of ArcGIS Pro SDK?
-
-Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
-
-
-#### Why can't the ArcGIS Pro SDK for .NET package listed in Extensions and Updates within Visual Studio be uninstalled?
-
-It is likely that you have installed a previous version of ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must use the Control Panel.
-
-![remove-with-control-panel.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
-
-#### Why do I get a message "This extension is already installed to all applicable products" when I double click the proapp-sdk-templates.vsix?
-
-**Scenario 1:** It is likely that you have already installed ArcGIS Pro 2.0 SDK (Final). Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic. Alternatively, you can select Extensions and Updates from the Tools menu in Visual Studio to check if ArcGIS Pro 2.0 SDK is already installed.
-
-**Scenario 2:**  If you have an older (1.4 or previous) version of ArcGIS Pro SDK installed using the MSI program, and you double click the 2.0 version of proapp-sdk-templates.vsix you will get this message.  To fix this, access your Control panel to uninstall the 1.x version of ArcGIS Pro SDK, and then double click the 2.0 version of proapp-sdk-templates.vsix to install it.
-
-#### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
-
-ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
-
-Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
-
-#### How can I distribute ArcGIS Pro SDK for .NET using a private gallery in the intranet?
-
-Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a private gallery](ProGuide-Installation-and-Upgrade#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
-
-### Availability
-
-#### What versions of Visual Studio are supported?
-
-The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2015 and Visual Studio 2017. Please refer to the [Requirements](../wiki#requirements) section for details.
-
-#### What version of C# is supported?
-
-Up to C# v6.0.
-
-#### What is the minimum target .NET Framework?
-
-.Net version 4.6.1
-
-### Diagnosing Issues
-
-#### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
-
-Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgiscorecalledonwrongthreadexception-exception-occurs) for more information on this.
-
-#### Why does ArcGIS Pro not load my add-in?
-
-Check your `desktopVersion` attribute in the Config.daml. Make sure your add-in desktopVersion is compatible with the version of Pro you are trying to run it on. Refer to [ProConcepts Advanced Topics, add-in versioning](ProConcepts-Advanced-Topics#add-in-versioning) for information on add-in versioning. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio) for other issues. 
-
-Note: 2.0 is a breaking change. Please refer to the [migration section](#20-migration) of this FAQ for more information.
-
-#### Why do I get this compiler warning when I build my add-in? 
-
-"\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
-
-Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning) for more information.
-
-#### Why does my add-in's button disappear when I click on it?
-
-Typically this means that the class your button references in its `className` attribute in the config.daml could either not be found or could not be loaded. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#namespace-mismatch-causes-controls-to-not-work-or-disappear) for more information on this.
-
-#### How do I fix my broken references in your ArcGIS Pro add-in solution?
-
-ArcGIS Pro assemblies are not stored in a GAC. They are referenced via file paths in the add-in's .csproj or .vbproj file. This means that if you share ArcGIS Pro add-ins as Visual Studio projects, your assembly reference paths stored in your .csproj or .vbproj may be different than your colleagues'. For example, some users may install ArcGIS Pro to their C: drive while others install to their D: drive.
-
-To fix the broken ArcGIS Pro references in an add-in, use the Fix ArcGIS Pro Reference utility included in the proapp-sdk-utilities.vsix. The steps below explain how to use the tool.
-
-1.  Install the ArcGIS Pro SDK Utilities vsix package (proapp-sdk-utilities.vsix).  
-2.  Open the add-in project that has broken references.  
-3.  Right-click the add-in project in the Visual Studio Solution Explorer and click **_Pro Fix References_**.  
-4.  Click Yes on the dialog box that asks you to proceed. Your broken references will now be fixed.  
-
-#### I changed the namespace in my ArcGIS Pro add-in project. Now ArcGIS Pro crashes when I attempt to load the add-in.
-
-The Config.daml file also has references to the namespace used in the ArcGIS Pro add-in solution. It is not sufficient to only change the namespace in your class files. The Config.daml file namespace references also need to be changed, even though there will be no compilation errors if they are different.
-
-#### Why is there a warning about keytips in Visual Studio when an ArcGIS Pro add is compiled? 
-
-When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
-
-![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
-
-The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.

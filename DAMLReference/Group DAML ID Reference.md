@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -41,6 +41,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_core_favoritesData"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
 <td>Favorites<br/><i>esri_core_favoritesData</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_core_organize"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>Organize<br/><i>esri_core_organize</i><i></i></td>
 </tr>
 <tr>
 <td></td> 
@@ -104,6 +108,26 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_editing_Manage"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td>
 <td>Manage Edits<br/><i>esri_editing_Manage</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_parcelConstructionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
+<td>Construction<br/><i>esri_editing_parcelConstructionGroup</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Manage Records<br/><i>esri_editing_parcelManageRecordGroup</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Active Record<br/><i>esri_editing_parcelRecordGroup</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_parcelSplitsAndMergesGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
+<td>Splits and Merges<br/><i>esri_editing_parcelSplitsAndMergesGroup</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_editing_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
+<td>Selection<br/><i>esri_editing_selectionGroup</i><i></i></td>
 </tr>
 <tr>
 <td><span title="esri_editing_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
@@ -262,6 +286,10 @@ Visual Studio: 2015, 2017
 <td>Map Frame<br/><i>esri_layouts_mapSurroundMapFrameGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_layouts_meterReferenceFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td>Symbol<br/><i>esri_layouts_meterReferenceFormatGroup</i><br/>Condition: <i>esri_layouts_meterReferenceCondition</i></td>
+</tr>
+<tr>
 <td></td> 
 <td>Angle<br/><i>esri_layouts_northArrowAngleGroup</i><i></i></td>
 </tr>
@@ -328,6 +356,22 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_layouts_textFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
 <td>Text Symbol<br/><i>esri_layouts_textFormatGroup</i><i></i></td>
+</tr>
+<tr>
+<td><span title="esri_layouts_topoNorthArrowFormatGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td>Symbol<br/><i>esri_layouts_topoNorthArrowFormatGroup</i><br/>Condition: <i>esri_layouts_topoNorthArrowCondition</i></td>
+</tr>
+<tr>
+<td><span title="esri_reports_insertDataGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView16.png"></span></td>
+<td>Data<br/><i>esri_reports_insertDataGroup</i><br/>Condition: <i>esri_reports_reportPane</i></td>
+</tr>
+<tr>
+<td><span title="esri_reports_pageDesignGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td>
+<td>Page Setup<br/><i>esri_reports_pageDesignGroup</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Background<br/><i>esri_reports_reportBackgroundGroup</i><br/>Condition: <i>esri_reports_reportPane</i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -450,6 +494,10 @@ Visual Studio: 2015, 2017
 <td>Inquiry<br/><i>esri_mapping_inquiryGroup</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
+<td>3D Exploratory Analysis<br/><i>esri_mapping_interactiveAnalysisGroup</i><br/>Condition: <i>esri_mapping_ViewingMode3DCondition</i></td>
+</tr>
+<tr>
 <td><span title="esri_mapping_kmlLayerLabelingTextSymbolGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol16.png"></span></td>
 <td>Text Symbol<br/><i>esri_mapping_kmlLayerLabelingTextSymbolGroup</i><i></i></td>
 </tr>
@@ -488,6 +536,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td></td> 
 <td>Archiving<br/><i>esri_mapping_layerArchivingGroup</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Exclusion<br/><i>esri_mapping_layerDataExclusionGroup</i><i></i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_layerDefQueryGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQuery16.png"></span></td>
@@ -550,6 +602,10 @@ Visual Studio: 2015, 2017
 <td>Navigation<br/><i>esri_mapping_navigation</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_mapping_offlineGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterBandCombinationLandUse16.png"></span></td>
+<td>Offline<br/><i>esri_mapping_offlineGroup</i><i></i></td>
+</tr>
+<tr>
 <td></td> 
 <td>Project<br/><i>esri_mapping_projectFile</i><i></i></td>
 </tr>
@@ -598,8 +654,8 @@ Visual Studio: 2015, 2017
 <td>Scene<br/><i>esri_mapping_sceneGroup</i><i></i></td>
 </tr>
 <tr>
-<td><span title="esri_mapping_sceneLayer3DGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td>
-<td>3D<br/><i>esri_mapping_sceneLayer3DGroup</i><i></i></td>
+<td><span title="esri_mapping_sceneLayerSelectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td>
+<td>Selection<br/><i>esri_mapping_sceneLayerSelectionGroup</i><i></i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_sceneLayerSymbology"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
@@ -608,6 +664,10 @@ Visual Studio: 2015, 2017
 <tr>
 <td><span title="esri_mapping_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br/><i>esri_mapping_selectionGroup</i><i></i></td>
+</tr>
+<tr>
+<td></td> 
+<td>Streaming Data<br/><i>esri_mapping_streamingDataGroup</i><i></i></td>
 </tr>
 <tr>
 <td><span title="esri_mapping_subtypeGroupLayerSymbology"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
@@ -680,58 +740,77 @@ Visual Studio: 2015, 2017
 </table>
 <h4><a id="workflow">Workflow</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
+<td><span title="esri_workflow_actionsGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Job16.png"></span></td>
 <td>Actions<br/><i>esri_workflow_actionsGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_aoiSelectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br/><i>esri_workflow_aoiSelectionGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_createJobGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobCreate16.png"></span></td>
 <td>Create Jobs<br/><i>esri_workflow_createJobGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_defineAOICloseGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericApply16.png"></span></td>
 <td>Close<br/><i>esri_workflow_defineAOICloseGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_defineAOIDrawGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
 <td>Draw LOI<br/><i>esri_workflow_defineAOIDrawGroup</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
 <td>Define Job Location<br/><i>esri_workflow_defineJobLocation</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
 <td>Windows<br/><i>esri_workflow_dockWindows</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
 <td>Export<br/><i>esri_workflow_exportGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_job_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br/><i>esri_workflow_job_selectionGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_jobAssignGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UserArrow16.png"></span></td>
 <td>Assign<br/><i>esri_workflow_jobAssignGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_jobGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline16.png"></span></td>
 <td>Job<br/><i>esri_workflow_jobGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_jobManageGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip16.png"></span></td>
 <td>Manage<br/><i>esri_workflow_jobManageGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_jobWorkflowExecutionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun16.png"></span></td>
 <td>Workflow<br/><i>esri_workflow_jobWorkflowExecutionGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_jobWorkflowViewGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Zoom-to-current-step-16.png"></span></td>
 <td>View<br/><i>esri_workflow_jobWorkflowViewGroup</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
 <td>Navigate<br/><i>esri_workflow_navigateGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_offlineGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline16.png"></span></td>
 <td>Offline<br/><i>esri_workflow_offlineGroup</i><i></i></td>
 </tr>
 <tr>
+<td><span title="esri_workflow_selectionGroup"><img src="http://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td>
 <td>Selection<br/><i>esri_workflow_selectionGroup</i><i></i></td>
 </tr>
 <tr>
+<td></td> 
 <td>DB Connection<br/><i>esri_workflow_workflowDBConnectionGroup</i><i></i></td>
 </tr>
 </table>

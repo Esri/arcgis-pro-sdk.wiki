@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -63,6 +63,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Coming soon<br/><i>esri_project_setButtonCondition</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_projectItem_canAddGlobalIDCondition</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_projectItem_DefaultFolderSelectedCondition</i><i></i></td>
@@ -140,13 +143,13 @@ Visual Studio: 2015, 2017
 <td><i>esri_projectItem_SelectedItemIsNotEditorTrackingEnabledCondition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_projectItem_SelectedItemIsNotVersionedCondition</i><i></i></td>
+</tr>
+<tr>
 <td><i>esri_projectItem_SelectedItemIsNotVersionedOrArchivedCondition</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_projectItem_SelectedItemIsVersionedCondition</i><i></i></td>
-</tr>
-<tr>
-<td><i>esri_view_metadata_contextmenuCondition</i><i></i></td>
 </tr>
 </table>
 <h4><a id="core">Core</a></h4>
@@ -171,9 +174,6 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><i>esri_core_projectItem_resourcesPane</i><i></i></td>
-</tr>
-<tr>
-<td><i>esri_core_projectView_ShowDetailsCondition</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_core_search_orgOnlyCondition</i><i></i></td>
@@ -254,6 +254,9 @@ Visual Studio: 2015, 2017
 <td><i>esri_editing_HasEditsCondition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_editing_HasParcelFabricCondition</i><i></i></td>
+</tr>
+<tr>
 <td><i>esri_editing_LineSketch_condition</i><i></i></td>
 </tr>
 <tr>
@@ -308,6 +311,9 @@ Visual Studio: 2015, 2017
 <td><i>esri_editing_tables_spatialSelectedRowsCondition</i><i></i></td>
 </tr>
 <tr>
+<td>The table has an active numeric field (column.)<br/><i>esri_editing_tablesTablePane_isNumericFieldCondition</i><i></i></td>
+</tr>
+<tr>
 <td><i>esri_editing_templatePropertiesAnnotationPage_condition</i><i></i></td>
 </tr>
 <tr>
@@ -349,6 +355,9 @@ Visual Studio: 2015, 2017
 <tr>
 <td><i>esri_mapping_TOCSelectionValidForReconcile_condition</i><i></i></td>
 </tr>
+<tr>
+<td><i>esri_mapping_TOCSelectionValidForReconcileAndNotFeatureService_condition</i><i></i></td>
+</tr>
 </table>
 <h4><a id="geoprocessing">GeoProcessing</a></h4>
 <table class="tg table table-bordered table-striped">
@@ -380,6 +389,9 @@ Visual Studio: 2015, 2017
 <td>All layout states<br/><i>esri_layouts_condition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_layouts_layoutPaneCondition</i><i></i></td>
+</tr>
+<tr>
 <td><i>esri_layouts_lineGroupCondition</i><i></i></td>
 </tr>
 <tr>
@@ -390,6 +402,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Show map series contexutual tab.<br/><i>esri_layouts_mapSeriesDesignCondition</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_layouts_meterReferenceDesignCondition</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_layouts_multiMapSurroundDesignCondition</i><i></i></td>
@@ -479,16 +494,22 @@ Visual Studio: 2015, 2017
 <td>A single group layer, with children, is selected<br/><i>esri_mapping_canUngroupLayerSelectedCondition</i><i></i></td>
 </tr>
 <tr>
+<td>No composite sublayer and feature layer using stream service is selected<br/><i>esri_mapping_compositeSublayerAndStreamServiceNotSelectedCondition</i><i></i></td>
+</tr>
+<tr>
 <td>No composite sublayer is selected<br/><i>esri_mapping_compositeSublayerNotSelectedCondition</i><i></i></td>
 </tr>
 <tr>
 <td>A data layer is selected<br/><i>esri_mapping_dataLayerSelectedCondition</i><i></i></td>
 </tr>
 <tr>
-<td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsVersionableAndNotBranchClientServerCondition</i><i></i></td>
+<td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsValidForChangeMomentCondition</i><i></i></td>
 </tr>
 <tr>
-<td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsVersionableAndNotBranchClientServerOrFeatureServiceCondition</i><i></i></td>
+<td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsValidForChangeVersionCondition</i><i></i></td>
+</tr>
+<tr>
+<td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsVersionableAndNotFeatureServiceCondition</i><i></i></td>
 </tr>
 <tr>
 <td>A data source is versionable and selected<br/><i>esri_mapping_dataSourceSelectedIsVersionableCondition</i><i></i></td>
@@ -650,6 +671,12 @@ Visual Studio: 2015, 2017
 <td>Enable 2D-3D map converter<br/><i>esri_mapping_MapConvertCondition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_mapping_mapHasAtLeastOneSyncableLayerCondition</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_mapping_mapHasAtLeastOneSyncEnabledLayerCondition</i><i></i></td>
+</tr>
+<tr>
 <td>A feature layer is selected and is archive enabled<br/><i>esri_mapping_mapMemberSelectedIsArchiveEnabledCondition</i><i></i></td>
 </tr>
 <tr>
@@ -698,6 +725,9 @@ Visual Studio: 2015, 2017
 <td>Selected feature layer uses a netcdf data source<br/><i>esri_mapping_netcdfStandardDataSourceSelectedCondition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_mapping_notStereoMapViewPane</i><i></i></td>
+</tr>
+<tr>
 <td><i>esri_mapping_only2DFeatureLayersSelectedCondition</i><i></i></td>
 </tr>
 <tr>
@@ -737,7 +767,13 @@ Visual Studio: 2015, 2017
 <td><i>esri_mapping_onlyRasterLayersSelectedCondition</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_mapping_onlyStreamLayersSelectedCondition</i><i></i></td>
+</tr>
+<tr>
 <td>Only standalone tables or feature layers selected.<br/><i>esri_mapping_onlyTableLayersSelectedCondition</i><i></i></td>
+</tr>
+<tr>
+<td>A project is open and Image Analyst license is available.<br/><i>esri_mapping_openProjectAndHasIAELicCondition</i><i></i></td>
 </tr>
 <tr>
 <td>A project is opened<br/><i>esri_mapping_openProjectCondition</i><i></i></td>
@@ -774,6 +810,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Show the symbology pane<br/><i>esri_mapping_RasterSymbologyPaneVisibleCondition</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_mapping_sceneLayerSelectedCondition</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_mapping_selectionSupportedLayersSelectedCondition</i><i></i></td>
@@ -821,7 +860,19 @@ Visual Studio: 2015, 2017
 <td>A single standalone table is selected<br/><i>esri_mapping_singleStandaloneTableSelectedCondition</i><i></i></td>
 </tr>
 <tr>
+<td>A single standalone table is selected<br/><i>esri_mapping_singleStandaloneVideoSelectedCondition</i><i></i></td>
+</tr>
+<tr>
 <td>A standalone table is selected<br/><i>esri_mapping_standaloneTableSelectedCondition</i><i></i></td>
+</tr>
+<tr>
+<td>A standalone video is selected<br/><i>esri_mapping_standaloneVideoSelectedCondition</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_mapping_stereoMapViewPane</i><i></i></td>
+</tr>
+<tr>
+<td>Feature layer using a stream service data connection is not selected<br/><i>esri_mapping_StreamServiceNotSelectedCondition</i><i></i></td>
 </tr>
 <tr>
 <td>No subtype layer or subtype value layer is selected<br/><i>esri_mapping_subtypeGroupLayerParentAndChildNotSelectedCondition</i><i></i></td>
@@ -851,6 +902,9 @@ Visual Studio: 2015, 2017
 <td>Subtypes are selected in the fields view for Undo.<br/><i>esri_mapping_subtypesView_undoCondition</i><i></i></td>
 </tr>
 <tr>
+<td>No subtype value layer and feature layer using stream service is selected<br/><i>esri_mapping_SubtypeValueLayerAndStreamServiceNotSelectedCondition</i><i></i></td>
+</tr>
+<tr>
 <td>No subtype value layer is selected<br/><i>esri_mapping_SubtypeValueLayerNotSelectedCondition</i><i></i></td>
 </tr>
 <tr>
@@ -875,6 +929,9 @@ Visual Studio: 2015, 2017
 <td>Version(s) have been selected in the versions view, and the license level is standard or higher<br/><i>esri_mapping_versionsView_canDeleteCondition</i><i></i></td>
 </tr>
 <tr>
+<td>License is standard<br/><i>esri_mapping_versionsView_canReconcileAndPostCondition</i><i></i></td>
+</tr>
+<tr>
 <td>Versions have been modified or deleted in the versions view<br/><i>esri_mapping_versionsView_hasEditsCondition</i><i></i></td>
 </tr>
 <tr>
@@ -882,6 +939,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>3D Scene or Globe<br/><i>esri_mapping_ViewingMode3DCondition</i><i></i></td>
+</tr>
+<tr>
+<td>A WFS Layer is selected<br/><i>esri_mapping_WfsLayerSelectedCondition</i><i></i></td>
 </tr>
 <tr>
 <td>WMS Service layer is selected<br/><i>esri_mapping_WMSServiceLayerSelectedCondition</i><i></i></td>
@@ -992,6 +1052,9 @@ Visual Studio: 2015, 2017
 <td>A Worflow job can be closed<br/><i>esri_workflow_workflowCloseJobUserPrivilegeCondition</i><i></i></td>
 </tr>
 <tr>
+<td>A Workflow Connection exists<br/><i>esri_workflow_workflowConnectionExistsState</i><i></i></td>
+</tr>
+<tr>
 <td>A Workflow Connection is online and the user is an administrator<br/><i>esri_workflow_workflowConnectionOnlineAndAdminUserCondition</i><i></i></td>
 </tr>
 <tr>
@@ -1002,6 +1065,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>A Worflow job can be exported<br/><i>esri_workflow_workflowExportJobsUserPrivilegeCondition</i><i></i></td>
+</tr>
+<tr>
+<td>Configuration has an individual data workspace<br/><i>esri_workflow_workflowIndividualDataWorkspaceCondition</i><i></i></td>
 </tr>
 <tr>
 <td>A Workflow user can update the LOI<br/><i>esri_workflow_workflowManageAOICondition</i><i></i></td>

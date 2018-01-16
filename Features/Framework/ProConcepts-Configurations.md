@@ -6,8 +6,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/18/2017
-ArcGIS Pro:    2.0  
+Date:          11/6/2017
+ArcGIS Pro:    2.1  
 Visual Studio: 2015, 2017
  ```
 
@@ -163,7 +163,7 @@ The Addins element can be used to specify an add-in security level or raise the 
 **securityLevel**
 Default value: 0
 
-The `securityLevel` attribute can be set with an integer value from 0 to 4 specifying the add-in security level. These levels are identical to the [BlockAddins](../../wiki/ArcGIS-Pro-Registry-Keys#blockaddins) add-in security levels that can be set in the registry. 
+The `securityLevel` attribute can be set with an integer value from 0 to 5 specifying the add-in security level. These levels are identical to the [BlockAddins](ArcGIS-Pro-Registry-Keys#blockaddins) add-in security levels that can be set in the registry. 
 
 &#42;BlockAddins security levels (both HKLM and HKCU) can only be raised by a configuration. They cannot be lowered. A `securityLevel` value lower than a BlockAddin security level is ignored.
 

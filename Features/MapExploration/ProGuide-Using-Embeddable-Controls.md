@@ -1,11 +1,11 @@
  
 ```
-Language:      C# 6.0
+Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/12/2016
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 
@@ -71,13 +71,19 @@ private string _text = "Click in view to show coordinates";
 
 The required Show Coordinates functions must be implemented in the ShowCoordinatesTool class. 
 
-First, set the OverlayControlID in the constructor to the embedded control's ID (copied from the config.daml file), and remove all other stubbed out code as it is not needed.
+First, set the OverlayControlID in the constructor to the embedded control's ID (copied from the config.daml file), and remove all other stubbed out code as it is not needed.   
+
+Set the OverlayControlCanResize property to true to allow the embeddable control to be resized.  The  OverlayControlPositionRatio of the MapTool is used to set the position of the embeddable control on the map view as a ratio between 0 to 1.
 
 ```cs
 public ShowCoordinatesTool()
 {
     //Set the tools OverlayControlID to the DAML id of the embeddable control
     OverlayControlID = "MapToolWithOverlayControl_EmbeddableControl";
+    //Embeddable control can be resized
+    OverlayControlCanResize = true;
+    //Specify ratio of 0 to 1 to place the control
+    OverlayControlPositionRatio = new System.Windows.Point(0, 0); //top left
 }
 ```
 

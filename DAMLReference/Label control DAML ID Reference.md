@@ -3,17 +3,30 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
 <ul>
+<li><a href="#core">Core</a></li>
 <li><a href="#mapping">Mapping</a></li>
 </ul>
 
-<br/><h4><a id="mapping">Mapping</a></h4>
+<br/><h4><a id="core">Core</a></h4>
 <table class="tg table table-bordered table-striped">
+<tr>
+<td> <br/><i>esri_emptyLabel1</i><i></i></td>
+</tr>
+</table>
+<h4><a id="mapping">Mapping</a></h4>
+<table class="tg table table-bordered table-striped">
+<tr>
+<td> <br/><i>esri_emptyLabel1</i><i></i></td>
+</tr>
+<tr>
+<td> <br/><i>esri_emptyLabel2</i><i></i></td>
+</tr>
 <tr>
 <td><i>esri_mapping_emptyLabel</i><i></i></td>
 </tr>
@@ -25,12 +38,6 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td>Class <br/><i>esri_mapping_labelClassNameLabel</i><i></i></td>
-</tr>
-<tr>
-<td><i>esri_mapping_labelExtrusionUnitLabel</i><i></i></td>
-</tr>
-<tr>
-<td>Unit<br/><i>esri_mapping_labelExtrusionUnitLabel</i><i></i></td>
 </tr>
 <tr>
 <td>Size<br/><i>esri_mapping_layerSymbolSizeLabel</i><i></i></td>

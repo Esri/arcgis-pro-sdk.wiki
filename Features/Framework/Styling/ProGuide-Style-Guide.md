@@ -3,20 +3,14 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/16/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 
 This guide is a reference for styling UI Components in your add-in and configuration.  ArcGIS Pro provides developers with various XAML Styles to use for styling WPF UI components. ArcGIS Pro Framework will use the correct styling for the Dark and Light themes when the built-in Pro Styles are used.  Refer to the UI Controls listed below for their available ESRI styles.
 
 Certain UI elements such as TextBlocks, radio buttons, etc do not need any styling. ArcGIS Pro will automatically style them using the "Default" style.  Certain UI elements such as Buttons, ListBoxes will have to be styled so that they work well within ArcGIS Pro.
-
-## Breaking Changes at 2.0
-
-ArcGIS Pro 2.0 is a breaking change release. This includes changes to the SDK styles. If you used Pro SDK styles at 1.4 and earlier, your add-ins and configurations should be changed to use the new 2.0 styles listed in this document. Each of the new 2.0 styles, and the 1.4 styles they replace, are listed, per control, in each section of this document. 
-
-Pro brushes and colors have also changed at 2.0. Consult [available brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html) and [available colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html) for more information. An overview of the 2.0 migration process can be found in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
 ## Contents
 
@@ -102,7 +96,7 @@ Default Style: No
 Available Styles:  
 
 <table class="tg table table-bordered table-striped">
-<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Button</th></tr>
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>Button</th></tr>
 <tr>
 <td><i>Esri_Button</i></td><td><i>Esri_SimpleButton</i></td><td>Simple button with border</td>
 </tr>
@@ -262,7 +256,7 @@ Default style: No
 Available styles: 
 
 <table class="tg table table-bordered table-striped">
-<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Data grid</th></tr>
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>Data grid</th></tr>
 <tr>
 <td><i>Esri_DataGrid</i></td><td><i>Esri_DataGridStyle</i></td><td>Data Grid</td>
 </tr>
@@ -308,7 +302,7 @@ Default Style: No
 Available Styles:  
 
 <table class="tg table table-bordered table-striped">
-<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Expander</th></tr>
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>Expander</th></tr>
 <tr>
 <tr>
 <td><i>Esri_ExpanderBorderless</i></td><td><i>Esri_ExpanderNoBorder</i></td><td>Expander without a border</td> 
@@ -377,7 +371,7 @@ Default Style: Yes
 Available styles: [_Esri_GalleryItemBackgroundBrush_](#esri_galleryitembackgroundbrush), [_Esri_TextGalleryItemBrush_](#esri_textgalleryitembrush)
 
 <table class="tg table table-bordered table-striped">
-<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>Gallery</th></tr>
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>Gallery</th></tr>
 <tr>
 <tr>
 <td><i>Esri_GalleryItemBackgroundBrush</i></td><td><i>GalleryItemBackground</i></td><td>Background brush of the gallery item</td> 
@@ -466,7 +460,7 @@ Default style: No
 Style name: _Esri_ListBoxItemHighlightBrush_
 
 <table class="tg table table-bordered table-striped">
-<tr><th>2.0 Style name</th><th>1.4 Style Name</th><th>List Box</th></tr>
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>List Box</th></tr>
 <tr>
 <tr>
 <td><i>Esri_ListBoxItemHighlightBrush</i></td><td><i>Esri_HighlightListBoxItem</i></td><td>List box item</td> 
@@ -557,7 +551,7 @@ If needed, style the individual properties of the TextBlock such as Background/F
 
 <table>
 <tr>
-<th>2.0 Style</th>
+<th>2.x Style</th>
 <th>1.4 Style</th>
 <th>Description</th>
 </tr>

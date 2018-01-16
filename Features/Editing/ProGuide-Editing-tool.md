@@ -1,10 +1,10 @@
 ```
-Language:      C# 6.0
+Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/01/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 
@@ -62,11 +62,11 @@ Open the `Config.daml` file and go to the entry for the tool. Add a `categoryRef
 ```
 
 
-![ProGuide: Editing - SketchTool L_group](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.PNG "L_group attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool L_group](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.png "L_group attribute for editing tool for the content node.")
 
 The attributes `gallery2d` and `gallery3d` specify whether the tool is automatically added to the gallery for 2D or 3D editing tools on the Edit ribbon. In this guide, you'll add the tool to the 2D gallery.
 
-![ProGuide: Editing - SketchTool gallery2d](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.PNG "gallery2d attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool gallery2d](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.png "gallery2d attribute for editing tool for the content node.")
 
 The modified xml configuration for the editing tool should look similar to the following definition:
 

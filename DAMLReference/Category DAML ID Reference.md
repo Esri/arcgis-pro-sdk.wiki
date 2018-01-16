@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2017
-ArcGIS Pro:    2.0
+Date:          12/22/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 <br/>
@@ -46,6 +46,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><i>esri_itemInfoType</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_project_historyControls</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_sharingCategory</i><i></i></td>
@@ -108,6 +111,9 @@ Visual Studio: 2015, 2017
 <td><i>esri_gpGuidToControl</i><i></i></td>
 </tr>
 <tr>
+<td><i>esri_gpToolConsumeCredit</i><i></i></td>
+</tr>
+<tr>
 <td><i>gpDataTypeFilters</i><i></i></td>
 </tr>
 </table>
@@ -115,6 +121,9 @@ Visual Studio: 2015, 2017
 <table class="tg table table-bordered table-striped">
 <tr>
 <td><i>esri_layouts_tocViews</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_reports_tocViews</i><i></i></td>
 </tr>
 </table>
 <h4><a id="mapping">Mapping</a></h4>
@@ -127,6 +136,9 @@ Visual Studio: 2015, 2017
 </tr>
 <tr>
 <td><i>esri_mapping_mapViews</i><i></i></td>
+</tr>
+<tr>
+<td><i>esri_mapping_styleFileManager</i><i></i></td>
 </tr>
 <tr>
 <td><i>esri_mapping_tocViews</i><i></i></td>

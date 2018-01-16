@@ -1,12 +1,12 @@
-ArcGISPro 2.0 is a breaking change release. The 2.0 API changes and the procedure for migrating your 1.x add-ins and configurations are discussed within this document. 
+ArcGISPro 2.0 was a breaking change release. The 2.0 API changes and the procedure for migrating your 1.x add-ins and configurations are discussed within this document. 
 
  ```
 Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/2/2017  
-ArcGIS Pro:    2.0 
+Date:          11/6/2017  
+ArcGIS Pro:    2.1 
 Visual Studio: 2015, 2017
  ```
 
@@ -22,7 +22,7 @@ Visual Studio: 2015, 2017
   * [Deprecated Types and Members](#deprecated-types-and-members)
   * [Other API Changes](#other-api-changes)
 * [Changes](#changes)
-  * [Config.daml desktopVersion](#config-daml-desktopversion)
+  * [Config.daml desktopVersion](#configdaml-desktopversion)
   * [ArcGIS Pro WPF Styles, Brushes, and Colors](#arcgis-pro-wpf-styles-brushes-and-colors)
   * [Tab Captions](#tab-captions)
   * [Pro Document Version Change](#pro-document-version-change)
@@ -33,7 +33,7 @@ Visual Studio: 2015, 2017
 
 ## Overview  
 
-ArcGIS Pro 2.0 .NET assemblies are now strong named at 2.0. This is a breaking change. It requires a recompile of your 1.x add-ins and configurations. When you do recompile your add-ins and configurations you may get compilation errors caused by changes to the ArcGIS Pro 2.0 APIs which you will have to fix. This document discusses the breaking changes and migration procedure for add-in and configuration developers.
+ArcGIS Pro 2.0 .NET assemblies are strong named at 2.0. This was a breaking change. It requires a recompile of your 1.x add-ins and configurations. When you do recompile your add-ins and configurations you may get compilation errors caused by changes to the ArcGIS Pro 2.0 APIs which you will have to fix. This document discusses the breaking changes and migration procedure for add-in and configuration developers.
 
 For the purposes of this document only add-ins are mentioned to avoid repetitive mentions of "add-ins and/or configurations" in the text. However, all information and instructions apply equally to both.
 
@@ -47,7 +47,7 @@ At 2.0, breaking changes can be organized into the following categories:
  * Deprecated types and members
  * Other API changes
 
-Your 1.x add-ins and configurations *must* be recompiled at 2.0. Step by step instructions on the migration procedure can be found in the [migration procedure](#migration-procedure) section. A variety of "before" and "after" migration snippets are available in [ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0).
+Your 1.x add-ins and configurations *must* be recompiled at 2.x. Step by step instructions on the migration procedure can be found in the [migration procedure](#migration-procedure) section. A variety of "before" and "after" migration snippets are available in [ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0).
 
 ### Strong Naming
 
@@ -62,7 +62,7 @@ Note:
 
 ### Factory Class Changes
 
-Prior to 2.0, factory methods were static (i.e. accessed directly off the class). At 2.0, the methods become instance methods that will be accessed off a factory singleton `Instance` property. The following factory classes have been changed to singletons:
+Prior to 2.0, factory methods were static (i.e. accessed directly off the class). At 2.0, the methods became instance methods that are accessed off a factory singleton `Instance` property. The following factory classes have been changed to singletons:
 
 <table>
 <tr><th>Namespace</th><th>1.4 and prior</th><th>2.0</th></tr>
@@ -83,7 +83,7 @@ For example (using `SymbolFactory` and `ColorFactory`):
  var fillWithOutline = SymbolFactory.ConstructPolygonSymbol(ColorFactory.RedRGB, SimpleFillStyle.Solid, outline);
 ```
 
-2.0:
+2.0 or later:
 ```
  //Create a polygon symbol
  var outline = SymbolFactory.Instance.ConstructStroke(
@@ -96,7 +96,7 @@ Note the changes in the "2.0" example to usage of `Factory.Instance.Methods`. Al
 
 ### Synchronous Methods
 
-At 2.0, a number previously asynchronous methods are now synchronous. Synchronous methods lend themselves to being integrated into sequential workflow steps whereas asynchronous methods do not. Typically, steps within an add-in workflow are executed sequentially while the entire workflow, or coarse-grained aspects of the workflow, is executed asynchronously. 
+At 2.0, a number previously asynchronous methods became synchronous. Synchronous methods lend themselves to being integrated into sequential workflow steps whereas asynchronous methods do not. Typically, steps within an add-in workflow are executed sequentially while the entire workflow, or coarse-grained aspects of the workflow, is executed asynchronously. 
 
 The syntax for executing asynchronous methods sequentially in-conjunction with synchronous methods (usually via `async` and `await` semantics) can be difficult. Asynchronous methods work best when they are coarse-grained and are to be executed singly from the UI thread and not from within a `QueuedTask.Run` lambda. Consult the [migration procedure](#migration-procedure) section in this document for guidance on how to migrate your code as well as [ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0) for examples.
 
@@ -127,29 +127,29 @@ Developers needing coarse-grained asynchronous equivalents of individual Pro syn
 
 ### Deprecated Types and Members
 
-Deprecated types and members are deleted at 2.0. Use of a deprecated type or member will have shown up as a compiler warning previously in Visual Studio. Code that referenced a deprecated type or member must be changed to use its replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
+Deprecated types and members were deleted at 2.0. Use of a deprecated type or member will have shown up as a compiler warning previously in Visual Studio. Code that referenced a deprecated type or member must be changed to use its replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
 
 ### Other API Changes
 
-At 2.0, there are a number of other API changes that do not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developers at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
+At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic15120.html).
 
 ## Changes
 
-At 2.0 changes have been made in the following areas. These should not be considered 'breaking' as they do not require recompilation of your add-ins. However, it is still recommended you alter your add-ins as needed to accommodate these changes.
+At 2.0 changes were made in the following areas. These should not be considered 'breaking' as they do not require recompilation of your add-ins. However, it is still recommended you alter your add-ins as needed to accommodate these changes.
 
 ### Config.daml desktopVersion
 
-ArcGIS Pro add-ins are forwards compatible across minor releases *only*. They are not forwards compatible across major releases. The switch from 1.4 to 2.0 is a major release. Add-ins created prior to 2.0 will have a `desktopVersion` value in their config.daml file of "1.4" or less which must be changed manually to "2.0" or the add-in will not load. [Pre-Migration](#pre-migration) and the [migration procedure](#migration-procedure) provides more details. The add-in versioning scheme is explained in detail in the [ProConcepts Advanced Topics](ProConcepts-Advanced-Topics#add-in-versioning).
+ArcGIS Pro add-ins are forwards compatible across minor releases *only*. They are not forwards compatible across major releases. The switch from 1.4 to 2.0 is a major release. Add-ins created prior to 2.0 will have a `desktopVersion` value in their config.daml file of "1.4" or less which must be changed manually to "2.0" or later or the add-in will not load. [Pre-Migration](#pre-migration) and the [migration procedure](#migration-procedure) provides more details. The add-in versioning scheme is explained in detail in the [ProConcepts Advanced Topics](ProConcepts-Advanced-Topics#add-in-versioning).
 
 ### ArcGIS Pro WPF Styles, Brushes, and Colors
 
 The ArcGIS Pro WPF styles, brushes, and colors for use by third parties have been renamed to make the their names more consistent as well as give a better indication of their usage. For example, there is now a brush named "Esri_TextSelectionHighlightBrush" which replaces the previously named "Esri_Blue" brush. The new name more clearly indicates its use as a text selection highlighting brush (e.g. for use when text is selected in a text block) than its old name "Esri_Blue" which only gives an indication of its color ("blue"), not of its use (as a text highlight).
 
-The previous WPF styles, brushes, and colors are still present but should be considered *internal* and are *not* supported. 3rd parties wanting to use ArcGIS Pro WPF resources in their user control add-in content should only use the resources documented in the [ProGuide Style Guide](proguide-style-guide). You should change all WPF UI code currently using Pro 1.x resources to use the new set of resources available at 2.0. Internal Pro styles, brushes, and colors are subject to change without notice.
+The previous WPF styles, brushes, and colors are still present but should be considered *internal* and are *not* supported. 3rd parties wanting to use ArcGIS Pro WPF resources in their user control add-in content should only use the resources documented in the [ProGuide Style Guide](proguide-style-guide). You should change all WPF UI code currently using Pro 1.x resources to use the new set of resources available at 2.x. Internal Pro styles, brushes, and colors are subject to change without notice.
 
 ### Tab Captions
 
-Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0, consider title casing any custom TAB captions in your respective add-in config.daml files.
+Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0 or later, consider title casing any custom TAB captions in your respective add-in config.daml files.
 
 1.x, ALL CAPS:
 
@@ -161,7 +161,7 @@ Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0, cons
 
 ### Pro Document Version Change
 
-At ArcGIS Pro 2.0, the document version of ArcGIS Pro Projects and project templates (.aprx, .ppkx, and .aptx) has likewise been changed to 2.0. Any project created or saved using ArcGIS Pro 2.0 will be saved with a document version of 2.0. Projects and project templates with a document version of 2.0 can only be opened by ArcGIS Pro 2.0 or later. Conversely, Projects created with a document version of 1.x can be opened both by ArcGIS Pro 1.x and 2.0. 
+At ArcGIS Pro 2.0, the document version of ArcGIS Pro Projects and project templates (.aprx, .ppkx, and .aptx) was likewise changed to 2.0. Any project created or saved using ArcGIS Pro 2.0 will be saved with a document version of 2.0. Projects and project templates with a document version of 2.0 can only be opened by ArcGIS Pro 2.0 or later. Conversely, Projects created with a document version of 1.x can be opened both by ArcGIS Pro 1.x and 2.0. 
 
 Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.0. If the project was originally created with ArcGIS Pro 1.x, a warning will appear before changes are saved. If you proceed, the document version of the project will be changed to 2.0, and ArcGIS Pro 1.x will not be able to open it. If the project is shared with others, consider saving a copy of the project that is specific to ArcGIS Pro 2.0 using Save As. Consult [http://pro.arcgis.com/en/pro-app/help/projects/save-a-project.htm](http://pro.arcgis.com/en/pro-app/help/projects/save-a-project.htm) for more information.
 
@@ -169,7 +169,7 @@ Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.
 
 ### Add-in and Configuration Registration
 
-Until you have [migrated](#migration-process) your add-ins and configurations, attempts to register your .esriAddinX and .proConfigX on a ArcGIS Pro 2.0 machine will fail. `RegisterAddin.exe` will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
+Until you have [migrated](#migration-procedure) your add-ins and configurations, attempts to register your .esriAddinX and .proConfigX on a ArcGIS Pro 2.0 machine will fail. `RegisterAddin.exe` will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
 
 ![IncompatibleAddin.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
@@ -177,7 +177,7 @@ Proceeding with the installation will still deploy the archive file to the respe
 
 ### Add-in and Configuration Does Not Load
 
-In many cases you may already have add-ins or configurations installed on your machine when you upgrade Pro and you do not (or did not) run `RegisterAddin.exe`. When you run Pro you notice that your custom tab or buttons are missing from the Pro UI. The probable cause is that the add-ins or configuration have not been [migrated](#migration-process) from 1.x and were skipped in the loading sequence. To confirm this (especially if you are not the owner of the source code) you can:
+In many cases you may already have add-ins or configurations installed on your machine when you upgrade Pro and you do not (or did not) run `RegisterAddin.exe`. When you run Pro you notice that your custom tab or buttons are missing from the Pro UI. The probable cause is that the add-ins or configuration have not been [migrated](#migration-procedure) from 1.x and were skipped in the loading sequence. To confirm this (especially if you are not the owner of the source code) you can:
 
 Either: 
 
@@ -205,7 +205,7 @@ Or:
 
 ## Migration Procedure
 
-To migrate your 1.x add-ins and configurations to 2.0, please use the following procedure:
+To migrate your 1.x add-ins and configurations to 2.x, please use the following procedure:
 
 **Step 1**  
 
@@ -310,7 +310,7 @@ Here is another (somewhat contrived) example to illustrate converting a previous
 
 ```
 
-At 2.0
+At 2.0 or later
 ```
  //new
  //1. Custom method changed to be synchronous (no Task return type). 
@@ -352,7 +352,7 @@ Additionally:
 
 * The case of tab captions has changed from UPPER CASE to Title Case. Consider changing the case of your tab captions in your config.daml file to title case to match the tab captions of Pro. 
 
-* If your add-in project is implemented within Visual Studio 2013, consider converting it to Visual Studio 2015 or 2017. At 2.0, Visual Studio 2013 is no longer supported. To convert the your project simply open it within the either version 2015 or 2017 of visual studio. Conversion will be handled automatically.
+* If your add-in project is implemented within Visual Studio 2013, consider converting it to Visual Studio 2015 or 2017. At 2.0, Visual Studio 2013 was no longer supported. To convert the your project simply open it within the either version 2015 or 2017 of visual studio. Conversion will be handled automatically.
 
 **Step 4**
 

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/16/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 
@@ -29,11 +29,13 @@ REG_DWORD. Use the following table of values:
 <tr><td>0 (default)</td><td>Load all add-ins regardless of whether or not they have digital signatures</td></tr>
 <tr><td>1</td><td>Only load and use add-ins that are digitally signed by a trusted certificate authority</td></tr>
 <tr><td>2</td><td>Only load and use add-ins that have been published by ESRI</td></tr>
-<tr><td>3</td><td>Load add-ins only from the administrator folders and all add-ins published by Esri</td></tr>
-<tr><td>4*</td><td>Do not load or execute any add-ins in this application*</td></tr>
+<tr><td>3</td><td>loads add-ins from only administrative folders and that are digitally signed by a trusted publisher</td></tr>
+<tr><td>4*</td><td>Do not load or execute any add-ins in this application</td></tr>
+<tr><td>5</td><td>Load add-ins only from the administrator folders</td></tr>
 </table>
 
-Level 0 is the default if no registry key is set. *A value of 4 or greater can be set.
+Level 0 is the default if no registry key is set.   
+*A value of 6 or greater can be set.
 
 Note: When set under HKLM, these are administrator settings. A user can only change the security level to something more secure than the administrator setting (via the Add-In Manager or the HKCU BlockAddIns Key). For example, if an administrator specifies that only trusted add-ins can load (level 1), a user can only change the setting to level 2 or greater.
 

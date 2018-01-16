@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/16/2017
-ArcGIS Pro:    2.0
+Date:          11/6/2017
+ArcGIS Pro:    2.1
 Visual Studio: 2015, 2017
 ```
 
@@ -166,7 +166,7 @@ Assume you want to reuse an image on the ArcGIS Pro ribbon for your own add-in, 
 1. Locate the image's URI for the image you want to use in the relevant Pro extension DAML file.
 2. Copy the image URI into your config.daml, XAML, or code.
 
-Note: Unlike add-in image content, the Pro image resources _are_ loaded at startup; therefore, you can safely use a pack URIto reference them. Pro resources can be found in ArcGIS.Desktop.Resources.dll.
+Note: Unlike add-in image content, the Pro image resources _are_ loaded at startup; therefore, you can safely use a pack URI to reference them. Pro resources can be found in ArcGIS.Desktop.Resources.dll.
 
 For example, assume you want to reference the &quot;ColorSelector&quot; image from the color selector button in the mapping module within your add-in:
 
