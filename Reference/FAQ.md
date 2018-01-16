@@ -266,7 +266,7 @@ ArcGIS Pro 2.0 was a breaking change release. As it was a breaking change releas
 
 #### Are there breaking changes in the Pro API at 2.0?
 
-Yes. The ArcGIS Pro 2.0 API changed or deleted types and members previously available at 1.x. Please consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section, on the API Reference
+Yes. The ArcGIS Pro 2.0 API changed or deleted types and members previously available at 1.x. Please consult the 2.0 Migration topics on the TOC.
 
 #### Is there a complete list of all the API changes?
 
