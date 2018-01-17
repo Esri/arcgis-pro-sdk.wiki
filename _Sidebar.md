@@ -134,7 +134,7 @@
 * [ProSnippets: Symbology](ProSnippets-Symbology)
 * [ProSnippets: Text Symbols](ProSnippets-TextSymbols)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
-* [ProConcepts: Annotation](ProConcepts-Annotation)
+<!--* [ProConcepts: Annotation](ProConcepts-Annotation) -->
 * [ProGuide: Geocoding](ProGuide-Geocoding)
 
 --------------------------
