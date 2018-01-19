@@ -56,8 +56,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -85,6 +85,7 @@
 
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
+* [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 * [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
@@ -134,8 +135,8 @@
 * [ProSnippets: Symbology](ProSnippets-Symbology)
 * [ProSnippets: Text Symbols](ProSnippets-TextSymbols)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
+* [ProConcepts: Annotation](ProConcepts-Annotation)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
-<!--* [ProConcepts: Annotation](ProConcepts-Annotation) -->
 
 --------------------------
 
@@ -181,7 +182,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
