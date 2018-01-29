@@ -504,9 +504,6 @@ As with standard editing, any edits to annotation features need to wrapped in an
                // change the color
                cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
 
-               // update the symbol
-               textGraphic.Symbol = cimSymbol.MakeSymbolReference();
-
                // update the CIMTextGraphic on the annotation feature
                annoFeature.SetGraphic(textGraphic);
 
@@ -541,9 +538,6 @@ Properties exist on the CIMTextGraphic to allow you to alter the text, symbol co
    // change the horizontal alignment
    var cimTextSymbol = cimSymbol as CIMTextSymbol;
    cimTextSymbol.HorizontalAlignment = HorizontalAlignment.Center;
-
-   // update the symbol
-   textGraphic.Symbol = cimSymbol.MakeSymbolReference();
 ```
 
 See the [ProGuide Annotation Construction Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) and the accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) for examples of building construction and editing tools for annotation features that cover some of the concepts discussed above. 
