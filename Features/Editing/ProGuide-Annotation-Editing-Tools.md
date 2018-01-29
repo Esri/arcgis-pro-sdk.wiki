@@ -399,7 +399,7 @@ We require a non-recycling cursor via the [Table.Search](https://pro.arcgis.com/
           }
 ```
 
-Once the CIMTextGraphic is retrieved, update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  Because the CIMSymbol has been modified, a new CIMSymbolReference is required. Use the [SetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17409.html) method on the annotation feature to set the feature with the modified CIMTextGraphic, [Store](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7606.html) to commit the change and invalidate the context to refresh the display cache.  Because the symbol color has been altered, the symbol is now referred to as 'bloated';  that is the symbol color now needs to be stored because it is different from the color of the symbol referenced in the SymbolID field. 
+Once the CIMTextGraphic is retrieved, update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  Use the [SetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17409.html) method on the annotation feature to set the feature with the modified CIMTextGraphic, [Store](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7606.html) to commit the change and invalidate the context to refresh the display cache.  Because the symbol color has been altered, the symbol is now referred to as 'bloated';  that is the symbol color now needs to be stored because it is different from the color of the symbol referenced in the SymbolID field. 
 
 ```cs
                   if (textGraphic != null)
@@ -414,9 +414,6 @@ Once the CIMTextGraphic is retrieved, update the required attributes. In this sc
 
                     // change the color to red
                     cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-                    // update the symbol
-                    textGraphic.Symbol = cimSymbol.MakeSymbolReference();
 
                     // update the graphic
                     annoFeature.SetGraphic(textGraphic);
@@ -499,9 +496,6 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
                     // change the color to red
                     cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-                    // update the symbol
-                    textGraphic.Symbol = cimSymbol.MakeSymbolReference();
 
                     // update the graphic
                     annoFeature.SetGraphic(textGraphic);
