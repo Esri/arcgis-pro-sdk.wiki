@@ -73,6 +73,8 @@ await QueuedTask.Run(() => {
   Attribute att = insp.FirstOrDefault(a => a.FieldName == "TEXTSTRING");
   if (att != null) {
     insp["TEXTSTRING"] = "Hello World";
+    // an example with special formatting
+    //insp["TEXTSTRING"] = "My <CLR red = \"255\" green = \"0\" blue = \"0\" >Special</CLR> Text";
 
     //create and execute the edit operation
     EditOperation op = new EditOperation();
@@ -181,6 +183,8 @@ await QueuedTask.Run(() => {
           {
             // change the text 
             textGraphic.Text = "hello world";
+            // an example with special formatting
+            //textGraphic.Text = "My <CLR red = \"255\" green = \"0\" blue = \"0\" >Special</CLR> Text
 
             // change the symbol color
             var symbol = textGraphic.Symbol.Symbol;
@@ -189,9 +193,6 @@ await QueuedTask.Run(() => {
             // change the horizontal alignment
             var cimTextSymbol = symbol as CIMTextSymbol;
             cimTextSymbol.HorizontalAlignment = HorizontalAlignment.Center;
-
-            // update the symbol
-            textGraphic.Symbol = symbol.MakeSymbolReference();
 
             // update the graphic
             annoFeature.SetGraphic(textGraphic);
