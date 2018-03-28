@@ -1049,9 +1049,9 @@ The `DiagramManager` class serves as the core class in the network diagrams API.
 
 The diagram manager can be used for the following:
 
-* [Create new network diagrams].(#networkdiagram-class)
-* [Retrieve existing network diagrams].(#networkdiagram-class)
-* Retrieve [diagram templates].(#diagram-templates)
+* [Create new network diagrams](#networkdiagram-class)
+* [Retrieve existing network diagrams](#networkdiagram-class)
+* Retrieve [diagram templates](#diagram-templates)
 * Retrieve the related network using the `GetNetwork<T>()` method.
 
 ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/diagrammanager-class-diagram.png "DiagramManager class diagram")
