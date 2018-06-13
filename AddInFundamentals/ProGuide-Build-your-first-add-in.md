@@ -130,7 +130,7 @@ Click ADD-IN tab and click the Button 1 add-in button.
 
 ![add-in-tab2](http://Esri.github.io/arcgis-pro-sdk/images/Common/add-in-tab2.png "Add-in tab")
 
-**Step 14**
+**Step 13**
 
 Your breakpoint will be hit in Visual Studio. Press F5 or click the Continue button to continue execution. The following message box displays.
 
