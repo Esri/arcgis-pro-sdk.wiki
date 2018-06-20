@@ -210,6 +210,13 @@ private Uri PackUriForResource(string resourceName)
 }
 
 ```
+
+## Get a button's tooltip heading
+```cs
+//Pass in the daml id of your button. Or pass in any Pro button ID.
+IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("button_id_from daml");
+var buttonTooltipHeading = wrapper.TooltipHeading;
+```
   
 ## Subscribe to Active Tool Changed Event
 ```cs
