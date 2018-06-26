@@ -118,7 +118,7 @@ The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of th
 ### Using Conditions
 
 Enabled/Disabled status of a map tool can be controlled by adding a condition attribute on the tool daml element. The condition can be:
-* An existing Pro condition (find a complete list for each extension [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference))
+* An existing Pro condition (find a complete list in the [ArcGIS Pro DAML ID Reference](https://github.com/Esri/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference)&#41;
 * A custom condition (learn about making custom conditions in [ProGuide Code Your Own States and Conditions](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions)&#41;
 * The daml id of a pane. 
 
