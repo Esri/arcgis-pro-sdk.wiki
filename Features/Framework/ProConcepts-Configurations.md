@@ -179,7 +179,7 @@ Sets the add-in security level to 1 (signed add-ins only).
 
 #### AddIns Child Elements
 
-**AdditionalWellKnownFolder**  
+##### AdditionalWellKnownFolder
 Default value: none
 
 Provides the full path to a local folder or network share that will be treated as an admin add-in folder. Zero or more `AdditionalWellKnownFolder` child elements may be specified. `AdditionalWellKnownFolders` are probed for add-ins before any other folders (whether specified in the registry or otherwise).

@@ -15,7 +15,7 @@ Visual Studio: 2015, 2017
 
  * [Raster Datasets](#raster-datasets)
     * [Opening Raster Datasets](#opening-raster-datasets)
- * [Raster](#raster)
+ * [Raster](#myraster)
  * [PixelBlock](#pixelblock)
  * [Raster Cursor](#raster-cursor)
  * [NoData](#nodata)
@@ -76,6 +76,7 @@ RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample"
 
 In addition to being accessed through a workspace, the `RasterDataset` can also be retrieved from a `Raster` using the `GetRasterDataset` method.
 
+<a id="myraster"></a>
 ## Raster
 The `Raster` class, in contrast to the static `RasterDataset` and `RasterBand` classes, is transient in nature and can be modified without affecting the source data. This allows the raster to represent what you want—for example, you can set a transformation on a raster, specify a projection or extent, and set other properties without changing the underlying raster dataset. If you want to persist the change, the modified raster can be saved to another raster dataset using the `SaveAs` method. As such, a `Raster` is most easily understood as a vehicle to provide re sampling, transformation, and data type conversion from one or more raster bands to a desired output coordinate system.
 

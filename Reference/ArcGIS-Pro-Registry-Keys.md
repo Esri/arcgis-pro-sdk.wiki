@@ -92,7 +92,7 @@ In this example, two additional Add-in folders have been added: `C:\Data\AddinFo
 <br/>
 
 Notes:  
-* Within a configuration, in the Config.daml `AdditionalWellKnownFolders` can be specified which will be probed for add-ins before the folders specified in the registry. Consult [ProConcepts Configurations, AdditionalWellKnownFolder](wiki/ProConcepts-Configurations#addIns-child-elements) for details.
+* Within a configuration, in the Config.daml `AdditionalWellKnownFolders` can be specified which will be probed for add-ins before the folders specified in the registry. Consult [ProConcepts Configurations, AdditionalWellKnownFolder](ProConcepts-Configurations#additionalwellknownfolder) for details.
 * When Configuration well-known folders are defined using the [Configuration Folders registry key,](#configuration-folders) these folders are automatically added to the add-in search path as well. So add-ins placed in these Configuration well-known folders will be loaded by Pro when you run the Configuration in that folder.
 
 #### Configuration Folders
