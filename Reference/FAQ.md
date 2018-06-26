@@ -74,7 +74,7 @@ Consult [ArcGIS Pro Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Reg
 
 #### Can Pro load multiple configurations per session?
 
-No. Only one configuration can be loaded per session. Consult [ProConcepts Configurations](ProConcepts-Configurations-Manager) for more information.
+No. Only one configuration can be loaded per session. Consult [ProConcepts Configurations](ProConcepts-Configurations) for more information.
 
 #### Does the ArcGIS Pro .NET SDK support stand-alone applications?
 
