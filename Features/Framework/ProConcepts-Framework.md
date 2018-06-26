@@ -587,7 +587,7 @@ Application level state contains global state relevant to the application as a w
 
 During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state). 
 
-Consult the [ConditionQuery](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Framework/ConditionQuery) community sample to find out more about conditions and states. 
+Consult the [ConditionQuery](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConditionQuery) community sample to find out more about conditions and states. 
 
 ### Component Categories
 

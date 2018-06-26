@@ -131,7 +131,7 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/releases](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases)
 
 #### Why are my Custom Application and Project Settings not saved when I migrate my add-in from Pro 1.x to 2.x?
 
@@ -201,7 +201,7 @@ It is likely that you have installed a previous version of ArcGIS Pro SDK for .N
 
 ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
 
-Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
+Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 

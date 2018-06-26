@@ -8,9 +8,9 @@ ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
-This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
+This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
-The accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) demonstrates how to build tools for modifying annotation features. 
+The accompanying [ProGuide Annotation Editing Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) demonstrates how to build tools for modifying annotation features. 
 
 **Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation. 
 
@@ -18,7 +18,7 @@ The accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/a
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project AnnoTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project AnnoTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
 
 **Step 1**
@@ -411,5 +411,5 @@ Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.ap
 
 Close ArcGIS Pro and return to Visual Studio.
 
-Continue to the [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) for a walkthrough and examples of building editing tools for annotation features. 
+Continue to the [ProGuide Annotation Editing Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) for a walkthrough and examples of building editing tools for annotation features. 
 

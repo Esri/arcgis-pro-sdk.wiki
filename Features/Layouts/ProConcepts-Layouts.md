@@ -120,7 +120,7 @@ QueuedTask.Run(() =>
 });
 ```
 
-There is a large collection of examples that create other layout elements types in the [Layout ProSnippets](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets-Layouts) wiki page.
+There is a large collection of examples that create other layout elements types in the [Layout ProSnippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Layouts) wiki page.
 
 ### Group elements
 As discussed in the [Create a new element](#create-a-new-element) section, elements can be created directly within an existing group element.  You also have the ability to create new group elements, either at the root level of the layout Contents pane or create a group element within another group element.  Again, if you pass in a reference to a [Layout](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11085.html) it gets created at the root level of the Contents pane and if you pass in a reference to a [GroupElement](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11079.html) the new element gets created in the referenced group.

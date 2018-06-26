@@ -582,7 +582,7 @@ QueuedTask.Run(() =>
 
 ## Annotation Feature Editing ##
 
-Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.  See the [Annotation Editing Concepts](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing-Annotation) document for specifics about editing annotation. 
+Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.  See the [Annotation Editing Concepts](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing-Annotation) document for specifics about editing annotation. 
 
 
 ## Snapping ##

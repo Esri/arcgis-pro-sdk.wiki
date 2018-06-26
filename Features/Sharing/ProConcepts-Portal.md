@@ -56,7 +56,7 @@ At any given point in time there is one Active Portal (or none if there are no p
 
 Note: You can be connected to many portals during a session but only one portal can be "the" active portal. The active portal drives the Pro catalog content, base maps, and so forth. The active portal is shown on the SignOnControl pulldown accessible on the top right of the Pro application ribbon bar.
 
-![New Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Portal/active_portal.png "Active Portal")
+![New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Portal/active_portal.png "Active Portal")
 
 To access the Active Portal, invoke the `ArcGISPortalManager.Current.GetActivePortal()` method. This will return an `ArcGISPortal` instance for the active portal which you can then manipulate to sign in, sign out, retrieve content, etc. 
 

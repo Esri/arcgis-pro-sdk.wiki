@@ -163,4 +163,4 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
 
 ### Additional References
 
-The [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) and [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) give examples of building construction and editing tools for annotation. Refer to [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) for additional reference information relevant for annotation editing customizations.
+The [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) and [ProGuide Annotation Editing Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) give examples of building construction and editing tools for annotation. Refer to [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) for additional reference information relevant for annotation editing customizations.

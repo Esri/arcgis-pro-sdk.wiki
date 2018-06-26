@@ -13,13 +13,13 @@ This ProGuide demonstrates how to develop an add-in using the geocoding function
 -	Using the new LocatorControl on a dockpane to emulate the Locate dockpane and its geocoding functionality.
 -	Geocoding using API methods with a custom UI.
 
-The code used to illustrate this add-in can be found at [Geocoding Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
+The code used to illustrate this add-in can be found at [Geocoding Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
 
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project GeocodingTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project GeocodingTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
 
 **Step 1**

@@ -538,7 +538,7 @@ A ListBox control has no default Esri style. You have to use the available List 
 
 The Esri_ListBoxPanelIndicator is a custom horizontal ListBox style for strings that adds a separator between the items and draws custom repeat (scroll) buttons when necessary.  The items in the List box are of type TabControl [topic20573.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20573.html). Override the TabControl's Text property to create strings to add to the list box.  You can also override the TabControl class' ToolTip property to provide tooltip information for the items in the Listbox.
 
-This style is often used in conjunction with the [TabIndicator](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework#tabindicator ) control. 
+This style is often used in conjunction with the [TabIndicator](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#tabindicator ) control. 
 
 <img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/ListBoxPanelIndicator.png" width="40%">
 

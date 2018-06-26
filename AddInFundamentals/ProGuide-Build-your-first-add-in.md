@@ -14,7 +14,7 @@ Visual Studio: 2015, 2017
 
 Open Visual Studio and select New Project.
 
-![New Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/NewProject.png "New Project")
+![New Project](https://esri.github.io/arcgis-pro-sdk/images/Common/NewProject.png "New Project")
 
 **Step 2**
 

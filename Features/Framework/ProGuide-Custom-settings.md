@@ -10,7 +10,7 @@ Visual Studio: 2015, 2017
 
 This guide will discuss defining custom Project and Application level settings using the Pro SDK.  Project and Application settings can be accessed off the Options property page dialog, via Options on the Pro backstage. 
 
-![ProjectSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
+![ProjectSettings](https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
 
 
 **In this Topic**  
@@ -52,7 +52,7 @@ In the first part of this guide, we will add a property page to the Pro Options,
 
 These settings will be saved with each project and restored whenever a project that contains them is opened.  
 
-![ProjectSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
+![ProjectSettings](https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettings-light.png "Project Settings")
 
 #### Step 1: Creating the Module add-in project:
 Create an ArcGIS Pro Add-in module project in Visual Studio. Call it "CustomSettings". If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](../../arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
@@ -183,7 +183,7 @@ Your completed DAML should look like this:
 
 The caption of our page is "Sample Project Settings". This is the caption that will appear in the list of Project property pages.  
 
-![ProjectSettingsDAML](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettingsDaml.png "Project Settings DAML")
+![ProjectSettingsDAML](https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ProjectSettingsDaml.png "Project Settings DAML")
 
 Note: Setting the `group` attribute to “Application” would add our property page to the __Application__ section of the Options dialog. We will see that in the second half of the guide.
 
@@ -362,7 +362,7 @@ ArcGIS Pro Application level custom settings can be added to the existing Pro ap
 
 Note: The steps below assume you have previously added the custom Project settings page to the Project options as described in the first part of this Guide, or have familiarized yourself with those steps.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettings.png" width="400">
+<img src="https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettings.png" width="400">
 
 #### Step 1: Creating the application settings "View" and "ViewModel"  
 
@@ -448,7 +448,7 @@ Set the `group` attribute of the page element to `group="Application"`
 
 ```
 
-![ApplicationSettingsDAML](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettingsDaml.png "Application Settings DAML")
+![ApplicationSettingsDAML](https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettingsDaml.png "Application Settings DAML")
 
 #### Step 4: Add a Settings.settings file to define the user preferences to ArcGIS Pro's user.config file
 
@@ -459,7 +459,7 @@ Any Application settings user.config file stored in the AppData location for Arc
 * Add a new item to the project of type "Settings". 
 * Enter the new custom application settings defined in the ApplicationSettings and ApplicationSettingViewModel into the Settings files as follows:
 
- ![Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
+ ![Settings](https://esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
 
 Visual studio will automatically generate a `Settings` class for you, with those properties, that derives from `System.Configuration.ApplicationSettingsBase`.
 
