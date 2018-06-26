@@ -3,12 +3,12 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
-This ProGuide demonstrates how to develop an add-in using the new geocoding functionality available at ArcGIS Pro 2.1.    There are 3 parts in this guide illustrating different levels of geocoding customization.   
+This ProGuide demonstrates how to develop an add-in using the geocoding functionality. There are 3 parts in this guide illustrating different levels of geocoding customization:  
 -	Simple geocoding using an API method with no custom UI.
 -	Using the new LocatorControl on a dockpane to emulate the Locate dockpane and its geocoding functionality.
 -	Geocoding using API methods with a custom UI.

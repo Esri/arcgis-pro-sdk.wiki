@@ -2,6 +2,75 @@
 
 ### ProSnippets: MapAuthoring
 
+* [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
+* [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
+* [Find a map within a project and open it](ProSnippets-MapAuthoring#find-a-map-within-a-project-and-open-it)<br>
+* [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
+* [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
+* [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
+* [Change the Map name](ProSnippets-MapAuthoring#change-the-map-name)<br>
+* [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
+* [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
+* [Add a WMS service](ProSnippets-MapAuthoring#add-a-wms-service)<br>
+* [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
+* [Create a New Elevation Surface](ProSnippets-MapAuthoring#create-a-new-elevation-surface)<br>
+* [Set a custom elevation surface to a Z-Aware layer](ProSnippets-MapAuthoring#set-a-custom-elevation-surface-to-a-z-aware-layer)<br>
+* [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
+* [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
+* [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
+* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
+* [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
+* [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
+* [Change Geodatabase Version of layers off a specified version in a map using version name](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map-using-version-name)<br>
+* [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
+* [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
+* [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
+* [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
+* [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
+* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
+* [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
+* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
+* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
+* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
+* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
+* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
+* [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
+* [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
+* [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
+* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
+* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
+* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
+* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
+* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
+* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
+* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
+* [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
+* [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
+* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
+* [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
+* [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
+* [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
+* [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
+* [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
+* [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
+* [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
+* [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
+* [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
+* [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
+* [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
+* [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
+* [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
+* [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
 * [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
 * [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
@@ -37,59 +106,4 @@
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
 * [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
 * [Apply a color ramp from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-color-ramp-from-a-style-to-a-feature-layer)<br>
-* [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
-* [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
-* [Find a map within a project and open it](ProSnippets-MapAuthoring#find-a-map-within-a-project-and-open-it)<br>
-* [Open a webmap](ProSnippets-MapAuthoring#open-a-webmap)<br>
-* [Get Map Panes](ProSnippets-MapAuthoring#get-map-panes)<br>
-* [Get The Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
-* [Find a layers using partial name search](ProSnippets-MapAuthoring#find-a-layers-using-partial-name-search)<br>
-* [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
-* [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
-* [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
-* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
-* [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
-* [Change Geodatabase Version of layers off a specified version in a map using version name](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map-using-version-name)<br>
-* [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
-* [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
-* [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
-* [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
-* [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
-* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
-* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
-* [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
-* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
-* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
-* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
-* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
-* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
-* [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
-* [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
-* [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
-* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
-* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
-* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
-* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
-* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
-* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
-* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
-* [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
-* [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
-* [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
-* [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
-* [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
-* [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
-* [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
-* [Find connected attribute field for rotation](ProSnippets-MapAuthoring#find-connected-attribute-field-for-rotation)<br>
-* [Toggle "Scale layer symbols when reference scale is set"](ProSnippets-MapAuthoring#toggle-scale-layer-symbols-when-reference-scale-is-set)<br>
-* [Set the layer cache](ProSnippets-MapAuthoring#set-the-layer-cache)<br>
-* [Change the layer selection color](ProSnippets-MapAuthoring#change-the-layer-selection-color)<br>
 

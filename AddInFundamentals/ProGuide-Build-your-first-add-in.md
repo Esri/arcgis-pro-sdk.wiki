@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -126,7 +126,7 @@ ArcGIS Pro starts. Allow ArcGIS Pro to complete its initialization. Create a new
 
 **Step 12**
 
-Click ADD-IN tab and click the Button 1 add-in button.
+Click Add-In tab and click the Button 1 add-in button.
 
 ![add-in-tab2](http://Esri.github.io/arcgis-pro-sdk/images/Common/add-in-tab2.png "Add-in tab")
 

@@ -1,12 +1,12 @@
 This guide demonstrates how 3rd parties can integrate their licensing schemes into an ArcGIS Pro add-in. The code used to illustrate this add-in can be found in the [Licensing Sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing).
 
 ```
-Language:      C# 5.0
+Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -76,7 +76,7 @@ Next, you'll create a corresponding condition in your module whose enabled/disab
 
 ```
 
-Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions is available [here](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/Condition%20DAML%20ID%20Reference).
+Note that the COTS `esri_mapping_mapViewingMode2DState` state is also added as part of an "and" clause. This ensures that your custom condition is only enabled if the add-in is enabled (via "acme_module_licensed" state activation) _and_ when a 2D map is active. A complete list of the Pro states and conditions for every public extension is available [here](ArcGIS-Pro-DAML-ID-Reference).
 
 **Step 3**
 

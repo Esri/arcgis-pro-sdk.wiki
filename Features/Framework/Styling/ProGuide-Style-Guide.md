@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -205,13 +205,34 @@ Do not specify button attributes such as Foreground, Background, unless you want
 ### Check Boxes
 
 Default Style: Yes
+Available Styles:
+
+<table class="tg table table-bordered table-striped">
+<tr><th>2.x Style name</th><th>1.4 Style Name</th><th>Checkbox</th></tr>
+<tr>
+<td><i>Default</i></td><td><i>Default</i></td><td>Simple check box.</td>
+</tr>
+<tr>
+<td><i>Esri_CheckboxToggleSwitch</i></td><td><i>Not available</i></td><td>Toggle switch check box</td> 
+</tr>
+</table>
 
 If needed, style the individual properties such as Background/Foreground by using [Esri brushes](#brushes).
+
+![Dockpane](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckandToggles_SDK.png "checkboxes")
+
+#### Default checkbox
 
 ```xml
 <CheckBox Content="CheckBox" Background="{DynamicResource Esri_BackgroundHoverSelectedBrush}" 
         Foreground="{DynamicResource Esri_TextMenuBrush}" 
         BorderBrush="{DynamicResource Esri_BorderHoverBrush}"></CheckBox>
+```
+
+#### Toggle switch checkbox
+
+```xml
+<CheckBox Style="{DynamicResource Esri_CheckboxToggleSwitch}"  Content="Toggle Switch"></CheckBox>
 ```
 
 ### Colors
@@ -457,17 +478,21 @@ If needed, style the individual properties such as Background/Foreground by usin
 ### List Box
 
 Default style: No  
-Style name: _Esri_ListBoxItemHighlightBrush_
+Available Styles:
 
 <table class="tg table table-bordered table-striped">
 <tr><th>2.x Style name</th><th>1.4 Style Name</th><th>List Box</th></tr>
 <tr>
-<tr>
 <td><i>Esri_ListBoxItemHighlightBrush</i></td><td><i>Esri_HighlightListBoxItem</i></td><td>List box item</td> 
+</tr>
+<tr>
+<td><i>Esri_ListBoxPanelIndicator</i></td><td><i>Not available</i></td><td>Horizontal ListBox style for strings with a separator between items</td> 
 </tr>
 </table>
 
-A ListBox control has no default Esri style. You have to use the _Esri_ListBoxItemHighlightBrush_ Esri style to style a ListBox control. Pro will provide default styling for the list box items if the content is text.  This includes mouse over behavior and selection highlight. If the list box items need to be styled, [Esri brushes](#brushes) and [colors](#colors) should be used.
+A ListBox control has no default Esri style. You have to use the available List box styles to style a ListBox control. Pro will provide default styling for the list box items if the content is text.  This includes mouse over behavior and selection highlight. If the list box items need to be styled, [Esri brushes](#brushes) and [colors](#colors) should be used.
+
+
 
 ##### List Box with Text items
 
@@ -505,6 +530,41 @@ A ListBox control has no default Esri style. You have to use the _Esri_ListBoxIt
           </StackPanel>
         </StackPanel>
       </DataTemplate>
+```
+
+#### List box panel indicator with separators. 
+
+![TextOnlyListBox](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/Listbox_PaneHeader.png "ListBox panel headers")
+
+The Esri_ListBoxPanelIndicator is a custom horizontal ListBox style for strings that adds a separator between the items and draws custom repeat (scroll) buttons when necessary.  The items in the List box are of type TabControl [topic20573.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20573.html). Override the TabControl's Text property to create strings to add to the list box.  You can also override the TabControl class' ToolTip property to provide tooltip information for the items in the Listbox.
+
+This style is often used in conjunction with the [TabIndicator](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework#tabindicator ) control. 
+
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/ListBoxPanelIndicator.png" width="40%">
+
+XAML definition of the Listbox:  
+
+```xml 
+<ListBox x:Name="primaryNavigator" DockPanel.Dock="Left" 
+               Style="{DynamicResource Esri_ListBoxPanelIndicator}"
+               ItemsSource="{Binding PrimaryMenuList}" 
+               SelectedIndex="{Binding SelectedPanelHeaderIndex, Mode=TwoWay}"
+               IsSynchronizedWithCurrentItem="True"/>
+```
+
+Initialize the TabControl collection in code:  
+
+```cs
+protected Dockpane1ViewModel() //view model constructor
+        {
+            PrimaryMenuList.Add(new TabControl() { Text = "PaneHeader1", Tooltip = "PaneHeader1 Tooltip" });
+            PrimaryMenuList.Add(new TabControl() { Text = "PaneHeader2", Tooltip = "PaneHeader2 Tooltip" });
+            //initialize view model to show content when headers are clicked
+            _paneH1VM = new PaneHeader1ViewModel();
+            _paneH2VM = new PaneHeader2ViewModel();
+            _selectedPanelHeaderIndex = 0;
+            CurrentPage = _paneH1VM;
+        }
 ```
 
 ### Message Boxes

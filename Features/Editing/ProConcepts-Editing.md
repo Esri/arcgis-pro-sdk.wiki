@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -18,113 +18,158 @@ Visual Studio: 2015, 2017
  * [Editing controls](#editing-controls)
    * [Commands](#commands)
    * [Tools](#tools)
+     * [Sketch Tools](#sketch-tools)
+     * [Construction Tools](#construction-tools)
    * [Modules](#modules)
- * [Performing Edits with EditOperation](#performing-edits-with-editoperation)
+   * [Enable and Disable Editing UI](#enable-and-disable-editing-ui)
+ * [Performing Edits in Pro](#performing-edits-in-pro)
+   * [Edit Operations](#edit-operations)
+   * [Chaining Edit Operations](#chaining-edit-operations)
+   * [Edit Operations and Utility Network Associations](#edit-operations-and-utility-network-associations)
+   * [Edit Operation Callback](#edit-operation-callback)
+     * [Edit Operation Callback Abort](#edit-operation-callback-abort)
    * [Layer Editability](#layer-editability)
-   * [Save and Discard Edits](#save-and-discard-edits)
-   * [Versioned and Non-Versioned Edits](#versioned-and-non-versioned-edits)
-     * [Versioned and File Geodatabase Edits](#versioned-and-file-geodatabase-edits)
-     * [Non-Versioned Edits](#non-versioned-edits)
-   * [Feature Inspector and Working with Attributes](#feature-inspector-and-working-with-attributes)
-     * [Editing Subtypes](#editing-subtypes) 
-   * [Annotation Features](#annotation-features)
-   * [Chaining EditOperations](#chaining-editoperations)
- * [Snapping](#snapping)
- * [Edit Completed Event](#edit-completed-event)
+ * [Feature Inspector and Working with Attributes](#feature-inspector-and-working-with-attributes)
+     * [Editing Subtypes](#editing-subtypes)
  * [Feature Templates](#feature-templates)
    * [Accessing Feature Templates](#accessing-feature-templates)
    * [Creating and Modifying Feature Templates](#creating-and-modifying-feature-templates)
    * [Removing Feature Templates](#removing-feature-templates)
- * [Advanced Editing](#advanced-editing)
-   * [EditOperation Callback](#editoperation-callback)
-     * [Types of EditOperations](#types-of-editoperations)
-     * [Error Scenarios](#error-scenarios)
-     * [Aborting EditOperation Callbacks](#aborting-editoperation-callbacks)
-     * [Refreshing the Map](#refreshing-the-map)
+ * [Annotation Feature Editing](#annotation-feature-editing)
+ * [Snapping](#snapping)
+ * [Edit Operations and Long and Short Transactions](#edit-operations-and-long-and-short-transactions)
+   * [EditOperationType](#editoperationtype)
+   * [Edit Sessions](#edit-sessions)
+     * [Save and Discard Edits](#save-and-discard-edits)
      * [Checking for Unsaved Edits](#checking-for-unsaved-edits)
-     * [Exceptions](#exceptions)
-   * [Edit Session](#edit-session)
-   * [Edit Events](#edit-events)
-     * [Row events](#row-events)
+ * [Edit Events](#edit-events)
+   * [EditCompletedEvent](#editcompletedevent)
+   * [Row Events](#row-events)
  
   
 ## Editing in ArcGIS Pro ##
 
 The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
+
 ## Editing Controls
 
-Deciding how your customization is exposed to the end user is usually the first decision you need to make. The application framework can be customized to add your own commands, tools, and modules. The type of customization to use is largely based on how the user will interact with it. The following sections provide an overview of the types of customizations.
+The application framework can be customized to add your own commands, tools and modules. The type of customization to use is largely based on how the user will interact with it. The following sections provide an overview of the types of customizations available.
 
 ### Commands ###
+
 Commands are usually buttons or menu items on the UI. Their functions typically work with a selected set, a whole layer, or by manipulating the editing environment in some way. Commands do not interact with the display, so if you need to draw a sketch, select features, or define an area, you need to write a tool instead. The Save, Discard, and Delete controls on the Edit tab are examples of edit commands.
 
 You can use the ArcGIS Pro Button template in Visual Studio to create an edit command.
 
 ### Tools ###
-Tools allow you to interact with the display in some manner. Custom tools can be used to define areas, create a sketch, or select features for an edit operation.
+
+Tools allow you to interact with the display in some manner. They can be used to define areas, create a sketch, or select features for an edit operation. 
 
 #### Sketch Tools ####
-Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as creating new or editing existing features.
 
-You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool (A MapTool can sketch a feedback on the UI when its `this.IsSketchTool` property is set to true. For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing community samples contain many examples of sketch tools.
+Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as editing existing features.
+
+You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool (A MapTool can sketch a feedback on the UI when its `this.IsSketchTool` property is set to true. For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
 
 #### Construction Tools ####
-Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features in the template environment. Construction tools are sketch tools that also define the type of edit template geometry they are associated with.
+
+Construction tools—such as the Point, Line, Polygon, and Circle tools—are used to create features within the template environment. Construction tools are sketch tools that define the type of edit template geometry they are associated with.
 
 You can use the ArcGIS Pro Construction Tool template in Visual Studio to create a construction tool. Configure the categoryRefID tag in the config.daml file for your tool to set the type of geometry the tool will be associated with.
 
 ### Modules ###
+
 Every add-in creates a module that you can add custom code to. In an editing context, this can be used to set up event listeners for editing or application events when the module loads, assuming AutoLoad is true in the module configuration. See the Events section in this topic for more information on working with events.
 
-## Performing Edits with EditOperation ##
+### Enable and Disable Editing UI ###
 
-All edits within Pro should be performed through the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) class and its members. 
+Editing controls key off the `esri_editing_EditingPossibleCondition` DAML condition to determine their enabled/disabled status. Editing is typically disabled on the UI if the active map or scene does not contain any editable data. If you have custom editing tools that you likewise want to be enabled and disabled in concert with the Pro editing tools then add the `esri_editing_EditingPossibleCondition` condition to their DAML declaration in the Add-in Config.daml.
+
+```xml
+<button id="Module1_CustomEditingButton" caption="Show Editing Status" ...
+                condition="esri_editing_EditingPossibleCondition">
+```
+
+3rd party add-ins can activate the underlying `esri_editing_editorDisabled` DAML state id if they also need to set the `esri_editing_EditingPossibleCondition` condition **false** (for example, an add-in needs to enforce some custom workflow requirements or user editing permissions that require editing be disabled on the UI). To re-enable editing status on the UI that they have previously disabled, add-ins deactivate `esri_editing_editorDisabled`.
+
+```c#
+  //Toggle Pro editing enabled/disabled state on the UI via esri_editing_editorDisabled
+  if (!FrameworkApplication.State.Contains("esri_editing_editorDisabled")) {
+     FrameworkApplication.State.Activate("esri_editing_editorDisabled");//Disable
+  }
+  else {
+    FrameworkApplication.State.Deactivate("esri_editing_editorDisabled");//re-enable
+  }
+```
+
+Note: `esri_editing_editorDisabled` is not an override for the editor state set by the Pro Application. For example, if the Pro application had disabled editing because there was no editable data present, deactivating `esri_editing_editorDisabled` will not make a difference. It is for use in custom editing workflow scenarios only.
+
+## Performing Edits in Pro ##
+
+The two preferred mechanisms are the [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) and [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) classes. EditOperations provide a coarse-grained API for creating and manipulating shapes and attributes whereas Inspector is a utility class more geared toward editing attributes of selected features.
+
+### Edit Operations ###
 
 Edit operations perform 3 key functions:
 
-1. Execute the operations against underlying datastores
-2. Add an operation to the ArcGIS Pro OperationManager Undo/Redo stack
+1. Execute the operations against underlying datastores (edit operations can span multiple datastores)
+2. Consolidate multiple edits into a single operation
 3. Invalidate any layer caches associated with the layers edited by the Edit Operation.
 
-Edit operations can span multiple datastores.
+All edits specified for a given edit operation instance are combined into a single "execute" (e.g. creation, modifying geometry and attributes, deleting features, etc.). Combining individual edits into a single execute improves performance over executing each edit individually. Edit operations can combine edits across different datasets in the same datastore or different datastores. Pro establishes and manages the edit sessions on all underlying datastores &#40;assuming long transaction semantics, more on this [here](#edit-operations-and-long-and-short-transactions)&#41;. All edits within all active edit sessions are saved or discarded together (when a user "saves" or "discards" edits on the Pro UI or via the API). At the conclusion of a save or discard, all existing edit sessions are closed and the undo/redo operation stack is cleared.
 
-The basic pattern to perform an edit is to instantiate the `EditOperation` class, set its name, call one or more members of the operation with the required parameters (e.g. Create, Clip, Cut, Modify,etc.), and execute the operation. On success, an  undo-able operation, using the name of the operation as its label, is placed on the Pro undo stack. If any aspect of the edit operation fails then the entire operation (if it contained multiple operations) is failed. The [ExecuteAsync and Execute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9569.html) property is populated with an error description if known.
+Each edit specified on an edit operation instance must be independent of the other edits also specified. For example, a modify cannot depend on the completion of a create or a clip specified on the same edit operation nor on the completion of a move or rotate, and so on. If edits _are_ dependent on each other, the canonical example being the creation of a feature combined with the creation of an attachment, then those operations must be _chained_ &#40;see [chaining edit operations](#chaining-edit-operations)&#41;. The ordering of the EditOperation methods in your add-in code has no bearing on the order in which the edits are executed. Creates are always executed first, with updates second, deletes third, then the various topological and transformation operators like clip, reshape, scale, move, rotate, etc. last. 
 
-Another aspect of editing in Pro that may be new to you if you are coming from ArcObjects is that editing in Pro is predominantly layer based and not feature class based. When using edit operations, most of the time you will be using a layer or standalonetable - a "MapMember" - as the input to edit operations and not feature classes or GDB table objects. Pro has a sophisticated caching mechanism and using the MapMembers with edit operations ensures that the underlying layer and table caches are invalidated after any edit. You can check if a feature layer is editable, using [BasicFeatureLayer.CanEditData](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11385.html). This property is a combination of the editability of the data source (read/write) and the `IsEditable` property of those classes, which represents the check box state on the "List by Editing" view of the table of contents.
- 
-EditOperations are commonly used in conjunction with MapTools that sketch or are "Construction Tools" being used to create new features. The Create method on the EditOperation has overloads to work with both layers and tables (i.e. MapMembers) or the current EditingTemplate. Create also has overloads to apply a predefined set of attributes to a new feature or row.
+If the underlying datastores on which the edits are being performed support undo/redo then the EditOperation adds an entry to Pro's Undo operation stack. If a single edit specified within the execute fails then _all_ edits in the edit operation will be failed. The value in the "ErrorMessage" property will be applicable to the first operation that failed. The [ExecuteAsync and Execute](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9569.html) property is populated with an error description, if known. At the conclusion of the execute, the edit operation also ensures that any underlying layer and table caches are invalidated.
 
-This example illustrates a create edit operation being executed inside the OnSketchCompleteAsync method of a Construction tool.
+Here are 3 examples of editing using edit operations:
+
+The first example shows 3 separate creates along with two feature updates (all independent) combined into a single edit operation:
 
 ```c#
-  protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
-    if (CurrentTemplate == null || geometry == null)
-      return Task.FromResult(false);
+  var editOp = new EditOperation();
+  editOp.Name = "Simple edit operation";
+  //Add three points - 1 point to each layer
+  editOp.Create(pointsLayer1, start_pt);
+  editOp.Create(pointsLayer2, GeometryEngine.Instance.Move(start_pt, distance, 0.0));
+  editOp.Create(pointsLayer3, GeometryEngine.Instance.Move(start_pt, distance * 2, 0.0));
 
-    // Create an edit operation
-    var createOperation = new EditOperation();
-    createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
-    createOperation.SelectNewFeatures = true;
+  //Modify two polygons - 1 polygon in two layers
+  editOp.Modify(polyLayer2, 1, GeometryEngine.Instance.Buffer(boundary, distance));
+  editOp.Modify(polyLayer3, 1, GeometryEngine.Instance.Buffer(boundary, distance * 2));
 
-    // Queue feature creation
-    createOperation.Create(CurrentTemplate, geometry);
-
-    // Execute the operation
-    return createOperation.ExecuteAsync();
-  }
-
+  //Execute the operations
+  editOp.ExecuteAsync();
 ```
 
-Note: this is the default code generated "out of the box" by the Construction tool template that comes with the Pro SDK. `CurrentTemplate` is a property of MapTool which is automatically set to the current Editing Template (based on the template selected on the Create Features dockpane).
+The second example shows Clip, Cut, and Planarize edits on a single feature also combined into a single edit operation:
 
-In the following example, a new feature is being created using a feature layer selected from the current map. A dictionary is being used because we want to set default values for two of the attributes as well as the feature geometry:
+```c#
+   //Multiple operations can be performed by a single
+   //edit operation.
+   var op = new EditOperation();
+   op.Name = "Clip, Cut, and Planarize Features";
 
+   //Combine three operations, one after the other...
+   op.Clip(featureLayer, oid, clipPoly);
+   op.Cut(featureLayer, oid, cutLine);
+   op.Planarize(featureLayer, new List<long>() { oid});
+
+   //Execute them all together
+   await op.ExecuteAsync();
+
+   if (!op.IsSucceeded) {
+     //TODO: get the op.ErrorMessage, inform the user
+   }
+```
+
+In the third example, a dictionary is being used to set preliminary values for a new feature to include two of its attributes and geometry:
 
 ```c#
 
    var polyLayer = MapView.Active.Map.GetLayersAsFlattenedList().First((l) => l.Name == "Polygons") as FeatureLayer;
-   var polygon = .... ;//New polygon to use
+   var polygon = .... ;  //New polygon to use
 
    //Define some default attribute values
    Dictionary<string,object> attributes = new Dictionary<string, object>();
@@ -143,158 +188,171 @@ In the following example, a new feature is being created using a feature layer s
    if (!op.IsSucceeded) {
      //TODO: get the op.ErrorMessage, inform the user
    }
-
 ```
-
-Edit operations can contain many edits all combined into a single "execute" or transaction (e.g. creation, modifying geometry and attributes, deleting features, etc.). The relevant edit operation methods are invoked, in code, in the order in which they are to be executed (by the "Execute" or "ExecuteAsync" method call). If a single operation specified within the execute fails then _all_ operations in the edit operation will be failed. On successful completion, a single operation is added to the Pro undo stack which will undo the entire set of underlying operations (caveat: [read about non versioned edits](#non-versioned-edits)&#41; in Pro. 
-
-
-The following example shows a Clip, Cut, and Planarize operation on a single feature combined into a single edit operation:
-
-```c#
-   //Multiple operations can be performed by a single
-   //edit operation.
-   var op = new EditOperation();
-   op.Name = "Clip, Cut, and Planarize Features";
-
-   //Combine three operations, one after the other...
-   op.Clip(featureLayer, oid, clipPoly);
-   op.Cut(featureLayer, oid, cutLine);
-   op.Planarize(featureLayer, new List<long>() { oid});
-
-   //Execute them all together (in the order they were declared)
-   await op.ExecuteAsync();
-
-   if (!op.IsSucceeded) {
-     //TODO: get the op.ErrorMessage, inform the user
-   }
-```
-
-If one of the underlying operations fails then an error message is returned for the first operation that failed only. Combining individual operations in a single execute improves performance as all operations are combined into a single undo-able operation.
-
-Edit operations can also combine operations across different datasets (i.e. layers and/or tables) whether sourced on data in the same datastore or different datastores. Under the covers, Pro establishes an edit session that spans all the datastores and all edits will be saved or discarded together at the conclusion of the edit session (the edit session ends when the user chooses to save or discard the edits or the Project is closed and the user is forced to save or discard the edits).
-
-In this example, an edit operation is defined that edits two different feature layers. Which datastore their underlying datasets reference is irrelevant to the operation.
-
-```c#
-
-  var centerline = MapView.Active.Map.GetLayersAsFlattenedList().First((l) => l.Name == "streets") as FeatureLayer;
-  var zip = MapView.Active.Map.GetLayersAsFlattenedList().First((l) => l.Name == "zipcodes") as FeatureLayer;
-
-  //Get object id of centerline and zipcode to be updated (eg from selection,...)
-  var oid_c = ...
-  var oid_z = ...
-
-  //Geometry for reshape of zip code poly
-  var poly = ...
-
-  Dictionary<string,object> attributes = new Dictionary<string, object>();
-  attributes["NAME"] = "Main St.";
-  attributes["COMMENT"] = "Updated road name";
-
-   var op = new EditOperation();
-   op.Name = "Update Streets and Zipcode";
-   op.Modify(centerline, oid_c, attributes);
-   op.Reshape(zip, oid_z, poly);
-
-   await op.ExecuteAsync();
-
-   if (!op.IsSucceeded) {
-     //TODO: get the op.ErrorMessage, inform the user
-   }
-
-```
-
-If either the modify or the reshape fails the entire operation is failed. On success, an undo-able operation "Update Streets and Zipcode" is placed on the undo/redo stack.
 
 Refer to the [ProSnippets Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
+### Chaining Edit Operations ###
+
+In certain situations a given edit may be dependent on the results of a previous edit being committed yet you still want all the edits to be grouped as one undo-able entry on the undo/redo stack. For example you may wish to create a feature and add an attachment to that feature. You cannot queue the Create and AddAttachment methods in the same EditOperation because the AddAttachment method signature requires the Object ID of its related feature (meaning it must already have been created). Thus you are restricted to calling these methods in two separate EditOperations. Calling two separate edit operations will add two separate "undo" items to the undo/redo stack (requiring two undo's to undo the feature create and/or two redo's to redo it). This is not your desired solution. Instead, by _chaining_ the second "AddAttachment" edit operation to the first, even though the two operations execute independently, only one undo operation is added to the undo/redo stack. Undo-ing or redo-ing the create feature and its attachment is accomplished with a single operation.   
+
+Therefore, a chained operation is simply an EditOperation that is linked to a previous EditOperation allowing all edits from both operations to be part of the same undo/redo item. You use a chained operation when the edit you require is dependent on the results of previous edits being committed and you want the combined group of edits to be linked together and treated as one item on the undo/redo stack. Any number of edit operations can be chained.
+
+To chain an edit operation, create it using the `EditOperation.CreateChainedOperation()` method **on the edit operation instance you want to be chained _to_** (and not via "new"). Call [CreateChainedOperation](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9507.html) once the preceding edit operation is known to have executed successfully. Configure the chained operation as needed and then call its execute method (so both edit operations are explicitly executed). When the chained operation is executed, its undo/redo is linked with, or _chained_ to, the Undo operation already added by the preceding edit operation.
+
+The code snippet below illustrates this example of a chained edit linking the Create and AddAttachment methods. The first edit operation creates the feature and obtains the Object ID when the operation is executed. The second operation, AddAttachment, is chained to the first operation via `var op2 = op1.CreateChainedOperation();` (instead of creating the second edit operation with `var op2 = new EditOperation()`).  It adds the attachment using the Object ID of the newly created feature from the previous operation. Because these operations are chained, they are treated as a single operation on the undo stack (which will either apply or undo the creation and add attachment _together_).
+
+```c#
+      //create a feature and add an attachment as one operation.
+      return QueuedTask.Run(() =>
+      {
+        //create an edit operation and name.
+        var op1 = new EditOperation();
+        op1.Name = string.Format("Create point in '{0}'", CurrentTemplate.Layer.Name);
+
+        //create a new feature and return the oid.
+        long newFeatureID = -1;
+        op1.Create(CurrentTemplate, geometry, oid => newFeatureID = oid);
+        // newFeatureID is populated when the operation executes
+        bool result = op1.Execute();
+
+        if (result)
+        {
+          //create a chained operation from the first
+          var op2 = op1.CreateChainedOperation();//we do NOT use "new"!
+
+          // add the attachment
+          op2.AddAttachment(CurrentTemplate.Layer, newFeatureID, @"C:\Hydrant.jpg");
+          op2.Execute();//The chained edit operation is executed
+          return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
+        }
+
+        return new Tuple<bool, string>(op1.IsSucceeded, op1.ErrorMessage);
+      });
+```
+
+### Edit Operations and Utility Network Associations ###
+
+In Utility Network Topology, features are related to each other through geometric coincidence (features co-located at the same physical x, y) or via association mechanisms (of which Pro supports three associations). An association is used when features to be "associated" are not necessarily geometrically coincident. One feature can have many associations (eg a utility pole and a transformer, a vault and a switch or fuse, and so on). When creating features and associations, it may be desirable to create the features and their associations in a single transaction. Similar to the "create feature and attachment" scenario, the challenge is the features must be created _before_ they can be associated.
+
+Therefore, to allow feature and association creation to be combined, associations between features can be defined using a placeholder for the Global IDs of the features "to be" created that will end up being associated. The special placeholder is an `ArcGIS.Desktop.Editing.RowHandle`, [topic 19603](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19603.html). The RowHandle can either be a real row (in the case of an association made on existing features) or can represent a row that will be made in the _future_ (i.e. at some point within the scope of the edit operation execute). To create a RowHandle for features to be created (and associated), use a `ArcGIS.Desktop.Editing.RowToken`, [topic 19317](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19317.html), when constructing the association RowHandles.
+
+Edit Operation provides a series of [CreateEx](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19288.html) overloads that return a RowToken immediately they are called (before `EditOperation.Execute`). The RowToken can be passed into the constructor of the RowHandle when creating the appropriate association. When the edit operation is executed, the RowTokens are replaced with the real rows and the association is created in-conjunction with the feature creates. The creation of the features and association(s) are treated as a single undo-able operation on the Undo/Redo stack (same as chaining edit operations).
+
+In this example, a utility pole and a transformer are created and associated within a single edit operation:
+
+```c#
+
+   var editOp = new EditOperation();
+   editOp.Name = “Create pole + transformer bank. Attach bank to pole";
+
+   //Create the transformer and pole
+   RowToken transToken = editOp.CreateEx(transformerLayer, transAttrib);
+   RowToken poleToken = editOp.CreateEx(poleLayer, poleAttrib);
+   
+   //Create association using the row tokens not features
+   var poleAttachment = new StructuralAttachmentAssociationDescription(
+        new RowHandle(poleToken), new RowHandle(transToken));
+
+   editOp.Create(poleAttachment);
+
+   //Execute the EditOperation
+   editOp.ExecuteAsync();
+```
+Refer to [Utility Network Associations](ProConcepts-Utility-Network#associations) for more detail.
+
+### Edit Operation Callback ###
+
+There are certain instances where you need to perform edits that span both GIS and non-GIS data and the edits (GIS and non-GIS) must be applied (or undone) <u>within a single edit operation</u>. For example, you create a new parcel feature in the Geodatabase and need to insert a row into one or more assessor tables, or you modify an asset in the GIS (facility, customer, utility related) and need to propagate the change to related business tables (non-GIS). There may also be cases where you need to edit datasets that have not been added to the current project (e.g. updating a proprietary log or audit table). In these scenarios, you will need to perform your edits within an `EditOperation.Callback()` method, [topic 9494](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9494.html). Note: At Pro version 2.1, there is an additional scenario for EditOperation.Callback; namely editing of annotation text and text properties.
+
+When working directly with feature classes or tables in a "callback", you are responsible for providing your own editing logic &#40;e.g. using GeometryEngine to edit or create geometry and Rows and [RowCursors](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7621.html) for row or feature attribute updates&#41;. You cannot use edit operation methods within the context of your call back routine or lambda. The edit operation is not executed when the call back is declared. When `EditOperation.ExecuteAsync` (or `EditOperation.Execute`) is called, the edit operation will perform the edits specified in the call back Action delegate within its ("edit operation") transactional scope.
+
+The following restrictions apply when implementing editing logic within EditOperation Callbacks:
+ * All edits must be done "by hand". No mixing in of other edit operation method calls.
+ * Use non-recycling row cursors to update rows
+ * You must call Store, CreateRow, etc. as needed to commit changes, create new rows, etc.
+ * You are responsible for feature and feature dataset invalidation. Layer and table caches are not updated automatically when using an edit operation callback.
+
+The following example illustrates the general implementation pattern of EditOperation call back:
+
+```C#
+   var editOp = new EditOperation();
+   editOp.Name = “Do callback";
+   var featLayer1 = ...
+   
+   editOp.Callback((context) => {
+     //Do all your edits here – use non-recycling cursors
+     var qf = ...;
+     using (var rc = featLayer1.GetTable().Search(qf, false)) {
+       while (rc.MoveNext()) {
+           context.Invalidate(rc.Current);//Invalidate the row before
+           //Do edits...
+           rc.Current.Store(); //call store
+           context.Invalidate(rc.Current);//Invalidate the row after
+       }
+     }
+     //Edit the non_versioned_table here, etc.
+
+     //Note: can also invalidate any datasets (instead of rows)
+     //context.Invalidate(featLayer1.GetTable()); - simpler but less efficient
+   }, featLayer1.GetTable(), non_versioned_table,...); //Pass as parameters the datasets 
+                                              //and tables you will be editing
+   editOp.Execute();
+```
+
+When deleting features within a callback, call invalidate _before_ the feature delete.
+
+```c#
+
+  while (rc.MoveNext()) {
+    context.Invalidate(rc.Current);//Invalidate the row ~before~ delete only
+    rc.Current.Delete(); //delete the row
+  }
+
+```
+
+#### Edit Operation Callback Abort ####
+
+The `EditOperation.IEditContext` provides an [Abort](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9471.html)
+method that can be called within the edit operation callback to cancel the on-going transaction. After calling `EditOperation.IEditContext.Abort` your callback should exit.
+
+Any undo-able edits will be rolled back, and the edit operation result from Execute will be false. The edit operation error message will have the value specified when the abort was made.
+
+```c#
+
+  var editOp = new EditOperation();
+  editOp.Callback(Edits, dataset1, dataset2); //Nothing happens at the transaction level when this executes
+  await editOperation.ExecuteAsync();   //will return false if the callback is aborted
+
+  //The callback 'Edits'
+  private void Edits(EditOperation.IEditContext context) {
+     bool somethingBadHappened = false;
+
+     ... Editing logic here ---
+     
+     if (somethingBadHappened)
+        context.Abort("This is the ErrorMessage");
+        //TODO, any clean up
+        return;//exit
+     }
+  }
+```
+
 ### Layer Editability ###
-Edits can be attempted on all editable layers and standalone tables, determined by the [CanEditData](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11385.html) property on [BasicFeatureLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11380.html), [StandAloneTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12247.html) and [IDisplayTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11268.html). This property is a combination of the editability of the data source (read/write), and the [IsEditable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7077.html) property of those classes which represents the check box state on the List by Editing view of the table of contents.
 
-### Save and Discard Edits ###
-
-Edits can be saved or discarded using asynchronous methods available on the Project instance object. These methods are awaitable and do not block the UI:
-
-* Save edits: `await Project.Current.SaveEditsAsync();` [SaveEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9204.html)
-* Discard Edits: `await Project.Current.DiscardEditsAsync();` [DiscardEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9197.html)
-* Has Edits: `Project.Current.HasEdits` [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html)
-
-Edits can be undone or redone via the `OperationManager` class. To access the operation manager containing your edits, use the `Map.OperationManager` property on the map (or scene) that contains the data you are editing. For example:
-
-```c#
-   //Undo all edits on the current map
-   var operationMgr = MapView.Active.Map.OperationManager;
-   while (operationMgr.CanUndo)
-      await operationMgr.UndoAsync();
+Edits can be attempted on all editable layers and standalone tables, i.e. _MapMembers_, determined by the [CanEditData](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11385.html) property on [BasicFeatureLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11380.html), [StandAloneTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12247.html) and [IDisplayTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11268.html). This property is a combination of the editability of the data source (read/write), and the [IsEditable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7077.html) property of those classes which represents the check box state on the List by Editing view of the table of contents.
 
 
-   //Redo the last edit 
-   if (operationMgr.CanRedo)
-      await operationMgr.RedoAsync(); 
+## Feature Inspector and Working with Attributes ##
 
-```
-
-MapViews with the same underlying map or scene always share the operation manager. Access `MapView.Active.Map.OperationManager` to get the operation manager instance associated with the currently active view. This is important if your edit code is executing as part of a MapTool or other component that always works on data in whichever map or scene is active.
-
-### Versioned and Non-Versioned Edits ###
-
-#### Versioned and File Geodatabase Edits ####
-
-When editing a feature layer using versioned data or data from a file geodatabase then those edits (i.e. "operations") are undo-able and an entry will be placed on Pro's Undo/Redo stack for each edit. The first edit executed against a versioned or file geodatabase dataset (via code or the UI) creates an edit session within Pro. The edit session can contain edits across different datasets <u>and different datastores</u>. All of the edits within the edit session are either applied or discarded depending on whether you choose to save or discard the edit session. However versioned and non-versioned edits cannot be mixed in the same session. All pending versioned and file geodatabase edits must be saved or discarded before executing any operations against non-versioned data. Attempting to execute edit operations against non-versioned data when there are pending edits for versioned or file geodatabase data will throw an exception "Edit operation failed. This data is currently locked by another use and cannot be saved".
-
-&nbsp;&nbsp;![EditingException.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/EditingException.png "Edit operation failed")
-
-#### Non-Versioned Edits ####
-
-Within enterprise geodatabases it is possible to maintain non-versioned datasets. When editing MapMembers using non-versioned data any edits are applied immediately to the non-versioned data. They cannot be undone. An edit session is not started and individual edits are automatically saved (or failed) when they are executed (in reality, an edit session _is_ started for the non-versioned edit but it is completed with an automatic save or rollback on failure of each individual non-versioned edit). Attempting to execute a non-versioned edit when there are pending versioned or file geodatabase edits will throw an exception (see above).
-
-Non-versioned edits should not be mixed in the same edit operation as versioned and file geodatabase edits. However it is, technically, possible if the non-versioned edits are executed _first_ before there are any pending edits for versioned and file geodatabase data.
-
-In general, the correct pattern for performing non-versioned edits is as follows:
-
-```c#
-
-   //First: Ensure there are no pending edits
-   if (Project.Current.HasEdits) {
-      //Because there are pending edits, you have three choices:
-      //
-      //1. Prompt the user and ask them to save or discard, or
-      //2. Save or discard them automatically, or
-      //3. Bail
-
-      //TODO implement logic relevant to your choice
-      //For example, we choose "#3" and bail
-
-      MessageBox.Show("Please save or discard your pending edits first", "Edit Operation Cancelled");
-      return;
-   }
-
-   //Now, assuming other edits are not executing in the background,
-   //it is safe to execute non-versioned edits
-   var nonVersionedLayer = ...
-   var attribs = ....
-   var polyLine = ...
-
-   var op = new EditOperation();
-   op.Modify(nonVersionedLayer, oid, attribs);
-   op.Reshape(nonVersionedLayer, oid, polyLine);
-   await op.ExecuteAsync();//Execute the edits. They are not undo-able!
-
-  //Note: Project.Current.HasEdits will be false after executing the EditOperation, there is nothing to save
-
-```
-
-### Feature Inspector and Working with Attributes ###
-
-For updating attribute values of features, the Editor extension provides a convenient utility class called  [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) class. The basic pattern for using inspector is: 
+For updating attribute values of features, the Editor extension provides a convenient utility class called [Inspector](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) class. The basic pattern for using the inspector is: 
 
 1. Instantiate an inspector instance (`var inspector = new Inspector();`)
 2. Load (the attributes) of one or more features into the inspector (`inspector.Load(...)` or `inspector.LoadAsync(...)`). This will load joined data.
 3. Use indexer-style access (via the "[" and "]" brackets) by field index or name to set attribute values.
-4. Call `Inspector.ApplyAsync()` or use EditOperation `Modify(inspector)` to apply the attribute updates to the set of features.
+4. Call `Inspector.ApplyAsync()` or use `EditOperation.Modify(inspector)` to apply the attribute updates to the set of features.
 
-The `Inspector.ApplyAsync()` method applies and saves the changes in one shot (there is _no_ undo). Whereas EditOperation `Modify(inspector)` will apply the changes and add an undo operation to the Pro undo/redo stack on `EditOperation.Execute`.
+The `Inspector.ApplyAsync()` method applies and saves the changes in one shot (there is _no_ undo). Whereas `EditOperation.Modify(inspector)` will apply the changes and add an undo operation to the Pro undo/redo stack on `EditOperation.Execute`.
 
 Note: All features loaded into the inspector must be from the same feature layer. Only feature values that are _modified_ in the inspector are applied to the loaded feature(s). If tables are joined to the feature layer then the joined attributes are loaded also.
 
@@ -341,15 +399,15 @@ var inspector = new Inspector();
 
 //Select all visible features that are within the polygon
 //Get the first layer that has features selected...
-//TODO: Enumerate on all the layers in the selection...
-//
 var kvp = MapView.Active.SelectFeatures(zippoly, isWhollyWithin: true).FirstOrDefault(k => k.Value.Count > 0);
 if (kvp.Key != null) {
+   // load the features from the layer
    await inspector.LoadAsync(kvp.Key, kvp.Value);
    //If the layer has a field called Zipcode, set its value
    //and update all the selected features
    if (inspector.HasAttributes && inspector.Count(a => a.FieldName == "Zipcode") > 0) {
       inspector["Zipcode"] = zipcode;
+
       var op = new EditOperation();
       op.Name = string.Format("Updated {0} Zipcode to {1}",
                         kvp.Key.Name, zipcode);
@@ -400,189 +458,131 @@ In this example a _set_ of features for a specified subtype are all loaded into 
     });
 ```
 
-### Annotation Features ###
 
-Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.
+## Feature Templates ##
 
-Firstly an annotation feature class stores polygon geometry.  This polygon is the bounding box of the text of an annotation feature.  The bounding box is calculated from the text string, font, font size, angle orientation and other text formatting attributes of the feature.  It is automatically updated by the application each time the annotation attributes are modified.  You should never need to access or modify an annotation feature's polygon shape. 
+Feature templates are a central concept in the editing environment in ArcGIS Pro. Creating features using the editor relies on the use of feature templates.
 
-The text attributes of an annotation feature are represented as a [CIMTextGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5720.html).  The CIMTextGraphic contains the text string, text formatting attributes (such as alignment, angle, font, color, etc), and other information (such as callouts and leader lines).  It also has a shape which represents the baseline geometry that the annotation text string sits upon.  For annotation features this CIMTextGraphic shape can be a point, polyline (typically a two point line or Bezier curve), multipoint or geometryBag.  It is this shape that you will typically interact with when developing annotation tools. For example when creating annotation features, the geometry passed to the `EditOperation.Create` method is the CIMTextGraphic geometry. 
+Map authors create and manage feature templates with the Manage Templates pane, accessed from the Templates popup button in the lower right of the Features group on the Edit tab. The map author can modify the default attribute values and set the default construction tool used to create the new type of feature.
 
-Another key concept when dealing with annotation is the annotation feature class schema. In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID**, **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are not guaranteed to exist in the physical schema. This is different from the annotation schema in ArcGIS 10x where all fields existed and were unable to be deleted. In ArcGIS Pro, these text formatting fields are able to be deleted by the user if they exist; they are no longer designated as protected or system fields.  If you are writing or porting tools that create or modify annotation features, it is essential to take this important concept into account.
+Every feature template is associated with a feature layer. When a layer is persisted, as a layer file or in a project, the feature templates are stored as part of the layer's definition.
 
-Due to the complexities of having to cater for possible differences in the annotation schema, the recommended way to access or modify annotation features at ArcGIS Pro 2.1 is to interact with the CIMTextGraphic.  Do **not** use the Inspector object as you would with normal point, polyline or polygon features.  
+### Accessing Feature Templates ###
 
-Two sets of code follow - the first shows how to access an annotation feature and it's CIMTextGraphic in a read-only manner. This should be used only if you are interested in accessing the annotation attributes. The second example should be used if you are wishing to modify the CIMTextGraphic.  These are the patterns required at ArcGIS Pro 2.1.  Further work on the annotation editing API is planned for ArcGIS Pro 2.2 and additional patterns for accessing and modifying annotation attributes will be available at that time.
+The following example shows how to access feature templates and set the current template:
 
-#### Accessing an annotation feature and its CIMTextGraphic in a read-only manner
-This code snippet references the [BasicFeatureLayer.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11391.html) method which uses a recycling cursor in the search. This is acceptable as we are only accessing the CIMTextGraphic attributes. Cast the search result to an [AnnotationFeature](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17399.html) and use the [GetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17405.html) method to retrieve the CIMTextGraphic.
+```C#
+//Get selected layer in toc
+var featLayer = MapView.Active.GetSelectedLayers().First() as FeatureLayer;
 
-```cs
-   // must be executed on the MCT - wrap in a QueuedTask.Run
+QueuedTask.Run(() =>
+{
+  //Get the selected template in create features pane
+  var currTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
 
-   Geometry textGraphicGeometry = null;
-   string textString = "";
+  //Get all templates for a layer 
+  var layerTemplates = featLayer.GetTemplates();
 
-   // query for a feature
-   QueryFilter qf = new QueryFilter();
-   qf.WhereClause = "OBJECTID = " + oid.ToString();
+  //Find a template on a layer by name
+  var resTemplate = featLayer.GetTemplate("Residential");
 
-
-   // BasicFeateureLayer.Search uses a recycling cursor 
-   // since we are just retrieving attributes it's ok
-   using (var rowCursor = annoLayer.Search(qf))
-   {
-     rowCursor.MoveNext();
-     if (rowCursor.Current != null)
-     {
-       // cast to an AnnotationFeature
-       ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-       if (annoFeature != null)
-       {                  
-         // get the graphic
-         var graphic = annoFeature.GetGraphic();
-         // cast to a CIMTextGraphic
-         var textGraphic = graphic as CIMTextGraphic;
-         if (textGraphic != null)
-         {
-           // get the shape
-           textGraphicGeometry = textGraphic.Shape;
-
-           // get the text
-           textString = textGraphic.Text;
-         }
-       }
-     }
-   }
-
-   // do something with textGraphicGeometry and textString
-
+  //Activate the default tool on a template and set the template as current
+  resTemplate.ActivateDefaultToolAsync();
+});
 ```
 
-#### Modifying the CIMTextGraphic of an annotation feature
-As with standard editing, any edits to annotation features need to wrapped in an EditOperation; at ArcGIS Pro 2.1 you must use the [EditOperation.Callback](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9494.html) method when modifying the CIMTextGraphic.  This methodology also requires the use of a non-recycling cursor via [Table.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html). After the CIMTextGraphic attributes have been modified, don't forget to call [SetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17409.html) on the annotation feature to set the feature with the updated CIMTextGraphic, [Store](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7606.html) to commit the change and invalidate the context to refresh the display cache. 
+### Creating and Modifying Feature Templates ###
 
-```cs
-   // must be executed on the MCT - wrap in a QueuedTask.Run
+Feature templates are automatically generated for editable layers when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created for a layer or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.  New at ArcGIS Pro 2.2 is an extension method allowing template creation without needing the CIM. The [CreateTemplate](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object. You can also easily assign the template name, description, tags, default tool and tool filter with the same call.
 
-   var op = new EditOperation();
-   op.Name = "Update annotation symbol";
-   op.SelectModifiedFeatures = true;
-   op.SelectNewFeatures = false;
-
-   // use the callback method
-   op.Callback(context =>
-   {
-     // find the feature
-     QueryFilter qf = new QueryFilter();
-     qf.WhereClause = "OBJECTID = " + oid.ToString();
-
-     // get the table
-     using (var table = annoLayer.GetTable())
-     {
-       // make sure you use a non-recycling cursor so you can update
-       using (var rowCursor = table.Search(qf, false))
-       {
-         rowCursor.MoveNext();
-         if (rowCursor.Current != null)
-         {
-           ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-           if (annoFeature != null)
-           {
-             // get the CIMTextGraphic
-             var textGraphic = annoFeature.GetGraphic() as CIMTextGraphic;
-             if (textGraphic != null)
-             {
-               // change the text 
-               textGraphic.Text = "Hello World";
-
-               // get the symbol reference
-               var cimSymbolReference = textGraphic.Symbol;
-               // get the symbol
-               var cimSymbol = cimSymbolReference.Symbol;
-
-               // change the color
-               cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-               // update the CIMTextGraphic on the annotation feature
-               annoFeature.SetGraphic(textGraphic);
-
-               // store
-               annoFeature.Store();
-
-               // refresh the cache
-               context.Invalidate(annoFeature);
-             }
-           }
-         }
-       }
-     }
-   }, annoLayer.GetTable());
-
-```
-
-Properties exist on the CIMTextGraphic to allow you to alter the text, symbol color, vertical alignment, horizontal alignment, font size etc. 
-
-```cs
-   // change the text 
-   textGraphic.Text = "Hello World";
-
-   // get the symbol reference
-   var cimSymbolReference = textGraphic.Symbol;
-   // get the symbol
-   var cimSymbol = cimSymbolReference.Symbol;
-
-   // change the color
-   cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-   // change the horizontal alignment
-   var cimTextSymbol = cimSymbol as CIMTextSymbol;
-   cimTextSymbol.HorizontalAlignment = HorizontalAlignment.Center;
-```
-
-See the [ProGuide Annotation Construction Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) and the accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) for examples of building construction and editing tools for annotation features that cover some of the concepts discussed above. 
-
-### Chaining EditOperations ###
-
-As previously mentioned, an edit operation can contain many edits all combined into a single "execute" transaction. For example I can create a new feature, modify a second feature and delete a third feature all within the same EditOperation, thus having one item on the undo/redo stack. Undoing that one item will undo all 3 edits at once. 
-
-In some circumstances your edits may be dependent on the results of a previous edit being committed yet you still want all the edits to be grouped as one entry in the undo/redo stack.  For example you may wish to create a feature and add an attachment to that feature. You cannot queue the Create and AddAttachment methods in the same EditOperation because the AddAttachment method signature requires the objectID of the created feature which does not exist until the Create has been committed to the database. Thus you are restricted to calling these methods in two separate EditOperations.  This causes a problem as each EditOperation will add an item on to the undo/redo stack, which is not your desired solution. 
-
-The answer to this is to _chain_ the second edit operation to the first. A chained operation is simply an EditOperation that links to a previous EditOperation allowing all edits from both operations to be part of the same undo/redo item. You use a chained operation when the edit you require is dependent on the results of previous edits being committed and you want the combined group of edits to be linked together and treated as one item on the undo/redo stack.
-
-Returning to the attachment example, the first edit operation creates the feature and obtains the objectID when the operation is executed.  After the first EditOperation has successfully completed, create a chained operation. This second chained operation will add the attachment using the objectID of the newly created feature. Because these operations are linked they are treated as a single operation (which will either apply or undo the creation and add attachment _together_).
-
-
-The code snippet below illustrates this example of a chained edit linking the Create and AddAttachment methods
+The following example creates a new template for a layer from an existing template using the CIM:
 
 ```c#
-      //create a feature and add an attachment as one operation.
-      return QueuedTask.Run(() =>
-      {
-        //create an edit operation and name.
-        var op1 = new EditOperation();
-        op1.Name = string.Format("Create point in '{0}'", CurrentTemplate.Layer.Name);
+//Get parcels layer
+var featLayer = MapView.Active.Map.FindLayers("Parcels").First();
 
-        //create a new feature and return the oid.
-        long newFeatureID = -1;
-        op1.Create(CurrentTemplate, geometry, oid => newFeatureID = oid);
-        // newFeatureID is populated when the operation executes
-        bool result = op1.Execute();
+QueuedTask.Run(() =>
+{
+  //Find a template on a layer by name
+  var resTemplate = featLayer.GetTemplate("Residential");
 
-        if (result)
-        {
-          //create a chained operation from the first
-          var op2 = op1.CreateChainedOperation();
+  //Get CIM layer definition
+  var layerDef = featLayer.GetDefinition() as CIMFeatureLayer;
+  //Get all templates on this layer
+  var layerTemplates = layerDef.FeatureTemplates.ToList();
+  //Copy template to new temporary one
+  var resTempDef = resTemplate.GetDefinition() as CIMFeatureTemplate;
+  //Could also create a new one here
+  //var newTemplate = new CIMFeatureTemplate();
 
-          // add the attachment
-          op2.AddAttachment(CurrentTemplate.Layer, newFeatureID, @"C:\Hydrant.jpg");
-          op2.Execute();
-          return new Tuple<bool, string>(op2.IsSucceeded, op2.ErrorMessage);
-        }
+  //Set template values
+  resTempDef.Name = "Residential copy";
+  resTempDef.Description = "This is the description for the copied template";
+  resTempDef.WriteTags(new[] { "Testertag" });
+  resTempDef.DefaultValues = new Dictionary<string, object>();
+  resTempDef.DefaultValues.Add("YEARBUILT", "1999");
 
-        return new Tuple<bool, string>(op1.IsSucceeded, op1.ErrorMessage);
-      });
+  //Add the new template to the layer template list
+  layerTemplates.Add(resTempDef);
+  //Set the layer definition templates from the list
+  layerDef.FeatureTemplates = layerTemplates.ToArray();
+  //Finally set the layer definition
+  featLayer.SetDefinition(layerDef);
+});
 ```
+This example creates a new template using the new extension method:
+
+```cs
+   // must be executed on the MCT - wrap in a QueuedTask.Run
+
+   // load the schema
+   insp = new Inspector();
+   insp.LoadSchema(layer);
+
+   // set up the fields 
+   insp["FieldOne"] = value1;
+   insp["FieldTwo"] = value2;
+
+   // set up tags
+   var tags = new[] { "tag1", "tag2" };
+
+   // set up default tool - use daml-id rather than guid
+   string defaultTool = "esri_editing_SketchCircleLineTool";
+
+   // create a new CIM template  - new extension method
+   var newTemplate = layer.CreateTemplate("My new template", "sample description", insp, defaultTool, tags);
+
+```
+
+### Removing Feature Templates ###
+
+Templates can be removed from a layer by removing them from the list of templates on the layer definition. The layer definition is then set back on the layer.  
+
+The following example removes templates from a layer that matches a pattern:
+
+```c#
+QueuedTask.Run(() =>
+{
+  //Get parcels layer
+  var featLayer = MapView.Active.Map.FindLayers("Parcels").First();
+  //Get CIM layer definition
+  var layerDef = featLayer.GetDefinition() as CIMFeatureLayer;
+  //Get all templates on this layer
+  var layerTemplates = layerDef.FeatureTemplates.ToList();
+
+  //Remove templates matching a pattern
+  layerTemplates.RemoveAll(t => t.Description.Contains("Commercial"));
+
+  //Set the templates and layer definition back on the layer
+  layerDef.FeatureTemplates = layerTemplates.ToArray();
+  featLayer.SetDefinition(layerDef);
+});
+```
+
+
+## Annotation Feature Editing ##
+
+Annotation features differ from other geodatabase features in a few small but fundamental ways. It is important to keep these in mind when developing custom annotation editing tools.  See the [Annotation Editing Concepts](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing-Annotation) document for specifics about editing annotation. 
 
 
 ## Snapping ##
@@ -609,7 +609,7 @@ snapOptions.XYTolerance = 100;
 Snapping.SetOptions(myMap,snapOptions);
 ```
 
-The following example shows setting some general snapping options and set snapping availability for all polyline layers in the current map:
+The following example shows setting some general snapping options and snapping availability for all polyline layers in the current map:
 
 ```C#
  internal static async Task ConfigureSnappingAsync() {
@@ -649,354 +649,96 @@ internal class MyCustomTool1 : MapTool {
 
 ```
 
-## Edit Completed Event ##
 
-Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.EditCompletedEvent` to be notifed when any create, modify, and delete has completed. The event is published **after** the `EditOperation.Execute` (or ExecuteAsync) has completed. The EditCompletedEvent cannot cancel any of the edit operations that triggered it. The `EditCompletedEventArgs` event argument contains a list of all creates, modified, and deletes by object id per MapMember (layer or standalone table).
+## Edit Operations and Long and Short Transactions ##
 
-In this example, the code registers for the EditCompletedEvent in the constructor of the (MapTool) class. The callback `OnEditComplete` will be fired every time an EditOperation completes.
+By way of recap, long transactions support an underlying edit session whereas short transactions do not. An edit session supports save, discard, undo, and redo. Both long and short transactions do support canceling edits in-progress (though to varying degrees depending on the underlying workspace type). By default, any given edit operation allows datasets with short and long transaction semantics to be _mixed_ within the same execute of an edit operation. The transaction semantics of an EditOperation can be inspected at runtime via its `EditOperation.EditOperationType` property, [topic 9568](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9568.html). It has three possible values:
 
-```c#
+ * Null. This is the default. Mixing short and long semantics is ok.
+ * Long. No mixing. All datasets in the edit operation must support long transaction semantics
+ * Short. No mixing. All datasets in the edit operation must support short transaction semantics
 
-namespace TestEditEvents {
+Refer to the [EditOperationType enum](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9479.html).
 
-    internal class TestEventsTool : MapTool {
+To restrict an edit operation to just datasets that are long or short, then &#126;set&#126; the `EditOperation.EditOperationType` to `EditOperationType.Long` or `EditOperationType.Short` respectively. If the `EditOperation.EditOperationType` is set then adding a dataset to the edit operation with the wrong transation semantic will cause the edit operation execute to fail.
 
-        private SubscriptionToken _token;
-        public TestEventsTool() {
-          _token = EditCompletedEvent.Subscribe(OnEditComplete);
-          ...
-        }
+Mixing datasets with long and short transaction semantics (the default behavior) can lead to some inconsistencies with the Pro UI experience for Undo/Redo and Save/Discard. Undo/Redo and Save/Discard only apply to workspaces with edit sessions (long transactions). So if edits were mixed, only the long transactions (contained in an edit session) can be saved, discarded, undone, or redone. If a user clicks "Undo" or "Save" on the Pro UI, for example, any "Direct" edits (short transactions) will be unaffected. To undo a direct edit another edit must be performed to reverse it. Similar for a redo. Direct edits do not have an edit session and are immediately committed on completion of the edit operation execute.  
 
-        protected Task OnEditComplete(EditCompletedEventArgs args) {
-   
-          //These are all 'IReadOnlyDictionary<MapMember, IReadOnlyCollection<long>>'
-          var creates = args.Creates;
-          var modifies = args.Modifies;
-          var deletes = args.Deletes;
+If you are mixing versioned and non-versioned data from the **same _datastore_** (e.g. some datasets are registered as versioned in the datastore whereas some datasets are not) then all edits against the versioned data (in that datastore) must be saved or discarded before executing any operations against non-versioned data (from that same datastore) unless the non-versioned datasets are edited first. Said another way, when mixing versioned and non-versioned data from the same datastore, the non-versioned data must always be edited first. Attempting to execute edit operations against non-versioned data when there are already pending edits for versioned data in the same datastore will throw an exception.  
 
-          foreach (var item in creates) {
-             MapMember layerOrTable = item.Key;
-             IReadOnlyCollection<long> oids = item.Value;
+### EditOperationType ###
 
-             // do something 
-           }
+Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying `ArcGIS.Core.Data.GeodatabaseType`, [topic 6821](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6821.html), and `ArcGIS.Core.Data.RegistrationType`, [topic 6822](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). 
 
-            return Task.FromResult(0);
-         }
+Use the following tables to reference the participating EditOperationType for a given dataset and its characteristics with respect to Cancel Edit, Undo/Redo, Save/Discard:
 
-        
-         //Perform an edit
-         protected override Task<bool> OnSketchCompleteAsync(Geometry geometry) {
+**EditOperationType by dataset**
 
-            // Create an edit operation
-            var op = new EditOperation();
-            op.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
-            op.SelectNewFeatures = true;
+<table>
+<tr><th>Dataset</th><th>GeodatabaseType</th><th>RegistrationType</th><th>Version</th><th>EditOperationType</th></tr>
+<tr><td>Shape file</td><td>FileSystem</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>File GDB</td><td>LocalDatabase</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Enterprise (Versioned)</td><td>RemoteDatabase</td><td>Versioned</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Enterprise (Direct)</td><td>RemoteDatabase</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Hosted)</td><td>Service</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Standard)</td><td>Service</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch)</td><td>Service</td><td>Versioned</td><td>Default</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch)</td><td>Service</td><td>Versioned</td><td>Named</td><td>LONG</td></tr>
+</table>  
 
-            // Queue feature creation
-            op.Create(CurrentTemplate, geometry);
 
-            // Execute the operation
-            op createOperation.ExecuteAsync();//EditCompletedEvent fires when
-                                              //ExecuteAsync has finished
-        }
-    }
-}
+**Characteristics by dataset by participating EditOperationType**
 
-```
+<table>
+<tr><th>Dataset</th><th>Cancel Edit</th><th>Undo/Redo</th><th>Save/Discard</th><th>EditOperationType</th></tr>
+<tr><td>Shape file</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>File GDB</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Enterprise (Versioned)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Enterprise (Direct)</td><td>Yes</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Hosted)</td><td>Partial*</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Standard)</td><td>Partial*</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch, Default)</td><td>Yes</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch, Named)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+</table>
 
-There are also a set of row-level events: `RowCreatedEvent`, `RowChangedEvent`, and `RowDeletedEvent` that capture creates, modifies, and deletes per layer/table as they occur.  Please refer to the [Edit Events](#edit-events) topic in the Advanced section for more information on row-level events.
+&#42;There is no Cancel Edit for feature creates  
 
-## Feature Templates ##
+### Edit Sessions ###
 
-Feature templates are a central concept in the editing environment in ArcGIS Pro. Creating features using the editor relies on the use of feature templates.
+Unlike in ArcObjects where an edit session is explicitly started on the underlying datastore, in Pro, the Editor manages all active edit sessions for you. Edit sessions are maintained for all datasets with LONG EditOperationType semantics (see above). The first edit performed (on a given dataset) will start an edit session (on _that_ datastore). The edit session will be maintained until the edits are saved or discarded. Once an edit session is closed, the OperationManager's Undo/Redo stack is cleared.
 
-Map authors create and manage feature templates with the Manage Templates pane, accessed from the Templates button in the Manage Edits group on the Edit tab. The map author can modify the default attribute values and set the default construction tool used to create the new type of feature.
+For datasets with SHORT EditOperationType semantics, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack and calling Save or Discard is, essentially, a no-op.
 
-Every feature template is associated with a feature layer. When a layer is persisted, as a layer file or in a project, the feature templates are stored as part of the layer's definition.
+#### Save and Discard Edits ####
 
-### Accessing Feature Templates ###
+For those datasets participating in an edit session, edits can be saved or discarded using methods available on the Project instance object. These methods are awaitable and do not block the UI:
 
-The following example shows how to access feature templates and set the current template:
+* Save edits: `await Project.Current.SaveEditsAsync();` [SaveEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9204.html)
+* Discard Edits: `await Project.Current.DiscardEditsAsync();` [DiscardEditsAsync](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9197.html)
+* Has Edits: `Project.Current.HasEdits` [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html)
 
-```C#
-//Get selected layer in toc
-var featLayer = MapView.Active.GetSelectedLayers().First() as FeatureLayer;
-
-QueuedTask.Run(() =>
-{
-  //Get the selected template in create features pane
-  var currTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
-
-  //Get all templates for a layer 
-  var layerTemplates = featLayer.GetTemplates();
-
-  //Find a template on a layer by name
-  var resTemplate = featLayer.GetTemplate("Residential");
-
-  //Activate the default tool on a template and set the template as current
-  resTemplate.ActivateDefaultToolAsync();
-});
-```
-
-### Creating and Modifying Feature Templates ###
-
-Feature templates are automatically generated for editable layers when they are added to a map. Templates are not regenerated if the renderer changes, for example, changing from single symbol to unique value. New templates can be created  for a layer or copied and altered from an existing template. Creating and modifying templates is done through the CIM classes.
-
-The following example creates a new template for a layer from an existing template:
+Edits can be undone or redone via the `OperationManager` class. To access the operation manager containing your edits, use the `Map.OperationManager` property on the map (or scene) that contains the data you are editing. For example:
 
 ```c#
-//Get parcels layer
-var featLayer = MapView.Active.Map.FindLayers("Parcels").First();
+   //Undo all edits on the current map
+   var operationMgr = MapView.Active.Map.OperationManager;
+   while (operationMgr.CanUndo)
+      await operationMgr.UndoAsync();
 
-QueuedTask.Run(() =>
-{
-  //Find a template on a layer by name
-  var resTemplate = featLayer.GetTemplate("Residential");
+   //Redo the last edit 
+   if (operationMgr.CanRedo)
+      await operationMgr.RedoAsync(); 
 
-  //Get CIM layer definition
-  var layerDef = featLayer.GetDefinition() as CIMFeatureLayer;
-  //Get all templates on this layer
-  var layerTemplates = layerDef.FeatureTemplates.ToList();
-  //Copy template to new temporary one
-  var resTempDef = resTemplate.GetDefinition() as CIMFeatureTemplate;
-  //Could also create a new one here
-  //var newTemplate = new CIMFeatureTemplate();
-
-  //Set template values
-  resTempDef.Name = "Residential copy";
-  resTempDef.Description = "This is the description for the copied template";
-  resTempDef.WriteTags(new[] { "Testertag" });
-  resTempDef.DefaultValues = new Dictionary<string, object>();
-  resTempDef.DefaultValues.Add("YEARBUILT", "1999");
-
-  //Add the new template to the layer template list
-  layerTemplates.Add(resTempDef);
-  //Set the layer definition templates from the list
-  layerDef.FeatureTemplates = layerTemplates.ToArray();
-  //Finally set the layer definition
-  featLayer.SetDefinition(layerDef);
-});
 ```
 
-### Removing Feature Templates ###
+MapViews with the same underlying map or scene always share the operation manager. Access `MapView.Active.Map.OperationManager` to get the operation manager instance associated with the currently active view. This is important if your edit code is executing as part of a MapTool or other component that always works on data in whichever map or scene is active.
 
-Templates can be removed from a layer by removing them from the list of templates on the layer definition. The layer definition is then set back on the layer.
+#### Checking for Unsaved Edits ####
 
-The following example removes templates from a layer that matches a pattern:
+[Project.Current.HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, HasEdits will be true if there are edits to data in any of the datasources (participating in an edit session).  
+The datastores that have pending edits can be retrieved from the current project via `Project.Current.EditedDatastores` and, additionally, any datastore can be queried individually to determine if it has pending edits via its [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14518.html) property. Datastores with SHORT semantics will always return **false** (for HasEdits) because their edits are never pending and are saved immediately after each edit has completed. For file geodatabase datastores, within the first edit operation, the HasEdits method will return false until the edit operation is complete.
 
-```c#
-QueuedTask.Run(() =>
-{
-  //Get parcels layer
-  var featLayer = MapView.Active.Map.FindLayers("Parcels").First();
-  //Get CIM layer definition
-  var layerDef = featLayer.GetDefinition() as CIMFeatureLayer;
-  //Get all templates on this layer
-  var layerTemplates = layerDef.FeatureTemplates.ToList();
-
-  //Remove templates matching a pattern
-  layerTemplates.RemoveAll(t => t.Description.Contains("Commercial"));
-
-  //Set the templates and layer definition back on the layer
-  layerDef.FeatureTemplates = layerTemplates.ToArray();
-  featLayer.SetDefinition(layerDef);
-});
-```
-
-
-## Advanced Editing ##
-
-### EditOperation Callback ###
-
-The edit operation defines the transactional scope for multiple edits so that the edits can be performed as a single atomic operation whereby failure in performing any edit within the specified group of edits will cause all other edits in the group to fail to be performed as well.
-
-There are two distinct patterns when performing edits with the edit operation: 
-* Working with layers within maps. This is the most common method for performing edits and uses methods on the EditOperation class (e.g., Create, Delete, Modify, and so on). Refer to [Performing Edits](#performing-edits-with-editoperation).
-
-* Working directly with feature classes and tables in the [datastore](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore)—Using the Callback method and working with [RowCursors](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#search). This is the subject of this topic.
-
-There are certain instances where you need to perform edits that span both GIS and non-GIS data and the edits (GIS and non-GIS) must be applied (or undone) <u>within a single edit operation</u>. For example, you create a new parcel feature in the Geodatabase and need to insert a row into one or more assessor tables, or you modify an asset in the GIS (facility, customer, utility related) and need to propagate the change to related business tables (non-GIS). To edit GIS and non-GIS data within an operation you use the `EditOperation.Callback()` method.
-
-The edits to be performed in the edit operation to the GIS and non-GIS data must be specified as an [Action&lt;T&gt;](https://msdn.microsoft.com/en-us/library/018hxwa8%28v=vs.110%29.aspx) (where T is [IEditContext](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9466.html)) to the [Callback](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9494.html) method on the EditOperation class. The "called back" `Action` or _delegate_ should be implemented using row cursors to perform the edits. 
-
-It should be noted that the edit operation is not executed when the Callback is set up. This should be thought of as an act of telling EditOperation what needs to be executed when the edit operation is executed. When `EditOperation.ExecuteAsync` (or `EditOperation.Execute`) is called, the edit operation will perform the edits specified in the Action delegate when the edit operation is executed in transactional scope.
-
-The following example illustrates the execution of the transaction:
-
-```C#
-    ArcGIS.Core.Data.Dataset dataset1 = null; 
-    ArcGIS.Core.Data.Dataset dataset2 = null;
-
-        //dataset1 and dataset2 are set before MakeEdits is called
-
-    public async Task MakeEdits()
-    { 
-      EditOperation editOperation = new EditOperation();
-      editOperation.Callback(Edits, dataset1, dataset2); //Nothing happens at the transaction level when this executes
-      await editOperation.ExecuteAsync();   //Transaction starts, Edits are executed, Transaction ends
-    }
-
-    private void Edits(EditOperation.IEditContext context)
-    {
-      //Edit1
-      //Edit2
-      //…..
-    }
-```
-
-#### Types of EditOperations ####
-
-There are two types of edit operations that can be performed:
-
-* Long edit operations. Long edit operations have the following characteristics:
-
-    - They are performed on versioned and file geodatabase data
-    - They support Undo and Redo.
-    - They start an edit session if one is not already started
-    - All edits are either saved or discarded (in the current edit session). Save or discard closes the existing edit session. 
-
-Typically, a long edit operation is used when it is not known in advance whether or not an edit operation will be saved. Since only file geodatabase datasets and versioned enterprise geodatabase datasets support an ability to undo or redo edits performed on these datasets, it is logical that only file geodatabase and enterprise datasets can be edited using long edit operations. 
-
-* Short edit operations. Short edit operations have the following characteristics:
-
-   - They are performed on non-versioned data
-   - They are either saved (on success) or undone (on failure) immediately.
-   - They do not support Undo or Redo.
-   - They do not participate in an edit session.
-
-These are the edit operations that are not added to the undo/redo stack and cannot be discarded once the operation is complete. The edit operation boundary and edit session boundary are the same in the case of a short edit operation (which is the scope of the EditOperation Callback). A new edit session is started when the non-versioned edit executes and is closed automatically when the "short" edit operation completes. Since non-versioned enterprise geodatabase datasets do not support undo/redo, these datasets should only be edited in a short edit operation.  If an edit session is already in-progress when a short edit operation is executed then the short transaction fails.  In future releases, support for editing file geodatabase or versioned enterprise geodatabase datasets in a short edit operation may be provided.
-
-The EditOperation class has an `EditOperation.EditOperationType` property, which is of enum type [EditOperationType](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9479.html) having possible values of both `Long` and `Short`. In the application, the editor works on layers and stand-alone tables in the project. These members inherently know their data source and version state. For most edits, the editor determines the type of transaction to use based on the data sources in the edit operation. If the EditOperation.EditOperationType is not set, there will be an attempt to infer the EditOperationType based on the type of dataset (file geodatabase or enterprise geodatabase) and the VersionRegistrationType (in the case of enterprise geodatabase datastores) passed into the Callback.
-
-The EditOperationType inference is based on the following rules:
-
-* If the dataset is either a file geodatabase dataset or a versioned enterprise geodatabase dataset, the EditOperationType will be inferred as `Long`.
-* If the dataset is a non-versioned enterprise geodatabase dataset, the EditOperationType will be inferred as `Short`. 
-Keep in mind that if there are existing edits for that datastore in the project, the EditOperation execution will fail. In future releases, intelligence may be added to infer that edit operations whose callbacks have non-versioned datasets passed into them should be executed in `Long` (albeit non-undoable) EditOperations when there are existing edits in the project.
-* If multiple datasets from the same datastore are passed into the callback, all of the datasets should be of the same VersionRegistrationType. Otherwise, the edit operation execution will fail. This is true whether or not the EditOperationType is inferred.  
-* If multiple datasets from different datastores are passed in, for each set of datasets belonging to a datastore, an internal edit operation and session will be started based on the rules previously discussed. However, for all practical purposes, all the edits will be considered as being part of a single edit operation whose type would be inferred according to the rules discussed above.
-
-Though the EditOperationType can be inferred, the property is provided as a way to guard against unexpected behavior. For example, if you expected a certain edit to happen only on non-versioned tables, setting the EditOperationType to `Short` provides a guard against a circumstance where the table being edited was inadvertently registered as versioned. Conversely, setting the EditOperationType to `Long` guards against an edge condition where if the <u>first</u> edit operation were performed on non-versioned data, because there would be no session established, the edit would succeed and the EditOperationType would be inferred to `Short` (not `Long`). Setting EditOperationType to `Long` guards against this edge case.
-
-#### Error Scenarios ####
-
-An error will be thrown upon the following scenarios:
-* Irrespective of existing edits for a datastore, an EditOperation that is marked as Short and a file geodatabase or versioned enterprise geodatabase dataset is passed into the Callback on the EditOperation.
-* Irrespective of existing edits for a datastore, an EditOperation that is marked as Long and a non-versioned enterprise geodatabase dataset is passed into the callback on the EditOperation.
-* Given that, for a datastore, there are edits that have not been saved or discarded, an EditOperation that is marked as Short.
-
-#### Aborting EditOperation Callbacks ####
-
-Edit Operations can be aborted only if the Callback method is used to edit datasets from [datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore). 
-
-To abort an edit operation, use the [Abort](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9471.html) method on the EditOperation object. This causes the transaction to abort (i.e., all changes are rolled back, and the edit operation result will be false with the error message having the value specified when the abort was made). 
-
-```C#
-    ArcGIS.Core.Data.Dataset dataset1 = null; 
-    ArcGIS.Core.Data.Dataset dataset2 = null;
-
-    //dataset1 and dataset2 are set before MakeEdits is called
-        
-    public async Task MakeEdits()
-    {
-      EditOperation editOperation = new EditOperation();
-      editOperation.Callback(Edits, dataset1, dataset2); //Nothing happens at the transaction level when this executes
-      await editOperation.ExecuteAsync();   //Transaction starts, Edits are executed, Transaction ends
-    }
- 
-    private void Edits(EditOperation.IEditContext context)
-    {
-      bool somethingBadHappened = false;
-      
-      //Edit1
-      
-      if ( somethingBadHappened )
-        context.Abort("This is the ErrorMessage");
-      
-      //Edit2
-      //…..
-    }
-```
-
-In the above code, the ExecuteAsync result will be false, and the ErrorMessage would be "This is the ErrorMessage".
-
-#### Refreshing the Map ####
-
-Refreshing the map (or the attributes table) is only needed when the Callback method is used to edit datasets from [datastores](/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#datastore).
- 
-To refresh the map to reflect changes made in the data, call the [IEditContext.Invalidate](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9474.html) method on the IEditContext parameter on the Action delegate passed into the callback. 
-
-```C#
-public async Task MakeEdits()
-{
-   EditOperation editOperation = new EditOperation();
-   editOperation.Callback(Edits(), dataset1, dataset2……);   //Nothing happens at the transaction level when this executes
-   await editOperation.ExecuteAsync()   //  Transaction starts, Edits are executed, Transaction ends
-}
-
-private Action<EditOperation.IEditContext> Edits()
-{
-    return delegate(EditOperation.IEditContext context)
-    {
-      RowBuffer buffer = table.CreateRowBuffer();
-      //Populate RowBuffer
-      Row row = table.CreateRow(buffer);
-      context.Invalidate(row); //Notifies the editor to redraw the feature/row
-      …..
-      RowCursor cursor = table.Search(queryfilter, false);
-      if(cursor.MoveNext())
-      {
-        Row another = cursor.Current;
-        context.Invalidate(another); //Invalidate has to be called before the row is modified and store is called
-        //Edit row attributes
-        another.Store();
-        context.Invalidate(another);//Also has to be called after the store
-      }
-      if(cursor.MoveNext())
-      {
-        Row yetAnother = cursor.Current;
-        context.Invalidate(another); //Invalidate has to be called before delete
-        another.Delete();
-      }
-    };
- }
-```
-
-Note: If it is known that the edits being made are not going to affect the rendering of any layers, you could avoid calling it at all; or if you knew it would only affect color and not location, you could call it at the end of store.
-
-There are also overloads for Dataset and Datastore to perform invalidate when there are lots of edits.
-
-#### Checking for Unsaved Edits
-
-As described before, [Project.Current.HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) specifies if the Project has unsaved edits. If the project has more than one datasource, this would be true if there are edits to data in any datasource.
-
-In order to provide this info at a more granular level, the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) method on the [Datastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) provides capability to find out if there are edits to data within a specific datastore. It should be noted that the [HasEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9218.html) is an indication of whether there are edit operations executed in the current edit session that have not been saved yet. This means that when a short edit operation is executed, the HasEdits will be false at the end of the execution because the edit session is saved implicitly. But, once the first long edit operation is executed successfully, the HasEdits will be returned as true until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called.
-
-
-#### Exceptions
-
-* Although it's recommended that file geodatabase and versioned enterprise geodatabase datasets should be edited in long edit operations, in future releases, the ability to perform edits on file geodatabase and versioned enterprise geodatabase datasets in short edit operations may be added.
-* Although it's recommended that, in a long edit operation, only file geodatabase and versioned enterprise geodatabase datasets be edited, and all the datasets being edited in the edit operation have to pass in as arguments to the callback, you could omit passing in a non-versioned dataset to the callback while actually editing that dataset in the edit operation. This will not fail, but undo or discard will not rollback the changes made to the non-versioned dataset.
-* Currently, there are no events being raised for Relationship class edits. This also includes the foreign key of the destination being changed or deleted.
-* For file geodatabase datasets, within the first edit operation, the HasEdits method will return false until the edit operation is complete. 
-
-### Edit Session ###
-
-An edit session is a collection of sequential edit operations, where each edit operation is a collection of edits—creates, deletes and changes to datasets in a datastore—and this collection of edits is performed atomically.
-
-In ArcGIS Pro, the edit session starts when the first edit operation is executed. The life of the edit session differs depending on the EditOperationType of the edit operation that's executed first.
-
-If there are no edits in the project, in the case of a long edit operation, when the operation is executed, the edit session starts on the underlying datastore containing that data, and the code specified in the operation is executed. All additional long edit operations are included in the edit session and once Save Edits (ArcGIS.Desktop.Core.Project.Current.SaveEditsAsync()) or Discard Edits (ArcGIS.Desktop.Core.Project.Current.DiscardEditsAsync()) is called on the project, the undo/redo stack is cleared and the edit session is closed. 
-
-The ability to save or discard an edit session is accessible through the ArcGIS.Desktop.Core.Project.Current singleton ([Example](http://www.dofactory.com/net/singleton-design-pattern)) object, which is of type ArcGIS.Desktop.Core.Project.
-
-For undoable edit sessions, the edit session stays active until either `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsync` is called. Until then, long edit operations can be undone or redone. Once the session is saved or discarded, the undo stack is cleared of these operations.
-
-With short edit operations, each edit operation is treated as an individual session. If the first edit operation is performed on non-versioned or non-undoable data, the edit proceeds and is committed on success. The edit will not be placed on the undo stack. Even though you can call `Project.Current.SaveEditsAsync` or `Project.Current.DiscardEditsAsyn`, they are effectively no-ops. Calling undo or redo will also be no-ops because the edit session will be completed at the end of each non-undoable edit operation. This is technically a short transaction, but since the edit is committed immediately, the editor can start a new transaction, long or short, with the next edit.
-
-
-### Edit Events ###
+## Edit Events ##
 
 The editing assembly provides events to listen for changes to objects at row level and for the execution of an edit operation. The specific events in the `ArcGIS.Desktop.Editing.Events` namespace are as follows:
 
@@ -1005,115 +747,97 @@ The editing assembly provides events to listen for changes to objects at row lev
 * [RowChangedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9808.html)—Raised when a row is modified (Row.Store()/Feature.Store())
 * [RowDeletedEvent](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9831.html)—Raised when a row is deleted (Row.Delete()/Feature.Delete())
 
+### EditCompletedEvent ###
 
-The following example subscribes to all types of events and reads the EventArgs:
+Add-ins can subscribe to the `ArcGIS.Desktop.Editing.Events.EditCompletedEvent` to be notifed when:
+ 1. Any create, modify, and delete has completed (e.g. after an `editOperation.Execute`)
+ 1. Any Undo or Redo has completed.
+ 1. Any Save or Discard has completed (and, hence, closing any current edit sessions)
+ 1. Any Reconcile or Post has completed.
+ 1. Any Change Version has completed.
 
-```C#
-protected void SetupEvents()
-{
-  //Subscribe to editevents
-  var editComplete = EditCompletedEvent.Subscribe(onEditComplete);
+In the case where features are created, modified, or deleted (whether directly or indirectly via an undo or redo), the `EditCompletedEventArgs` event argument contains lists of all creates, modified, and deletes by object id per MapMember (layer or standalone table). Note: by default the creates, modifies, and deletes are null. There is no cancelation possible via the EditCompletedEvent.
 
-  //Subscribe to row events
-  QueuedTask.Run(() =>
-  {
-    var featLayer = MapView.Active.GetSelectedLayers().First() as FeatureLayer;
-    var layerTable = featLayer.GetTable();
-
-    //Subscribe to row events for a layer
-    var rowCreateToken = RowCreatedEvent.Subscribe(onRowEvent, layerTable);
-    var rowChangeToken = RowChangedEvent.Subscribe(onRowEvent, layerTable);
-    var rowDeleteToken = RowDeletedEvent.Subscribe(onRowEvent, layerTable);
-  });
-
-  
-}
-
-protected Task onEditComplete(EditCompletedEventArgs args)
-{
-  //Show the count of features changed
-  Console.WriteLine("Creates: " + args.Creates.Values.Sum(list => list.Count).ToString());
-  Console.WriteLine("Modifies: " + args.Modifies.Values.Sum(list => list.Count).ToString());
-  Console.WriteLine("Deletes: " + args.Deletes.Values.Sum(list => list.Count).ToString());
-  return Task.FromResult(0);
-}
-
-protected void onRowEvent(RowChangedEventArgs args)
-{
-  //Show the type of edit
-  Console.WriteLine("RowEvent " + args.EditType.ToString());
-}
-
-```
-
-In this example, you select two features from a feature layer and delete them:
+EditCompletedEvent is a global event. It fires after any edit has completed on any dataset in any map within the current project. Note: EditCompletedEvent only fires **once** after the conclusion of all edits included within the edit operation execution or undo/redo.
 
 ```c#
+  private SubscriptionToken _token;
 
-  var featLayer = MapView.Active.GetSelectedLayers().First() as FeatureLayer;
-  var oid1 = ...
-  var oid2 = ...
+  //elsewhere, register for the event
+  _token = EditCompletedEvent.Subscribe(OnEditComplete);
 
-  var op = new EditOperation();
-  op.Name = string.Format("Deleted {0},{1}",oid1,oid2);
-  op.Delete(featLayer, new List<long> {oid1, oid2});
-  await op.ExecuteAsync();
-
-
-```
-
-The `op.ExecuteAsync()` will result in one EditCompletedEvent and two RowDeletedEvents being published. 
-
-The row events are published _during_ the execution of the edit operation, whereas the EditCompletedEvent is published _after_ the entire edit operation has completed. You can cancel the edit operation during the row events but not in the EditCompletedEvent. In each event type, the EventArgs object provides more information about the edit itself. In your customization, you can choose which event to subscribe to according to your needs.
-
-You should subscribe to events in a logical context. For example, you could set up the events in a module without any controls so that the events would fire globally for any project and any edit. Alternatively, you could set them up for a particular custom tool or toggle them through a button. Events should be unsubscribed when no longer required (e.g., on tool deactivate or module uninitialize) depending on how they were established.
-
-#### Row Events ####
-
-In ArcGIS Pro, the row events are public, but the subscription is on a per-dataset basis.
-To listen to `RowCreatedEvent`, `RowChangedEvent`, and `RowDeletedEvent`, you subscribe to a public event by calling the static Subscribe on the event and passing in the Table or FeatureClass. If there was an edit performed of a specific type on a specific table or feature class, an event would be raised, which would cause only the event handler that was passed into the Subscribe call with that table or feature class that was edited. 
-
-For example, table1 and table2 are two tables on a geodatabase and Subscribe was called on the RowCreatedEvent with Method1 as the event handler with the ArcGIS.Core.Data.Table object corresponding to table1 as the table argument. When a row is created in table1, only then is Method1 executed. Creating rows in table2 will not invoke Method1 (unless a second Subscribe call is made with Method1 with the ArcGIS.Core.Data.Table object corresponding to table1 as the table argument).
-
-```C#
-  public void Subscribe()
-  {
-    await QueuedTask.Run(() =>
-        {
-          using (var countiesFeatureClass = geodatabase.OpenDataset<FeatureClass>("Counties"))
-          {
-            var changedToken = RowChangedEvent.Subscribe(CountiesChangedEventHandler, countiesFeatureClass);
-          }
-        });
+  //unregister calling unsubscribe
+  if (_token != null) {
+    EditCompletedEvent.Subscribe(_token);
+    _token = null;
   }
 
-    private void CountiesChangedEventHandler(RowChangedEventArgs args)
-    {
-      var row = args.Row;
+  //Event handler
+  protected Task OnEditComplete(EditCompletedEventArgs args) {
+   
+     //Creates, Modifies, Deletes are all 'IReadOnlyDictionary<MapMember, IReadOnlyCollection<long>>'
+     //Check for null
+     if (args.Creates != null) {
+       foreach (var kvp in args.Creates) {
+         MapMember layerOrTable = kvp.Key;
+         IReadOnlyCollection<long> oids = kvp.Value;
 
-      //Keep in mind the modifications being performed also cause cascaded events to be generated
-      //So, make sure you have an "exit" condition, which makes sure there isn't an infinite loop of cascaded
-      //events causing either a Stack Overflow or the application to hang indefinitely. 
-      //An example of an exit condition is maintaining a list of objectIds processed by this handler, adding to the 
-      //list if the object id is seen the first time and escaping the handler if the objectid is seen again
-      //Another example is shown below
-      if (!Convert.ToString(row["STATE_NAME"]).Contains("_FIPS"))
-      {
-        row["STATE_NAME"] = String.Format("{0}_FIPS", row["STATE_NAME"]);
-        row.Store();
-      }
-    }
+         // TODO, handle creates 
+       }
+     }
+     ... etc ...
+     return Task.FromResult(0);
+  }
+        
+  //Elsewhere, perform an edit
+  editOp.Create(this.CurrentTemplate, geometry);
+  // Execute the operation
+  editOp.ExecuteAsync(); //EditCompletedEvent fires when
+                         //ExecuteAsync has finished
 
 ```
-Similar to EditOperation.Callback, CountiesChangedEventHandler serves as the delegate/callback to be called when the event is raised. When `RowChangedEvent.Subscribe` is executed, the callback specified is registered with the editor. It is only when the event is raised that the callback code will be executed.
 
-An important point to be noted is that `RowChangedEvent` is raised immediately when Row.Store()/Feature.Store() is executed. This means that, while the edit operation is executing, when the execution reaches the point when Row.Store is called, the execution control will be transferred immediately to the event handlers registered with the editor for RowChangedEvent before the next statement in the edit operation is executed. Effectively, even the event handler code is being executed in the transactional scope, and all the changes made to the datastore in the handler will also be rolled back if the edit operation is aborted. The same is true for `RowCreatedEvent` and `RowDeletedEvent`.
+### Row Events ###
 
-You can also abort an edit operation from within the event handler. The parameter on Subscribe is of type `EditEventArgs`, which has a `CancelEdit("errormessage")` method. This is equivalent to calling Abort on the EditOperation. 
+In ArcGIS Pro, the row events are public, but the subscription is on a per-dataset basis. To listen to `RowCreatedEvent`, `RowChangedEvent`, and `RowDeletedEvent`, you subscribe to a public event by calling the static Subscribe on the event and passing in the Table or FeatureClass for which you want to receive row level events. Use the row events to:
 
-The following are a few things to keep in mind:
+ * Make changes to the row being edited (changes become part of the ongoing transation)
+ * Validate row attributes that have been changed
+ * Cancel row transactions* (e.g. if they fail validation)
+ * Custom logging/audit trail
 
-* Do not dispose of the row obtained from RowChangedEventArgs/RowCreatedEventArgs/RowDeletedEventArgs. The same row could be used for calling more than one event handler.
-* The subscription must be performed on the MCT within `QueuedTask.Run()`. In the previous example, the Subscribe call is wrapped in QueuedTask.Run, but the actual code of the event handler is not. This is because the event handler will always be invoked on the MCT.
-* It is advisable to unsubscribe at an appropriate point in the code using the subscription token obtained when Subscribe is called.
+&#42;Feature creates on Hosted and Standard Feature Services cannot be cancelled.  
+&#42;Short transaction edits already committed within the ongoing transaction will not be undone.
+
+The row events are published _during_ the execution of the edit operation (whereas the `EditCompletedEvent` is published _after_ the entire edit operation has completed). For every individual create or edit, for every dataset for which you have registered, a corresponding RowEvent is fired. For example, if you create 3 features in an edit operation and you are registered for RowCreate events for the corresponding dataset(s), then you will receive 3 RowCreatedEvent callbacks - one for each create. Similarly for modifies or deletes. Each individual modify and delete results in a RowEvent being fired per edit per feature.
+
+A `RowChangedEventsArgs`, [topic 9815](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9815.html), with a [Row](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9823.html) property that is the row being created, modified, or deleted, is passed in as an argument to your RowEvent handler. You can query the Row using `Row.HasValueChanged` to determine which values have changed. You can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9820.html) method. Cancelling within a row event will cancel the entire transaction (and edit operation Execute will return false) rolling back all undo-able edits to that point. 
+
+In the following example, any changes to the "POLICE_DISTRICT" field in "crimes_fc" are validated. If a "POLICE_DISTRICT" value fails validation, the edit operation is cancelled.
+
+```c#
+  RowChangedEvent.Subscribe((rc) => {
+    //Validate any change to “police district”
+    if (rc.Row.HasValueChanged(rc.Row.FindField("POLICE_DISTRICT"))) {
+       if (FailsValidation(rc.Row["POLICE_DISTRICT"])) {
+          //Cancel edits with invalid “police district” values
+          rc.CancelEdit($"Police district {rc.Row["POLICE_DISTRICT"]} is invalid");
+       }
+     }
+   }, crimes_fc);
+
+```
+
+If you need to edit additional tables within the RowEvent you must use the `ArcGIS.Core.Data` API to edit the tables directly. Do not use a new edit operation to create or modify features or rows in your RowEvent callbacks. RowEvent callbacks are always called on the `QueuedTask` so there is no need to wrap your code within a `QueuedTask.Run` lambda.   
+
+Keep in mind that any modifications performed within the RowEvent handler also cause cascaded events to be generated. Make sure you have an exit condition to avoid infinite recursion. For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, consider tracking that feature's object id to ignore the corresponding RowChangedEvent your attribute change will generate. A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). 
+Also, do **not** dispose the row obtained from the RowChangedEventArgs. The same row can be used for calling more than one event handler.
+
+
+
+
+
+
+
+
 

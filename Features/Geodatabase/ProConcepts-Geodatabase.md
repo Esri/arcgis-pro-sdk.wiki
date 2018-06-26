@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          5/10/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -16,10 +16,11 @@ Visual Studio: 2015, 2017
 <!-- TO DO: Create a list of relative links for the sub-topics in this section.  For example:-->
 
 * [Architecture](#architecture)<br>
+  * [Resource Management](#resource-management)<br>
 * [Datastore](#datastore)<br>
-  * [Geodatabase](#geodatabase)<br>
-	* [QueryDef](#querydef) <br>
-	* [QueryTable](#querytable) <br>
+  * [Geodatabase](#mygeodatabase)<br>
+    * [QueryDef](#querydef) <br>
+    * [QueryTable](#querytable) <br>
   * [Database](#database)
     * [Query layers](#query-layers)
   * [Feature service](#feature-services)<br>
@@ -32,23 +33,24 @@ Visual Studio: 2015, 2017
     * [Feature class](#feature-class) <br>
     * [Feature dataset](#feature-dataset) <br>
     * [Relationship class](#relationship-class) <br>
-      * [Relationship classes in a feature service](#relationship-classes-in-a-feature-service) <br>
-    * [Attributed relationship classes](#attributed-relationship-class) <br>
-      * [Attributed relationship classes in a feature service](#attributed-relationship-classes-in-a-feature-service)
+    * [Attributed relationship classes](#attributed-relationship-classes) <br>
   * [Definitions](#definitions)<br>
   * [Fields](#fields)<br>
   * [Domains](#domains)<br>
   * [Subtypes](#subtypes)<br>
   * [Querying data](#querying-data)<br>
     * [QueryFilter](#queryfilter)<br>
-    * [Where clause](#where-clause)<br>
-    * [Selection](#selection)<br>
-    * [Search](#search)<br>
+      * [Where clause](#where-clause)<br>
+      * [ObjectID Queries](#objectid-queries)<br>
+      * [Selection](#selection)<br>
+      * [Search](#search)<br>
       * [Working with rows and features](#working-with-rows-and-features)
       * [Recycling](#recycling)
     * [SQL Syntax](#sql-syntax) <br>
-	* [Joins](#joins) <br>
-	* [When to use different query constructs](#when-to-use-different-query-constructs) <br>
+    * [Joins](#joins) <br>
+    * [Sorting Tables](#sorting-tables)<br>
+    * [Calculating Statistics](#calculating-statistics)<br>
+    * [When to use different query constructs](#when-to-use-different-query-constructs) <br>
   * [Versioning](#versioning) <br>
   * [Working with relationship classes](#working-with-relationship-classes) <br>
   * [Attachments](#attachments) <br>
@@ -59,11 +61,11 @@ Visual Studio: 2015, 2017
 * [Editing datastores](#editing-datastores) <br>
   * [Editing in add-in mode](#editing-in-addin-mode) <br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) <br>
-* [MCT exclusions](#mct-exclusions)
-* [Known issues](#known-issues)<br>
+* [Miscellaneous Topics](#miscellaneous-topics)
+  * [MCT exclusions](#mct-exclusions)
+  * [Unique instancing](#unique-instancing)
+  * [Known issues](#known-issues)<br>
 
-<!--   * [Archiving](#archiving) <br>-->
-<!-- [Topologies](#topologies) <br>-->
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -76,9 +78,63 @@ Visual Studio: 2015, 2017
 
 * The [ArcGIS.Core.Data API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6813.html) is a DML-only (Data Manipulation Language) API. This means that all schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on, need to be performed using the [Geoprocessing API](ProConcepts-Geoprocessing).
 
-* Almost all of the methods in the ArcGIS.Core.Data API should be called on the MCT. The triple-slash documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown.
+* Almost all of the methods in the ArcGIS.Core.Data API should be called on the Main CIM Thread (MCT), as stated in the API reference. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown.
 
-* To determine whether the lock on the file system (in the case of file geodatabases) and active connections (in the case of enterprise geodatabases) should be maintained, the API checks if there are any objects being used. Since this is a pure .NET SDK, the garbage collection disposes of objects that are out of scope. However, as [MSDN](https://msdn.microsoft.com/en-us/library/ee787088(v=vs.110).aspx#the_managed_heap) explains, "The intrusiveness (frequency and duration) of garbage collections is the result of the volume of allocations and the amount of survived memory on the managed heap." Thus, garbage collection frequency being indeterministic can cause the locks and connections to be released depending on when garbage collection runs. It is advisable to either use using blocks with ArcGIS.Core.Data objects or call Dispose on the objects after processing the data from the objects is complete. If Dispose is not called explicitly, there is no major harm done. The garbage collector will call Dispose before reclaiming memory. This is recommended for users who want maximum control of connections and file system locks.
+### Resource Management
+
+In the majority of cases you can safely rely on the built-in garbage collection provided by .NET to handle memory management issues. The garbage collector, when it runs, reclaims all the memory from “dead” .NET objects as well as compacting the memory used by “live” objects to reduce the size of the managed heap (you can read more about garbage collection [here](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals)). However, because the Pro SDK Core.Data API uses unmanaged resources (i.e. resources not managed by garbage collection), they must be explicitly released by the application. Unmanaged resources include file locks, database connections, and network connections, amongst others.
+
+There are two patterns in .NET for handling unmanaged resources, [an implicit control pattern that uses Object.Finalize](https://docs.microsoft.com/en-us/dotnet/api/system.object.finalize?view=netframework-4.7.1#System_Object_Finalize), and [an explicit control pattern that uses IDisposable.Dispose](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netframework-4.7.1#System_IDisposable_Dispose). The ArcGIS.Core.Data API provides both. The preferred pattern is to explicitly release the underlying unmanaged resources by calling Dispose once you are done using them. Dispose frees up the unmanaged resources releasing any underlying file locks or active database connections (You can also use a “using” construct that will call Dispose for you - there are many examples of “using” in the Pro snippets and samples). 
+
+The implicit control pattern that uses Finalize should be considered a fail-safe to allow unmanaged resources to still be freed even if the developer forgets to call Dispose or chooses not to. However, the unmanaged resources will not be freed until the object is garbage collected (at some future point in time) and so any file locks or database connections held by the object will remain in use until it is finalized. Depending on the implicit release of unmanaged resources can lead to unexpected behavior, such as resources still being locked, or connections consumed even though the object that acquired them has since gone out of scope.
+
+Although the usage of Dispose may appear obvious, developers should be careful about code that unintentionally acquires Core.Data instances. For example, consider code that chains together sequences of .NET calls to navigate across the geodatabase hierarchy. The following two statements that appear to be convenient and compact are actually problematic:  
+
+```C#
+Geodatabase gdb = featureLayer.GetFeatureClass().GetDatastore() as Geodatabase;
+```
+
+and 
+
+```C#
+var id = row.GetTable().GetID();
+```
+
+In the first case, a feature class instance is acquired and in the second case, a table instance is acquired and neither of them is disposed.  The developer is probably unaware that they indirectly instantiated a feature class and/or table instance that will hold on to their unmanaged resources until such a time as they are garbage collected. Instead, the correct way to code these statements is to explicitly acquire the Core.Data instances as variables and Dispose of them after their use. A using statement is a convenient way of accomplishing this:
+ 
+```C#
+using (FeatureClass featureClass = featureLayer.GetFeatureClass())
+using (Geodatabase gdb = featureClass.GetDatastore() as Geodatabase)
+{
+  // etc.
+}
+```
+
+```C#
+using (Table table = row.GetTable())
+{
+  var id = table.GetID();
+  // etc.
+}	
+```
+
+Another benefit to the using statement is that it will ensure Dispose is called even if your code, executing within the scope of the using, throws an exception.
+
+Another use case to consider is when an API method returns a list of Core.Data objects.  For example, consider `Table.GetControllerDatasets()`, which returns an `IReadOnlyList<Dataset>`.  In this case, a using statement is not sufficient, and each of the list items must be individually disposed.
+
+```C#
+  IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
+
+  // Do something with the list
+
+  foreach (Dataset dataset in controllerDatasets)
+  {
+    dataset.Dispose();
+  }
+```
+
+Once Dispose has been called on an instance, calling any of its methods or properties that access the unmanaged resource(s) (which is just about all of them) will result in an `ArcGIS.Core.ObjectDisconnectedException`.
+
 
 
 ### Datastore
@@ -89,15 +145,17 @@ In the ArcGIS.Core.Data API, [Datastore](http://pro.arcgis.com/en/pro-app/sdk/ap
 
 >Note: Datastore is an abstraction that is conceptually equivalent to Workspace in the ArcObjects API.
 
-#### Geodatabase
+<a id="mygeodatabase"></a>
+#### Geodatabase 
+Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service, or stored in a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, SAP HANA, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 
-Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service or a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
-
-<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center" height="600" width="1200" ></a>
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
 
 In the ArcGIS.Core.Data API, the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
-File geodatabases, enterprise geodatabases and web geodatabases (i.e., [feature service](#feature-services)) can be opened using the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14990.html) should be passed to the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14999.html) constructor as follows:
+File geodatabases, enterprise geodatabases and web geodatabases (i.e., [feature service](#feature-services)) can be opened using the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  
+
+To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14990.html) should be passed to the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14999.html) constructor as follows:
 
 ```C#
 Geodatabase fileGeodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
@@ -121,6 +179,8 @@ DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProper
 Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(connectionProperties);
 ```
 
+As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19545.html).  This can be useful if you wish to replace the User and Password properties inside a connection file.
+
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 
 ##### QueryDef
@@ -132,7 +192,7 @@ The [QueryDef](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14111.ht
 ```C#
 QueryDef queryDef = new QueryDef
 {
-  Tables      = "mdcTTHighways",
+  Tables      = "Highways",
   WhereClause = "TYPE = 'Paved Undivided'",
 };
 
@@ -162,7 +222,7 @@ using (RowCursor rowCursor = geodatabase.Evaluate(queryDef, false))
 
 The following are some things to consider when performing a QueryDef evaluation:
 
-* There cannot be more than one columns of the same name in the subfields in the QueryDef for enterprise geodatabases. This will throw a GeodatabaseEnterpriseException with the message "Only one spatial column is allowed for this operation."
+* There cannot be more than one column of the same name in the subfields in the QueryDef for enterprise geodatabases. 
 * Field Aliases are not supported in the Subfields property on the QueryDef.
 * When there is a Shape field specified in the subfields, the objects returned from the [RowCursor.Current](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7629.html) are Feature objects.
 * When there is a join involved, only the Shape field of the left side table in the join is supported for QueryDef evaluation.
@@ -171,9 +231,9 @@ The following are some things to consider when performing a QueryDef evaluation:
 
 ##### QueryTable
 
-Query tables are virtual tables that represent queries involving one or more tables from the **same** geodatabase. When the query table is created, it is returned as a read-only table or feature class depending on whether or not a shape column is involved. Some of the intended primary uses for the query table are adding the query table to the map as a layer, used as any other read-only table or feature class to perform a search to obtain a row cursor, and using the table to work with geoprocessing analysis tools. Selections are not supported on enterprise geodatabases. When added to the map, query tables are persisted within the project when saved. If changes are made to the tables involved in the query, they are reflected in the query table since it is a virtual table.
+Query tables are virtual tables that represent queries involving one or more tables from the **same** geodatabase. When the query table is created, it is returned as a read-only table or feature class depending on whether or not a shape column is involved. Some of the intended primary uses for the query table are adding the query table to the map as a layer, using it as any other read-only table or feature class to perform a search, and using the table to work with geoprocessing analysis tools. Selections against QueryTables are not supported on enterprise geodatabases. When added to the map, query tables are persisted within the project when saved. If changes are made to the tables involved in the query, they are reflected in the query table since it is a virtual table.
 
-To create a query table, the first step is to create a QueryDef. See [QueryDef](#querydef) for more information about obtaining a QueryDef. Once a QueryDef is available, a [QueryTableDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14547.html) is created using the QueryDef. In addition to the QueryDef, the name of the query table, a comma-delimited list of key fields to manufacture the ObjectID, and a Boolean property, MakeCopy, to be used when the key fields cannot be specified, are also available on the QueryTableDescription. When MakeCopy is set to true and the key fields are not set, a local copy of the data on the client is created to generate the query table. Finally, the QueryTableDescription is used to obtain an ArcGIS.Core.Data.Table by invoking the [Geodatabase.OpenQueryTable(QueryTableDescription)](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14519.html).
+To create a query table, the first step is to create a [QueryDef](#querydef).  The QueryDef is then used to create a [QueryTableDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14547.html). Other properties that can be set include the name of the query table, and a comma-delimited list of key fields to manufacture the ObjectID. When the MakeCopy boolean property is set to true, and the key fields are not set, a local client-side copy of the data is used to generate the query table. Finally, the QueryTableDescription is used to obtain an ArcGIS.Core.Data.Table by invoking  [Geodatabase.OpenQueryTable(QueryTableDescription)](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14519.html).
 
 ```C#
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
@@ -216,6 +276,12 @@ DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnecti
 Database database = new Database(databaseConnectionProperties); 
 ```
 
+DatabaseConnectionFile accepts a Uri to the file location of a .sde connection file.
+
+```C#
+Database database = new Database(new DatabaseConnectionFile(new Uri("path\\to\\.sde\\file")));
+```
+
 SQLiteConnectionPath accepts a Uri to the SQLite database file location.
 
 ```C#
@@ -228,7 +294,7 @@ A query layer allows the results of a SQL query to be accessed as a read-only ta
 
 1. Create a [QueryDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7517.html) using [Database.GetQueryDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6923.html). QueryDescription is described in more detail later in this section.
 2. Modify the QueryDescription (may not be required, depending on the query) with details such as object ID columns, shape type, SR ID, and spatial reference.
-3. Pass the QueryDescription to the [Database.OpenTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6928.html) to get a table or feature class representing a query layer
+3. Pass the QueryDescription to [Database.OpenTable](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6928.html) to get a table or feature class representing a query layer
 
 One requirement of a query layer is that it must have a unique ID. This can be a natural unique ID (an existing field used as the Object ID in ArcGIS) or a mapped unique ID (a virtual field created by mapping the values of one or more existing fields to an integer). The results of a query must have one of the following:
 
@@ -256,11 +322,11 @@ A QueryDescription is an intermediate object used in the creation of a table or 
 
 The GetQueryDescription method has the following three overloads:
 
-* GetQueryDescription(string tableName)—Creates a QueryDescription object associated with the single (i.e., standalone) table specified by the _tableName_ argument.  In other words, the resulting object will cause a query layer to be created with all the fields of a database table with default inferrences for parameters such as ShapeType, SpatialReference, and so on.
+* GetQueryDescription(string tableName)—Creates a QueryDescription object associated with the single (i.e., standalone) table specified by the _tableName_ argument.  In other words, the resulting object will cause a query layer to be created with all the fields of a database table with default inferences for parameters such as ShapeType, SpatialReference, and so on.
 * GetQueryDescription(ArcGIS.Core.Data.Table)—Given a reference to an ArcGIS.Core.Data.Table, this method can be used to discover the parameters of the corresponding query layer represented by the Table reference. This can also be useful to customize the query description before creating another table or feature class representing another query layer.
 * GetQueryDescription(string queryStatement, string queryLayerName)—When a query layer with custom fields or joins between _multiple_ tables is needed, the first parameter to this method is the string that specifies the required query and the second parameter is the name of the resulting query layer.
 
-The QueryDescription object defines several getters that can be used to determine what the query result will look like; for example, the [QueryDescription.GetFields()](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7522.html) method returns a read-only list for the query result. It also defines the following getters/setters that can be used to define how the query layer will be created:
+The QueryDescription object defines several getters that can be used to determine what the query result will look like; for example, the [QueryDescription.GetFields()](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7522.html) method returns a read-only list for the query result. QueryDescription also defines the following getters/setters that can be used to define how the query layer will be created:
 
 * GetSpatialReference/SetSpatialReference—The spatial reference that will be applied to the feature class when it is created; to define a spatial reference, the SetSpatialReference method should be used.
 * GetShapeType/SetShapeType—The type of geometry found in the shape field. If the shape field contains multiple geometry types, setting this property specifies which subset of rows will be retrieved from the query class (only rows matching a single geometry type can be used).
@@ -269,21 +335,21 @@ The QueryDescription object defines several getters that can be used to determin
 
 #### Feature services
 
-The [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class represents a feature service (i.e., web geodatabase) and provides access to the datasets contained in the feature service. The Geodatabase class has an overloaded constructor which takes a [ServiceConnectionProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7642.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
+The [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) class can represent a feature service (i.e., web geodatabase) and provide access to the datasets contained in that service. The Geodatabase class has an overloaded constructor which takes a [ServiceConnectionProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7642.html) object, which specifies the URL to the feature service and, optionally, the credentials to connect to the feature service. Whether the credentials are required depends on the feature service deployment type.
 
 The three kinds of environments in which feature services can be hosted are as follows:
-* Feature services hosted on ArcGIS Online
-* Feature services hosted on ArcGIS Server federated with Portal for ArcGIS
-* Feature services hosted on ArcGIS Server (without federation)
+* ArcGIS Online
+* ArcGIS Server sites federated with an ArcGIS Enterprise portal
+* Stand-alone ArcGIS Server sites (not federated with a portal)
 
-For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services hosted on ArcGIS Server federated with Portal for ArcGIS, the credentials must be specified by the user when adding the Portal for ArcGIS connection in ArcGIS Pro. For additional details, see [Add a portal connection](http://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
+For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](http://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
 
 ```C#
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("http://federated-server.com/server/rest/services/Hosted/CampusEditing/FeatureServer"));
 Geodatabase geodatabase = new Geodatabase(serviceConnectionProperties);
 ```
 
-For feature services hosted on an ArcGIS server (which is not federated with Portal for ArcGIS), the credentials must be passed in by assigning them to the User and Password properties on the ServiceConnectionProperties object.
+For feature services hosted on a stand-alone ArcGIS server site (which is not federated with an Enterprise portal), the credentials must be passed in by assigning them to the User and Password properties on the ServiceConnectionProperties object.
 
 ```C#
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("https://non-federated-server.com/arcgis/rest/services/UnitedStatesWest/FeatureServer"))
@@ -298,7 +364,7 @@ Geodatabase geodatabase = new Geodatabase(serviceConnectionProperties);
 
 A shapefile is a simple, non-topological format for storing the geometric location and attribute information of geographic features. Geographic features in a shapefile can be represented by points, lines, or polygons (areas). The datastore containing shapefiles can also contain dBASE tables, which can store additional attributes that can be joined to a shapefile's features.
 
-The only data types supported by shapefile via the [FileSystemDatastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15342.html) are [tables](#table) and [feature classes](#feature-class). Other than feature classes and tables, most dataset types are not supported by shapefile data stores. For example, neither [relationship classes](#relationship-class) nor [feature datasets](#feature-dataset) can be opened in shapefile FileSystemDatastore, and, by extension, neither can datasets that require feature datasets (such as topologies and utility networks).
+The only data types supported by shapefile via the [FileSystemDatastore](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15342.html) are [tables](#table) and [feature classes](#feature-class). Other than feature classes and tables, most dataset types are not supported by shapefile data stores. For example, neither [relationship classes](#relationship-class) nor [feature datasets](#feature-dataset) can be opened in shapefile datastores, and, by extension, neither can datasets that require feature datasets (such as topologies and utility networks).
 
 The following include some limitations you should take into consideration:
 
@@ -307,7 +373,7 @@ The following include some limitations you should take into consideration:
 * Annotation feature classes and dimension feature class are not supported.
 * QueryDefs are not supported.
 * Domains and rules are not supported.
-* Shapefiles cannot have only z-values. 
+* Enabling z-values on a Shapefile also requires enabling m-values. 
 * DateTime field values in shapefiles are not true DateTime values; rather, they are only Date values. If a DateTime value is stored in a shapefile DateTime field, the date portion of the value will be maintained correctly, but the time value will not. To model DateTime values in shapefiles, create one or more additional fields to store the time portion of the value. For example, one field could be used to store the number of seconds since midnight, or three fields could be used to store hours, minutes, and seconds separately.
 * Null values are not supported by shapefiles. One approach to working around this is to represent nulls using values that would not typically occur in the data. For example, in a shapefile containing cities, a value of –9999 could be used to represent a null (unknown) population.
 * Index names are not maintained on shapefiles. They will have the same name as the fields on which they were created.
@@ -403,6 +469,7 @@ In the geodatabase, attributes are managed in tables based on the following simp
 * A series of relational functions and operators (such as SQL) is available to operate on the tables and their data elements.
 
 <img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />  
+
 
 In the ArcGIS.Core.Data API, [Table](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7702.html) objects can be obtained in the following ways:
 
@@ -537,7 +604,7 @@ For more information on working with relationship classes, see [Working with rel
 
 ###### Relationship classes in a feature service
 
-Since relationship classes without a backing table are not first class entities in feature services, they do not have IDs or aliases assigned to them. Therefore, the only way to open non-attributed relationship classes is to specify the origin and destination layers that are involved in the relationship class.
+Since relationship classes without a backing table are not first-class entities in feature services, they do not have IDs or aliases assigned to them. Therefore, the only way to open non-attributed relationship classes is to specify the origin and destination layers that are involved in the relationship class.
 
 To open relationship classes from a Geodatabase object representing a feature service, the [Geodatabase.OpenRelationshipClass](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15003.html) method takes a pair of strings representing layer IDs of the origin and destination layers. The first parameter is the origin layer ID and the second parameter is the destination layer ID. The return value is an IReadOnlyList of Relationship class objects, because there could be more than one relationship between the specified layers. Note that the order of the parameters makes a difference as to what relationship classes are returned.
 
@@ -652,7 +719,7 @@ The following are the different types of domains in a geodatabase:
 * Coded value—Specifies a list of valid values, each with a string representation.
 * Range domains—Specifies a range of valid values through minimum and maximum numeric values.
 
-In the ArcGIS.Core.Data API, a [ArcGIS.Core.Data.Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) is a first class entity modeled as an abstract class. There are two classes, [RangeDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7551.html) and [CodedValueDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6886.html), that inherit from the [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) abstract class. The [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) provides access to the Name, FieldType, and Description of the [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html). [RangeDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7551.html) provides additional access to the Min and Max values. The [CodedValueDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6886.html) provides access to the code-value pairs returned as a C# Generic Sorted List of &lt;object,string&gt; where the key is the code.
+In the ArcGIS.Core.Data API, a [ArcGIS.Core.Data.Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) is a first-class entity modeled as an abstract class. There are two classes, [RangeDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7551.html) and [CodedValueDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6886.html), that inherit from the [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) abstract class. The [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) provides access to the Name, FieldType, and Description of the [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html). [RangeDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7551.html) provides additional access to the Min and Max values. The [CodedValueDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6886.html) provides access to the code-value pairs returned as a C# Generic Sorted List of &lt;object,string&gt; where the key is the code.
 
 Domains can be accessed in two ways.  If a Domain is accessed on the [Field](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7066.html) object's [GetDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7072.html) method. It returns a Domain reference, which has to be safely cast based on the underlying [Domain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6990.html) type: [CodedValueDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6886.html) or [RangeDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7551.html). The [GetDomain](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7072.html) method has an optional Subtype parameter. This can be used to obtain the domain assigned for the field corresponding to that subtype value represented by the Subtype object passed in as the argument. If there is no domain assigned for the specified subtype, a null value is returned. If there is no subtype passed in, the domain returned is the default domain for the field. If no domain is assigned to a field, a null value is returned.
 
@@ -791,6 +858,22 @@ The following are example statements:
 * 'Belmont' LIKE '%elmont%' (evaluates to true)
 * 'Belmont' LIKE 'Belmont_' (evaluates to false)
 * 'Belmont' LIKE 'Bel_ont' (evaluates to true)
+
+###### ObjectID Queries
+
+The `ObjectIDs` property on the QueryFilter class provides a shortcut for fetching a set of rows that correspond to a set of ObjectIDs.  Notably, some underlying database systems limit the number of values that can be specified within an SQL `in` clause.  This property works around this limitation by automatically breaking up the request into multiple requests,  as needed. The `ObjectIDs` property  can also be combined with a Where clause.
+
+```C#
+public RowCursor SearchingATable(Table table, IReadOnlyList<long> objectIDs)
+{
+  QueryFilter queryFilter = new QueryFilter()
+  {
+    ObjectIDs = objectIDs
+  };
+
+  return table.Search(queryFilter);
+}
+```
 
 ###### Selection
 
@@ -1008,6 +1091,110 @@ Some things to keep in mind about Joins:
 * Definitions are not supported on Joins since they are temporary in nature.
 * Selections on the Table obtained from the join are based on distinct values in the unique identifier column. So, if you have a Join using a relationship class that is a one-to-many relationship class and the same row on the left table matches multiple rows on the right table, the selection will return only one of the matches, but the search will return all of them.
 * Every attempt will be made to perform the join on the server side (executing the sql query, which would include the join to return the results) to improve performance. In some cases, this might not be possible (for example, when the left and right tables are from different datastores), and the join will be performed on the client side.
+* The `JoinDescription.ErrorOnFailureToProcessJoinOnServerSide` property can be set to force the join to take place on the server.  If the join cannot be executed on the server, an error is returned.
+
+##### Sorting Tables
+
+The geodatabase also provides the ability to create row cursors in a sorted order.  This is accomplished through the `Table.Sort()` method.  `Sort` takes a TableSortDescription object as an argument, which combines a QueryFilter and a set of SortDescriptions.
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableSortDescription.png "TableSortDescription class diagram")
+
+The SortDescription class allows sorting on a particular field.  Properties on this object allow the caller to specify whether the sort is ascending or descending, and case-sensitive or case-insensitive.
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SortDescriptionClass.png "SortDescription class diagram")
+
+The following snippet returns a sorts a *World Cities* table by country name, and then city name:
+
+```C#
+public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
+{
+  using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
+  {
+    Field countryField = featureClassDefinition.GetFields().First(x => x.Name.Equals("COUNTRY_NAME"));
+    Field cityNameField = featureClassDefinition.GetFields().First(x => x.Name.Equals("CITY_NAME"));
+
+    // Create SortDescription for Country field
+    SortDescription countrySortDescription = new SortDescription(countryField);
+    countrySortDescription.CaseSensitivity = CaseSensitivity.Insensitive;
+    countrySortDescription.SortOrder = SortOrder.Ascending;
+
+    // Create SortDescription for City field
+    SortDescription citySortDescription = new SortDescription(cityNameField);
+    citySortDescription.CaseSensitivity = CaseSensitivity.Insensitive;
+    citySortDescription.SortOrder = SortOrder.Ascending;
+
+    // Create our TableSortDescription
+    TableSortDescription tableSortDescription = new TableSortDescription(new List<SortDescription>() { countrySortDescription, citySortDescription });
+
+    return worldCitiesTable.Sort(tableSortDescription);
+  }
+}
+```
+
+##### Calculating Statistics
+
+The geodatabase provides powerful tools to calculate statistics on table fields.  These statistics are computed on the server if supported.  Statistics are calculated by calling the `CalculateStatistics()` method on the Table class.
+
+`CalculateStatistics()` takes a TableStatisticsDescription object to specify how the statistics should be calculated.  
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
+
+The QueryFilter property allows the table rows to be filtered before statistics calculation takes place.  The optional GroupBy property will group the rows together, and the optional OrderBy property will sort those groups.  If the underlying datastore doesn't support Group By and Order By (e.g., shape files), these properties are ignored.  
+
+Finally, the StatisticsDescriptions property contains a set of statistics to calculate.
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsDescriptionClass.png "StatisticsDescription class diagram")
+
+The StatisticsDescription class allows the caller to specify a set of different functions to calculate on a given field.  The classes above can be use to calculate multiple statistics on multiple fields in a single call to `Table.CalculateStatistics()`.
+
+The return value is a set of TableStatisticsResult objects.  If no GroupBy was specified, or if the underlying datastore doesn't support GroupBy, one TableStatisticsResult is returned.  Otherwise, one TableStatisticsResult instance is returned for each field grouping.
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultClass.png "TableStatisticsResult class diagram")
+
+The GroupBy property on the TableStatisticsResult object describes the grouping that was returned.  The key-value pair represents the Field and value of that field for the group.  One key-value pair is returned for each field in the original GroupBy.
+
+The StatisticsResults list contains a list of the statistics that were calculated.  
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsResultClass.png "StatisticsResult class diagram")
+
+In the StatisticsResults object, only the appropriate properties are filled-in, based on which statistics were requested for each field.
+
+For example, consider a Country table that contains three fields of interest— Region, Population_1990, and Population_2000.  There are four regions, "North", "South", "East" and "West."  For each of these regions we want to compute the sum and average of the Population_1990 and Population_2000 fields.  To perform this calculation, assemble a TableStatisticsDescription as follows:
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionExample.png "Example TableStatisticsDescription object")
+
+The `Table.CalculateStatistics()` method would return a list of TableStatisticsResults objects like the following:
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
+
+The following code sample matches the example above:
+```C#
+// Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
+public void CalculateStatistics(FeatureClass countryFeatureClass)
+{
+  using (FeatureClassDefinition featureClassDefinition = countryFeatureClass.GetDefinition())
+  {
+    // Get fields
+    Field regionField = featureClassDefinition.GetFields().First(x => x.Name.Equals("Region"));
+    Field pop1990Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_1990"));
+    Field pop2000Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_2000"));
+
+    // Create StatisticsDescriptions
+    StatisticsDescription pop1990StatisticsDescription = new StatisticsDescription(pop1990Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
+    StatisticsDescription pop2000StatisticsDescription = new StatisticsDescription(pop2000Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
+
+    // Create TableStatisticsDescription
+    TableStatisticsDescription tableStatisticsDescription = new TableStatisticsDescription(new List<StatisticsDescription>() { pop1990StatisticsDescription, pop2000StatisticsDescription });
+    tableStatisticsDescription.GroupBy = new List<Field>() { regionField };
+    tableStatisticsDescription.OrderBy = new List<SortDescription>() { new SortDescription(regionField) };
+
+    // Calculate Statistics
+    IReadOnlyList<TableStatisticsResult> statisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
+
+    // Code to process results goes here...
+  }
+}
+```
 
 ##### When to use different query constructs
 
@@ -1025,11 +1212,12 @@ There are many different constructs for querying data such as [searching a table
 
 Versioning allows multiple users to edit spatial and tabular data simultaneously in a long transactional environment. Users can directly modify the database without having to extract data or lock features in advance.
 
-The following are the three primary abilities that are provided by the API:
+The following are the four primary abilities that are provided by the API:
 
 * Lists all the versions in a geodatabase, including properties of the versions
-* Connects a specific version
+* Connect to a specific version
 * Lists the differences between Tables and FeatureClasses from different versions
+* Reconcile and post
 
 The [VersionManager](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) object can be accessed from the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object. [VersionManager](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. It should also be noted that [VersionManager](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) is only accessible if the [IsVersioningSupported](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7102.html) method on the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object returns true.
 
@@ -1051,6 +1239,8 @@ To find differences, one workflow could be as follows:
 5. Get the [DifferenceCursor](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6982.html) using the Differences method.
 
 The type of difference can be specified as a parameter to the [Differences](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7712.html) method using the [ArcGIS.Core.Data.DifferenceType](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6818.html) enum.
+
+Version differences is not yet supported on feature service workspaces.
 
 ```C#
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
@@ -1111,6 +1301,11 @@ using (VersionManager versionManager = geodatabase.GetVersionManager())
 }
 ```
 
+Reconciling and posting of versions is accomplished by the `Reconcile()` method on the Version class.  This method takes a `ReconcileDescription` object as an argument.  The object specifies the conflict resolution method, target version (use null to specify the default version), and whether or not to post after the reconcile (there is no separate Post method).
+
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileDescriptionClass.png "ReconcileDescription class diagram")  
+
+
 <!--#### Archiving-->
 
 #### Working with relationship classes
@@ -1156,18 +1351,18 @@ After getting the attachments from the row or feature, the getters and setters o
 
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7597.html) on the [Row](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) or [Feature](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7597.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments](ProSnippets-Geodatabase#deleting-attachments).
 
-#### Editing datastores
+### Editing datastores
 
 The ArcGIS.Core.Data API provides support for performing multiple edits as a single transaction (also known as long transactions). The following are the two modes under which editing in a transaction can be accomplished:
 
 * Editing in addin mode
 * Editing in standalone mode
 
-##### Editing in add-in mode
+#### Editing in add-in mode
 
 This is the normal mode of performing edits in a transaction while authoring add-ins for ArcGIS Pro. The [EditOperation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9482.html) class provides the support for editing in a transaction in ArcGIS Pro. For more details, see [Advanced Editing](ProConcepts-Editing#advanced-editing) in the ArcGIS Pro ProConcepts Editing documentation.
 
-##### Editing in stand-alone mode
+#### Editing in stand-alone mode
 
 When the ArcGIS.Core API is used outside ArcGIS Pro (for example, in a console application) using the [ArcGIS.CoreHost](proconcepts-CoreHost) API support, it is referred to as stand-alone mode. In this mode, when performing edits in a transaction, the [ArcGIS.Core.Data.Geodatabase.ApplyEdits](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7093.html) method should be used.
 
@@ -1222,11 +1417,40 @@ It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. F
 <!-- #### Topologies -->
 <!-- #### Query Classes -->
 
+### Miscellaneous topics
+
 #### MCT exclusions
 
 As explained previously, all methods in the ArcGIS.Core.Data API must be invoked on the Main CIM Thread (MCT). However, some exclusions exist. [ArcGIS.Core.Data.SpatialQueryFilter](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7679.html) and [ArcGIS.Core.Data.QueryFilter](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) can be constructed on any thread; however, [Search](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7716.html) using the QueryFilter still have to be called on the MCT.
 
 When in doubt, refer to the triple-slash document to determine whether the method can be invoked on any thread.
+
+#### Unique instancing
+
+If you have previously developed code in ArcObjects that depends on the unique instancing characteristics of the Geodatabase API, you can use the Handle property on the ArcGIS.Core.Data API to implement the equivalent logic in the Pro SDK. The Handle can be used for efficient use as a dictionary key and for equality checks equivalent to comparing the pointers in ArcObjects. 
+
+As previously mentioned in the opening Architecture section, remember to explicitly Dispose unmanaged resources.  For example, avoid code like the following:  
+
+```C#
+  if (row.GetTable().Handle == _handle)
+  {
+    //etc.
+  }
+```
+when evaluating an object’s handle . This code will instantiate a managed Core.Data table instance whose reference to unmanaged resources will not be released until it is garbage collected. This could also have additional negative consequences if the code were being called in a loop that was creating millions of table instances that were not being disposed and had to be garbage collected.
+ 
+Instead, an explicit reference to the table should be acquired each time and disposed after its Handle property has been evaluated.
+ 
+```C#
+  using (Table table = row.GetTable())
+  {
+    if (table.Handle == _handle)
+    {
+      // etc.
+    }
+  }
+```
+
 
 #### Known issues
 

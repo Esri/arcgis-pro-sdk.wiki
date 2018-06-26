@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -21,7 +21,7 @@ This ProGuide explains how to install, upgrade and uninstall ArcGIS Pro SDK for 
 ***
 
 **Important**  
-Starting with version 2.0, ArcGIS Pro SDK for .NET will be exclusively available as **vsix installer** packages only.  If you have previously installed ArcGIS Pro SDK for .NET using the msi mechanism, uninstall it from the control panel. 
+Starting with version 2.0, ArcGIS Pro SDK for .NET is exclusively available as **vsix installer** packages only.  If you have previously installed ArcGIS Pro SDK for .NET using the msi mechanism at 1.4 or earlier, uninstall it from the control panel. 
 
 ***
 

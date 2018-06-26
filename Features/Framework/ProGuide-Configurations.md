@@ -4,8 +4,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -37,7 +37,7 @@ In Visual Studio build the project and open the properties page of the MyConfigu
 
 ![ProGuide: Configuration Manager - Debugging and using a Configuration](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep2.png "Configuration Manager - Debugging and using a Configuration")
 
-The Managed Configuration template adds the correct command line parameter to your project automatically. When the project is built, a configuration package with a .ProConfigX file extension is installed to the default location for configurations: `%PUBLIC%\Documents\ArcGIS\ArcGISPro\Configurations`. 
+The Managed Configuration template adds the correct command line parameter to your project automatically. When the project is built, a configuration package with a .ProConfigX file extension is installed to the default location for configurations: `C:\Users\<Username>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. 
 
 Note: If you change the name of your configuration in the project you _must also change the name of the configuration_ in the command line switch on the Debug tab.
 

@@ -3,8 +3,8 @@ Language:              C# and Visual Basic
 Subject:               Framework
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/6/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/7/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -42,25 +42,11 @@ From the Visual Studio Build menu, click the Rebuild Solution menu item. This cr
 When you Build the add-in project, Visual Studio performs an incremental build. This means that if there are no code changes since the last build, the assemblies and add-ins are not recreated. Since you've deleted the add-in file (\*.esriAddinX file) from the C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro folder, ArcGIS Pro cannot load it.  A Rebuild in Visual Studio will remove all the intermediary and compiled files (including C:\Users\\\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\\*.esriAddinX file) and recreate them after compilation.
 
 ###### Cause 2   
-You have installed ArcGIS Pro 2.0. The add-in you are attempting to load has a `desktopVersion` attribute value in the config.daml file of 1.4 or earlier. Add-ins are only forwards compatible across minor releases. You can find the version of the add-in from the `desktopVersion` attribute value in the config.daml file.
+The add-in you are attempting to load has a higher (newer) `desktopVersion` attribute value in the config.daml file than the ArcGIS Pro version on your machine. For example, you have ArcGIS Pro 2.0 on your machine, but the add-in you're loading was created using ArcGIS Pro 2.2 SDK. You can find the version of the add-in from the `desktopVersion` attribute value in the config.daml file.
 
 ```xml
 ...
- <AddInInfo id="{979319f4-267c-4bf9-981b-a7e41c0cc9cc}" version="1.0" desktopVersion="1.4.xxxx">
-    <Name>ProAppModule1</Name>   
-    <Description>ProAppModule2 description</Description>
-    <Image>Images\AddinDesktop32.png</Image>
-```
-
-###### Solution  
-You must migrate your add-in to 2.0. 2.0 is a breaking change release. You may incur compiler errors when migrating your add-in that will have to be fixed. Consult the [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) for the migration procedure.
-
-###### Cause 3   
-The add-in you are attempting to load has a higher (newer) `desktopVersion` attribute value in the config.daml file than the ArcGIS Pro version on your machine. For example, you have ArcGIS Pro 1.2 on your machine, but the add-in you're loading was created using ArcGIS Pro 1.3 SDK. You can find the version of the add-in from the `desktopVersion` attribute value in the config.daml file.
-
-```xml
-...
- <AddInInfo id="{979319f4-267c-4bf9-981b-a7e41c0cc9cc}" version="1.0" desktopVersion="1.3.xxxx">
+ <AddInInfo id="{979319f4-267c-4bf9-981b-a7e41c0cc9cc}" version="1.0" desktopVersion="2.2.xxxx">
     <Name>ProAppModule1</Name>   
     <Description>ProAppModule2 description</Description>
     <Image>Images\AddinDesktop32.png</Image>
@@ -74,7 +60,9 @@ Upgrade the ArcGIS Pro version on your machine to match the add-in version. The 
 > * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
 > * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
-###### Cause 4
+Note: if the add-in you are attempting to load has a `desktopVersion` attribute value in the config.daml file of 1.4 or _earlier_ you must migrate your add-in to 2.0 or later. 2.0 was a breaking change release. You may incur compiler errors when migrating your add-in that will have to be fixed. Consult the [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) for the migration procedure.
+
+###### Cause 3
 The add-in you are attempting to load might not be digitally signed.  ArcGIS Pro on your system could be configured to load only digitally signed add-ins.  These settings are defined in ArcGIS Pro using the Add-In Manager. Add-In Manager can be accessed from Pro's backstage.  Using the Add-In Manager you can configure ArcGIS Pro to load only digitally signed add-ins.  
 
 ###### Solution  

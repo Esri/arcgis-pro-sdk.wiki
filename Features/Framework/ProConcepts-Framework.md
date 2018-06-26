@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017  
-ArcGIS Pro:    2.1  
+Date:          6/7/2018  
+ArcGIS Pro:    2.2  
 Visual Studio: 2015, 2017
  ```
 
@@ -56,6 +56,8 @@ Visual Studio: 2015, 2017
   * [Pane](#pane)
   * [Property sheet and page](#property-sheet-and-page)
   * [Tab and group](#tab-and-group)
+    * [Tab conditions](#tab-conditions)
+    * [Subgroups](#subgroups)
   * [Tool bar](#toolbar)
   * [Wizard](#wizard)
 * [UI controls](#ui-controls)
@@ -63,12 +65,15 @@ Visual Studio: 2015, 2017
   * [Circular animation](#circular-animation)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
+  * [TabIndicator](#tabindicator)
   * [Waiting cursor](#waiting-cursor)
 * [Run time API](#runtime-api)
   * [Events](#events)
     * [Publishing](#publishing)
     * [Subscribing](#subscribing)
     * [Subscribing using Strong References](#subscribing-using-strong-references)
+  * [RelayCommand](#relaycommand)
+  * [Check-in and Check-out licences](#check-in-and-check-out-licences)
   * [Undo/Redo framework](#undoredo-framework)
   * [Drag and drop support](#drag-and-drop-support)
     * [Drop support](#drop-support)
@@ -77,6 +82,11 @@ Visual Studio: 2015, 2017
       * [Dropping in a WPF window](#dropping-in-a-wpf-window)
       * [Custom drop handlers](#custom-drop-handlers)
     * [Drag support](#drag-support)
+  * [Notifications](#notifications)
+    * [Toast notifications](#toast-notifications)
+    * [Notifications dockpane](#notifications-dockpane)
+  * [Diagnostic Mode (event logging)](#diagnostic-mode-event-logging)
+    * [Diagnostic Counters](#diagnostic-counters)
   * [Working with Multithreading in ArcGIS Pro](#working-with-multithreading-in-arcgis-pro)
     * [Challenges for the Multithreading Programmer](#challenges-for-the-multithreading-programmer)
     * [The ArcGIS Pro Internal Threading Model](#the-arcgis-pro-internal-threading-model)
@@ -1712,6 +1722,74 @@ Tab groups are declared within a *tabGroups* collection element and consist of a
 ```
 Tab groups are typically used in situations where the user temporarily enters a mode, such as “editing graphic elements.” Tab groups are not usually used with tabs that are perpetually visible (global tabs). Tabs in a tab group should have the same *condition*. If any tab in a tab group has a relevant condition, the entire tab group is displayed.  
 
+### Tab Conditions
+Like controls, a tab’s relevance can be governed using a condition. The condition attribute is used to control whether or not the tab is visible, and thus available. Conditions are not used to control tab activation, only tab availability. If no condition is specified, the tab will always be visible. Groups within tabs are also conditional. This should prevent the need for creating multiple tabs that look nearly identical.
+
+To support accessibility, an appropriate keytip should be supplied for each Tab. The character/s chosen should make sense and should not conflict with any existing keytips; keytips can consist of multiple characters to disambiguate if necessary.
+
+### Subgroups
+Subgroups are optionally declared inside groups. Subgroups provide finer control over ribbon scaling and ensure that the user experience is optimal when the application window is resized. Each subgroup can hold up to 3 controls. A subgroup has two attributes: `size` and `verticalAlignment`
+```xml
+<subgroups>
+    <!-- Can only have 3 items in a subgroup-->
+    <subgroup id="esri_core_editBtns" size="MediumThenSmallWhenSmall" verticalAlignment="Center" >
+		<button refID="esri_core_editCutButton"/>
+		<button refID="esri_core_editCopyButton"/>
+		<button refID="esri_core_editCopyPaths"/> 
+    </subgroup>
+</subgroups>
+```
+
+verticalAlignment can be "Center" or "Top" (Default)
+
+size can be one of the following:
+
+|  **size Attribute**                 | **Description**                                                                                                                                                                                                                                                                                         |   
+|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| 
+| AlwaysLarge                         | Child controls always use a *Large* variant size no matter what the ribbon size is.   																																																					| 
+| AlwaysMedium                        | Child controls always use a *Medium* variant size no matter what the ribbon size is. 																																																					| 
+| AlwaysSmall                         | Child controls always use a *Small* variant size no matter what the ribbon size is.   																																																					| 
+| Default                             | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Medium* variant size when the ribbon size is *Medium*. They change to a *Small* variant size when the ribbon size is *Small*. This option provides the largest number of variants for child controls.   	| 
+| LargeThenMediumWhenMedium           | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Medium* variant size when the ribbon size is *Medium* or *Small*.																																			| 
+| LargeThenMediumWhenSmall            | Child controls use a *Large* variant size when the ribbon size is *Large* or *Medium*. They change to a *Medium* variant size when the ribbon size is *Small*.																																			| 
+| LargeThenSmallWhenMedium            | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Small* variant size when the ribbon size is *Medium* or *Small*. 																																			| 
+| LargeThenSmallWhenSmall             | Child controls use a *Large* variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*. 																																				| 
+| MediumThenSmallWhenMedium           | Child controls use a Medium variant size when the ribbon size is *Large*. They change to a *Small* variant size when the ribbon size is *Medium* or *Small*. 																																			| 
+| MediumThenSmallWhenSmall            | Child controls use a Medium variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*.   																																				| 
+
+![Subgroups.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
+![Subgroups2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
+![Subgroups3.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
+![Subgroups4.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
+
+Multiple subgroups can be declared within a group. 
+```xml
+<subgroups>
+	  	  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup1" verticalAlignment="Top" size="Default">
+			<button refID="esri_datasourcesraster_georefAutoFitToRefButton"/>
+			<button refID="esri_datasourcesraster_georefImportControlPointsButton"/>
+			<button refID="esri_datasourcesraster_georefAddControlPointsButton" separator="false" />
+		  </subgroup>
+		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup2" verticalAlignment="Center" size="LargeThenSmallWhenMedium">
+			<gallery refID="esri_datasourcesraster_georefXformTypesGallery"/>
+			<button refID="esri_datasourcesraster_georefAutoAdjustButton" separator="false" />	
+		  </subgroup>        
+		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup3" verticalAlignment="Top" size="MediumThenSmallWhenSmall">
+			<button refID="esri_datasourcesraster_georefUpdateDisplayButton"/>
+			<button refID="esri_datasourcesraster_georefResetXformButton"/>	
+		  </subgroup> 
+</subgroups>
+```
+	  
+Each of the subgroup can then be placed in a desired group(s).
+```xml
+<group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
+	        <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
+			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
+			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
+</group>
+```
+
 ## Toolbar
 
 The ribbon group supports an inner collection/grouping of controls into a toolbar. Toolbars are purely declarative, and their definition describes what the toolbar looks like according to how much space is available on the ribbon. Toolbars are designed to draw as one long control; if there are size constraints, the toolbar will stack its groups to save real estate. For example, when there is a lot of room on the ribbon, such as when the user expands the main window, all of the toolbar’s groups appear in one long row. As the application shrinks, the toolbar will move successive groups under one another. Only one toolbar should be declared in a group. The following example shows a toolbar with several combo boxes and buttons:  
@@ -1792,7 +1870,6 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 
 ![burgercontrol](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
-
 ### Circular animation
 
 The [circular animation control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
@@ -1836,6 +1913,43 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ```
 
 ![SearchTextBox-Auto](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+
+### TabIndicator
+
+Pro uses the TabIndicator [topic20582.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
+
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
+
+You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
+
+<img src="http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
+
+
+```xml
+...
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <!--Datatemplate to view the items in the  Sub Panel Indicator list box control-->
+            <DataTemplate x:Key="SubPanelListItem" DataType="{x:Type localMenu:OptionsMenuItem}">
+                <Image Stretch="Fill" Width="24" Height="24" Source="{Binding Path=ImageSource}" >
+                    <Image.ToolTip>
+                        <ToolTip Content="{Binding Path=OptionString}"/>
+                    </Image.ToolTip>
+                </Image>
+            </DataTemplate>
+...
+...
+ <Grid>
+        <StackPanel Grid.Row="0">
+            <frameworkControls:TabIndicator HorizontalAlignment="Stretch"
+                    Margin="0,0,6,0"
+                    HorizontalContentAlignment="Left"
+                    ItemTemplate="{StaticResource SubPanelListItem}"
+                    ItemsSource="{Binding OptionsMenu}" 
+                    SelectedItem="{Binding SelectedOption}">
+            </frameworkControls:TabIndicator>
+...
+```
 
 
 ### Waiting cursor
@@ -1889,11 +2003,68 @@ If you're raising multiple events in a short period of time and have noticed per
   
   FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
 ```
+## RelayCommand
+One of the important components of the Model-View-ViewModel (MVVM) programming pattern is the Command. Commands allow a separation between the view (user interface) and the command handler method via data binding.  Commands implement Microsoft's [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) interface which is part of the .NET Framework. ArcGIS Pro framework provides the `RelayCommands` class [topic10252](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10252.html) to implement a Command's "Execute" and "CanExecute" functionality. 
 
+The framework's RelayCommand implementation is different from other RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its `CanExecute` function ([topic10265](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10265.html)) will automatically be called several times a second. If you do not need this behavior, set `supportsOnUpdate` parameter to false in the appropriate constructor. If you do use this behavior, make sure you `Disconnect` ([topic10266](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10266.html)) the command from the pump when your dialog closes.
+
+RelayCommands automatically disable whenever the primary worker thread is busy. To override this behavior set `disableWhenBusy` parameter to false in the appropriate constructor.
+
+Note, RelayCommands in the message pump are automatically disabled once the Pro application begins to shutdown.
+
+## Check-in and Check-out licences
+
+For scenarios where the Pro application is using [concurrent use licensing](http://pro.arcgis.com/en/pro-app/get-started/concurrent-use-licenses.htm) add-ins can check out and in licenses from and to the shared pool of licenses respectively.
+
+License management within the concurrent use scenario is provided by the [ArcGIS.Core.Licensing.LicenseInformation](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8900.html) static class. Use `LicenseInformation` to check the availability of licenses, their expiration date, and to check them out and in. Calls to `LicenseInformation` to check out and in licenses in a non-concurrent use environment are ignored.
+
+In the following examples, all the available licenses are checked out via `LicenseInformation.CheckoutLicense` and stored in a list of licenses. A message box is opened showing the list of licenses checked out as well as any whose checkout failed. When the user acknowledges the message box all the checked out licenses are checked back in again via `LicenseInformation.CheckinLicense`.
+
+```c#
+
+using ArcGIS.Core.Licensing;
+
+internal class CheckoutButton : Button
+  {
+    protected override void OnClick()
+    {
+      StringBuilder sb = new StringBuilder();
+      StringBuilder sb2 = new StringBuilder();
+
+      List<LicenseCodes> checkedOut = new List<LicenseCodes>();
+      foreach (LicenseCodes lc in Enum.GetValues(typeof(LicenseCodes)))
+      {
+        if (LicenseInformation.IsAvailable(lc))
+        {
+          if (LicenseInformation.CheckoutLicense(lc))
+          {
+            checkedOut.Add(lc);
+            sb.AppendLine($"{lc.ToString()} successfully checked out");
+          }
+          else
+          {
+            sb2.AppendLine($"{lc.ToString()} IsAvailable but check out failed");
+          }
+        }
+      }
+      //User must acknowledge messagebox
+      System.Windows.MessageBox.Show(sb.ToString() + "\r\n\r\n" + sb2.ToString(),"Extensions checked out");
+
+      //check all the licenses back in again
+      foreach (var lc in checkedOut)
+        LicenseInformation.CheckinLicense(lc);
+
+    }
+  }
+```
+
+A message box similar to the following would be shown. It's exact content would be determined by your individual concurrent licensing setup:
+
+![checkout_msg.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
 
 ## Undo/Redo framework
 
-To participate in the undo/redo framework, an operation must be created and added to the appropriate **ArcGIS.Desktop.Framework.OperationManager**. There isn't one operation stack for the application, each pane and dock pane determines how its operations are managed. For example, different maps have their own operation stack; deleting a feature in one map will not be undoable if the focus switches to a different map. Although each pane and dock pane are given the opportunity to provide their own *OperationManager*, they can elect to share the same one. For example, all map panes rely on an *OperationManager* managed by a Map object. This way, all the map panes for the same map share the same *OperationManager*. In this case, deleting a feature will show up in the undo/redo stack for all map panes showing this map.  
+To participate in the undo/redo framework, an operation must be created and added to the appropriate **ArcGIS.Desktop.Framework.OperationManager**. Within the application, each pane and dock pane can have its own OperationManager that will determine how its operations are managed. For example, different maps have their own operation stack; deleting a feature in one map will not be undoable if the focus switches to a different map. Although each pane and dock pane are given the opportunity to provide their own *OperationManager*, most panes of a particular type elect to share the same one. For example, all map panes rely on an *OperationManager* managed by a Map object and, similarily, layout panes share the *OperationManager* managed by the Layout object. This way, all the map panes for the same map and all the panes for the same layout each share the same *OperationManager*. For example, deleting a feature will show up in the undo/redo stack for all map panes showing _that_ map and, similarly, deleting an element from a layout would show in the undo/redo stack for all layout panes showing _that_ layout.  
 
 To create an operation, add a class that derives from Operation, and call *Do()* or *DoAsync()* on the applicable *OperationManager*. If your operation requires data, pass this in using a constructor override.  
 
@@ -2072,6 +2243,123 @@ You can optionally change the drag adorner, which is a transparent image that sh
   uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
+## Notifications
+
+### Toast notifications
+
+Toast notifications appear as transient popups in the upper right corner of the screen and are used to make the user aware of some change in the system.  Notifications can come in from multiple points within the software and will stack up to four levels deep, appearing for a short time or until the user clicks on the notification.  Notifications are queued so that even if more than four come in during a short period, they all will eventually appear.
+
+Notifications can be associated with a title, a caption, and an image.  You also handle the click notification so that the Toast performs a particular action when clicked. Create a Notification using the `ArcGIS.Desktop.Framework.Notification` class, [topic10177.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10177.html). Add the notification to Pro via the static `ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()` method, [topic10141.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10141.html).
+
+```cs
+      Notification toast = new Notification();
+      toast.Title = "Attention!";
+      toast.Message = "This is an example notification";
+      toast.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
+
+      FrameworkApplication.AddNotification(toast);
+```
+
+### Notifications dockpane
+
+The Notifications dockpane provides a central place for users to see application and project notifications. Notifications are used throughout Pro and include software updates, display warnings, layer and package updates, and general messages.   
+Notifications are organized into two categories: Application and Project. To submit a notification to the Notifications Dockpane, use the `ArcGIS.Desktop.Framework.NotificationItem` class, [topic18271](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18271.html), and add the NotificationItem to the `ArcGIS.Desktop.Framework.NotificationManager` via `NotificationManager.AddNotification()`, [topic18300.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18300.html).  NotificationItems can specify a message, a longer detailed message, an image, a date, an action (i.e. a callback), and even a context menu item. The custom callback (if specified) controls what happens when a notification is clicked.  
+When a notification is received by the NotificationManager, the Notifications button in the upper-right corner of the Pro application has a blue dot indicating that notifications are available. Clicking on the button will show the Notification dockpane if it is not already visible. Refer to [ArcGIS Pro Notifications](http://pro.arcgis.com/en/pro-app/help/projects/arcgis-pro-notifications.htm).
+
+![Notifications2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
+
+![Notifications.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
+
+This code example creates a project-level notification item and a custom `delegate` for when the notification item is clicked. When the notification item is clicked, the delegate will be invoked (showing a message box in this particular case).
+
+```cs
+   //delegate is custom - your design (name, params, functionality, etc)
+    public delegate void MyCustomDelegate(int x);
+
+   ...
+    //Elsewhere....the callback itself for when the notification item is clicked
+    private void ShowMessage(int x)
+    {
+      System.Windows.MessageBox.Show("This is the delegate. Param x: " + x.ToString());
+    }
+    ...
+   
+    //Create a Notification Item in response to whichever event or circumstance
+    //
+    var custom_delegate = new MyCustomDelegate(ShowMessage);//optional - for callback
+
+    //Note: 2nd param: isApplicationLevel = true for application level, 
+    //                 isApplicationLevel = false for Project level
+    var ni = new NotificationItem("Module1_CustomNotification", false, "Custom Item", 
+                                  NotificationType.Custom, "some details here", true, 
+                                  DateTime.Now, "", "View Item", custom_delegate, 
+                                  new object[] { 3 }));
+
+    //add the notification item to the manager
+    //a blue dot will appear on the notifications icon on the Pro ribbon
+    NotificationManager.AddNotification(ni);
+    ...
+    
+```
+
+## Diagnostic Mode (event logging)
+
+ArcGISPro supports a diagnostic mode which is enabled through the following command line switch:
+
+    /enablediagnostics
+
+The mode provides a simple, single application wide logging facility (file based). Each logged event is simply a string with a time stamp and a type: warning, error, or information.  The log format and usage is similar to the Windows Event log but stored within an independent XML file.  Event strings can contain carriage returns and will be formatted neatly within the XML log file accordingly (see example below).
+
+Events written to the event log should be clear and unambiguous since they are intended to aid external users or developers in diagnosing issues. Like exception strings, diagnostic mode event strings are English only.
+
+WARNING: You should never log strings to the event log that might contain identifying information, passwords, or confidential information.
+
+A *fresh* empty log file is created each time the application is started. The log file is created within the user’s Documents folder under an ArcGIS\\Diagnostics subfolder.  The log file itself is called ArcGISProLog.xml.  If the log ever exceeds 10 MB, older entries will be aged out of the log.
+
+Example contents of a log:
+
+```xml
+<?xml version="1.0"?>
+<EventLog ver="1">
+  <Event time="Wed Oct 14 10:12:31 2015" type="Info">Application startup.</Event>
+  <Event time="Wed Oct 14 10:12:38 2015" type="Error">
+      An error was encountered when importing document “junk.mxd”.
+      One or more layers were invalid.
+  </Event>
+</EventLog>
+```
+
+3rd parties can add their own output to the event log using the [EventLog](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
+
+```cs
+  //class located in ArcGIS.Desktop.Framework.Utilities
+  public static class EventLog
+  {
+    public enum EventType
+    {
+      Error,
+      Warning,
+      Information
+    }
+
+    public static bool IsEnabled
+    public static void Write(EventType type, string entry, bool flush = false)
+  }
+```
+
+```cs
+EventLog.Write(EventLog.EventType.Warning, String.Format("Add-In {0} has been disabled due to an exception thrown during component initialization.", id));
+```
+
+### Diagnostic Counters
+
+The EventLog class also includes diagnostic counter methods which let you associate a count (or numeric value) with a named counter.  When the application running in diagnostic mode terminates, all of the currently registered counters will appear in a report at the end of the log.
+
+```cs
+EventLog.IncrementCounter("MyCounterName");
+```
+
+
 ## Working with Multithreading in ArcGIS Pro 
 
 ArcGIS Pro differs markedly from existing ArcGIS for Desktop applications in that it is built with a multithreaded architecture designed to leverage modern CPUs/GPUs with multiple execution cores. For the add-in developer extending ArcGIS Pro, this means an altered programming model and the need to familiarize yourself with a few new concepts that may appear puzzling at first. As with anything new, working with these patterns will gradually become easier, and the benefits of multithreading will become increasingly clear.  
@@ -2231,6 +2519,10 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 * The application busy state system where UI elements such as buttons and tools are automatically enabled and disabled when Tasks are running. Task execution can also be coordinated with critical phases such as view creation and application shutdown.
 
 * Queued Tasks are enlisted in the framework’s diagnostic facilities, when enabled. This lets developers monitor the sequence of running Tasks, the functions Tasks are executing, and the duration of execution. This kind of information is invaluable in debugging and performance analysis.
+
+**Blocking the Gui Thread**
+
+Care should be taken when writing the code that will be passed to the `QueuedTask.Run` within the lambda. Once inside the lambda, any code that triggers a popup or prompt (such as a `MessageBox`) or other UI window (e.g. a modal dialog) that _requires an acknowledgement_ from the user should be avoided. Displaying any such UI from within the `QueuedTask.Run` will block the QueuedTask (and all other operations queued on the QueuedTask) from proceeding. The only UI that should be shown from within a `QueuedTask.Run` is either Progress or Cancelable Progress. Both of these run asynchronously without blocking the QueuedTask. Refer to the [Progress and cancelation](#progress-and-cancelation) section below.
 
 **Acceptable cases for using Task.Run**
 
@@ -2503,3 +2795,124 @@ Note: not all classes that inherit from System.Windows.Freezable can be frozen. 
 [Best practices in Asynchronous Programming – Stephen Cleary](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx "Best practices in Asynchronous Programming – Stephen Cleary")
 
 [The MVVM design pattern - MSDN](https://msdn.microsoft.com/en-us/library/hh848246.aspx)
+
+
+<!--
+## Inter-application messaging
+
+The broadcast message API, provided by the Pro framework, allows message strings to be sent between running Pro instances on the same machine. The broadcast message API uses a publish/subscribe pattern.  Messages are transmitted across channels which establish a simple context for message passing.  Clients that are interested in receiving notifications of a particular type listen to the channel that interested parties have agreed on for the particular kind of event. 
+
+Messages consist of a channel, a message ID (user defined integer), and a message string. Subscribers will only receive messages associated with the channel (or channels) they have subscribed to. Developers define their own channels. 
+
+![Broadcast2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
+
+Messages are broadcast asynchronously, and can be both published and subscribed from any thread within the Pro process.  The process that publishes a message will not receive that same message (only other processes that are subscribed to the channel).  You cannot return information from Publish, but a subscriber can reply with its own message to accomplish two way, asynchronous communication.  
+
+### Publishing
+
+Publishing is accomplished using the static `ArcGIS.Desktop.Framework.Utilities.Broadcast` class, [topic16039.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic16039.html), and its [Publish](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic16044.html) method.
+
+Publishers must define their own unique channel identifier. This can be done by using a Guid or a pre-determined string identifier (whichever is preferred). Subscribers will use this same identifier to receive messages from the channel. Publishing is accomplished by specifying the channel along with the message ID and message string via the `Broadcast.Publish()` method. 
+
+```cs
+
+//Define the channel
+Guid module1_channel = typeof(Module1).GUID;
+
+// Send a message to all processes listening to module1_channel
+Broadcast.Publish(module1_channel, 101, "Hello There!"); 
+
+```
+
+### Subscribing
+
+Subscription is accomplished using the static `Broadcast.Subscribe` method, [topic16045.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic16045.html).
+
+The subscriber passes the channel id to which it will be subscribed along with a lambda to be called when a message is received on the matching channel.  The meaning of the integer and message arguments are entirely up to the implementor who defined the channel. Here is a complete implementation of publish and subscribe
+
+```cs
+using ArcGIS.Desktop.Framework.Utilities;
+
+Guid module1_channel = typeof(Module1).GUID;//some arbitrary unique identifier
+
+// Send a message to all processes listening to module1_channel
+Broadcast.Publish(module1_channel, 101, "Hello There!"); 
+...
+
+//This will be received when the Add-in is in another process
+Broadcast.Subscribe(module1_channel, (int msgID, string message) =>
+{
+  // Respond to message here.
+});
+```
+
+The Subscribe method returns an integer cookie which can be used later to unsubscribe (same as with the subscription pattern for Pro composite events).  All subscriptions are automatically terminated for a particular process when it is shutdown, so it isn’t necessary to unsubscribe unless you do not want your subscription to last for the life of a given Pro process.
+
+Broadcast messages come from a separate process, so a subscription lambda can be called at an inconvenient time such as when a modal dialog is open, or while the receiving application is in the busy state. It is the responsibility of the subscriber to handle these situations correctly especially if the subscription lambda requires user interaction (eg acknowledging a message box or other prompt).
+
+In this example, the subscriber checks to see if the application is busy or if the current thread it is being executed on is busy with a modal dialog. It the subscriber is busy, it pops a notification in the notification dock pane. If it is not busy, it pops a message box directly.
+
+```cs
+  using ArcGIS.Desktop.Framework.Utilities;
+  using ArcGIS.Desktop.Internal.Framework;
+  ...
+
+  private Guid _module1_channel = typeof(Module1).GUID;
+  private ulong _token = 0;
+  private static readonly object _lock = new object();
+
+  //Custom wrapper around Broadcast.Publish
+  public void PublishMessage(string message, NotificationType importance = NotificationType.Confirmation) {
+     Broadcast.Publish(_module1_channel, (int)importance, message);
+  }
+
+  //Custom delegate for the Notification Item used when the app is busy
+  public delegate void MyCustomDelegate(string text, string caption, string id);
+  private MyCustomDelegate _delegate = new MyCustomDelegate(ShowMessage);
+  private static int _count = 1;
+
+  //Start listening is executed from a button click, initialize event, some project 
+  //event, etc...
+  public void StartListening() {
+    lock(_lock) {
+      if (_token == 0) {
+        //Subscribe to the channel
+         _token = Broadcast.Subscribe(_module1_channel, (importance, message) => {
+
+         //this is our subscribe lambda
+         NotificationType msgType = (NotificationType)importance;
+         string caption = $"{this.Caption} Sample";
+         string text = $"{msgType}: {message}";
+
+         //deal with situation when the application is busy
+         //or user is interacting with modal dialog.
+         if (ArcGIS.Desktop.Framework.FrameworkApplication.IsBusy || 
+                System.Windows.Interop.ComponentDispatcher.IsThreadModal) {
+
+           //We'll show the message in the Notification dockpane. User can
+           //acknowledge it there
+           var id = $"Module1_Item{_count++}";
+           var ni = new NotificationItem(id, false, caption,
+                          msgType, message,
+                          _delegate, new object[] { text, caption, id});
+           NotificationManager.AddNotification(ni);
+         }
+         else {
+           //We're not busy - just pop it
+           MessageBox.Show(text, caption);
+         }
+       });
+     }
+   }     
+ }
+ ...
+
+  //Elsewhere - this is the Notification Item callback
+  private static void ShowMessage(string text, string caption, string id) {
+     MessageBox.Show(text, caption);
+     //Remove the notification once the user has clicked on it
+     NotificationManager.RemoveNotification(id);
+  }
+```
+
+-->

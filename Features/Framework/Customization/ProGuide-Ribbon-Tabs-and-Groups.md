@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -14,6 +14,7 @@ Visual Studio: 2015, 2017
 [Groups](#groups)<br>
 [How to add a popup to a group](#how-to-add-a-popup-to-a-group)<br>
 [How to modify the contents of a group](#how-to-modify-the-contents-of-a-group)<br>
+[Subgroups](#subgroups)<br>
 [Tabs](#tabs)<br>
 [Tab groups](#tab-groups)<br>
 [Toolbars](#toolbars)<br>
@@ -85,6 +86,68 @@ Like controls, existing groups can be modified using DAML files. The following e
    </groups>
 </updateModule>
 ```
+
+### Subgroups
+Subgroups are optionally declared inside groups. Subgroups provide finer control over ribbon scaling and ensure that the user experience is optimal when the application window is resized. Each subgroup can hold up to 3 controls. 
+```xml
+<subgroups>
+    <!-- Can only have 3 items in a subgroup-->
+    <subgroup id="esri_core_editBtns" size="MediumThenSmallWhenSmall" verticalAlignment="Center" >
+		<button refID="esri_core_editCutButton"/>
+		<button refID="esri_core_editCopyButton"/>
+		<button refID="esri_core_editCopyPaths"/> 
+    </subgroup>
+</subgroups>
+```
+A subgroup has two attributes: `size` and `verticalAlignment`.  `verticalAlignment` can be "Center" or "Top" (Default)
+`size' can be one of the following:
+
+|  **size Attribute**                 | **Description**                                                                                                                                                                                                                                                                                         |   
+|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| 
+| AlwaysLarge                         | Child controls always use a *Large* variant size no matter what the ribbon size is.   																																																					| 
+| AlwaysMedium                        | Child controls always use a *Medium* variant size no matter what the ribbon size is. 																																																					| 
+| AlwaysSmall                         | Child controls always use a *Small* variant size no matter what the ribbon size is.   																																																					| 
+| Default                             | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Medium* variant size when the ribbon size is *Medium*. They change to a *Small* variant size when the ribbon size is *Small*. This option provides the largest number of variants for child controls.   	| 
+| LargeThenMediumWhenMedium           | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Medium* variant size when the ribbon size is *Medium* or *Small*.																																			| 
+| LargeThenMediumWhenSmall            | Child controls use a *Large* variant size when the ribbon size is *Large* or *Medium*. They change to a *Medium* variant size when the ribbon size is *Small*.																																			| 
+| LargeThenSmallWhenMedium            | Child controls use a *Large* variant size when the ribbon size is *Large*. They change to a *Small* variant size when the ribbon size is *Medium* or *Small*. 																																			| 
+| LargeThenSmallWhenSmall             | Child controls use a *Large* variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*. 																																				| 
+| MediumThenSmallWhenMedium           | Child controls use a Medium variant size when the ribbon size is *Large*. They change to a *Small* variant size when the ribbon size is *Medium* or *Small*. 																																			| 
+| MediumThenSmallWhenSmall            | Child controls use a Medium variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*.   																																				| 
+
+![Subgroups.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
+![Subgroups2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
+![Subgroups3.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
+![Subgroups4.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
+
+Multiple subgroups can be declared within a group. 
+```xml
+<subgroups>
+	  	  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup1" verticalAlignment="Top" size="Default">
+			<button refID="esri_datasourcesraster_georefAutoFitToRefButton"/>
+			<button refID="esri_datasourcesraster_georefImportControlPointsButton"/>
+			<button refID="esri_datasourcesraster_georefAddControlPointsButton" separator="false" />
+		  </subgroup>
+		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup2" verticalAlignment="Center" size="LargeThenSmallWhenMedium">
+			<gallery refID="esri_datasourcesraster_georefXformTypesGallery"/>
+			<button refID="esri_datasourcesraster_georefAutoAdjustButton" separator="false" />	
+		  </subgroup>        
+		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup3" verticalAlignment="Top" size="MediumThenSmallWhenSmall">
+			<button refID="esri_datasourcesraster_georefUpdateDisplayButton"/>
+			<button refID="esri_datasourcesraster_georefResetXformButton"/>	
+		  </subgroup> 
+</subgroups>
+```
+	  
+Each of the subgroup can then be placed in a desired group(s).
+```xml
+<group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
+	        <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
+			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
+			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
+</group>
+```
+
 
 ### Tabs
 Once a group is declared, it can be referenced and placed on tabs. Tabs are declared as lists of groups within a tab's collection element. In the following example, previously declared groups are added to a new tab labeled “Map”.

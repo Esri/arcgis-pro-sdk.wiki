@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -19,10 +19,11 @@ Visual Studio: 2015, 2017
     * [Annotation feature class definition](#annotation-feature-class-definition)
  * [Annotation feature](#annotation-feature)
     * [Text graphic](#text-graphic)
+ * [Additional References](#additional-references)
 
 ## Architecture
-* The [ArcGIS.Core.Data.Mapping API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17397.html) builds upon the [ArcGIS.Core.Data API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6813.html) and a solid understanding of ArcGIS.Core.Data API concepts is recommended.
-* Similarly to the [ArcGIS.Core.Data API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6813.html), the [ArcGIS.Core.Data.Mapping API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17397.html) is a DML-only (Data Manipulation Language) API. This means that all schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on, need to be performed using the [Geoprocessing API](ProConcepts-Geoprocessing) or the user interface of ArcGIS Pro.
+* The [ArcGIS.Core.Data.Mapping API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17397.html) for annotation builds upon the [ArcGIS.Core.Data API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6813.html) and a solid understanding of ArcGIS.Core.Data annotation API concepts is recommended.
+* Similarly to the [ArcGIS.Core.Data API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6813.html), the [ArcGIS.Core.Data.Mapping API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17397.html) for annotation is a DML-only (Data Manipulation Language) API. This means that all schema creation and modification operations such as creating tables and feature classes, creating and modifying fields, enabling attachments, and so on, need to be performed using the [Geoprocessing API](ProConcepts-Geoprocessing) or the user interface of ArcGIS Pro.
 * Almost all of the methods in the [ArcGIS.Core.Data.Mapping API](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17397.html) should be called on the MCT. The triple-slash documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown.
 
 ## Annotation feature class
@@ -33,12 +34,14 @@ In the ArcGIS.Core.Data.Mapping API, the [AnnotationFeatureClass](http://pro.arc
 * From the [Geodatabase](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object:
 
 ```C#
-AnnotationFeatureClass annoFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("AnnotationFeatureClassName");
+AnnotationFeatureClass annoFeatureClass = 
+        geodatabase.OpenDataset<AnnotationFeatureClass>("AnnotationFeatureClassName");
 ```
 In the case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the annotation feature class.
 
 ```C#
-AnnotationFeatureClass annoFeatureClass = geodatabase.OpenDataset<AnnotationFeatureClass>("1");
+AnnotationFeatureClass annoFeatureClass = 
+                    geodatabase.OpenDataset<AnnotationFeatureClass>("1");
 ```
 * From the [AnnotationLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11366.html) object:
 
@@ -67,7 +70,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
   }
 }
 ```
-###### Opening AnnotationFeatureClass as a table
+#### Opening AnnotationFeatureClass as a table
 
 You can open a [AnnotationFeatureClass](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17412.html) object using the following code:
 
@@ -76,7 +79,7 @@ Table table = geodatabase.OpenDataset<Table>("FeatureClassName");
 ```
 The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS.Core.Data.Mapping.AnnotationFeatureClass object. You could cast the table reference as an AnnotationFeatureClass, and the cast would work as expected.
 
-###### Opening AnnotationFeatureClass as a feature class
+#### Opening AnnotationFeatureClass as a feature class
 
 You can open a [AnnotationFeatureClass](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17412.html) object using the following code:
 
@@ -125,7 +128,7 @@ There are three main properties of the CIMTextGraphic: the Text, the Shape, and 
 My <CLR red="255" green="0" blue="0">Special</CLR> Text
 ```
 
-The Shape of the CIMTextGraphic is the location the text is drawn at. This may be a [MapPoint](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8402.html) but is typically a [Polyline](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8660.html). [GeometryBag](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic19565.html) is occasionally used for text strings have individual word placements (multi-part text). A [Multipoint](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8538.html) is used in the case where each character has a specific placement, this type is produced by the label engines when placing curved text. When updating the Text of a CIMTextGraphic with a Multipoint or GeometryBag Shape, the Geometry will be synchronized with the characters and/or words in the string to maintain data integrity.
+The Shape of the CIMTextGraphic is the location the text is drawn at. This may be a [MapPoint](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8402.html) but is typically a [Polyline](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8660.html). [GeometryBag](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic19565.html) is occasionally used for text strings that have individual word placements (multi-part text). A [Multipoint](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic8538.html) is used in the case where each character has a specific placement, this type is produced by the label engines when placing curved text. When updating the Text of a CIMTextGraphic with a Multipoint or GeometryBag Shape, the Geometry will be synchronized with the characters and/or words in the string to maintain data integrity.
 
 The Symbol of a CIMTextGraphic is a [CIMSymbolReference](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5549.html) which contains the [CIMTextSymbol](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic5765.html) used to draw the graphic and optionally an identifier in the [SymbolName](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic5569.html) property for the symbol referenced from the symbol collection. The symbol collection is used by reference from the AnnotationFeatureClassDefinition to minimize the storage for each feature persisted. By referencing a shared symbol, the amount of repeated symbol information stored for each AnnotationFeature is reduced. However, CIMTextSymbol properties can be overridden to deviate from the referenced symbol collection symbol. The AnnotationFeature manages these overridden by comparing edits made to the CIMTextGraphic's symbol to the symbol referenced in the SymbolName property of the CIMSymbolReference. If the feature can be stored with overrides, it will be. Otherwise, the CIMTextGraphic will be disconnected from the symbol collection and the annotation feature will store the entire CIMTextSymbol. In most cases, this allows for CIMTextSymbol properties to be freely changed without worrying about storage implications. Note that AnnotationFeatureClassDefinition properties can designate that overrides are not allowed or that all symbols must reference a symbol collection symbol. If those properties are set and edits are made that violate those constraints, the edits will be rejected.
 
@@ -134,6 +137,7 @@ The Symbol of a CIMTextGraphic is a [CIMSymbolReference](http://pro.arcgis.com/e
 ```
 QueryFilter qf = new QueryFilter();
 qf.WhereClause = "OBJECTID < 100";
+//Note: this is a non-recycling cursor off the Table, ~not~ the layer
 using (RowCursor rowCursor = featureClass.Search(qf, false))
 {
   geodatabase.ApplyEdits(() =>
@@ -156,3 +160,7 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
   });
 }
 ```
+
+### Additional References
+
+The [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) and [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) give examples of building construction and editing tools for annotation. Refer to [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) for additional reference information relevant for annotation editing customizations.

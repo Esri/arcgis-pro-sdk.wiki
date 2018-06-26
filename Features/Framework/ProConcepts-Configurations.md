@@ -6,8 +6,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1  
+Date:          6/7/2018
+ArcGIS Pro:    2.2  
 Visual Studio: 2015, 2017
  ```
 
@@ -73,7 +73,7 @@ A configuration is a zip archive file with extension .proConfigX and an internal
 
 ## Compilation
 
-The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration).
+The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration).
 
 ![ManagedConfiguration](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template.png "Managed Configuration project template")
 
@@ -83,11 +83,11 @@ Configurations are singletons. Although any number of configurations can be inst
 
 Typically, you create a desktop short-cut per configuration you wish to run. Each shortcut contains the relevant /config:{Configuration_name} argument to make launching the different configurations trivial; this also allows you to easily jump between different configurations and the default application simply by starting Pro with a different desktop shortcut.
 
-A configuration can also be specified in the registry. When the registry is used, the configuration named in the registry is _always_ run for every session of Pro. The registry overrides any configuration specified on the command line. Consult [ArcGIS Pro Registry Keys, ConfigurationName](ArcGIS-Pro-Registry-Keys#configurationname) for more details.
+A configuration can also be specified in the registry. When the registry is used, the configuration named in the registry is _always_ run for every session of Pro. The registry overrides any configuration specified on the command line. Consult [ArcGIS Pro Registry Keys, ConfigurationName](ArcGIS-Pro-Registry-Keys#configurationname) and [ArcGIS Pro Registry Keys, Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders)  for more details.
 
 ## Installation
 
-Configurations use the same installation pattern as add-ins. Double-click the .proConfigX file to run "RegisterAddin.exe". "RegisterAddin.exe" validates the configuration and copies it to the configurations' well-known folder: `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten.
+Configurations use the same installation pattern as add-ins. Double-click the .proConfigX file to run "RegisterAddin.exe". "RegisterAddin.exe" validates the configuration and copies it to the configurations' well-known folder: `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten.
 
 ![install-configx](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/install-configx.png "Configuration Installation Utility")
 

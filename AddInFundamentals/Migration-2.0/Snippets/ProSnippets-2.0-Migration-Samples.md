@@ -4,8 +4,8 @@ Language:      c#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  esri, http://www.esri.com
-Date:          12/17/2017  
-ArcGIS Pro:    2.1 
+Date:          6/7/2018  
+ArcGIS Pro:    2.2 
 Visual Studio: 2015, 2017
 ```
 

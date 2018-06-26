@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -333,13 +333,13 @@ QueuedTask.Run(() =>
   Envelope leg_env = EnvelopeBuilder.CreateEnvelope(leg_ll, leg_ur);
 
   //Reference MF, create legend and add to layout
-  MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
-  if (mf == null)
+  MapFrame mapFrame = layout.FindElement("New Map Frame") as MapFrame;
+  if (mapFrame == null)
   {
     ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Map frame not found", "WARNING");
     return;
   }
-  Legend legendElm = LayoutElementFactory.Instance.CreateLegend(layout, leg_env, mf);
+  Legend legendElm = LayoutElementFactory.Instance.CreateLegend(layout, leg_env, mapFrame);
   legendElm.SetName("New Legend");
 });
 ```
@@ -360,9 +360,33 @@ grp2.SetName("Group in Group");
 ## Create scale bar
 ```cs
 Coordinate2D llScalebar = new Coordinate2D(6, 2.5);
-MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+MapFrame mapframe = layout.FindElement("New Map Frame") as MapFrame;
 //Note: call within QueuedTask.Run()
-LayoutElementFactory.Instance.CreateScaleBar(layout, llScalebar, mf);
+LayoutElementFactory.Instance.CreateScaleBar(layout, llScalebar, mapframe);
+```
+  
+## How to search for scale bars in a style
+```cs
+var arcgis_2d = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+QueuedTask.Run(() => {
+    var scaleBarItems = arcgis_2d.SearchScaleBars("Double Alternating Scale Bar");
+});
+
+```
+  
+## How to add a scale bar from a style to a layout
+```cs
+var arcgis_2dStyle = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+    QueuedTask.Run(() =>
+{
+    //Imperial Double Alternating Scale Bar
+    //Metric Double Alternating Scale Bar
+    //or just use empty string to list them all...
+    var scaleBarItem = arcgis_2d.SearchScaleBars("Double Alternating Scale Bar").FirstOrDefault();
+    Coordinate2D coord2D = new Coordinate2D(10.0, 7.0);
+    MapFrame myMapFrame = layout.FindElement("Map Frame") as MapFrame;
+    LayoutElementFactory.Instance.CreateScaleBar(layout, coord2D, myMapFrame, scaleBarItem);
+});
 ```
   
 ## Create NorthArrow
@@ -373,13 +397,34 @@ MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
 var northArrow = LayoutElementFactory.Instance.CreateNorthArrow(layout, llNorthArrow, mf);
 ```
   
+## How to search for North Arrows in a style
+```cs
+var arcgis_2dStyles = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+QueuedTask.Run(() => {
+    var scaleBarItems = arcgis_2dStyles.SearchNorthArrows("ArcGIS North 13");
+});
+```
+  
+## How to add a North Arrow from a style to a layout
+```cs
+var arcgis2dStyles = Project.Current.GetItems<StyleProjectItem>().First(si => si.Name == "ArcGIS 2D");
+QueuedTask.Run(() => {
+    var northArrowStyleItem = arcgis2dStyles.SearchNorthArrows("ArcGIS North 13").FirstOrDefault();
+    Coordinate2D nArrow = new Coordinate2D(6, 2.5);
+    MapFrame newFrame = layout.FindElement("New Map Frame") as MapFrame;
+    //Note: call within QueuedTask.Run()
+    var newNorthArrow = LayoutElementFactory.Instance.CreateNorthArrow(layout, nArrow, newFrame, northArrowStyleItem);
+});
+
+```
+  
 ## Create dynamic text
 ```cs
 var title = @"<dyn type = ""page"" property = ""name"" />";
-Coordinate2D llTitle = new Coordinate2D(6, 2.5);
-//Note: call within QueuedTask.Run()
-var titleGraphics = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, llTitle, null) as TextElement;
-titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
+        Coordinate2D llTitle = new Coordinate2D(6, 2.5);
+        //Note: call within QueuedTask.Run()
+        var titleGraphics = LayoutElementFactory.Instance.CreatePointTextGraphicElement(layout, llTitle, null) as TextElement;
+        titleGraphics.SetTextProperties(new TextProperties(title, "Arial", 24, "Bold"));
 ```
   
 ## Create dynamic table
@@ -390,17 +435,16 @@ QueuedTask.Run(() =>
   Coordinate2D tab_ll = new Coordinate2D(6, 2.5);
   Coordinate2D tab_ur = new Coordinate2D(12, 6.5);
   Envelope tab_env = EnvelopeBuilder.CreateEnvelope(tab_ll, tab_ur);
-  MapFrame mf = layout.FindElement("New Map Frame") as MapFrame;
+  MapFrame mapFrame = layout.FindElement("New Map Frame") as MapFrame;
   // get the layer
   MapProjectItem mapPrjItem = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(item => item.Name.Equals("Map"));
   Map theMap = mapPrjItem?.GetMap();
   var lyrs = theMap?.FindLayers("Inspection Point Layer", true);
   if (lyrs?.Count > 0) {
     Layer lyr = lyrs[0];
-    var table1 = LayoutElementFactory.Instance.CreateTableFrame(layout, tab_env, mf, lyr, new string[] { "No", "Type", "Description" });
+    var table1 = LayoutElementFactory.Instance.CreateTableFrame(layout, tab_env, mapFrame, lyr, new string[] { "No", "Type", "Description" });
   }
-});
-
+});        
 ```
   
 ## Change layout page size
@@ -553,6 +597,28 @@ QueuedTask.Run(() =>
 
   //Or delete all elements on a layout
   aLayout.DeleteElements(item => true);
+});
+```
+  
+## Set Halo property of North Arrow
+```cs
+//Assuming the selected item is a north arrow
+var northArrow = LayoutView.Active.GetSelectedElements().First();
+QueuedTask.Run(() =>
+{
+    //Get definition of north arrow...
+    var cim = northArrow.GetDefinition() as CIMMarkerNorthArrow;
+    //this halo symbol is 50% transparent, no outline (i.e. 0 width)
+    //First construct a polygon symbol to use in the Halo
+    //Polygon symbol will need a fill and a stroke
+    var polyFill = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.CreateRGBColor(0, 0, 0, 50));
+    var polyStroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 0);
+    var haloPoly = SymbolFactory.Instance.ConstructPolygonSymbol(polyFill, polyStroke);
+    //Set the north arrow defintion of HaloSymbol and HaloSize 
+    ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSymbol = haloPoly;
+    ((CIMPointSymbol)cim.PointSymbol.Symbol).HaloSize = 3;//size of the halo
+                                                          //set it back
+    northArrow.SetDefinition(cim);
 });
 ```
   

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -16,6 +16,7 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 * [Find a dockpane](#find-a-dockpane)<br>
 * [Customize initial position](#customize-initial-position)<br>
 * [Customize loading message](#customize-loading-message)<br>
+* [Support Undo/Redo](#support-undoredo)
 * [Support drag and drop](#support-drag-and-drop)<br>
 
 ### How to declare a dockpane
@@ -91,6 +92,40 @@ Use the **dock**, **dockWith**, **autoHide** attributes to set the initial docki
 
 ### Customize loading message
 During initialization, the framework provides a circular progressor that draws on top of the dockpane window. By default, the progressor displays the loading message as Loading _Caption_. The loading message can be optionally set in DAML using the **delayLoadMessage** attribute and updated at runtime.  
+
+### Support Undo/Redo
+
+Pro shows the undo and redo operations associated with the current _OperationManager_ on the Quick Access Toolbar, QAT &#40; refer to [Undo/Redo framework](ProConcepts-Framework#undoredo-framework) in the ProConcepts Framework&#41;. The operations (if any) shown on the Quick Access Toolbar are the operations from the OperationManager associated with the current dockpane or pane that has focus in the application. 
+
+```c#
+  public abstract class DockPane : PaneBase, IFrameworkWindow {
+    ...
+    public virtual OperationManager OperationManager { get; }
+    ...
+```
+
+Each time focus changes, Framework queries the focused dockpane (or pane) OperationManager property for its undo and redo operations for the QAT. In many cases, because Pro panes and dockpanes are usually sharing the _same_ OperationManager associated with the current map or layout, the QAT content does not change with the change in focus. For 3rd party dockpanes, the OperationManager property is **null** by default. Therefore, the undo/redo buttons on the QAT are usually disabled when a custom dockpane has focus. The user must switch focus back to a dockpane (or pane) that has a valid OperationManager for the undo/redo buttons to "re-enable", assuming there are active undoable and/or redoable operations present. 
+
+3rd party developers have 3 choices with regards to OperationManager and custom Dockpanes:
+
+ 1. Do nothing. Leave the OperationManager property null. This is the default.
+ 1. Share the OperationManager of the current map (or layout if your dockpane is associated with layout). This is the most common scenario.
+ 1. Provide your own OperationManager (not common).
+
+Option 1 has already been explained. A null OperationManager simply means the undo/redo disables when your dockpane is active.  
+Option 2, by sharing the OperationManager associated with the current map (or layout), the undo/redo stack on the QAT will show the undo/redo operations associated _with **that** map_ when your dockpane has focus. In practice, assuming all visible dockpanes are sharing the same OperationManager, the QAT undo/redo doesn't change as the user switches focus between the visible dockpanes (including your own). This is usually the desired behavior. To return the OperationManager associated with the current active map add the following code to your dockpane:  
+
+```c#
+  //Gets the OperationManager associated with the current map or null
+  public override OperationManager OperationManager {
+    get {
+        return MapView.Active?.Map.OperationManager;
+        //or LayoutView.Active... for the Layout
+   }
+ }
+```
+
+Option 3, if you are implementing your own operations then your dockpane may need to provide its _own_ OperationManager especially if you want your operations to be kept separate from any other operations being performed on the Pro UI. The [UndoRedo sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/UndoRedo) gives an example of implementing custom operations.
 
 ### Support drag and drop
 Dockpanes have the option of allowing the drop target to be either the entire dockable window or a specific control such as treeview or listview on the dockable window.

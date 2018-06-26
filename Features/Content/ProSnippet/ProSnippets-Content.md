@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -456,6 +456,48 @@ await QueuedTask.Run(() => canEdit1 = metadataItemToCheck.CanEdit());
 string syncedMetadataXml = string.Empty;
 await QueuedTask.Run(() => syncedMetadataXml = metadataItemToSync.Synchronize());
 
+```
+  
+## Item: Copy metadata from the source item's metadata: CopyMetadataFromItem
+```cs
+Item featureClassItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\regionFive.gdb\SourceFeatureClass");
+await QueuedTask.Run(() => metadataItemImport.CopyMetadataFromItem(featureClassItem));
+
+```
+  
+## Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata
+```cs
+await QueuedTask.Run(() => metadataItemImport.ImportMetadata(@"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCurrentMetadataStyle));
+
+```
+  
+## Item: export the metadata of the currently selected item: ExportMetadata
+```cs
+await QueuedTask.Run(() => metadataItemExport.ExportMetadata(@"E:\Temp\OutputXML.xml",  MDImportExportOption.esriCurrentMetadataStyle, MDExportRemovalOption.esriExportExactCopy));
+
+```
+  
+## Item: Save the metadata of the current item as XML: SaveMetadataAsXML
+```cs
+await QueuedTask.Run(() => metadataItemToSaveAsXML.SaveMetadataAsXML(@"E:\Temp\OutputXML.xml", MDSaveAsXMLOption.esriExactCopy));
+
+```
+  
+## Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML
+```cs
+await QueuedTask.Run(() => metadataItemToSaveAsHTML.SaveMetadataAsHTML(@"E:\Temp\OutputHTML.htm", MDSaveAsHTMLOption.esriCurrentMetadataStyle));
+
+```
+  
+## Item: Save the metadata of the current item using customized XSLT: SaveMetadataAsUsingCustomXSLT
+```cs
+await QueuedTask.Run(() => metadataItemToSaveAsUsingCustomXSLT.SaveMetadataAsUsingCustomXSLT(@"E:\Data\Metadata\CustomXSLT.xsl", @"E:\Temp\OutputXMLCustom.xml"));
+```
+  
+## Item: Upgrade the metadata of the current item: UpgradeMetadata
+```cs
+var fgdcItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\testData.gdb");
+await QueuedTask.Run(() => fgdcItem.UpgradeMetadata(MDUpgradeOption.esriUpgradeFgdcCsdgm));
 ```
   
 

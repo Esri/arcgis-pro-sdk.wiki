@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geoprocessing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -64,6 +64,31 @@ foreach (var gpItem in gpItems)
     // do something with the newTool
     // for example, add to a list to track or use them later
   }
+}
+```
+  
+## Stop a featureclass created with GP from automatically adding to the map
+```cs
+var GPresult = Geoprocessing.ExecuteToolAsync(tool_path, args, null, null, null, GPExecuteToolFlags.None);
+```
+  
+## Multi Ring Buffer
+```cs
+//The data referenced in this snippet can be downloaded from the arcgis-pro-sdk-community-samples repo
+//https://github.com/Esri/arcgis-pro-sdk-community-samples
+protected async Task<string> CreateRings(EditingTemplate currentTemplate)
+{
+    var valueArray = await QueuedTask.Run(() =>
+    {
+        return Geoprocessing.MakeValueArray(currentTemplate.MapMember.Name,
+             @"C:\Data\FeatureTest\FeatureTest.gdb\Points_MultipleRingBuffer",
+             new List<string> { "1000", "2000" }, "Meters", "Distance",
+             "ALL", "FULL");
+    });
+    IGPResult gpResult = await Geoprocessing.ExecuteToolAsync("Analysis.MultipleRingBuffer", valueArray);
+    return string.IsNullOrEmpty(gpResult.ReturnValue)
+         ? $@"Error in gp tool: {gpResult.ErrorMessages}"
+         : $@"Ok: {gpResult.ReturnValue}";
 }
 ```
   

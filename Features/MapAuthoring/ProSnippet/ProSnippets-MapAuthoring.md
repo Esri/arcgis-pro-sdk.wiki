@@ -4,486 +4,14 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## How to get a style in project by name
-```cs
-//Get all styles in the project
-var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
-
-//Get a specific style in the project by name
-StyleProjectItem style = ProjectStyles.First(x => x.Name == "NameOfTheStyle");
-```
-  
-## How to create a new style
-```cs
-//Full path for the new style file (.stylx) to be created
-string styleToCreate = @"C:\Temp\NewStyle.stylx";
-await QueuedTask.Run(() => StyleHelper.CreateStyle(Project.Current, styleToCreate));
-```
-  
-## How to add a style to project
-```cs
-//For ArcGIS Pro system styles, just pass in the name of the style to add to the project
-await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, "3D Vehicles"));
-
-//For custom styles, pass in the full path to the style file on disk
-string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, customStyleToAdd));
-
-```
-  
-## How to remove a style from project
-```cs
-//For ArcGIS Pro system styles, just pass in the name of the style to remove from the project
-await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, "3D Vehicles"));
-
-//For custom styles, pass in the full path to the style file on disk
-string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
-await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, customStyleToAdd));
-
-```
-  
-## How to add a style item to a style
-```cs
-public Task AddStyleItemAsync(StyleProjectItem style, StyleItem itemToAdd)
-{
-  return QueuedTask.Run(() =>
-  {
-    if (style == null || itemToAdd == null)
-      throw new System.ArgumentNullException();
-
-    //Add the item to style
-    style.AddItem(itemToAdd);
-  });
-}
-```
-  
-## How to remove a style item from a style
-```cs
-public Task RemoveStyleItemAsync(StyleProjectItem style, StyleItem itemToRemove)
-{
-  return QueuedTask.Run(() =>
-  {
-    if (style == null || itemToRemove == null)
-      throw new System.ArgumentNullException();
-
-    //Remove the item from style
-    style.RemoveItem(itemToRemove);
-  });
-}
-```
-  
-## How to determine if a style can be upgraded
-```cs
-//Pass in the full path to the style file on disk
-public async Task<bool> CanUpgradeStyleAsync(string stylePath)
-{
-  //Add the style to the current project
-  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
-  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
-
-  //returns true if style can be upgraded
-  return style.CanUpgrade;
-}
-```
-  
-## How to determine if a style is read-only
-```cs
-//Pass in the full path to the style file on disk
-public async Task<bool> IsReadOnly(string stylePath)
-{
-  //Add the style to the current project
-  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
-  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
-
-  //returns true if style is read-only
-  return style.IsReadOnly;
-}
-```
-  
-## How to determine if a style is current
-```cs
-//Pass in the full path to the style file on disk
-public async Task<bool> IsCurrent(string stylePath)
-{
-  //Add the style to the current project
-  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
-  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
-
-  //returns true if style matches the current Pro version
-  return style.IsCurrent;
-}
-```
-  
-## How to upgrade a style
-```cs
-//Pass in the full path to the style file on disk
-public async Task<bool> UpgradeStyleAsync(string stylePath)
-{
-  bool success = false;
-
-  //Add the style to the current project
-  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
-  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
-
-  //Verify that style can be upgraded
-  if (style.CanUpgrade)
-  {
-    success = await QueuedTask.Run(() => StyleHelper.UpgradeStyle(style));
-  }
-  //return true if style was upgraded
-  return success;
-}
-```
-  
-## How to construct a point symbol of a specific color and size
-```cs
-await QueuedTask.Run(() =>
-{
-  CIMPointSymbol pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0);
-});
-```
-  
-## How to construct a point symbol of a specific color, size and shape
-```cs
-await QueuedTask.Run(() =>
-{
-  CIMPointSymbol starPointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
-});
-```
-  
-## How to construct a point symbol from a marker
-```cs
-await QueuedTask.Run(() =>
-{
-  CIMMarker marker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.GreenRGB, 8.0, SimpleMarkerStyle.Pushpin);
-  CIMPointSymbol pointSymbolFromMarker = SymbolFactory.Instance.ConstructPointSymbol(marker);
-});
-```
-  
-## How to construct a point symbol from a file on disk
-```cs
-//The following file formats can be used to create the marker: DAE, 3DS, FLT, EMF, JPG, PNG, BMP, GIF
-CIMMarker markerFromFile = await QueuedTask.Run(() => SymbolFactory.Instance.ConstructMarkerFromFile(@"C:\Temp\fileName.dae"));
-
-CIMPointSymbol pointSymbolFromFile = SymbolFactory.Instance.ConstructPointSymbol(markerFromFile);
-
-```
-  
-## How to construct a polygon symbol of specific color and fill style
-```cs
-CIMPolygonSymbol polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
-
-```
-  
-## How to construct a polygon symbol of specific color, fill style and outline
-```cs
-CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
-CIMPolygonSymbol fillWithOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, outline);
-
-```
-  
-## How to construct a polygon symbol without an outline
-```cs
-CIMPolygonSymbol fillWithoutOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, null);
-
-```
-  
-## How to construct a line symbol of specific color, size and line style
-```cs
-CIMLineSymbol lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
-
-```
-  
-## How to construct a line symbol from a stroke
-```cs
-CIMStroke stroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2.0);
-CIMLineSymbol lineSymbolFromStroke = SymbolFactory.Instance.ConstructLineSymbol(stroke);
-
-```
-  
-## How to construct a multilayer line symbol with circle markers on the line ends
-```cs
-//These methods must be called within the lambda passed to QueuedTask.Run
-var lineStrokeRed = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 4.0);
-var markerCircle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Circle);
-markerCircle.MarkerPlacement = new CIMMarkerPlacementOnVertices()
-{
-  AngleToLine = true,
-  PlaceOnEndPoints = true,
-  Offset = 0
-};
-var lineSymbolWithCircles = new CIMLineSymbol()
-{
-  SymbolLayers = new CIMSymbolLayer[2] { markerCircle, lineStrokeRed }
-};
-
-```
-  
-## How to construct a multilayer line symbol with an arrow head on the end
-```cs
-//These methods must be called within the lambda passed to QueuedTask.Run
-var markerTriangle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Triangle);
-markerTriangle.Rotation = -90; // or -90
-markerTriangle.MarkerPlacement = new CIMMarkerPlacementOnLine() { AngleToLine = true, RelativeTo = PlacementOnLineRelativeTo.LineEnd };
-
-var lineSymbolWithArrow = new CIMLineSymbol()
-{
-  SymbolLayers = new CIMSymbolLayer[2] { markerTriangle,
-              SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 2)
-          }
-};
-
-```
-  
-## How to get symbol reference from a symbol
-```cs
-CIMPolygonSymbol symbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB);
-
-//Get symbol reference from the symbol
-CIMSymbolReference symbolReference = symbol.MakeSymbolReference();
-
-```
-  
-## How to search for a specific item in a style
-```cs
-public Task<SymbolStyleItem> GetSymbolFromStyleAsync(StyleProjectItem style, string key)
-{
-  return QueuedTask.Run(() =>
-  {
-    if (style == null)
-      throw new System.ArgumentNullException();
-
-    //Search for a specific point symbol in style
-    SymbolStyleItem item = (SymbolStyleItem)style.LookupItem(StyleItemType.PointSymbol, key);
-    return item;
-  });
-}
-```
-  
-## How to search for point symbols in a style
-```cs
-public Task<IList<SymbolStyleItem>> GetPointSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for point symbols
-  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PointSymbol, searchString));
-}
-```
-  
-## How to search for line symbols in a style
-```cs
-public Task<IList<SymbolStyleItem>> GetLineSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for line symbols
-  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.LineSymbol, searchString));
-}
-```
-  
-## How to search for polygon symbols in a style
-```cs
-public async Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for polygon symbols
-  return await QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PolygonSymbol, searchString));
-}
-```
-  
-## How to search for colors in a style
-```cs
-public async Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for colors
-  return await QueuedTask.Run(() => style.SearchColors(searchString));
-}
-```
-  
-## How to search for color ramps in a style
-```cs
-public async Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  //StyleProjectItem can be "ColorBrewer Schemes (RGB)", "ArcGIS 2D"...
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for color ramps
-  //Color Ramp searchString can be "Spectral (7 Classes)", "Pastel 1 (3 Classes)", "Red-Gray (10 Classes)"..
-  return await QueuedTask.Run(() => style.SearchColorRamps(searchString));
-}
-```
-  
-## How to search for north arrows in a style
-```cs
-public Task<IList<NorthArrowStyleItem>> GetNorthArrowsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for north arrows
-  return QueuedTask.Run(() => style.SearchNorthArrows(searchString));
-}
-```
-  
-## How to search for scale bars in a style
-```cs
-public Task<IList<ScaleBarStyleItem>> GetScaleBarsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for scale bars
-  return QueuedTask.Run(() => style.SearchScaleBars(searchString));
-}
-```
-  
-## How to search for label placements in a style
-```cs
-public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(StyleProjectItem style, string searchString)
-{
-  if (style == null)
-    throw new System.ArgumentNullException();
-
-  //Search for standard label placement
-  return QueuedTask.Run(() => style.SearchLabelPlacements(StyleItemType.StandardLabelPlacement, searchString));
-}
-```
-  
-## How to set symbol for a feature layer symbolized with simple renderer
-```cs
-public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolToApply)
-{
-  if (ftrLayer == null || symbolToApply == null)
-    throw new System.ArgumentNullException();
-
-  return QueuedTask.Run(() =>
-  {
-
-    //Get simple renderer from the feature layer
-    CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
-    if (currentRenderer == null)
-      return;
-
-    //Set symbol's real world setting to be the same as that of the feature layer
-    symbolToApply.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
-
-    //Update the symbol of the current simple renderer
-    currentRenderer.Symbol = symbolToApply.MakeSymbolReference();
-    //Update the feature layer renderer
-    ftrLayer.SetRenderer(currentRenderer);
-  });
-}
-
-```
-  
-## How to apply a symbol from style to a feature layer
-```cs
-public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, SymbolStyleItem symbolItem)
-{
-  if (ftrLayer == null || symbolItem == null)
-    throw new System.ArgumentNullException();
-
-  return QueuedTask.Run(() =>
-  {
-    //Get simple renderer from the feature layer
-    CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
-    if (currentRenderer == null)
-      return;
-    //Get symbol from the SymbolStyleItem
-    CIMSymbol symbol = symbolItem.Symbol;
-
-    //Set symbol's real world setting to be the same as that of the feature layer
-    symbol.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
-
-    //Update the symbol of the current simple renderer
-    currentRenderer.Symbol = symbol.MakeSymbolReference();
-    //Update the feature layer renderer
-    ftrLayer.SetRenderer(currentRenderer);
-  });
-}
-
-```
-  
-## How to apply a point symbol from a style to a feature layer
-```cs
-// var map = MapView.Active.Map;
-// if (map == null)
-//        return;
-// var pointFeatureLayer =
-//       map.GetLayersAsFlattenedList()
-//          .OfType<FeatureLayer>()
-//         .Where(fl => fl.ShapeType == esriGeometryType.esriGeometryPoint);
-//   await ApplySymbolToFeatureLayerAsync(pointFeatureLayer.FirstOrDefault(), "Fire Station");
-
-public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string symbolName)
-{
-  return QueuedTask.Run(async () =>
-  {
-          //Get the ArcGIS 2D System style from the Project
-          var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
-
-          //Search for the symbolName style items within the ArcGIS 2D style project item.
-          var items = await QueuedTask.Run(() => arcGIS2DStyle.SearchSymbols(StyleItemType.PointSymbol, symbolName));
-
-          //Gets the CIMSymbol
-          CIMSymbol symbol = items.FirstOrDefault().Symbol;
-
-          //Get the renderer of the point feature layer
-          CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
-
-          //Set symbol's real world setting to be the same as that of the feature layer
-          symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
-
-          //Apply the symbol to the feature layer's current renderer
-          renderer.Symbol = symbol.MakeSymbolReference();
-
-          //Appy the renderer to the feature layer
-          featureLayer.SetRenderer(renderer);
-  });
-}
-```
-  
-## How to apply a color ramp from a style to a feature layer
-```cs
-public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields)
-{
-
-    StyleProjectItem style =
-      Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ColorBrewer Schemes (RGB)");
-    if (style == null) return;
-    var colorRampList = await QueuedTask.Run(() => style.SearchColorRamps("Red-Gray (10 Classes)"));
-    if (colorRampList == null || colorRampList.Count == 0) return;
-    CIMColorRamp cimColorRamp = null;
-    CIMRenderer renderer = null;
-    await QueuedTask.Run(() =>
-    {
-        cimColorRamp = colorRampList[0].ColorRamp;
-        var rendererDef = new UniqueValueRendererDefinition(fields, null, cimColorRamp);
-        renderer = featureLayer?.CreateRenderer(rendererDef);
-        featureLayer?.SetRenderer(renderer);
-    });
-
-}
-
-```
-  
 ## Get the active map
 ```cs
 Map map = MapView.Active.Map;
@@ -567,11 +95,14 @@ public static IReadOnlyList<Map> GetMapsFromMapPanes()
 }
 ```
   
-## Find a layers using partial name search
+## Change the Map name
 ```cs
-Map map = MapView.Active.Map;
-IEnumerable<Layer> matches = map.GetLayersAsFlattenedList().Where(l => l.Name.IndexOf(partialName, StringComparison.CurrentCultureIgnoreCase) >= 0);
-
+MapView.Active.Map.SetName("Test");
+```
+  
+## Renames the caption of the pane
+```cs
+ProApp.Panes.ActivePane.Caption = "Caption";
 ```
   
 ## Create and add a layer to the active map
@@ -591,6 +122,112 @@ string url = @"c:\data\project.gdb\roads";  //FeatureClass of a FileGeodatabase
 Uri uri = new Uri(url);
 await QueuedTask.Run(() => LayerFactory.Instance.CreateLayer(uri, MapView.Active.Map));
 
+```
+  
+## Add a WMS service
+```cs
+// Create a connection to the WMS server
+var serverConnection = new CIMInternetServerConnection { URL = "URL of the WMS service" };
+var connection = new CIMWMSServiceConnection { ServerConnection = serverConnection };
+
+// Add a new layer to the map
+QueuedTask.Run(() =>
+{
+    var layer = LayerFactory.Instance.CreateLayer(connection, MapView.Active.Map);
+});
+```
+  
+## Move a layer in the 2D group to the 3D Group in a Local Scene
+```cs
+//The layer in the 2D group to move to the 3D Group in a Local Scene
+var layer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+QueuedTask.Run(() => {
+    //Get the layer's definition
+    var lyrDefn = layer.GetDefinition() as CIMBasicFeatureLayer;
+    //setting this property moves the layer to 3D group in a scene
+    lyrDefn.IsFlattened = false;
+    //Set the definition back to the layer
+    layer.SetDefinition(lyrDefn);
+});
+```
+  
+## Create a New Elevation Surface
+```cs
+//Note: call within QueuedTask.Run()
+//Define a ServiceConnection to use for the new Elevation surface
+var serverConnection = new CIMInternetServerConnection
+{
+    Anonymous = true,
+    HideUserProperty = true,
+    URL = "https://elevation.arcgis.com/arcgis/services"
+};
+CIMAGSServiceConnection serviceConnection = new CIMAGSServiceConnection
+{
+    ObjectName = "WorldElevation/Terrain",
+    ObjectType = "ImageServer",
+    URL = "https://elevation.arcgis.com/arcgis/services/WorldElevation/Terrain/ImageServer",
+    ServerConnection = serverConnection
+};
+//Defines a new elevation source set to the CIMAGSServiceConnection defined above
+var newElevationSource = new ArcGIS.Core.CIM.CIMElevationSource
+{
+    VerticalUnit = ArcGIS.Core.Geometry.LinearUnit.Meters,
+    DataConnection = serviceConnection,
+    Name = "WorldElevation/Terrain",
+    Visibility = true
+};
+//The elevation surface
+var newElevationSurface = new ArcGIS.Core.CIM.CIMMapElevationSurface
+{
+    Name = "New Elevation Surface",
+    BaseSources = new ArcGIS.Core.CIM.CIMElevationSource[1] { newElevationSource },
+    Visibility = true,
+    ElevationMode = ElevationMode.CustomSurface,
+    VerticalExaggeration = 1,
+    EnableSurfaceShading = false,
+    SurfaceTINShadingMode = SurfaceTINShadingMode.Smooth,
+    Offset = 0,
+    Expanded = false,
+    MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
+};
+//Get the active map
+var map = MapView.Active.Map;
+//Get the active map's definition
+var definition = map.GetDefinition();
+//Get the elevation surfaces defined in the map
+var listOfElevationSurfaces = definition.ElevationSurfaces.ToList();
+//Add the new elevation surface 
+listOfElevationSurfaces.Add(newElevationSurface);
+//Set the map definitions to ElevationSurface (this has the new elevation surface)
+definition.ElevationSurfaces = listOfElevationSurfaces.ToArray();
+//Set the map definition
+map.SetDefinition(definition);
+```
+  
+## Set a custom elevation surface to a Z-Aware layer
+```cs
+//Define the custom elevation surface to use
+var layerElevationSurface = new CIMLayerElevationSurface
+{
+    MapElevationID = "{3DEC3CC5-7C69-4132-A700-DCD5BDED14D6}"
+};
+//Get the layer's definition
+var lyrDefn = featureLayer.GetDefinition() as CIMBasicFeatureLayer; 
+//Set the layer's elevation surface
+lyrDefn.LayerElevation = layerElevationSurface;
+//Set the layer's definition
+featureLayer.SetDefinition(lyrDefn);
+```
+  
+## Get Z values from a surface
+```cs
+var geometry = await QueuedTask.Run<Geometry>(() => {
+    Geometry mapCentergeometry = MapView.Active.Map.CalculateFullExtent().Center;
+    return mapCentergeometry;
+});
+//Pass any Geometry type to GetZsFromSurfaceAsync
+var surfaceZResult = await MapView.Active.Map.GetZsFromSurfaceAsync(geometry);
+return surfaceZResult;
 ```
   
 ## Create a feature layer with class breaks renderer with defaults
@@ -676,6 +313,13 @@ await QueuedTask.Run(() =>
   };
   FeatureLayer flyr = (FeatureLayer)LayerFactory.Instance.CreateLayer(sqldc, map, layerName: "States");
 });
+```
+  
+## Reset the URL of a feature service layer
+```cs
+CIMStandardDataConnection dataConnection = dataConnectionLayer.GetDataConnection() as CIMStandardDataConnection;
+dataConnection.WorkspaceConnectionString = newConnectionString;
+dataConnectionLayer.SetDataConnection(dataConnection);
 ```
   
 ## Change Geodatabase Version of layers off a specified version in a map using version name
@@ -1211,6 +855,21 @@ await QueuedTask.Run(() =>
 });
 ```
   
+## Modify a point symbol created from a character marker
+```cs
+//create marker from the Font, char index,size,color
+var cimMarker = SymbolFactory.Instance.ConstructMarker(125, "Wingdings 3", "Regular", 6, ColorFactory.Instance.BlueRGB) as CIMCharacterMarker; 
+var polygonMarker = cimMarker.Symbol;
+//modifying the polygon's outline and fill
+//This is the outline
+polygonMarker.SymbolLayers[0] = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.GreenRGB, 2, SimpleLineStyle.Solid); 
+//This is the fill
+polygonMarker.SymbolLayers[1] = SymbolFactory.Instance.ConstructSolidFill(ColorFactory.Instance.BlueRGB); 
+//create a symbol from the marker 
+//Note this overload of ConstructPointSymbol does not need to be run within QueuedTask.Run.
+var pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(cimMarker); 
+```
+  
 ## Create a Proportion Renderer with max and min symbol size capped
 ```cs
 string colorBrewerSchemesName = "ArcGIS Colors";
@@ -1268,6 +927,50 @@ await QueuedTask.Run(() =>
 });
 ```
   
+## Modify renderer using Arcade
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPolygon);
+if (lyr == null) return;
+QueuedTask.Run(() => {
+    // GetRenderer from Layer (assumes it is a unique value renderer)
+    var uvRenderer = lyr.GetRenderer() as CIMUniqueValueRenderer;
+    if (uvRenderer == null) return;
+    //layer has STATE_NAME field
+    //community sample Data\Admin\AdminSample.aprx
+    string expression = "if ($view.scale > 21000000) { return $feature.STATE_NAME } else { return 'All' }";
+    CIMExpressionInfo updatedExpressionInfo = new CIMExpressionInfo
+    {
+        Expression = expression,
+        Title = "Custom" // can be any string used for UI purpose.
+    };
+    //set the renderer's expression
+    uvRenderer.ValueExpressionInfo = updatedExpressionInfo;
+
+    //SetRenderer on Layer
+    lyr.SetRenderer(uvRenderer);
+});
+```
+  
+## Modify label expression using Arcade
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.ShapeType == esriGeometryType.esriGeometryPolygon);
+if (lyr == null) return;
+QueuedTask.Run(() => {
+    //Get the layer's definition
+    //community sample Data\Admin\AdminSample.aprx
+    var lyrDefn = lyr.GetDefinition() as CIMFeatureLayer;
+    if (lyrDefn == null) return;
+    //Get the label classes - we need the first one
+    var listLabelClasses = lyrDefn.LabelClasses.ToList();
+    var theLabelClass = listLabelClasses.FirstOrDefault();
+    //set the label class Expression to use the Arcade expression
+    theLabelClass.Expression = "return $feature.STATE_NAME + TextFormatting.NewLine + $feature.POP2000;";
+    //Set the label definition back to the layer.
+    lyr.SetDefinition(lyrDefn);
+});
+
+```
+  
 ## Update a map's basemap layer
 ```cs
 aMap.SetBasemapLayers(Basemap.Gray);
@@ -1280,7 +983,21 @@ aMap.SetBasemapLayers(Basemap.None);
   
 ## Find a layer
 ```cs
+//Finds layers by name and returns a read only list of Layers
 IReadOnlyList<Layer> layers = aMap.FindLayers("cities", true);
+    
+//Finds a layer using a URI.
+//The Layer URI you pass in helps you search for a specific layer in a map
+var lyrFindLayer = MapView.Active.Map.FindLayer("CIMPATH=map/u_s__states__generalized_.xml");
+
+//This returns a collection of layers of the "name" specified. You can use any Linq expression to query the collection.  
+var lyrExists = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().Any(f => f.Name == "U.S. States (Generalized)");
+```
+  
+## Count the features selected in a map
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+var noFeaturesSelected = lyr.SelectionCount;
 ```
   
 ## Get a list of layers filtered by layer type from a map
@@ -1291,6 +1008,18 @@ List<FeatureLayer> featureLayerList = aMap.GetLayersAsFlattenedList().OfType<Fea
 ## Find a standalone table
 ```cs
 IReadOnlyList<StandaloneTable> tables = aMap.FindStandaloneTables("addresses");
+```
+  
+## Get the attribute rotation field of a layer
+```cs
+var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+QueuedTask.Run(() =>
+{
+    var cimRenderer = featureLayer.GetRenderer() as CIMUniqueValueRenderer;
+    var cimRotationVariable = cimRenderer.VisualVariables.OfType<CIMRotationVisualVariable>().FirstOrDefault();
+    var rotationInfoZ = cimRotationVariable.VisualVariableInfoZ;
+    var rotationExpression = rotationInfoZ.ValueExpressionInfo.Expression; // this expression stores the field name  
+});
 ```
   
 ## Enable labeling on a layer
@@ -1375,6 +1104,527 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
   MapView.Active.SelectFeatures(MapView.Active.Extent);
 });
+```
+  
+## Removes all layers that are unchecked
+```cs
+var map = MapView.Active.Map;
+if (map == null)
+    return;
+//Get the group layers first
+IReadOnlyList<GroupLayer> groupLayers = map.Layers.OfType<GroupLayer>().ToList();
+//Iterate and remove the layers within the group layers that are unchecked.
+foreach (var groupLayer in groupLayers)
+{
+    //Get layers that not visible within the group
+    var layers = groupLayer.Layers.Where(l => l.IsVisible == false).ToList();
+    //Remove all the layers that are not visible within the group
+    await QueuedTask.Run(() => map.RemoveLayers(layers));
+}
+
+//Group Layers that are empty and are unchecked
+foreach (var group in groupLayers)
+{
+    if (group.Layers.Count == 0 && group.IsVisible == false) //No layers in the group
+    {
+        //remove the group
+        await QueuedTask.Run(() => map.RemoveLayer(group));
+    }
+}
+
+//Get Layers that are NOT Group layers and are unchecked
+var notAGroupAndUnCheckedLayers = map.Layers.Where(l => !(l is GroupLayer) && l.IsVisible == false).ToList();
+//Remove all the non layers that are not visible
+await QueuedTask.Run(() => map.RemoveLayers(notAGroupAndUnCheckedLayers));
+```
+  
+## Remove empty groups
+```cs
+var map = MapView.Active.Map;
+if (map == null)
+    return;
+//Get the group layers
+IReadOnlyList<GroupLayer> groupLayers = map.Layers.OfType<GroupLayer>().ToList();
+foreach (var group in groupLayers)
+{
+    if (group.Layers.Count == 0) //No layers in the group
+    {
+        //remove the group
+        await QueuedTask.Run(() => map.RemoveLayer(group));
+    }
+}
+```
+  
+## How to get a style in project by name
+```cs
+//Get all styles in the project
+var ProjectStyles = Project.Current.GetItems<StyleProjectItem>();
+
+//Get a specific style in the project by name
+StyleProjectItem style = ProjectStyles.First(x => x.Name == "NameOfTheStyle");
+```
+  
+## How to create a new style
+```cs
+//Full path for the new style file (.stylx) to be created
+string styleToCreate = @"C:\Temp\NewStyle.stylx";
+await QueuedTask.Run(() => StyleHelper.CreateStyle(Project.Current, styleToCreate));
+```
+  
+## How to add a style to project
+```cs
+//For ArcGIS Pro system styles, just pass in the name of the style to add to the project
+await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, "3D Vehicles"));
+
+//For custom styles, pass in the full path to the style file on disk
+string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
+await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, customStyleToAdd));
+
+```
+  
+## How to remove a style from project
+```cs
+//For ArcGIS Pro system styles, just pass in the name of the style to remove from the project
+await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, "3D Vehicles"));
+
+//For custom styles, pass in the full path to the style file on disk
+string customStyleToAdd = @"C:\Temp\CustomStyle.stylx";
+await QueuedTask.Run(() => StyleHelper.RemoveStyle(Project.Current, customStyleToAdd));
+
+```
+  
+## How to add a style item to a style
+```cs
+public Task AddStyleItemAsync(StyleProjectItem style, StyleItem itemToAdd)
+{
+  return QueuedTask.Run(() =>
+  {
+    if (style == null || itemToAdd == null)
+      throw new System.ArgumentNullException();
+
+    //Add the item to style
+    style.AddItem(itemToAdd);
+  });
+}
+```
+  
+## How to remove a style item from a style
+```cs
+public Task RemoveStyleItemAsync(StyleProjectItem style, StyleItem itemToRemove)
+{
+  return QueuedTask.Run(() =>
+  {
+    if (style == null || itemToRemove == null)
+      throw new System.ArgumentNullException();
+
+    //Remove the item from style
+    style.RemoveItem(itemToRemove);
+  });
+}
+```
+  
+## How to determine if a style can be upgraded
+```cs
+//Pass in the full path to the style file on disk
+public async Task<bool> CanUpgradeStyleAsync(string stylePath)
+{
+  //Add the style to the current project
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
+  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
+
+  //returns true if style can be upgraded
+  return style.CanUpgrade;
+}
+```
+  
+## How to determine if a style is read-only
+```cs
+//Pass in the full path to the style file on disk
+public async Task<bool> IsReadOnly(string stylePath)
+{
+  //Add the style to the current project
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
+  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
+
+  //returns true if style is read-only
+  return style.IsReadOnly;
+}
+```
+  
+## How to determine if a style is current
+```cs
+//Pass in the full path to the style file on disk
+public async Task<bool> IsCurrent(string stylePath)
+{
+  //Add the style to the current project
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
+  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
+
+  //returns true if style matches the current Pro version
+  return style.IsCurrent;
+}
+```
+  
+## How to upgrade a style
+```cs
+//Pass in the full path to the style file on disk
+public async Task<bool> UpgradeStyleAsync(string stylePath)
+{
+  bool success = false;
+
+  //Add the style to the current project
+  await QueuedTask.Run(() => StyleHelper.AddStyle(Project.Current, stylePath));
+  StyleProjectItem style = Project.Current.GetItems<StyleProjectItem>().First(x => x.Path == stylePath);
+
+  //Verify that style can be upgraded
+  if (style.CanUpgrade)
+  {
+    success = await QueuedTask.Run(() => StyleHelper.UpgradeStyle(style));
+  }
+  //return true if style was upgraded
+  return success;
+}
+```
+  
+## How to construct a point symbol of a specific color and size
+```cs
+await QueuedTask.Run(() =>
+{
+  CIMPointSymbol pointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0);
+});
+```
+  
+## How to construct a point symbol of a specific color, size and shape
+```cs
+await QueuedTask.Run(() =>
+{
+  CIMPointSymbol starPointSymbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 10.0, SimpleMarkerStyle.Star);
+});
+```
+  
+## How to construct a point symbol from a marker
+```cs
+await QueuedTask.Run(() =>
+{
+  CIMMarker marker = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.GreenRGB, 8.0, SimpleMarkerStyle.Pushpin);
+  CIMPointSymbol pointSymbolFromMarker = SymbolFactory.Instance.ConstructPointSymbol(marker);
+});
+```
+  
+## How to construct a point symbol from a file on disk
+```cs
+//The following file formats can be used to create the marker: DAE, 3DS, FLT, EMF, JPG, PNG, BMP, GIF
+CIMMarker markerFromFile = await QueuedTask.Run(() => SymbolFactory.Instance.ConstructMarkerFromFile(@"C:\Temp\fileName.dae"));
+
+CIMPointSymbol pointSymbolFromFile = SymbolFactory.Instance.ConstructPointSymbol(markerFromFile);
+
+```
+  
+## How to construct a polygon symbol of specific color and fill style
+```cs
+CIMPolygonSymbol polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid);
+
+```
+  
+## How to construct a polygon symbol of specific color, fill style and outline
+```cs
+CIMStroke outline = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlueRGB, 2.0, SimpleLineStyle.Solid);
+CIMPolygonSymbol fillWithOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, outline);
+
+```
+  
+## How to construct a polygon symbol without an outline
+```cs
+CIMPolygonSymbol fillWithoutOutline = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB, SimpleFillStyle.Solid, null);
+
+```
+  
+## How to construct a line symbol of specific color, size and line style
+```cs
+CIMLineSymbol lineSymbol = SymbolFactory.Instance.ConstructLineSymbol(ColorFactory.Instance.BlueRGB, 4.0, SimpleLineStyle.Solid);
+
+```
+  
+## How to construct a line symbol from a stroke
+```cs
+CIMStroke stroke = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 2.0);
+CIMLineSymbol lineSymbolFromStroke = SymbolFactory.Instance.ConstructLineSymbol(stroke);
+
+```
+  
+## How to construct a multilayer line symbol with circle markers on the line ends
+```cs
+//These methods must be called within the lambda passed to QueuedTask.Run
+var lineStrokeRed = SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 4.0);
+var markerCircle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Circle);
+markerCircle.MarkerPlacement = new CIMMarkerPlacementOnVertices()
+{
+  AngleToLine = true,
+  PlaceOnEndPoints = true,
+  Offset = 0
+};
+var lineSymbolWithCircles = new CIMLineSymbol()
+{
+  SymbolLayers = new CIMSymbolLayer[2] { markerCircle, lineStrokeRed }
+};
+
+```
+  
+## How to construct a multilayer line symbol with an arrow head on the end
+```cs
+//These methods must be called within the lambda passed to QueuedTask.Run
+var markerTriangle = SymbolFactory.Instance.ConstructMarker(ColorFactory.Instance.RedRGB, 12, SimpleMarkerStyle.Triangle);
+markerTriangle.Rotation = -90; // or -90
+markerTriangle.MarkerPlacement = new CIMMarkerPlacementOnLine() { AngleToLine = true, RelativeTo = PlacementOnLineRelativeTo.LineEnd };
+
+var lineSymbolWithArrow = new CIMLineSymbol()
+{
+  SymbolLayers = new CIMSymbolLayer[2] { markerTriangle,
+              SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.RedRGB, 2)
+          }
+};
+
+```
+  
+## How to get symbol reference from a symbol
+```cs
+CIMPolygonSymbol symbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.RedRGB);
+
+//Get symbol reference from the symbol
+CIMSymbolReference symbolReference = symbol.MakeSymbolReference();
+
+```
+  
+## How to search for a specific item in a style
+```cs
+public Task<SymbolStyleItem> GetSymbolFromStyleAsync(StyleProjectItem style, string key)
+{
+  return QueuedTask.Run(() =>
+  {
+    if (style == null)
+      throw new System.ArgumentNullException();
+
+    //Search for a specific point symbol in style
+    SymbolStyleItem item = (SymbolStyleItem)style.LookupItem(StyleItemType.PointSymbol, key);
+    return item;
+  });
+}
+```
+  
+## How to search for point symbols in a style
+```cs
+public Task<IList<SymbolStyleItem>> GetPointSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for point symbols
+  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PointSymbol, searchString));
+}
+```
+  
+## How to search for line symbols in a style
+```cs
+public Task<IList<SymbolStyleItem>> GetLineSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for line symbols
+  return QueuedTask.Run(() => style.SearchSymbols(StyleItemType.LineSymbol, searchString));
+}
+```
+  
+## How to search for polygon symbols in a style
+```cs
+public async Task<IList<SymbolStyleItem>> GetPolygonSymbolsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for polygon symbols
+  return await QueuedTask.Run(() => style.SearchSymbols(StyleItemType.PolygonSymbol, searchString));
+}
+```
+  
+## How to search for colors in a style
+```cs
+public async Task<IList<ColorStyleItem>> GetColorsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for colors
+  return await QueuedTask.Run(() => style.SearchColors(searchString));
+}
+```
+  
+## How to search for color ramps in a style
+```cs
+public async Task<IList<ColorRampStyleItem>> GetColorRampsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  //StyleProjectItem can be "ColorBrewer Schemes (RGB)", "ArcGIS 2D"...
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for color ramps
+  //Color Ramp searchString can be "Spectral (7 Classes)", "Pastel 1 (3 Classes)", "Red-Gray (10 Classes)"..
+  return await QueuedTask.Run(() => style.SearchColorRamps(searchString));
+}
+```
+  
+## How to search for north arrows in a style
+```cs
+public Task<IList<NorthArrowStyleItem>> GetNorthArrowsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for north arrows
+  return QueuedTask.Run(() => style.SearchNorthArrows(searchString));
+}
+```
+  
+## How to search for scale bars in a style
+```cs
+public Task<IList<ScaleBarStyleItem>> GetScaleBarsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for scale bars
+  return QueuedTask.Run(() => style.SearchScaleBars(searchString));
+}
+```
+  
+## How to search for label placements in a style
+```cs
+public Task<IList<LabelPlacementStyleItem>> GetLabelPlacementsFromStyleAsync(StyleProjectItem style, string searchString)
+{
+  if (style == null)
+    throw new System.ArgumentNullException();
+
+  //Search for standard label placement
+  return QueuedTask.Run(() => style.SearchLabelPlacements(StyleItemType.StandardLabelPlacement, searchString));
+}
+```
+  
+## How to set symbol for a feature layer symbolized with simple renderer
+```cs
+public Task SetFeatureLayerSymbolAsync(FeatureLayer ftrLayer, CIMSymbol symbolToApply)
+{
+  if (ftrLayer == null || symbolToApply == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() =>
+  {
+
+    //Get simple renderer from the feature layer
+    CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
+    if (currentRenderer == null)
+      return;
+
+    //Set symbol's real world setting to be the same as that of the feature layer
+    symbolToApply.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
+
+    //Update the symbol of the current simple renderer
+    currentRenderer.Symbol = symbolToApply.MakeSymbolReference();
+    //Update the feature layer renderer
+    ftrLayer.SetRenderer(currentRenderer);
+  });
+}
+
+```
+  
+## How to apply a symbol from style to a feature layer
+```cs
+public Task SetFeatureLayerSymbolFromStyleItemAsync(FeatureLayer ftrLayer, SymbolStyleItem symbolItem)
+{
+  if (ftrLayer == null || symbolItem == null)
+    throw new System.ArgumentNullException();
+
+  return QueuedTask.Run(() =>
+  {
+    //Get simple renderer from the feature layer
+    CIMSimpleRenderer currentRenderer = ftrLayer.GetRenderer() as CIMSimpleRenderer;
+    if (currentRenderer == null)
+      return;
+    //Get symbol from the SymbolStyleItem
+    CIMSymbol symbol = symbolItem.Symbol;
+
+    //Set symbol's real world setting to be the same as that of the feature layer
+    symbol.SetRealWorldUnits(ftrLayer.UsesRealWorldSymbolSizes);
+
+    //Update the symbol of the current simple renderer
+    currentRenderer.Symbol = symbol.MakeSymbolReference();
+    //Update the feature layer renderer
+    ftrLayer.SetRenderer(currentRenderer);
+  });
+}
+
+```
+  
+## How to apply a point symbol from a style to a feature layer
+```cs
+// var map = MapView.Active.Map;
+// if (map == null)
+//        return;
+// var pointFeatureLayer =
+//       map.GetLayersAsFlattenedList()
+//          .OfType<FeatureLayer>()
+//         .Where(fl => fl.ShapeType == esriGeometryType.esriGeometryPoint);
+//   await ApplySymbolToFeatureLayerAsync(pointFeatureLayer.FirstOrDefault(), "Fire Station");
+
+public Task ApplySymbolToFeatureLayerAsync(FeatureLayer featureLayer, string symbolName)
+{
+  return QueuedTask.Run(async () =>
+  {
+          //Get the ArcGIS 2D System style from the Project
+          var arcGIS2DStyle = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ArcGIS 2D");
+
+          //Search for the symbolName style items within the ArcGIS 2D style project item.
+          var items = await QueuedTask.Run(() => arcGIS2DStyle.SearchSymbols(StyleItemType.PointSymbol, symbolName));
+
+          //Gets the CIMSymbol
+          CIMSymbol symbol = items.FirstOrDefault().Symbol;
+
+          //Get the renderer of the point feature layer
+          CIMSimpleRenderer renderer = featureLayer.GetRenderer() as CIMSimpleRenderer;
+
+          //Set symbol's real world setting to be the same as that of the feature layer
+          symbol.SetRealWorldUnits(featureLayer.UsesRealWorldSymbolSizes);
+
+          //Apply the symbol to the feature layer's current renderer
+          renderer.Symbol = symbol.MakeSymbolReference();
+
+          //Appy the renderer to the feature layer
+          featureLayer.SetRenderer(renderer);
+  });
+}
+```
+  
+## How to apply a color ramp from a style to a feature layer
+```cs
+public async Task ApplyColorRampAsync(FeatureLayer featureLayer, string[] fields)
+{
+
+    StyleProjectItem style =
+      Project.Current.GetItems<StyleProjectItem>().FirstOrDefault(s => s.Name == "ColorBrewer Schemes (RGB)");
+    if (style == null) return;
+    var colorRampList = await QueuedTask.Run(() => style.SearchColorRamps("Red-Gray (10 Classes)"));
+    if (colorRampList == null || colorRampList.Count == 0) return;
+    CIMColorRamp cimColorRamp = null;
+    CIMRenderer renderer = null;
+    await QueuedTask.Run(() =>
+    {
+        cimColorRamp = colorRampList[0].ColorRamp;
+        var rendererDef = new UniqueValueRendererDefinition(fields, null, cimColorRamp);
+        renderer = featureLayer?.CreateRenderer(rendererDef);
+        featureLayer?.SetRenderer(renderer);
+    });
+
+}
+
 ```
   
 

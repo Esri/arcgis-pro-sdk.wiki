@@ -6,4 +6,6 @@
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
 * [Open a script tool dialog in Geoprocessing pane](ProSnippets-Geoprocessing#open-a-script-tool-dialog-in-geoprocessing-pane)<br>
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
+* [Stop a featureclass created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-featureclass-created-with-gp-from-automatically-adding-to-the-map)<br>
+* [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
 

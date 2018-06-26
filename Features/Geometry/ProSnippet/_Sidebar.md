@@ -17,12 +17,16 @@
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
 * [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
+* [Zoom to a specified point](ProSnippets-Geometry#zoom-to-a-specified-point)<br>
 * [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline---from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
 * [Get the parts of a Polyline](ProSnippets-Geometry#get-the-parts-of-a-polyline)<br>
 * [Enumerate the parts of a Polyline](ProSnippets-Geometry#enumerate-the-parts-of-a-polyline)<br>
 * [Reverse the order of points in a Polyline](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polyline)<br>
 * [Build a multi-part Polyline](ProSnippets-Geometry#build-a-multi-part-polyline)<br>
+* [StartPoint of a Polyline](ProSnippets-Geometry#startpoint-of-a-polyline)<br>
+* [Construct a Clothoid by Angle](ProSnippets-Geometry#construct-a-clothoid-by-angle)<br>
+* [Construct a Clothoid by Length](ProSnippets-Geometry#construct-a-clothoid-by-length)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
 * [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon---from-an-enumeration-of-mappoints)<br>
 * [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon---from-an-envelope)<br>
@@ -62,6 +66,7 @@
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
 * [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
+* [Accelerate Geometries](ProSnippets-Geometry#accelerate-geometries)<br>
 * [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
 * [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
 * [Buffer a MapPoint](ProSnippets-Geometry#buffer-a-mappoint)<br>
@@ -85,15 +90,19 @@
 * [Determine 3D distance between two Geometries](ProSnippets-Geometry#determine-3d-distance-between-two-geometries)<br>
 * [Expand envelopes](ProSnippets-Geometry#expand-envelopes)<br>
 * [Extend a polyline](ProSnippets-Geometry#extend-a-polyline)<br>
-* [GeodesicBuffer](ProSnippets-Geometry#geodesicbuffer)<br>
+* [Calculate the Geodesic Area of a polygon](ProSnippets-Geometry#calculate-the-geodesic-area-of-a-polygon)<br>
+* [Create a buffer polygon at the specified geodesic distance](ProSnippets-Geometry#create-a-buffer-polygon-at-the-specified-geodesic-distance)<br>
+* [Determine geodesic distance between two Geometries](ProSnippets-Geometry#determine-geodesic-distance-between-two-geometries)<br>
+* [GeodesicEllipse](ProSnippets-Geometry#geodesicellipse)<br>
+* [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
 * [GeodeticDensifyByDeviation - polyline](ProSnippets-Geometry#geodeticdensifybydeviation---polyline)<br>
 * [GeodeticDensifyByLength - polygon](ProSnippets-Geometry#geodeticdensifybylength---polygon)<br>
-* [GeodesicEllipse](ProSnippets-Geometry#geodesicellipse)<br>
 * [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
-* [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
 * [Retrieve coordinate systems](ProSnippets-Geometry#retrieve-coordinate-systems)<br>
 * [Retrieve system geographic transformations](ProSnippets-Geometry#retrieve-system-geographic-transformations)<br>
 * [Get Sub-curve of a polyline or polygon](ProSnippets-Geometry#get-sub-curve-of-a-polyline-or-polygon)<br>
+* [GraphicBuffer](ProSnippets-Geometry#graphicbuffer)<br>
+* [GraphicBuffer Many](ProSnippets-Geometry#graphicbuffer-many)<br>
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
 * [Determine label point for a Polygon](ProSnippets-Geometry#determine-label-point-for-a-polygon)<br>
@@ -103,19 +112,25 @@
 * [MovePointAlongLine](ProSnippets-Geometry#movepointalongline)<br>
 * [Nearest Point versus Nearest Vertex](ProSnippets-Geometry#nearest-point-versus-nearest-vertex)<br>
 * [Determine Nearest Point in 3D](ProSnippets-Geometry#determine-nearest-point-in-3d)<br>
+* [Calculate a geometry offset from the source](ProSnippets-Geometry#calculate-a-geometry-offset-from-the-source)<br>
 * [Determine if geometries overlap](ProSnippets-Geometry#determine-if-geometries-overlap)<br>
 * [Project from WGS84 to WebMercator](ProSnippets-Geometry#project-from-wgs84-to-webmercator)<br>
 * [Project from WGS84](ProSnippets-Geometry#project-from-wgs84)<br>
+* [QueryNormal](ProSnippets-Geometry#querynormal)<br>
+* [QueryPoint](ProSnippets-Geometry#querypoint)<br>
 * [QueryPointAndDistance](ProSnippets-Geometry#querypointanddistance)<br>
+* [QueryTangent](ProSnippets-Geometry#querytangent)<br>
 * [Determine relationship between two geometries](ProSnippets-Geometry#determine-relationship-between-two-geometries)<br>
 * [Replace NaN Zs in a polygon](ProSnippets-Geometry#replace-nan-zs-in-a-polygon)<br>
 * [Reverse the order of points in a Polygon](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polygon)<br>
 * [Rotate a MapPoint](ProSnippets-Geometry#rotate-a-mappoint)<br>
 * [Rotate a Polyline](ProSnippets-Geometry#rotate-a-polyline)<br>
+* [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
 * [Set all Zs in a polyline](ProSnippets-Geometry#set-all-zs-in-a-polyline)<br>
 * [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
 * [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
-* [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
+* [SideBuffer](ProSnippets-Geometry#sidebuffer)<br>
+* [SideBuffer Many](ProSnippets-Geometry#sidebuffer-many)<br>
 * [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>

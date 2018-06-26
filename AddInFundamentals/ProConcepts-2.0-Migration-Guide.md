@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017  
-ArcGIS Pro:    2.1 
+Date:          6/7/2018  
+ArcGIS Pro:    2.2 
 Visual Studio: 2015, 2017
  ```
 
@@ -131,7 +131,7 @@ Deprecated types and members were deleted at 2.0. Use of a deprecated type or me
 
 ### Other API Changes
 
-At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic15120.html).
+At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
 
 ## Changes
 
@@ -181,7 +181,7 @@ In many cases you may already have add-ins or configurations installed on your m
 
 Either: 
 
-* Run ArcGISPro.exe with the `/enablediagnostics` command line argument to enable event logging (you may need to use a desktop shortcut to add the command line argument. A full list of ArcGISPro command line arguments can be found here [ProGuide Command lines switches for ArcGISPro.exe](ProGuide-Command-lines-switches-for-ArcGISPro.exe). Check the log after Pro has started for warnings related to add-ins or configurations not loaded because of version incompatibility.
+* Run ArcGISPro.exe with the `/enablediagnostics` command line argument to enable event logging (you may need to use a desktop shortcut to add the command line argument. A full list of ArcGISPro command line arguments can be found here [ProGuide Command lines switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe). Check the log after Pro has started for warnings related to add-ins or configurations not loaded because of version incompatibility.
 
 ```#xml
 <?xml version="1.0"?>
@@ -342,7 +342,7 @@ Please consult {[ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0) for
 
 * Code that used a type or member marked as deprecated must now switch to the replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
 
-* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/current/#topic15120.html) for a complete list of the API changes.
+* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) for a complete list of the API changes.
 
 <br/>
 <br/>

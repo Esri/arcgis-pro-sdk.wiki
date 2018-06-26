@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017  
-ArcGIS Pro:    2.1  
+Date:          6/7/2018  
+ArcGIS Pro:    2.2  
 Visual Studio: 2015, 2017
  ```
 
@@ -38,6 +38,8 @@ Visual Studio: 2015, 2017
 In Pro, content is represented as Items &#40;[Item topic 9110](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;. There are two categories of Items:
  * Content that is stored in, or referenced by, the Project document. This content, is referred to as _project content_ (or project "items")* and includes maps, layouts, styles, toolboxes, folders, etc.
  * Content that is browsed by Pro and is external to the project. Content can be browsed from folders, portal and online, geodatabases, and toolboxes and includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc. This content, is referred to as _external content_ (or external "items").
+
+A complete list of the supported data types and items for Pro can be found [here](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm)
 
 *Content can also be included within Favorites at 2.0.
 
@@ -75,11 +77,11 @@ Portal content is any content that is retrieved from a portal or online. In the 
 
 Portal content derives from `ArcGIS.Desktop.Core.Portal.OnlineItem` [topic 18241](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18241.html), which, in turn, derives from `ArcGIS.Desktop.Core.Item` [topic 9109](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9109.html), the base class for all content in Pro. Note: the  `ArcGIS.Desktop.Core.Portal` namespace is in _both_ the ArcGIS.Desktop._Core_.dll and the ArcGIS.Desktop._Catalog_.dll assemblies.
 
-&ast;a portal user entity is not yet available. Continue to use `portal.GetSignOnUsername` and a self query via EsriHttpClient to get portal user information. `PortalInfo` for a given portal **can** be retrieved for a portal at 2.1 to provide the logged on user (or anonymous) view of a portal [topic 19095](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19095.html).
+&ast;Use `portal.GetSignOnUsername` to get portal user information and `portal.GetPortalInfoAsync` to get the logged on user (or anonymous) view of a portal [topic 19170](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19170.html).
 
 #### Portal Items
 
-Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, microsoft office document files, images, mxds, add-ins, and so on &#40;see [items and types](http://resources.arcgis.com/en/help/arcgis-rest-api/#/Items_and_item_types/02r3000000ms000000/) and [PortalItemType enumeration](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.
+Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, microsoft office document files, images, mxds, add-ins, and so on &#40;see [supported data types and items](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) and [PortalItemType enumeration](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.SearchForContentAsync`.
 
 ```c#
 
@@ -169,8 +171,6 @@ Note: The majority of the external content types derive from Item via "Desktop.I
 
 *Some items are instantiated as "ProjectItem" classes directly by ItemFactory.Instance.Create. These are covered in the next section.
 
-*Portal items can be retrieved via `portal.GetuserContentAsync` and `portal.SearchForContentAsync`. Refer to [portal content](#portal-content)
-
 ### ItemFactory and AddItem
 
 Creating and adding content to a project is a three step process:
@@ -208,7 +208,7 @@ This example creates a layer file item and tests it to see if it can be added to
  QueuedTask.Run(() => Project.Current.AddItem(folderItem));
 ```
 
-Note: calls to ItemFactory.Instance.Create create the project item directly in the following cases:
+Calls to `ItemFactory.Instance.Create` create the project item directly in the following cases:
 
  * FolderConnectionProjectItem (e.g. folders)
  * GDBProjectItem (e.g. .gdb, .sde files)
@@ -302,7 +302,7 @@ Of course, you can also use overloads on LayerFactory and StandaloneTableFactory
 ### Getting Item Content
 
 #### GetItems  
-Content can either be accessed via a `GetItems<T>` call on the parent item (for example a folder or geodatabase) or on the project instance (or via portal as portal items, ref [portal content](#portal-content). If an item has children that can be enumerated with GetItems then its `IsContainer` property will be true. Calling GetItems on the project instance enumerates all of the _project items_ - that is, all of the content that has been added to the project at that point in time - whereas calling GetItems on a folder or geodatabase item, for example, enumerates all of the _external items_ that they each contain (regardless of whether the folder or geodatabase have been added to the project or not). GetItems on a "container" (like a folder or geodatabase) always searches one level deep. To perform a multi-level search (e.g. to drill down through a folder hierarchy), the returned Items should be tested for "IsContainer" equals true and their content likewise enumerated with GetItems (recursively) and so on.
+Content can either be accessed via a `GetItems<T>` call on the parent item (for example a folder or geodatabase) or on the project instance &#40;or via portal as portal items, ref. [portal content](#portal-content)&#41;. If an item has children that can be enumerated with GetItems then its `IsContainer` property will be true. Calling GetItems on the project instance enumerates all of the _project items_ - that is, all of the content that has been added to the project at that point in time - whereas calling GetItems on a folder or geodatabase item, for example, enumerates all of the _external items_ that they each contain (regardless of whether the folder or geodatabase have been added to the project or not). GetItems on a "container" (like a folder or geodatabase) always searches one level deep. To perform a multi-level search (e.g. to drill down through a folder hierarchy), the returned Items should be tested for "IsContainer" equals true and their content likewise enumerated with GetItems (recursively) and so on.
 
 As `GetItems<T>` is a generic function, it can be constrained to return only items of a particular type using its template parameter "T". This is especially useful when searching the content of the project for just items of a particular type. For example:
 
@@ -311,7 +311,8 @@ As `GetItems<T>` is a generic function, it can be constrained to return only ite
   var maps = Project.Current.Getitems<MapProjectItem>();
 
   //Get a specific map
-  var map = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(m => m.Name == "Map 1");
+  var map = Project.Current.GetItems<MapProjectItem>().FirstOrDefault(
+                                               m => m.Name == "Map 1");
 
   //get just the database connections - use GDBProjectItem
   var gdbs = Project.Current.Getitems<GDBProjectItem>();
@@ -361,7 +362,7 @@ As `GetItems<T>` returns an `IEnumerable`, the result can be extended with Linq 
 
 Content returned from GetItems are **snapshot** collections. They are not refreshed if the child content of given parent project item changes (e.g. a new file or feature class is added). Content must be re-queried.
 
-Note: Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9205.html) in the API Reference.
+Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9205.html) in the API Reference.
 
 #### FindItems
 
@@ -382,11 +383,11 @@ FindItems is useful when you already have a path or catalog path to an item on d
 
 ```
 
-Note: If the item(s) is a project content item, it can be further cast to the relevant "ProjectItem" class (i.e. "project items" like map, style, layout, scene, toolbox, etc.) 
+If the item(s) is a project content item, it can be further cast to the relevant "ProjectItem" class (i.e. "project items" like map, style, layout, scene, toolbox, etc.) 
 
 ### Item Metadata
 
-The Item class now includes these two properties which provide access to the item’s metadata as an XML document in the ArcGIS metadata format.
+The Item class includes these two properties which provide access to the item’s metadata as an XML document in the ArcGIS metadata format.
  * [GetXml](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17180.html)
  * [SetXml](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17181.html)
 
@@ -423,7 +424,7 @@ To retrieve the catalog pane or any catalog view use:
 
 #### Getting Selected Items
 
-Accessing an item selection requires the IProjectWindow (catalog pane or view) whose selection you want access and enumerating its `IEnumerable<Item> SelectedItems { get; }` property. Each catalog window maintains its own independent selection (view or the pane). Note: you can also subscribe to the `ProjectWindowSelectedItemsChangedEvent` event to be notified of selection changes.
+Accessing an item selection requires the IProjectWindow (catalog pane or view) whose selection you want access and enumerating its `IEnumerable<Item> SelectedItems { get; }` property. Each catalog window maintains its own independent selection (view or the pane). Subscribe to the `ProjectWindowSelectedItemsChangedEvent` event to be notified of selection changes.
 
 ```c#
 //Get the active catalog window - either the pane ~or~ a catalog view
@@ -440,7 +441,7 @@ var items = catalog.SelectedItems;
 
 #### Selecting Items
 
-Selection can currently only be performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19182.html)&#41;. In no particular order:
+Selection is performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19182.html)&#41;. In no particular order:
  * Retrieve the item to be selected
  * Get the IProjectWindow (catalog pane or view) you want to select the item on
  * [Optional] Get the container you want the item selected _in_ (some items can live in more than one container)
@@ -471,7 +472,7 @@ For those cases where the container within which you want a particular item sele
 
 Containers have a localizable display name (their "Name" attribute) which is shown in the catalog windows as well as a non-localizable "type" or "Path" attribute. The "Path" attribute is the preferred attribute to use when identifying a specific container. It correlates with the value for the "key" parameter for `Project.Current.GetProjectItemContainer(string key)` as well. The complete set of containers in catalog is listed below along with their display name and path. 
 
-Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is a snapshot selection. What that means is, depending on the actual content of a given project at any given point in time, the list of instantiated project containers can __vary__. In other words, depending on your project content, some containers can be null. (Note: Databases, Folders, Layouts, Locators, Maps, Styles, and Toolboxes are always present). There are also non-visible internal project containers within the collection of containers which can be ignored.
+Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is a snapshot selection. What that means is, depending on the actual content of a given project at any given point in time, the list of instantiated project containers can __vary__. In other words, depending on your project content, some containers can be null. (Databases, Folders, Layouts, Locators, Maps, Styles, and Toolboxes are always present). There are also non-visible internal project containers within the collection of containers which can be ignored.
 
 **Public Containers**
 <table>
@@ -501,7 +502,7 @@ Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is 
 <tr><td>Raster Function History</td><td>RFxHistory</td><td>Internal use</td></tr>
 </table>
 
-Use the path attribute to select a given container from the collection or the key value with `GetProjectItemContainer` - note: depending on your project content some containers can be null:
+Use the path attribute to select a given container from the collection or the key value with `GetProjectItemContainer` - depending on your project content some containers can be null:
 
 ```c#
  //Selecting the maps container

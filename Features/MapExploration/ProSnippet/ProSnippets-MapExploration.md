@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -16,13 +16,13 @@ Visual Studio:         2015, 2017
 ```cs
 public string GetActiveMapName()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return null;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return null;
 
-  //Return the name of the map currently displayed in the active map view.
-  return mapView.Map.Name;
+    //Return the name of the map currently displayed in the active map view.
+    return mapView.Map.Name;
 }
 
 ```
@@ -31,14 +31,14 @@ public string GetActiveMapName()
 ```cs
 public void SelectAllFeatureLayersInTOC()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return;
 
-  //Zoom to the selected layers in the TOC
-  var featureLayers = mapView.Map.Layers.OfType<FeatureLayer>();
-  mapView.SelectLayers(featureLayers.ToList());
+    //Zoom to the selected layers in the TOC
+    var featureLayers = mapView.Map.Layers.OfType<FeatureLayer>();
+    mapView.SelectLayers(featureLayers.ToList());
 }
 
 ```
@@ -47,21 +47,21 @@ public void SelectAllFeatureLayersInTOC()
 ```cs
 public Task FlashSelectedFeaturesAsync()
 {
-  return QueuedTask.Run(() =>
-  {
-          //Get the active map view.
-          var mapView = MapView.Active;
-    if (mapView == null)
-      return;
+    return QueuedTask.Run(() =>
+    {
+        //Get the active map view.
+        var mapView = MapView.Active;
+        if (mapView == null)
+            return;
 
-          //Get the selected features from the map and filter out the standalone table selection.
-          var selectedFeatures = mapView.Map.GetSelection()
-              .Where(kvp => kvp.Key is BasicFeatureLayer)
-              .ToDictionary(kvp => (BasicFeatureLayer)kvp.Key, kvp => kvp.Value);
+        //Get the selected features from the map and filter out the standalone table selection.
+        var selectedFeatures = mapView.Map.GetSelection()
+            .Where(kvp => kvp.Key is BasicFeatureLayer)
+            .ToDictionary(kvp => (BasicFeatureLayer)kvp.Key, kvp => kvp.Value);
 
-          //Flash the collection of features.
-          mapView.FlashFeature(selectedFeatures);
-  });
+        //Flash the collection of features.
+        mapView.FlashFeature(selectedFeatures);
+    });
 }
 
 ```
@@ -70,14 +70,14 @@ public Task FlashSelectedFeaturesAsync()
 ```cs
 public bool IsView3D()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return false;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return false;
 
-  //Return whether the viewing mode is SceneLocal or SceneGlobal
-  return mapView.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal ||
-         mapView.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneGlobal;
+    //Return whether the viewing mode is SceneLocal or SceneGlobal
+    return mapView.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneLocal ||
+           mapView.ViewingMode == ArcGIS.Core.CIM.MapViewingMode.SceneGlobal;
 }
 
 ```
@@ -86,15 +86,15 @@ public bool IsView3D()
 ```cs
 public void RotateView(double heading)
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return;
 
-  //Get the camera for the view, adjust the heading and zoom to the new camera position.
-  var camera = mapView.Camera;
-  camera.Heading = heading;
-  mapView.ZoomToAsync(camera, TimeSpan.Zero);
+    //Get the camera for the view, adjust the heading and zoom to the new camera position.
+    var camera = mapView.Camera;
+    camera.Heading = heading;
+    mapView.ZoomToAsync(camera, TimeSpan.Zero);
 }
 
 ```
@@ -103,12 +103,12 @@ public void RotateView(double heading)
 ```cs
 public void ShowPopup(MapMember mapMember, long objectID)
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return;
 
-  mapView.ShowPopup(mapMember, objectID);
+    mapView.ShowPopup(mapMember, objectID);
 }
 
 ```
@@ -117,18 +117,18 @@ public void ShowPopup(MapMember mapMember, long objectID)
 ```cs
 public void ShowCustomPopup()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return;
 
-  //Create custom popup content
-  var popups = new List<PopupContent>
-        {
-            new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
-            new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
-        };
-  mapView.ShowCustomPopup(popups);
+    //Create custom popup content
+    var popups = new List<PopupContent>
+    {
+        new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
+        new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
+    };
+    mapView.ShowCustomPopup(popups);
 }
 
 ```
@@ -138,36 +138,56 @@ public void ShowCustomPopup()
 public async Task<bool> ZoomToExtentAsync(double xMin, double yMin, double xMax, double yMax,
     ArcGIS.Core.Geometry.SpatialReference spatialReference)
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return false;
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return false;
 
-  //Create the envelope
-  var envelope =
-      await
-          QueuedTask.Run(
-              () =>
-                  ArcGIS.Core.Geometry.EnvelopeBuilder.CreateEnvelope(xMin, yMin, xMax, yMax, spatialReference));
+    //Create the envelope
+    var envelope =
+        await
+            QueuedTask.Run(
+                () =>
+                    ArcGIS.Core.Geometry.EnvelopeBuilder.CreateEnvelope(xMin, yMin, xMax, yMax, spatialReference));
 
-  //Zoom the view to a given extent.
-  return await mapView.ZoomToAsync(envelope, TimeSpan.FromSeconds(2));
+    //Zoom the view to a given extent.
+    return await mapView.ZoomToAsync(envelope, TimeSpan.FromSeconds(2));
 }
 
+```
+  
+## Zoom to a specified point
+```cs
+//Note: Run within QueuedTask
+//Create a point
+var pt = MapPointBuilder.CreateMapPoint(x, y, SpatialReferenceBuilder.CreateSpatialReference(4326));
+//Buffer it - for purpose of zoom
+var poly = GeometryEngine.Instance.Buffer(pt, buffer_size);
+
+//do we need to project the buffer polygon?
+
+if (!MapView.Active.Map.SpatialReference.IsEqual(poly.SpatialReference))
+{
+    //project the polygon
+    poly = GeometryEngine.Instance.Project(poly, MapView.Active.Map.SpatialReference);
+}
+
+//Zoom - add in a delay for animation effect
+MapView.Active.ZoomTo(poly, new TimeSpan(0, 0, 0, 3));
 ```
   
 ## Zoom to visible layers
 ```cs
 public Task<bool> ZoomToVisibleLayersAsync()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return Task.FromResult(false);
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return Task.FromResult(false);
 
-  //Zoom to all visible layers in the map.
-  var visibleLayers = mapView.Map.Layers.Where(l => l.IsVisible);
-  return mapView.ZoomToAsync(visibleLayers);
+    //Zoom to all visible layers in the map.
+    var visibleLayers = mapView.Map.Layers.Where(l => l.IsVisible);
+    return mapView.ZoomToAsync(visibleLayers);
 }
 
 ```
@@ -176,14 +196,14 @@ public Task<bool> ZoomToVisibleLayersAsync()
 ```cs
 public Task<bool> ZoomToTOCSelectedLayersAsync()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return Task.FromResult(false);
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return Task.FromResult(false);
 
-  //Zoom to the selected layers in the TOC
-  var selectedLayers = mapView.GetSelectedLayers();
-  return mapView.ZoomToAsync(selectedLayers);
+    //Zoom to the selected layers in the TOC
+    var selectedLayers = mapView.GetSelectedLayers();
+    return mapView.ZoomToAsync(selectedLayers);
 }
 
 ```
@@ -192,16 +212,16 @@ public Task<bool> ZoomToTOCSelectedLayersAsync()
 ```cs
 public Task<bool> ZoomToPreviousCameraAsync()
 {
-  //Get the active map view.
-  var mapView = MapView.Active;
-  if (mapView == null)
+    //Get the active map view.
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return Task.FromResult(false);
+
+    //Zoom to the selected layers in the TOC
+    if (mapView.HasPreviousCamera())
+        return mapView.PreviousCameraAsync();
+
     return Task.FromResult(false);
-
-  //Zoom to the selected layers in the TOC
-  if (mapView.HasPreviousCamera())
-    return mapView.PreviousCameraAsync();
-
-  return Task.FromResult(false);
 }
 
 ```
@@ -210,21 +230,21 @@ public Task<bool> ZoomToPreviousCameraAsync()
 ```cs
 public Task<bool> ZoomToBookmarkAsync(string bookmarkName)
 {
-  return QueuedTask.Run(() =>
-  {
-          //Get the active map view.
-          var mapView = MapView.Active;
-    if (mapView == null)
-      return false;
+    return QueuedTask.Run(() =>
+    {
+        //Get the active map view.
+        var mapView = MapView.Active;
+        if (mapView == null)
+            return false;
 
-          //Get the first bookmark with the given name.
-          var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
-    if (bookmark == null)
-      return false;
+        //Get the first bookmark with the given name.
+        var bookmark = mapView.Map.GetBookmarks().FirstOrDefault(b => b.Name == bookmarkName);
+        if (bookmark == null)
+            return false;
 
-          //Zoom the view to the bookmark.
-          return mapView.ZoomTo(bookmark);
-  });
+        //Zoom the view to the bookmark.
+        return mapView.ZoomTo(bookmark);
+    });
 }
 
 ```
@@ -233,16 +253,16 @@ public Task<bool> ZoomToBookmarkAsync(string bookmarkName)
 ```cs
 public Task<Bookmark> AddBookmarkAsync(string name)
 {
-  return QueuedTask.Run(() =>
-  {
-          //Get the active map view.
-          var mapView = MapView.Active;
-    if (mapView == null)
-      return null;
+    return QueuedTask.Run(() =>
+    {
+        //Get the active map view.
+        var mapView = MapView.Active;
+        if (mapView == null)
+            return null;
 
-          //Adding a new bookmark using the active view.
-          return mapView.Map.AddBookmark(mapView, name);
-  });
+        //Adding a new bookmark using the active view.
+        return mapView.Map.AddBookmark(mapView, name);
+    });
 }
 
 ```
@@ -251,16 +271,16 @@ public Task<Bookmark> AddBookmarkAsync(string name)
 ```cs
 public Task RemoveBookmarkAsync(Map map, string name)
 {
-  return QueuedTask.Run(() =>
-  {
-          //Find the first bookmark with the name
-          var bookmark = map.GetBookmarks().FirstOrDefault(b => b.Name == name);
-    if (bookmark == null)
-      return;
+    return QueuedTask.Run(() =>
+    {
+        //Find the first bookmark with the name
+        var bookmark = map.GetBookmarks().FirstOrDefault(b => b.Name == name);
+        if (bookmark == null)
+            return;
 
-          //Remove the bookmark
-          map.RemoveBookmark(bookmark);
-  });
+        //Remove the bookmark
+        map.RemoveBookmark(bookmark);
+    });
 }
 
 ```
@@ -269,8 +289,8 @@ public Task RemoveBookmarkAsync(Map map, string name)
 ```cs
 public Task<ReadOnlyObservableCollection<Bookmark>> GetProjectBookmarksAsync()
 {
-  //Get the collection of bookmarks for the project.
-  return QueuedTask.Run(() => Project.Current.GetBookmarks());
+    //Get the collection of bookmarks for the project.
+    return QueuedTask.Run(() => Project.Current.GetBookmarks());
 }
 
 ```
@@ -279,9 +299,9 @@ public Task<ReadOnlyObservableCollection<Bookmark>> GetProjectBookmarksAsync()
 ```cs
 public Task SetThumbnailAsync(Bookmark bookmark, string imagePath)
 {
-  //Set the thumbnail to an image on disk, ie. C:\Pictures\MyPicture.png.
-  BitmapImage image = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
-  return QueuedTask.Run(() => bookmark.SetThumbnail(image));
+    //Set the thumbnail to an image on disk, ie. C:\Pictures\MyPicture.png.
+    BitmapImage image = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
+    return QueuedTask.Run(() => bookmark.SetThumbnail(image));
 }
 
 ```
@@ -290,24 +310,24 @@ public Task SetThumbnailAsync(Bookmark bookmark, string imagePath)
 ```cs
 public Task<Camera> ProjectCamera(Camera camera, ArcGIS.Core.Geometry.SpatialReference spatialReference)
 {
-  return QueuedTask.Run(() =>
-  {
-    var mapPoint = MapPointBuilder.CreateMapPoint(camera.X, camera.Y, camera.Z, camera.SpatialReference);
-    var newPoint = GeometryEngine.Instance.Project(mapPoint, spatialReference) as MapPoint;
-    var newCamera = new Camera()
+    return QueuedTask.Run(() =>
     {
-      X = newPoint.X,
-      Y = newPoint.Y,
-      Z = newPoint.Z,
-      Scale = camera.Scale,
-      Pitch = camera.Pitch,
-      Heading = camera.Heading,
-      Roll = camera.Roll,
-      Viewpoint = camera.Viewpoint,
-      SpatialReference = spatialReference
-    };
-    return newCamera;
-  });
+        var mapPoint = MapPointBuilder.CreateMapPoint(camera.X, camera.Y, camera.Z, camera.SpatialReference);
+        var newPoint = GeometryEngine.Instance.Project(mapPoint, spatialReference) as MapPoint;
+        var newCamera = new Camera()
+        {
+            X = newPoint.X,
+            Y = newPoint.Y,
+            Z = newPoint.Z,
+            Scale = camera.Scale,
+            Pitch = camera.Pitch,
+            Heading = camera.Heading,
+            Roll = camera.Roll,
+            Viewpoint = camera.Viewpoint,
+            SpatialReference = spatialReference
+        };
+        return newCamera;
+    });
 }
 
 ```
@@ -316,77 +336,124 @@ public Task<Camera> ProjectCamera(Camera camera, ArcGIS.Core.Geometry.SpatialRef
 ```cs
 public void StepMapTime()
 {
-  //Get the active view
-  MapView mapView = MapView.Active;
-  if (mapView == null)
-    return;
+    //Get the active view
+    MapView mapView = MapView.Active;
+    if (mapView == null)
+        return;
 
-  //Step current map time forward by 1 month
-  TimeDelta timeDelta = new TimeDelta(1, TimeUnit.Months);
-  mapView.Time = mapView.Time.Offset(timeDelta);
+    //Step current map time forward by 1 month
+    TimeDelta timeDelta = new TimeDelta(1, TimeUnit.Months);
+    mapView.Time = mapView.Time.Offset(timeDelta);
 }
 
+```
+  
+## Disable time in the map.
+```cs
+MapView.Active.Time.Start = null;
+MapView.Active.Time.End = null;
 ```
   
 ## Graphic Overlay
 ```cs
 public async void GraphicOverlaySnippetTest()
 {
-  // get the current mapview and point
-  var mapView = MapView.Active;
-  if (mapView == null)
-    return;
-  var myextent = mapView.Extent;
-  var point = myextent.Center;
+    // get the current mapview and point
+    var mapView = MapView.Active;
+    if (mapView == null)
+        return;
+    var myextent = mapView.Extent;
+    var point = myextent.Center;
 
-  // add point graphic to the overlay at the center of the mapView
-  var disposable = await QueuedTask.Run(() =>
-  {
-          //add these to the overlay
-          return mapView.AddOverlay(point,
-              SymbolFactory.Instance.ConstructPointSymbol(
-                      ColorFactory.Instance.RedRGB, 30.0, SimpleMarkerStyle.Star).MakeSymbolReference());
-  });
+    // add point graphic to the overlay at the center of the mapView
+    var disposable = await QueuedTask.Run(() =>
+    {
+        //add these to the overlay
+        return mapView.AddOverlay(point,
+            SymbolFactory.Instance.ConstructPointSymbol(
+                    ColorFactory.Instance.RedRGB, 30.0, SimpleMarkerStyle.Star).MakeSymbolReference());
+    });
 
-  // update the overlay with new point graphic symbol
-  MessageBox.Show("Now to update the overlay...");
-  await QueuedTask.Run(() =>
-  {
-    mapView.UpdateOverlay(disposable, point, SymbolFactory.Instance.ConstructPointSymbol(
-                                  ColorFactory.Instance.BlueRGB, 20.0, SimpleMarkerStyle.Circle).MakeSymbolReference());
-  });
+    // update the overlay with new point graphic symbol
+    MessageBox.Show("Now to update the overlay...");
+    await QueuedTask.Run(() =>
+    {
+        mapView.UpdateOverlay(disposable, point, SymbolFactory.Instance.ConstructPointSymbol(
+                                ColorFactory.Instance.BlueRGB, 20.0, SimpleMarkerStyle.Circle).MakeSymbolReference());
+    });
 
-  // clear the overlay display by disposing of the graphic
-  MessageBox.Show("Now to clear the overlay...");
-  disposable.Dispose();
+    // clear the overlay display by disposing of the graphic
+    MessageBox.Show("Now to clear the overlay...");
+    disposable.Dispose();
 
 }
+```
+  
+## Select a layer and open its layer properties page
+```cs
+// get the layer you want
+var layer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+
+// select it in the TOC
+List<Layer> layersToSelect = new List<Layer>();
+layersToSelect.Add(layer);
+MapView.Active.SelectLayers(layersToSelect);
+
+// now execute the layer properties command
+var wrapper = FrameworkApplication.GetPlugInWrapper("esri_mapping_selectedLayerPropertiesButton");
+var command = wrapper as ICommand;
+if (command == null)
+    return;
+
+// execute the command
+if (command.CanExecute(null))
+    command.Execute(null);
+```
+  
+## Clear selection for a specific layer
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+QueuedTask.Run(() =>
+{
+    lyr.ClearSelection();
+});
+```
+  
+## Clear all selection in an Active map
+```cs
+QueuedTask.Run(() =>
+{
+    if (MapView.Active.Map != null)
+    {
+        MapView.Active.Map.SetSelection(null);
+    }
+});
 ```
   
 ## Change symbol for a sketch tool
 ```cs
 internal class SketchTool_WithSymbol : MapTool
 {
-  public SketchTool_WithSymbol()
-  {
-    IsSketchTool = true;
-    SketchOutputMode = SketchOutputMode.Map; //Changing the Sketch Symbol is only supported with map sketches.
-    SketchType = SketchGeometryType.Rectangle;
-  }
-
-  protected override Task OnToolActivateAsync(bool hasMapViewChanged)
-  {
-    return QueuedTask.Run(() =>
+    public SketchTool_WithSymbol()
     {
-            //Set the Sketch Symbol if it hasn't already been set.
-            if (SketchSymbol != null)
-        return;
-      var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.CreateRGBColor(24, 69, 59),
+        IsSketchTool = true;
+        SketchOutputMode = SketchOutputMode.Map; //Changing the Sketch Symbol is only supported with map sketches.
+        SketchType = SketchGeometryType.Rectangle;
+    }
+
+    protected override Task OnToolActivateAsync(bool hasMapViewChanged)
+    {
+        return QueuedTask.Run(() =>
+        {
+        //Set the Sketch Symbol if it hasn't already been set.
+        if (SketchSymbol != null)
+                return;
+            var polygonSymbol = SymbolFactory.Instance.ConstructPolygonSymbol(ColorFactory.Instance.CreateRGBColor(24, 69, 59),
                         SimpleFillStyle.Solid,
                       SymbolFactory.Instance.ConstructStroke(ColorFactory.Instance.BlackRGB, 1.0, SimpleLineStyle.Dash));
-      SketchSymbol = polygonSymbol.MakeSymbolReference();
-    });
-  }
+            SketchSymbol = polygonSymbol.MakeSymbolReference();
+        });
+    }
 }
 
 ```
@@ -395,22 +462,22 @@ internal class SketchTool_WithSymbol : MapTool
 ```cs
 internal class GetMapCoordinates : MapTool
 {
-  protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
-  {
-    if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
-      e.Handled = true; //Handle the event args to get the call to the corresponding async method
-  }
-
-  protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
-  {
-    return QueuedTask.Run(() =>
+    protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
     {
-            //Convert the clicked point in client coordinates to the corresponding map coordinates.
-            var mapPoint = MapView.Active.ClientToMap(e.ClientPoint);
-      ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(string.Format("X: {0} Y: {1} Z: {2}",
+        if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
+            e.Handled = true; //Handle the event args to get the call to the corresponding async method
+    }
+
+    protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
+    {
+        return QueuedTask.Run(() =>
+        {
+        //Convert the clicked point in client coordinates to the corresponding map coordinates.
+        var mapPoint = MapView.Active.ClientToMap(e.ClientPoint);
+            ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(string.Format("X: {0} Y: {1} Z: {2}",
                 mapPoint.X, mapPoint.Y, mapPoint.Z), "Map Coordinates");
-    });
-  }
+        });
+    }
 }
 
 ```
@@ -419,36 +486,98 @@ internal class GetMapCoordinates : MapTool
 ```cs
 internal class CustomIdentify : MapTool
 {
-  public CustomIdentify()
-  {
-    IsSketchTool = true;
-    SketchType = SketchGeometryType.Rectangle;
-
-    //To perform a interactive selection or identify in 3D or 2D, sketch must be created in screen coordinates.
-    SketchOutputMode = SketchOutputMode.Screen;
-  }
-
-  protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
-  {
-    return QueuedTask.Run(() =>
+    public CustomIdentify()
     {
-      var mapView = MapView.Active;
-      if (mapView == null)
-        return true;
+        IsSketchTool = true;
+        SketchType = SketchGeometryType.Rectangle;
 
-            //Get all the features that intersect the sketch geometry and flash them in the view. 
-            var results = mapView.GetFeatures(geometry);
-      mapView.FlashFeature(results);
+        //To perform a interactive selection or identify in 3D or 2D, sketch must be created in screen coordinates.
+        SketchOutputMode = SketchOutputMode.Screen;
+    }
 
-            //Show a message box reporting each layer the number of the features.
-            MessageBox.Show(
-                String.Join("\n", results.Select(kvp => String.Format("{0}: {1}", kvp.Key.Name, kvp.Value.Count()))),
-                "Identify Result");
-      return true;
-    });
-  }
+    protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
+    {
+        return QueuedTask.Run(() =>
+        {
+            var mapView = MapView.Active;
+            if (mapView == null)
+                return true;
+
+        //Get all the features that intersect the sketch geometry and flash them in the view. 
+        var results = mapView.GetFeatures(geometry);
+            mapView.FlashFeature(results);
+
+        //Show a message box reporting each layer the number of the features.
+        MessageBox.Show(
+            String.Join("\n", results.Select(kvp => String.Format("{0}: {1}", kvp.Key.Name, kvp.Value.Count()))),
+            "Identify Result");
+            return true;
+        });
+    }
 }
 
+```
+  
+## Add overlay graphic with text
+```cs
+internal class AddOverlayWithText : MapTool
+{
+    private IDisposable _graphic = null;
+    private CIMLineSymbol _lineSymbol = null;
+    public AddOverlayWithText()
+    {
+        IsSketchTool = true;
+        SketchType = SketchGeometryType.Line;
+        SketchOutputMode = SketchOutputMode.Map;
+    }
+
+    protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
+    {
+        //Add an overlay graphic to the map view
+        _graphic = await this.AddOverlayAsync(geometry, _lineSymbol.MakeSymbolReference());
+
+        //define the text symbol
+        var textSymbol = new CIMTextSymbol();
+        //define the text graphic
+        var textGraphic = new CIMTextGraphic();
+
+        await QueuedTask.Run(() =>
+        {
+        //Create a simple text symbol
+        textSymbol = SymbolFactory.Instance.ConstructTextSymbol(ColorFactory.Instance.BlackRGB, 8.5, "Corbel", "Regular");
+        //Sets the geometry of the text graphic
+        textGraphic.Shape = geometry;
+        //Sets the text string to use in the text graphic
+        textGraphic.Text = "This is my line";
+        //Sets symbol to use to draw the text graphic
+        textGraphic.Symbol = textSymbol.MakeSymbolReference();
+        //Draw the overlay text graphic
+        _graphic = this.ActiveMapView.AddOverlay(textGraphic);
+        });
+
+        return true;
+    }
+}
+```
+  
+## Change the cursor of a Tool
+```cs
+internal class CustomMapTool : MapTool
+{
+    public CustomMapTool()
+    {
+        IsSketchTool = true;
+        SketchType = SketchGeometryType.Rectangle;
+        SketchOutputMode = SketchOutputMode.Map;
+        //A custom cursor file as an embedded resource
+        var cursorEmbeddedResource = new Cursor(new MemoryStream(MapExploration.Resource1.red_cursor));
+        //A built in system cursor
+        var systemCursor = System.Windows.Input.Cursors.ArrowCD;
+        //Set the "CustomMapTool's" Cursor property to either one of the cursors defined above
+        Cursor = cursorEmbeddedResource;
+        //or
+        Cursor = systemCursor;
+    }
 ```
   
 

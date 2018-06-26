@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/27/2017
-ArcGIS Pro:    2.1
+Date:          05/15/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -12,7 +12,9 @@ This ProGuide demonstrates how to build tools for modifying annotation features.
 
 The code used in this ProGuide can be found at [Anno Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
-**Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation. The accompanying [ProGuide Annotation Construction Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) demonstrates how to build tools for creating annotation features. 
+The accompanying [ProGuide Annotation Construction Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) demonstrates how to build tools for creating annotation features. 
+
+**Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation. 
 
 
 **Prerequisites**
@@ -23,9 +25,7 @@ The code used in this ProGuide can be found at [Anno Tools Sample](https://githu
 
 **Step 1**
 
-This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text and is maintained by the application software. Instead, it is the baseline geometry of the annotation text that is modified by developers.  At ArcGIS Pro 2.1 the only way to access this baseline geometry is via the `AnnotationFeature` and it's `CIMTextGraphic`.
-
-The `EditOperation.Callback` method is the principal pattern for updating annotation features.  However, because this tool is only updating the geometry of the CIMTextGraphic it is possible to use the `EditOperation.Modify` method.  The second map tool later in this guide will illustrate how to use the EditOperation.Callback pattern for updating the text attributes of an annotation feature. 
+This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text and is maintained by the application software. Instead, it is the baseline geometry of the annotation text that is modified by developers.  Access this baseline geometry and other text formatting properties using the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20389.html) class from an Inspector object.  
 
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item AnnoModifyGeometry. Modify the Config.daml file tool item as follows:
 * Change the caption to "Modify Geometry"
@@ -60,12 +60,8 @@ First, retrieve the annotation features intersecting the sketch using the [MapVi
     EditOperation op = null;
 
     // for each layer in the features retrieved
-    foreach (var layer in features.Keys)
+    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
     {
-      // is it an anno layer?
-      if (!(layer is AnnotationLayer))
-        continue;
-
       // are there features?
       var featOids = features[layer];
       if (featOids.Count == 0)
@@ -81,34 +77,17 @@ First, retrieve the annotation features intersecting the sketch using the [MapVi
 
 **Step 3**
 
-Now the results have been restricted to annotation layers, the individual [AnnotationFeature](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17399.html) objects and their CIMTextGraphic need to be obtained in order to retrieve the text baseline geometry. Achieve this using the [BasicFeatureLayer.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11391.html) using the objectID of the feature; this method uses a recycling cursor.  It is acceptable to use this method in this situation because we are only retrieving the geometry rather than updating it directly. For each cursor result from the search, cast it to an `ArcGIS.Core.Data.Mapping.AnnotationFeature` object. Use the [GetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17405.html) method to obtain the CIMTextGraphic object of the annotation feature, followed by the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
+Now the results have been restricted to annotation layers, the individual annotation feature can be loaded into an [Inspector](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic9684.html) object and the annotation properties retrieved using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20519.html) method. Use the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
 
 ```cs
-       Geometry textGraphicGeometry = null;
+        // load the inspector with the feature
+        var insp = new Inspector();
+        insp.Load(annoLayer, oid);
 
-       // query for each feature
-       QueryFilter qf = new QueryFilter();
-       qf.WhereClause = "OBJECTID = " + oid.ToString();
-
-       // use BasicFeatureLayer.Search 
-       using (var rowCursor = layer.Search(qf))
-       {
-         rowCursor.MoveNext();
-         if (rowCursor.Current != null)
-         {
-           // cast to AnnotationFeature
-           ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-           if (annoFeature != null)
-           {                  
-             // get the graphic
-             var graphic = annoFeature.GetGraphic();
-             // cast to a CIMTextGraphic
-             var textGraphic = graphic as CIMTextGraphic;
-             // get the shape
-             textGraphicGeometry = textGraphic.Shape;
-           }
-         }
-       }
+        // get the annotation properties
+        var annoProperties = insp.GetAnnotationProperties();
+        // get the cimTextGraphic geometry
+        Geometry textGraphicGeometry = annoProperties.Shape;
 ```
 
 **Step 4**
@@ -116,43 +95,48 @@ Now the results have been restricted to annotation layers, the individual [Annot
 If the geometry retrieved is a polyline, rotate it 90 degrees around it's centroid using the [GeometryEngine.Instance.Centroid](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15515.html) and [GeometryEngine.Instance.Rotate](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15587.html) methods.
 
 ```cs
-       // if cimTextGraphic geometry is not a polyline, ignore
-       Polyline baseLine = textGraphicGeometry as Polyline;
-       if (baseLine = null)
-         continue;
+        // if cimTextGraphic geometry is not a polyline, ignore
+        Polyline baseLine = textGraphicGeometry as Polyline;
+        if (baseLine = null)
+          continue;
 
-       // rotate the baseline 90 degrees
-       var origin = GeometryEngine.Instance.Centroid(baseLine);
-       Geometry rotatedBaseline = GeometryEngine.Instance.Rotate(baseLine, origin, System.Math.PI / 2);
+        // rotate the baseline 90 degrees
+        var origin = GeometryEngine.Instance.Centroid(baseLine);
+        Geometry rotatedBaseline = GeometryEngine.Instance.Rotate(baseLine, origin, System.Math.PI / 2);
 ```
 
 
 **Step 5**
 
-Next create the edit operation and call the Modify method.  In the same way that calling Modify for a normal point, line or polygon feature updates it's shape, calling Modify for an annotation feature and passing the rotated geometry will cause the CIMTextGraphic geometry of the feature to be updated. 
+Next assign the rotated geometry back to the annotation properties, set the updated properties back on the Inspector object using [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html), create the edit operation and call the Modify method.  
 
 ```cs
-       // create the edit operation
-       if (op == null)
-       {
-         op = new EditOperation();
-         op.Name = "Update annotation baseline";
-         op.SelectModifiedFeatures = true;
-         op.SelectNewFeatures = false;
-       }
 
+        // set the updated geometry back to the annotation properties
+        annoProperties.Shape = rotatedBaseline;
+        // assign the annotation properties back to the inspector
+        insp.SetAnnotationProperties(annoProperties);
+
+        // create the edit operation
+        if (op == null)
+        {
+          op = new EditOperation();
+          op.Name = "Update annotation baseline";
+          op.SelectModifiedFeatures = true;
+          op.SelectNewFeatures = false;
+        }
+
+        op.Modify(insp);
+```
+
+
+As an alternative, you could pass the updated shape directly to the EditOperation.Modify method. In the same way that calling Modify for a normal point, line or polygon feature updates it's shape, calling Modify for an annotation feature and passing the rotated geometry will cause the CIMTextGraphic geometry of the feature to be updated.
+
+
+```cs
        op.Modify(layer, oid, rotatedBaseline);
+
 ```
-
-As an alternative the EditOperation.Modify method which uses a Dictionary of values could be used. 
-
-```cs
-       Dictionary<string, object> newAtts = new Dictionary<string, object>();
-       newAtts.Add("SHAPE", rotatedBaseline);
-       op.Modify(layer, oid, newAtts);
-```
-
-Do **not** use the EditOperation.Modify method which uses the inspector object. Accessing or updating the Shape of the Inspector object will always reference the annotation polygon geometry. 
 
 Finally after iterating through all the features returned from `MapView.Active.GetFeatures` execute the edit operation.
 
@@ -180,54 +164,41 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
     EditOperation op = null;
 
     // for each layer in the features retrieved
-    foreach (var layer in features.Keys)
+    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
     {
-      // is it an anno layer?
-      if (!(layer is AnnotationLayer))
-        continue;
-
       // are there features?
-      var featOids = features[layer];
+      var featOids = features[annoLayer];
       if (featOids.Count == 0)
         continue;
 
+      // for each feature
       foreach (var oid in featOids)
       {
-        // Remember - the shape of an annotation feature is a polygon; the 
-        //     bounding box of the annotation text. We need to update the 
-        //     CIMTextGraphic geometry.  Use the GetGraphic method from the 
-        //     AnnotationFeature to obtain the CIMTextGraphic. 
+        // Remember - the shape of an annotation feature is a polygon - the bounding box of the annotation text. 
+        // We need to update the cimTextGraphic geometry. 
 
-        Geometry textGraphicGeometry = null;
+        // load the inspector with the feature
+        var insp = new Inspector();
+        insp.Load(annoLayer, oid);
 
-        // query for each feature
-        QueryFilter qf = new QueryFilter();
-        qf.WhereClause = "OBJECTID = " + oid.ToString();
-        using (var rowCursor = layer.Search(qf))
-        {
-          rowCursor.MoveNext();
-          if (rowCursor.Current != null)
-          {
-            ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-            if (annoFeature != null)
-            {                  
-              var graphic = annoFeature.GetGraphic();
-              // cast to a CIMTextGraphic
-              var textGraphic = graphic as CIMTextGraphic;
-              // get the shape
-              textGraphicGeometry = textGraphic.Shape;
-            }
-          }
-        }
+        // get the annotation properties
+        var annoProperties = insp.GetAnnotationProperties();
+        // get the cimTextGraphic geometry
+        Geometry textGraphicGeometry = annoProperties.Shape;
 
         // if cimTextGraphic geometry is not a polyline, ignore
         Polyline baseLine = textGraphicGeometry as Polyline;
         if (baseLine == null)
-           continue;
+          continue;
 
         // rotate the baseline 90 degrees
         var origin = GeometryEngine.Instance.Centroid(baseLine);
         Geometry rotatedBaseline = GeometryEngine.Instance.Rotate(baseLine, origin, System.Math.PI / 2);
+
+        // set the updated geometry back to the annotation properties
+        annoProperties.Shape = rotatedBaseline;
+        // assign the annotation properties back to the inspector
+        insp.SetAnnotationProperties(annoProperties);
 
         // create the edit operation
         if (op == null)
@@ -238,7 +209,11 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
           op.SelectNewFeatures = false;
         }
 
-        op.Modify(layer, oid, rotatedBaseline);
+        op.Modify(insp);
+
+        // OR 
+        // pass the updated geometry directly
+        // op.Modify(layerKey, oid, rotatedBaseline);
 
         // OR 
         // use the Dictionary methodology
@@ -247,17 +222,13 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
         //newAtts.Add("SHAPE", rotatedBaseline);
         //op.Modify(layer, oid, newAtts);
 
-        // OR
-        // use the pattern in AnnoModifySymbol (EditOperation.Callback)
-
       }
     }
 
     // execute the operation
     if ((op != null) && !op.IsEmpty)
       return op.Execute();
-    return
-      false;
+    return false;
 
   });
 }
@@ -267,26 +238,27 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab. 
 
-![annoModifyGeometry](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
+![annoModifyGeometry](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
 
 Activate the tool and drag a rectangle on the map around one or more of the annotation features. Verify that the annotation text is rotated 90 degrees.  
 
-In Visual Studio, add a breakpoint in the **OnSketchCompleteAsync** method after the CIMTextGraphic is retrieved.  
+In Visual Studio, add a breakpoint in the **OnSketchCompleteAsync** method after the AnnotationProperties are retrieved.  
 
 ```cs
-    var textGraphic = graphic as CIMTextGraphic;
-    // get the shape
-    textGraphicGeometry = textGraphic.Shape;       <-- add breakpoint here
+     // get the annotation properties
+     var annoProperties = insp.GetAnnotationProperties();
+     // get the cimTextGraphic geometry
+     Geometry textGraphicGeometry = annoProperties.Shape;   <-- add breakpoint here
 ```
 
-Run the tool again and investigate the xml of the textGraphic object using the `textGraphic.ToXml()` method in a watch variable.  Note the numerous properties available to alter in the CIM object.  We will explore this further in the second map tool of this guide.  
+Run the tool again and investigate the AnnotationProperties object. Note the numerous properties available to alter in the object.  We will explore this further in the second map tool of this guide.  
 
 Stop debugging and return to Visual Studio. 
 
 
 **Step 7**
 
-The second map tool in this ProGuide will demonstrate how to update text attributes of an annotation feature.  The recommended pattern to modify text attributes is to use the `EditOperation.Callback` method to update the CIMTextGraphic object of the annotation feature.  Because the CIMTextGraphic object is being updated directly, it also requires a non-recycling cursor result from a search.  This is achieved using the [Table.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) method. 
+The second map tool in this ProGuide will demonstrate how to update text attributes of an annotation feature.  As with the previous tool, the recommended pattern to modify text attributes is to use the `AnnotationProperties` class from an Inspector object to update the CIMTextGraphic object of the annotation feature, then pass the updated Inspector to the EditOperation.Modify method. 
 
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item AnnoModifySymbol. Modify the Config.daml file tool item as follows:
 * Change the caption to "Modify Symbol"
@@ -303,7 +275,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Compile the add-in. Debug and start ArcGIS Pro.  Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab.  You should now see two tools on the ribbon.
 
-![annoModifySymbol](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
+![annoModifySymbol](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
 
 Close ArcGIS Pro and return to Visual Studio.
 
@@ -321,21 +293,14 @@ Open the AnnoModifySymbol.cs file in Visual Studio.  Examine the code.  As per t
       return false;
 
     EditOperation op = null;
-    foreach (var annoLayer in features.Keys)
+    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
     {
-      // is it an anno layer?
-      if (!(annoLayer is AnnotationLayer))
-        continue;
-
       // are there features?
       var featOids = features[annoLayer];
       if (featOids.Count == 0)
         continue;
 
-      foreach (var oid in featOids)
-      {
-         .....
-      }
+      .....
     }
 
     // execute the operation
@@ -347,83 +312,51 @@ Open the AnnoModifySymbol.cs file in Visual Studio.  Examine the code.  As per t
 
 ```
 
-This should look familiar to you from the previous map tool as we are doing exactly the same thing; finding the annotation features under the sketch.  The contents of the `for loop` will be a little different as we will be using the EditOperation.Callback method. Add the following to the interior of the loop
+This should look familiar to you from the previous map tool as we are doing exactly the same thing; finding the annotation features under the sketch.  This time however, we will update all of the features at the same time, rather than iterating in a loop. 
+
+First create the edit operation. Then load all the features into an Inspector and retrieve the AnnotationProperties for the set.  Add the following code to your add-in after the line which checks the feature count.
 
 ```cs
-        // create the edit operation
-        if (op == null)
-        {
-          op = new EditOperation();
-          op.Name = "Update annotation symbol";
-          op.SelectModifiedFeatures = true;
-          op.SelectNewFeatures = false;
-        }
+      // create the edit operation
+      if (op == null)
+      {
+        op = new EditOperation();
+        op.Name = "Update annotation symbol";
+        op.SelectModifiedFeatures = true;
+        op.SelectNewFeatures = false;
+      }
 
-        // use the callback method
-        op.Callback(context =>
-        {
-           .....
-        }, annoLayer.GetTable());
+      // load an inspector
+      var insp = new Inspector();
+      insp.Load(annoLayer, featOids);
+
+      // get the annotation properties
+      var annoProperties = insp.GetAnnotationProperties();
 ```
 
 
 **Step 9**
 
-We require a non-recycling cursor via the [Table.Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) method to update the CIMTextGraphic. Cast each of the search results to an [AnnotationFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17399.html) and then use the [GetGraphic](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17405.html) method to retrieve the CIMTextGraphic.
+Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
+Finally pass the Inspector to the EditOperation.Modify method.  
 
 ```cs
-          // find the feature
-          QueryFilter qf = new QueryFilter();
-          qf.WhereClause = "OBJECTID = " + oid.ToString();
+      // change the text 
+      annoProperties.TextString = "Hello World";
+      // you can use a textstring with embedded formatting information 
+      //annoProperties.TextString = "My <CLR red = \"255\" green = \"0\" blue = \"0\" >Special</CLR> Text";
 
-          // use the table
-          using (var table = annoLayer.GetTable())
-          {
-            // make sure you use a non-recycling cursor
-            using (var rowCursor = table.Search(qf, false))
-            {
-              rowCursor.MoveNext();
-              if (rowCursor.Current != null)
-              {
-                // cast to an AnnotationFeature
-                ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-                if (annoFeature != null)
-                {
-                  // get the CIMTextGraphic
-                  var textGraphic = annoFeature.GetGraphic() as CIMTextGraphic;
+      // change font color to red
+      annoProperties.Color = ColorFactory.Instance.RedRGB;
 
-                  ....
-                }
-              }
-            }
-          }
-```
+      // change the horizontal alignment
+      annoProperties.HorizontalAlignment = HorizontalAlignment.Center;
 
-Once the CIMTextGraphic is retrieved, update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  Use the [SetGraphic](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17409.html) method on the annotation feature to set the feature with the modified CIMTextGraphic, [Store](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7606.html) to commit the change and invalidate the context to refresh the display cache.  Because the symbol color has been altered, the symbol is now referred to as 'bloated';  that is the symbol color now needs to be stored because it is different from the color of the symbol referenced in the SymbolID field. 
+      // set the annotation properties back on the inspector
+      insp.SetAnnotationProperties(annoProperties);
 
-```cs
-                  if (textGraphic != null)
-                  {
-                    // change the text 
-                    textGraphic.Text = "Hello World";
-                                                 
-                    // get the symbol reference
-                    var cimSymbolReference = textGraphic.Symbol;
-                    // get the symbol
-                    var cimSymbol = cimSymbolReference.Symbol;
-
-                    // change the color to red
-                    cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-                    // update the graphic
-                    annoFeature.SetGraphic(textGraphic);
-
-                    // store
-                    annoFeature.Store();
-
-                    // refresh the cache
-                    context.Invalidate(annoFeature);
-                  }
+      // call modify
+      op.Modify(insp);
 ```
 
 The entire OnSketchCompleteAsync method should look like the following
@@ -440,79 +373,45 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
       return false;
 
     EditOperation op = null;
-    foreach (var annoLayer in features.Keys)
+    foreach (var annoLayer in features.Keys.OfType<AnnotationLayer>())
     {
-      // is it an anno layer?
-      if (!(annoLayer is AnnotationLayer))
-        continue;
-
       // are there features?
       var featOids = features[annoLayer];
       if (featOids.Count == 0)
         continue;
 
-      // for each feature
-      foreach (var oid in featOids)
+      // create the edit operation
+      if (op == null)
       {
-        // create the edit operation
-        if (op == null)
-        {
-          op = new EditOperation();
-          op.Name = "Update annotation symbol";
-          op.SelectModifiedFeatures = true;
-          op.SelectNewFeatures = false;
-        }
-
-        // use the callback method
-        op.Callback(context =>
-        {
-          // find the feature
-          QueryFilter qf = new QueryFilter();
-          qf.WhereClause = "OBJECTID = " + oid.ToString();
-
-          // use the table
-          using (var table = annoLayer.GetTable())
-          {
-            // make sure you use a non-recycling cursor
-            using (var rowCursor = table.Search(qf, false))
-            {
-              rowCursor.MoveNext();
-              if (rowCursor.Current != null)
-              {
-                ArcGIS.Core.Data.Mapping.AnnotationFeature annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.AnnotationFeature;
-                if (annoFeature != null)
-                {
-                  // get the CIMTextGraphic
-                  var textGraphic = annoFeature.GetGraphic() as CIMTextGraphic;
-                  if (textGraphic != null)
-                  {
-                    // change the text 
-                    textGraphic.Text = "Hello World";
-                                                 
-                    // get the symbol reference
-                    var cimSymbolReference = textGraphic.Symbol;
-                    // get the symbol
-                    var cimSymbol = cimSymbolReference.Symbol;
-
-                    // change the color to red
-                    cimSymbol.SetColor(ColorFactory.Instance.RedRGB);
-
-                    // update the graphic
-                    annoFeature.SetGraphic(textGraphic);
-
-                    // store
-                    annoFeature.Store();
-
-                    // refresh the cache
-                    context.Invalidate(annoFeature);
-                  }
-                }
-              }
-            }
-          }
-        }, annoLayer.GetTable());
-            
+        op = new EditOperation();
+        op.Name = "Update annotation symbol";
+        op.SelectModifiedFeatures = true;
+        op.SelectNewFeatures = false;
       }
+
+      // load an inspector
+      var insp = new Inspector();
+      insp.Load(annoLayer, featOids);
+
+      // get the annotation properties
+      var annoProperties = insp.GetAnnotationProperties();
+
+      // change the text 
+      annoProperties.TextString = "Hello World";
+      // you can use a textstring with embedded formatting information 
+      //annoProperties.TextString = "My <CLR red = \"255\" green = \"0\" blue = \"0\" >Special</CLR> Text";
+
+      // change font color to red
+      annoProperties.Color = ColorFactory.Instance.RedRGB;
+
+      // change the horizontal alignment
+      annoProperties.HorizontalAlignment = HorizontalAlignment.Center;
+
+      // set the annotation properties back on the inspector
+      insp.SetAnnotationProperties(annoProperties);
+
+      // call modify
+      op.Modify(insp);
     }
 
     // execute the operation
@@ -522,19 +421,20 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
       false;
   });
 }
-
 ```
 
 **Step 10**
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Activate the Modify Anno Symbol tool and drag a rectangle on the map around one or more of the annotation features. Verify that the annotation text is altered and the symbol color changes to red.
 
-In Visual Studio, add a breakpoint in the OnSketchCompleteAsync method after the CIMTextGraphic is retrieved.
+In Visual Studio, add a breakpoint in the OnSketchCompleteAsync method after the AnnotationProperties are retrieved.
 
 ```cs
-     // get the CIMTextGraphic
-     var textGraphic = annoFeature.GetGraphic() as CIMTextGraphic;
-     if (textGraphic != null)     <-- add breakpoint here
+      // get the annotation properties
+      var annoProperties = insp.GetAnnotationProperties();
+
+      // change the text 
+      annoProperties.TextString = "Hello World";      <-- add breakpoint here
 ```
 
 Run the tool again and when the breakpoint hits, explore other properties you might wish to alter.  Further investigation and code modifications are left to the developer. 
@@ -542,4 +442,4 @@ Run the tool again and when the breakpoint hits, explore other properties you mi
 Stop debugging and return to Visual Studio.
 
 
-The [Anno Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  
+The [Anno Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  It also illustrates how to create new annotation templates. 

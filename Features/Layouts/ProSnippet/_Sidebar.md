@@ -20,7 +20,11 @@
 * [Create a legend for a specifc map frame](ProSnippets-Layouts#create-a-legend-for-a-specifc-map-frame)<br>
 * [Creating group elements](ProSnippets-Layouts#creating-group-elements)<br>
 * [Create scale bar](ProSnippets-Layouts#create-scale-bar)<br>
+* [Search for scale bars in a style](ProSnippets-Layouts#how-to-search-for-scale-bars-in-a-style)<br>
+* [Add a scale bar from a style to a layout](ProSnippets-Layouts#how-to-add-a-scale-bar-from-a-style-to-a-layout)<br>
 * [Create NorthArrow](ProSnippets-Layouts#create-northarrow)<br>
+* [Search for North Arrows in a style](ProSnippets-Layouts#how-to-search-for-north-arrows-in-a-style)<br>
+* [Add a North Arrow from a style to a layout](ProSnippets-Layouts#how-to-add-a-north-arrow-from-a-style-to-a-layout)<br>
 * [Create dynamic text](ProSnippets-Layouts#create-dynamic-text)<br>
 * [Create dynamic table](ProSnippets-Layouts#create-dynamic-table)<br>
 * [Change layout page size](ProSnippets-Layouts#change-layout-page-size)<br>
@@ -31,6 +35,7 @@
 * [Set element selection](ProSnippets-Layouts#set-element-selection)<br>
 * [Clear the layout selection](ProSnippets-Layouts#clear-the-layout-selection)<br>
 * [Delete an element or elements on a layout](ProSnippets-Layouts#delete-an-element-or-elements-on-a-layout)<br>
+* [Set Halo property of North Arrow](ProSnippets-Layouts#set-halo-property-of-north-arrow)<br>
 * [Update Text Element properties](ProSnippets-Layouts#update-text-element-properties)<br>
 * [Update a picture element](ProSnippets-Layouts#update-a-picture-element)<br>
 * [Update a map surround](ProSnippets-Layouts#update-a-map-surround)<br>

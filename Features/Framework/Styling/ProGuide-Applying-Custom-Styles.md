@@ -5,20 +5,20 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
 ### Background
-At 1.4 ArcGIS Pro will support 2 themes: Light and Dark. In order for your Add-ins to blend seamlessly with the UI of Pro, they will need to likewise support a Light and Dark mode. In general, ensuring that all UI content either inherits the correct ESRI style (which is the case for Checkbox, Radio, Listbox) or applies the correct ESRI style (eg TextBlock, TextBox, Label, Button, Tooltips) is sufficient. Consult [ProGuide Style Guide](proguide-style-guide) for general guidelines on styling your Add-ins within Pro.
+ArcGIS Pro currently supports 2 themes: Light and Dark. In order for your Add-ins to blend seamlessly with the UI of Pro, they will need to likewise support a Light and Dark mode. In general, ensuring that all UI content either inherits the correct ESRI style (which is the case for Checkbox, Radio, Listbox) or applies the correct ESRI style (eg TextBlock, TextBox, Label, Button, Tooltips) is sufficient. Consult [ProGuide Style Guide](proguide-style-guide) for general guidelines on styling your Add-ins within Pro.
 
 However, there may be situations or scenarios where you cannot use the available ESRI styles and colors - perhaps because your content requires custom styling (eg you roll your own brushes, colors, highlights, drop shadows, etc.) or you are consuming a 3rd party control which requires custom styling. There may be other situations. In this case, you take full responsibility for providing the styling and ensuring it "flips" to the correct Light or Dark mode depending on the current theme in use by Pro. 
 
 This guide walks you through the process of authoring a custom UserControl with both Light and Dark styling. The control flips to the appropriate custom light or dark style to match the current theme in use within Pro.
 
 #### High Contrast Mode
-In addition to the Light and Dark themes within Pro, at 1.4, Pro also supports the Windows High Contrast mode. High Contrast mode is an OS setting for users who need a high degree of color contrast to read text on their screen. High Contrast mode can be turned on via the Control Panel or the key combination: **left Alt+left Shift+Print Screen**.
+In addition to the Light and Dark themes within Pro, Pro also supports the Windows High Contrast mode. High Contrast mode is an OS setting for users who need a high degree of color contrast to read text on their screen. High Contrast mode can be turned on via the Control Panel or the key combination: **left Alt+left Shift+Print Screen**.
 
 ![HighContrast](http://Esri.github.io/arcgis-pro-sdk/images/ProGuideApplyingCustomStyles/HighContrast.png "High Contrast")
 
@@ -36,7 +36,7 @@ To toggle themes, the application must be restarted. Note: the selected theme se
 
 **Prerequisite**
 
-Create a new add-in. You can follow the steps in the [ProGuide Build Your First Add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in if need be. Call your Addin project 'CustomStyling'. Add the following project folders (within visual studio):
+Create a new add-in. You can follow the steps in the [ProGuide Build Your First Add-in](ProGuide-Build-Your-First-Add-in) if need be. Call your Add-in project 'CustomStyling'. Add the following project folders (within visual studio):
 
   * Resources
   * Themes

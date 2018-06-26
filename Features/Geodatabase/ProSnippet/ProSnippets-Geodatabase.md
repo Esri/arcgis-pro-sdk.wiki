@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -121,6 +121,15 @@ public async Task ObtainingGeodatabaseFromProjectItem()
 
 ```
   
+## Getting Database Connection Properties from a Connection File
+```cs
+DatabaseConnectionFile connectionFile = new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"));
+DatabaseConnectionProperties connectionProperties = DatabaseClient.GetDatabaseConnectionProperties(connectionFile);
+
+// Now you could, for example, change the user name and password in the connection properties prior to use them to open a geodatabase
+
+```
+  
 ## Obtaining Geodatabase from FeatureLayer
 ```cs
 public async Task ObtainingGeodatabaseFromFeatureLayer()
@@ -218,7 +227,7 @@ public async Task ObtainingDefinitionsFromGeodatabase()
 
 ```
   
-## Obtaining Related Defintions from Geodatabase
+## Obtaining Related Definitions from Geodatabase
 ```cs
 public async Task ObtainingRelatedDefinitionsFromGeodatabase()
 {
@@ -240,6 +249,51 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
               defn => defn.GetName().Equals("LocalGovernment.GDB.AddressPointHasSiteAddresses")) as RelationshipClassDefinition;
     }
   });
+}
+
+```
+  
+## Connecting to a Version
+```cs
+public Geodatabase ConnectToVersion(Geodatabase geodatabase, string versionName)
+{
+  Geodatabase connectedVersion = null;
+
+  if (geodatabase.IsVersioningSupported())
+  {
+    using (VersionManager versionManager = geodatabase.GetVersionManager())
+    using (Version version = versionManager.GetVersion(versionName))
+    {
+      connectedVersion = version.Connect();
+    }
+  }
+  return connectedVersion;
+}
+```
+  
+## Reconciling and Posting a Version with its Parent
+```cs
+public void ReconcileAndPost(Geodatabase geodatabase)
+{
+  // Get a reference to our version and our parent
+  if (geodatabase.IsVersioningSupported())
+  {
+    using (VersionManager versionManager = geodatabase.GetVersionManager())
+    using (Version currentVersion = versionManager.GetCurrentVersion())
+    using (Version parentVersion = currentVersion.GetParent())
+    {
+
+      // Create a ReconcileDescription object
+      ReconcileDescription reconcileDescription = new ReconcileDescription(parentVersion);
+      reconcileDescription.ConflictResolutionMethod = ConflictResolutionMethod.Continue; // continue if conflicts are found
+      reconcileDescription.WithPost = true;
+
+      // Reconcile and post
+      ReconcileResult reconcileResult = currentVersion.Reconcile(reconcileDescription);
+
+      // ReconcileResult.HasConflicts can be checked as-needed
+    }
+  }
 }
 
 ```
@@ -277,6 +331,20 @@ public async Task SearchingATable()
   catch (Exception exception) {
     // logger.Error(exception.Message);
   }
+}
+
+```
+  
+## Searching a Table using a set of ObjectIDs
+```cs
+public RowCursor SearchingATable(Table table, IReadOnlyList<long> objectIDs)
+{
+  QueryFilter queryFilter = new QueryFilter()
+  {
+    ObjectIDs = objectIDs
+  };
+
+  return table.Search(queryFilter);
 }
 
 ```
@@ -388,6 +456,79 @@ public async Task SelectingFeaturesFromAFeatureClass()
   });
 }
 
+```
+  
+## Gets the count of how many rows are currently in a Table
+```cs
+//Note: call within QueuedTask.Run()
+var table = featureLayer.GetTable();
+var count = table.GetCount();
+```
+  
+## Gets the feature count of a layer
+```cs
+var lyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+QueuedTask.Run(() =>
+{             
+    FeatureClass featureClass = lyr.GetFeatureClass();
+    int nCount = featureClass.GetCount();
+});
+```
+  
+## Sorting a Table
+```cs
+public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
+{
+  using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
+  {
+    Field countryField = featureClassDefinition.GetFields().First(x => x.Name.Equals("COUNTRY_NAME"));
+    Field cityNameField = featureClassDefinition.GetFields().First(x => x.Name.Equals("CITY_NAME"));
+
+    // Create SortDescription for Country field
+    SortDescription countrySortDescription = new SortDescription(countryField);
+    countrySortDescription.CaseSensitivity = CaseSensitivity.Insensitive;
+    countrySortDescription.SortOrder = SortOrder.Ascending;
+
+    // Create SortDescription for City field
+    SortDescription citySortDescription = new SortDescription(cityNameField);
+    citySortDescription.CaseSensitivity = CaseSensitivity.Insensitive;
+    citySortDescription.SortOrder = SortOrder.Ascending;
+
+    // Create our TableSortDescription
+    TableSortDescription tableSortDescription = new TableSortDescription(new List<SortDescription>() { countrySortDescription, citySortDescription });
+
+    return worldCitiesTable.Sort(tableSortDescription);
+  }
+}
+```
+  
+## Calculating Statistics on a Table
+```cs
+// Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
+public void CalculateStatistics(FeatureClass countryFeatureClass)
+{
+  using (FeatureClassDefinition featureClassDefinition = countryFeatureClass.GetDefinition())
+  {
+    // Get fields
+    Field regionField = featureClassDefinition.GetFields().First(x => x.Name.Equals("Region"));
+    Field pop1990Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_1990"));
+    Field pop2000Field = featureClassDefinition.GetFields().First(x => x.Name.Equals("Population_2000"));
+
+    // Create StatisticsDescriptions
+    StatisticsDescription pop1990StatisticsDescription = new StatisticsDescription(pop1990Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
+    StatisticsDescription pop2000StatisticsDescription = new StatisticsDescription(pop2000Field, new List<StatisticsFunction>() { StatisticsFunction.Sum, StatisticsFunction.Average });
+
+    // Create TableStatisticsDescription
+    TableStatisticsDescription tableStatisticsDescription = new TableStatisticsDescription(new List<StatisticsDescription>() { pop1990StatisticsDescription, pop2000StatisticsDescription });
+    tableStatisticsDescription.GroupBy = new List<Field>() { regionField };
+    tableStatisticsDescription.OrderBy = new List<SortDescription>() { new SortDescription(regionField) };
+
+    // Calculate Statistics
+    IReadOnlyList<TableStatisticsResult> statisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
+
+    // Code to process results goes here...
+  }
+}
 ```
   
 ## Creating a Row

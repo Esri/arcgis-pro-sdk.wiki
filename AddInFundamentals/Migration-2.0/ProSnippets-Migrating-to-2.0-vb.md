@@ -5,8 +5,8 @@ Language:      Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          5/2/2017  
-ArcGIS Pro:    2.0 
+Date:          6/7/2018  
+ArcGIS Pro:    2.2 
 Visual Studio: 2015, 2017
 ```
 

@@ -9,7 +9,7 @@ Subject:       Sharing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/12/2018  
-ArcGIS Pro:    2.1  
+ArcGIS Pro:    2.2  
 Visual Studio: 2017
  ```
 
@@ -24,6 +24,7 @@ Visual Studio: 2017
    * [Signing In](#signing-in)
    * [Portal Info](#portal-info)
    * [Portal Content](#portal-content)
+   * [Basemaps](#basemaps)
 
 ## Overview
 
@@ -101,7 +102,7 @@ Portals (within the ArcGIS platform) are content management systems that allows 
  * ArcGIS Online for Organizations
  * Portal for ArcGIS
 
-ArcGIS Online is a cloud-based version of "portal", ArcGIS Online for Organizations is simply a subscription to ArcGIS Online that lets an organization be part of ArcGIS Online without needing to install or manage any server technology. Portal for ArcGIS is a component of ArcGIS Enterprise. Organizations establish a local "portal" on their own hardware to host their geographic data and processes. Other than Portal for ArcGIS requiring its own server hardware it performs in mych the same role as an account on ArcGIS Online or ArcGIS Online for Organizations. In any case, all three flavors of portal are implemented with the same class: `ArcGIS.Desktop.Core.ArcGISPortal".
+ArcGIS Online is a cloud-based version of "portal", ArcGIS Online for Organizations is simply a subscription to ArcGIS Online that lets an organization be part of ArcGIS Online without needing to install or manage any server technology. Portal for ArcGIS is a component of ArcGIS Enterprise. Organizations establish a local "portal" on their own hardware to host their geographic data and processes. Other than Portal for ArcGIS requiring its own server hardware it performs in mych the same role as an account on ArcGIS Online or ArcGIS Online for Organizations. In any case, all three flavors of portal are implemented with the same class: `ArcGIS.Desktop.Core.ArcGISPortal`.
 
 ArcGISPortal instances are not created via the API. Instead, they are retrieved from the `ArcGISPortalManager` class which stores and manages all ArcGISPortal instances within the Pro session (refer to the previous section). Only one portal can be the active portal at a given point in time but any ArcGISPortal instance retrieved from ArcGISPortalManager, active or not, can be searched for content and services whereas, only the active portal can be searched via the Pro UI.
 
@@ -174,3 +175,7 @@ In this example, the results are added to a collection in a loop until there are
 ```
 
 Because results are "PortalItems" and PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Consult [ProConcepts Content and Items, portal content](ProConcepts-Content-and-Items#portal-content).
+
+#### Basemaps 
+
+Administrators of portals or organizations can configure custom basemap galleries. The list of basemaps that comprise the basemap gallery can be retrieved via the `portal.GetBasemapsAsync()` method, [topic 20332](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20332.html). Each basemap is returned as an `ArcIGS.Desktop.Core.PortalItem`. Any of the basemap items can be set as the Pro basemap on the map via `map.SetbasemapLayers(portalItem)`, [topic 20816](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20816.html).

@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -25,6 +25,7 @@ Visual Studio: 2015, 2017
 	* [Performing spatial operations](#performing-spatial-operations)
         * [Performing relational operations](#performing-relational-operations)
         * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
+ * [Acceleration to improve performance of relational operations](#acceleration-to-improve-performance-of-relational-operations)
  * [Datum transformation](#datum-transformation)
     * [Geographic transformation](#geographic-transformation)
     * [Vertical transformation](#vertical-transformation)
@@ -627,6 +628,45 @@ The completed DE-9IM matrix is:
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
 
+### Acceleration to improve performance of relational operations
+#### What is acceleration?
+Acceleration is the process of constructing data structures used during relational operations, such as a spatial index, and pinning them in memory to be reused. This process can have performance benefits when performing relational operations.
+
+#### When should you use acceleration?
+Acceleration is only applicable to the relational operations, i.e. Contains, Crosses, Disjoint, Disjoint3D, Equals, Intersects, Relate, Touches, Within (there is no harm in passing an accelerated geometry to any other operation, the acceleration structures are ignored).
+
+If you are performing relational operations on the same geometry several times by comparing it to different geometries, you may want to accelerate the geometry. Accelerating a geometry can be time consuming, so if you are going to use the geometry in a relational operation only once or twice, then don't accelerate it. The time to accelerate versus the performance gain also depends on the number of vertices in the geometry. If the geometry has a fairly large number of vertices, say more than 10,000, then you can see a performance gain from acceleration even if you are using it only ten times. If the geometry has a small number of vertices, say less than 200, you may not see a performance gain from acceleration unless you are using it more than 100 or 200 times. 
+
+#### How do you accelerate a geometry?
+To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
+
+You can accelerate more than one geometry, but the relational operation will benefit only if the **first argument passed to the function is the accelerated geometry**. 
+
+#### Example
+Suppose you have a polygon and a list of points, and you want to see which points intersect the polygon. If there are more than just a few points in the list, then this is a situation where acceleration will be a benefit to the performance of the operation. 
+```c#
+//acquire the polygon
+var polygon = ....;
+//acquire the list of points
+var listOfPoints = ...;
+
+//accelerate the polygon
+var acceleratedPolygon = 
+      GeometryEngine.Instance.AccelerateForRelationalOperations(polygon);
+
+//test "Intersects"
+List<int> intersectedPoints = new List<int>();
+int numPoints = listOfPoints.Count;
+
+for (int i = 0; i < numPoints; i++)
+{
+  //note the accelerated polygon is passed in as the first argument
+  bool intersects = GeometryEngine.Instance.Intersects(
+                                            acceleratedPolygon, listOfPoints[i]);
+  if (intersects)
+    intersectedPoints.Add(i);
+}
+```
 ## Datum transformation
 ### Geographic transformation
 
@@ -634,8 +674,8 @@ The most common form of datum transformation is the geographic transformation. T
 
 ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
 
-When the spheroids are different, you need to first unproject from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then you convert the latitude and the longitude
-values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2.
+When the spheroids are different, your data is unprojected from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then it is converted to the latitude and the longitude
+values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2. All of this is done under the covers when you use the Project operation.
 
 In the following code sample, you're using a Mercator projection based on the European reference system as the input. The output coordinate system is the Web Mercator projection
 based on the world geodetic system (WGS) from 1984. The datum transformation `transformation` is then used to reproject the European location into a system that uses a WGS 84 reference system. 

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -32,6 +32,7 @@ To keep an enterprise network secure from unauthorized use, system administrator
 * Only load and use add-ins that have been published by Esri.
 * Only load add-ins from the administrator folders and all add-ins published by Esri.
 * Do not load or execute add-ins in this application.
+* Load add-ins only from the administrator folders
 
 #### Configure security policies for add-ins using the ArcGIS Pro Installation program
 

@@ -7,15 +7,23 @@
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
 * [Opening an Enterprise Geodatabase using sde file path](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-sde-file-path)<br>
 * [Obtaining Geodatabase from Project Item](ProSnippets-Geodatabase#obtaining-geodatabase-from-project-item)<br>
+* [Getting Database Connection Properties from a Connection File](ProSnippets-Geodatabase#getting-database-connection-properties-from-a-connection-file)<br>
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-Geodatabase#obtaining-geodatabase-from-featurelayer)<br>
 * [Opening datasets from Geodatabase](ProSnippets-Geodatabase#opening-datasets-from-geodatabase)<br>
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
 * [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
-* [Obtaining Related Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-defintions-from-geodatabase)<br>
+* [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
+* [Connecting to a Version](ProSnippets-Geodatabase#connecting-to-a-version)<br>
+* [Reconciling and Posting a Version with its Parent](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent)<br>
 * [Searching a Table using QueryFilter](ProSnippets-Geodatabase#searching-a-table-using-queryfilter)<br>
+* [Searching a Table using a set of ObjectIDs](ProSnippets-Geodatabase#searching-a-table-using-a-set-of-objectids)<br>
 * [Searching a FeatureClass using SpatialQueryFilter](ProSnippets-Geodatabase#searching-a-featureclass-using-spatialqueryfilter)<br>
 * [Selecting Rows from a Table](ProSnippets-Geodatabase#selecting-rows-from-a-table)<br>
 * [Selecting Features from a FeatureClass](ProSnippets-Geodatabase#selecting-features-from-a-featureclass)<br>
+* [Gets the count of how many rows are currently in a Table](ProSnippets-Geodatabase#gets-the-count-of-how-many-rows-are-currently-in-a-table)<br>
+* [Gets the feature count of a layer](ProSnippets-Geodatabase#gets-the-feature-count-of-a-layer)<br>
+* [Sorting a Table](ProSnippets-Geodatabase#sorting-a-table)<br>
+* [Calculating Statistics on a Table](ProSnippets-Geodatabase#calculating-statistics-on-a-table)<br>
 * [Creating a Row](ProSnippets-Geodatabase#creating-a-row)<br>
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>

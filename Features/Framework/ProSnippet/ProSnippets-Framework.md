@@ -4,14 +4,38 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/22/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/25/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
+## How to subscribe and unsubscribe to events when the dockpane is visible or hidden
+```cs
+private SubscriptionToken _eventToken = null;
+// Called when the visibility of the DockPane changes.
+protected override void OnShow(bool isVisible)
+{
+    if (isVisible && _eventToken == null) //Subscribe to event when dockpane is visible
+    {
+        _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
+    }
+
+    if (!isVisible && _eventToken != null) //Unsubscribe as the dockpane closes.
+    {
+        MapSelectionChangedEvent.Unsubscribe(_eventToken);
+        _eventToken = null;
+    }
+}
+//Event handler when the MapSelection event is triggered.
+private void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
+{
+    MessageBox.Show("Selection has changed");
+}
+```
+  
 ## Execute a command
 ```cs
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_ShowAttributes");
@@ -72,6 +96,44 @@ FrameworkApplication.Current.MainWindow.Top = rect.Top + (rect.Height - Framewor
 ## Close ArcGIS Pro
 ```cs
 FrameworkApplication.Close();
+```
+  
+## Get ArcGIS Pro version
+```cs
+//"GetEntryAssembly" should be ArcGISPro.exe 
+string version = System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
+```
+  
+## Close a specific pane
+```cs
+string _viewPaneID = "my pane"; //DAML ID of your pane
+//You could have multiple instances (InstanceIDs) of your pane. 
+//So you can iterate through the Panes to get "your" panes only
+IList<uint> myPaneInstanceIDs = new List<uint>();
+foreach (Pane pane in FrameworkApplication.Panes)
+{
+    if (pane.ContentID == _viewPaneID)   
+    {
+        myPaneInstanceIDs.Add(pane.InstanceID); //InstanceID of your pane, could be multiple, so build the collection                    
+    }
+}
+foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
+{
+    FrameworkApplication.Panes.ClosePane(instanceID);
+}
+```
+  
+## Activate a pane
+```cs
+var mapPanes = ProApp.Panes.OfType<IMapPane>();
+foreach (Pane pane in mapPanes)
+{
+    if (pane.Caption == "MyMap")
+    {
+        pane.Activate();
+        break;
+    }
+}
 ```
   
 ## Find a dockpane
@@ -210,7 +272,7 @@ private Uri PackUriForResource(string resourceName)
 }
 
 ```
-
+  
 ## Get a button's tooltip heading
 ```cs
 //Pass in the daml id of your button. Or pass in any Pro button ID.
@@ -221,18 +283,18 @@ var buttonTooltipHeading = wrapper.TooltipHeading;
 ## Subscribe to Active Tool Changed Event
 ```cs
 private void SubscribeEvent()
-{
-  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
-}
-private void UnSubscribeEvent()
-{
-  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
-}
-private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
-{
-  string prevTool = args.PreviousID;
-  string newTool = args.CurrentID;
-}
+    {
+      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
+    }
+    private void UnSubscribeEvent()
+    {
+      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
+    }
+    private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
+    {
+      string prevTool = args.PreviousID;
+      string newTool = args.CurrentID;
+    }
 ```
   
 ## Progressor - Simple and non-cancelable
@@ -281,6 +343,36 @@ public async Task Progressor_Cancelable()
                                           cps.Progressor.CancellationToken.IsCancellationRequested));
 
   }, cps.Progressor);
+}
+```
+  
+## customize the disabedText property of a button or tool
+```cs
+//Set the tool's loadOnClick attribute to "false" in the config.daml. 
+//This will allow the tool to be created when Pro launches, so that the disabledText property can display customized text at startup.
+//Remove the "condition" attribute from the tool. Use the OnUpdate method(below) to set the enable\disable state of the tool.
+//Add the OnUpdate method to the tool.
+//Note: since OnUpdate is called very frequently, you should avoid lengthy operations in this method 
+//as this would reduce the responsiveness of the application user interface.
+internal class SnippetButton : ArcGIS.Desktop.Framework.Contracts.Button
+{
+    protected override void OnUpdate()
+    {
+        bool enableSate = true; //TODO: Code your enabled state  
+        bool criteria = true;  //TODO: Evaluate criteria for disabledText  
+
+        if (enableSate)
+        {
+            this.Enabled = true;  //tool is enabled  
+        }
+        else
+        {
+            this.Enabled = false;  //tool is disabled  
+                                   //customize your disabledText here  
+            if (criteria)
+                this.DisabledTooltip = "Missing criteria 1";
+        }
+    }
 }
 ```
   
@@ -338,8 +430,23 @@ internal class Module1 : Module
       args.Cancel = true;
       return Task.FromResult(0);
     }
-  }
-}
+      #region How to determine when a project is opened
+      protected override bool Initialize() //Called when the Module is initialized.
+      {
+          ProjectOpenedEvent.Subscribe(OnProjectOpened); //subscribe to Project opened event
+          return base.Initialize();
+      }
+
+      private void OnProjectOpened(ProjectEventArgs obj) //Project Opened event handler
+      {
+          MessageBox.Show($"{Project.Current} has opened"); //show your message box
+      }
+
+      protected override void Uninitialize() //unsubscribe to the project opened event
+      {
+          ProjectOpenedEvent.Unsubscribe(OnProjectOpened); //unsubscribe
+          return;
+      }
 ```
   
 ## How to position an embeddable control inside a MapView

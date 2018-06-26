@@ -3,8 +3,8 @@ Language:              C# and Visual Basic
 Subject:               Framework 
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/6/2017  
-ArcGIS Pro:            2.1  
+Date:                  6/7/2018  
+ArcGIS Pro:            2.2  
 Visual Studio:         2015  , 2017
 .NET Target Framework: 4.6.1  
 ```
@@ -39,12 +39,13 @@ To configure your build server without installing ArcGIS Pro, follow these steps
 
   ```
   C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Core.dll
-  C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Shared.Wpf.dll
   C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll
+  C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Shared.Wpf.dll
+  C:\Program Files\ArcGIS\Pro\bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll  
   C:\Program Files\ArcGIS\Pro\bin\Extensions\Core\ArcGIS.Desktop.Core.dll
   C:\Program Files\ArcGIS\Pro\bin\Extensions\DesktopExtensions\ArcGIS.Desktop.Extensions.dll
   C:\Program Files\ArcGIS\Pro\bin\Extensions\Editing\ArcGIS.Desktop.Editing.dll
+  C:\Program Files\ArcGIS\Pro\bin\Extensions\GeoProcessing\ArcGIS.Desktop.GeoProcessing.dll
   C:\Program Files\ArcGIS\Pro\bin\Extensions\Layout\ArcGIS.Desktop.Layouts.dll
   C:\Program Files\ArcGIS\Pro\bin\Extensions\Mapping\ArcGIS.Desktop.Mapping.dll
  ```
@@ -97,7 +98,7 @@ The versions are stored as attributes on the DAML AddInInfo element:
 
 ```xml
 
-<AddInInfo id="{43ea84e4-7b44-4d76-80ba-44095ba768b4}" version="1.0" desktopVersion="1.4.6116">
+<AddInInfo id="{43ea84e4-7b44-4d76-80ba-44095ba768b4}" version="1.0" desktopVersion="2.2.12813">
    ...
 </AddInInfo>
 ```
@@ -111,9 +112,9 @@ Add-ins and configurations are **forwards** compatible across all minor versions
 
 For example: 
 
-An add-in was created with a desktopVersion=`1.2.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 1.2 to load but can additionally be loaded by ArcGIS Pro 1.3 and ArcGIS Pro 1.4 (and a 1.5, 1.6, etc.). It **cannot** be loaded by ArcGIS Pro 1.1 (no backward compatibility). It **cannot** be loaded by an ArcGIS Pro 2.0 or later (forwards compatible across minor versions only).
+An add-in was created with a desktopVersion=`2.1.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 2.1 to load but can additionally be loaded by ArcGIS Pro 2.2 (and a 2.3, 2.4, etc.). It **cannot** be loaded by ArcGIS Pro 2.0 or any ArcGIS Pro 1.x (no backward compatibility). Note: It could not be loaded by an ArcGIS Pro 3.0 or later when that becomes available (forwards compatible across minor versions only).
 
-An add-in was created with a desktopVersion=`1.4.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 1.4 to load but could additionally be loaded by a ArcGIS Pro 1.5, 1.6, etc. It **cannot** be loaded by ArcGIS Pro 1.3 or earlier (no backward compatibility). It **cannot** be loaded by an ArcGIS Pro 2.0 or later (forwards compatible across minor versions only).
+An add-in was created with a desktopVersion=`1.4.xxxx` (build number is ignored for desktopVersion). It requires as a minimum, ArcGIS Pro 1.4 to load. It **cannot** be loaded by ArcGIS Pro 1.3 or earlier (no backward compatibility). It **cannot** be loaded by an ArcGIS Pro 2.0 or later (forwards compatible across minor versions only).
 
 Consult [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) if you need to migrate your 1.x add-in or configuration to 2.0.
 
@@ -219,10 +220,13 @@ In this case, the given add-in, "Add-in A", will load after its add-in dependenc
 
 When a configuration is specified on the [command line](ProGuide-Command-lines-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
 
- 1. A well-known folder declared within the [ConfigurationFolder](ArcGIS-Pro-Registry-Keys#configurationfolder) registry key.
- 1. The default configuration folder: `C:\Users\Public\Documents\ArcGIS\ArcGISPro\Configurations`
+ 1. A well-known folder declared within the [Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) registry key.
+ 1. The default configuration folder:
+     `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`
 
 Only one configuration can be loaded per session.
+
+Note: Refer to [Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Registry-Keys#usepublicconfigurationfolders) for use of <b>UsePublicConfigurationFolders</b> registry key. This alters the probed configuration folder location.
 
 ### Loading 3rd Party Assembly References
 

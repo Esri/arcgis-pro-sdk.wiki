@@ -3,14 +3,16 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/01/2017
-ArcGIS Pro:    2.1
+Date:          05/15/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
 This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
-**Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) to for general reference information on Annotation. The accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) demonstrates how to build tools for modifying annotation features. 
+The accompanying [ProGuide Annotation Editing Tools](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Annotation-Editing-Tools) demonstrates how to build tools for modifying annotation features. 
+
+**Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation. 
 
 
 **Prerequisites**
@@ -34,8 +36,10 @@ By default, construction tools created with the Visual Studio template are assig
         categoryRefID="esri_editing_construction_point" 
         className="AnnoSimpleConstructionTool" 
         loadOnClick="true" 
-        smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png">
-     <tooltip heading="Simple Anno Tool (Template)">Simple Anno Construction Tool<disabledText /></tooltip>
+        smallImage="Images\GenericButtonRed16.png" 
+        largeImage="Images\GenericButtonRed32.png">
+     <tooltip heading="Simple Anno Tool (Template)">Simple Anno Construction Tool
+        <disabledText /></tooltip>
   </tool>
 ```
 
@@ -55,10 +59,11 @@ public AnnoSimpleConstructionTool()
 }
 
 /// <summary>
-/// Called when the sketch finishes. This is where we will create the edit  operation and then execute it.
-/// </summary>
+/// Called when the sketch finishes. This is where we will create the edit  operation and 
+/// then execute it.</summary>
 /// <param name="geometry">The geometry created by the sketch.</param>
-/// <returns>A Task returning a Boolean indicating if the sketch complete event was successfully handled.</returns>
+/// <returns>A Task returning a Boolean indicating if the sketch complete event was 
+/// successfully handled.</returns>
 protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 {
   if (CurrentTemplate == null || geometry == null)
@@ -85,7 +90,7 @@ In this construction tool, we will continue to use a SketchType of Point and pas
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Validate the UI by activating an annotation template. 
 
-![simpleAnnoTool](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
+![simpleAnnoTool](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
 
 Select the new construction tool and create some annotation features by digitizing points. Verify that the annotation text is orientated in a horizontal manner. Also note that the feature is created with the default text string of 'Text' and other attributes of the template including SymbolID.  
 
@@ -96,7 +101,7 @@ When finished, close ArcGIS Pro and return to your Visual Studio solution.
 
 **Step 5**
 
-In Visual Studio, add another ArcGIS Pro Add-ins | ArcGIS Pro Construction Tool item to the add-in project and call it AnnoAdvancedConstructionTool.  We will modify the default implementation of this tool to create annotation features using a two point line and a set of Dictionary values. 
+In Visual Studio, add another ArcGIS Pro Add-ins | ArcGIS Pro Construction Tool item to the add-in project and call it AnnoAdvancedConstructionTool.  We will modify the default implementation of this tool to create annotation features using a two point line and custom annotation text attributes. 
 
 Update the Config.daml file so that it looks like below (changing the categoryRefID and tooltip attributes).
 
@@ -105,8 +110,10 @@ Update the Config.daml file so that it looks like below (changing the categoryRe
          categoryRefID="esri_editing_construction_annotation" 
          className="AnnoAdvancedConstructionTool" 
          loadOnClick="true" 
-         smallImage="Images\GenericButtonRed16.png" largeImage="Images\GenericButtonRed32.png">
-     <tooltip heading="Advanced Anno Tool (Dictionary)">Advanced Anno Construction Tool<disabledText /></tooltip>
+         smallImage="Images\GenericButtonRed16.png" 
+         largeImage="Images\GenericButtonRed32.png">
+     <tooltip heading="Advanced Anno Tool">Advanced Anno Construction Tool
+       <disabledText /></tooltip>
    </tool>
 ```
 
@@ -152,12 +159,12 @@ protected override async Task<bool> OnSketchModifiedAsync()
 
 Build the sample. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Activate an annotation template and ensure that the additional construction tool exists. Activate the Advanced Construction tool and verify that the sketch completes after digitizing two points.
 
-![AdvancedAnnoTool](http://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
+![AdvancedAnnoTool](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
 
 
 **Step 7**
 
-The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOeration.Create](http://pro.arcgis.com/en/pro-app/sdk/api-reference/topic9505.html) method which uses a dictionary of field values.  In this example we will supply 4 field values; AnnotationClassID, SymbolID, TextString and Shape. 
+The final step is to modify the **OnSketchCompleteAsync** method. Rather than using the default implementation, use the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20420.html) method which uses an Inspector object.  In this example we will change 4 text attribute values; TextString, Color, VerticalAlignment and Underline in addition to setting the AnnotationClassID, SymbolID and Shape. 
 
 In order to supply AnnotationClassID and SymbolID values, the valid labels and symbols for the annotation feature class need to be determined.  The label and symbol collections can be retrieved by accessing the CIM definition of the annotation feature class.  The following code illustrates this
 
@@ -168,12 +175,14 @@ In order to supply AnnotationClassID and SymbolID values, the valid labels and s
      return false;
 
    // get the anno feature class
-   var fc = annoLayer.GetFeatureClass() as ArcGIS.Core.Data.Mapping.AnnotationFeatureClass;
+   var fc = annoLayer.GetFeatureClass() as 
+                       ArcGIS.Core.Data.Mapping.AnnotationFeatureClass;
    if (fc == null)
      return false;
 
    // get the featureclass CIM definition which contains the labels, symbols
-   var cimDefinition = fc.GetDefinition() as ArcGIS.Core.Data.Mapping.AnnotationFeatureClassDefinition;
+   var cimDefinition = fc.GetDefinition() as 
+                        ArcGIS.Core.Data.Mapping.AnnotationFeatureClassDefinition;
    var labels = cimDefinition.GetLabelClassCollection();
    var symbols = cimDefinition.GetSymbolCollection();
 
@@ -182,7 +191,7 @@ In order to supply AnnotationClassID and SymbolID values, the valid labels and s
      return false;
 ```
 
-Find the label class required.  Typically this should match a particular subtype name or some other characteristic.  Each label class has an associated symbol. Assign the label identifier and symbol identifiers to the `AnnotationClassID` and `SymbolID` fields.   This example attempts to find the label class that matches the current template name. Note this is not a very robust solution as user generated templates or templates which have been renamed will cause this to default to the first label class in the collection which may not be the expected result.  
+Find the label class required.  Typically this should match a particular subtype name or some other characteristic.  Each label class has an associated symbol.  This example attempts to find the label class that matches the current template name. Note this is not a very robust solution as user generated templates or templates which have been renamed will cause this to default to the first label class in the collection which may not be the expected result.  
 
 ```cs
    // find the label class required
@@ -222,31 +231,48 @@ Find the label class required.  Typically this should match a particular subtype
    // no symbol?
    if (symbolID == -1)
      return false;
-
-   // use a dictionary to set values
-   Dictionary<string, object> values = new Dictionary<string, object>();
-
-   // AnnotationClassID, SymbolID and Shape are the bare minimum for an annotation feature
-
-   // set the SymbolID 
-   values.Add("SymbolID", symbolID);
-   // set the AnnotationClassID
-   values.Add("AnnotationClassID", label.ID); 
 ```
 
-In the same manner you can assign a value to the `TextString` and `Shape` fields
+Using the inspector object obtained from the **CurrentTemplate**, assign the AnnotationClassID and SymbolID fields with the appropriate values.
 
-```cs                                                   
-   // you can also add text (if the field exists)
-   // if you don't set text then the feature has the default value of 'Text'
-   int idxField = cimDefinition.FindField("TextString");
-   if (idxField != -1)
-     values.Add("TextString", "My annotation feature");
+```cs
+   // use the template's inspector object
+   var inspector = CurrentTemplate.Inspector;
+
+   // AnnotationClassID, SymbolID and Shape are the bare minimum for an annotation 
+   // feature
+
+   // use the inspector[fieldName] to set the annotationClassid
+   // this is allowed since annotationClassID is a guaranteed field in the 
+   // annotation schema
+   inspector["AnnotationClassID"] = label.ID;
+   // set the symbolID too
+   inspector["SymbolID"] = symbolID;
+
+```
+
+
+In ArcGIS Pro, the only fields guaranteed to exist in an annotation schema are **AnnotationClassID**, **SymbolID**, **Element**, **FeatureID** or **FeatureGlobalID** (if using a GlobalID relationship), **ZOrder** and **Status** along with the system **ObjectID** and **Shape** fields. _All other fields which store text formatting attributes (such as TextString, FontName, VerticalAlignment, HorizontalAlignment etc) are **optional**_. They are **not** guaranteed to exist (in the physical schema).  
+
+For this reason, the [AnnotationProperties class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20389.html) was introduced at ArcGIS Pro 2.2 which provides access to the text attributes of an annotation feature.  Obtain the AnnotationProperties class using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20519.html) method.  Set the individual text attributes and CIMTextGraphic shape as appropriate and then use the [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html) method to assign the values back on to the Inspector object. 
+
+```cs    
+   // get the annotation properties
+   var annoProperties = inspector.GetAnnotationProperties();
+                                               
+   // use the annotation properties to set the other attributes
+   annoProperties.TextString = "My annotation feature";
+   annoProperties.Color = ColorFactory.Instance.GreenRGB;
+   annoProperties.VerticalAlignment = ArcGIS.Core.CIM.VerticalAlignment.Top;
+   annoProperties.Underline = true;
 
    // set the geometry to be the sketched line
-   // when creating annotation features the shape to be passed in the create 
-   //     operation is the CIMTextGraphic shape
-   values["SHAPE"] = geometry;
+   // when creating annotation features the shape to be passed 
+   //    in the create operation is the CIMTextGraphic shape
+   annoProperties.Shape = geometry;
+
+   // set the annotation properties back on the inspector
+   inspector.SetAnnotationProperties(annoProperties);
 ```
 
 Finally create the EditOperation class, and execute the feature creation.
@@ -257,8 +283,8 @@ Finally create the EditOperation class, and execute the feature creation.
    createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
    createOperation.SelectNewFeatures = true;
 
-   // create and execute
-   createOperation.Create(CurrentTemplate.Layer, values);
+   // create and execute using the inspector
+   createOperation.Create(CurrentTemplate.Layer, inspector);
    return createOperation.Execut();
 ```
 
@@ -266,10 +292,11 @@ So the complete OnSketchCompleteAsync method looks like below.
 
 ```cs
 /// <summary>
-/// Called when the sketch finishes. This is where we will create the edit operation and then execute it.
-/// </summary>
+/// Called when the sketch finishes. This is where we will create the edit operation and 
+/// then execute it.</summary>
 /// <param name="geometry">The geometry created by the sketch.</param>
-/// <returns>A Task returning a Boolean indicating if the sketch complete event was successfully handled.</returns>
+/// <returns>A Task returning a Boolean indicating if the sketch complete event was 
+/// successfully handled.</returns>
 protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
 {
   if (CurrentTemplate == null || geometry == null)
@@ -283,12 +310,14 @@ protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
       return false;
 
     // get the anno feature class
-    var fc = annoLayer.GetFeatureClass() as ArcGIS.Core.Data.Mapping.AnnotationFeatureClass;
+    var fc = annoLayer.GetFeatureClass() 
+                as ArcGIS.Core.Data.Mapping.AnnotationFeatureClass;
     if (fc == null)
       return false;
 
     // get the featureclass CIM definition which contains the labels, symbols
-    var cimDefinition = fc.GetDefinition() as ArcGIS.Core.Data.Mapping.AnnotationFeatureClassDefinition;
+    var cimDefinition = fc.GetDefinition() as 
+                  ArcGIS.Core.Data.Mapping.AnnotationFeatureClassDefinition;
     var labels = cimDefinition.GetLabelClassCollection();
     var symbols = cimDefinition.GetSymbolCollection();
 
@@ -334,42 +363,51 @@ protected override async Task<bool> OnSketchCompleteAsync(Geometry geometry)
    if (symbolID == -1)
      return false;
 
-   // use a dictionary to set values
-   Dictionary<string, object> values = new Dictionary<string, object>();
+   // use the template's inspector object
+   var inspector = CurrentTemplate.Inspector;
 
-   // AnnotationClassID, SymbolID and Shape are the bare minimum for an annotation feature
+   // AnnotationClassID, SymbolID and Shape are the bare minimum for an 
+   // annotation feature
 
-   // set the SymbolID 
-   values.Add("SymbolID", symbolID);
-   // set the AnnotationClassID
-   values.Add("AnnotationClassID", label.ID);      
+   // use the inspector[fieldName] to set the annotationClassid
+   //   this is allowed since annotationClassID is a guaranteed field in the 
+   //   annotation schema
+   inspector["AnnotationClassID"] = label.ID;
+   // set the symbolID too
+   inspector["SymbolID"] = symbolID;
 
-    // you can also add text (if the field exists)
-    // if you don't set text then the feature has the default value of 'Text'
-    int idxField = cimDefinition.FindField("");
-    if (idxField != -1)
-      values.Add("TextString", "My annotation feature");
+   // get the annotation properties
+   var annoProperties = inspector.GetAnnotationProperties();
 
-    // set the geometry to be the sketched line
-    // when creating annotation features the shape to be passed in the create operation is the CIMTextGraphic shape
-    values["SHAPE"] = geometry;
+   // use the annotation properties to set the other attributes
+   annoProperties.TextString = "My annotation feature";
+   annoProperties.Color = ColorFactory.Instance.GreenRGB;
+   annoProperties.VerticalAlignment = ArcGIS.Core.CIM.VerticalAlignment.Top;
+   annoProperties.Underline = true;
 
+   // set the geometry to be the sketched line
+   // when creating annotation features the shape to be passed 
+   //    in the create operation is the CIMTextGraphic shape
+   annoProperties.Shape = geometry;
 
-    // Create an edit operation
-    var createOperation = new EditOperation();
-    createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
-    createOperation.SelectNewFeatures = true;
+   // set the annotation properties back on the inspector
+   inspector.SetAnnotationProperties(annoProperties);
 
-    // create and execute
-    createOperation.Create(CurrentTemplate.Layer, values);
-    return createOperation.Execute();
+   // Create an edit operation
+   var createOperation = new EditOperation();
+   createOperation.Name = string.Format("Create {0}", CurrentTemplate.Layer.Name);
+   createOperation.SelectNewFeatures = true;
+
+   // create and execute using the inspector
+   createOperation.Create(CurrentTemplate.Layer, inspector);
+   return createOperation.Execute();
   });
 
   return result;
 }
 ```
 
-Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Use the second construction tool to create some new annotation features.  As the `TextString` field exists in the schema for the annotation feature class in this project you will see that the annotation text is set to 'My Annotation Feature' instead of the default 'Text'.  Note also that the orientation of your digitized line changes the angle of the annotation text of the created feature. 
+Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Use the second construction tool to create some new annotation features.  Note the text, color, vertical alignment and underlining of the created annotation text. Note also that the orientation of your digitized line changes the angle of the annotation text of the created feature. 
 
 Close ArcGIS Pro and return to Visual Studio.
 

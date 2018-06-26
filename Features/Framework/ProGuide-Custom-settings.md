@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/6/2017
-ArcGIS Pro:    2.1
+Date:          6/7/2018
+ArcGIS Pro:    2.2
 Visual Studio: 2015, 2017
 ```
 
@@ -362,7 +362,7 @@ ArcGIS Pro Application level custom settings can be added to the existing Pro ap
 
 Note: The steps below assume you have previously added the custom Project settings page to the Project options as described in the first part of this Guide, or have familiarized yourself with those steps.
 
-![ApplicationSettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettings.png "Application Settings")
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ApplicationSettings.png" width="400">
 
 #### Step 1: Creating the application settings "View" and "ViewModel"  
 
