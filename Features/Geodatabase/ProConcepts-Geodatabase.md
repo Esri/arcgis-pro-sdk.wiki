@@ -1039,11 +1039,8 @@ The [SQLSyntax](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14564.h
 
 Joins are used to combine fields from two tables into a single table representation. The tables that participate in a Join can be from the same or different datastores. Joins are created from relationship classes. The relationship class can be from a geodatabase or be defined in memory as a virtual relationship class. The virtual relationship class (also used for Relate) is an important concept as it is by this means that a Join can join tables from different datastores. A few examples would be an enterprise feature class joined with a query layer or a feature class in an shapeFile with a feature class in a file geodatabase. The capability of Joins to be performed across datastores separates them from QueryDefs. Joins do not support one-to-many cardinality. Joins are read-only; however, they reflect data changes that are made to the base tables. Creating a Join requires two tables (or feature classes) and a relationship class.
 
-To obtain a [Join](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14520.html) in ArcGIS.Core.Data API, the first step is to obtain the relationship class. This can be a RelationshipClass that is opened from the geodatabase, or you can create an in-memory RelationshipClass using the [VirtualRelationshipClassDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html).
+To obtain a [Join](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14520.html) in ArcGIS.Core.Data API, the first step is to obtain the relationship class. This can be a RelationshipClass that is opened from the geodatabase, or you can create an in-memory RelationshipClass using the [VirtualRelationshipClassDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html). To create a VirtualRelationshipClassDescription you need both the left and right tables.  For example,
 
-To create a [VirtualRelationshipClassDescription](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html), you need the left and right tables from the FeatureLayer, the project item using the [DataFactory](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8935.html), or a Datastore.
-
-For example,
 ```C#
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
