@@ -14,3 +14,5 @@
 * [NetworkAnalysisFacility.daml](DAML-ID-Reference-NetworkAnalysisFacility.daml)
 * [TaskAssistant.daml](DAML-ID-Reference-TaskAssistant.daml)
 
+[Icon Reference](DAML-ID-Reference-Icons)
+
