@@ -5299,14 +5299,7 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </table>
 
 <h2><a id="desktopextensions.daml">DesktopExtensions.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<table class="tg table table-bordered table-striped">
-<tr>
-<th>Icon</th>
-<th>Icon file name</th>
-</tr>
-
-</table>
-
+No Icons in this extensions
 <h2><a id="editing.daml">Editing.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <table class="tg table table-bordered table-striped">
 <tr>
