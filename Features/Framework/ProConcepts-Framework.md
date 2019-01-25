@@ -169,7 +169,7 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 
 ![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
-Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the new Pro SDK Nuget, available for preview at 2.3. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPlugin) sample for a fully implemented plugin and addin that illustrate this pattern.
+Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the new Pro SDK Nuget, available for preview at 2.3. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 
 ## Display End user license agreement, EULA, with Addin installation  
 
@@ -624,7 +624,7 @@ Application level state contains global state relevant to the application as a w
 
 During condition matching, the framework will always consider the state associated with application level, as well as the state associated with the currently active pane. Thus, a condition will be satisfied if its expression evaluates positively on the combination of these two tables. It is important to activate or deactivate state at the appropriate level (depending on the type of state). 
 
-Consult the [ConditionQuery](../../../arcgis-pro-sdk-community-samples/tree/master/Framework/ConditionQuery) community sample to find out more about conditions and states. 
+Consult the [ConditionQuery](../../arcgis-pro-sdk-community-samples/tree/master/Framework/ConditionQuery) community sample to find out more about conditions and states. 
 
 ### Component Categories
 

@@ -131,7 +131,7 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](../../../arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](../../arcgis-pro-sdk-community-samples/releases)
 
 #### Where can I find the wiki documentation for a previous release of the SDK?
 Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/ArcGIS/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.

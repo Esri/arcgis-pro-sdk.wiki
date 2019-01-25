@@ -8,7 +8,7 @@ ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
-This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
+This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
 The accompanying [ProGuide Annotation Editing Tools](ProGuide-Annotation-Editing-Tools) demonstrates how to build tools for modifying annotation features. 
 

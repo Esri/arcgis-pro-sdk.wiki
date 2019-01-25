@@ -9,7 +9,7 @@ ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
-This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
+This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
 
 **Prerequisites**
 
