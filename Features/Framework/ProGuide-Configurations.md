@@ -4,8 +4,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -29,13 +29,13 @@ Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis
 
 Open Visual Studio, select File | New | Project, drill down to Installed | Templates | Visual C# | ArcGIS | ArcGIS Pro Add-ins | ArcGIS Pro Managed Configuration. Name the solution "MyConfiguration".  
 
-![ProGuide: Configuration Manager - Organizational Branding - Create New Project](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep1.png "Configuration Manager - Organizational Branding - Create New Project")
+![ProGuide: Configuration Manager - Organizational Branding - Create New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep1.png "Configuration Manager - Organizational Branding - Create New Project")
 
 ### Step 2: Debugging a Configuration project
 
 In Visual Studio build the project and open the properties page of the MyConfiguration project, select the Debug tab.  Note that the ArcGISPro.exe is run using the `/config:{configuration name}` ArcGIS Pro command line parameter.
 
-![ProGuide: Configuration Manager - Debugging and using a Configuration](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep2.png "Configuration Manager - Debugging and using a Configuration")
+![ProGuide: Configuration Manager - Debugging and using a Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep2.png "Configuration Manager - Debugging and using a Configuration")
 
 The Managed Configuration template adds the correct command line parameter to your project automatically. When the project is built, a configuration package with a .ProConfigX file extension is installed to the default location for configurations: `C:\Users\<Username>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. 
 
@@ -47,7 +47,7 @@ To debug, set breakpoints as normal and click 'start' to run the configuration (
 
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowSplashScreen` override method. The Managed Configurations template will have added a default implementation of a splash screen window for you in "SplashScreen.xaml" that you can customize (or delete the callback or return null to retain the stock splash screen).
 
-![ProGuide: Configuration Manager - Overriding the Splash Screen](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep3.png "Configuration Manager - Overriding the Splash Screen")
+![ProGuide: Configuration Manager - Overriding the Splash Screen](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep3.png "Configuration Manager - Overriding the Splash Screen")
 
 ### Step 4: Overriding the Startup Page
 
@@ -76,7 +76,7 @@ Your startup page is **automatically** closed when an ArcGIS Pro project file is
 	}
 ```  
 
-![ProGuide: Configuration Manager - Overriding the Startup Screen](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep4.png "Configuration Manager - Overriding the Startup Screen")
+![ProGuide: Configuration Manager - Overriding the Startup Screen](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep4.png "Configuration Manager - Overriding the Startup Screen")
 
 To see a variety of startup page implementations please refer to following community sample:  
 
@@ -89,13 +89,13 @@ To see a variety of startup page implementations please refer to following commu
 Open "ConfigurationManager1.cs". Scroll to the `ApplicationName` and `Icon` override properties respectively. The application name becomes part of ArcGIS Pro's window title. The icon in the title bar is changed (it reverts back though when the configuration is not run) but **not** the icon in the Windows task bar. Both properties are optional.
 
 The Application Icon on Startup  
-![ProGuide: Configuration Manager - The Application Icon on Startup](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep6.png "Configuration Manager - The Application Icon on Startup")
+![ProGuide: Configuration Manager - The Application Icon on Startup](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep6.png "Configuration Manager - The Application Icon on Startup")
 
 The Application Icon and Name with a Project Open  
-![ProGuide: Configuration Manager - The Application Icon and Name with a Project Open](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep7.png "Configuration Manager - The Application Icon and Name with a Project Open")
+![ProGuide: Configuration Manager - The Application Icon and Name with a Project Open](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep7.png "Configuration Manager - The Application Icon and Name with a Project Open")
 
 The Application Icon when Switching Between Apps  
-![ProGuide: Configuration Manager - The Application Icon when Switching Between Apps](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep8.png "Configuration Manager - The Application Icon when Switching Between Apps")
+![ProGuide: Configuration Manager - The Application Icon when Switching Between Apps](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep8.png "Configuration Manager - The Application Icon when Switching Between Apps")
 
 Note: Use the full pack URI format as shown below. Set the icon file's build action to "Resource" in your Visual Studio project:
 
@@ -115,7 +115,7 @@ protected override ImageSource Icon
 
 Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override method.  Optionally override this method to return a `System.Windows.FrameworkElement` (usually a User Control) that is hosted within the Pro about tab. The Managed Configurations template adds a default implementation of about page content for you in "AboutPage.xaml" that you can customize (or delete the callback to leave the stock about page unchanged).
 
-![ProGuide: Configuration Manager - Overriding the About Page](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep5.png "Configuration Manager - Overriding the About Page")  
+![ProGuide: Configuration Manager - Overriding the About Page](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep5.png "Configuration Manager - Overriding the About Page")  
 
 
 ## Using Configurations to Customize the User Interface and Functionality
@@ -128,7 +128,7 @@ We will use the MyConfiguration solution we created in the previous steps for Or
 
 Open the MyConfiguration solution we built in the previous section. Click the Start button in Visual Studio to start a debug session. Note the default ArcGIS Pro Ribbon is unchanged (assuming other add-ins are not installed on your system).  
 
-![ProGuide: Configuration Manager - Default ArcGIS Pro UI](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep1.png "Configuration Manager - Default ArcGIS Pro UI")  
+![ProGuide: Configuration Manager - Default ArcGIS Pro UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep1.png "Configuration Manager - Default ArcGIS Pro UI")  
 
 Close ArcGIS Pro and stop debugging.  
 
@@ -184,7 +184,7 @@ protected override void OnUpdateDatabase(XDocument database) {
 
 Run the application from Visual Studio. From your custom start page open a project or create a new project (using Map.aptx). Note that the ArcGIS Pro Ribbon is empty.  
 
-![ProGuide: Configuration Manager - Empty ArcGIS Pro ribbon UI](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep2.png "Configuration Manager - Empty ArcGIS Pro ribbon UI")  
+![ProGuide: Configuration Manager - Empty ArcGIS Pro ribbon UI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep2.png "Configuration Manager - Empty ArcGIS Pro ribbon UI")  
 
 Close ArcGIS Pro.  
 
@@ -240,7 +240,7 @@ protected override void OnUpdateDatabase(XDocument database)
 
 Save your changes and Build the project. Run the application from Visual Studio. Open a project. Verify that you see your "Test UI Tab" displayed on the Ribbon. Click the TestUserInterface button. Your message box should be displayed.
 
-![ProGuide: Configuration Manager - Customized Pro UI and functionality](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep3.png "Configuration Manager - Customized Pro UI and functionality")  
+![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep3.png "Configuration Manager - Customized Pro UI and functionality")  
 
 We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
  

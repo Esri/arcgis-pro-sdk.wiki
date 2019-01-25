@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -51,7 +51,7 @@ if (!portal.IsSignedOn())
 
 ```
   
-## ArcGISPortalManager:Listen for the Portal Events
+## ArcGISPortalManager: Listen for the Portal Events
 ```cs
 ArcGIS.Desktop.Core.Events.ActivePortalChangedEvent.Subscribe((args) =>
 {

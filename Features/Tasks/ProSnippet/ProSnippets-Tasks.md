@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -28,7 +28,8 @@ foreach (var item in taskItems)
 try
 {
   // TODO - substitute your own .esriTasks file to be opened
-  System.Guid guid = await TaskAssistantModule.OpenTaskAsync(@"c:\Tasks\Get Started.esriTasks");
+  string taskFile = @"c:\Tasks\Get Started.esriTasks";
+  System.Guid guid = await TaskAssistantModule.OpenTaskAsync(taskFile);
 
   // TODO - retain the guid returned for use with CloseTaskAsync
 }
@@ -86,7 +87,8 @@ if (taskItem == null)
 try
 {
   // export the task item to the c:\Temp folder
-  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, @"c:\temp");
+  string exportFolder = @"c:\temp";
+  string fileName = await TaskAssistantModule.ExportTaskAsync(taskItem.TaskItemGuid, exportFolder);
   ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Task saved to " + fileName);
 }
 catch (ExportTaskException e)
@@ -95,7 +97,55 @@ catch (ExportTaskException e)
 }
 ```
   
-## Get Task Item Information (.esriTasks file)
+## Get Task Information (TaskProjectItem)
+```cs
+var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
+// if there isn't a project task item, return
+if (taskItem == null)
+  return;
+
+string message = await QueuedTask.Run(async () =>
+{
+  bool isOpen = taskItem.IsOpen;
+  Guid taskGuid = taskItem.TaskItemGuid;
+
+  string msg = "";
+  try
+  {
+    TaskItemInfo taskItemInfo = await taskItem.GetTaskItemInfoAsync();
+
+    msg = "Name : " + taskItemInfo.Name;
+    msg += "\r\n" + "Description : " + taskItemInfo.Description;
+    msg += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
+    msg += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
+
+    // iterate the tasks in the task item
+    IEnumerable<TaskInfo> taskInfos = taskItemInfo.GetTasks();
+    foreach (TaskInfo taskInfo in taskInfos)
+    {
+      string name = taskInfo.Name;
+      Guid guid = taskInfo.Guid;
+
+      // do something 
+    }
+  }
+  catch (OpenTaskException e)
+  {
+    // exception thrown if task file doesn't exist or has incorrect format
+    msg = e.Message;
+  }
+  catch (TaskFileVersionException e)
+  {
+    // exception thrown if task file does not support returning task information
+    msg = e.Message;
+  }
+  return msg;
+});
+
+ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
+```
+  
+## Get Task Information (.esriTasks file)
 ```cs
 // TODO - substitute your own .esriTasks file
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
@@ -110,17 +160,17 @@ try
   message += "\r\n" + "Guid : " + taskItemInfo.Guid.ToString("B");
   message += "\r\n" + "Task Count : " + taskItemInfo.GetTasks().Count();
 
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Item Information");
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 }
 catch (OpenTaskException e)
 {
   // exception thrown if task file doesn't exist or has incorrect format
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Information");
 }
 catch (TaskFileVersionException e)
 {
   // exception thrown if task file does not support returning task information
-  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message);
+  ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(e.Message, "Task Information");
 }
 ```
   
@@ -167,42 +217,42 @@ catch (TaskFileVersionException e)
 ```cs
 public void TaskEvents()
 {
-    TaskStartedEvent.Subscribe(OnTaskStarted);
-    TaskEndedEvent.Subscribe(OnTaskCompletedOrCancelled);
+  TaskStartedEvent.Subscribe(OnTaskStarted);
+  TaskEndedEvent.Subscribe(OnTaskCompletedOrCancelled);
 }
 
 private void OnTaskStarted(TaskStartedEventArgs args)
 {
-    string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-    string projectName = args.ProjectName;
+  string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+  string projectName = args.ProjectName;
 
-    Guid taskItemGuid = args.TaskItemGuid;
-    string taskItemName = args.TaskItemName;
-    string taskItemVersion = args.TaskItemVersion;
+  Guid taskItemGuid = args.TaskItemGuid;
+  string taskItemName = args.TaskItemName;
+  string taskItemVersion = args.TaskItemVersion;
 
-    Guid taskGuid = args.TaskGuid;
-    string taskName = args.TaskName;
+  Guid taskGuid = args.TaskGuid;
+  string taskName = args.TaskName;
 
-    DateTime startTime = args.StartTime;
+  DateTime startTime = args.StartTime;
 }
 
 private void OnTaskCompletedOrCancelled(TaskEndedEventArgs args)
 {
-    string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
-    string projectName = args.ProjectName;
+  string userName = args.UserID;    // ArcGIS Online signed in userName.  If not signed in to ArcGIS Online then returns the name of the user logged in to the Windows OS.
+  string projectName = args.ProjectName;
 
-    Guid taskItemGuid = args.TaskItemGuid;
-    string taskItemName = args.TaskItemName;
-    string taskItemVersion = args.TaskItemVersion;
+  Guid taskItemGuid = args.TaskItemGuid;
+  string taskItemName = args.TaskItemName;
+  string taskItemVersion = args.TaskItemVersion;
 
-    Guid taskGuid = args.TaskGuid;
-    string taskName = args.TaskName;
+  Guid taskGuid = args.TaskGuid;
+  string taskName = args.TaskName;
 
-    DateTime startTime = args.StartTime;
-    DateTime endTime = args.EndTime;
-    double duration = args.Duration;
+  DateTime startTime = args.StartTime;
+  DateTime endTime = args.EndTime;
+  double duration = args.Duration;
 
-    bool completed = args.Completed;    // completed or cancelled
+  bool completed = args.Completed;    // completed or cancelled
 }
 ```
   

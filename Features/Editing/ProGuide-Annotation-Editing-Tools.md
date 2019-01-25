@@ -3,16 +3,16 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/15/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
 This ProGuide demonstrates how to build tools for modifying annotation features. Two tools will be discussed; the first map tool illustrates how to modify the baseline geometry of an annotation feature. (The baseline geometry of an annotation feature is the geometry which the annotation text sits on). The second map tool illustrates how to modify text attributes of an annotation feature. 
 
-The code used in this ProGuide can be found at [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
+The code used in this ProGuide can be found at [Anno Tools Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
 
-The accompanying [ProGuide Annotation Construction Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) demonstrates how to build tools for creating annotation features. 
+The accompanying [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) demonstrates how to build tools for creating annotation features. 
 
 **Important** please consult [ProConcepts Editing Annotation](ProConcepts-Editing-Annotation) which covers special considerations for authors of editing tools for annotation and [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation. 
 
@@ -20,7 +20,7 @@ The accompanying [ProGuide Annotation Construction Tools](https://github.com/Esr
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* If you previously completed the [ProGuide Annotation Construction Tools](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Annotation-Construction-Tools) open the AnnoTools project in Visual Studio.  Otherwise create a new ArcGIS Pro Module Add-in, and name the project AnnoTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* If you previously completed the [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) open the AnnoTools project in Visual Studio.  Otherwise create a new ArcGIS Pro Module Add-in, and name the project AnnoTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 
 **Step 1**
@@ -44,7 +44,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Open the AnnoModifyGeometry.cs file and review the code. The constructor sets up the map tool to sketch a rectangle on the map. There are also two methods stubbed out by default;  **OnToolActivateAsync** and **OnSketchCompleteAsync**.  We will be modifying the **OnSketchCompleteAsync** method to retrieve the annotation features that intersect the sketch geometry, obtain their baseline geometry, rotate the geometry 90 degrees and modify the features with the rotated geometry.  
 
-First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
+First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
 
 
 ```cs
@@ -238,7 +238,7 @@ protected override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab. 
 
-![annoModifyGeometry](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
+![annoModifyGeometry](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifyGeometry.png "Modify Annotation Geometry Tool")
 
 Activate the tool and drag a rectangle on the map around one or more of the annotation features. Verify that the annotation text is rotated 90 degrees.  
 
@@ -275,7 +275,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Compile the add-in. Debug and start ArcGIS Pro.  Open the SampleAnno.aprx project. Validate the UI by activating the Add-In tab.  You should now see two tools on the ribbon.
 
-![annoModifySymbol](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
+![annoModifySymbol](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AnnoModifySymbol.png "Modify Annotation Symbol Tool")
 
 Close ArcGIS Pro and return to Visual Studio.
 
@@ -337,7 +337,7 @@ First create the edit operation. Then load all the features into an Inspector an
 
 **Step 9**
 
-Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
+Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
 Finally pass the Inspector to the EditOperation.Modify method.  
 
 ```cs
@@ -442,4 +442,4 @@ Run the tool again and when the breakpoint hits, explore other properties you mi
 Stop debugging and return to Visual Studio.
 
 
-The [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  It also illustrates how to create new annotation templates. 
+The [Anno Tools Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools) illustrating this ProGuide contains additional tools demonstrating how to add leader lines and callouts to the CIMTextGraphic.  It also illustrates how to create new annotation templates. 

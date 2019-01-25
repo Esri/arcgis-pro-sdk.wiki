@@ -10,12 +10,16 @@
 * [Getting Database Connection Properties from a Connection File](ProSnippets-Geodatabase#getting-database-connection-properties-from-a-connection-file)<br>
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-Geodatabase#obtaining-geodatabase-from-featurelayer)<br>
 * [Opening datasets from Geodatabase](ProSnippets-Geodatabase#opening-datasets-from-geodatabase)<br>
+* [Checking for the existence of a Table](ProSnippets-Geodatabase#checking-for-the-existence-of-a-table)<br>
+* [Checking for the existence of a Feature Class](ProSnippets-Geodatabase#checking-for-the-existence-of-a-feature-class)<br>
+* [Opening RelationshipClass between two Tables](ProSnippets-Geodatabase#opening-relationshipclass-between-two-tables)<br>
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
 * [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
 * [Connecting to a Version](ProSnippets-Geodatabase#connecting-to-a-version)<br>
 * [Reconciling and Posting a Version with its Parent](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent)<br>
 * [Searching a Table using QueryFilter](ProSnippets-Geodatabase#searching-a-table-using-queryfilter)<br>
+* [Searching a Table for non-Latin characters](ProSnippets-Geodatabase#searching-a-table-for-non-latin-characters)<br>
 * [Searching a Table using a set of ObjectIDs](ProSnippets-Geodatabase#searching-a-table-using-a-set-of-objectids)<br>
 * [Searching a FeatureClass using SpatialQueryFilter](ProSnippets-Geodatabase#searching-a-featureclass-using-spatialqueryfilter)<br>
 * [Selecting Rows from a Table](ProSnippets-Geodatabase#selecting-rows-from-a-table)<br>
@@ -45,7 +49,7 @@
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
 * [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
-* [Create QueryDescription from a query for a SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-sqlite-database-table)<br>
+* [Create QueryDescription from a query for an SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-an-sqlite-database-table)<br>
 * [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
 * [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>

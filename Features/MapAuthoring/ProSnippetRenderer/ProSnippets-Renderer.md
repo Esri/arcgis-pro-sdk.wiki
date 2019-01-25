@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -20,7 +20,7 @@ Visual Studio:         2015, 2017
 ### Class Breaks renderer with graduated colors.
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 ```cs
 internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
@@ -40,10 +40,66 @@ internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
 }
 ```
   
+### Class Breaks renderer with graduated colors and outline
+
+ Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
+ ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ 
+```cs
+internal static Task CBRendererGraduatedColorsOutline(FeatureLayer featureLayer)
+{
+    return QueuedTask.Run(() =>
+    {
+        //Gets the first numeric field of the feature layer
+        var firstNumericFieldOfFeatureLayer = SDKHelpers.GetNumericField(featureLayer);
+        //Gets the min and max value of the field
+        var minMax = SDKHelpers.GetFieldMinMax(featureLayer, firstNumericFieldOfFeatureLayer);
+        GraduatedColorsRendererDefinition gcDef = new GraduatedColorsRendererDefinition()
+        {
+             ClassificationField = SDKHelpers.GetNumericField(featureLayer),
+             ClassificationMethod = ClassificationMethod.NaturalBreaks,
+             BreakCount = 5,
+             ColorRamp = SDKHelpers.GetColorRamp()
+             
+        };
+        CIMClassBreaksRenderer renderer = (CIMClassBreaksRenderer)featureLayer.CreateRenderer(gcDef);
+        //Create array of CIMVisualVariables to hold the outline information.
+        var visualVariables = new CIMVisualVariable[] {
+            new CIMSizeVisualVariable
+            {
+                ValueExpressionInfo = new CIMExpressionInfo
+                {
+                   Title = "Custom",
+                   Expression = "$feature.AREA",
+                   ReturnType = ExpressionReturnType.Default
+                },
+                AuthoringInfo = new CIMVisualVariableAuthoringInfo
+                {
+                    MinSliderValue = Convert.ToDouble(minMax.Item1),
+                    MaxSliderValue = Convert.ToDouble(minMax.Item2),         
+                    ShowLegend = false,
+                    Heading = firstNumericFieldOfFeatureLayer
+                },
+                VariableType = SizeVisualVariableType.Graduated,
+                Target = "outline",
+                MinSize = 1,
+                MaxSize = 13,
+                MinValue = Convert.ToDouble(minMax.Item1),
+                MaxValue = Convert.ToDouble(minMax.Item2)
+            },
+            
+        };
+        renderer.VisualVariables = visualVariables;
+        featureLayer?.SetRenderer(renderer);
+});
+
+}
+```
+  
 ### Class Breaks renderer with graduated symbols.
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 ```cs
 internal static Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
@@ -68,7 +124,7 @@ internal static Task CBRendererGraduatedSymbols(FeatureLayer featureLayer)
 ### UnClassed graduated color renderer.
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 ```cs
 internal static Task UnclassedRenderer(FeatureLayer featureLayer)
@@ -97,7 +153,7 @@ internal static Task UnclassedRenderer(FeatureLayer featureLayer)
 ### Class Breaks renderer with Manual Intervals
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
-  ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
+  ![cb-colors-manual-breaks.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png "Graduated colors with manual intervals renderer.")
  
 ```cs
 internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
@@ -152,7 +208,7 @@ internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
  
- ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 ```cs
 internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
@@ -180,7 +236,7 @@ internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
 ### Proportional symbols renderer.
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 ```cs
 internal static Task ProportionalRenderer(FeatureLayer featureLayer)
@@ -210,7 +266,7 @@ internal static Task ProportionalRenderer(FeatureLayer featureLayer)
 
  Renders a Polygon feature layer using a single symbol.
  
- ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 ```cs
 internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
@@ -238,7 +294,7 @@ internal static Task SimpleRendererPolygon(FeatureLayer featureLayer)
 
  Renders a Point feature layer using a single symbol.
  
- ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 ```cs
 internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
@@ -264,7 +320,7 @@ internal static Task SimpleRendererPoint(FeatureLayer featureLayer)
 
  Renders a Line feature layer using a single symbol.
  
- ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 ```cs
 internal static Task SimpleRendererLine(FeatureLayer featureLayer)
@@ -292,7 +348,7 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
 
  Renders a feature layer using unique values from one or multiple fields
  
- ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
 internal static Task UniqueValueRenderer(FeatureLayer featureLayer)

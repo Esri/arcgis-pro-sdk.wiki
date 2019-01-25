@@ -4,8 +4,8 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -94,12 +94,11 @@ public static Row FetchRowFromElement(UtilityNetwork utilityNetwork, Element ele
 {
   // Get the table from the element
   using (Table table = utilityNetwork.GetTable(element.NetworkSource))
-  using (TableDefinition tableDefinition = table.GetDefinition())
   {
     // Create a query filter to fetch the appropriate row
     QueryFilter queryFilter = new QueryFilter()
     {
-      WhereClause = String.Format("{0} = '{1}'", tableDefinition.GetGlobalIDField(), element.GlobalID.ToString().ToUpper())
+      ObjectIDs = new List<long>() { element.ObjectID }
     };
 
     // Fetch and return the row
@@ -130,12 +129,7 @@ using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDef
 ```cs
 using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager())
 {
-  IReadOnlyList<Subnetwork> subnetworks = subnetworkManager.GetSubnetworks(tier, SubnetworkStates.Dirty | SubnetworkStates.DirtyAndDeleted);
-
-  foreach (Subnetwork subnetwork in subnetworks)
-  {
-    subnetwork.Update();
-  }
+  subnetworkManager.UpdateAllSubnetworks(tier, true);
 
   mapView.Redraw(true);
 }
@@ -213,7 +207,7 @@ using (NetworkAttribute loadNetworkAttribute = utilityNetworkDefinition.GetNetwo
 using (NetworkAttribute shapeLengthNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("Shape length"))
 {
   // Create a function that adds up shape length
-  Function lengthFunction = new Add(shapeLengthNetworkAttribute);
+  Add lengthFunction = new Add(shapeLengthNetworkAttribute);
 
   // Create a function barrier that stops traversal after 1000 feet
   FunctionBarrier distanceBarrier = new FunctionBarrier(lengthFunction, Operator.GreaterThan, 1000.0);

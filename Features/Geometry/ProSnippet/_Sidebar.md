@@ -2,13 +2,17 @@
 
 ### ProSnippets: Geometry
 
-* [Construct a SpatialReference - from a Well Known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
+* [Construct a SpatialReference - from a well-known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
 * [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
-* [Construct a SpatialReference with a vertical coordinate system - from Well Known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-well-known-ids)<br>
-* [Construct a SpatialReference with a verical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-verical-coordinate-system---from-a-string)<br>
+* [Construct a SpatialReference with a vertical coordinate system - from well-known IDs](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-well-known-ids)<br>
+* [Construct a SpatialReference with a vertical coordinate system - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-vertical-coordinate-system---from-a-string)<br>
+* [Construct a SpatialReference with a custom PCS - from a string](ProSnippets-Geometry#construct-a-spatialreference-with-a-custom-pcs---from-a-string)<br>
 * [SpatialReference Properties](ProSnippets-Geometry#spatialreference-properties)<br>
 * [Import and Export Spatial Reference](ProSnippets-Geometry#import-and-export-spatial-reference)<br>
+* [Determine grid convergence for a SpatialReference at a given point](ProSnippets-Geometry#determine-grid-convergence-for-a-spatialreference-at-a-given-point)<br>
+* [Datum](ProSnippets-Geometry#datum)<br>
+* [SpatialReference Datum and datum properties](ProSnippets-Geometry#spatialreference-datum-and-datum-properties)<br>
 * [Vector Polar Coordinates](ProSnippets-Geometry#vector-polar-coordinates)<br>
 * [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
 * [Getting vector azimuth](ProSnippets-Geometry#getting-vector-azimuth)<br>
@@ -38,8 +42,10 @@
 * [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope---from-a-json-string)<br>
 * [Union two Envelopes](ProSnippets-Geometry#union-two-envelopes)<br>
 * [Expand an Envelope](ProSnippets-Geometry#expand-an-envelope)<br>
+* [Update Coordinates of an Envelope](ProSnippets-Geometry#update-coordinates-of-an-envelope)<br>
 * [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
+* [Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint](ProSnippets-Geometry#retrieve-points-2d-coordinates-3d-coordinates-from-a-multipoint)<br>
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
 * [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier---from-coordinates)<br>
 * [Construct a Cubic Bezier - from MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-mappoints)<br>
@@ -57,12 +63,16 @@
 * [Construct an Ellipse](ProSnippets-Geometry#construct-an-ellipse)<br>
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
 * [Elliptic Arc Properties](ProSnippets-Geometry#elliptic-arc-properties)<br>
+* [Construct GeometryBag](ProSnippets-Geometry#construct-geometrybag)<br>
+* [Construct GeometryBag - from an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---from-an-enumeration-of-geometries)<br>
+* [Construct GeometryBag - from JSON, Xml](ProSnippets-Geometry#construct-geometrybag---from-json-xml)<br>
+* [Construct GeometryBag - adding or inserting an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---adding-or-inserting-an-enumeration-of-geometries)<br>
 * [Get the individual parts of a multipart feature](ProSnippets-Geometry#get-the-individual-parts-of-a-multipart-feature)<br>
 * [Get the outermost rings of a polygon](ProSnippets-Geometry#get-the-outermost-rings-of-a-polygon)<br>
 * [Determine if a polygon ring is an outer ring or an inner ring](ProSnippets-Geometry#determine-if-a-polygon-ring-is-an-outer-ring-or-an-inner-ring)<br>
 * [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)<br>
-* [Import and Export Geometries to Well Known Text](ProSnippets-Geometry#import-and-export-geometries-to-well-known-text)<br>
-* [Import and Export Geometries to Well Known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
+* [Import and Export Geometries to well-known Text](ProSnippets-Geometry#import-and-export-geometries-to-well-known-text)<br>
+* [Import and Export Geometries to well-known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
 * [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
@@ -83,7 +93,7 @@
 * [Determine convex hull](ProSnippets-Geometry#determine-convex-hull)<br>
 * [Determine if two geometries cross](ProSnippets-Geometry#determine-if-two-geometries-cross)<br>
 * [Cut a geometry with a polyline](ProSnippets-Geometry#cut-a-geometry-with-a-polyline)<br>
-* [Densify By Length](ProSnippets-Geometry#densify-by-length)<br>
+* [Densify by Length](ProSnippets-Geometry#densify-by-length)<br>
 * [Difference between two Polygons](ProSnippets-Geometry#difference-between-two-polygons)<br>
 * [Determine if two Geometries are disjoint](ProSnippets-Geometry#determine-if-two-geometries-are-disjoint)<br>
 * [Determine distance between two Geometries](ProSnippets-Geometry#determine-distance-between-two-geometries)<br>
@@ -106,10 +116,18 @@
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
 * [Determine label point for a Polygon](ProSnippets-Geometry#determine-label-point-for-a-polygon)<br>
+* [Get the minimum and maximum M values (GetMinMaxM)](ProSnippets-Geometry#get-the-minimum-and-maximum-m-values-getminmaxm)<br>
+* [Determine whether Ms are monotonic and whether ascending or descending (GetMMonotonic)](ProSnippets-Geometry#determine-whether-ms-are-monotonic-and-whether-ascending-or-descending-getmmonotonic)<br>
+* [Get a multipoint corresponding to the locations where the specified M values occur along the geometry (GetPointsAtM)](ProSnippets-Geometry#get-a-multipoint-corresponding-to-the-locations-where-the-specified-m-values-occur-along-the-geometry-getpointsatm)<br>
+* [Get a polyline corresponding to the subcurve(s) between specified M values (GetSubCurveBetweenMs)](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values-getsubcurvebetweenms)<br>
+* [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry (GetNormalsAtM)](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry-getnormalsatm)<br>
+* [Set M values to the cumulative length from the start of the multipart (SetMsAsDistance)](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart-setmsasdistance)<br>
+* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values (SetAndInterpolateMsBetween)](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values-setandinterpolatemsbetween)<br>
 * [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>
 * [Move a Polyline](ProSnippets-Geometry#move-a-polyline)<br>
 * [MovePointAlongLine](ProSnippets-Geometry#movepointalongline)<br>
+* [Separate components of a geometry into single component geometries](ProSnippets-Geometry#separate-components-of-a-geometry-into-single-component-geometries)<br>
 * [Nearest Point versus Nearest Vertex](ProSnippets-Geometry#nearest-point-versus-nearest-vertex)<br>
 * [Determine Nearest Point in 3D](ProSnippets-Geometry#determine-nearest-point-in-3d)<br>
 * [Calculate a geometry offset from the source](ProSnippets-Geometry#calculate-a-geometry-offset-from-the-source)<br>

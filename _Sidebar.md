@@ -25,6 +25,7 @@
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
+* [ProGuide: Reusing ArcGIS Pro Commands](ProGuide-Reusing-Pro-Commands)
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 
@@ -58,8 +59,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -88,10 +89,12 @@
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
+* [ProConcepts: Editing Dimensions](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 * [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
 * [ProGuide: Annotation Editing Tools](ProGuide-Annotation-Editing-Tools)
+* [ProGuide: Templates](ProGuide-Templates)
 
 --------------------------
 
@@ -99,6 +102,8 @@
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
+* [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
+* [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
 
 --------------------------
 
@@ -138,6 +143,7 @@
 * [ProSnippets: Text Symbols](ProSnippets-TextSymbols)
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 * [ProConcepts: Annotation](ProConcepts-Annotation)
+* [ProConcepts: Dimensions](ProConcepts-Dimensions)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
 
 --------------------------
@@ -148,6 +154,7 @@
 * [ProSnippets: Custom Pane with Contents](ProSnippets-CustomPaneWithContents)
 * [ProConcepts: Map Exploration](ProConcepts-Map-Exploration)
 * [ProGuide: Map Pane Impersonation](ProGuide-Map-Pane-Impersonation)
+* [ProGuide: TableControl](ProGuide-TableControl)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Map Tools**
 
@@ -184,7 +191,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -197,16 +204,10 @@
 
 ### Reference
 
-* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](FAQ)
-
-&nbsp;&nbsp;&nbsp;&nbsp;**2.0 Migration**
-
-* [ProSnippets: 2.0 Migration](ProSnippets-Migrating-to-2.0)  
-* [ProSnippets: 2.0 Migration Samples](ProSnippets-2.0-Migration-Samples)  
-* [ProConcepts: 2.0 Migration](ProConcepts-2.0-Migration-Guide)  
 

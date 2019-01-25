@@ -1,12 +1,11 @@
 ```
-Language:              C# and Visual Basic
-Subject:               Framework
-Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  6/7/2018  
-ArcGIS Pro:            2.2  
-Visual Studio:         2015, 2017  
-.NET Target Framework: 4.6.1  
+Language:      C# and Visual Basic
+Subject:       Framework
+Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:  Esri, http://www.esri.com  
+Date:          12/28/2018  
+ArcGIS Pro:    2.3  
+Visual Studio: 2015, 2017  
 ```
 
 
@@ -17,6 +16,7 @@ In this guide, you'll find solutions to the following issues sometimes encounter
 * [Image does not load on a Button control](#image-does-not-load-on-a-button-control)
 * [Assembly name mismatch causes Visual Studio to display a compile warning](#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning)
 * [Namespace mismatch causes controls to not work or disappear](#namespace-mismatch-causes-controls-to-not-work-or-disappear)
+* [Add-in causes Pro to crash on start-up](#add-in-causes-pro-to-crash-on-start-up)
 * [Error in Visual Studio Designer while working with ArcGIS Pro controls](#error-in-visual-studio-designer-while-working-with-arcgis-pro-controls)
 * [ArcGIS Pro SDK Templates not found in Visual Studio](#arcgis-pro-sdk-templates-not-found-in-visual-studio)
 * Utilities to troubleshoot add-ins:
@@ -69,7 +69,7 @@ The add-in you are attempting to load might not be digitally signed.  ArcGIS Pro
 
 To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the start-up page access the backstage by clicking on "About ArcGIS Pro".  Click on the "Add-In Manager" tab.  Click on Options. You can see the different settings that can be used to control the loading of add-ins.  Check to see if you have either one of the first two radio button options checked on.
 
-![add-in-manager.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/add-in-manager.png "Add-In Manager")
+![add-in-manager.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/add-in-manager.png "Add-In Manager")
 
 >Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).  
 
@@ -78,7 +78,7 @@ To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the
 ###### Issue   
 When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWrongThreadException error.
 
-![called-on-wrong-thread-exception.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
+![called-on-wrong-thread-exception.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 ###### Cause   
 If an API method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework](ProConcepts-Framework).
@@ -95,7 +95,7 @@ The ArcGIS Pro framework provides a custom Task scheduler that should be used wh
 
 The method in your add-in that is throwing this error is a synchronous method.  Synchronous methods should be called on the worker thread only. Methods of this type are annotated within the API reference, and a code tip will appear when hovering over the method. The code tip will say "This method must be called on the MCT. Use QueuedTask.Run."
 
-![mct.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
+![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
 
 #### Image does not load on a Button control
@@ -120,7 +120,7 @@ The Build Action property of the image in your Visual Studio project is set as "
 ###### Solution  
 Change the Build Action property for the image file to "AddInContent".
 
-![addincontent.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/AddInContent.png "Build Action: AddInContent")
+![addincontent.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/AddInContent.png "Build Action: AddInContent")
 
 Custom images used by a button control in ArcGIS Pro need to be added to the Visual Studio add-in project as "AddInContent." By default, an image added to a WPF project (ArcGIS Pro add-in project) in Visual Studio has the Build Action set as "Resource."  
 
@@ -131,7 +131,7 @@ When ArcGIS Pro starts, it does not auto-load the add-in's dll (by default). Hen
 ###### Issue  
 When you compile an add-in project, you get a warning in Visual Studio that says "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
 
-![defaultAssembly.png](http://Esri.github.io/arcgis-pro-sdk/images/Home/defaultAssembly.png "Missing default assembly")
+![defaultAssembly.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/defaultAssembly.png "Missing default assembly")
 
 ###### Cause   
 The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly using the defaultAssembly attribute. If the assembly does not exist in the add-in package (.esriAddInX file), a warning appears in Visual Studio when the add-in is compiled.
@@ -148,7 +148,7 @@ The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly 
 
 ```
 
-![project-assembly.png](http://Esri.github.io/arcgis-pro-sdk/images/Home/project-assembly.png "Project's default assembly")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/project-assembly.png "Project's default assembly")
 
 #### Namespace mismatch causes controls to not work or disappear
 
@@ -173,7 +173,7 @@ Find the defaultNamespace attribute value listed in your config.daml file.
 
 Access your add-in project's Properties page through its context menu. Confirm that the entry in the Default Namespace text box matches the defaultNamespace attribute value from the config.daml file. All newly added classes receive the default namespace specified in the project’s properties.
 
-![project-namespace.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-namespace.png "Project's default namespace")
+![project-namespace.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-namespace.png "Project's default namespace")
 
 If your button class (or any ArcGIS Pro Control) is inside a folder in the add-in project or inside a nested namespace, enter the fully qualified class name for the button's className attribute in the config.daml file. The following example shows a button class in the "RenderingAddin.Ribbon.ActivateButton" namespace:
 
@@ -185,13 +185,26 @@ caption="ActivateButton"
 
 
 ```
+#### Add-in causes Pro to crash on start-up
+
+###### Issue
+An add-in that had previously worked on the previous *2.x* release of Pro crashes the application after an upgrade of Pro.
+
+###### Cause
+Assuming that this is *not* a coding issue (null variable, bad path or name in your code, etc,etc), check your Pro API assembly references in the Visual Studio IDE. The most common cause of unexplained add-in crashes after a Pro upgrade are Pro API assembly references with the `Copy Local` property set to *true*. By default, Visual Studio sets Copy Local = true for _**any**_ assembly reference added to a .NET project. There is no way to change this default behavior. Any assembly with Copy Local = true semantics is copied to the Pro add-in (or configuration or plug-in) assembly cache at runtime. If the Pro API assembly copied is the wrong version then when the add-in loads it, it (and Pro) will crash.
+
+###### Solution
+
+In Visual Studio, check your Pro API assembly properties. Change any Copy Local = true settings to Copy Local = false. Recompile and redeploy your add-in (double-click, xcopy, if it was being loaded from a well-known folder)
+
+Note: The Pro SDK project templates ensure that Pro API references automatically added (by the template) when a project (.csproj or .vbproj) is created have Copy Local = false. Copy Local = true only occurs for references you add "by hand" at some point after the project has been created.
 
 #### Error in Visual Studio Designer while working with ArcGIS Pro controls
 
 ###### Issue
 For certain controls ([Coordinate System picker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15082.html)) you will get the following error in the Visual Studio designer: "Cannot create an instance of CoordinateSystemsControl".
 
-![controls-design-dependencies.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/controls-design-dependencies.png "Error in designer")
+![controls-design-dependencies.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/controls-design-dependencies.png "Error in designer")
 
 
 ###### Cause   
@@ -212,7 +225,7 @@ If you are having problems viewing these controls in the Visual Studio Designer,
 
 In Visual Studio, when you attempt to create a new Add-in\Configurations project you are not able to see the templates listed under the ArcGIS Pro Add-ins folder.
 
-![NETfwkReqWrong.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqWrong.png ".NET Framework version wrong")
+![NETfwkReqWrong.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqWrong.png ".NET Framework version wrong")
 
 ###### Cause  
 
@@ -221,4 +234,4 @@ The .NET Framework version selected in the New Project dialog does not meet the 
 ###### Solution
 ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, select .NET Framework 4.6.1 in the combo box. You will now be able to see the ArcGIS Pro Add-in project types.
 
-![NETfwkReqCorrect.png](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqCorrect.png ".NET Framework version")
+![NETfwkReqCorrect.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqCorrect.png ".NET Framework version")

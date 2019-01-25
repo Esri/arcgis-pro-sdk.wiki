@@ -3,19 +3,19 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
 This ProGuide demonstrates how to create a construction tool with options allowing users to provide values at run-time.  This feature functionality is new at ArcGIS Pro 2.0.   The interface `IEditingCreateToolControl` has been added to allow this feature.  Use this in conjunction with a new daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 
 
-The code used to illustrate this add-in can be found at  [Construction Tool with Options Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
+The code used to illustrate this add-in can be found at  [Construction Tool with Options Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project ConstructionToolWithOptions. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project ConstructionToolWithOptions. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Construction Tool item to the add-in project, and name the item BufferedLineTool.  
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Embeddable Control item to the add-in project, and name the item BufferedLineToolOptions.  
 
@@ -91,7 +91,7 @@ Modify the BufferedLineTool.cs file as follows
 
 Build your add-in.  Debug the add-in.  Open the C:\Data\FeatureTest\FeatureTest.aprx project.  Verify that your construction tool appears on the polygon layer. Activate the tool and create a new polygon feature by sketching a line. 
 
-![ProGuide: Editing - Custom Construction tool](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
+![ProGuide: Editing - Custom Construction tool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
 
 **Step 2**
 
@@ -306,7 +306,7 @@ Finally revisit the construction tool (BufferedLineTool.cs) and replace the Buff
 Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcGIS Pro.  Open the C:\Data\FeatureTest\FeatureTest.aprx project. Choose the construction tool and see the options page appear.  Enter a buffer distance and sketch a line. See the buffered feature created. Enter a different distance and sketch another line. 
 
 
-![ProGuide: Editing - Custom Construction tool with Option](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
+![ProGuide: Editing - Custom Construction tool with Option](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
 
 
 Additional examples of this pattern have been included in the sample  [Construction Tool with Options](../../arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).

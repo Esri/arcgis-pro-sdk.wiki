@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -27,14 +27,14 @@ Often you need to include content and resources within your add-in. For example,
 
 This can be a confusing topic given that there are so many different options. In general, follow these guidelines:
 
-* If you have an image control or image source property on a control, use **Resource**.
-* If you have a control in DAML that uses an image (for example, a button), use **AddinContent**.
+* If you have an image control or image source property on a WPF control, use **Resource**.
+* If you have a control declared in the Config.daml that uses an image (for example, a button), use **AddinContent**.
 
 Embedded resources are not really useful for ArcGIS Pro add-ins. However, if you need to use them, refer to [Images as Embedded Resources](#images-as-embedded-resources). If you want to use an image from the ArcGIS Pro UI in your own add-in, refer to [Referencing Images from ArcGIS Pro](#referencing-images-from-arcgis-pro). 
 
 ### Images as AddinContent
 
-_AddinContent_ is a custom Build Action introduced to use with add-ins. It is **_exclusively_** intended for image resources referenced by Addin controls in DAML.
+_AddinContent_ is a custom Build Action introduced to use with add-ins. It is **_exclusively_** intended for image resources referenced by Addin controls in DAML (not WPF controls in _XAML_).
 
 Because of the delay load capability of add-ins, the images associated with a button, tool, menu item, and so on, on the Pro Ribbon, need to be shown on the UI **_before_** the add-in assembly that contains them is loaded (images are accessed in WPF from resources in a _loaded_ assembly).
 
@@ -145,18 +145,18 @@ In the control XAML:
 
 ### Images as embedded resources
 
-Embedded resources are really designed to use with Windows and System.Drawing.Bitmap, whereas resources are designed to use with WPF and System.Windows.Media.Imaging.BitmapImage. In Arcobjects extensions, you will have used _Embedded Resources_ extensively but in Pro, you will instead be working mostly with _Resources_.
+_Embedded_ resources are really designed to use with Windows and System.Drawing.Bitmap, whereas resources are designed to use with WPF and System.Windows.Media.Imaging.BitmapImage. In Arcobjects extensions, you will have used _Embedded Resources_ extensively but in Pro, you will instead be working mostly with _Resources_.
 
 If you do need to use embedded resources with Pro, you can only access them in code. For example, given an an image called EmbeddedResource32.png in a project folder called Images that is an embedded resource:
 
 ```C#
-//Image is defined as Embedded Resource. Copy to Output Directory = Do not copy
-var asm = System.Reflection.Assembly.GetExecutingAssembly();
-var stm = asm.GetManifestResourceStream(this.GetType(),"Images.EmbeddedResource32.png"));
-BitmapImage embeddedResource = new BitmapImage();
-embeddedResource .BeginInit();
-embeddedResource .StreamSource = stm;
-embeddedResource .EndInit();
+  //Image is defined as Embedded Resource. Copy to Output Directory = Do not copy
+  var asm = System.Reflection.Assembly.GetExecutingAssembly();
+  var stm = asm.GetManifestResourceStream(this.GetType(),"Images.EmbeddedResource32.png"));
+  BitmapImage embeddedResource = new BitmapImage();
+  embeddedResource.BeginInit();
+  embeddedResource.StreamSource = stm;
+  embeddedResource.EndInit();
 ```
 
 ### Referencing images from ArcGIS Pro
@@ -190,12 +190,12 @@ To deploy file content with your add-in:
 
 <table>
 <tr><td><b>Build Action None</b></td><td><b>Build Action Content</b></td></tr>
-<tr><td><img src="http://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props.png"/></td>
-    <td><img src="http://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props_content.png"/></td>
+<tr><td><img src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props.png"/></td>
+    <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props_content.png"/></td>
 </tr>
 </table>
 
-Add-in file contents are copied to a temporary output folder by the ArcGIS Pro framework at runtime when the add-in loads. Any folder hierarchy within your add-in's Visual Studio project containing content is preserved in the output.
+Add-in file contents are copied to a temporary output folder (the "assembly cache") by the ArcGIS Pro framework at runtime when the add-in loads. Any folder hierarchy within your add-in's Visual Studio project containing content is preserved in the output.
 
 ### Accessing document content
 
@@ -215,14 +215,14 @@ public static string AddinAssemblyLocation() {
                               new Uri(asm.CodeBase).LocalPath));
 }
 ```
-Step 2: Append the relative path to the document content. For example, assume you have a content file called Screenshot_doc.docx in a folder called ThisIsContent that has been deployed as content:
+Step 2: Append the relative path to the document content. For example, assume you have a content file called Screenshot_doc.docx in a visual studio project folder called ThisIsContent that has been deployed as content:
 
 ```C#
-string contentPath = System.IO.Path.Combine(
+  string contentPath = System.IO.Path.Combine(
            AddinAssemblyLocation(), "ThisIsContent", "Screenshot_doc.docx");
-//open it
-ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(contentPath);
-psi.UseShellExecute = true;
-Process.Start(psi);
+  //open it
+  ProcessStartInfo psi = new System.Diagnostics.ProcessStartInfo(contentPath);
+  psi.UseShellExecute = true;
+  Process.Start(psi);
 
 ```

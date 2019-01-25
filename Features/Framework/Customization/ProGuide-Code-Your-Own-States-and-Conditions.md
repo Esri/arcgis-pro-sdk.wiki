@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -25,10 +25,11 @@ Use the method or property created in step 2 to modify the state value in respon
 
 Assume you have an add-in that contains two buttons on the UI. The first is a toggle button that controls the status of the state. The second button responds to the state through a condition.  
 
+[Using Esri Defined Conditions](#using-esri-defined-conditions)
 
 **Step 1**: Define the condition
 
-Define the condition in the DAML. Remember that conditions live outside the module tags.
+Define the condition in the DAML. Remember that conditions live outside the module tags. Our condition depends on a single state - "example_state". When it is true the condition will be true. When it is false the condition will be false.
 
 ```xml
   <conditions>
@@ -49,6 +50,9 @@ Define the condition in the DAML. Remember that conditions live outside the modu
 	              autoLoad="true" caption="Module1">
 ...
 ```
+
+More complex conditions can be constructed that apply boolean operators such as "and", "not", "or" to its underlying states. To see examples, examine the Pro daml files and search for `conditions`. For example [ADCore.daml.xml](https://github.com/esri/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml)
+
 
 **Step 2**: Create a method to toggle the state
 
@@ -98,3 +102,33 @@ In this instance, the condition is linked to a button on the ribbon.
 In this example, modifying the state value is achieved through an additional button whose OnClick event calls the ToggleState method with the _example_state_ parameter.
 
 <br/>
+
+### Using Esri Defined Conditions
+
+It is possible to build complex conditions based off of a number of states.   For example
+
+```xml
+<insertCondition id="myCondition" caption="My Condition">
+   <or>
+      <state id="state1"/>
+      <state id="state2"/>
+   </or>
+</insertCondition>
+
+<insertCondition id="myCondition2" caption="My Condition 2">
+   <and>
+      <not>
+         <state id="state1"/>
+      </not>
+      <not>
+         <state id="state3"/>
+      </not>
+   </and>
+</insertCondition>
+```
+
+You can use your own states or any of the Esri defined states in your conditions. 
+
+To use Esri defined conditions, you need to determine their state definition.  You can accomplish this by searching for the condition in the appropriate module daml file.   For example esri_mapping_xxx condition can be found in the (install_folder)\bin\Extensions\Mapping\ADMapping.daml file. However, the [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference) wiki page provides you links to all DAML entries in all the public extensions online if you prefer.
+
+Note: There are some special Esri conditions - such as `esri_mapping_mapPane` and `esri_mapping_layoutPane` that are based off **pane ids**. In this way, a condition can be set true or false depending on whether or not a given view type is active or not.

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -38,7 +38,7 @@ Use the following table of values:
 </table>
 
 Level 0 is the default if no registry key is set.   
-*A value of 6 or greater can be set.
+*A value of 6 or greater can also be set.
 
 Note: When set under HKLM, these are administrator settings. A user can only change the security level to something more secure than the administrator setting (via the Add-In Manager or the HKCU BlockAddIns Key). For example, if an administrator specifies that only trusted add-ins can load (level 1), a user can only change the setting to level 2 or greater.
 
@@ -57,11 +57,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### CheckForUpdatesAtStartup  
 
@@ -101,7 +101,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Configuration folders have been added: `C:\Data\ConfigurationFolder1` and `C:\Data\ConfigurationFolder2`
 
-<div><span title="Configuration Folders Registry Key"><img src="http://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
+<div><span title="Configuration Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>

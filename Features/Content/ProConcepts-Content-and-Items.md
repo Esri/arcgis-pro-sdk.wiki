@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018  
-ArcGIS Pro:    2.2  
+Date:          12/28/2018  
+ArcGIS Pro:    2.3  
 Visual Studio: 2015, 2017
  ```
 
@@ -35,7 +35,7 @@ Visual Studio: 2015, 2017
    
 ## Overview
 
-In Pro, content is represented as Items &#40;[Item topic 9110](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;. There are two categories of Items:
+In Pro, content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;. There are two categories of Items:
  * Content that is stored in, or referenced by, the Project document. This content, is referred to as _project content_ (or project "items")* and includes maps, layouts, styles, toolboxes, folders, etc.
  * Content that is browsed by Pro and is external to the project. Content can be browsed from folders, portal and online, geodatabases, and toolboxes and includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc. This content, is referred to as _external content_ (or external "items").
 
@@ -47,24 +47,24 @@ A complete list of the supported data types and items for Pro can be found [here
 
 Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](http://pro.arcgis.com/en/pro-app/help/sharing/overview/project-package.htm)&#41;
 
-In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem` &#40;[topic 15851](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15851.html)&#41; which is the required parameter type for adding and removing content to and from Pro &#40; `Project.Current.AddItem(IProjectItem item)`, [topic 15947](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15951.html)&#41;. Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
+In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem` &#40;[topic 15851](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15851.html)&#41; which is the required parameter type for adding and removing content to and from Pro &#40; `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15951.html)&#41;. Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
 
 The public API currently provides the following project items:
 
 <table>
 <tr><th>Class</th><th>Namespace</th><th>Assembly</th></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8950.html">FolderConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8955.html">GDBProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11036.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11042.html">HistoryProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8987.html">LocatorsConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9429.html">ReviewerBatchJobProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9434.html">ReviewerResultsProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12322.html">StyleProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic13019.html">TaskProjectItem</a></td><td>ArcGIS.Desktop.TaskAssistant</td><td>ArcGIS.Desktop.TaskAssistant.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8950.html">FolderConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8955.html">GDBProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11036.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11042.html">HistoryProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8987.html">LocatorsConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9429.html">ReviewerBatchJobProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9434.html">ReviewerResultsProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12322.html">StyleProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic13019.html">TaskProjectItem</a></td><td>ArcGIS.Desktop.TaskAssistant</td><td>ArcGIS.Desktop.TaskAssistant.dll</td></tr>
 </table>
 
 ### Portal Content
@@ -75,13 +75,13 @@ Portal content is any content that is retrieved from a portal or online. In the 
  * Folders
  * Groups
 
-Portal content derives from `ArcGIS.Desktop.Core.Portal.OnlineItem` [topic 18241](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18241.html), which, in turn, derives from `ArcGIS.Desktop.Core.Item` [topic 9109](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9109.html), the base class for all content in Pro. Note: the  `ArcGIS.Desktop.Core.Portal` namespace is in _both_ the ArcGIS.Desktop._Core_.dll and the ArcGIS.Desktop._Catalog_.dll assemblies.
+Portal content derives from `ArcGIS.Desktop.Core.Portal.OnlineItem` [topic 18241](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18241.html), which, in turn, derives from `ArcGIS.Desktop.Core.Item` [topic 9109](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9109.html), the base class for all content in Pro. Note: the  `ArcGIS.Desktop.Core.Portal` namespace is in _both_ the ArcGIS.Desktop._Core_.dll and the ArcGIS.Desktop._Catalog_.dll assemblies.
 
-&ast;Use `portal.GetSignOnUsername` to get portal user information and `portal.GetPortalInfoAsync` to get the logged on user (or anonymous) view of a portal [topic 19170](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19170.html).
+&ast;Use `portal.GetSignOnUsername` to get portal user information and `portal.GetPortalInfoAsync` to get the logged on user (or anonymous) view of a portal [topic 19170](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19170.html).
 
 #### Portal Items
 
-Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, microsoft office document files, images, mxds, add-ins, and so on &#40;see [supported data types and items](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) and [PortalItemType enumeration](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.SearchForContentAsync`.
+Of the 3 types in the API, "Items" are the primary content item and represent over 100 different content types that are currently supported by portal such as web maps, feature services, packages, styles, microsoft office document files, images, mxds, add-ins, and so on &#40;see [supported data types and items](http://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) and [PortalItemType enumeration](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18154.html) for the complete list of "item" content types&#41;. Items are represented by the `ArcGIS.Desktop.Core.Portal.PortalItem` class [topic 18175](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18175.html). Because PortalItem "is a" Item, it can be passed as the parameter to any of the class factories that consume items (eg MapFactory or LayerFactory) assuming that the provided item represents content of the correct type. Portal items can be retrieved either by a `portal.GetUserContentAsync` call or via a search using `portal.SearchForContentAsync`.
 
 ```c#
 
@@ -138,7 +138,7 @@ Portal items that represent file types such as packages, documents, style files,
 
 #### Portal Folders
 
-Users can organize their portal or online content into _folders_. Folders are represented by the `ArcGIS.Desktop.Core.Portal.PortalFolder` class [topic 18157](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18157.html) and can be retrieved via a `portal.GetUserContentAsync` method call (which can return all of a user's content including their folders and items). The corollary for `portal.GetUserContentAsync` in the Pro UI is the content retrieved for the "My Content" tab in either of the catalog pane or a catalog view.
+Users can organize their portal or online content into _folders_. Folders are represented by the `ArcGIS.Desktop.Core.Portal.PortalFolder` class [topic 18157](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18157.html) and can be retrieved via a `portal.GetUserContentAsync` method call (which can return all of a user's content including their folders and items). The corollary for `portal.GetUserContentAsync` in the Pro UI is the content retrieved for the "My Content" tab in either of the catalog pane or a catalog view.
 
 ```c#
  //Retrieve all the portal folders for the active user
@@ -153,7 +153,7 @@ Users can organize their portal or online content into _folders_. Folders are re
 
 #### Portal Groups
 
-Users can also participate in groups. Groups are represented by the `ArcGIS.Desktop.Core.Portal.PortalGroup` class [topic 18157](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18157.html) and those groups visible to a particular portal user can be retrieved via a `portal.GetGroupsFromUserAsync` method call. This corresponds to the content retrieved via the "Groups" tab in the catalog pane or view.
+Users can also participate in groups. Groups are represented by the `ArcGIS.Desktop.Core.Portal.PortalGroup` class [topic 18157](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18157.html) and those groups visible to a particular portal user can be retrieved via a `portal.GetGroupsFromUserAsync` method call. This corresponds to the content retrieved via the "Groups" tab in the catalog pane or view.
 
 ```c#
  //Retrieve all the groups visible to the current signed on user
@@ -235,11 +235,11 @@ var folderItem = ItemFactory.Instance.Create(path) as FolderConnectionProjectIte
 
 ### ItemFactory and Import
 
-Certain file types are silently imported when they are added to a project such as map packages or 10x formatted files (mxds, sxds, styles, etc.) that require conversion. External content types that support importing via the API implement `ArcGIS.Desktop.Core.IProjectMultiItem` &#40;refer to [topic 15858](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15858.html)&#41; and can be passed to `Project.Current.ImportItem` to "add" the content to the project as well using the standard `Project.Current.AddItem` call. Generally, all 10x file formats that can be imported to Pro support IProjectMultiItem as well as map packages and server connection files.
+Certain file types are silently imported when they are added to a project such as map packages or 10x formatted files (mxds, sxds, styles, etc.) that require conversion. External content types that support importing via the API implement `ArcGIS.Desktop.Core.IProjectMultiItem` &#40;refer to [topic 15858](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15858.html)&#41; and can be passed to `Project.Current.ImportItem` to "add" the content to the project as well using the standard `Project.Current.AddItem` call. Generally, all 10x file formats that can be imported to Pro support IProjectMultiItem as well as map packages and server connection files.
 
 Using either of `Project.Current.ImportItem` or `Project.Current.AddItem` with a IProjectMultiItem adds the content to the project*. However, in those cases where more than one item may be created in the project, ImportItem returns the enumeration directly whereas AddItem does not. The canonical case being an mxd that contains both a map and a layout will create two items in the project when it is added.
 
-*Internally, AddItem calls ImportItem for any IProjectMultiItems to perform the "add".
+*Internally, AddItem calls ImportItem for any IProjectMultiItems to perform the "add". Use the overloaded option of ImportItem to add the map or layout to the project _without opening a default pane to display it_ &#40;refer to [ImportItem topic22150.html](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22150.html)&#41;
 
 For example, either of these workflows can be used to import an mxd into Pro:
 
@@ -253,6 +253,7 @@ For example, either of these workflows can be used to import an mxd into Pro:
   //Or...
   var importItem = ItemFactory.Instance.Create(mxd, ItemFactory.ItemType.PathItem) as IProjectMultiItem;
   var items = await QueuedTask.Run(() => Project.Current.ImportItem(importItem));
+  //and also Project.Current.ImportItem(importItem, false) to import and ~not~ open a pane
 
   //And, of course, MapFactory.Instance.CreateMapFromItem.... not shown
 
@@ -362,7 +363,7 @@ As `GetItems<T>` returns an `IEnumerable`, the result can be extended with Linq 
 
 Content returned from GetItems are **snapshot** collections. They are not refreshed if the child content of given parent project item changes (e.g. a new file or feature class is added). Content must be re-queried.
 
-Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9205.html) in the API Reference.
+Project also provides a `public Task<IEnumerable<Item>> SearchAsync(string query)` function that supports a keyword search of project item content based on the information that a given project item may contain in its metadata (e.g. in its keywords, tags, summary, etc.). Refer to [topic 9205](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9205.html) in the API Reference.
 
 #### FindItems
 
@@ -388,8 +389,8 @@ If the item(s) is a project content item, it can be further cast to the relevant
 ### Item Metadata
 
 The Item class includes these two properties which provide access to the item’s metadata as an XML document in the ArcGIS metadata format.
- * [GetXml](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17180.html)
- * [SetXml](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17181.html)
+ * [GetXml](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17180.html)
+ * [SetXml](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17181.html)
 
 An item’s metadata lets you document the item’s content. For example, you can describe where the item’s data came from, how recent it is, what processes have been run on it, what information is available in the fields of its attribute table, and how the item should be used including any legal disclaimers regarding that use. Learn more about viewing and editing metadata in ArcGIS Pro: [view and edit metadata](http://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm).
 
@@ -399,7 +400,7 @@ The ArcGIS metadata format is documented in the **ArcGIS Metadata Toolkit**, whi
 
 ### Catalog Context
 
-The context (usually "what is selected") of either the Catalog Pane or a Catalog View can be accessed via their `ArcGIS.Desktop.Core.IProjectWindow` interface &#40;see [topic 14659](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14659.html)&#41;.
+The context (usually "what is selected") of either the Catalog Pane or a Catalog View can be accessed via their `ArcGIS.Desktop.Core.IProjectWindow` interface &#40;see [topic 14659](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14659.html)&#41;.
 
 To retrieve the catalog pane or any catalog view use:
  * `Project.GetActiveCatalogWindow()` if you want the active catalog view. If no catalog view is active, this returns null.
@@ -441,7 +442,7 @@ var items = catalog.SelectedItems;
 
 #### Selecting Items
 
-Selection is performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19182.html)&#41;. In no particular order:
+Selection is performed on project items on the project tab of the catalog pane or catalog views. To perform a selection of items on a catalog window, use its `IProjectWindow.SelectItemAsync` method &#40;[topic19182.html](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19182.html)&#41;. In no particular order:
  * Retrieve the item to be selected
  * Get the IProjectWindow (catalog pane or view) you want to select the item on
  * [Optional] Get the container you want the item selected _in_ (some items can live in more than one container)

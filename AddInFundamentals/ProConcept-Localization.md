@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -47,7 +47,7 @@ However, since ArcGIS Pro add-ins are utilizing the MVVM (Model-View-ViewModel) 
 
 If you deploy a globalized add-in that contains multiple languages, ArcGIS Pro utilizes the language matching the Microsoft Windows setting and if there is no matching language in the add-in, the system reverts to the default resources.  For example, if the add-in has these translations: Resources.resx (default translation) and Resources.de.resx (German translation), Resources.de.resx is utilized by Windows installations using the German language preference; whereas, all other Windows language configurations utilize the default translation, Resources.resx. ArcGIS Pro also has an overwrite option that allows changing the default language for ArcGIS Pro:
 
-![package](http://Esri.github.io/arcgis-pro-sdk/images/Localization/ArcGISoptions.png)
+![package](https://Esri.github.io/arcgis-pro-sdk/images/Localization/ArcGISoptions.png)
 
   [1]: http://msdn.microsoft.com/en-us/library/ms788718(v=vs.110).aspx
   [2]: http://formatexception.com/2014/05/globalization-and-localization-in-wpf-some-thoughts/

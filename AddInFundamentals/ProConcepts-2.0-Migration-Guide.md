@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018  
-ArcGIS Pro:    2.2 
+Date:          12/28/2018  
+ArcGIS Pro:    2.3 
 Visual Studio: 2015, 2017
  ```
 
@@ -131,7 +131,7 @@ Deprecated types and members were deleted at 2.0. Use of a deprecated type or me
 
 ### Other API Changes
 
-At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
+At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
 
 ## Changes
 
@@ -153,11 +153,11 @@ Tab captions on the Pro Ribbon are now Title Case and not ALL CAPS. At 2.0 or la
 
 1.x, ALL CAPS:
 
-![ProRibbonOld2.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbonOld2.png "ALL CAPS TAB captions")
+![ProRibbonOld2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbonOld2.png "ALL CAPS TAB captions")
 
 2.0, Title Case:
 
-![ProRibbon.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbon.png "Title Case Tab captions")
+![ProRibbon.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/ProRibbon.png "Title Case Tab captions")
 
 ### Pro Document Version Change
 
@@ -171,7 +171,7 @@ Any project saved by ArcGIS Pro 2.0 will have its document version changed to 2.
 
 Until you have [migrated](#migration-procedure) your add-ins and configurations, attempts to register your .esriAddinX and .proConfigX on a ArcGIS Pro 2.0 machine will fail. `RegisterAddin.exe` will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
 
-![IncompatibleAddin.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 Proceeding with the installation will still deploy the archive file to the respective folder but when Pro starts it will not be loaded.
 
@@ -200,7 +200,7 @@ Or:
 
 * Go to the Add-in manager on backstage. Incompatible add-ins that have not been migrated will be shown as disabled. Their status will be listed on the add-in manager tab. For example, here the add-in "CIMViewer.esriAddinX" has not been migrated from version 1.3 and so it did not load.
 
-![Add-inManager.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
+![Add-inManager.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
 
 
 ## Migration Procedure
@@ -342,7 +342,7 @@ Please consult {[ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0) for
 
 * Code that used a type or member marked as deprecated must now switch to the replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
 
-* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) for a complete list of the API changes.
+* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) for a complete list of the API changes.
 
 <br/>
 <br/>

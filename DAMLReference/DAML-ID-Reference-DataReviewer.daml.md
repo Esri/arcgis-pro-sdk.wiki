@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -111,10 +111,10 @@ Condition: esri_dataReviewer_RelevantLayersCondition
 Name: Pan To Results
 ID: esri_dataReviewer_PanToSelectedItems
 
-Name: Add Session...
+Name: Add Session
 ID: esri_dataReviewer_ReviewResults_AddSession
 
-Name: New Session...
+Name: New Session
 ID: esri_dataReviewer_ReviewResults_NewSession
 
 Name: Remove Results Connection

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -482,7 +482,7 @@ internal class GetMapCoordinates : MapTool
 
 ```
   
-## Create a tool to identify the featutes that intersect the sketch geometry
+## Create a tool to identify the features that intersect the sketch geometry
 ```cs
 internal class CustomIdentify : MapTool
 {
@@ -578,6 +578,19 @@ internal class CustomMapTool : MapTool
         //or
         Cursor = systemCursor;
     }
+```
+  
+## Mask feature
+```cs
+//Get the layer to be masked
+var lineLyrToBeMasked = MapView.Active.Map.Layers.FirstOrDefault(lyr => lyr.Name == "TestLine") as FeatureLayer;
+//Get the layer's definition
+var lyrDefn = lineLyrToBeMasked.GetDefinition();
+//Create an array of Masking layers (polygon only)
+//Set the LayerMasks property of the Masked layer
+lyrDefn.LayerMasks = new string[] { "CIMPATH=map3/testpoly.xml" };
+//Re-set the Masked layer's defintion
+lineLyrToBeMasked.SetDefinition(lyrDefn);
 ```
   
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -183,6 +183,55 @@ public async Task OpeningDatasetsFromGeodatabase()
 
 ```
   
+## Checking for the existence of a Table
+```cs
+// Must be called within QueuedTask.Run9)
+public bool TableExists(Geodatabase geodatabase, string tableName)
+{
+  try
+  {
+    TableDefinition tableDefinition = geodatabase.GetDefinition<TableDefinition>(tableName);
+    tableDefinition.Dispose();
+    return true;
+  }
+  catch
+  {
+    // GetDefinition throws an exception if the definition doesn't exist
+    return false;
+  }
+}
+```
+  
+## Checking for the existence of a Feature Class
+```cs
+// Must be called within QueuedTask.Run()
+public bool FeatureClassExists(Geodatabase geodatabase, string featureClassName)
+{
+  try
+  {
+    FeatureClassDefinition featureClassDefinition = geodatabase.GetDefinition<FeatureClassDefinition>(featureClassName);
+    featureClassDefinition.Dispose();
+    return true;
+  }
+  catch
+  {
+    // GetDefinition throws an exception if the definition doesn't exist
+    return false;
+  }
+}
+```
+  
+## Opening RelationshipClass between two Tables
+```cs
+// Must be called within QueuedTask.Run().  
+// When used with file or enterprise geodatabases, this routine takes two table names.
+// When used with feature services, this routine takes layer IDs, or the names of the tables as they are exposed through the service (e.g., "L0States")
+public IReadOnlyList<RelationshipClass> OpenRelationshipClassFeatureServices(Geodatabase geodatabase, string originClass, string destinationClass)
+{
+  return geodatabase.OpenRelationshipClass(originClass, destinationClass);
+}
+```
+  
 ## Obtaining Definition from Geodatabase
 ```cs
 public async Task ObtainingDefinitionFromGeodatabase()
@@ -333,6 +382,32 @@ public async Task SearchingATable()
   }
 }
 
+```
+  
+## Searching a Table for non-Latin characters
+```cs
+using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
+using (Table table = geodatabase.OpenDataset<Table>("TableWithChineseCharacters"))
+{
+  // This will fail with many database systems that expect Latin characters by default
+
+  string incorrectWhereClause = "颜色 = '绿'";
+
+  // Correct solution is to prepend the 'National String Prefix' to the attribute value
+  // For example, with SQL Server this value is 'N'
+  // This value is obtained using the SQLSyntax class
+
+  string nationalStringPrefix = "";
+  SQLSyntax sqlSyntax = geodatabase.GetSQLSyntax();
+  nationalStringPrefix = sqlSyntax.GetSupportedStrings(SQLStringType.NationalStringPrefix).First();
+
+  // This Where clause will work
+
+  QueryFilter queryFilter = new QueryFilter()
+  {
+    WhereClause = "颜色 = " + nationalStringPrefix + "'绿'"
+  };
+}
 ```
   
 ## Searching a Table using a set of ObjectIDs
@@ -524,9 +599,27 @@ public void CalculateStatistics(FeatureClass countryFeatureClass)
     tableStatisticsDescription.OrderBy = new List<SortDescription>() { new SortDescription(regionField) };
 
     // Calculate Statistics
-    IReadOnlyList<TableStatisticsResult> statisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
+    IReadOnlyList<TableStatisticsResult> tableStatisticsResults = countryFeatureClass.CalculateStatistics(tableStatisticsDescription);
 
-    // Code to process results goes here...
+    foreach(TableStatisticsResult tableStatisticsResult in tableStatisticsResults)
+    {
+      // Get the Region name
+      // If multiple fields had been passed into TableStatisticsDescription.GroupBy, there would be multiple values in TableStatisticsResult.GroupBy
+      string regionName = tableStatisticsResult.GroupBy.First().Value.ToString();
+
+      // Get the statistics results for the Population_1990 field
+      StatisticsResult pop1990Statistics = tableStatisticsResult.StatisticsResults[0];
+      double population1990Sum = pop1990Statistics.Sum;
+      double population1990Average = pop1990Statistics.Average;
+
+      // Get the statistics results for the Population_2000 field
+      StatisticsResult pop2000Statistics = tableStatisticsResult.StatisticsResults[1];
+      double population2000Sum = pop2000Statistics.Sum;
+      double population2000Average = pop2000Statistics.Average;
+
+      // Do something with the results here...
+
+    }
   }
 }
 ```
@@ -1322,7 +1415,7 @@ public async Task MultiGeometryQueryDescription()
 
 ```
   
-## Create QueryDescription from a query for a SQLite Database table
+## Create QueryDescription from a query for an SQLite Database table
 ```cs
 public async Task SqliteQueryDescription()
 {

@@ -1,27 +1,30 @@
 ```
-Language:              C# and Visual Basic
-Subject:               Framework 
-Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:          Esri, http://www.esri.com  
-Date:                  6/7/2018  
-ArcGIS Pro:            2.2  
-Visual Studio:         2015  , 2017
-.NET Target Framework: 4.6.1  
+Language:      C# and Visual Basic
+Subject:       Framework 
+Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
+Organization:  Esri, http://www.esri.com  
+Date:          12/28/2018 
+ArcGIS Pro:    2.3  
+Visual Studio: 2015  , 2017 
 ```
 
 This guide contains advanced concepts regarding ArcGIS Add-ins and Configurations.
 
 * [Configure build server to build add-ins and configurations](#configure-build-server-to-build-add-ins-and-configurations)
 * [Add-in versioning](#add-in-versioning)
+  * [Plugin versioning](#plugin-versioning)
 * [Add-in loading scheme](#add-in-loading-scheme) 
   * [1. Configurations defined well-known folders](#1-configurations-defined-well-known-folders)
   * [2. Admin well-known folders](#2-admin-well-known-folders)
   * [3. Current User well-known folders](#3-current-user-well-known-folders)
   * [4. Default folder](#4-default-folder)
-  * [Control order of loading using DAML](#control-order-of-loading-using-daml)
+  * [Plug-in Loading Scheme](#plug-in-loading-scheme)
+  * [Control order of add-in loading using DAML](#control-order-of-add-in-loading-using-daml)
 * [Configuration loading scheme](#configurations-loading-scheme)
+* [ArcGIS Pro Assembly references in your project](#arcgis-pro-assembly-references-in-your-project)
 * [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
 * [Obfuscation](#obfuscation)
+* [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 
 ********
 
@@ -33,24 +36,9 @@ Therefore, since version 1.4, build servers can be configured to compile add-ins
 
 To configure your build server without installing ArcGIS Pro, follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
 
-1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration depends upon to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively. 
+1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration references to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively (assuming that the references use the default Pro location). 
 
- An add-in/configuration out of the box created using the Pro SDK templates requires the following assemblies to compile:
-
-  ```
-  C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Core.dll
-  C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.dll
-  C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Shared.Wpf.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll  
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Core\ArcGIS.Desktop.Core.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\DesktopExtensions\ArcGIS.Desktop.Extensions.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Editing\ArcGIS.Desktop.Editing.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\GeoProcessing\ArcGIS.Desktop.GeoProcessing.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Layout\ArcGIS.Desktop.Layouts.dll
-  C:\Program Files\ArcGIS\Pro\bin\Extensions\Mapping\ArcGIS.Desktop.Mapping.dll
- ```
-
- Add-in/configurations also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found):
+Add-in/configurations/plugins also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found):
 
  `C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.xsd`
 
@@ -85,7 +73,7 @@ To configure your build server without installing ArcGIS Pro, follow these steps
   </PropertyGroup>
    ```
 
-1. Build your Pro add-in or configuration.  The .esriAddInX or .proConfigX file will be created in your project's output folder. It will not be installed.
+1. Build your Pro add-in or configuration.  The .esriAddInX, .proConfigX, or .esriPlugin file will be created in your project's output folder. It will not be installed.
 
 ### Add-in Versioning
 
@@ -128,6 +116,22 @@ For example:
 Assuming no issues with `desktopVersion`: Two versions of an add-in are installed on a system. One DAML contains `version=1.0.3`. One DAML contains `version=1.1.0.0`. The `version=1.1.0.0` of the add-in will be the version that loads.
 
 Assuming no issues with `desktopVersion`: Two versions of an add-in are installed on a system. One DAML contains `version=1.4`. One DAML contains `version=3.0`. The `version=3.0` of the add-in will be the version that loads.
+
+#### Plugin Versioning
+
+Plugin data sources contain a `Config.xml`, not a `Config.daml` as is the case with add-ins and configurations. Plugins' schema follows 10x addins. They have a `<Version.../>` _element_ specifying the version of the plugin and a `<Target .../>` element with a `version` attribute specifying the minimum version of ArcGIS Pro. An example Config.xml is shown below: 
+
+```xml
+<ESRI.Configuration ...>
+  <Name>Example SimplePointPlugin Datasource</Name>
+  ...
+  <Version>1.0</Version>
+  ...
+  <Targets>
+    <Target name="ArcGISPro" version="2.3" />
+```
+
+Other than that, the rules for versioning of plugins apply the same as described for add-ins and configurations.
 
 ### Add-in Loading Scheme
 
@@ -175,7 +179,7 @@ The folder `\\NetworkShare\public\add-in-hklm` would be searched before user spe
 
 At the user level, you can define well-known folders via the Add-In manager on the ArcGIS Pro backstage. In the Add-In Manager, click on Options > Add Folder... The folders defined here will be stored under [HKEY_CURRENT_USER\SOFTWARE\ESRI\ArcGISPro\Settings\Add-In Folders] in the registry. ArcGIS Pro will search any user-specified well-known folders at start up after any well-known folders declared within a configuration and any well-known folders specified in `HKLM\...\Add-In Folders`. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-values-1).
 
-![well-known-folders](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
+![well-known-folders](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
 
 For example: This operation adds the following registry key to the `HKEY_CURRENT_USER` hive
 
@@ -188,11 +192,15 @@ Windows Registry Editor Version 5.00
 
 The folder `D:\add-in-hkcu` would be searched before the default user folder but after any well-known folders declared within a (active) configuration or the `HKEY_LOCAL_MACHINE` hive.
 
-#### 4. Default folder
+#### 4. Default folder  
 
 By default when you install an add-in using the Esri supplied Add-in Installation Utility ("RegisterAddin.exe") or build an add-in within Visual Studio, it gets installed to `C:\Users\<userName>\Documents\ArcGIS\AddIns\ArcGISPro`. At start-up ArcGIS Pro will always load add-ins from this default location. The default location will be scanned last. 
 
-#### Control order of loading using DAML
+#### Plug-in Loading Scheme  
+
+Plugins follow the same scheme as add-ins with the exception that additional well-known folders for plugins cannot be specified within the DAML of a Configuration.
+
+#### Control order of add-in loading using DAML  
 
 In certain situations, you may need one add-in to be able to update the UI created by another add-in (eg to add or remove a button to/from a group defined in the another add-in's DAML). In this case, you need the add-in you are updating to be loaded **before** your add-in (so your DAML _can_ update it), regardless of which well-known folder it is located in. 
 
@@ -228,21 +236,27 @@ Only one configuration can be loaded per session.
 
 Note: Refer to [Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Registry-Keys#usepublicconfigurationfolders) for use of <b>UsePublicConfigurationFolders</b> registry key. This alters the probed configuration folder location.
 
+### ArcGIS Pro Assembly references in your project  
+
+When you add ArcGIS Pro Assemblies as references to your project in Visual Studio, Visual Studio sets the Copy Local attribute for the assemblies to be True by default (you cannot change this default behavior).  You have to change this setting to False after adding the assemblies.  If you do not change this setting, the assemblies will be copied to the Assembly Cache when ArcGIS Pro loads your Add-in or Configuration.  When you upgrade ArcGIS Pro to a newer version, the application will crash when it encounters mis-matched (older versions) assemblies in the Assembly Cache.
+
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/CopyLocal.png" width="60%">
+
 ### Loading 3rd Party Assembly References
 
-In certain cases, your Add-in or Configuration may need to reference 3rd party assemblies for added functionality. This may be to integrate additional UI controls (such as Telerik), Nugets, utility libraries, etc. Pro probes the following locations, in order, when attempting to resolve references within your Add-in or Configuration:
+In certain cases, your add-in, configuration, or plugin may need to reference 3rd party assemblies for added functionality. This may be to integrate additional UI controls, Nugets, utility libraries, etc. Pro probes the following locations, in order, when attempting to resolve references within your add-in, configuration, or plugin:
 
-1. The Add-in or Configuration assembly (default)
+1. The add-in, configuration, or plugin assembly (default)
 2. The ArcGIS Pro bin folder
-3. The Add-in or Configuration install folder
-4. The Add-in or Configuration assembly cache folder*
+3. The add-in, configuration, or plugin install folder
+4. The add-in, configuration, or plugin assembly cache folder*
 5. The GAC**
 
-*3rd party assembly references are added to the .esriAddinX archive or .proConfigX archive respectively within a folder called "Install" during compilation. At runtime, the archive's Install folder contents along with the Add-in or Configuration dll are copied to the ArcGIS Pro assembly cache. The assembly cache is updated by Pro Framework on start-up whenever the date of an Add-in or Configuration archive being loaded is more recent than the date of its corresponding assembly cache folder.
+*3rd party assembly references are added to the .esriAddinX, .proConfigX, or .esriPlugin archive respectively within a folder called "Install" during compilation. At runtime, the archive's Install folder contents (i.e. the dlls) are copied to the ArcGIS Pro assembly cache. The assembly cache is updated by the Pro Framework on start-up whenever the date of an archive being loaded is more recent than the date of its corresponding assembly cache folder.
 
-Each archive's Install content is copied to a subfolder within the AssemblyCache named with the GUID id of its parent Add-in or Configuration. When an Add-in or Configuration is loaded, 3rd party assemblies in its assembly cache are also loaded (on demand, when types within them are referenced).
+Each archive's Install content is copied to a subfolder within the AssemblyCache named with the GUID id of its parent add-in, configuration, or plugin. When the archive is loaded, 3rd party assemblies in its assembly cache are also loaded (on demand, when types within them are referenced).
 
-The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro\AssemblyCache` folder but is hidden by default (within Windows Explorer). Change your folder view settings to see the `AssemblyCache` directory (uncheck 'Hide protected operating system files' in Folder Options).  
+The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro\AssemblyCache` folder but is hidden by default (within Windows Explorer). Change your folder view settings to see the `AssemblyCache` directory (uncheck 'Hide protected operating system files' in Folder Options).  Note: plugins are deployed to a versioned ArcGIS Pro assembly cache folder. So, for example, at ArcGIS Pro 2.3, plugin assemblies would be copied to `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro2.3\AssemblyCache`, at 2.4 `C:\Users\<user_name>\AppData\Local\ESRI\ArcGISPro2.4\AssemblyCache`, and so forth.
 
 **The GAC is probed for strong named assemblies only.
 
@@ -250,4 +264,37 @@ The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGIS
 
 Obfuscation helps to protect the intellectual property contained in .NET Framework applications. Obfuscation tools rearrange code blocks to complicate decompiling. They also might encrypt strings that contain sensitive data. ArcGIS Pro add-ins and configurations can be obfuscated using any 3rd party obfuscating tools. However there are certain guidelines to follow while obfuscating the add-ins and configurations so that you do not encounter run-time issues.
 
-All classes that derive from [ArcGIS.Desktop.Framework.Contracts](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
+All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes as well as all Plugin template classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
+
+## Display End user license agreement, EULA, with Addin installation  
+
+To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed add your EULA information to the add-in as a `EULA.rtf` file. The file must be an rtf. It must be named "EULA". Include the EULA file at the root of the add-in .csproj or .vbproj project file. Set the Build Content property of the Eula.rtf to `AddInContent`. 
+
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-solution-explorer.png" width="50%">
+
+When the add-in is installed using `RegisterAddin.exe` (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation.
+
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+
+If localized Eula files are included in your add-in, the Add-In installation utility will display the localized version of the EULA. The localized Eula displayed will match ArcGIS Pro's language setting.  So, for example, if ArcGIS Pro is set to the French language, Eula.fr.rtf will be displayed in the installation dialog.
+
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-fr.png" width="50%">
+
+In order to display a localized EULA, the localized EULA files must follow the specific naming convention shown below:
+
+| Language        | Eula file   | 
+| ------------- |-------------| 
+| Czech| EULA.cs.rtf | 
+| German     | EULA.de.rtf      | 
+| Spanish | EULA.es.rtf      | 
+| French | EULA.fr.rtf |
+| Italian | EULA.it.rtf |
+| Japanese | EULA.ja.rtf |
+| Korean | EULA.ko.rtf |
+| Polish | EULA.pl.rtf |
+| Portuguese Brazilian | EULA.pt-BR.rtf |
+| Russian | EULA.ru.rtf |
+| Turkish | EULA.tr.rtf |
+| Chinese Traditional| EULA.zh-TW.rtf|
+|Chinese Simplified|EULA.zh-CN.rtf|
+

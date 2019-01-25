@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -50,6 +50,17 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 
 ```xml
 
+Name: Add To Favorites
+ID: esri_addFavoriteButton
+Condition: esri_projectItem_isValidAndOpenProjectCondition
+
+Name: Add To New Projects
+ID: esri_addProjectItemToNewProjectsButton
+Condition: esri_projectItem_isValidAndOpenProjectCondition
+
+Name: Add To Project
+ID: esri_core_addToProject
+
 Name: Copy
 ID: esri_core_editCopyButton
 
@@ -68,9 +79,6 @@ ID: esri_core_editPasteButton
 Name: Paste Special
 ID: esri_core_editPasteSpecialButton
 
-Name: Repair Project Items
-ID: esri_core_editRepairButton
-
 Name: Exit
 ID: esri_core_exitApplicationButton
 
@@ -79,6 +87,9 @@ ID: esri_core_newFolderButton
 
 Name: New
 ID: esri_core_newProjectButton
+
+Name: Open
+ID: esri_core_openButton
 
 Name: Open
 ID: esri_core_openProjectButton
@@ -121,11 +132,17 @@ Condition: esri_core_resourcesPane
 Name: Redo
 ID: esri_core_redoButton
 
+Name: Refresh
+ID: esri_core_refresh
+
 Name: Remove
 ID: esri_core_Remove
 
 Name: Rename
 ID: esri_core_rename
+
+Name: Repair
+ID: esri_core_repairProjectItem
 
 Name: Save As
 ID: esri_core_saveProjectAsButton
@@ -151,6 +168,24 @@ Condition: esri_mapping_openProjectCondition
 Name: Catalog View
 ID: esri_core_showProjectView
 Condition: esri_mapping_openProjectCondition
+
+Name: Category
+ID: esri_core_sortCategory
+
+Name: Clear
+ID: esri_core_sortClear
+
+Name: Date
+ID: esri_core_sortDate
+
+Name: Key
+ID: esri_core_sortKey
+
+Name: Name
+ID: esri_core_sortName
+
+Name: Type
+ID: esri_core_sortType
 
 Name: Update
 ID: esri_core_syncPortalItemButton
@@ -212,7 +247,26 @@ ID: esri_core_undoHistory
 ```
 
 <h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
-<p>No dynamicMenu declared.</p>
+
+```xml
+
+Name: Add
+ID: esri_core_addItemsDynamicMenu
+
+Name: Import
+ID: esri_core_importItemsDynamicMenu
+
+Name: New
+ID: esri_core_newItemsDynamicMenu
+
+Name: Sort
+ID: esri_core_sortColumns
+
+Name: Reset Panes
+ID: esri_dockPaneSetDynamicMenu
+
+```
+
 <h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No editBox declared.</p>
 <h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
@@ -311,6 +365,9 @@ ID: esri_core_projectDockPane
 
 Name: Clipboard
 ID: esri_core_clipboardGroup
+
+Name: Create
+ID: esri_core_create
 
 Name: Windows
 ID: esri_core_dockWindows
@@ -443,7 +500,11 @@ ID: esri_core_editBtns
 
 ID: esri_core_newItems
 
-ID: esri_core_organizeItems
+ID: esri_core_organizeItems1
+
+ID: esri_core_organizeItems2
+
+ID: esri_core_organizeItems3
 
 ```
 
@@ -466,7 +527,7 @@ Name: Analysis
 ID: esri_core_analysisTab
 Condition: esri_core_projectItem_resourcesPane
 
-Name: Home
+Name: Catalog
 ID: esri_core_homeTab
 Condition: esri_core_resourcesPane
 

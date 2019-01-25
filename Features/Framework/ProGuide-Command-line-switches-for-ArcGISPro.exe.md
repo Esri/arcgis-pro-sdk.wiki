@@ -3,19 +3,20 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
 This ProGuide explains the command line switches that can be used with ArcGISPro.exe. The command line switches can be used in any order or combination with the exception of project filename. If a project file name is specified, it must be last:
 
 ```c#
-ArcGISPro.exe [/config:config_name] [/dumpcombineddaml] [/enablediagnostics] [project filename]
+ArcGISPro.exe [/config:config_name] [/enablediagnostics] [/dumpcombineddaml] [/disableaddins] [project filename]
 
 /config:config_name   Runs the named Managed Configuration on Pro startup (must be **first** argument)
-/dumpcombineddaml     Consolidates the DAML from all extensions and add-ins into one representation of the UI   
 /enablediagnostics    Launches ArcGIS Pro in diagnostic mode, which can be used from both managed and native code
+/dumpcombineddaml     Consolidates the DAML from all extensions and add-ins into one representation of the UI 
+/disableaddins        Blocks all configurations and add-ins from loading.
 project filename      Fullpath to an .aprx file to be opened by default
 
 ```
@@ -25,8 +26,9 @@ project filename      Fullpath to an .aprx file to be opened by default
 * [Run the named Managed Configuration](#run-the-named-managed-configuration)
 * [Enable dynamic mode event logging](#enable-dynamic-mode-event-logging)
 * [View the DAML elements loaded at start-up](#view-the-daml-elements-loaded-at-startup)
+* [Block all add-ins and configurations from loading](#block-all-add-ins-and-configurations-from-loading)
 * [Open a project at start-up](#open-a-project-at-startup)
-
+* [Custom command line arguments](#custom-command-line-arguments)
 
 ***
 
@@ -51,10 +53,6 @@ ArcGISPro.exe /enablediagnostics
 
 ```
 
-ArcGISPro supports a diagnostic mode which is enabled through the following command line switch:
-
-    /enablediagnostics
-
 The mode provides a simple, single application wide logging facility (file based). Each logged event is simply a string with a time stamp and a type: warning, error, or information.  The log format and usage is similar to the Windows Event log but stored within an independent XML file.  Event strings can contain carriage returns and will be formatted neatly within the XML log file accordingly (see example below).
 
 Events written to the event log should be clear and unambiguous since they are intended to aid external users or developers in diagnosing issues. Like exception strings, diagnostic mode event strings are English only.
@@ -76,7 +74,7 @@ Example contents of a log:
 </EventLog>
 ```
 
-3rd parties can add their own output to the event log using the [EventLog](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
+3rd parties can add their own output to the event log using the [EventLog](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11016.html) static class exposed from `ArcGIS.Desktop.Framework.Utilities`.  Note that calling `EventLog.Write()` is a no-op if diagnostic mode hasn’t been enabled. Therefore there is no need to write logic into your add-in to determine if you are in diagnostic mode or not. Events written to the log will be flushed to disk at application shutdown (even when an exception brings the app down), however, you have the option of writing them immediately if you want them to appear in the log file while the application is still running.
 
 ```cs
   //class located in ArcGIS.Desktop.Framework.Utilities
@@ -106,13 +104,21 @@ The EventLog class also includes diagnostic counter methods which let you associ
 EventLog.IncrementCounter("MyCounterName");
 ```
 
-
 ### View the DAML elements loaded at startup
 
 ArcGIS Pro consolidates the DAML read from all extensions and add-ins into a single representation of the UI. The consolidated DAML file is written to the user's temp folder and is then launched in Notepad.exe.
 
 ```
 ArcGISPro.exe /dumpcombineddaml
+
+```
+
+### Block all add-ins and configurations from loading
+
+ArcGIS Pro will block all add-ins and configurations from loading.
+
+```
+ArcGISPro.exe /disableaddins
 
 ```
 
@@ -125,4 +131,6 @@ ArcGISPro.exe "C:\Documents\Project1.aprx"
 
 ```
 
-Note: Custom arguments or switches must be placed before the project file name argument.
+### Custom command line arguments  
+
+Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)

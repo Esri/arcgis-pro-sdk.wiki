@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -28,7 +28,7 @@ Each tab is composed of one or more groups, small rectangular regions having a c
 
 The location of a control within the ribbon, including its size and relative placement, is established using the group and tab elements. 
 
-![Sample Group](http://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
+![Sample Group](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
 
 ### Groups
 Groups are declared as lists of controls within a _groups_ container element within the _module_ DAML element :
@@ -72,7 +72,7 @@ Groups may optionally support a “more” button—a small link widget located 
 </group>
 ```
 
-![Group With Popup](http://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
+![Group With Popup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
 
 ### How to modify the contents of a group
 Like controls, existing groups can be modified using DAML files. The following example removes a button from an existing group:
@@ -115,10 +115,10 @@ A subgroup has two attributes: `size` and `verticalAlignment`.  `verticalAlignme
 | MediumThenSmallWhenMedium           | Child controls use a Medium variant size when the ribbon size is *Large*. They change to a *Small* variant size when the ribbon size is *Medium* or *Small*. 																																			| 
 | MediumThenSmallWhenSmall            | Child controls use a Medium variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*.   																																				| 
 
-![Subgroups.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
-![Subgroups2.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
-![Subgroups3.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
-![Subgroups4.png](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
+![Subgroups.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups.png "Subgroups") 
+![Subgroups2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups2.png "Subgroups")
+![Subgroups3.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups3.png "Subgroups")
+![Subgroups4.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/subgroups4.png "Subgroups")
 
 Multiple subgroups can be declared within a group. 
 ```xml
@@ -172,7 +172,7 @@ To support accessibility, an appropriate **keytip** should be supplied for each 
 ### Tab groups
 Collections of related tabs can be grouped together in colored, named groups to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs called FEATURE LAYER. 
 
-![TabGroup](http://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/FeatureLayer2.png)
+![TabGroup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/FeatureLayer2.png)
 
 Tab groups are declared within a tabGroups collection element and consist of an **ID**, a **color**, and a **caption**. Tabs are associated with a tab group using the **tabGroupID** attribute. The DAML below creates the tabs and tab group as displayed above. 
 
@@ -215,7 +215,7 @@ Tab groups are typically used in situations where the user temporarily enters a 
 ### Toolbars
 The ribbon group supports an inner collection and grouping of buttons into a toolbar. Toolbars are purely declarative and support multiple groups. The group definition describes what the toolbar looks like. Use the appropriate control element with a refID to specify the elements you want to appear in the toolbar. The example below shows a toolbar with several comboboxes and buttons.
 
-![Toolbar](http://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
+![Toolbar](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
 
 ```xml
 <toolbars>

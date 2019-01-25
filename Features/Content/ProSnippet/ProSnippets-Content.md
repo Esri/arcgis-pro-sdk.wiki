@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -31,16 +31,39 @@ CreateProjectSettings projectSettings = new CreateProjectSettings()
 await Project.CreateAsync(projectSettings);
 ```
   
-## New project using a particular template
+## New project using a custom template file
 ```cs
 //Settings used to create a new project
 CreateProjectSettings projectSettings = new CreateProjectSettings()
-{
+{        
+  //Sets the project's name
+  Name = "New Project",
+  //Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
   //Sets the project template that will be used to create the new project
   TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
 };
 //Create the new project
 await Project.CreateAsync(projectSettings);
+```
+  
+## Create project using template available with ArcGIS Pro
+```cs
+//Settings used to create a new project
+CreateProjectSettings proTemplateSettings = new CreateProjectSettings()
+{
+  //Sets the project's name
+  Name = "New Project",
+  //Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
+  //Select which Pro template you like to use
+  TemplateType = TemplateType.Catalog
+  //TemplateType = TemplateType.LocalScene
+  //TemplateType = TemplateType.GlobalScene
+  //TemplateType = TemplateType.Map
+};
+//Create the new project
+await Project.CreateAsync(proTemplateSettings);
 ```
   
 ## Open project
@@ -276,7 +299,7 @@ if (allFoldersItem != null)
 }
 ```
   
-## Get The Default Project Folder
+## Get the Default Project Folder
 ```cs
 var defaultProjectPath = System.IO.Path.Combine(
             System.Environment.GetFolderPath(
@@ -300,35 +323,8 @@ IEnumerable<Item> filteredGDBContents1 = gdbContents.Where(item => item.ItemCate
 IEnumerable<Item> filteredGDBContents2 = new ItemCategoryDataSet().Items(gdbContents);
 ```
   
-## Method to Return The Default Template Folder
+## Create Project with Template
 ```cs
-public static string GetDefaultTemplateFolder()
-{
-  string dir = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location);
-  string root = dir.Split(new string[] { @"\bin" }, StringSplitOptions.RemoveEmptyEntries)[0];
-  return System.IO.Path.Combine(root, @"Resources\ProjectTemplates");
-}
-
-```
-  
-## Get The List of Installed Templates
-```cs
-public static Task<List<string>> GetDefaultTemplatesAsync()
-{
-  return Task.Run(() =>
-  {
-    string templatesDir = GetDefaultTemplateFolder();
-    return
-        Directory.GetFiles(templatesDir, "*", SearchOption.TopDirectoryOnly)
-            .Where(f => f.EndsWith(".ppkx") || f.EndsWith(".aptx")).ToList();
-  });
-}
-
-```
-  
-## Create Project With Template
-```cs
-var templates = await GetDefaultTemplatesAsync();
 var projectFolder = System.IO.Path.Combine(
     System.Environment.GetFolderPath(
         Environment.SpecialFolder.MyDocuments),
@@ -338,7 +334,7 @@ CreateProjectSettings ps = new CreateProjectSettings()
 {
   Name = "MyProject",
   LocationPath = projectFolder,
-  TemplatePath = templates[2]//2D "Map" template
+  TemplatePath = @"C:\data\my_templates\custom_template.aptx"
 };
 
 var project = await Project.CreateAsync(ps);
@@ -465,8 +461,10 @@ await QueuedTask.Run(() => metadataItemImport.CopyMetadataFromItem(featureClassI
 
 ```
   
-## Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata
+## Item: Updates metadata with the imported metadata: ImportMetadata
 ```cs
+// the input path can be the path to an item with metadata, or a URI to an XML file
+
 await QueuedTask.Run(() => metadataItemImport.ImportMetadata(@"E:\YellowStone.gdb\MyDataset\MyFeatureClass", MDImportExportOption.esriCurrentMetadataStyle));
 
 ```

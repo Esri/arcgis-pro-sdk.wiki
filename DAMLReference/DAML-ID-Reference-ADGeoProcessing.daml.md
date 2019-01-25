@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -50,9 +50,6 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 
 ```xml
 
-Name: Georeference
-ID: esri_cad_GeorefStartButton
-
 Name: Spatial ETL Tool
 ID: esri_datainterop_newETLTool
 
@@ -81,14 +78,8 @@ ID: esri_geoprocessing_addToModelBuilder
 Name: Add Toolbox
 ID: esri_geoprocessing_addToolboxButton
 
-Name: Add To Project
-ID: esri_geoprocessing_addToolboxFromFolderButton
-
 Name: Batch
 ID: esri_geoprocessing_BatchTool
-
-Name: Define Projection
-ID: esri_geoprocessing_cadDefineProjection2dButton
 
 Name: Define Projection
 ID: esri_geoprocessing_cadDefineProjectionButton
@@ -223,7 +214,7 @@ ID: esri_geoprocessing_saveAsToolbox103
 Name: 10.4 Toolbox...
 ID: esri_geoprocessing_saveAsToolbox104
 
-Name: 10.5 Toolbox...
+Name: 10.5/10.6 Toolbox...
 ID: esri_geoprocessing_saveAsToolbox105
 
 Name: Select By Attributes
@@ -309,33 +300,6 @@ ID: esri_geoprocessing_toolsButton
 Name: More Tools...
 ID: esri_geoprocessing_toolsButtonFromGallery
 
-Name: Close Georeference
-ID: esri_georeferencing_CloseSessionButton
-
-Name: Elevate To Ground
-ID: esri_georeferencing_ElevateToGroundButton
-
-Name: Import
-ID: esri_georeferencing_LoadControlPointsButton
-
-Name: Move To Display
-ID: esri_georeferencing_MoveToDisplayButton
-
-Name: Reset
-ID: esri_georeferencing_ResetButton
-
-Name: Save As New
-ID: esri_georeferencing_SaveAsButton
-
-Name: Save
-ID: esri_georeferencing_SaveButton
-
-Name: Save To Worksapce
-ID: esri_georeferencing_SaveToWorkspaceButton
-
-Name: Set SRS
-ID: esri_georeferencing_SetMapSRSButton
-
 Name: Create Group
 ID: esri_modelbuilder_AddSubGroup
 Condition: esri_geoprocessing_modelBuilderPane
@@ -352,7 +316,11 @@ Name: Auto Layout
 ID: esri_modelbuilder_autoLayoutButton
 Condition: esri_geoprocessing_modelBuilderPane
 
-Name: Auto Layout
+Name: Auto Layout Diagram
+ID: esri_modelbuilder_autoLayoutDiagramButton
+Condition: esri_geoprocessing_modelBuilderPane
+
+Name: Auto Layout Group
 ID: esri_modelbuilder_AutoLayoutGroup
 Condition: esri_geoprocessing_modelBuilderPane
 
@@ -400,7 +368,7 @@ Name: Create Variable...
 ID: esri_modelbuilder_createVariableButton
 Condition: esri_geoprocessing_modelBuilderPane
 
-Name: Cut
+Name: Remove
 ID: esri_modelbuilder_cutConnectionButton
 Condition: esri_geoprocessing_modelBuilderPane
 
@@ -638,6 +606,14 @@ Name: Report
 ID: esri_modelbuilder_reportViewButton
 Condition: esri_geoprocessing_modelBuilderPane
 
+Name: Route Group Links
+ID: esri_modelbuilder_RouteAllGroupLinksButton
+Condition: esri_geoprocessing_modelBuilderPane
+
+Name: Route All Links
+ID: esri_modelbuilder_RouteAllLinksButton
+Condition: esri_geoprocessing_modelBuilderPane
+
 Name: Run
 ID: esri_modelbuilder_runModelButton
 Condition: esri_geoprocessing_modelBuilderPane
@@ -759,6 +735,9 @@ ID: esri_modelbuilder_useGridRouter
 Name: Tools
 ID: esri_geoprocessing_Start
 
+Name: Tools
+ID: esri_geoprocessing_toolsSearch
+
 Name: Feature Analysis
 ID: esri_geoprocessingAnalysisButton_feature
 Condition: esri_geoprocessing_PortalCondition
@@ -836,20 +815,7 @@ ID: esri_modelbuilder_subGraphPlacementLabel
 <h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No spinner declared.</p>
 <h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
-
-```xml
-
-Name: Move
-ID: esri_georeferencing_MoveButton
-
-Name: Rotate
-ID: esri_georeferencing_RotateButton
-
-Name: Scale
-ID: esri_georeferencing_ScaleButton
-
-```
-
+<p>No tool declared.</p>
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
@@ -878,24 +844,13 @@ ID: gpDataTypeFilters
 
 ```xml
 
-Name: Map Pane View is a 2D map
-ID: esri_cad_2dMapCondition
-
-Name: Selected map has an active georeferencing edit session.
-ID: esri_cad_3dGeoreferenceCondition
-
-Name: Map Pane View is a 3D map
-ID: esri_cad_3dMapCondition
+ID: esri_geoprocessing_container
 
 ID: esri_geoprocessing_DataInterop_installed
 
 ID: esri_geoprocessing_EditingScriptToolCondition
 
 ID: esri_geoprocessing_mb_usegridrouter
-
-ID: esri_geoprocessing_onlyBimCompositeLayerSelectedCondition
-
-ID: esri_geoprocessing_onlyBimLayerSelectedCondition
 
 ID: esri_geoprocessing_PortalCondition
 
@@ -938,14 +893,6 @@ Condition: esri_mapping_openProjectCondition
 
 ```xml
 
-Name: Alignment
-ID: esri_cad_2DGeoreferencingGroup
-Condition: esri_cad_2dMapCondition
-
-Name: Alignment
-ID: esri_cad_3DGeoreferencingGroup
-Condition: esri_cad_3dMapCondition
-
 Name: Tools
 ID: esri_geoprocessing_analysis2
 
@@ -958,6 +905,12 @@ ID: esri_geoprocessing_bimToolsGroup
 Name: Tools
 ID: esri_geoprocessing_cadToolsGroup
 
+Name: Create
+ID: esri_geoprocessing_container_CreateGroup
+
+Name: Project
+ID: esri_geoprocessing_container_ProjectGroup
+
 Name: Data Interoperability
 ID: esri_geoprocessing_datainterop_group
 
@@ -966,15 +919,6 @@ ID: esri_geoprocessing_portal
 
 Name: Geoprocessing
 ID: esri_geoprocessing_projectTools
-
-Name: Close
-ID: esri_georeferencing_CloseGroup
-
-Name: Prepare
-ID: esri_georeferencing_PrepareGroup
-
-Name: Save
-ID: esri_georeferencing_SaveGroup
 
 Name: Clipboard
 ID: esri_modelbuilder_editGroup
@@ -1256,9 +1200,6 @@ ID: esri_modelbuilder_linkShapeToolPalette
 
 ```xml
 
-Name: Control Point Table
-ID: esri_geoprocessing_georeferencing_ControlLinkTablePane
-
 Name: ModelReport
 ID: esri_geoprocessing_MBReportPane
 
@@ -1282,16 +1223,31 @@ ID: esri_geoprocessing_ToolEditor
 ```
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No splitButtons declared.</p>
+<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+Name: Search Tools
+ID: esri_geoprocessing_toolsSplitButton
+
+```
+
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No subgroups declared.</p>
+<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+ID: esri_gp_container_ProjectSubGroup
+
+```
+
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
-Name: Building
-ID: esri_geoprocessing_bimLayerTabGroup
+Name: Manage
+ID: esri_geoprocessing_GPTabGroup
 
 Name: ModelBuilder
 ID: esri_geoprocessing_MBTabGroup
@@ -1303,17 +1259,9 @@ ID: esri_geoprocessing_MBTabGroup
 
 ```xml
 
-Name: Georeference
-ID: esri_cad_3dgeoreferenceTab
-Condition: esri_cad_3dGeoreferenceCondition
-
-Name: Manage
-ID: esri_geoprocessing_BimCompositeContextualTab
-Condition: esri_geoprocessing_onlyBimCompositeLayerSelectedCondition
-
-Name: Manage
-ID: esri_geoprocessing_BimContextualTab
-Condition: esri_geoprocessing_onlyBimLayerSelectedCondition
+Name: Geoprocessing
+ID: esri_geoprocessing_GPContainer
+Condition: esri_geoprocessing_container
 
 Name: Analysis
 ID: esri_geoprocessing_MBAnalysisTab

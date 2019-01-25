@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -101,9 +101,6 @@ Name: Clear Selection
 ID: esri_layouts_clearSelectionButton
 Condition: esri_layouts_selectedElementsCondition
 
-Name: No Fill Color
-ID: esri_layouts_colorNullButton
-
 Name: More Colors...
 ID: esri_layouts_colorSelectorButton
 
@@ -151,6 +148,9 @@ Name: More...
 ID: esri_layouts_defaultScaleBarStyleButton
 
 Name: More...
+ID: esri_layouts_defaultSlopeGuideStyleButton
+
+Name: More...
 ID: esri_layouts_defaultTextStyleButton
 
 Name: Map Series
@@ -161,6 +161,9 @@ ID: esri_layouts_distributeHorizontally
 
 Name: Distribute Vertically
 ID: esri_layouts_distributeVertically
+
+ID: esri_layouts_dummyButton
+Condition: false
 
 Name: Edit Text
 ID: esri_layouts_editTextButton
@@ -205,27 +208,11 @@ Name: Navigate
 ID: esri_layouts_navigateContext
 Condition: esri_layouts_condition
 
-Name: Elevation Guide Bar
-ID: esri_layouts_newElevationGuideBarButton
-Condition: esri_layouts_layoutPane
-
 Name: Extent Indicator
 ID: esri_layouts_newExtentIndicatorButton
 
-Name: Map Frame
-ID: esri_layouts_newMapFrameButton
-Condition: esri_layouts_layoutPane
-
-Name: Meter Reference
-ID: esri_layouts_newMeterReferenceButton
-Condition: esri_layouts_layoutPane
-
-Name: North Arrow
-ID: esri_layouts_newNorthArrowButton
-Condition: esri_layouts_layoutPane
-
-Name: Scale Bar
-ID: esri_layouts_newScaleBarButton
+Name: Slope Guide
+ID: esri_layouts_newSlopeGuideButton
 Condition: esri_layouts_layoutPane
 
 Name: More...
@@ -237,9 +224,6 @@ ID: esri_layouts_openSelectionSettings
 Name: Import web map or print web map...
 ID: esri_layouts_openWebMapFromFileButton
 Condition: esri_mapping_openProjectCondition
-
-Name: No Outline Color
-ID: esri_layouts_outlineColorNullButton
 
 Name: More Colors...
 ID: esri_layouts_outlineColorSelectorButton
@@ -294,6 +278,9 @@ ID: esri_layouts_projectContainer_ImportPAGX
 
 Name: New Layout
 ID: esri_layouts_projectContainer_NewLayout
+
+Name: Import Layout
+ID: esri_layouts_projectContainer_RibbonImportPAGX
 
 Name: Export to File...
 ID: esri_layouts_projectItem_ExportLayout
@@ -359,7 +346,7 @@ ID: esri_layouts_selectAllButton
 
 Name: Select
 ID: esri_layouts_selectContext
-Condition: esri_layouts_layoutPane
+Condition: esri_layouts_layoutPaneCondition
 
 Name: Select page from printer...
 ID: esri_layouts_selectPageFromPrinter
@@ -414,11 +401,20 @@ ID: esri_layouts_showPointSymbolDockPaneButton
 Name: Format Symbol
 ID: esri_layouts_showPolygonSymbolDockPaneButton
 
+Name: Proofing Options
+ID: esri_layouts_showProofingDialogButton
+
 Name: Format Scale Bar
 ID: esri_layouts_showScaleBarStyleDockPaneButton
 
 Name: Format Shadow
 ID: esri_layouts_showShadowStyleDockPaneButton
+
+Name: Format Slope Guide
+ID: esri_layouts_showSlopeGuideStyleDockPaneButton
+
+Name: Check Spelling
+ID: esri_layouts_showSpellCheckPane
 
 Name: Format Text Symbol
 ID: esri_layouts_showTextSymbolDockPaneButton
@@ -426,11 +422,14 @@ ID: esri_layouts_showTextSymbolDockPaneButton
 Name: Format North Arrow
 ID: esri_layouts_showTopoNorthArrowStyleDockPaneButton
 
+Name: More...
+ID: esri_layouts_slopeGuideStyleButton
+
+Name: Format Slope Guide
+ID: esri_layouts_slopeGuideStyleDockPaneButton
+
 Name: Open
 ID: esri_layouts_tableOpenButton
-
-Name: No Text Color
-ID: esri_layouts_textColorNullButton
 
 Name: More Colors...
 ID: esri_layouts_textColorSelectorButton
@@ -448,41 +447,27 @@ Name: Ungroup
 ID: esri_layouts_ungroupSelectedElementsButton
 Condition: esri_layouts_selectedGroupElementsCondition
 
-Name: Average
-ID: esri_reports_addAvgStatisticButton
-
-Name: Count
-ID: esri_reports_addCountStatisticButton
-
-Name: Insert group
+Name: Group
 ID: esri_reports_addGroupButton
 
-Name: Max
-ID: esri_reports_addMaxStatisticButton
+Name: Clear Selection
+ID: esri_reports_clearSelectionButton
+Condition: esri_layouts_selectedElementsCondition
 
-Name: Min
-ID: esri_reports_addMinStatisticButton
+Name: Custom page size...
+ID: esri_reports_customPageSizeButton
 
-Name: Standard Deviation
-ID: esri_reports_addStdDevStatisticButton
+Name: Select page from printer...
+ID: esri_reports_customPageSizeFromPrinter
 
-Name: Sum
-ID: esri_reports_addSumStatisticButton
-
-Name: Import a report file...
+Name: Import
 ID: esri_reports_importReportFile
 
-Name: Create Report
+Name: New Report
 ID: esri_reports_newLayerReport
 
-Name: Create Report
-ID: esri_reports_newStandaloneTableReport
-
-Name: Fields
-ID: esri_reports_openFieldsButton
-
-Name: Watermark
-ID: esri_reports_openWatermarksButton
+Name: Import Report
+ID: esri_reports_projectContainer_importReportFile
 
 Name: New Report
 ID: esri_reports_projectContainer_NewReport
@@ -498,6 +483,22 @@ ID: esri_reports_projectItem_ReportProperties
 
 Name: Remove group
 ID: esri_reports_removeGroupButton
+
+Name: Properties
+ID: esri_reports_reportPageSetupPropertiesButton
+Condition: esri_reports_reportPane
+
+Name: Properties
+ID: esri_reports_reportPropertiesButton
+Condition: esri_reports_reportPane
+
+Name: Select All
+ID: esri_reports_selectAllButton
+Condition: esri_reports_reportSectionActiveCondition
+
+Name: Zoom To Section
+ID: esri_reports_zoomToActiveSection
+Condition: esri_reports_reportSectionActiveCondition
 
 ```
 
@@ -676,6 +677,9 @@ Condition: esri_layouts_layoutPane
 Name: Curve
 ID: esri_layouts_newBezierCurveTool
 
+Name: Chart Frame
+ID: esri_layouts_newChartFrameTool
+
 Name: Circle
 ID: esri_layouts_newCircleParagraphTool
 Condition: esri_layouts_layoutPaneCondition
@@ -684,9 +688,8 @@ Name: Circle
 ID: esri_layouts_newCircleTool
 Condition: esri_layouts_layoutPaneCondition
 
-Name: Dynamic Text
-ID: esri_layouts_newDynamicTextTool
-Condition: esri_layouts_layoutPane
+Name: Elevation Guide Bar
+ID: esri_layouts_newElevationGuideBarTool
 
 Name: Ellipse
 ID: esri_layouts_newEllipseParagraphTool
@@ -695,6 +698,12 @@ Condition: esri_layouts_layoutPaneCondition
 Name: Ellipse
 ID: esri_layouts_newEllipseTool
 Condition: esri_layouts_layoutPaneCondition
+
+Name: ICM Meter Reference Guide
+ID: esri_layouts_newICMMeterReferenceGuideTool
+
+Name: JOG Meter Reference Guide
+ID: esri_layouts_newJOGMeterReferenceGuideTool
 
 Name: Lasso
 ID: esri_layouts_newLassoTool
@@ -706,6 +715,30 @@ Condition: esri_layouts_layoutPane
 
 Name: Line
 ID: esri_layouts_newLineTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Circle
+ID: esri_layouts_newMapFrameCircleTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Ellipse
+ID: esri_layouts_newMapFrameEllipseTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Lasso
+ID: esri_layouts_newMapFrameLassoTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Polygon
+ID: esri_layouts_newMapFramePolygonTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Rectangle
+ID: esri_layouts_newMapFrameRectangleTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: North Arrow
+ID: esri_layouts_newNorthArrowTool
 Condition: esri_layouts_layoutPaneCondition
 
 Name: Freehand
@@ -731,6 +764,12 @@ Name: Polygon
 ID: esri_layouts_newPolygonTool
 Condition: esri_layouts_layoutPaneCondition
 
+Name: Additional Surrounds
+ID: esri_layouts_newProductionToolPlaceHolder
+
+Name: Terrain Obstacle Profile
+ID: esri_layouts_newProfileFrameTool
+
 Name: Rectangle
 ID: esri_layouts_newRectangleParagraphTool
 Condition: esri_layouts_layoutPaneCondition
@@ -739,12 +778,25 @@ Name: Rectangle
 ID: esri_layouts_newRectangleTool
 Condition: esri_layouts_layoutPaneCondition
 
+Name: Scale Bar
+ID: esri_layouts_newScaleBarTool
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Slope Guide
+ID: esri_layouts_newSlopeGuideTool
+
 Name: Curved Text
 ID: esri_layouts_newSplinedTextTool
 
 Name: Table Frame
 ID: esri_layouts_newTableFrameTool
 Condition: esri_layouts_tableCondition
+
+Name: TLM Meter Reference Guide
+ID: esri_layouts_newTLMMeterReferenceGuideTool
+
+Name: U.S. National Grid Reference Box
+ID: esri_layouts_newUSNGMeterReferenceGuideTool
 
 Name: Navigate
 ID: esri_layouts_pageNavigateTool
@@ -794,6 +846,82 @@ Name: Rectangle
 ID: esri_layouts_selectByRectangleTool
 Condition: esri_layouts_layoutPaneCondition
 
+Name: Mean
+ID: esri_reports_addAvgStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Count
+ID: esri_reports_addCountStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Maximum
+ID: esri_reports_addMaxStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Median
+ID: esri_reports_addMedianStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Minimum
+ID: esri_reports_addMinStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Standard Deviation
+ID: esri_reports_addStdDevStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Sum
+ID: esri_reports_addSumStatisticTool
+Condition: esri_reports_canAddFieldStatisticElementCondition
+
+Name: Curve
+ID: esri_reports_newBezierCurveTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Circle
+ID: esri_reports_newCircleTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Ellipse
+ID: esri_reports_newEllipseTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Field
+ID: esri_reports_newFieldElementTool
+Condition: esri_reports_canAddFieldElementCondition
+
+Name: Lasso
+ID: esri_reports_newLassoTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Line
+ID: esri_reports_newLineTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Freehand
+ID: esri_reports_newOpenLassoTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Picture
+ID: esri_reports_newPictureTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Point
+ID: esri_reports_newPointTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Polygon
+ID: esri_reports_newPolygonTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Rectangle
+ID: esri_reports_newRectangleParagraphTool
+Condition: esri_reports_canAddElementCondition
+
+Name: Rectangle
+ID: esri_reports_newRectangleTool
+Condition: esri_reports_canAddElementCondition
+
 ```
 
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -811,6 +939,8 @@ ID: esri_reports_tocViews
 <h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+ID: esri_LayoutContainer
 
 ID: esri_layouts_backgroundGroupCondition
 
@@ -868,7 +998,17 @@ ID: esri_layouts_shadowGroupCondition
 Name: An element is selected.
 ID: esri_layouts_singleElementSelectedCondition
 
+ID: esri_layouts_slopeGuideDesignCondition
+
 ID: esri_layouts_subElementGroupCondition
+
+ID: esri_ReportContainer
+
+ID: esri_reports_canAddElementCondition
+
+ID: esri_reports_canAddFieldElementCondition
+
+ID: esri_reports_canAddFieldStatisticElementCondition
 
 ID: esri_reports_detailsFormatCondition
 
@@ -884,6 +1024,10 @@ ID: esri_reports_reportFooterFormatCondition
 
 ID: esri_reports_reportHeaderFormatCondition
 
+ID: esri_reports_reportSectionActiveCondition
+
+ID: esri_reports_reportSourceConnectedCondition
+
 ```
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -894,6 +1038,13 @@ ID: esri_reports_reportHeaderFormatCondition
 Name: Element
 ID: esri_layouts_elementDockPane
 Condition: esri_layouts_layoutPaneCondition
+
+Name: Check Spelling
+ID: esri_layouts_spellCheckDockPane
+Condition: esri_layouts_layoutPaneCondition
+
+Name: Create New Report
+ID: esri_reports_reportsWizardDockPane
 
 ```
 
@@ -953,7 +1104,7 @@ Name: Grid
 ID: esri_layouts_newMapGridStyleGallery
 
 Name: Additional Surrounds
-ID: esri_layouts_newMapSurroundGallery
+ID: esri_layouts_newProductionToolGallery
 
 Name: North Arrow
 ID: esri_layouts_northArrowStyleGallery
@@ -990,15 +1141,24 @@ ID: esri_layouts_seriesGallery
 Name: Drop Shadow
 ID: esri_layouts_shadowStyleGalleryInLine
 
+Name: Slope Guide
+ID: esri_layouts_slopeGuideStyleGalleryInLine
+
 Name: Symbol
 ID: esri_layouts_textStyleGallery
 
 Name: Text
 ID: esri_layouts_textStyleGalleryInLine
 
-Name: New Report
-ID: esri_reports_gallery
-Condition: esri_mapping_openProjectCondition
+Name: Dynamic Text
+ID: esri_reports_dynamicTextGallery
+Condition: esri_reports_reportSectionActiveCondition
+
+Name: Orientation
+ID: esri_reports_pageOrientationGallery
+
+Name: Size
+ID: esri_reports_pageSizeGallery
 
 ```
 
@@ -1082,6 +1242,9 @@ Name: Symbol
 ID: esri_layouts_polygonFormatGroup
 Condition: esri_layouts_polygonGroupCondition
 
+Name: Review
+ID: esri_layouts_reviewGroup
+
 Name: Divisions
 ID: esri_layouts_scaleBarDivisionsGroup
 
@@ -1109,6 +1272,10 @@ Name: Size & Position
 ID: esri_layouts_sizeAndPositionGroup
 Condition: esri_layouts_selectedElementsNotPartsCondition
 
+Name: Symbol
+ID: esri_layouts_slopeGuideFormatGroup
+Condition: esri_layouts_slopeGuideCondition
+
 Name: Current Selection
 ID: esri_layouts_subElementGroup
 Condition: esri_layouts_subElementGroupCondition
@@ -1119,6 +1286,12 @@ ID: esri_layouts_textFormatGroup
 Name: Symbol
 ID: esri_layouts_topoNorthArrowFormatGroup
 Condition: esri_layouts_topoNorthArrowCondition
+
+Name: Project
+ID: esri_project_layout
+
+Name: Project
+ID: esri_project_report
 
 Name: Appearance
 ID: esri_reports_colorGroup
@@ -1136,12 +1309,17 @@ Name: Data
 ID: esri_reports_insertDataGroup
 Condition: esri_reports_reportPane
 
+Name: Graphics
+ID: esri_reports_insertGraphicGroup
+
+Name: Text
+ID: esri_reports_insertTextGroup
+
 Name: Page Setup
 ID: esri_reports_pageDesignGroup
 
-Name: Background
-ID: esri_reports_reportBackgroundGroup
-Condition: esri_reports_reportPane
+Name: Elements
+ID: esri_reports_selectionGroup
 
 Name: Size
 ID: esri_reports_sizeGroup
@@ -1168,6 +1346,18 @@ ID: esri_layouts_mapFrameViewPage
 
 Name: Map Series
 ID: esri_layouts_mapSeriesPage
+
+Name: General
+ID: esri_reports_reportGeneralPage
+
+Name: Grouping and Sorting
+ID: esri_reports_reportGroupSortPage
+
+Name: Page Setup
+ID: esri_reports_reportPageSetupPage
+
+Name: Source
+ID: esri_reports_reportSourcePage
 
 ```
 
@@ -1244,9 +1434,6 @@ ID: esri_mapping_tocLayoutFilterMenu
 
 ID: esri_report_reportElementInlineMenu
 
-Name: Grouping
-ID: esri_reports_groupingMenu
-
 Name: New Layout
 ID: esri_reports_projectContainerMenu
 
@@ -1272,11 +1459,7 @@ ID: esri_reports_reportsContextMenu
 
 ID: esri_reports_reportSectionContextMenu
 
-Name: Statistics
-ID: esri_reports_statisticsMenu
-
-Name: Statistics
-ID: esri_reports_statisticsMenu
+ID: esri_reports_textElementContextMenu
 
 ```
 
@@ -1305,6 +1488,9 @@ ID: esri_reports_module
 Name: Create a line element in a layout
 ID: esri_layouts_newLineGraphicToolPalette
 
+Name: Create a map frame in a layout
+ID: esri_layouts_newMapFrameToolPalette
+
 Name: Create a graphic element in a layout
 ID: esri_layouts_newPolygonGraphicToolPalette
 
@@ -1316,6 +1502,15 @@ ID: esri_layouts_reshapeMapFrameToolPalette
 
 Name: Select
 ID: esri_layouts_selectToolPalette
+
+Name: Create a line element in a report
+ID: esri_reports_newLineGraphicToolPalette
+
+Name: Create a graphic element in a report
+ID: esri_reports_newPolygonGraphicToolPalette
+
+Name: Statistics
+ID: esri_reports_statisticToolPalette
 
 ```
 
@@ -1346,6 +1541,9 @@ ID: esri_layouts_mapFramePropertySheet
 Name: Layout Properties
 ID: esri_layouts_propertySheet
 
+Name: Report Properties
+ID: esri_reports_propertySheet
+
 ```
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -1356,14 +1554,20 @@ ID: esri_layouts_propertySheet
 Name: Define a map series on the layout
 ID: esri_layouts_mapSeriesSplitButton
 
-Name: Perform operations on a map frame
-ID: esri_layouts_newMapFrameSplitButton
+Name: Add a chart frame to a layout.
+ID: esri_layouts_newChartSplitButton
 
-Name: Perform operations on a north arrow
+Name: Add a north arrow to a layout.
 ID: esri_layouts_newNorthArrowSplitButton
 
-Name: Perform operations on a scale bar
+Name: Add an additional map surround to a layout.
+ID: esri_layouts_newProductionSplitButton
+
+Name: Add a scale bar to a layout.
 ID: esri_layouts_newScaleBarSplitButton
+
+Name: Create a new report.
+ID: esri_reports_newReportSplitButton
 
 ```
 
@@ -1380,8 +1584,14 @@ ID: esri_layouts_activatedMapTabGroup
 Name: Layout
 ID: esri_layouts_layoutTabGroup
 
+Name: Manage
+ID: esri_layouts_LayoutTabGroup
+
 Name: Selection
 ID: esri_layouts_selectionTabGroup
+
+Name: Manage
+ID: esri_reports_ReportTabGroup
 
 Name: Report Section
 ID: esri_reports_selectedSectionTabGroup
@@ -1412,6 +1622,10 @@ Condition: esri_layouts_layoutPane
 Name: Insert
 ID: esri_layouts_insertTab
 Condition: esri_layouts_layoutPane
+
+Name: Layout
+ID: esri_layouts_LayoutContainer
+Condition: esri_LayoutContainer
 
 Name: Design
 ID: esri_layouts_multiMapSurroundDesignTab
@@ -1460,6 +1674,10 @@ Condition: esri_reports_pageFooterFormatCondition
 Name: Format
 ID: esri_reports_pageHeaderFormatTab
 Condition: esri_reports_pageHeaderFormatCondition
+
+Name: Report
+ID: esri_reports_ReportContainer
+Condition: esri_ReportContainer
 
 Name: Format
 ID: esri_reports_reportFooterFormatTab

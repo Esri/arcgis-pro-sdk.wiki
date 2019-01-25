@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -64,7 +64,7 @@ Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
 
 Name: Terminal Connections
 ID: esri_networkanalysis_ShowModifyConnectionBtn
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+Condition: esri_networkanalysis_utility_TerminalConnections_Condition
 
 Name: Terminal Paths
 ID: esri_networkanalysis_ShowModifyDeviceBtn
@@ -92,7 +92,7 @@ Condition: esri_networkanalysis_utility_Container_Activated_Condition
 
 Name: Find
 ID: esri_networkanalysis_utility_FindSubnetworks_Btn
-Condition: esri_mapping_utilityNetworkLayerSelectedCondition
+Condition: esri_mapping_utilityNetworkCondition
 
 Name: Modify Controller
 ID: esri_networkanalysis_utility_ShowModifySourceBtn
@@ -107,7 +107,7 @@ ID: esri_networkanalysis_utility_View_Associations_Settings_Btn
 
 Name: View
 ID: esri_networkanalysis_utility_ViewSubnetworks_Btn
-Condition: esri_mapping_utilityNetworkLayerSelectedCondition
+Condition: esri_mapping_utilityNetworkCondition
 
 Name: Zoom
 ID: esri_networkanalysis_utility_ZoomTo_NetworkElement
@@ -218,6 +218,9 @@ ID: esri_networkanalysis_utility_OpenContainer_Condition
 Name: Utility network layer is active and a selection exists
 ID: esri_networkanalysis_utility_PropagateSelection_Condition
 
+Name: Geographic map is active and utility network layer is selected
+ID: esri_networkanalysis_utility_TerminalConnections_Condition
+
 Name: Geographic map is active and utility network layer is feature service
 ID: esri_networkanalysis_utility_TraceTool_Condition
 
@@ -297,6 +300,7 @@ ID: esri_networkanalysis_utility_Validate_Group
 
 Name: Associations
 ID: esri_networkanalysis_optionsPropertyPage
+Condition: esri_networkanalysis_utility_ViewAssociations_Condition
 
 Name: Network Diagrams
 ID: esri_networkDiagrams_optionsPropertyPage
@@ -383,7 +387,7 @@ ID: esri_networkanalysis_utility_TabGroup
 
 Name: Data
 ID: esri_networkanalysis_utility_Data_Tab
-Condition: esri_mapping_utilityNetworkLayerSelectedCondition
+Condition: esri_mapping_utilityNetworkCondition
 
 ```
 

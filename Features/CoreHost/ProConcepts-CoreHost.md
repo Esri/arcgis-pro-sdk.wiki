@@ -8,8 +8,8 @@ Language:      C# and Visual Basic
 Subject:       CoreHost
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -42,11 +42,11 @@ This topic walks you through the procedure for configuring your app to run ArcGI
 
 **Backstage** Authorize ArcGIS Pro to work offline
 
-![Licensing options dialog](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/Licensing2.png)
+![Licensing options dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/Licensing2.png)
 
 **ArcGIS Sign In** Sign me in automatically (for Named User License)
 
-![Sign me in automatically](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/signin.png)
+![Sign me in automatically](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/signin.png)
 
 ### Host.Initialize
 
@@ -59,11 +59,11 @@ Note: Ensure your target framework is set to 4.6.1 or later.
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 
-![Visual Studio Build Settings](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/VS_x64.png)
+![Visual Studio Build Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/VS_x64.png)
 
 In your code, add the ```[STAThread]``` attribute above the console's static ```Main(string[] args)``` method. The presence of the ```STAThread``` attribute forces the application's primary thread to initialize as an STA thread the first time the application does any interoperability work with COM (for example, via the first call to a type in ArcGIS.Core.dll).
 
-![STAThread](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
+![STAThread](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
 
 Initialize the ```Host``` class before accessing any types within the ArcGIS.Core assembly. To initialize the ```Host``` class, call its static ```Initialize``` method:
 

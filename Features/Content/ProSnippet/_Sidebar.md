@@ -4,7 +4,8 @@
 
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
-* [New project using a particular template](ProSnippets-Content#new-project-using-a-particular-template)<br>
+* [New project using a custom template file](ProSnippets-Content#new-project-using-a-custom-template-file)<br>
+* [Create project using template available with ArcGIS Pro](ProSnippets-Content#create-project-using-template-available-with-arcgis-pro)<br>
 * [Open project](ProSnippets-Content#open-project)<br>
 * [Current project](ProSnippets-Content#current-project)<br>
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
@@ -32,12 +33,10 @@
 * [Gets a specific "GeoprocessingProjectItem"](ProSnippets-Content#gets-a-specific-geoprocessingprojectitem)<br>
 * [Gets all GeoprocessingProjectItems in a project:](ProSnippets-Content#gets-all-geoprocessingprojectitems-in-a-project)<br>
 * [Search project for a specific item](ProSnippets-Content#search-project-for-a-specific-item)<br>
-* [Get The Default Project Folder](ProSnippets-Content#get-the-default-project-folder)<br>
+* [Get the Default Project Folder](ProSnippets-Content#get-the-default-project-folder)<br>
 * [Get Item Categories](ProSnippets-Content#get-item-categories)<br>
 * [Using Item Categories](ProSnippets-Content#using-item-categories)<br>
-* [Method to Return The Default Template Folder](ProSnippets-Content#method-to-return-the-default-template-folder)<br>
-* [Get The List of Installed Templates](ProSnippets-Content#get-the-list-of-installed-templates)<br>
-* [Create Project With Template](ProSnippets-Content#create-project-with-template)<br>
+* [Create Project with Template](ProSnippets-Content#create-project-with-template)<br>
 * [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
@@ -47,7 +46,7 @@
 * [Item: Check the metadata can be edited: CanEdit](ProSnippets-Content#item-check-the-metadata-can-be-edited-canedit)<br>
 * [Item: Updates metadata with the current properties of the item: Synchronize](ProSnippets-Content#item-updates-metadata-with-the-current-properties-of-the-item-synchronize)<br>
 * [Item: Copy metadata from the source item's metadata: CopyMetadataFromItem](ProSnippets-Content#item-copy-metadata-from-the-source-items-metadata-copymetadatafromitem)<br>
-* [Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata---the-input-path-can-be-the-path-to-an-item-with-metadata-or-a-uri-to-a-xml-file-importmetadata)<br>
+* [Item: Updates metadata with the imported metadata: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata-importmetadata)<br>
 * [Item: export the metadata of the currently selected item: ExportMetadata](ProSnippets-Content#item-export-the-metadata-of-the-currently-selected-item-exportmetadata)<br>
 * [Item: Save the metadata of the current item as XML: SaveMetadataAsXML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-xml-savemetadataasxml)<br>
 * [Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-html-savemetadataashtml)<br>

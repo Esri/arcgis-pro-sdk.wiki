@@ -22,15 +22,15 @@ No. Anything with an Internal name component in a namespace (that is, a subpath 
 
 #### Where can I find the ArcGIS Pro API Reference?
 
-It is found at [http://pro.arcgis.com/en/pro-app/sdk/api-reference/](http://pro.arcgis.com/en/pro-app/sdk/api-reference/).
+It is found at [https://pro.arcgis.com/en/pro-app/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/sdk/api-reference/).
 
 #### Where can I find a complete list of the latest API changes?
 
-Please consult the [What's New for Developers](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
+Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
 
 #### Which Pro assemblies are supported for the Pro SDK?
 
-Consult [http://pro.arcgis.com/en/pro-app/sdk/api-reference/](http://pro.arcgis.com/en/pro-app/sdk/api-reference/) for the complete list.
+Consult [https://pro.arcgis.com/en/pro-app/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/sdk/api-reference/) for the complete list.
 
 Any assembly with publicly scoped code that is not in this list is not supported.
 
@@ -131,7 +131,10 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](../../../arcgis-pro-sdk-community-samples/releases)
+
+#### Where can I find the wiki documentation for a previous release of the SDK?
+Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/ArcGIS/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
 
 #### Why are my Custom Application and Project Settings not saved when I migrate my add-in from Pro 1.x to 2.x?
 
@@ -159,9 +162,9 @@ When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able t
 * In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
 * Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
 * The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
-	![msi-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
+	![msi-mechanism.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
 * If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
-	![vsix-mechanism.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
+	![vsix-mechanism.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
 
 #### How do I install ArcGIS Pro SDK for .NET?
 
@@ -177,7 +180,7 @@ Each version of the ArcGIS Pro SDK .NET requires that you have installed the cor
 
 Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
 
- ![auto-update.png](http://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+ ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
 
 In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
  
@@ -189,7 +192,7 @@ Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.c
 
 It is likely that you have installed a previous version of ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must use the Control Panel.
 
-![remove-with-control-panel.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
+![remove-with-control-panel.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
 
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 
@@ -201,7 +204,7 @@ It is likely that you have installed a previous version of ArcGIS Pro SDK for .N
 
 ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
 
-Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
+Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
@@ -212,14 +215,15 @@ Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a pri
 #### What versions of Visual Studio are supported?
 
 The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2015 and Visual Studio 2017. Please refer to the [Requirements](../wiki#requirements) section for details.
-
-#### What version of C# is supported?
-
-Up to C# v6.0.
+Note: With Pro 2.3, Visual Studio 2015 is deprecated. Support will be removed at 2.4.
 
 #### What is the minimum target .NET Framework?
 
 .NET version 4.6.1
+
+#### What version of C# is supported?
+
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (December 2018), the latest version of C# available with Visual Studio 2017 is version 7.3. C# 7.3 requires update 7.
 
 ### Diagnosing Issues
 
@@ -241,7 +245,7 @@ Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGI
 
 Typically this means that the class your button references in its `className` attribute in the config.daml could either not be found or could not be loaded. Refer to the [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#namespace-mismatch-causes-controls-to-not-work-or-disappear) for more information on this.
 
-#### How do I fix my broken references in your ArcGIS Pro add-in solution?
+#### How do I fix my broken references in my ArcGIS Pro add-in solution?
 
 ArcGIS Pro assemblies are not stored in a GAC. They are referenced via file paths in the add-in's .csproj or .vbproj file. This means that if you share ArcGIS Pro add-ins as Visual Studio projects, your assembly reference paths stored in your .csproj or .vbproj may be different than your colleagues'. For example, some users may install ArcGIS Pro to their C: drive while others install to their D: drive.
 
@@ -260,7 +264,7 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](http://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
 
@@ -284,7 +288,7 @@ No. ArcObjects code must be rewritten using the Pro SDK to take advantage of the
 
 #### Are custom geoprocessing functions supported in ArcGIS Pro?
 
-No. This is not planned. You must use Python or ModelBuilder.
+No. You must use Python or ModelBuilder.
 
 #### Are geodatabase class extensions (class and workspace) supported in Pro?
 
@@ -292,7 +296,7 @@ No. This is not planned.
 
 #### Are plug-in data sources supported in Pro?
 
-Not currently, although it is planned for either version 2.3 or 2.4.
+Yes. They are available at version 2.3.
 
 #### Are Custom Layers supported?
 
@@ -312,13 +316,13 @@ ArcGIS Pro 2.0 was a breaking change release. To get your add-ins and configurat
 
 You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
 
-![Add-inManager.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
+![Add-inManager.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/Add-inManager.png "Add-in Manager")
 
 #### Why do I get a warning message saying my 1.x add-ins and configurations wouldn't register
 
 ArcGIS Pro 2.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "1.x" to "2.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 1.x add-ins and configurations at 2.1 you must migrate them to 2.1 first. The migration steps are outlined in the [migration procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) in the [ProConcepts 2.0 Migration Guide](ProConcepts-2.0-Migration-Guide).
 
-![IncompatibleAddin.png](http://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 #### Are there breaking changes in the Pro API at 2.0?
 
@@ -350,7 +354,7 @@ No. A weak-named assembly can reference other weak-named _or_ strong named assem
 
 #### Do I need to change my Pro assembly references in my Visual Studio project?
 
-No but you **must** recompile. Recompilation will update the metadata of your add-in assembly to reflect the fact that it uses _specific_ versions of the Pro assemblies (the version, in this case, being 2.1)
+No but you **must** recompile. Recompilation will update the metadata of your add-in assembly to reflect the fact that it uses _specific_ versions of the Pro assemblies (the version, in this case being the current version of Pro you have installed).
 
 #### I recompiled my add-in and it still doesn't load. Why?
 

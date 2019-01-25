@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -13,13 +13,13 @@ This ProGuide demonstrates how to develop an add-in using the geocoding function
 -	Using the new LocatorControl on a dockpane to emulate the Locate dockpane and its geocoding functionality.
 -	Geocoding using API methods with a custom UI.
 
-The code used to illustrate this add-in can be found at [Geocoding Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
+The code used to illustrate this add-in can be found at [Geocoding Tools Sample](../../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).
 
 
 **Prerequisites**
 
 * Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases).  
-* Create a new ArcGIS Pro Module Add-in, and name the project GeocodingTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project GeocodingTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 
 **Step 1**
@@ -38,13 +38,13 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Button to the project and name the ite
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open any project from the sample data. Validate the UI on the ArcGIS Pro ribbon:
 
-![simpleGeocode](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocode.png "Simple Geocode")
+![simpleGeocode](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocode.png "Simple Geocode")
 
 **Step 2**
 
-The [LocatorManager](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18886.html) class encompasses all the geocoding functionalities added to ArcGIS Pro. In addition to geocoding you can also add, remove, reorder, enable and disable geocoding locator providers.   The LocatorManager can be accessed from the [MapView](http://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11945.html) class.  
+The [LocatorManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18886.html) class encompasses all the geocoding functionalities added to ArcGIS Pro. In addition to geocoding you can also add, remove, reorder, enable and disable geocoding locator providers.   The LocatorManager can be accessed from the [MapView](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11945.html) class.  
 
-In this simple geocode example we are going to call the **GeocodeAsync** method with a hard coded address.  Results are returned as an `IEnumerable<ArcGIS.Desktop.Mapping.Geocoding.GeocodeResult>`.  The [GeocodeResult](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18867.html) class has properties providing the **Label**, **Score**, **Display Location**, **Extent**.  The **ToString** method concatenates the Label and Score properties. 
+In this simple geocode example we are going to call the **GeocodeAsync** method with a hard coded address.  Results are returned as an `IEnumerable<ArcGIS.Desktop.Mapping.Geocoding.GeocodeResult>`.  The [GeocodeResult](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18867.html) class has properties providing the **Label**, **Score**, **Display Location**, **Extent**.  The **ToString** method concatenates the Label and Score properties. 
 
 Modify the SimpleGeocode.cs file; ensuring the OnClick method looks like below
 
@@ -68,11 +68,11 @@ protected override async void OnClick()
 
 Build the sample and fix any compile errors. Debug the add-in and start ArcGIS Pro.  Click the Simple Geocode button and view the results. 
 
-![simpleGeocodeResults](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocodeResults.png "Simple Geocode Results")
+![simpleGeocodeResults](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/SimpleGeocodeResults.png "Simple Geocode Results")
 
 **Step 3**
 
-Another simple way of providing geocoding functionality to users is by using the new [LocatorControl](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18784.html). This control looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locator providers via the Settings tab.  It also provides functionality to search and display geocode results.  Results are also displayed in the map with preset symbology.
+Another simple way of providing geocoding functionality to users is by using the new [LocatorControl](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18784.html). This control looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locator providers via the Settings tab.  It also provides functionality to search and display geocode results.  Results are also displayed in the map with preset symbology.
 
 Follow these steps to add a LocatorControl to a new dockpane. 
 
@@ -160,16 +160,16 @@ Publishing this event when the parent of the LocatorControl (in this case the do
 
 Build and run the add-in.  Verify the UI. 
 
-![LocatorControl](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControl.png "Geocode with Locator Control")
+![LocatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControl.png "Geocode with Locator Control")
 
 Enter a location and view the results. 
 
-![LocatorControlResults](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControlResults.png "Geocode Results with Locator Control")
+![LocatorControlResults](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/LocatorControlResults.png "Geocode Results with Locator Control")
 
 
 **Step 6**
 
-The final geocoding example in this ProGuide provides a custom UI and uses the API methods from the [LocatorManager](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18886.html).  We will add a new dockpane which contains a [SearchTextBox](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) to allow searching, display the results in a ListBox and symbolize a result on the map via the overlay when that result is selected in the ListBox. 
+The final geocoding example in this ProGuide provides a custom UI and uses the API methods from the [LocatorManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18886.html).  We will add a new dockpane which contains a [SearchTextBox](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15061.html) to allow searching, display the results in a ListBox and symbolize a result on the map via the overlay when that result is selected in the ListBox. 
 
 Start by adding a new ArcGIS Pro Add-ins | ArcGIS Pro Dockpane to the project and name it CustomGeocodeDockpane.xaml.  Modify the config.daml file so it looks like below
 
@@ -285,7 +285,7 @@ The SearchTextBox control has a Search event which we will trap to provide our s
     }
 ```
 
-The Search function will be added to the CustomGeocodeDockpaneViewModel.cs file.   Open it and add the following methods.  The **GeocodeAsync** results are placed in a ReadOnlyList of [GeocodeResult](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18867.html) which are bound to the View by the Results property. 
+The Search function will be added to the CustomGeocodeDockpaneViewModel.cs file.   Open it and add the following methods.  The **GeocodeAsync** results are placed in a ReadOnlyList of [GeocodeResult](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18867.html) which are bound to the View by the Results property. 
 
 ```cs
     /// <summary>
@@ -324,7 +324,7 @@ The Search function will be added to the CustomGeocodeDockpaneViewModel.cs file.
 
 Build the add-in.  Fix any compile errors.  Run the add-in and test what we have so far.  You should be able to enter text into the search box and have the results displayed in the ListBox. 
 
-![Geocode_CustomUI](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/Geocode_CustomUI.png "Geocode With a Custom UI")
+![Geocode_CustomUI](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/Geocode_CustomUI.png "Geocode With a Custom UI")
 
 **Step 9** 
 

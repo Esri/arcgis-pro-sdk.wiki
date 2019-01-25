@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -145,6 +145,12 @@ ID: esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem
 Name: Only Select This
 ID: esri_editing_Attributes_OnlySelectThisContextMenuItem
 
+Name: Open New Pinned Pop-up
+ID: esri_editing_Attributes_OpenPinnedPopupSelectionContextMenuItem
+
+Name: Open Pop-up
+ID: esri_editing_Attributes_OpenPopupSelectionContextMenuItem
+
 Name: Attribute Table
 ID: esri_editing_Attributes_OpenTableContextMenuItem
 
@@ -186,6 +192,10 @@ Name: Buffer
 ID: esri_editing_BufferFeatures
 Condition: esri_editing_EditingMapCondition
 
+Name: Change Parcel Type
+ID: esri_editing_changeParcelType
+Condition: esri_editing_EditingMapCondition
+
 Name: To Bezier Curve
 ID: esri_editing_changesegment_ToBezierCurveCommand
 
@@ -213,6 +223,10 @@ Condition: esri_editing_2DMapCondition
 Name: Continue Feature
 ID: esri_editing_ContinueFeature
 Condition: esri_editing_EditingMapCondition
+
+Name: Copy Lines To
+ID: esri_editing_copyLinesToParcelType
+Condition: esri_editing_activeParcelRecordCondition
 
 Name: Copy Parallel
 ID: esri_editing_CopyParallel
@@ -265,6 +279,14 @@ Condition: esri_editing_HasEditsCondition
 
 Name: Distance...
 ID: esri_editing_DistanceContextMenuItem
+
+Name: Divide
+ID: esri_editing_DivideCommand
+Condition: esri_editing_EditingMapCondition
+
+Name: Duplicate Parcels
+ID: esri_editing_duplicateParcels
+Condition: esri_editing_EditingMapCondition
 
 Name: Duplicate Vertical
 ID: esri_editing_DuplicateVerticalCommand
@@ -353,13 +375,16 @@ ID: esri_editing_errorInspectorSelectRowButton
 Name: Switch
 ID: esri_editing_errorInspectorSwitchSelButton
 
+Name: Show Editor Tracking
+ID: esri_editing_errorInspectorToggleEditorTracking
+
 Name: Show Shape Length/Area
 ID: esri_editing_errorInspectorToggleShapeLengthArea
 
 Name: Rules
 ID: esri_editing_errorInspectorTopologyRuleFilter
 
-Name: Topology Rule...
+Name: Rule Description...
 ID: esri_editing_errorInspectorTopologyShowRuleButton
 
 Name: Validate Extent
@@ -379,6 +404,16 @@ Name: Extend or Trim
 ID: esri_editing_ExtendTrimFeatures
 Condition: esri_editing_2DMapCondition
 
+Name: Fillet
+ID: esri_editing_Fillet
+Condition: esri_editing_2DMapCondition
+
+Name: Set Radius...
+ID: esri_editing_FilletRadiusContextMenuItem
+
+Name: Fixed Radius
+ID: esri_editing_FilletSetFixedRadiusContextMenuItem
+
 Name: Find Text
 ID: esri_editing_FindTextContextMenuItem
 
@@ -392,6 +427,10 @@ Condition: esri_editing_EditingMapCondition
 
 Name: Flash Feature
 ID: esri_editing_FlashFeatureButton
+
+Name: Generalize
+ID: esri_editing_GeneralizeCommand
+Condition: esri_editing_2DMapCondition
 
 Name: Cancel
 ID: esri_editing_GridCancel
@@ -413,6 +452,14 @@ Name: Set Rotation
 ID: esri_editing_GridSetRotationCommand
 Condition: esri_editing_EditingMapCondition
 
+Name: Digitize the ground line and the grid line
+ID: esri_editing_GroundToGrid_DigitizeGroundAndGrid
+Condition: esri_editing_EditingMapCondition
+
+Name: Enter the ground line and digitize the grid line
+ID: esri_editing_GroundToGrid_EnterGroundDigitizeGrid
+Condition: esri_editing_EditingMapCondition
+
 Name: Group by function
 ID: esri_editing_groupByFunction
 
@@ -421,6 +468,9 @@ ID: esri_editing_HeightContextMenuItem
 
 Name: Height...
 ID: esri_editing_HeightFacePullContextMenuItem
+
+Name: Hide Vertices
+ID: esri_editing_HideVertices
 
 Name: Add Vertex
 ID: esri_editing_InsertVertexContextMenuItem
@@ -439,8 +489,42 @@ Name: Make this the only editable layer
 ID: esri_editing_MakeOnlyEditableLayerCommand
 Condition: esri_mapping_singleEditingEligibleLayerSelectedCondition
 
+Name: Set Active Record
+ID: esri_editing_manage_records_ActivateRecord
+
+Name: Assign Selection To Record
+ID: esri_editing_manage_records_AssignFeaturesToRecord
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
+
+Name: Delete Records
+ID: esri_editing_manage_records_DeleteRecords
+Condition: esri_editing_EditingMapCondition
+
+Name: Pan To Records
+ID: esri_editing_manage_records_PanToRecords
+
+Name: Attribute Table Showing Selection
+ID: esri_editing_manage_records_RecordAttributes
+
+Name: Properties
+ID: esri_editing_manage_records_RecordProperties
+Condition: esri_editing_EditingMapCondition
+
+Name: Select Parcel Features
+ID: esri_editing_manage_records_SelectFeaturesInRecords
+
+Name: Select Records
+ID: esri_editing_manage_records_SelectRecords
+
+Name: Zoom To Records
+ID: esri_editing_manage_records_ZoomToRecords
+
 Name: Merge
 ID: esri_editing_MergeFeatures
+Condition: esri_editing_EditingMapCondition
+
+Name: Midpoint
+ID: esri_editing_MidpointConstructor
 Condition: esri_editing_EditingMapCondition
 
 Name: Move...
@@ -456,6 +540,10 @@ Condition: esri_editing_EditingMapCondition
 Name: Properties
 ID: esri_editing_MpModelSelectorProperties
 
+Name: Point
+ID: esri_editing_MultipointConstructor
+Condition: esri_editing_EditingMapCondition
+
 Name: Set Editing Options
 ID: esri_editing_openEditingOptionsButton
 
@@ -465,16 +553,20 @@ ID: esri_editing_PanToFeatureButton
 Name: Parallel
 ID: esri_editing_ParallelContextMenuItem
 
-Name: Add To Active Record
-ID: esri_editing_parcelAddToActiveRecord
-Condition: esri_editing_activeParcelRecordCondition
-
 Name: Build
 ID: esri_editing_parcelBuildButton
 Condition: esri_editing_EditingMapCondition
 
 Name: Show Only Active
 ID: esri_editing_parcelShowOnlyActive
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Show Only Active Off
+ID: esri_editing_parcelShowOnlyActiveOff
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Show Only Active On
+ID: esri_editing_parcelShowOnlyActiveOn
 Condition: esri_editing_activeParcelRecordCondition
 
 Name: Perpendicular
@@ -538,6 +630,9 @@ Name: Replace Multipatch
 ID: esri_editing_ReplaceMultiPatchContextCommand
 Condition: esri_editing_EditingMapCondition
 
+Name: Replace Sketch...
+ID: esri_editing_ReplaceSketchContextMenuItem
+
 Name: Reshape
 ID: esri_editing_ReshapeCommand
 Condition: esri_editing_EditingMapCondition
@@ -570,6 +665,18 @@ Name: Select all
 ID: esri_editing_SelectAllText
 Condition: esri_editing_EditingMapCondition
 
+Name: Select Features
+ID: esri_editing_SelectFeaturesInActiveRecord
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Set Current
+ID: esri_editing_SetParcelsAsCurrent
+Condition: esri_editing_parcelPolygonsSelectedCondition
+
+Name: Set Historic
+ID: esri_editing_SetParcelsAsHistoric
+Condition: esri_editing_activeRecordAndParcelPolygonsSelectedCondition
+
 Name: Attributes
 ID: esri_editing_ShowAttributes
 Condition: esri_mapping_mapPane
@@ -593,6 +700,9 @@ Condition: esri_editing_EditingMapCondition
 Name: Error Inspector
 ID: esri_editing_ShowErrorInspector
 
+Name: Error Inspector
+ID: esri_editing_ShowGdbErrorsErrorInspectorBtn
+
 Name: Templates
 ID: esri_editing_ShowManageTemplatesBtn
 Condition: esri_editing_EditingMapCondition
@@ -614,12 +724,22 @@ ID: esri_editing_ShowStatusBtn
 Name: Error Inspector
 ID: esri_editing_ShowTopologyErrorInspectorBtn
 
+Name: Show Vertices
+ID: esri_editing_ShowVertices
+Condition: esri_editing_showVertices_condition
+
 Name: Small Caps
 ID: esri_editing_SmallCapsText
 Condition: esri_editing_EditingMapCondition
 
 Name: Small Icons
 ID: esri_editing_smallView
+
+Name: Move to Input
+ID: esri_editing_SplitByFeature_MoveToInputSelectionContextMenuItem
+
+Name: Move to Target
+ID: esri_editing_SplitByFeature_MoveToTargetSelectionContextMenuItem
 
 Name: Split
 ID: esri_editing_SplitCommand
@@ -643,11 +763,18 @@ ID: esri_editing_StopEditingBtn
 Name: Stop Grabbing Height From View
 ID: esri_editing_StopGrabbingCurrentZ
 
-Name: Start Quick Selection mode
+Name: Stop Quick Selection mode
 ID: esri_editing_StopQuickSelection
 
 Name: Stop showing the constant elevation plane
 ID: esri_editing_StopShowingConstantZPlane
+
+Name: Streaming
+ID: esri_editing_StreamConstructor
+Condition: esri_editing_streamConstructor_condition
+
+Name: Streaming Options...
+ID: esri_editing_StreamingOptions
 
 Name: Stretch Topology
 ID: esri_editing_StretchTopology
@@ -660,6 +787,10 @@ Condition: esri_editing_EditingMapCondition
 Name: Superscript
 ID: esri_editing_SuperscriptText
 Condition: esri_editing_EditingMapCondition
+
+Name: Switch
+ID: esri_editing_SwitchParcelSelection
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
 
 Name: Extent
 ID: esri_editing_table_extentFilterButton
@@ -747,7 +878,7 @@ Name: Flash
 ID: esri_editing_tableFlashButton
 Condition: esri_editing_tables_spatialCurrentRowCondition
 
-Name: Hide Field(s)
+Name: Hide Field
 ID: esri_editing_tableHideFieldButton
 
 Name: Highlight/Unhighlight
@@ -763,6 +894,9 @@ Condition: esri_editing_tables_spatialCurrentRowCondition
 
 Name: Pan To
 ID: esri_editing_tablePanToSelectedButton
+
+Name: Pinned Pop-up
+ID: esri_editing_tablePinnedPopupButton
 
 Name: Pop-up
 ID: esri_editing_tablePopupButton
@@ -860,9 +994,20 @@ Name: Switch Gallery Size
 ID: esri_editing_ToggleEditFeaturesGallerySize
 Condition: esri_editing_EditingMapCondition
 
+Name: Start Editing
+ID: esri_editing_ToggleEditingBtn
+
 Name: Switch Gallery Size
 ID: esri_editing_ToggleParcelGallerySize
 Condition: esri_editing_EditingMapCondition
+
+Name: Show Vertices
+ID: esri_editing_ToggleShowVertices
+Condition: esri_editing_showVertices_condition
+
+Name: Streaming
+ID: esri_editing_ToggleStreaming
+Condition: esri_editing_streamConstructor_condition
 
 Name: Assign To Active Record
 ID: esri_editing_topology_fix_AssignToActiveRecordContextMenuItem
@@ -925,12 +1070,16 @@ ID: esri_editing_topology_fix_SplitContextMenuItem
 Name: Trim
 ID: esri_editing_topology_fix_TrimContextMenuItem
 
-Name: Topology Rule...
+Name: Rule Description...
 ID: esri_editing_topology_fixTool_ShowRuleButton
 
 Name: Trace
 ID: esri_editing_TraceConstructor
 Condition: esri_editing_traceConstructor_condition
+
+Name: Trace
+ID: esri_editing_TraceParcelFeatures
+Condition: esri_editing_parcelPolygonsSelectedCondition
 
 Name: Trace Options...
 ID: esri_editing_TracingOptions
@@ -979,7 +1128,7 @@ ID: esri_editing_traverseSetClosingLocationBefore
 Name: Zoom To
 ID: esri_editing_traverseZoomToButton
 
-Name: Trim to Length...
+Name: Change Length...
 ID: esri_editing_TrimToLengthContextMenuItem
 
 Name: Underline
@@ -1029,7 +1178,7 @@ Condition: esri_mapping_TOCSelectionValidForReconcile_condition
 
 Name: Version Changes
 ID: esri_editor_VersionChangesButton
-Condition: esri_mapping_TOCSelectionValidForReconcileAndNotFeatureService_condition
+Condition: esri_mapping_TOCSelectionValidForReconcile_condition
 
 Name: Refresh
 ID: esri_editor_versionRefreshMapButton
@@ -1052,6 +1201,10 @@ Condition: esri_mapping_FeatureLayerRematchAddressesCondition
 Name: Active Record
 ID: esri_editing_activeParcelRecord
 Condition: esri_editing_activeParcelRecordCondition
+
+Name: Enter Alignment Value
+ID: esri_editing_AlignParcelValueEntry
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
 
 Name: Choose how to add Z
 ID: esri_editing_currentZSplitButton
@@ -1092,6 +1245,9 @@ ID: esri_editing_editablityDynamicMenu
 Name: Edit Commands
 ID: esri_editing_EFW_CommandsDynamicMenu
 
+Name: Split By Feature
+ID: esri_editing_SplitByFeature_DynamicMenu
+
 Name: Topology Fix Commands
 ID: esri_editing_topology_fixTool_DynamicMenu
 
@@ -1110,6 +1266,10 @@ ID: esri_editing_topology_RowDynamicMenu
 
 ```xml
 
+Name: Aligned
+ID: esri_editing_AlignedDimensionTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Align Edge
 ID: esri_editing_AlignEdgeTool
 Condition: esri_editing_EditingMapCondition
@@ -1117,6 +1277,14 @@ Condition: esri_editing_EditingMapCondition
 Name: Align Features
 ID: esri_editing_AlignFeaturesTool
 Condition: esri_editing_EditingMapCondition
+
+Name: Align
+ID: esri_editing_AlignParcelFeaturesTool
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
+
+Name: Show
+ID: esri_editing_AlignParcelShowBuffer
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
 
 Name: Buffer
 ID: esri_editing_BufferFeaturesTool
@@ -1132,6 +1300,10 @@ Condition: esri_editing_EditingMapCondition
 
 Name: Split
 ID: esri_editing_CreateAndCutFeatures
+Condition: esri_editing_EditingMapCondition
+
+Name: Divide
+ID: esri_editing_DivideTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Duplicate Vertical
@@ -1150,6 +1322,22 @@ Name: Extend or Trim
 ID: esri_editing_ExtendTrimTool
 Condition: esri_editing_2DMapCondition
 
+Name: Fillet
+ID: esri_editing_FilletTool
+Condition: esri_editing_2DMapCondition
+
+Name: Free Aligned
+ID: esri_editing_FreeAlignedDimensionTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Free Linear
+ID: esri_editing_FreeLinearDimensionTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Right Angle
+ID: esri_editing_GeneralizeTool
+Condition: esri_editing_2DMapCondition
+
 Name: Get Point Tool
 ID: esri_editing_GetPointTool
 Condition: esri_editing_EditingMapCondition
@@ -1166,16 +1354,23 @@ Name: Set Rotation
 ID: esri_editing_GridSetRotation
 Condition: esri_editing_EditingMapCondition
 
-Name: Enter the ground line and digitize grid line
+ID: esri_editing_GroundToGrid_EnterGroundTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Enter the ground line and digitize the grid line
 ID: esri_editing_GroundToGrid_GridTool
 Condition: esri_editing_EditingMapCondition
 
-Name: Digitize ground line and the grid line
+Name: Digitize the ground line and the grid line
 ID: esri_editing_GroundToGrid_GroundTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Explode
 ID: esri_editing_InteractiveExplodeTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Linear
+ID: esri_editing_LinearDimensionTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Modify Edge
@@ -1221,6 +1416,10 @@ Name: Right Angle
 ID: esri_editing_RightAngleTool
 Condition: esri_editing_2DMapCondition
 
+Name: Rotated Linear
+ID: esri_editing_RotatedLinearDimensionTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Select Topology
 ID: esri_editing_SelectTopologyTool
 Condition: esri_editing_EditingMapCondition
@@ -1251,6 +1450,10 @@ Condition: esri_editing_EditingMapCondition
 
 Name: Ellipse Polygon Tool
 ID: esri_editing_SketchEllipsePolygonTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Follow Feature Annotation Tool
+ID: esri_editing_SketchFollowFeatureAnnoTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Freehand Line Tool
@@ -1341,6 +1544,10 @@ Name: Right Angle Polygon Tool
 ID: esri_editing_SketchRightPolygonTool
 Condition: esri_editing_EditingMapCondition
 
+Name: Simple Aligned
+ID: esri_editing_SketchSimpleAlignedDimensionTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Straight Annotation Tool
 ID: esri_editing_SketchStraightAnnoTool
 Condition: esri_editing_EditingMapCondition
@@ -1377,6 +1584,10 @@ Name: Trace Traverse Tool
 ID: esri_editing_TraceTraverseTool
 Condition: esri_editing_EditingMapCondition
 
+Name: Transform
+ID: esri_editing_TransformTool
+Condition: esri_editing_EditingMapCondition
+
 ```
 
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -1387,6 +1598,8 @@ Condition: esri_editing_EditingMapCondition
 ID: esri_editing_CommandList
 
 ID: esri_editing_construction_annotation
+
+ID: esri_editing_construction_dimension
 
 ID: esri_editing_construction_multipatch
 
@@ -1423,6 +1636,8 @@ ID: esri_editing_3DMapCondition
 
 ID: esri_editing_activeParcelRecordCondition
 
+ID: esri_editing_activeRecordAndParcelPolygonsSelectedCondition
+
 ID: esri_editing_ConstantZEnabledCondition
 
 ID: esri_editing_DelSelFeaturesShortcutCondition
@@ -1431,15 +1646,23 @@ ID: esri_editing_DuplicateVerticalToolActive_condition
 
 ID: esri_editing_EditingCondition
 
+ID: esri_editing_EditingDoesntRequireStartCondition
+
 ID: esri_editing_EditingMapCondition
 
 ID: esri_editing_EditingPossibleCondition
+
+ID: esri_editing_EditingRequiresStartCondition
 
 ID: esri_editing_HasEditsCondition
 
 ID: esri_editing_HasParcelFabricCondition
 
 ID: esri_editing_LineSketch_condition
+
+ID: esri_editing_parcelPolygonOrLinesSelectedCondition
+
+ID: esri_editing_parcelPolygonsSelectedCondition
 
 ID: esri_editing_PointTemplate_condition
 
@@ -1450,6 +1673,12 @@ ID: esri_editing_SelectTopologyToolActive_condtion
 ID: esri_editing_ShowEditFeatures
 
 ID: esri_editing_ShowTopologyComboCondition
+
+ID: esri_editing_showVertices_condition
+
+ID: esri_editing_streamConstructor_condition
+
+ID: esri_editing_streaming_condition
 
 ID: esri_editing_SurfacePickerEnabledCondition
 
@@ -1487,6 +1716,8 @@ Name: The table has an active numeric field (column.)
 ID: esri_editing_tablesTablePane_isNumericFieldCondition
 
 ID: esri_editing_templatePropertiesAnnotationPage_condition
+
+ID: esri_editing_templatePropertiesAssociationsPage_condition
 
 ID: esri_editing_templatePropertiesAttributesPage_condition
 
@@ -1543,7 +1774,7 @@ Name: Manage Templates
 ID: esri_editing_ManageTemplatesDockPane
 Condition: esri_mapping_mapPaneOrLayoutPane
 
-Name: Records
+Name: Manage Records
 ID: esri_editing_RecordsDockPane
 Condition: esri_mapping_mapPane
 
@@ -1591,6 +1822,14 @@ ID: esri_editing_Features
 
 Name: Manage Edits
 ID: esri_editing_Manage
+Condition: esri_editing_EditingDoesntRequireStartCondition
+
+Name: Manage Edits
+ID: esri_editing_ManageEditSession
+Condition: esri_editing_EditingRequiresStartCondition
+
+Name: Alignment
+ID: esri_editing_parcelAlignment
 
 Name: Construction
 ID: esri_editing_parcelConstructionGroup
@@ -1601,7 +1840,7 @@ ID: esri_editing_parcelGallery
 Name: Manage Records
 ID: esri_editing_parcelManageRecordGroup
 
-Name: Records Effects
+Name: Record Effects
 ID: esri_editing_parcelRecordGroup
 
 Name: Splits and Merges
@@ -1647,6 +1886,10 @@ ID: esri_editing_tableToolsGroup
 Name: Annotation
 ID: esri_editing_annotationTemplatePropertyPage
 Condition: esri_editing_templatePropertiesAnnotationPage_condition
+
+Name: Associations
+ID: esri_editing_associationsTemplatePropertyPage
+Condition: esri_editing_templatePropertiesAssociationsPage_condition
 
 Name: Attributes
 ID: esri_editing_attributesTemplatePropertyPage
@@ -1728,6 +1971,9 @@ ID: esri_editing_Attributes_SimpleSelectionContextMenu
 Name: Standalone Table
 ID: esri_editing_Attributes_TableContextMenu
 
+Name: Geodatabase Feature Validation Options
+ID: esri_editing_burgerMenu_geodatabaseFeatureValidationSource_errorInspector
+
 Name: Topology Options
 ID: esri_editing_burgerMenu_topologySource_errorInspector
 
@@ -1752,6 +1998,12 @@ ID: esri_editing_data
 Name: Data
 ID: esri_editing_data_subtypeGroupLayer
 
+Name: Dimension Edit tool Context Menu
+ID: esri_editing_DimensionEditContextMenu
+
+Name: Dimension Sketch Context Menu
+ID: esri_editing_DimensionSketchContextMenu
+
 Name: Edit Commands
 ID: esri_editing_EFW_CommandsMenu
 
@@ -1760,6 +2012,9 @@ ID: esri_editing_EllipseToolContextMenu
 
 Name: Properties
 ID: esri_editing_errorInspectorRowContextMenu
+
+Name: Properties
+ID: esri_editing_errorInspectorRowContextMenu_geodatabaseFeatureValidationSource
 
 Name: Properties
 ID: esri_editing_errorInspectorRowContextMenu_topologySource
@@ -1800,11 +2055,17 @@ ID: esri_editing_MFT_MapContextMenu
 Name: Table
 ID: esri_editing_MFT_StandaloneTableContextMenu
 
+Name: Midpoint Sketch Context Menu
+ID: esri_editing_MidpointSketchContextMenu
+
 Name: Multipatch Sketch Context Menu
 ID: esri_editing_MultipatchSketchContextMenu
 
 Name: Multipoint Sketch Context Menu
 ID: esri_editing_MultipointSketchContextMenu
+
+Name: Mange Records
+ID: esri_editing_ParcelManageRecordsPaneContextMenu
 
 Name: Part
 ID: esri_editing_PartMenu
@@ -1814,6 +2075,9 @@ ID: esri_editing_PointSketchContextMenu
 
 Name: Point Sketch Context Menu for AnnotationTemplate
 ID: esri_editing_PointSketchContextMenuAnnotation
+
+Name: Point Sketch Context Menu for Fillet
+ID: esri_editing_PointSketchContextMenuFillet
 
 Name: Rectangle/Ellipse Sketch Context Menu
 ID: esri_editing_RectangleToolContextMenu
@@ -1832,6 +2096,9 @@ ID: esri_editing_SketchContextMenu
 
 Name: Line Sketch Context Menu for Annotation Template
 ID: esri_editing_SketchContextMenuAnnotation
+
+Name: Selection
+ID: esri_editing_SplitbyFeature_SimpleSelectionContextMenu
 
 Name: Data
 ID: esri_editing_standalonetable_data_menu
@@ -1880,9 +2147,6 @@ ID: esri_editing_topology_PRTNonEmptyRecordIdContextMenu
 
 Name: Editing GDB Topology Error Parcel Polygons Must Have Their Own Parcel Lines
 ID: esri_editing_topology_PRTParcelBoundaryConsistOfLinesContextMenu
-
-Name: Editing GDB Topology Error Parcel Shape Area Must Match The Legal Area
-ID: esri_editing_topology_PRTParcelCogoAreaMatchesShapeAreaContextMenu
 
 Name: Editing GDB Topology Error Parcel Lines Must Not Overlap With Other Parcel Lines
 ID: esri_editing_topology_PRTParcelLineNoOverlapContextMenu
@@ -2017,6 +2281,10 @@ ID: esri_editing_VertexSketchContextMenu
 
 ```xml
 
+ID: esri_editing_DimensionEditToolbar
+
+ID: esri_editing_FollowFeatureTextEditToolbar
+
 ID: esri_editing_GridToolbar
 
 ID: esri_editing_ManageTemplatesToolbar
@@ -2036,6 +2304,8 @@ ID: esri_editing_SegmentSketchContextToolbar
 ID: esri_editing_SegmentSketchFinishClearContextToolbar
 
 ID: esri_editing_SketchToolbar
+
+ID: esri_editing_StraightAnnoSketchToolbar
 
 ID: esri_editing_TextEditToolbar
 
@@ -2065,6 +2335,12 @@ ID: esri_editing_module
 
 Name: Arc Constructors
 ID: esri_editing_ArcConstructorPalette
+
+Name: Line Palette
+ID: esri_editing_LinePalette
+
+Name: Tracing Constructors
+ID: esri_editing_TraceConstructorPalette
 
 ```
 
@@ -2102,10 +2378,37 @@ Name: Validate Fabric
 ID: esri_editing_parcelValidateSplitButton
 Condition: esri_editing_EditingMapCondition
 
+Name: History
+ID: esri_editing_updateParcelHistorySplitButton
+Condition: esri_editing_EditingMapCondition
+
 ```
 
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No subgroups declared.</p>
+<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+ID: esri_editing_table_exportSubGroup
+
+ID: esri_editing_table_fieldsSubGroup1
+
+ID: esri_editing_table_fieldsSubGroup2
+
+ID: esri_editing_table_filterSubGroup
+
+ID: esri_editing_table_relationshipSubGroup
+
+ID: esri_editing_table_rowSubGroup
+
+ID: esri_editing_table_selectSubGroup1
+
+ID: esri_editing_table_selectSubGroup2
+
+ID: esri_editing_table_toolsSubGroup
+
+```
+
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
@@ -2125,7 +2428,7 @@ Name: Edit
 ID: esri_editing_EditingTab
 Condition: esri_editing_EditingCondition
 
-Name: Record
+Name: Records
 ID: esri_editing_parcelTab
 Condition: esri_editing_HasParcelFabricCondition
 
@@ -2135,6 +2438,8 @@ Condition: esri_editing_HasParcelFabricCondition
 <h3><a id="toolbar">toolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+ID: esri_editing_AlignParcelValueToolbar
 
 ID: esri_editing_parcelRecordToolbar
 

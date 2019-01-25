@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -50,17 +50,16 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 
 ```xml
 
-Name: Add To Favorites
-ID: esri_addFavoriteButton
-Condition: esri_projectItem_isValidAndOpenProjectCondition
-
 Name: Add Global IDs
 ID: esri_AddGlobalIDButton
 Condition: esri_projectItem_canAddGlobalIDCondition
 
-Name: Add To New Projects
-ID: esri_addProjectItemToNewProjectsButton
-Condition: esri_projectItem_isValidAndOpenProjectCondition
+Name: Attribute Rules
+ID: esri_AttributeRulesViewButton
+Condition: esri_projectItem_openSubtypesCondition
+
+Name: Scene Layer Package
+ID: esri_catalog_CreateSceneLayerPackageButton
 
 Name: Compact
 ID: esri_CompactFileGdbButton
@@ -73,6 +72,10 @@ Condition: esri_projectItem_isValidCondition
 Name: Compress
 ID: esri_CompressFileGdbItemButton
 Condition: esri_projectItem_SelectedItemIsNotCompressedCondition
+
+Name: Contingent Values
+ID: esri_ContingentValueButton
+Condition: esri_projectItem_openSubtypesCondition
 
 Name: Properties
 ID: esri_DatabasePropertiesButton
@@ -129,6 +132,10 @@ Name: Add Folder Connection
 ID: esri_folderConnectionAddButton
 Condition: esri_mapping_openProjectCondition
 
+Name: Create Folder Connection
+ID: esri_folderConnectionAddExistingButton
+Condition: esri_mapping_openProjectCondition
+
 Name: Make Default
 ID: esri_folderConnectionMakeDefaultButton
 Condition: esri_projectItem_DefaultFolderSelectedCondition
@@ -152,10 +159,6 @@ Name: Locator
 ID: esri_GDBCreateAddressLocatorButton
 Condition: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition
 
-Name: Annotation Feature Class
-ID: esri_GDBCreateAnnotationFeatureClassButton
-Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition
-
 Name: Composite Locator
 ID: esri_GDBCreateCompositeAddressLocatorButton
 Condition: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition
@@ -166,7 +169,6 @@ Condition: esri_projectItem_EnterpriseGeodatabaseAndStandardLicenseCondition
 
 Name: Feature Class
 ID: esri_GDBCreateFeatureClassButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
 Name: Feature Dataset
 ID: esri_GDBCreateFeatureDatasetButton
@@ -178,7 +180,9 @@ Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition
 
 Name: New File Geodatabase
 ID: esri_GDBCreateNewFileGeodatabaseButton
-Condition: esri_mapping_openProjectCondition
+
+Name: GeoPackage
+ID: esri_GDBCreateNewGeoPackageButton
 
 Name: New LAS Dataset
 ID: esri_GDBCreateNewLasDatasetButton
@@ -213,11 +217,9 @@ Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition
 
 Name: Table
 ID: esri_GDBCreateTableButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
 Name: Topology
 ID: esri_GDBCreateTopologyButton
-Condition: esri_projectItem_SelectedItemIsNotVersionedCondition
 
 Name: Connection Properties
 ID: esri_GDBDatabaseConnectionPropertiesButton
@@ -257,25 +259,20 @@ Name: Geodatabase To XML Workspace Document...
 ID: esri_GDBGeodatabaseExportToXMLWorkspaceDocumentsButton
 Condition: esri_projectItem_geoDatabaseCondition
 
-Name: Feature Class...
+Name: Feature Class
 ID: esri_GDBImportFeatureClassButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
-Name: Feature Class(es)...
+Name: Feature Class(es)
 ID: esri_GDBImportFeatureClassesButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
-Name: Table...
+Name: Table
 ID: esri_GDBImportTableButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
-Name: Table(s)...
+Name: Table(s)
 ID: esri_GDBImportTablesButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
-Name: XML Workspace Document...
+Name: XML Workspace Document
 ID: esri_GDBImportXMLWorkspaceDocumentsButton
-Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition
 
 Name: Make Default
 ID: esri_GDBMakeDefaultButton
@@ -304,7 +301,6 @@ ID: esri_GDBPasteToFeatureDataset
 
 Name: Paste
 ID: esri_GDBPasteToFolder
-Condition: esri_project_canPasteToFolderCondition
 
 Name: Paste
 ID: esri_GDBPasteToWorkspace
@@ -319,6 +315,9 @@ Condition: esri_projectItem_DefaultGDBIsNotSelectedCondition
 Name: Shapefile(s) To CAD...
 ID: esri_GDBShapeExportToCADButton
 Condition: esri_projectItem_isValidCondition
+
+Name: Shapefile
+ID: esri_GDBShapeFileButton
 
 Name: Table To dBASE...
 ID: esri_GDBTableExportTodBASEButton
@@ -341,10 +340,6 @@ Condition: esri_projectItem_isValidCondition
 Name: Table(s) To Geodatabase...
 ID: esri_GDBTablesExportToGeodatabaseButton
 Condition: esri_projectItem_isValidCondition
-
-Name: Add Statistical Data Collection
-ID: esri_geodatabase_AddExistingStatisticalDataCollectionButton
-Condition: esri_mapping_openProjectCondition
 
 Name: Add Folder
 ID: esri_geodatabase_addFolderConnectionButton
@@ -429,10 +424,6 @@ ID: esri_mapping_AddExistingServerConnectionToFavoritesButton
 Condition: esri_mapping_openProjectCondition
 
 Name: Add Statistical Data Collection
-ID: esri_mapping_AddExistingStatisticalDataCollectionButton
-Condition: esri_mapping_openProjectCondition
-
-Name: Add Statistical Data Collection
 ID: esri_mapping_AddExistingStatisticalDataCollectionToFavoritesButton
 Condition: esri_mapping_openProjectCondition
 
@@ -440,11 +431,11 @@ Name: Add To Project
 ID: esri_mapping_AddOnlineStyleButton
 
 Name: New ArcGIS Server
-ID: esri_mapping_AGSUserConnectionButton
+ID: esri_mapping_AGSConnectionButton
 Condition: esri_mapping_openProjectCondition
 
 Name: New ArcGIS Server
-ID: esri_mapping_AGSUserConnectionToFavoritesButton
+ID: esri_mapping_AGSConnectionToFavoritesButton
 Condition: esri_mapping_openProjectCondition
 
 Name: Annotation Feature Class Properties
@@ -453,11 +444,16 @@ Condition: esri_project_annotationFeatureClassSelectedCondition
 
 Name: Locator Properties
 ID: esri_mapping_compositeLocatorProperties
-Condition: esri_license_HasStandardLicenseCondition
+
+Name: Dimension Feature Class Properties
+ID: esri_mapping_dimensionFeatureClassProperties
+Condition: esri_project_dimensionFeatureClassSelectedCondition
+
+Name: Locator Properties
+ID: esri_mapping_LocatorEagleProperties
 
 Name: Locator Properties
 ID: esri_mapping_LocatorProperties
-Condition: esri_license_HasStandardLicenseCondition
 
 Name: Locator Properties
 ID: esri_mapping_portalLocatorProperties
@@ -512,11 +508,15 @@ ID: esri_projectAddParcelType
 Condition: esri_mapping_openProjectState
 
 Name: New ArcGIS Server Connection
-ID: esri_projectItemAddAGSUserConnection
+ID: esri_projectItemAddAGSConnection
 Condition: esri_mapping_openProjectCondition
 
 Name: New ArcGIS Server Connection
-ID: esri_projectItemAddAGSUserConnectionToFavorites
+ID: esri_projectItemAddAGSConnectionToFavorites
+Condition: esri_mapping_openProjectCondition
+
+Name: Add Cloud Storage Connection
+ID: esri_projectItemAddExistingACSConnection
 Condition: esri_mapping_openProjectCondition
 
 Name: Add Server
@@ -529,6 +529,10 @@ Condition: esri_mapping_openProjectCondition
 
 Name: Add Statistical Data Collection
 ID: esri_projectItemAddExistingStatisticalDataCollection
+Condition: esri_mapping_openProjectCondition
+
+Name: New Cloud Storage Connection
+ID: esri_projectItemAddNewACSConnection
 Condition: esri_mapping_openProjectCondition
 
 Name: Add To Project
@@ -551,6 +555,9 @@ Name: New WMTS Server Connection
 ID: esri_projectItemAddWMTSConnection
 Condition: esri_mapping_openProjectCondition
 
+Name: New Statistical Data Collection
+ID: esri_projectItemCreateStatisticalDataCollectionButton
+
 Name: Edit Metadata
 ID: esri_projectItemEditMetadata
 
@@ -558,12 +565,12 @@ Name: Properties
 ID: esri_projectItemPropertiesButton
 Condition: esri_mapping_openProjectCondition
 
-Name: Refresh
-ID: esri_projectItemServerConnectionRefreshItemAsync
+Name: Remove
+ID: esri_projectItemServerConnectionRemove
 Condition: esri_mapping_openProjectCondition
 
 Name: Remove
-ID: esri_projectItemServerConnectionRemove
+ID: esri_projectItemStatisticalDataCollectionRemove
 Condition: esri_mapping_openProjectCondition
 
 Name: View Metadata
@@ -579,6 +586,10 @@ Condition: esri_projectItem_isNotRegisteredWithGDBCondition
 
 Name: Remove
 ID: esri_removeFavoriteButton
+Condition: esri_mapping_openProjectCondition
+
+Name: Add And Open
+ID: esri_reportItemRPTXImportOpenButton
 Condition: esri_mapping_openProjectCondition
 
 Name: Properties
@@ -615,7 +626,7 @@ Condition: esri_mapping_openProjectCondition
 
 Name: Domains
 ID: esri_WorkspaceDomainsViewButton
-Condition: esri_projectItem_openDomainsCondition
+Condition: esri_projectItem_openWorkspaceDomainsCondition
 
 ```
 
@@ -640,6 +651,12 @@ ID: esri_projectItemDeleteDynamicMenu
 
 Name: Locators Menu
 ID: esri_projectItemLocatorsMenu
+
+Name: Attribute Rules View
+ID: esri_projectItemOpenDesignViewAttributeRulesMenu
+
+Name: Contingent Values View
+ID: esri_projectItemOpenDesignViewContingentValueMenu
 
 Name: Domains View
 ID: esri_projectItemOpenDesignViewDomainsMenu
@@ -670,7 +687,11 @@ ID: esri_projectItemOpenDesignViewSubtypesMenu
 
 ```xml
 
+ID: esri_Databases
+
 ID: esri_favoriteItem_isAddedToNewProjectsCondition
+
+ID: esri_Folders
 
 ID: esri_geodatabase_dummyConditionWhichIsAlwaysFalse
 
@@ -713,6 +734,8 @@ ID: esri_projectItem_EnterpriseGeodatabaseAndStandardLicenseCondition
 
 ID: esri_projectItem_EnterpriseGeodatabaseCondition
 
+ID: esri_projectItem_gdbMosaicDatasetCondition
+
 ID: esri_projectItem_geoDatabaseCondition
 
 ID: esri_projectItem_geoDatabaseConnectionCondition
@@ -732,6 +755,8 @@ ID: esri_projectItem_isValidAndOpenProjectCondition
 Name: Project item is valid
 ID: esri_projectItem_isValidCondition
 
+ID: esri_projectItem_managedMosaicDatasetCondition
+
 ID: esri_projectItem_mosaicDatasetHasColorBalancingCondition
 
 ID: esri_projectItem_mosaicDatasetHasLogCondition
@@ -745,6 +770,8 @@ ID: esri_projectItem_openDomainsCondition
 ID: esri_projectItem_openSubtypesCondition
 
 ID: esri_projectItem_openVersionsCondition
+
+ID: esri_projectItem_openWorkspaceDomainsCondition
 
 ID: esri_projectItem_SelectedItemIsArchiveEnabledCondition
 
@@ -776,6 +803,9 @@ ID: esri_projectItem_SelectedItemIsVersionedCondition
 Name: Create Feature Class
 ID: esri_geodatabase_createFeatureClassDockPane
 
+Name: Create Table
+ID: esri_geodatabase_createTableDockPane
+
 ```
 
 <h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -794,6 +824,18 @@ Condition: esri_mapping_mapPane
 
 ```xml
 
+Name: Create
+ID: esri_core_Folders_Group
+
+Name: Project
+ID: esri_core_Folders_Project
+
+Name: Create
+ID: esri_database_Create_Group
+
+Name: Project
+ID: esri_database_New
+
 Name: Layer Templates
 ID: esri_project_layerTemplate
 
@@ -803,6 +845,9 @@ ID: esri_project_layerTemplate
 <h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+Name: General
+ID: esri_catalog_agsConnection_general_propertyPage
 
 Name: General
 ID: esri_catalog_databasePropertiesPropertyPage
@@ -844,11 +889,20 @@ ID: esri_catalog_lasFilesPropertyPage
 Name: General
 ID: esri_catalog_networkDatasetGeneralPropertyPage
 
+Name: Source Settings
+ID: esri_catalog_networkDatasetSourceSettingsPropertyPage
+
+Name: Traffic
+ID: esri_catalog_networkDatasetTrafficSettingsPropertyPage
+
 Name: Travel Attributes
 ID: esri_catalog_networkDatasetTravelAttributesPropertyPage
 
 Name: Diagram Properties
 ID: esri_catalog_networkDiagramPropertiesPropertyPage
+
+Name: General
+ID: esri_catalog_ogcConnection_general_propertyPage
 
 Name: General
 ID: esri_catalog_relationshipClassGeneralPropertyPage
@@ -877,6 +931,9 @@ ID: esri_catalog_topologyGeneralPropertyPage
 Name: Rules
 ID: esri_catalog_topologyRulesPropertyPage
 
+Name: Network Properties
+ID: esri_catalog_utilityNetworkPropertyPage
+
 ```
 
 <h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -886,6 +943,9 @@ ID: esri_catalog_topologyRulesPropertyPage
 
 Name: ArcGIS Server Connection File
 ID: agsServerConnectionFileTypeMenu
+
+Name: Cloud Storage Folder
+ID: arcgisCloudStorageFolderMenu
 
 Name: BIMFile
 ID: bimFileDatasetItemTypeMenu
@@ -902,8 +962,20 @@ ID: cadDatasetItemMenu
 Name: Cad
 ID: cadfileItemMenu
 
+Name: Project Cloud Storage Connections Container
+ID: CloudStorageConnectionContainerMenu
+
+Name: Cloud Storage Connection File
+ID: CloudStorageConnectionFileTypeMenu
+
+Name: Cloud Storage Connection
+ID: CloudStorageConnectionItemMenu
+
 Name: Geodatabase Feature Class
 ID: egdbAnnotationItemFeatureClassTypeMenu
+
+Name: Geodatabase Feature Class
+ID: egdbDimensionItemFeatureClassTypeMenu
 
 Name: Export
 ID: EGDBGeneralItemFeatureClassTypeExportItemMenu
@@ -970,6 +1042,9 @@ ID: featureServiceItemMenu
 
 Name: Geodatabase Feature Class
 ID: fgdbAnnotationItemFeatureClassTypeMenu
+
+Name: Geodatabase Feature Class
+ID: fgdbDimensionItemFeatureClassTypeMenu
 
 Name: Geodatabase Feature Class
 ID: fgdbItemFeatureClassTypeMenu
@@ -1051,6 +1126,9 @@ ID: gdbItemMosaicDatasetTypeMenu
 
 Name: Geodatabase Network Diagram
 ID: gdbItemNetworkDiagramTypeMenu
+
+Name: Geodatabase Network Dataset
+ID: gdbItemNetworkGeneralTypeMenu
 
 Name: GDB Parcel Fabric
 ID: gdbItemParcelDatasetItemMenu
@@ -1199,6 +1277,9 @@ ID: rasterItemMenu
 Name: Raster Product
 ID: rasterProductItemMenu
 
+Name: ArcGIS Pro Report File
+ID: rptxItemRPTXTypeMenu
+
 Name: Project Servers Container
 ID: ServerConnectionContainerMenu
 
@@ -1234,6 +1315,9 @@ ID: SQLiteProjectNewItemMenu
 
 Name: Project Statistica Data Collections Container
 ID: StatisticalDataCollectionContainerMenu
+
+Name: Statistical Data Collection
+ID: StatisticalDataCollectionItemMenu
 
 Name: Table
 ID: tableItemMenu
@@ -1291,6 +1375,9 @@ ID: esri_topology_wizard_module
 
 ```xml
 
+Name: Properties
+ID: esri_catalog_agsConnectionPropertySheet
+
 Name: Database Properties
 ID: esri_catalog_databasePropertySheet
 
@@ -1310,6 +1397,9 @@ Name: Properties
 ID: esri_catalog_networkDiagramPropertySheet
 
 Name: Properties
+ID: esri_catalog_ogcConnectionPropertySheet
+
+Name: Properties
 ID: esri_catalog_relationshipClassPropertySheet
 
 Name: Properties
@@ -1321,16 +1411,60 @@ ID: esri_catalog_tablePropertySheet
 Name: Properties
 ID: esri_catalog_topologyPropertySheet
 
+Name: Properties
+ID: esri_catalog_utilityNetworkPropertySheet
+
 ```
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No splitButtons declared.</p>
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No subgroups declared.</p>
+<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+ID: esri_database_NewSubgroup
+
+ID: esri_database_subgroup1
+
+ID: esri_database_subgroup3
+
+ID: esri_database_subgroup4
+
+ID: esri_folder_createSubgroup1
+
+ID: esri_folder_createSubgroup2
+
+```
+
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No tabGroups declared.</p>
+<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+Name: Manage
+ID: esri_Databases_TabGroup
+
+Name: Manage
+ID: esri_Folders_TabGroup
+
+```
+
 <h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No tabs declared.</p>
+<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+Name: Folders
+ID: esri_Catalog_Folders_Tab
+Condition: esri_Folders
+
+Name: Databases
+ID: esri_Catalog_GDB_Tab
+Condition: esri_Databases
+
+```
+
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
 

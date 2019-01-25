@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -184,13 +184,13 @@ var select = MapView.Active.SelectFeatures(clipPoly);
 
 var cutFeatures = new EditOperation();
 cutFeatures.Name = "Cut Features";
-cutFeatures.Cut(featureLayer, oid, cutLine);
+cutFeatures.Split(featureLayer, oid, cutLine);
 
 //Cut all the selected features in the active view
 //Select using a polygon (for example)
 var kvps = MapView.Active.SelectFeatures(polygon).Select(
       k => new KeyValuePair<MapMember, List<long>>(k.Key as MapMember, k.Value));
-cutFeatures.Cut(kvps, cutLine);
+cutFeatures.Split(kvps, cutLine);
 
 //Execute to execute the operation
 //Must be called within QueuedTask.Run
@@ -530,7 +530,7 @@ transformFeatures.Execute();
 var clipCutPlanarizeFeatures = new EditOperation();
 clipCutPlanarizeFeatures.Name = "Clip, Cut, and Planarize Features";
 clipCutPlanarizeFeatures.Clip(featureLayer, oid, clipPoly);
-clipCutPlanarizeFeatures.Cut(featureLayer, oid, cutLine);
+clipCutPlanarizeFeatures.Split(featureLayer, oid, cutLine);
 clipCutPlanarizeFeatures.Planarize(featureLayer, new List<long>() { oid});
 
 //Note: An edit operation is a single transaction. 

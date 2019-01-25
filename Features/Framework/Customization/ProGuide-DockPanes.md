@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -13,11 +13,13 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 ##### In this topic
 
 * [How to declare a dockpane](#how-to-declare-a-dockpane)<br>
+* [Conditions](#conditions)
 * [Find a dockpane](#find-a-dockpane)<br>
 * [Customize initial position](#customize-initial-position)<br>
 * [Customize loading message](#customize-loading-message)<br>
 * [Support Undo/Redo](#support-undoredo)
 * [Support drag and drop](#support-drag-and-drop)<br>
+* [Reset Panes](#reset-panes)
 
 ### How to declare a dockpane
 Dockpanes are modeless dialogs that can be docked at the top, right, left, or bottom of the view area within the application. Dockpanes can also be grouped with other dockpanes and docked relative to each other (that is, below, above, and so on), and can also be undocked and floated. Finally, dockpanes can also be pinned or unpinned so that they slide back into the frame to save space.  For each dockpane — each a logical singleton — the framework persists and preserves the docking state so that when shown in subsequent sessions, dockpanes appear in the same positions and in the same state.
@@ -34,19 +36,13 @@ The example below shows the declaration of a dockpane. This dockpane specifies a
 </dockPanes>
 ```
 
-Dockpanes can be established with a **condition** so that their content only appears when the condition is satisfied. If the dockpane is visible and the condition is not met, use the **delayLoadMessage** attribute to display a message in the dockpane UI.
+### Conditions
+Previously, Dockpanes could be established with a **condition** so that their content only appears when the condition is satisfied. This has now been deprecated.  
 
-```xml
-<dockPanes>
-   <dockPane id="esri_mapping_symbologyDockPane" caption="Symbology"
-             className="ArcGIS.Desktop.Internal.Mapping.Symbology.SymbologyDockPaneContentProvider"
-			 dock="group" dockWith="esri_core_projectDockPane" 
-			 condition="esri_mapping_mapPane"
-			 delayLoadMessage="Select a layer in the contents pane">
-      <content className="TOC.TOCDockPane"/>
-   </dockPane>
-</dockPanes>
-```
+You can now use WPF Visibility attributes to display or hide controls in the dockpane.  Here are couple of samples in the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples) that implement this.
+
+[Procedural Symbol Layers With Rule Packages](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ProceduralSymbolLayersWithRulePackages)  
+[Construct Marker From Font](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ConstructMarkerFromFont)
 
 ### Find a dockpane
 Use the following code to find a dockpane (you need the DAML ID):
@@ -193,3 +189,23 @@ public TOCMapViewDropHandler DropHandler
    get { return _tocDropHandler; }      // Instance of DropHandlerBase 
 }
 ```
+
+#### Reset Panes
+
+The Reset Panes command (View > Reset Panes) will reset the application panes to some predefined group. After working in ArcGIS Pro for a long period of time, the application window can become crowded with a wide variety of panes. This new command provides a quick and easy way to close all of the open panes reseting the application to just a predefined group of panes. For example, "Reset Panes for Geoprocessing" closes all open panes, reopening only the Contents, Catalog, and Geoprocessing panes, with Geoprocessing brought to the foreground.
+
+You can reset the Pro application to a predefined group of panes of _your_ choice using DAML. The example DAML snippet below will add a "Reset Pane for Bookmarks" menu item in the "Reset Panes" drop down control on the View tab.  When you click the "Reset Panes for Bookmark" menu items,  all the currently open dockpanes in Pro will close and the "Manage Bookmarks" pane and the "Contents" pane will be opened.  Add this snippet before the `<modules>` element.
+
+```xml
+<DockPaneSets>
+ <insertDockPaneSet id="esri_DockPaneReset_bookmarks" caption="Reset Panes for Bookmarks">
+    <DockPaneID refID="esri_mapping_showBookmarksWindow"/>
+    <DockPaneID refID="esri_core_contentsDockPane"/>
+ </insertDockPaneSet>
+ </DockPaneSets>
+```
+
+In the screenshots below, the image on the left shows the default Reset Pane options available in ArcGIS Pro. The image on the right has a new "Reset Panes for Bookmark" option inserted in the Menu items using DAML customization.
+
+![ResetPaneComparisons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
+

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018  
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -63,6 +63,19 @@ var jobManager = wfCon.GetManager<JobsManager>();
 var job = jobManager.GetJob(jobID);
 ```
   
+## How to get a job associated with a map
+```cs
+// Get a job associated with the map
+var wfCon = await WorkflowModule.ConnectAsync();
+var jobManager = wfCon.GetManager<JobsManager>();
+var job = jobManager.GetJob(map);
+if (job != null)
+{
+    // Job found, do something with the job
+    var jobId = job.ID;
+}
+```
+  
 ## How to close a job
 ```cs
 // CloseJobs returns a list of closed job IDs
@@ -107,3 +120,4 @@ var queryResultReturn = jobManager.ExecuteQuery("All Jobs");
 
 
 <!-- Manually modify page only after this tag -->
+

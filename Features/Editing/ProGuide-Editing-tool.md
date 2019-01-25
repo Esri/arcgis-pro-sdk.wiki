@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -62,11 +62,11 @@ Open the `Config.daml` file and go to the entry for the tool. Add a `categoryRef
 ```
 
 
-![ProGuide: Editing - SketchTool L_group](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.png "L_group attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool L_group](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.png "L_group attribute for editing tool for the content node.")
 
 The attributes `gallery2d` and `gallery3d` specify whether the tool is automatically added to the gallery for 2D or 3D editing tools on the Edit ribbon. In this guide, you'll add the tool to the 2D gallery.
 
-![ProGuide: Editing - SketchTool gallery2d](http://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.png "gallery2d attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool gallery2d](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.png "gallery2d attribute for editing tool for the content node.")
 
 The modified xml configuration for the editing tool should look similar to the following definition:
 
@@ -83,7 +83,7 @@ The modified xml configuration for the editing tool should look similar to the f
 
 **Step 4**
 
-Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
+Go back to the `CutTool.cs` file and add the following code to the `ExecuteCut` method. Since you're performing an edit, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
 
 ```c#
 // create an edit operation
@@ -128,7 +128,7 @@ foreach (FeatureLayer editableFeatureLayer in editableLayers)
     descriptionIndex = fc.GetDefinition().FindField("Description");
 ```
 
-For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Instance.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
+For each returned feature, test whether the feature is completely intersected by the sketch geometry by using the `GeometryEngine.Instance.Relate` method. The string argument is detailed in the [Dimensionally Extended Nine-Intersection Model](ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im).
 If the geometry is completely intersected, store its `ObjectID` in a list, and modify the Description attribute as part of the edit operation.
 
 ```c#

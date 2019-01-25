@@ -4,6 +4,7 @@
 
 ## ClassBreakRenderers<br>
 * [Class Breaks renderer with graduated colors.](ProSnippets-Renderer#class-breaks-renderer-with-graduated-colors)<br>
+* [Class Breaks renderer with graduated colors and outline](ProSnippets-Renderer#class-breaks-renderer-with-graduated-colors-and-outline)<br>
 * [Class Breaks renderer with graduated symbols.](ProSnippets-Renderer#class-breaks-renderer-with-graduated-symbols)<br>
 * [UnClassed graduated color renderer.](ProSnippets-Renderer#unclassed-graduated-color-renderer)<br>
 * [Class Breaks renderer with Manual Intervals](ProSnippets-Renderer#class-breaks-renderer-with-manual-intervals)<br>

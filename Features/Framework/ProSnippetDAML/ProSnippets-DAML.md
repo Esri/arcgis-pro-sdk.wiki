@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/25/2018   
-ArcGIS Pro:            2.2  
+Date:                  1/23/2019  
+ArcGIS Pro:            2.3  
 Visual Studio:         2015, 2017  
 .NET Target Framework: 4.6.1  
 ```
@@ -17,9 +17,22 @@ Visual Studio:         2015, 2017
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
 ## DAML  
+### Panes: Reset Panes
+  
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/ResetPanes.png" width="40%">
+
+```xml
+<DockPaneSets>
+ <insertDockPaneSet id="esri_DockPaneReset_bookmarks" caption="Reset pane for Bookmarks">
+  <DockPaneID refID="esri_mapping_showBookmarksWindow"/>
+  <DockPaneID refID="esri_core_contentsDockPane"/>
+ </insertDockPaneSet>
+ </DockPaneSets>
+```
+  
 ### Button: Removing a core button from the ribbon
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/DeleteCoreButton.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/DeleteCoreButton.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -35,7 +48,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Button: Insert new button into an existing group on the ribbon
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewButtonCoreGroup.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewButtonCoreGroup.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -51,7 +64,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new button to the Layer context menu
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewMenuItemInContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/NewMenuItemInContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -68,7 +81,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new Menu to the Map Container context menu 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContainerContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContainerContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -85,7 +98,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new button to the 2D Map context menu 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/2DMapContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/2DMapContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -102,7 +115,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new button to the Scene context menu 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -119,7 +132,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new button to the Map Content context menu 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContentContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/MapContentContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -136,7 +149,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Insert a new button to the Scene Content context menu 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContentContextMenu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/SceneContentContextMenu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -153,7 +166,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Menu: Inserts a new button to the context menu for a group layer. 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Group-layer-context-menu.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Group-layer-context-menu.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -169,7 +182,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Gallery:Inserts a new button to the Add Data gallery, which can be seen from the Add Data split button. 
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
@@ -185,7 +198,7 @@ Note: "updateModule" tag should be within the "modules" tag
   
 ### Backstage tab: Delete Pro's tabs and insert your own tab
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/BackstageDeleteExistingTabsInsertNewTabs.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/BackstageDeleteExistingTabsInsertNewTabs.png" width="40%">
   
 Note: The "backstage" tag comes after the closing "modules" tag
 
@@ -204,7 +217,7 @@ Note: The "backstage" tag comes after the closing "modules" tag
   
 ### PropertySheet: Insert Property Page into the Options Dialog Property sheet
   
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetOptionsDialog.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/PropertySheetOptionsDialog.png" width="40%">
   
 Note: The "propertySheets" tag comes after the closing "modules" tag.
 

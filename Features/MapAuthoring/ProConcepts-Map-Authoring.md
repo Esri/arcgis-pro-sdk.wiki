@@ -10,8 +10,8 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/7/2018
-ArcGIS Pro:    2.2
+Date:          12/28/2018
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -327,7 +327,7 @@ There are numerous reasons why data sources need to be repaired or redirected to
 
 `ReplaceDatasource` allows you to change the entire workspace path for all layers and tables that share the workspace path.
 
-The `Map` class also provides the `ChangeVersion` method to switch and view data from a different SDE version.
+The `Map` class also provides the `ChangeVersion` method to switch and view data from a different geodatabase version.
 
 
 ## Styles
@@ -553,7 +553,7 @@ ftrLayer.SetRenderer(currentRenderer);
 
 ### Coordinate System Picker
 
-The [Coordinate System Picker](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15092.html) object
+The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15092.html) object
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -565,13 +565,13 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 ```
 
 
-![coordinatesystempicker](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
+![coordinatesystempicker](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
 
 A sample using the Coordinate System Picker can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
 ### Coordinate System Details
 
-The [Coordinate System Details control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
+The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -581,13 +581,13 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
          ShowVerticalCSDetails="true"/>
 ```
 
-![coordinatesystemdetails](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
+![coordinatesystemdetails](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
 ### Query Builder
 
-The [Query Builder control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18808.html) object.
+The [Query Builder control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18808.html) object.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -596,14 +596,14 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
                                ConfigureControl="{Binding Path=ControlProperties}"/>
 ```
 
-![querybuilder](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
+![querybuilder](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
 
 
 A sample using the Query Builder control can be found at [QueryBuilderControl](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/QueryBuilderControl).
 
 ### Geocode control
 
-The [Geocode Locator control](http://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
+The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -611,7 +611,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 <mappingControls:LocatorControl x:Name="locator" />
 ```
 
-![locatorControl](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
+![locatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
 
 
 A sample using the Geocode Locator control can be found at [GeocodingTools](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).

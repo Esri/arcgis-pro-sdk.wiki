@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/25/2018
-ArcGIS Pro:    2.2
+Date:          1/23/2019
+ArcGIS Pro:    2.3
 Visual Studio: 2015, 2017
 ```
 
@@ -50,6 +50,100 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 
 ```xml
 
+Name: Calculation Rule
+ID: esri_attributeRulesView_AddCalculationRuleButton
+Condition: esri_mapping_attributeRulesView_editable
+
+Name: Constraint Rule
+ID: esri_attributeRulesView_AddConstraintRuleButton
+Condition: esri_mapping_attributeRulesView_editable
+
+Name: Validation Rule
+ID: esri_attributeRulesView_AddValidationRuleButton
+Condition: esri_mapping_attributeRulesView_editable
+
+Name: Contingent Values
+ID: esri_attributeRulesView_contingentValuesButton
+Condition: esri_mapping_attributeRulesPane
+
+Name: Delete Rule
+ID: esri_attributeRulesView_deleteRuleButton
+Condition: esri_mapping_attributeRulesView_rulesSelected
+
+Name: Disable Rule
+ID: esri_attributeRulesView_disableRuleButton
+Condition: esri_mapping_attributeRulesView_enabled
+
+Name: Domains
+ID: esri_attributeRulesView_domainsButton
+Condition: esri_mapping_attributeRulesPane
+
+Name: Enable Rule
+ID: esri_attributeRulesView_enableRuleButton
+Condition: esri_mapping_attributeRulesView_disabled
+
+Name: Export Rules
+ID: esri_attributeRulesView_exportRuleButton
+Condition: esri_mapping_attributeRulesView_canExport
+
+Name: Field Groups
+ID: esri_attributeRulesView_fieldGroupsButton
+Condition: esri_mapping_attributeRulesPane
+
+Name: Fields
+ID: esri_attributeRulesView_fieldsButton
+Condition: esri_mapping_attributeRulesPane
+
+Name: Import Rules
+ID: esri_attributeRulesView_importRuleButton
+Condition: esri_mapping_attributeRulesView_editable
+
+Name: Save
+ID: esri_attributeRulesView_saveRulesButton
+Condition: esri_mapping_attributeRules_hasEditsCondition
+
+Name: Subtypes
+ID: esri_attributeRulesView_subtypesButton
+Condition: esri_mapping_attributeRulesPane
+
+Name: Attribute Rules
+ID: esri_contingentvaluesview_attributeRulesButton
+Condition: esri_mapping_designview_canOpenAttributeRules
+
+Name: Save
+ID: esri_contingentValuesView_commitButton
+Condition: esri_mapping_contingentValues_hasEditsCondition
+
+Name: Domains
+ID: esri_contingentvaluesview_domainsButton
+Condition: esri_mapping_contingentValuesPane
+
+Name: Field Groups
+ID: esri_contingentvaluesview_fieldGroupsButton
+Condition: esri_mapping_contingentValuesPane
+
+Name: Fields
+ID: esri_contingentvaluesview_fieldsButton
+Condition: esri_mapping_contingentValuesPane
+
+Name: New
+ID: esri_contingentValuesView_newContingentValueButton
+Condition: esri_mapping_contingentValues_canAddContingentValuesCondition
+
+Name: Retire Value
+ID: esri_contingentValuesView_retireContingentValue
+Condition: esri_mapping_contingentValues_canRetireValuesCondition
+
+Name: Subtypes
+ID: esri_contingentvaluesview_subtypesButton
+Condition: esri_mapping_contingentValuesView_canOpenSubtypesCondition
+
+Name: Toggle Code/Description
+ID: esri_contingentValuesView_toggleCodeDescription
+
+Name: Toggle Value IDs
+ID: esri_contingentValuesView_toggleIDs
+
 Name: Save
 ID: esri_domainview_commitButton
 Condition: esri_mapping_domainsView_hasEditsCondition
@@ -86,6 +180,14 @@ Name: New Field
 ID: esri_fieldsview_createnewfieldButton
 Condition: esri_mapping_fieldsView_canAdd
 
+Name: Attribute Rules
+ID: esri_fieldview_attributeRulesButton
+Condition: esri_mapping_designview_canOpenAttributeRules
+
+Name: Contingent Values
+ID: esri_fieldview_contingentvaluesButton
+Condition: esri_mapping_fieldsView_canOpenContingentValues
+
 Name: Domains
 ID: esri_fieldview_domainsButton
 Condition: esri_mapping_fieldsView_canOpenDomains
@@ -106,6 +208,10 @@ Name: Paste
 ID: esri_fieldview_editPasteButton
 Condition: esri_mapping_fieldsView_copiedCondition
 
+Name: Field Groups
+ID: esri_fieldview_fieldGroupsButton
+Condition: esri_mapping_fieldsView_canFieldGroups
+
 Name: Subtypes
 ID: esri_fieldview_subtypesButton
 Condition: esri_mapping_fieldsView_canOpenSubtypes
@@ -119,10 +225,6 @@ ID: esri_mapping_addCandidateToSelection
 
 Name: Add System Style
 ID: esri_mapping_addCoreStyleButton
-
-Name: Add From Coverage
-ID: esri_mapping_addCoverageDataButton
-Condition: esri_mapping_openProjectCondition
 
 Name: Add custom...
 ID: esri_mapping_addCustomRasterProcessingTemplateButton
@@ -138,35 +240,19 @@ Name: Add Data
 ID: esri_mapping_addDataToGroupLayerButton
 Condition: esri_mapping_singleGroupLayerSelectedCondition
 
-Name: Add From File
-ID: esri_mapping_addFileDataButton
-Condition: esri_mapping_openProjectCondition
-
 Name: From File
 ID: esri_mapping_addFromFileButton
 Condition: esri_mapping_openProjectCondition
 
-Name: Add From Geodatabase
-ID: esri_mapping_addGeoDatabaseDataButton
-Condition: esri_mapping_openProjectCondition
-
-Name: Add From Query Layer
-ID: esri_mapping_addQueryLayerDataButton
-Condition: esri_mapping_openProjectCondition
+Name: Add Error Layers
+ID: esri_mapping_addGDBErrorTablesButton
+Condition: esri_mapping_mapMemberSelectedSupportsGdbValidationCondition
 
 Name: Add To Map
 ID: esri_mapping_addSelectedRastersToViewButton
 
-Name: Add From Service
-ID: esri_mapping_addServiceDataButton
-Condition: esri_mapping_openProjectCondition
-
 Name: Add to Favorites
 ID: esri_mapping_addToFavoritesButton
-
-Name: Add From XY Coordinate Data
-ID: esri_mapping_addXYDataButton
-Condition: esri_mapping_openProjectCondition
 
 Name: Adjustable
 ID: esri_mapping_adjustableAppendTransitionButton
@@ -202,6 +288,10 @@ Condition: esri_mapping_mapPaneOrLayoutPane
 
 Name: Attach to Camera
 ID: esri_mapping_attachSlicePlaneToCameraButton
+
+Name: Summary Statistics
+ID: esri_mapping_binningStatsButton
+Condition: esri_mapping_singleBinningLayerSelectedCondition
 
 Name: Bring Forward
 ID: esri_mapping_bringForwardButton
@@ -321,6 +411,9 @@ Name: New Version
 ID: esri_mapping_createNewVersionButton
 Condition: esri_mapping_itemSelectedIsVersionableAndNoEditsAndNotBranchClientServerCondition
 
+Name: New Filter
+ID: esri_mapping_createObject3DRenderingFilter
+
 Name: Make Layer From Selected Features
 ID: esri_mapping_createSelectionLayerButton
 Condition: esri_mapping_mapPane
@@ -341,6 +434,9 @@ ID: esri_mapping_customBandCombinationButton
 
 Name: Cut
 ID: esri_mapping_cutStyleItemButton
+
+Name: Delete All Inactive Filters
+ID: esri_mapping_deleteAllObject3DRenderingFilters
 
 Name: Delete
 ID: esri_mapping_deleteInteractiveAnalysisButton
@@ -369,6 +465,10 @@ Condition: esri_mapping_layoutPane
 Name: Add
 ID: esri_mapping_enableAnimationButton
 Condition: esri_mapping_mapPaneOrLayoutPane
+
+Name: Binning
+ID: esri_mapping_enableBinningButton
+Condition: esri_mapping_singleBinningLayerSelectedCondition
 
 Name: Enable Pop-ups
 ID: esri_mapping_enablePopupsButton
@@ -401,6 +501,37 @@ ID: esri_mapping_fixedZoomOutButton
 Name: Flash placemark
 ID: esri_mapping_flashSelectedKMLPlacemarks
 
+Name: Ground to Grid Corrections
+ID: esri_mapping_g2gOnButton
+Condition: esri_mapping_mapPane
+
+Name: Close Georeference
+ID: esri_mapping_georeference_CloseSessionButton
+
+Name: Elevate To Ground
+ID: esri_mapping_georeference_ElevateToGroundButton
+
+Name: Import
+ID: esri_mapping_georeference_LoadControlPointsButton
+
+Name: Move To Display
+ID: esri_mapping_georeference_MoveToDisplayButton
+
+Name: Reset
+ID: esri_mapping_georeference_ResetButton
+
+Name: Save As New
+ID: esri_mapping_georeference_SaveAsButton
+
+Name: Save
+ID: esri_mapping_georeference_SaveButton
+
+Name: Save To Workspace
+ID: esri_mapping_georeference_SaveToWorkspaceButton
+
+Name: Georeference
+ID: esri_mapping_georeferenceing_StartSessionButton
+
 Name: GIS Server
 ID: esri_mapping_GISServerButton
 Condition: esri_mapping_openProjectCondition
@@ -408,10 +539,6 @@ Condition: esri_mapping_openProjectCondition
 Name: Global
 ID: esri_mapping_globe3DViewButton
 Condition: esri_mapping_mapPane
-
-Name: Go To XY
-ID: esri_mapping_gotoXY
-Condition: esri_mapping_disabledCondition
 
 Name: Go To XY
 ID: esri_mapping_gotoXYControl
@@ -459,6 +586,9 @@ ID: esri_mapping_importPortalStylxButton
 
 Name: Import
 ID: esri_mapping_importStyleButton
+
+Name: Import Style
+ID: esri_mapping_importStyleRibbonButton
 
 Name: Import Thumbnail
 ID: esri_mapping_importThumbnail
@@ -509,6 +639,10 @@ Condition: esri_mapping_singleLabelClassSelectedCondition
 
 Name: Create Label Class...
 ID: esri_mapping_labelClassCreateButton
+Condition: esri_mapping_singleFeatureLayerSelectedCondition
+
+Name: Create Label Classes From Symbology...
+ID: esri_mapping_labelClassCreateFromSymbologyButton
 Condition: esri_mapping_singleFeatureLayerSelectedCondition
 
 Name: Create...
@@ -600,6 +734,10 @@ Name: Label
 ID: esri_mapping_labelSceneLayerEnableButton
 Condition: esri_mapping_labeledSceneLayerSelectedCondition
 
+Name: Summary...
+ID: esri_mapping_labelSummaryRankingButton
+Condition: esri_mapping_mapViewingMode2DCondition
+
 Name: Shrink Font
 ID: esri_mapping_labelTextSymbolDecreaseSizeButton
 Condition: esri_mapping_labeledLayerSelectedCondition
@@ -627,7 +765,7 @@ Name: Display Filters
 ID: esri_mapping_layerDisplayFilters
 Condition: esri_mapping_FeatureLayerIn2DMapCondition
 
-Name: Flicker Button
+Name: Enable flicker for layer
 ID: esri_mapping_layerFlickerButton
 
 Name: Linear
@@ -644,10 +782,6 @@ Condition: esri_mapping_allOidTablesSelectedCondition
 Name: Cache Features
 ID: esri_mapping_localFeatureCacheFillCache
 Condition: esri_mapping_allOidTablesSelectedCondition
-
-Name: Candidate Pop-up
-ID: esri_mapping_locateCandidatePopup
-Condition: esri_mapping_locateProvidersReadyToUseWithMap
 
 Name: What's here?
 ID: esri_mapping_locateReverseGeocode
@@ -759,6 +893,9 @@ ID: esri_mapping_newColor
 Name: Color Scheme
 ID: esri_mapping_newColorScheme
 
+Name: Dimension Style
+ID: esri_mapping_newDimensionStyle
+
 Name: Add Elevation Source
 ID: esri_mapping_newElevationSourceButton
 
@@ -828,7 +965,7 @@ Condition: esri_mapping_mapHasAtLeastOneSyncableLayerCondition
 
 Name: Build Definition Query
 ID: esri_mapping_openDefQueryButton
-Condition: esri_mapping_queryDefSupportedLayersSelectedCondition
+Condition: esri_mapping_queryDefSupportedSingleLayerSelectedCondition
 
 Name: Range
 ID: esri_mapping_openRangeDefinitionPageButton
@@ -984,10 +1121,26 @@ ID: esri_mapping_selectedAnnotationSubLayerPropertiesButton
 Condition: esri_mapping_onlyAnnotationSubLayersSelectedCondition
 
 Name: Properties
+ID: esri_mapping_selectedBinningLayerPropertiesButton
+Condition: esri_mapping_singleBinningLayerSelectedCondition
+
+Name: Properties
 ID: esri_mapping_selectedElevationSourcePropertiesButton
+
+Name: Attribute Rules
+ID: esri_mapping_selectedLayerAttributeRulesViewButton
+Condition: esri_mapping_selectionSupportsAttributeRulesView
+
+Name: Contingent Values
+ID: esri_mapping_selectedLayerContingentValuesViewButton
+Condition: esri_mapping_selectionSupportsContingentValues
 
 Name: Domains
 ID: esri_mapping_selectedLayerDomainsViewButton
+Condition: esri_mapping_selectionSupportsDesignViewDomains
+
+Name: Field Groups
+ID: esri_mapping_selectedLayerFieldsGroupDialogButton
 Condition: esri_mapping_selectionSupportsDesignViewDomains
 
 Name: Fields
@@ -1009,6 +1162,10 @@ Condition: esri_mapping_LayersWithSymbologySelectedCondition
 Name: Properties
 ID: esri_mapping_selectedTablePropertiesButton
 Condition: esri_mapping_standaloneTableSelectedCondition
+
+Name: Properties
+ID: esri_mapping_selectedVideoPropertiesButton
+Condition: esri_mapping_standaloneVideoSelectedCondition
 
 Name: Select Features
 ID: esri_mapping_selectLasPointsContext
@@ -1038,6 +1195,9 @@ ID: esri_mapping_showBookmarkDescription
 
 Name: Manage Bookmarks
 ID: esri_mapping_showBookmarksWindow
+
+Name: Show Details
+ID: esri_mapping_showCandidateDetails
 
 Name: Data Source
 ID: esri_mapping_showDataSourceTOC
@@ -1123,6 +1283,10 @@ Name: Snapping Options
 ID: esri_mapping_snappingOptionsButton
 Condition: esri_mapping_mapPane
 
+Name: Configure FMV Workspace
+ID: esri_mapping_standaloneVideosWorkspace
+Condition: esri_mapping_mapPaneOrLayoutPane
+
 Name: Interactive Analysis
 ID: esri_mapping_startInteractiveAnalysisButton
 Condition: esri_mapping_ViewingMode3DCondition
@@ -1157,12 +1321,6 @@ ID: esri_mapping_styleSortByName
 
 Name: Remove
 ID: esri_mapping_StyleUnreferenceButton
-
-Name: Icon
-ID: esri_mapping_styleViewIcon
-
-Name: List
-ID: esri_mapping_styleViewList
 
 Name: Switch Selection
 ID: esri_mapping_switchLayerSelectionButton
@@ -1214,7 +1372,7 @@ Condition: esri_mapping_canUngroupLayerSelectedCondition
 Name: Upgrade
 ID: esri_mapping_UpgradeStyleButton
 
-Name: Version Manager
+Name: Manage Versions
 ID: esri_mapping_versionViewButton
 Condition: esri_mapping_itemSelectedIsVersionableCondition
 
@@ -1236,6 +1394,12 @@ ID: esri_mapping_zoomFullButton
 
 Name: Zoom To
 ID: esri_mapping_zoomToCandidateLocation
+
+Name: Zoom To Elevation Source
+ID: esri_mapping_ZoomToElevationSourceButton
+
+Name: Zoom To Elevation Surface
+ID: esri_mapping_ZoomToElevationSurfaceButton
 
 Name: Zoom To Selection
 ID: esri_mapping_zoomToLayerSelectionButton
@@ -1282,6 +1446,14 @@ Name: Save
 ID: esri_subtypesview_commitButton
 Condition: esri_mapping_subtypesView_hasEditsCondition
 
+Name: Attribute Rules
+ID: esri_subtypeview_attributeRulesButton
+Condition: esri_mapping_designview_canOpenAttributeRules
+
+Name: Contingent Values
+ID: esri_subtypeview_contingentValuesButton
+Condition: esri_mapping_subtypesPane
+
 Name: Create/Manage
 ID: esri_subtypeview_designButton
 Condition: esri_subtypes_canManageCondition
@@ -1313,6 +1485,10 @@ Condition: esri_mapping_subtypesView_redoCondition
 Name: Undo
 ID: esri_subtypeview_editUndo
 Condition: esri_mapping_subtypesView_undoCondition
+
+Name: Field Groups
+ID: esri_subtypeview_fieldGroupsButton
+Condition: esri_mapping_subtypesPane
 
 Name: Fields
 ID: esri_subtypeview_fieldsButton
@@ -1349,6 +1525,10 @@ ID: RGDBProjectItemSyncButton
 
 ```xml
 
+Name: Coordinate System
+ID: esri_mapping_binningCoordinateSystemComboBox
+Condition: esri_mapping_kmlLayersSelectedCondition
+
 Name: Expression
 ID: esri_mapping_labelClassExpressionComboBox
 Condition: esri_mapping_singleFeatureLayerSelectedCondition
@@ -1364,6 +1544,10 @@ Condition: esri_mapping_labeledLayerSelectedCondition
 Name: Layer Definition Query
 ID: esri_mapping_layerDefQueryComboBox
 Condition: esri_mapping_queryDefSupportedLayersSelectedCondition
+
+Name: Mode 
+ID: esri_mapping_nearPlaneClippingMode
+Condition: esri_mapping_ViewingMode3DCondition
 
 Name: Alias Source
 ID: esri_mapping_rangeAliasLayerSourceComboBox
@@ -1386,6 +1570,10 @@ ID: esri_versionview_versionOwnerComboBox
 
 ```xml
 
+Name: Lock Bin Level
+ID: esri_mapping_binningLockLevelCheckBox
+Condition: esri_mapping_singleBinningLayerSelectedCondition
+
 Name: Label Features In This Class
 ID: esri_mapping_labelClassEnableCheckBox
 Condition: esri_mapping_labeledLayerSelectedCondition
@@ -1396,6 +1584,10 @@ ID: esri_mapping_rangeSingleValueCheckBox
 Name: Show Previous Observations
 ID: esri_mapping_streamLayerShowPreviousObservationsCheckBox
 Condition: esri_mapping_singleFeatureLayerSelectedCondition
+
+Name: Show Track Lines
+ID: esri_mapping_streamLayerShowTrackLinesCheckBox
+Condition: esri_mapping_singleStreamLayerSupportTrackLinesSelectedCondition
 
 ```
 
@@ -1417,6 +1609,12 @@ ID: esri_mapping_animationOverlayControl
 
 Name: Animation Playback
 ID: esri_mapping_animationPlaybackControl
+
+Name: Binning
+ID: esri_mapping_binningSizeTweaker
+
+ID: esri_mapping_binningThresholdControl
+Condition: esri_mapping_singleBinningLayerSelectedCondition
 
 Name: Current Range
 ID: esri_mapping_currentRangeControl
@@ -1472,7 +1670,7 @@ ID: esri_mapping_layerExtrusionFieldAndUnit
 
 Name: Gamma
 ID: esri_mapping_layerGamma
-Condition: esri_mapping_allRasterLayersSelectedCondition
+Condition: esri_mapping_rasterLayerStretchTypeApplicableCondition
 
 Name: In Beyond
 ID: esri_mapping_layerInBeyondComboBox
@@ -1604,7 +1802,7 @@ ID: esri_mapping_rangeNameLabel
 
 ```xml
 
-Name: Flicker Spinner
+Name: Set flicker transparency spinner
 ID: esri_mapping_layerFlickerSpinner
 
 Name: Angle:
@@ -1612,6 +1810,10 @@ ID: esri_mapping_rasterRotateAngleSpinner
 
 Name: Transparency spinner
 ID: esri_mapping_spinner_layerTransparency
+
+Name: Distance 
+ID: esri_mapping_spinner_nearPlaneClippingDistance
+Condition: esri_mapping_ViewingMode3DCondition
 
 ```
 
@@ -1638,9 +1840,14 @@ Condition: esri_mapping_mapPane
 Name: Flicker
 ID: esri_mapping_FlickerTool
 
-Name: Graphical Select
-ID: esri_mapping_graphicalSelectTool
-Condition: esri_mapping_mapPane
+Name: Move
+ID: esri_mapping_georeference_MoveButton
+
+Name: Rotate
+ID: esri_mapping_georeference_RotateButton
+
+Name: Scale
+ID: esri_mapping_georeference_ScaleButton
 
 Name: Infographics
 ID: esri_mapping_infographicTool
@@ -1708,23 +1915,23 @@ Condition: esri_mapping_mapViewingMode2DState
 
 Name: Circle
 ID: esri_mapping_selectLasPointsByCircleTool
-Condition: esri_mapping_mapPane
+Condition: esri_analyst3D_las2DFullResolutionCondition
 
 Name: Lasso
 ID: esri_mapping_selectLasPointsByLassoTool
-Condition: esri_mapping_mapPane
+Condition: esri_analyst3D_las2DFullResolutionCondition
 
 Name: Line
 ID: esri_mapping_selectLasPointsByLineTool
-Condition: esri_mapping_mapPane
+Condition: esri_analyst3D_las2DFullResolutionCondition
 
 Name: Polygon
 ID: esri_mapping_selectLasPointsByPolygonTool
-Condition: esri_mapping_mapPane
+Condition: esri_analyst3D_las2DFullResolutionCondition
 
 Name: Rectangle
 ID: esri_mapping_selectLasPointsByRectangleTool
-Condition: esri_mapping_mapPane
+Condition: esri_analyst3D_las2DFullResolutionCondition
 
 Name: Slice Box
 ID: esri_mapping_sliceBoxTool
@@ -1765,6 +1972,8 @@ ID: esri_mapping_mapViews
 
 ID: esri_mapping_styleFileManager
 
+ID: esri_mapping_toc_mapMemberChildLoaders
+
 ID: esri_mapping_tocViews
 
 ```
@@ -1798,11 +2007,28 @@ ID: esri_mapping_animationEnabledCondition
 Name: A feature layer is selected
 ID: esri_mapping_annotationLayerSelectedCondition
 
+Name: Attribute rules has valid edits
+ID: esri_mapping_attributeRules_hasEditsCondition
+
+ID: esri_mapping_attributeRulesView_canExport
+
+ID: esri_mapping_attributeRulesView_disabled
+
+ID: esri_mapping_attributeRulesView_editable
+
+ID: esri_mapping_attributeRulesView_enabled
+
+ID: esri_mapping_attributeRulesView_reviewer
+
+ID: esri_mapping_attributeRulesView_rulesSelected
+
 Name: Enable map-basemap converter
 ID: esri_mapping_BasemapConvertCondition
 
 Name: Enable Basemap Gallery
 ID: esri_mapping_BasemapGalleryCondition
+
+ID: esri_mapping_buildingSceneLayersSelectedCondition
 
 Name: A map or a single group layer is selected
 ID: esri_mapping_CanAddGroupLayerCondition
@@ -1825,6 +2051,18 @@ ID: esri_mapping_compositeSublayerAndStreamServiceNotSelectedCondition
 Name: No composite sublayer is selected
 ID: esri_mapping_compositeSublayerNotSelectedCondition
 
+Name: Can add contingent value
+ID: esri_mapping_contingentValues_canAddContingentValuesCondition
+
+Name: Retire contingent value
+ID: esri_mapping_contingentValues_canRetireValuesCondition
+
+Name: Contingent values have valid edits
+ID: esri_mapping_contingentValues_hasEditsCondition
+
+Name: Data source supports viewing subtypes
+ID: esri_mapping_contingentValuesView_canOpenSubtypesCondition
+
 Name: A data layer is selected
 ID: esri_mapping_dataLayerSelectedCondition
 
@@ -1840,10 +2078,11 @@ ID: esri_mapping_dataSourceSelectedIsVersionableAndNotFeatureServiceCondition
 Name: A data source is versionable and selected
 ID: esri_mapping_dataSourceSelectedIsVersionableCondition
 
+Name: Data source supports viewing attribute rules
+ID: esri_mapping_designview_canOpenAttributeRules
+
 Name: A network diagram layer is selected
 ID: esri_mapping_diagramLayerSelectedCondition
-
-ID: esri_mapping_disabledCondition
 
 Name: License is standard or datasource is file geodatabase and domains are editable.
 ID: esri_mapping_domainsView_canEditDomainsCondition
@@ -1893,6 +2132,12 @@ ID: esri_mapping_featureLayerSelectedIsVersionedState
 
 Name: Data source supports adding new fields
 ID: esri_mapping_fieldsView_canAdd
+
+Name: Data source supports adding field groups
+ID: esri_mapping_fieldsView_canFieldGroups
+
+Name: Data source supports viewing contingent values
+ID: esri_mapping_fieldsView_canOpenContingentValues
 
 Name: Data source supports viewing domains
 ID: esri_mapping_fieldsView_canOpenDomains
@@ -1993,6 +2238,9 @@ ID: esri_mapping_locateProvidersReadyToUseNoMap
 
 ID: esri_mapping_locateProvidersReadyToUseWithMap
 
+Name: Map Pane View is a 2D map
+ID: esri_mapping_MapCondition
+
 Name: Enable 2D-3D map converter
 ID: esri_mapping_MapConvertCondition
 
@@ -2002,6 +2250,12 @@ ID: esri_mapping_mapHasAtLeastOneSyncEnabledLayerCondition
 
 Name: A feature layer is selected and is archive enabled
 ID: esri_mapping_mapMemberSelectedIsArchiveEnabledCondition
+
+Name: A feature layer is selected and its parent datasource supports GDB validation
+ID: esri_mapping_mapMemberSelectedSupportsGdbValidationCondition
+
+Name: The current map is not a BaseMap
+ID: esri_mapping_mapNotBaseMapCondition
 
 ID: esri_mapping_mapOrDesignViewPanes
 
@@ -2056,6 +2310,10 @@ ID: esri_mapping_onlyAnnotationLayersSelectedCondition
 
 ID: esri_mapping_onlyAnnotationSubLayersSelectedCondition
 
+ID: esri_mapping_onlyBimCompositeLayerSelectedCondition
+
+ID: esri_mapping_onlyBimLayerSelectedCondition
+
 ID: esri_mapping_onlyCadLayerSelectedCondition
 
 ID: esri_mapping_onlyDimensionLayersSelectedCondition
@@ -2108,6 +2366,8 @@ ID: esri_mapping_queryDataSourceSelectedCondition
 
 ID: esri_mapping_queryDefSupportedLayersSelectedCondition
 
+ID: esri_mapping_queryDefSupportedSingleLayerSelectedCondition
+
 Name: The active map view has range enabled.
 ID: esri_mapping_rangeEnabledCondition
 
@@ -2120,11 +2380,21 @@ ID: esri_mapping_rasterLayerStretchTypeApplicableCondition
 Name: Show the symbology pane
 ID: esri_mapping_RasterSymbologyPaneVisibleCondition
 
+Name: Selected map has an active georeferencing edit session.
+ID: esri_mapping_SceneGeoreferenceCondition
+
 ID: esri_mapping_sceneLayerSelectedCondition
+
+Name: Map Pane View is a 3D map
+ID: esri_mapping_SceneMapCondition
 
 ID: esri_mapping_selectionSupportedLayersSelectedCondition
 
 ID: esri_mapping_selectionSupportedSceneLayersSelectedCondition
+
+ID: esri_mapping_selectionSupportsAttributeRulesView
+
+ID: esri_mapping_selectionSupportsContingentValues
 
 ID: esri_mapping_selectionSupportsDesignView
 
@@ -2136,6 +2406,9 @@ Name: The layer elevation property page can be shown.
 ID: esri_mapping_showLayerElevationCondition
 
 ID: esri_mapping_singleBasicFeatureLayerSelectedCondition
+
+Name: A single binning layer is selected
+ID: esri_mapping_singleBinningLayerSelectedCondition
 
 ID: esri_mapping_singleEditingEligibleLayerSelectedCondition
 
@@ -2161,6 +2434,8 @@ ID: esri_mapping_singleStandaloneTableSelectedCondition
 
 Name: A single standalone table is selected
 ID: esri_mapping_singleStandaloneVideoSelectedCondition
+
+ID: esri_mapping_singleStreamLayerSupportTrackLinesSelectedCondition
 
 Name: A standalone table is selected
 ID: esri_mapping_standaloneTableSelectedCondition
@@ -2222,7 +2497,7 @@ Name: A feature layer or a standalone table is selected
 ID: esri_mapping_tocTableCondition
 
 Name: A utility network layer is selected
-ID: esri_mapping_utilityNetworkLayerSelectedCondition
+ID: esri_mapping_utilityNetworkCondition
 
 ID: esri_mapping_vectorTileLayersSelectedCondition
 
@@ -2259,6 +2534,10 @@ ID: esri_mapping_WMSSubLayerSelectedCondition
 Name: WMTS Service layer is selected
 ID: esri_mapping_WMTSServiceLayerSelectedCondition
 
+ID: esri_MappingContainer
+
+ID: esri_StylesContainer
+
 Name: The subtypes view is not read only and has at leas one integer field.
 ID: esri_subtypes_canManageCondition
 
@@ -2287,17 +2566,20 @@ Name: Animation Timeline
 ID: esri_mapping_animationTimelineDockPane
 Condition: esri_mapping_mapPaneOrLayoutPane
 
-Name: Create Annotation Feature Class
-ID: esri_mapping_annotationClassCreateDockPane
-Condition: esri_mapping_openProjectCondition
-
-Name: Annotation Feature Class Properties
-ID: esri_mapping_annotationDockPane
-Condition: esri_mapping_openProjectCondition
-
 Name: Bookmarks
 ID: esri_mapping_bookmarksManagerDockPane
 Condition: esri_mapping_mapProjectItemCondition
+
+Name: Building Filter
+ID: esri_mapping_buildingSceneLayerObject3DRenderingFilterDockPane
+Condition: esri_mapping_mapPaneOrLayoutPane
+
+Name: Create Scene Layer Package
+ID: esri_mapping_createSceneLayerPackageDockPane
+
+Name: Feature Class Properties
+ID: esri_mapping_featureClassDockPane
+Condition: esri_mapping_openProjectCondition
 
 Name: Geocode Table
 ID: esri_mapping_geocodeTableDockPane
@@ -2305,7 +2587,6 @@ Condition: esri_mapping_onlyTableLayersSelectedCondition
 
 Name: Pop-up
 ID: esri_mapping_infoDockPane
-Condition: esri_mapping_mapPane
 
 Name: Exploratory Analysis
 ID: esri_mapping_interactiveAnalysisDockPane
@@ -2318,7 +2599,7 @@ Name: Locate
 ID: esri_mapping_locateDockPane
 Condition: esri_mapping_locateProvidersReadyToUseWithMap
 
-Name: Pop-ups
+Name: Configure Pop-ups
 ID: esri_mapping_popupsDockPane
 Condition: esri_mapping_mapPane
 
@@ -2337,12 +2618,24 @@ Condition: esri_mapping_mapPane
 
 ```xml
 
+Name: Bookmarks
+ID: esri_fullmotionvideo_bookmarksNavigateGallery
+Condition: esri_mapping_mapPaneOrLayoutPane
+
 Name: Add Data
 ID: esri_mapping_addDataGallery
 Condition: esri_mapping_mapPane
 
 Name: Add Overlay
 ID: esri_mapping_animationOverlayGallery
+
+Name: Add Rule
+ID: esri_mapping_attributeRules_addRuleGallery
+Condition: esri_mapping_attributeRulesView_editable
+
+Name: Ready to Use Rules
+ID: esri_mapping_attributeRules_datareviewerRuleGallery
+Condition: esri_mapping_attributeRulesView_reviewer
 
 Name: Basemap
 ID: esri_mapping_basemapGallery
@@ -2382,6 +2675,9 @@ Condition: esri_mapping_LightingCondition
 Name: Type
 ID: esri_mapping_layerExtrusionTypeGallery
 Condition: esri_mapping_onlyFeatureLayersSelectedOn3DViewCondition
+
+Name: Building Filter
+ID: esri_mapping_layerObject3DRenderingFilterGallery
 
 Name: Symbology
 ID: esri_mapping_layerSymbologyGallery
@@ -2451,6 +2747,9 @@ Condition: esri_mapping_WMSSubLayerSelectedCondition
 
 ```xml
 
+Name: Design
+ID: esri_contingentvalues_designViewGroup
+
 Name:  Changes 
 ID: esri_domainview_changesGroup
 
@@ -2477,6 +2776,9 @@ ID: esri_mapping__pointCloudLayerEffectsGroup
 
 Name: Active Range
 ID: esri_mapping_activeRange
+
+Name: Add Rules
+ID: esri_mapping_AddAttributeRulesButtonGroup
 
 Name: Animation
 ID: esri_mapping_animation
@@ -2508,11 +2810,38 @@ ID: esri_mapping_annotationLayerSymbology
 Name: Archiving
 ID: esri_mapping_archiveGroup
 
+Name: Attribute Rules
+ID: esri_mapping_AttributeRulesButtonGroup
+
+Name: Design
+ID: esri_mapping_AttributeRulesDesignViewGroup
+
+Name: Appearance
+ID: esri_mapping_binningAppearanceGroup
+
+Name: Drawing
+ID: esri_mapping_binningDrawingGroup
+
+Name: Layer
+ID: esri_mapping_binningLayerGroup
+
+Name: Summary
+ID: esri_mapping_binningSummaryGroup
+
+Name: Binning Threshold
+ID: esri_mapping_binningThresholdGroup
+
+Name: Contingent Values
+ID: esri_mapping_ContingentValuesGroup
+
 Name: Current Range
 ID: esri_mapping_currentRange
 
 Name: Current Time
 ID: esri_mapping_currentTime
+
+Name: Clipboard
+ID: esri_mapping_designView_clipboardGroup
 
 Name: Design
 ID: esri_mapping_designViewGroup
@@ -2546,6 +2875,23 @@ ID: esri_mapping_fullTime
 
 Name: Geocoding
 ID: esri_mapping_geocodeToolsGroup
+
+Name: Close
+ID: esri_mapping_georeference_CloseGroup
+
+Name: Alignment
+ID: esri_mapping_georeference_GeoreferenceGroup
+Condition: esri_mapping_SceneMapCondition
+
+Name: Prepare
+ID: esri_mapping_georeference_PrepareGroup
+
+Name: Alignment
+ID: esri_mapping_georeference_RasterGeoreferenceGroup
+Condition: esri_mapping_MapCondition
+
+Name: Save
+ID: esri_mapping_georeference_SaveGroup
 
 Name: Tools
 ID: esri_mapping_imageServiceLayerToolsGroup
@@ -2599,6 +2945,9 @@ ID: esri_mapping_layerEffectsGroup
 Name: Extrusion
 ID: esri_mapping_layerExtrusion
 
+Name: Filter
+ID: esri_mapping_layerObject3DRenderingFilterGroup
+
 Name: Relationship
 ID: esri_mapping_layerRelationshipsGroup
 
@@ -2637,6 +2986,9 @@ ID: esri_mapping_navigation
 
 Name: Offline
 ID: esri_mapping_offlineGroup
+
+Name: Organize
+ID: esri_mapping_organizeStyles
 
 Name: Project
 ID: esri_mapping_projectFile
@@ -2722,14 +3074,26 @@ ID: esri_mapping_VersionChangesGroup
 Name:  Map View 
 ID: esri_mapping_versionMapViewGroup
 
+Name: View clipping
+ID: esri_mapping_viewClippingGroup
+
 Name: View
 ID: esri_mapping_viewGroup
+
+Name: Project
+ID: esri_project_mapping_home
 
 Name: Styles
 ID: esri_project_styles
 
-Name: Styles
-ID: esri_project_styles_home
+Name: Create
+ID: esri_project_styles_create
+
+Name: Manage
+ID: esri_project_styles_manage
+
+Name: Project
+ID: esri_project_styles_project
 
 Name:  Changes 
 ID: esri_subtypeview_changesGroup
@@ -2759,6 +3123,13 @@ ID: esri_mapping_annotationSubLayerGeneralPage
 Name: General
 ID: esri_mapping_annotationSubLayerGeneralPage
 
+Name: Summary Statistics
+ID: esri_mapping_binningSummaryStatisticsPage
+
+Name: Clip Layers
+ID: esri_mapping_clipLayersPropertyPage
+Condition: esri_mapping_mapNotBaseMapCondition
+
 Name: About the locator
 ID: esri_mapping_CompositeLocatorGeneralPropertyPage
 
@@ -2779,6 +3150,15 @@ ID: esri_mapping_coordinateSystemPropertyPage
 
 Name: Extent
 ID: esri_mapping_customFullExtentMapPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
 
 Name: Metadata
 ID: esri_mapping_descriptionPropertyPage
@@ -2923,6 +3303,12 @@ Name: General
 ID: esri_mapping_generalLayerPropertyPage
 
 Name: General
+ID: esri_mapping_generalLayerPropertyPage
+
+Name: General
+ID: esri_mapping_generalLayerPropertyPage
+
+Name: General
 ID: esri_mapping_generalMapPropertyPage
 
 Name: General
@@ -2931,6 +3317,7 @@ ID: esri_mapping_generalMultiMapPropertyPage
 Name: General
 ID: esri_mapping_generalStandaloneTablePropertyPage
 
+Name: General
 ID: esri_mapping_generalStandaloneVideoPropertyPage
 
 Name: Standard Heights
@@ -3003,6 +3390,10 @@ ID: esri_mapping_layerCachePropertyPage
 
 Name: Cache
 ID: esri_mapping_layerCachePropertyPage
+
+Name: Cache
+ID: esri_mapping_layerCachePropertyPage
+Condition: esri_mapping_compositeSublayerNotSelectedCondition
 
 Name: Cache
 ID: esri_mapping_layerCachePropertyPage
@@ -3218,6 +3609,10 @@ Name: Source
 ID: esri_mapping_layerSourcePropertyPage
 Condition: esri_mapping_dataLayerSelectedCondition
 
+Name: Source
+ID: esri_mapping_layerSourcePropertyPage
+Condition: esri_mapping_dataLayerSelectedCondition
+
 Name: Time
 ID: esri_mapping_layerTimePage
 Condition: esri_mapping_subtypeValueLayerAndStreamServiceNotSelectedCondition
@@ -3235,6 +3630,21 @@ Condition: esri_mapping_netcdfRasterDataSourceSelectedCondition
 Name: Time
 ID: esri_mapping_layerTimePage
 Condition: esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition
+
+Name: About the locator
+ID: esri_mapping_locatorEagleGeneralPropertyPage
+
+Name: Geocoding options
+ID: esri_mapping_locatorEagleGeocodingOptionsPropertyPage
+
+Name: Input fields
+ID: esri_mapping_locatorEagleInputFieldsPropertyPage
+
+Name: Output fields
+ID: esri_mapping_locatorEagleOutputsPropertyPage
+
+Name: Performance
+ID: esri_mapping_locatorEaglePerformancePropertyPage
 
 Name: About the locator
 ID: esri_mapping_LocatorGeneralPropertyPage
@@ -3318,6 +3728,9 @@ ID: esri_mapping_standaloneTableRelatesPropertyPage
 Name: Source
 ID: esri_mapping_standaloneTableSourcePropertyPage
 
+Name: Source
+ID: esri_mapping_standaloneVideoSourcePropertyPage
+
 Name: Stereo
 ID: esri_mapping_stereoScopicPropertyPage
 Condition: esri_mapping_stereoMapViewPane
@@ -3359,9 +3772,6 @@ ID: esri_mapping_3DCategoryContextMenu
 Name: Add To New
 ID: esri_mapping_addDataMenu
 
-Name: Add Data
-ID: esri_mapping_addDataMenu
-
 Name: Add
 ID: esri_mapping_addStyleMenu
 
@@ -3376,6 +3786,15 @@ ID: esri_mapping_basemapContextMenu
 
 Name: Convert
 ID: esri_mapping_basemapConvertMenu
+
+Name: Open binning layer context menu
+ID: esri_mapping_binningLayerContextMenu
+
+Name: Open layer context menu
+ID: esri_mapping_buildingDisciplineSceneLayerContextMenu
+
+Name: Open layer context menu
+ID: esri_mapping_buildingSceneLayerContextMenu
 
 Name: View
 ID: esri_mapping_containmentMapContextMenu
@@ -3468,6 +3887,9 @@ ID: esri_mapping_lasDatasetLayerContextMenu
 Name: Locate Candidate
 ID: esri_mapping_layercandidate_menu
 
+Name: Layer Multiselect Candidate
+ID: esri_mapping_layercandidate_multiselection_menu
+
 Name: Open layer context menu
 ID: esri_mapping_layerContextMenu
 
@@ -3476,6 +3898,9 @@ ID: esri_mapping_layerDepthPrioritySubMenu
 
 Name: Locate Candidate
 ID: esri_mapping_locatecandidate_menu
+
+Name: Locate Multiselect Candidate
+ID: esri_mapping_locatecandidate_multiselection_menu
 
 Name: Open locator pane filter menu
 ID: esri_mapping_locatorFilterMenu
@@ -3569,6 +3994,9 @@ ID: esri_mapping_standaloneTableContextMenu
 
 Name: Open standalone video context menu
 ID: esri_mapping_standaloneVideoContextMenu
+
+Name: Open standalone video context menu
+ID: esri_mapping_standaloneVideosCategoryContextMenu
 
 Name: View
 ID: esri_mapping_stereoMapContextMenu
@@ -3680,18 +4108,18 @@ ID: esri_mapping_rasterLayerSelectionOperationMenu
 Name: Select
 ID: esri_mapping_selectToolPalette
 
-Name: Sort 
-ID: esri_mapping_styleSortToolPalette
-
-Name: View 
-ID: esri_mapping_styleViewToolPalette
-
 ```
 
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+Name: Attribute Rules
+ID: esri_mapping_attributeRulesPane
+
+Name: Contingent Values
+ID: esri_mapping_contingentValuesPane
 
 Name: Domains
 ID: esri_mapping_domainsPane
@@ -3717,6 +4145,15 @@ ID: esri_mapping_versionsPane
 
 Name: Annotation SubLayer Properties
 ID: esri_mapping_annotationSubLayerPropertySheet
+
+Name: Binning Properties
+ID: esri_mapping_binningLayerPropertySheet
+
+Name: Layer Properties
+ID: esri_mapping_buildingDisciplineSceneLayerPropertySheet
+
+Name: Layer Properties
+ID: esri_mapping_buildingSceneLayerPropertySheet
 
 Name: Layer Properties
 ID: esri_mapping_dynamicServiceLayerPropertySheet
@@ -3752,6 +4189,9 @@ Name: Locator Properties
 ID: esri_mapping_locatorCompositePropertySheet
 
 Name: Locator Properties
+ID: esri_mapping_locatorEaglePropertySheet
+
+Name: Locator Properties
 ID: esri_mapping_locatorPropertySheet
 
 Name: Map Properties
@@ -3779,7 +4219,7 @@ Name: Standalone Table Properties
 ID: esri_mapping_multiStandaloneTablePropertySheet
 
 Name: Standalone Video Properties
-ID: esri_mapping_multiStandvideoTablePropertySheet
+ID: esri_mapping_multiStandvideoVideoPropertySheet
 
 Name: Network Analysis Layer Properties
 ID: esri_mapping_naLayerPropertySheet
@@ -3827,6 +4267,9 @@ ID: esri_mapping_vectorTileLayerPropertySheet
 
 ```xml
 
+Name: Open new attribute rule gallery.
+ID: esri_attributeRulesView_newCalculationRuleSplitButton
+
 Name: Open add data dialog
 ID: esri_mapping_addDataSplitButton
 
@@ -3861,6 +4304,8 @@ ID: esri_mapping_rasterLayerSymbologySplitButton
 
 ```xml
 
+ID: esri_mapping_designView_editBtns
+
 ID: esri_mapping_mapSubGroup
 
 ```
@@ -3872,6 +4317,15 @@ ID: esri_mapping_mapSubGroup
 
 Name: Annotation Layer
 ID: esri_mapping_annotationLayerTabGroup
+
+Name: Building
+ID: esri_mapping_bimLayerTabGroup
+
+Name: Binning
+ID: esri_mapping_BinningTabGroup
+
+Name: Building Scene Layer
+ID: esri_mapping_buildingSceneLayerTabGroup
 
 Name: CAD Layer
 ID: esri_mapping_cadLayerTabGroup
@@ -3897,6 +4351,9 @@ ID: esri_mapping_kmlLayerTabGroup
 Name: Legend Class
 ID: esri_mapping_legendClassTabGroup
 
+Name: Manage
+ID: esri_mapping_MappingTabGroup
+
 Name: Map
 ID: esri_mapping_mapTabGroup
 
@@ -3917,6 +4374,9 @@ ID: esri_mapping_sceneLayerTabGroup
 
 Name: Stream Layer
 ID: esri_mapping_streamLayerTabGroup
+
+Name: Manage
+ID: esri_mapping_StyleTabGroup
 
 Name: Subtype Group Layer
 ID: esri_mapping_subtypeGroupLayerTabGroup
@@ -3956,6 +4416,22 @@ Name: Data
 ID: esri_mapping_annotationLayerDataTab
 Condition: esri_mapping_onlyAnnotationLayersSelectedCondition
 
+Name: Manage
+ID: esri_mapping_BimCompositeContextualTab
+Condition: esri_mapping_onlyBimCompositeLayerSelectedCondition
+
+Name: Manage
+ID: esri_mapping_BimContextualTab
+Condition: esri_mapping_onlyBimLayerSelectedCondition
+
+Name: Bin
+ID: esri_mapping_binContextualTab
+Condition: esri_mapping_singleBinningLayerSelectedCondition
+
+Name: Manage
+ID: esri_mapping_buildingSceneLayerDataTab
+Condition: esri_mapping_buildingSceneLayersSelectedCondition
+
 Name: Data
 ID: esri_mapping_dataLayerDataTab
 Condition: esri_mapping_onlyTableLayersSelectedCondition
@@ -3980,13 +4456,25 @@ Name: Appearance
 ID: esri_mapping_featureLayerAppearanceTab
 Condition: esri_mapping_onlyFeatureLayersSelectedCondition
 
-Name: Tools
+Name: Manage
 ID: esri_mapping_featureLayerCadTab
 Condition: esri_mapping_onlyCadLayerSelectedCondition
 
 Name: Data
 ID: esri_mapping_featureLayerDataTab
 Condition: esri_mapping_onlyFeatureLayersSelectedCondition
+
+Name: Georeference
+ID: esri_mapping_georeference_GeoreferenceTab
+Condition: esri_mapping_SceneGeoreferenceCondition
+
+Name: Attribute Rules
+ID: esri_mapping_homeAttributeRulesViewTab
+Condition: esri_mapping_attributeRulesPane
+
+Name: Contingent Values
+ID: esri_mapping_homeContingentValuesViewTab
+Condition: esri_mapping_contingentValuesPane
 
 Name: Fields
 ID: esri_mapping_homeDesignViewTab
@@ -4035,6 +4523,10 @@ Condition: esri_mapping_kmlLayersSelectedCondition
 Name: Labeling
 ID: esri_mapping_labelingTab
 Condition: esri_mapping_onlyFeatureLayersSelectedCondition
+
+Name: Mapping
+ID: esri_mapping_MapContainer
+Condition: esri_MappingContainer
 
 Name: Appearance
 ID: esri_mapping_mixedLayerAppearanceTab
@@ -4092,6 +4584,10 @@ Name: Appearance
 ID: esri_mapping_streamLayerWithTrackIdAppearanceTab
 Condition: esri_mapping_streamLayerWithTrackIdSelectedCondition
 
+Name: Styles
+ID: esri_mapping_StylesTab
+Condition: esri_StylesContainer
+
 Name: Appearance
 ID: esri_mapping_subtypeGroupLayerAppearanceTab
 Condition: esri_mapping_onlySubtypeGroupLayersSelectedCondition
@@ -4139,9 +4635,11 @@ ID: esri_mapping_labelClassNameToolbar
 
 ID: esri_mapping_labelTextSymbolFontToolbar
 
-ID: esri_mapping_layerEffectsToolbar
-
 ID: esri_mapping_layerExtrusionToolbar
+
+ID: esri_mapping_layerFlickerToolbar
+
+ID: esri_mapping_layerTransparencyToolbar
 
 ID: esri_mapping_rangeAliasLayerSourceToolbar
 
