@@ -90,7 +90,7 @@ The featureClass is an ArcGIS.Core.Data.FeatureClass reference, but in reality, 
 
 Dimension feature classes have their own Definition object, [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21950.html), which provides access to properties unique to the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html). DimensionFeatureClassDefinition inherits from [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7018.html) to provide access to general properties of the feature class but adds the dimension specific properties. The additional dimension specific properties include reference scale, reference scale unit, and the dimension styles.
 
-* Opening an [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html/#topic21950.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
+* Opening an [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21950.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
 
 ```C#
 DimensionFeatureClassDefinition definition = geodatabase.GetDefinition<DimensionFeatureClassDefinition>("DimensionFeatureClassName");

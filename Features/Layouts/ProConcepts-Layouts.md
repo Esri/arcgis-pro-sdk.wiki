@@ -467,7 +467,7 @@ The MapSeries class provides a static `CreateSpatialMapSeries(...)` factory meth
 
 ```
 
-To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic23960.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
+To export a map series, the `MapSeriesExportOptions` class can be used, in conjunction with an [`ExportFormat`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22461.html) to create multi-page exports. For PDF and TIFF, the map series can be either be exported as individual files, one per map sheet, or as a single multi-page (or multi-image) file containing all of the (specified) map sheets. For all other export formats, individual pages are exported as individual files. 
 
 For example, the following code exports a custom range of pages from a map series to a multi-page PDF:
 
