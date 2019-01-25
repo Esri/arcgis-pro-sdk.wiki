@@ -27,7 +27,7 @@ Visual Studio: 2015, 2017
 ## Dimension feature class
 Dimension feature classes are collections of text features with a common set of attribute columns and class level properties. The class level properties store draw related information like the reference scale and assist in minimizing data size by offering a shared collection of dimension styles that features may reference. In ArcGIS Pro, the dimension API is designed for use with dimension feature classes that have been upgraded to the new dimension model introduced for ArcGIS Pro.
 
-In the ArcGIS.Core.Data.Mapping API, the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21215.html) class inherits from the [FeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) class. Obtaining [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21215.html) objects is similar to obtaining [FeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) objects as shown in the following examples:
+In the ArcGIS.Core.Data.Mapping API, the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html) class inherits from the [FeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) class. Obtaining [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html) objects is similar to obtaining [FeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) objects as shown in the following examples:
 
 * From the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object:
 
@@ -55,7 +55,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.DimensionLayer)
   }
 }
 ```
-* From the [DimensionFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21193.html) object:
+* From the [DimensionFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21920.html) object:
 
 ```C#
 ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
@@ -70,7 +70,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 ```
 #### Opening DimensionFeatureClass as a table
 
-You can open a [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21215.html) object using the following code:
+You can open a [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html) object using the following code:
 
 ```C#
 Table table = geodatabase.OpenDataset<Table>("FeatureClassName");
@@ -79,7 +79,7 @@ The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS
 
 #### Opening DimensionFeatureClass as a feature class
 
-You can open a [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21215.html) object using the following code:
+You can open a [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html) object using the following code:
 
 ```C#
 FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("FeatureClassName");
@@ -88,15 +88,15 @@ The featureClass is an ArcGIS.Core.Data.FeatureClass reference, but in reality, 
 
 ### Dimension feature class definition
 
-Dimension feature classes have their own Definition object, [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21223.html), which provides access to properties unique to the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21215.html). DimensionFeatureClassDefinition inherits from [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7018.html) to provide access to general properties of the feature class but adds the dimension specific properties. The additional dimension specific properties include reference scale, reference scale unit, and the dimension styles.
+Dimension feature classes have their own Definition object, [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21950.html), which provides access to properties unique to the [DimensionFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21942.html). DimensionFeatureClassDefinition inherits from [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7018.html) to provide access to general properties of the feature class but adds the dimension specific properties. The additional dimension specific properties include reference scale, reference scale unit, and the dimension styles.
 
-* Opening an [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html/#topic21223.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
+* Opening an [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html/#topic21950.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
 
 ```C#
 DimensionFeatureClassDefinition definition = geodatabase.GetDefinition<DimensionFeatureClassDefinition>("DimensionFeatureClassName");
 ```
 
-* Opening the [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21223.html) from the dataset—This is used when the dataset is already open and the reference is accessible.
+* Opening the [DimensionFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21950.html) from the dataset—This is used when the dataset is already open and the reference is accessible.
 
 ```C#
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
@@ -110,7 +110,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.DimensionLayer)
 ```
 
 ## Dimension feature
-When working with an dimension feature class, the features returned via queries are of type [DimensionFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21193.html). DimensionFeature extends the capabilities of [Feature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic6998.html) with dimension-specific functionality. Primarily, it provides access to the [CIMDimensionShape](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic20975.html) and additional display related options in the dimension feature. Unlike a regular Feature, the Shape of an DimensionFeature is not routinely updated via GetShape and SetShape. Instead, the DimensionFeature manages the shape when the CIMDimensionShape and other display properties of the dimension feature are updated. The Shape is set to be a polygon derived from the drawn Dimension. The CIMDimensionShape defines the location of the dimension feature via the BeginDimensionPoint, EndDimensionPoint, the DimensionLinePoint, and optionally the TextPoint. Any changes to the position of the dimension feature are done by modifying the CIMDimensionShape.
+When working with an dimension feature class, the features returned via queries are of type [DimensionFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21920.html). DimensionFeature extends the capabilities of [Feature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic6998.html) with dimension-specific functionality. Primarily, it provides access to the [CIMDimensionShape](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic21501.html) and additional display related options in the dimension feature. Unlike a regular Feature, the Shape of an DimensionFeature is not routinely updated via GetShape and SetShape. Instead, the DimensionFeature manages the shape when the CIMDimensionShape and other display properties of the dimension feature are updated. The Shape is set to be a polygon derived from the drawn Dimension. The CIMDimensionShape defines the location of the dimension feature via the BeginDimensionPoint, EndDimensionPoint, the DimensionLinePoint, and optionally the TextPoint. Any changes to the position of the dimension feature are done by modifying the CIMDimensionShape.
 
 Additionally the DimensionFeature provides Set and Get methods for the DimensionExtensionOption, DimensionLineOption, DimensionsMarkerOption, DimensionType, StyleID, CustomLength, and UseCustomLength. These properties, along with the values in the DimensionShape are stored in field values in the DimensionFeature. It is important to keep the field schema in mind when dealing with dimensions. Dimension feature classes are created with a series of fields that are used to persist the feature information. These field are created for new dimension feature classes and are required. These fields are **DIMLENGTH**, **BEGINX**, **BEGINY**, **ENDX**, **ENDY**, **DIMX**, **DIMY**, **TEXTX**, **TEXTY**, **EXTANGLE**, **STYLEID**, **USECUSTOMLENGTH**, **CUSTOMLENGTH**, **DIMDISPLAY**, **EXTDISPLAY**, **MARKERDISPLAY**, **TEXTANGLE** along with the system **ObjectID** and **Shape** fields. Updating the DimensionFeature via CIMDimensionShape or other dimension specific properties will update a field in the row corresponding to the property. Likewise, updating the field value will update the DimensionFeature, but the API provides an easier type safe approach for updating the values. Note that coordinate positions stored in these fields are all in the native coordinate system of the feature class.
 
