@@ -89,7 +89,7 @@
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
-* [ProConcepts: Editing Dimensions](ProConcepts-Editing-Dimensions)
+* [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 * [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
