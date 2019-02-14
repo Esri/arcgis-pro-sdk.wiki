@@ -77,7 +77,7 @@ The Plugin Datasource framework supports arbitrary data formats by allowing deve
  
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_PluginDatasources/plugin-datasource-components.jpg "Plugin Datasource Components")
  
-These three user-created classes are described in the sections that follow.  These sections describe the different classes and methods that must be implemented.  For a step-by-step example of creating a plugin datasource, see the [Pro Guide Plugin Datasources](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources).
+These three user-created classes are described in the sections that follow.  These sections describe the different classes and methods that must be implemented.  For a step-by-step example of creating a plugin datasource, see the [Pro Guide Plugin Datasources](ProGuide-Plugin-Datasources).
  
 ### Implementing the Datastore
 
