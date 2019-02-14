@@ -168,6 +168,6 @@ The [`ArcGIS.Core.Data.PluginDatastore.PluginRow`](https://pro.arcgis.com/en/pro
 
 ## For More Information
 
-For more information about how to implement plugin datasources, see the [Pro Guide Plugin Datasources](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources).
+For more information about how to implement plugin datasources, see the [Pro Guide Plugin Datasources](ProGuide-Plugin-Datasources).
 
 
