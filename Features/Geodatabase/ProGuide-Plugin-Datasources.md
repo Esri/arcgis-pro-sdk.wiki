@@ -8,11 +8,11 @@ ArcGIS Pro:    2.3
 Visual Studio: 2017
 ```
 
-This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin data source to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin](../../arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPlugin) which wraps .csv formatted files. Plugin data sources are *read-only*
+This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin data source to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin](../../arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
 
 **Prerequisite**
 
-Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPlugin). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
+Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
 
 **Step 1**
 
