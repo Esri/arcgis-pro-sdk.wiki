@@ -360,7 +360,7 @@ Build the sample and fix any compile errors. Debug the add-in and start ArcGIS P
 Stop debugging and return to Visual Studio. 
 
 
-**Known Issues**
+**Known Issues at 2.3**
 
 - GetAllObjectIDs, GetSelectedObjectIDs, GetSelectedRowIndexes and Select methods are currently non-operational and throw invalid exceptions. 
 - Setting ViewMode before the table data is loaded will be ignored.  For example, it is currently not possible to have the TableControl start in SelectedRecords mode. However, you can bind to ViewMode and modify the value after content has been loaded. 
