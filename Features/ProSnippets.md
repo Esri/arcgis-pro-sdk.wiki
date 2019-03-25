@@ -161,12 +161,12 @@ The following ProSnippets are available:
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
-* [[Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)](ProSnippets-Editing#create-annotation-construction-toolprosnippets-annotationcreate-annotation-construction-tool)<br>
-* [[Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)](ProSnippets-Editing#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-existprosnippets-annotationupdate-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
-* [[Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)](ProSnippets-Editing#rotate-or-move-the-annotationprosnippets-annotationrotate-or-move-the-annotation)<br>
-* [[Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)](ProSnippets-Editing#change-annotation-text-graphicprosnippets-annotationchange-annotation-text-graphic)<br>
-* [[Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)](ProSnippets-Editing#create-a-utility-network-associationprosnippets-utilitynetworkcreate-a-utility-network-association)<br>
-* [[Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)](ProSnippets-Editing#create-utility-network-features-and-associations-in-a-single-edit-operationprosnippets-utilitynetworkcreate-utility-network-features-and-associations-in-a-single-edit-operation)<br>
+* [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)<br>
+* [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
+* [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
+* [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)<br>
+* [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
+* [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
  
 ### Geodatabase Snippets
 * [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
