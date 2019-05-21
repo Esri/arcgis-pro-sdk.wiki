@@ -117,8 +117,7 @@ Add the following lines of code to the bottom of the project file before the clo
     <!--Replace the path in the sample command below to your pfx file on disk and use the 
         password that has been assigned to the pfx file.  Confirm that the path to ArcGIS 
         Pro bin folder matches your installation location.-->
-    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; 
-                       $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s" />
+    <Exec Command="&quot;C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe&quot; $(TargetDir)$(TargetName).esriAddInX /c:D:\my.pfx /p:pw**** /s" />
   </Target>
 </Project>
 
