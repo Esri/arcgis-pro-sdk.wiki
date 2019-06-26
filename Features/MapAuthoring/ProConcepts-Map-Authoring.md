@@ -10,9 +10,9 @@ Language:      C# and Visual Basic
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -29,6 +29,7 @@ Visual Studio: 2015, 2017
  * [Working with mosaic layers](#working-with-mosaic-layers)
  * [Working with image service layers](#working-with-image-service-layers)
  * [Colorizers](#colorizers)
+ * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
@@ -156,10 +157,31 @@ Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(uriSde), map);
 //create a layer using a URL
 string url = @"http://sampleserver6.arcgisonline.com/arcgis/rest/services/NapervilleShelters/FeatureServer/0";
 Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(url), map);
+
+// create a layer and add it to a groupLayer
+string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
+Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(urlLyrx), grpLayer);
 ```
 
+
+When creating a layer, there may be certain parameters you wish to set prior to adding it to the map.  The `LayerCreationParams` class was created with this purpose. For example you may wish to add a layer to a map but have it invisible by default.  
+
+```c#
+var uri = new Uri(@"c:\MyDataConnections\MySDE.sde\LANDUSE_polygon");
+var createParams = new LayerCreationParams(uri)
+{
+   Name = "Landuse",
+   IsVisible = false,
+};
+
+var layer = LayerFactory.Instance.CreateLayer<Layer>(createParams, MapView.Active.Map);
+```
+
+Note the use of the Template `<Layer>` in the above `CreateLayer` call. 
+
+
 ## Working with feature layers
-A FeatureLayer is a layer that is based on vector geographic data, which is typically a geodatabase, shapefile feature class, or sublayer off a map or feature service. It allows you to draw and/or edit the underlying features. `DefinitionQuery` can be used to draw a subset of all features.
+A FeatureLayer is a layer that is based on vector geographic data, which is typically a geodatabase, shapefile feature class, or sublayer off a map or feature service. It allows you to draw and/or edit the underlying features. A `DefinitionQuery` can be used to draw a subset of all features.
 
 ```c#
 //create a feature layer to ONLY cities in California
@@ -167,12 +189,45 @@ FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(new Uri(strUri), ma
 flyr.SetDefinitionQuery("state_name = 'California'");
 ```
 
-`LayerFactory.Instance.CreateFeatureLayer()` allows you to pass in `RendererDefinition` to create a feature layer with the desired symbology instead of with the default symbology.
+`LayerFactory.Instance.CreateFeatureLayer()` allows you to pass in a `RendererDefinition` to create a feature layer with the desired symbology instead of with the default symbology.
 
 ```c#
 //create a feature layer with a graduated color renderer on a numeric field
 RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
 FeatureLayer flyr = LayerFactory.Instance.CreateFeatureLayer(uri, myMap, layerName: "Population Density", rendererDefinition: rd);
+```
+
+You can also accomplish the same using the CreateLayer call with the `FeatureLayerCreationParams` class. 
+
+```c#
+RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
+
+var createParams = new FeatureLayerCreationParams(uri)
+{
+   Name = "Population Density",
+   RendererDefinition = rd
+};
+
+FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams, myMap);
+```
+
+The `FeatureLayerCreationParams` class also allows you to set a `DefinitionFilter` on the layer. 
+
+```c#
+RendererDefinition rd = new GraduatedColorsRendererDefinition("POP10_SQMI");
+
+var createParams = new FeatureLayerCreationParams(uri)
+{
+   Name = "Population Density",
+   RendererDefinition = rd,
+   DefinitionFilter = new CIMDefinitionFilter()
+   {
+     DefinitionExpression = "POP > 1000",
+     Name = "Population greater than 1000"
+   }
+};
+
+FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams, myMap);
 ```
 
 ### Renderers
@@ -194,6 +249,8 @@ GraduatedColorsRendererDefinition gcDef = new GraduatedColorsRendererDefinition(
 CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
+
+There are more examples of Renderers in the [Map Authoring](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.
@@ -286,7 +343,7 @@ Raster, mosaic, and image service layers are drawn based on properties stored in
 
 To create colorizers in ArcGIS Pro, it is recommended that you create a `RasterColorizerDefinition` first and then delegate the task of creating the colorizer to a raster, mosaic or image service layer by calling the `CreateColorizer` method.
 
-```C#
+```c#
 // Get the colorizer from the raster layer.
 CIMRasterColorizer rasterColorizer = rasterLayer.GetColorizer();
 // Update raster colorizer properties.
@@ -295,6 +352,95 @@ rasterColorizer.Contrast = -5;
 rasterColorizer.ResamplingType = RasterResamplingType.NearestNeighbor;
 // Update the raster layer with the changed colorizer.
 rasterLayer.SetColorizer(rasterColorizer);
+```
+
+## Layer Files and Layer Packages
+A layer can exist outside of your map or project as a layer file (.lyrx).  A layer file is a file that stores the path to a source dataset and other layer properties including symbology.  This makes it easy for others to access the layers you've built.  When you add a layer file to a map, it draws exactly as it was saved provided the data referenced by the layer file is accessible. 
+
+A layer can also be saved with its data as a layer package (.lpkx). A layer package includes both the layer properties and the dataset referenced by the layer. With a layer package, you can save and share everything about the layer — its symbolization, labeling, table properties, **AND** the data.  Other users will be able to add layer packages directly into their maps without having to know how to access the database or classify the data.
+
+Any type of layer can be saved as a layer file or layer package, including group layers.   Remember, a layer file contains only a reference to the actual data. It does NOT store the data attributes or geometry. 
+
+Here are some examples of adding layer files or packages to a map
+
+```c#
+// create a layer and add it to a groupLayer
+string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
+Layer lyr = LayerFactory.Instance.CreateLayer(new Uri(urlLyrx), grpLayer)
+
+// user the LayerCreationParams to customize the layer name
+// KNOWN LIMIT  – no other properties of the LayerCreationParams (or 
+//    FeaturelayerCreationParams etc) will be honored when used 
+//    with lyrx or lpkx files.  
+//    This is a known limit at ArcGIS Pro 2.4
+string urlLpkx = @"\\Machine\SharedFolder\Census.lpkx";
+var createParams = new LayerCreationParams(new Uri(urlLpkx))
+{
+  Name = "Population Density",
+};
+
+FeatureLayer flyr = LayerFactory.Instance.CreateLayer<FeatureLayer>(createParams,  myMap);
+
+```
+
+The `LayerDocument` class provides functionality to access and modify the contents of a layer file.  Use this pattern to alter the layer file properties prior to adding it to the map.   The following example alters the visibility and symbology of a layer file before adding it to a map.
+
+```c#
+string urlLyrx = @"\\Machine\SharedFolder\Census.lyrx";
+var layerDoc = new ArcGIS.Desktop.Mapping.LayerDocument(urlLyrx);
+// get the CIMLayerDocument
+var cimLayerDoc = layerDoc.GetCIMLayerDocument();
+
+// manipulate the layer definitions
+//    change the visibility and renderer
+var layerDefinitions = cimLayerDoc.LayerDefinitions;
+var layerDef = layerDefinitions[0] as CIMFeatureLayer;
+if (layerDef != null)
+{
+  layerDef.Visibility = false;
+  layerDef.Renderer = new CIMSimpleRenderer()
+  {
+    Symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+               CIMColor.CreateRGBColor(255, 0, 0)).MakeSymbolReference()
+  };
+}
+
+// add it to the map
+var createParams = new LayerCreationParams(cimLayerDoc);
+LayerFactory.Instance.CreateLayer<Layer>(createParams, MapView.Active.Map);
+
+```
+
+You can also use the LayerDocument class to apply the symbology in the layer file to another layer in the map without requiring the layer file to be added to the map. 
+
+```c#
+// default symbology 
+CIMRenderer renderer = new CIMSimpleRenderer()
+{
+  Symbol = SymbolFactory.Instance.ConstructPolygonSymbol(
+             CIMColor.CreateRGBColor(255, 0, 0)).MakeSymbolReference()
+};
+
+// load the layer file into a LayerDocument
+var layerDoc = new ArcGIS.Desktop.Mapping.LayerDocument(@"D:\Pro_SDK\LayerDocument\LANDUSE_polygon_Edit.lyrx");
+var cimLayerDoc = layerDoc.GetCIMLayerDocument();
+
+// retrieve the renderer from the LayerDocument
+var layerDefinitions = cimLayerDoc.LayerDefinitions;
+var layerDef = layerDefinitions[0] as CIMFeatureLayer;
+if (layerDef != null)
+{
+  renderer = layerDef.Renderer;
+}
+
+// apply the renderer to a layer in the map
+// NOTE - the assumption is that the Landuse layer has the same fields
+//   as the layer file in order for the renderer to display correctly
+var fLayer = MapView.Active.Map.GetLayersAsFlattenedList().
+            FirstOrDefault(l => l.Name == "Landuse") as FeatureLayer;
+if (fLayer != null)
+  fLayer.SetRenderer(renderer);
+
 ```
 
 ## Querying features or rows using IDisplayTable

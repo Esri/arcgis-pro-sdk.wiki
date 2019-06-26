@@ -5,10 +5,11 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
+**Note:** The process to create a new project has changed in Visual Studio 2019.  This guide shows the steps to create a new project using Visual Studio 2017.  To create a new project using Visual Studio 2019, refer to this link: [Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
 
 **Step 1**
 

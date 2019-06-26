@@ -4,15 +4,15 @@ Language:              C#
 Subject:               Tasks  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Retrieve all the Task Items in a Project
+### Retrieve all the Task Items in a Project
 ```cs
 IEnumerable<TaskProjectItem> taskItems = Project.Current.GetItems<TaskProjectItem>();
 foreach (var item in taskItems)
@@ -22,7 +22,7 @@ foreach (var item in taskItems)
 
 ```
   
-## Open a Task File (*.esriTasks)
+### Open a Task File - .esriTasks file
 ```cs
 // Open a task file
 try
@@ -41,7 +41,7 @@ catch (OpenTaskException e)
 
 ```
   
-## Open a Project Task Item
+### Open a Project Task Item
 ```cs
 // get the first project task item
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
@@ -62,7 +62,7 @@ catch (OpenTaskException e)
 }
 ```
   
-## Close a Task Item
+### Close a Task Item
 ```cs
 // find the first project task item which is open
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault(t => t.IsOpen == true);
@@ -76,7 +76,7 @@ TaskAssistantModule.CloseTaskAsync(taskItem.TaskItemGuid);
 
 ```
   
-## Export a Task Item
+### Export a Task Item
 ```cs
 // get the first project task item
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
@@ -97,7 +97,7 @@ catch (ExportTaskException e)
 }
 ```
   
-## Get Task Information (TaskProjectItem)
+### Get Task Information - from a TaskProjectItem
 ```cs
 var taskItem = Project.Current.GetItems<TaskProjectItem>().FirstOrDefault();
 // if there isn't a project task item, return
@@ -145,7 +145,7 @@ string message = await QueuedTask.Run(async () =>
 ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show(message, "Task Information");
 ```
   
-## Get Task Information (.esriTasks file)
+### Get Task Information - from an .esriTasks file
 ```cs
 // TODO - substitute your own .esriTasks file
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
@@ -174,7 +174,7 @@ catch (TaskFileVersionException e)
 }
 ```
   
-## Open a specific Task in a Task File (.esriTasks)
+### Open a specific Task in a Task File - .esriTasks file
 ```cs
 // TODO - substitute your own .esriTasks file to be opened
 string taskFile = @"c:\Tasks\Get Started.esriTasks";
@@ -213,7 +213,7 @@ catch (TaskFileVersionException e)
 }
 ```
   
-## Subscribe to Task Events
+### Subscribe to Task Events
 ```cs
 public void TaskEvents()
 {

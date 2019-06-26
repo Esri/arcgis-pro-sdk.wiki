@@ -3,14 +3,16 @@ Language:      C# and Visual Basic
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          12/28/2018 
-ArcGIS Pro:    2.3  
-Visual Studio: 2015  , 2017 
+Date:          6/06/2019 
+ArcGIS Pro:    2.4  
+Visual Studio: 2017, 2019 
 ```
 
 This guide contains advanced concepts regarding ArcGIS Add-ins and Configurations.
 
 * [Configure build server to build add-ins and configurations](#configure-build-server-to-build-add-ins-and-configurations)
+  * [Method 1: Using ArcGIS Pro Extensions Nuget](#method-1-using-arcgis-pro-extensions-nuget)
+  * [Method 2: Manual configuration of build server](#method-2-manual-configuration-of-build-server)
 * [Add-in versioning](#add-in-versioning)
   * [Plugin versioning](#plugin-versioning)
 * [Add-in loading scheme](#add-in-loading-scheme) 
@@ -34,44 +36,50 @@ The standard build process of an ArcGIS Pro add-in and configuration will instal
 
 Therefore, since version 1.4, build servers can be configured to compile add-ins and configurations without installing ArcGIS Pro. It is still necessary to deploy the ArcGIS Pro extension assemblies, etc. to the build server in their correct locations to satisfy compilation requirements. 
 
-To configure your build server without installing ArcGIS Pro, follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
+#### Method 1: Using ArcGIS Pro Extensions Nuget
+The recommended approach to build add-ins and configurations on a server is to use the [**ArcGIS Pro Extensions NuGet**](ProGuide-ArcGIS-Pro-Extensions-NuGet).
 
-1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration references to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively (assuming that the references use the default Pro location). 
+Refer to the [instructions for using the ArcGIS Pro Nuget to build add-ins and configurations on build machines with continuous integration.](ProGuide-ArcGIS-Pro-Extensions-NuGet#install-instructions)
 
-Add-in/configurations/plugins also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found):
+#### Method 2: Manual configuration of build server
 
- `C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.xsd`
+If for some reason, you do not want to use the NuGet,  follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
 
-1. Copy `C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets` and `C:\Program Files\ArcGIS\Pro\bin\proapp-sdk-MSBuild.dll` to your build server.
+1. From a machine that has ArcGIS Pro installed, copy the assemblies that your add-in/configuration references to a  `C:\Program Files\ArcGIS\Pro\bin` folder and `C:\Program Files\ArcGIS\Pro\bin\Extensions` folder on your build server respectively (assuming that the references use the default Pro location). Add-in/configurations/plugins also use the DAML schema (which is not necessary for compilation but will result in compilation  warnings if not found):
 
- Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS Pro bin folder and subfolders to your build server rather than attempting to resolve just those few dlls and files that are referenced by add-ins or configurations.
+     `C:\Program Files\ArcGIS\Pro\bin\ArcGIS.Desktop.Framework.xsd`
+
+1. Copy `C:\Program Files\ArcGIS\Pro\bin\Esri.ProApp.SDK.Desktop.targets` and `C:\Program Files\ArcGIS\Pro\bin\proapp-sdk-MSBuild.dll` to your build server.  
+Note: If space is not an issue, it may be simpler to copy the *_entire_* ArcGIS Pro bin folder and subfolders to your build server rather than attempting to resolve just those few dlls and files that are referenced by add-ins or configurations.
+
+1. If you sign your add-in or configuration during the compilation process, you will also need ArcGISSignAddIn.exe.  To sign the add-in using ArcGISSignAddIn.exe, copy ArcGISSignAddIn.exe, DADFLib.dll and zlibwapi.dll to your bin folder. Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/Esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. 
 
 1. Modify the add-in/configuration .csproj or .vbproj file to change the custom "PackageAction":
 
-  * Find the element called `<PackageAction>BuildDefault</PackageAction>` in the .csproj or .vbproj file.
-  * Change its value from `BuildDefault` to `BuildZipPostProcess`.
-  * Save the project file and reload the project.
+    * Find the element called `<PackageAction>BuildDefault</PackageAction>` in the .csproj or .vbproj file.
+    * Change its value from `BuildDefault` to `BuildZipPostProcess`.
+    * Save the project file and reload the project.
 
- **Before**
-  ```xml
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    **Before**
+    ```xml
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PackageAction>BuildDefault</PackageAction>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PackageAction>BuildDefault</PackageAction>
-  </PropertyGroup>
-   ```
+    </PropertyGroup>
+    ```
 
- **After**
+    **After**
 
-  ```xml
-   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    ```xml
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PackageAction>BuildZipPostProcess</PackageAction>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PackageAction>BuildZipPostProcess</PackageAction>
-  </PropertyGroup>
-   ```
+    </PropertyGroup>
+    ```
 
 1. Build your Pro add-in or configuration.  The .esriAddInX, .proConfigX, or .esriPlugin file will be created in your project's output folder. It will not be installed.
 

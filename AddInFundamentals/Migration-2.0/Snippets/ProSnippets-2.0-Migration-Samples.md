@@ -4,9 +4,9 @@ Language:      c#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  esri, http://www.esri.com
-Date:          12/28/2018  
-ArcGIS Pro:    2.3 
-Visual Studio: 2015, 2017
+Date:          6/06/2019  
+ArcGIS Pro:    2.4 
+Visual Studio: 2017, 2019
 ```
 
 The upgrade from ArcGIS Pro SDK 1.4 to ArcGIS Pro SDK 2.0 is a 'code breaking' change.  This means that you have to change, recompile, rebuild, and redistribute any 1.x (SDK 1.4 and earlier) add-ins and configurations so that they work with ArcGIS Pro 2.0.  

@@ -4,15 +4,18 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Reference layout project items and their associated layout
+
+## Layout Project Items
+
+### Reference layout project items and their associated layout
 ```cs
 //Reference layout project items and their associated layout.
 //A layout project item is an item that appears in the Layouts folder in the Catalog pane.
@@ -24,7 +27,7 @@ IEnumerable<LayoutProjectItem> layouts = Project.Current.GetItems<LayoutProjectI
 LayoutProjectItem layoutItem = Project.Current.GetItems<LayoutProjectItem>().FirstOrDefault(item => item.Name.Equals("MyLayout"));
 ```
   
-## Open a layout project item in a new view
+### Open a layout project item in a new view
 ```cs
 //Open a layout project item in a new view.
 //A layout project item may exist but it may not be open in a view. 
@@ -39,7 +42,7 @@ Layout layout = await QueuedTask.Run(() => someLytItem.GetLayout());  //Worker t
 ILayoutPane iNewLayoutPane = await ProApp.Panes.CreateLayoutPaneAsync(layout); //GUI thread
 ```
   
-## Activate an already open layout view
+### Activate an already open layout view
 ```cs
 //Activate an already open layout view.
 //A layout view may be open but it may not be active.
@@ -59,7 +62,7 @@ foreach (var pane in ProApp.Panes)
 }
 ```
   
-## Reference the active layout view
+### Reference the active layout view
 ```cs
 //Reference the active layout view.
 
@@ -71,7 +74,7 @@ if (activeLayoutView != null)
 }
 ```
   
-## Import a pagx into a project
+### Import a pagx into a project
 ```cs
 //Import a pagx into a project.
 
@@ -80,7 +83,7 @@ IProjectItem pagx = ItemFactory.Instance.Create(@"C:\Temp\Layout.pagx") as IProj
 Project.Current.AddItem(pagx);
 ```
   
-## Remove a layout project item
+### Remove a layout project item
 ```cs
 //Remove a layout project item.
 
@@ -88,7 +91,7 @@ Project.Current.AddItem(pagx);
 Project.Current.RemoveItem(layoutItem);
 ```
   
-## Create a new, basic layout and open it
+### Create a new, basic layout and open it
 ```cs
 //Create a new, basic layout and open it.
 
@@ -104,7 +107,7 @@ Layout newLayout = await QueuedTask.Run<Layout>(() =>
 await ProApp.Panes.CreateLayoutPaneAsync(newLayout);
 ```
   
-## Create a new layout using a modified CIM and open it
+### Create a new layout using a modified CIM and open it
 ```cs
 //Create a new layout using a modified CIM and open it.
 //The CIM exposes additional members that may not be available through the managed API.  
@@ -168,7 +171,7 @@ Layout newCIMLayout = await QueuedTask.Run<Layout>(() =>
 await ProApp.Panes.CreateLayoutPaneAsync(newCIMLayout);
 ```
   
-## Change the layout page size
+### Change the layout page size
 ```cs
 //Change the layout page size.
 
@@ -194,7 +197,10 @@ if (layoutItem != null)
 }
 ```
   
-## Create point graphic with symbology
+
+## Create Layout Elements
+
+### Create point graphic with symbology
 ```cs
 //Create a simple 2D point graphic and apply an existing point style item as the symbology.
 
@@ -221,7 +227,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create line graphic with symbology
+### Create line graphic with symbology
 ```cs
 //Create a simple 2D line graphic and apply an existing line style item as the symbology.
 
@@ -253,7 +259,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create rectangle graphic with simple symbology
+### Create rectangle graphic with simple symbology
 ```cs
 //Create a simple 2D rectangle graphic and apply simple fill and outline symbols.
 
@@ -273,7 +279,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create text element with basic font properties
+### Create text element with basic font properties
 ```cs
 //Create a simple point text element and assign basic symbology and text settings.
 
@@ -297,7 +303,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create rectangle text with more advanced symbol settings
+### Create rectangle text with more advanced symbol settings
 ```cs
 //Create rectangle text with background and border symbology.  
 
@@ -330,7 +336,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a new picture element with advanced symbol settings
+### Create a new picture element with advanced symbol settings
 ```cs
 //Create a picture element and also set background and border symbology.
 
@@ -361,7 +367,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a map frame and zoom to a bookmark
+### Create a map frame and zoom to a bookmark
 ```cs
 //Create a map frame and set its camera by zooming to the extent of an existing bookmark.
 
@@ -385,7 +391,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Apply a background color to a MapFrame element
+### Apply a background color to a MapFrame element
 ```cs
 //Apply a background color to the map frame element using the CIM.
 
@@ -418,7 +424,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a legend for a specific map frame
+### Create a legend for a specific map frame
 ```cs
 //Create a legend for an associated map frame.
 
@@ -442,7 +448,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Creating empty group elements
+### Creating empty group elements
 ```cs
 //Create an empty group element at the root level of the contents pane
 
@@ -468,7 +474,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a group element with elements
+### Create a group element with elements
 ```cs
 //Create a group with a list of elements at the root level of the contents pane.
 
@@ -509,7 +515,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a scale bar using a style
+### Create a scale bar using a style
 ```cs
 //Create a scale bar using a style.
 
@@ -531,7 +537,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a north arrow using a style
+### Create a north arrow using a style
 ```cs
 //Create a north arrow using a style.
 
@@ -552,7 +558,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a dynamic text element
+### Create a dynamic text element
 ```cs
 //Create a dynamic text element.
 
@@ -571,7 +577,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a table frame
+### Create a table frame
 ```cs
 //Create a table frame.
 
@@ -596,7 +602,10 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Find an element on a layout
+
+## Layout Elements & Selection
+
+### Find an element on a layout
 ```cs
 //Find and element on a layout.
 
@@ -620,7 +629,7 @@ if (layoutItem != null)
 }
 ```
   
-## Update element properties
+### Update element properties
 ```cs
 //Update an element's properties.
 
@@ -635,7 +644,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Get element selection count
+### Get element selection count
 ```cs
 //Get element's selection count.
 
@@ -648,7 +657,7 @@ if (activeLayoutView != null)
 }
 ```
   
-## Set element selection
+### Set element selection
 ```cs
 //Set the active layout view's selection to include 2 rectangle elements.
 
@@ -681,7 +690,7 @@ if (activeLayoutView != null)
 }
 ```
   
-## Clear the layout selection
+### Clear the layout selection
 ```cs
 //Clear the layout selection.
 
@@ -693,7 +702,7 @@ if (activeLayoutView != null)
 }
 ```
   
-## Delete an element or elements on a layout
+### Delete an element or elements on a layout
 ```cs
 //Delete an element or elements on a layout.
 
@@ -711,7 +720,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Set halo property of north arrow
+### Set halo property of north arrow
 ```cs
 //Set the CIM halo properties of a north arrow.
 
@@ -740,7 +749,10 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Update text element properties
+
+## Update Layout Elements
+
+### Update text element properties
 ```cs
 //Update text element properties for an existing text element.
 
@@ -774,7 +786,7 @@ if (layoutItem != null)
 }
 ```
   
-## Update a picture element
+### Update a picture element
 ```cs
 //Update a picture element.
 
@@ -794,7 +806,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Update a map surround
+### Update a map surround
 ```cs
 //Update a map surround.
 
@@ -818,7 +830,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Lock an element
+### Lock an element
 ```cs
 // The Locked property is displayed in the TOC as a lock symbol next to each element.  
 // If locked the element can't be selected in the layout using the graphic selection tools.
@@ -844,7 +856,7 @@ QueuedTask.Run(() =>
 
 ```
   
-## Update an elements transparency
+### Update an elements transparency
 ```cs
 //Update an element's transparency using the CIM.
 
@@ -868,7 +880,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Clone an element
+### Clone an element
 ```cs
 //Clone a layout graphic element and apply an offset.
 
@@ -893,7 +905,10 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Change the map associated with a map frame
+
+## Layout MapFrame
+
+### Change the map associated with a map frame
 ```cs
 //Change the map associated with a map frame
 
@@ -912,7 +927,7 @@ await QueuedTask.Run(() =>
 
 ```
   
-## Change map frame camera settings
+### Change map frame camera settings
 ```cs
 //Change a map frame's camera settings.
 
@@ -931,7 +946,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Zoom map frame to extent of a single layer
+### Zoom map frame to extent of a single layer
 ```cs
 //Zoom map frame to the extent of a single layer.
 
@@ -950,7 +965,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Change map frame extent to selected features in multiple layers
+### Change map frame extent to selected features in multiple layers
 ```cs
 //Change the extent of a map frame to the selected features multiple layers.
 
@@ -972,7 +987,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Change map frame extent to single feature with 15 percent buffer
+### Change map frame extent to single feature with 15 percent buffer
 ```cs
 //Change map frame extent to single feature with 10 percent buffer
 
@@ -1009,7 +1024,10 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Modify an existing map series
+
+## Layout MapSeries
+
+### Modify an existing map series
 ```cs
 //Modify the currently active map series and changes its sort field and page number field.
 
@@ -1026,7 +1044,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a new spatial map series
+### Create a new spatial map series
 ```cs
 // This example create a new spatial map series and then applies it to the active layout. This will automatically 
 // overwrite an existing map series if one is already present.
@@ -1054,7 +1072,10 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Export a layout to PDF
+
+## Layout Export
+
+### Export a layout to PDF
 ```cs
 //Export a single page layout to PDF.
 
@@ -1079,7 +1100,7 @@ if (PDF.ValidateOutputFilePath())
 }
 ```
   
-## Export a map frame to JPG
+### Export a map frame to JPG
 ```cs
 //Export a map frame to JPG.
 
@@ -1109,7 +1130,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Export the map view associated with a map frame to BMP
+### Export the map view associated with a map frame to BMP
 ```cs
 //Export the map view associated with a map frame to BMP.
 
@@ -1146,7 +1167,7 @@ if (mv_bmp != null)
 }
 ```
   
-## Export a map series to single PDF
+### Export a map series to single PDF
 ```cs
 //Export a map series with multiple pages to a single PDF.
 
@@ -1183,7 +1204,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Export a map series to individual TIFF files
+### Export a map series to individual TIFF files
 ```cs
 //Export each page of a map series to an individual TIFF file.
 

@@ -8,4 +8,5 @@
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
 * [Stop a featureclass created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-featureclass-created-with-gp-from-automatically-adding-to-the-map)<br>
 * [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
+* [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
 

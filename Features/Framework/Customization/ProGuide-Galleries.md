@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 This ProGuide explains the step by step process on how to declare galleries. However this is for reference only. **The recommended approach is to run the [gallery item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -44,7 +44,9 @@ It is referenced on a group using the gallery control with the **refID** attribu
 
 ```
 
-The gallery implementation is specified with the **className** attribute. The TOCFilterGalleryViewModel class specified above inherits from the **ArcGIS.Desktop.Framework.Contracts.Gallery** base class. The actual contents of a gallery are normally populated at runtime. Gallery items are modeled through the **GalleryItem** class. GalleryItems have the following properties: Icon or imagePath, Text, Group, and Tooltip. Custom GalleryItems can be created through inheritance to encapsulate any additional properties and/or behavior as needed.
+The gallery implementation is specified with the **className** attribute. The TOCFilterGalleryViewModel class specified above inherits from the **ArcGIS.Desktop.Framework.Contracts.Gallery** base class. The Gallery class has methods such that Add and OnClick that allows you to work with GalleryItems. The **AlwaysFireOnClick** property in the Gallery class 'Gets' or 'Sets' the boolean to fire the click event even if the item is currently selected. The default value is false.  
+
+The actual contents of a gallery are normally populated at runtime. Gallery items are modeled through the **GalleryItem** class. GalleryItems have the following properties: Icon or imagePath, Text, Group, and Tooltip. Custom GalleryItems can be created through inheritance to encapsulate any additional properties and/or behavior as needed.
 
 ```c#
 internal class TOCFilterGalleryViewModel: ArcGIS.Desktop.Framework.Contracts.Gallery

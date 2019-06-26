@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -158,6 +158,43 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
       }
     }
   });
+}
+```
+
+* Using a RowBuffer and creating a new AnnotationFeature in an AnnotationFeatureClass is demonstrated below. The CIMTextGraphic is created and the position, text string, and CIMTextSymbol properties are specified. The text symbol from the symbol collection is referenced by ID. The symbol ID of the symbol collection is an integer but the SymbolName property is a string, so it must be set as a string. The AnnotationFeature will optimize the storage of the feature with overrides on the Store() call.
+
+```
+static void InsertAnno(string textString, MapPoint mapPoint, int symbolID, AnnotationFeatureClass featureClass)
+{
+  //Create the row buffer
+  RowBuffer rowBuffer = featureClass.CreateRowBuffer();
+  Feature feature = featureClass.CreateRow(rowBuffer) as Feature;
+
+  var annoFCDef = featureClass.GetDefinition();
+  var symCol = annoFCDef.GetSymbolCollection();
+
+  //get the text symbol from the symbol collection
+  var symbolIdentifier = (from s in symCol where s.ID == symbolID select s).FirstOrDefault();
+  var txtSymbol = symbolIdentifier.Symbol;
+  AnnotationFeature annoFeat = feature as AnnotationFeature;
+
+  annoFeat.SetStatus(AnnotationStatus.Placed);
+  annoFeat.SetAnnotationClassID(0);
+
+  //Setup the text graphic
+  CIMTextGraphic cimTextGraphic = new CIMTextGraphic();
+  cimTextGraphic.Text = textString;
+  cimTextGraphic.Shape = mapPoint;
+
+  //Setup the symbol reference with the symbol id and the text symbol
+  var symbolRef = new CIMSymbolReference();
+  symbolRef.SymbolName = symbolID.ToString();
+  symbolRef.Symbol = txtSymbol;
+
+  //Set the symbol reference on the graphic, push it back into the feature, and store.
+  cimTextGraphic.Symbol = symbolRef;
+  annoFeat.SetGraphic(cimTextGraphic);
+  feature.Store();
 }
 ```
 

@@ -1,12 +1,12 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, Raster, Tasks, WorkflowManager  
+Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
@@ -16,7 +16,6 @@ The following ProSnippets are available:
 * [ProSnippets for Framework](#framework-snippets)
 * [ProSnippets for CoreHost](#corehost-snippets)
 * [ProSnippets for Content](#content-snippets)
-* [ProSnippets for DataReviewer](#datareviewer-snippets)
 * [ProSnippets for Editing](#editing-snippets)
 * [ProSnippets for Geodatabase](#geodatabase-snippets)
 * [ProSnippets for Geometry](#geometry-snippets)
@@ -25,6 +24,8 @@ The following ProSnippets are available:
 * [ProSnippets for MapAuthoring](#mapauthoring-snippets)
 * [ProSnippets for MapExploration](#mapexploration-snippets)
 * [ProSnippets for Raster](#raster-snippets)
+* [ProSnippets for SceneLayers](#scenelayers-snippets)
+* [ProSnippets for StreamLayers](#streamlayers-snippets)
 * [ProSnippets for Sharing](#sharing-snippets)
 * [ProSnippets for Tasks](#tasks-snippets)
 * [ProSnippets for Utility Network](#utilitynetwork-snippets)
@@ -43,6 +44,7 @@ The following ProSnippets are available:
 * [Get ArcGIS Pro version](ProSnippets-Framework#get-arcgis-pro-version)<br>
 * [Close a specific pane](ProSnippets-Framework#close-a-specific-pane)<br>
 * [Activate a pane](ProSnippets-Framework#activate-a-pane)<br>
+* [Get Information on the Currently Installed Add-ins](ProSnippets-Framework#get-information-on-the-currently-installed-add-ins)<br>
 * [Find a dockpane](ProSnippets-Framework#find-a-dockpane)<br>
 * [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
 * [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo--redo)<br>
@@ -110,7 +112,9 @@ The following ProSnippets are available:
 * [Item: Check the metadata can be edited: CanEdit](ProSnippets-Content#item-check-the-metadata-can-be-edited-canedit)<br>
 * [Item: Updates metadata with the current properties of the item: Synchronize](ProSnippets-Content#item-updates-metadata-with-the-current-properties-of-the-item-synchronize)<br>
 * [Item: Copy metadata from the source item's metadata: CopyMetadataFromItem](ProSnippets-Content#item-copy-metadata-from-the-source-items-metadata-copymetadatafromitem)<br>
+* [Item: Updates metadata with the imported metadata - the input path can be the path to an item with metadata, or a URI to a XML file: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata---the-input-path-can-be-the-path-to-an-item-with-metadata-or-a-uri-to-a-xml-file-importmetadata)<br>
 * [Item: Updates metadata with the imported metadata: ImportMetadata](ProSnippets-Content#item-updates-metadata-with-the-imported-metadata-importmetadata)<br>
+* [Item: export the metadata of the currently selected item: ExportMetadata](ProSnippets-Content#item-export-the-metadata-of-the-currently-selected-item-exportmetadata)<br>
 * [Item: export the metadata of the currently selected item: ExportMetadata](ProSnippets-Content#item-export-the-metadata-of-the-currently-selected-item-exportmetadata)<br>
 * [Item: Save the metadata of the current item as XML: SaveMetadataAsXML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-xml-savemetadataasxml)<br>
 * [Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-html-savemetadataashtml)<br>
@@ -121,12 +125,13 @@ The following ProSnippets are available:
 * [Initializing Core Host](ProSnippets-CoreHost#initializing-core-host)<br>
  
 ### Editing Snippets
-* [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
-* [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
-* [Create feature from modified inspector](ProSnippets-Editing#create-feature-from-modified-inspector)<br>
-* [Create features from a CSV file](ProSnippets-Editing#create-features-from-a-csv-file)<br>
-* [Search for layer features and update a field](ProSnippets-Editing#search-for-layer-features-and-update-a-field)<br>
+
+#### [Edit Operation Methods](ProSnippets-Editing#edit-operation-methods)
+
 * [Edit Operation Create Features](ProSnippets-Editing#edit-operation-create-features)<br>
+* [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
+* [Create feature from a modified inspector](ProSnippets-Editing#create-feature-from-a-modified-inspector)<br>
+* [Create features from a CSV file](ProSnippets-Editing#create-features-from-a-csv-file)<br>
 * [Edit Operation Clip Features](ProSnippets-Editing#edit-operation-clip-features)<br>
 * [Edit Operation Cut Features](ProSnippets-Editing#edit-operation-cut-features)<br>
 * [Edit Operation Delete Features](ProSnippets-Editing#edit-operation-delete-features)<br>
@@ -135,6 +140,7 @@ The following ProSnippets are available:
 * [Edit Operation Merge Features](ProSnippets-Editing#edit-operation-merge-features)<br>
 * [Edit Operation Modify single feature](ProSnippets-Editing#edit-operation-modify-single-feature)<br>
 * [Edit Operation Modify multiple features](ProSnippets-Editing#edit-operation-modify-multiple-features)<br>
+* [Search for layer features and update a field](ProSnippets-Editing#search-for-layer-features-and-update-a-field)<br>
 * [Move features](ProSnippets-Editing#move-features)<br>
 * [Move feature to a specific coordinate](ProSnippets-Editing#move-feature-to-a-specific-coordinate)<br>
 * [Edit Operation Planarize Features](ProSnippets-Editing#edit-operation-planarize-features)<br>
@@ -146,18 +152,42 @@ The following ProSnippets are available:
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
+
+#### [Row Events](ProSnippets-Editing#row-events)
+
 * [Stop a delete](ProSnippets-Editing#stop-a-delete)<br>
 * [Determine if Geometry Changed while editing](ProSnippets-Editing#determine-if-geometry-changed-while-editing)<br>
+* [Create a record in a separate table within Row Events](ProSnippets-Editing#create-a-record-in-a-separate-table-within-row-events)<br>
+* [Modify a record within Row Events](ProSnippets-Editing#modify-a-record-within-row-events)<br>
+
+#### [Inspector](ProSnippets-Editing#inspector)
+
+* [Load a feature from a layer into the inspector](ProSnippets-Editing#load-a-feature-from-a-layer-into-the-inspector)<br>
 * [Load map selection into Inspector](ProSnippets-Editing#load-map-selection-into-inspector)<br>
-* [Load the first feature of a layer into the inspector](ProSnippets-Editing#load-the-first-feature-of-a-layer-into-the-inspector)<br>
-* [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Get selected feature's attribute value](ProSnippets-Editing#get-selected-features-attribute-value)<br>
-* [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
+* [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
+
+#### [Accessing Blob Fields](ProSnippets-Editing#accessing-blob-fields)
+
+* [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
+* [Read and Write blob fields with a row cursor in a callback](ProSnippets-Editing#read-and-write-blob-fields-with-a-row-cursor-in-a-callback)<br>
+
+#### [Undo / Redo](ProSnippets-Editing#undo--redo)
+
 * [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
+
+#### [Edit Templates](ProSnippets-Editing#edit-templates)
+
+* [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
+* [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
 * [Create Annotation Template](ProSnippets-Editing#create-annotation-template)<br>
+
+#### [Annotation](ProSnippets-Editing#annotation)
+
 * [Annotation Construction Tool](ProSnippets-Editing#annotation-construction-tool)<br>
+* [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
@@ -165,26 +195,38 @@ The following ProSnippets are available:
 * [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
 * [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
 * [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)<br>
+* [Utility Network](ProSnippets-Editing#utility-network)<br>
 * [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
  
 ### Geodatabase Snippets
-* [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
+
+#### [Geodatabases and Datastores](ProSnippets-Geodatabase#geodatabases-and-datastores)
+
 * [Opening a File Geodatabase given the path](ProSnippets-Geodatabase#opening-a-file-geodatabase-given-the-path)<br>
 * [Opening an Enterprise Geodatabase using connection properties](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-connection-properties)<br>
 * [Opening an Enterprise Geodatabase using sde file path](ProSnippets-Geodatabase#opening-an-enterprise-geodatabase-using-sde-file-path)<br>
 * [Obtaining Geodatabase from Project Item](ProSnippets-Geodatabase#obtaining-geodatabase-from-project-item)<br>
 * [Getting Database Connection Properties from a Connection File](ProSnippets-Geodatabase#getting-database-connection-properties-from-a-connection-file)<br>
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-Geodatabase#obtaining-geodatabase-from-featurelayer)<br>
+
+#### [Definitions](ProSnippets-Geodatabase#definitions)
+
+* [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
+* [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
+* [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
+
+#### [Datasets](ProSnippets-Geodatabase#datasets)
+
 * [Opening datasets from Geodatabase](ProSnippets-Geodatabase#opening-datasets-from-geodatabase)<br>
 * [Checking for the existence of a Table](ProSnippets-Geodatabase#checking-for-the-existence-of-a-table)<br>
 * [Checking for the existence of a Feature Class](ProSnippets-Geodatabase#checking-for-the-existence-of-a-feature-class)<br>
 * [Opening RelationshipClass between two Tables](ProSnippets-Geodatabase#opening-relationshipclass-between-two-tables)<br>
-* [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
-* [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
-* [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
-* [Connecting to a Version](ProSnippets-Geodatabase#connecting-to-a-version)<br>
-* [Reconciling and Posting a Version with its Parent](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent)<br>
+* [Obtaining related Feature Classes from a Relationship Class](ProSnippets-Geodatabase#obtaining-related-feature-classes-from-a-relationship-class)<br>
+* [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
+
+#### [Queries](ProSnippets-Geodatabase#queries)
+
 * [Searching a Table using QueryFilter](ProSnippets-Geodatabase#searching-a-table-using-queryfilter)<br>
 * [Searching a Table for non-Latin characters](ProSnippets-Geodatabase#searching-a-table-for-non-latin-characters)<br>
 * [Searching a Table using a set of ObjectIDs](ProSnippets-Geodatabase#searching-a-table-using-a-set-of-objectids)<br>
@@ -195,6 +237,20 @@ The following ProSnippets are available:
 * [Gets the feature count of a layer](ProSnippets-Geodatabase#gets-the-feature-count-of-a-layer)<br>
 * [Sorting a Table](ProSnippets-Geodatabase#sorting-a-table)<br>
 * [Calculating Statistics on a Table](ProSnippets-Geodatabase#calculating-statistics-on-a-table)<br>
+* [Evaluating a QueryDef on a single table](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-single-table)<br>
+* [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
+* [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
+* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
+* [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
+* [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
+* [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
+* [Create QueryDescription from a query for an SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-an-sqlite-database-table)<br>
+* [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
+* [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
+* [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
+
+#### [Editing](ProSnippets-Geodatabase#editing)
+
 * [Creating a Row](ProSnippets-Geodatabase#creating-a-row)<br>
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>
@@ -204,24 +260,24 @@ The following ProSnippets are available:
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
 * [Updating Attachments](ProSnippets-Geodatabase#updating-attachments)<br>
 * [Deleting Attachments](ProSnippets-Geodatabase#deleting-attachments)<br>
-* [Working with Versions](ProSnippets-Geodatabase#working-with-versions)<br>
+* [Writing a Blob field](ProSnippets-Geodatabase#writing-a-blob-field)<br>
+* [Reading a Blob field](ProSnippets-Geodatabase#reading-a-blob-field)<br>
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
 * [Creating a Relationship](ProSnippets-Geodatabase#creating-a-relationship)<br>
 * [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship)<br>
-* [Evaluating a QueryDef on a single table](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-single-table)<br>
-* [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
-* [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
-* [Opening a FeatureClass from a ShapeFile Datastore](ProSnippets-Geodatabase#opening-a-featureclass-from-a-shapefile-datastore)<br>
-* [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
-* [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
-* [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
-* [Create QueryDescription from a query for a Database table which has more than one shape type](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-a-database-table-which-has-more-than-one-shape-type)<br>
-* [Create QueryDescription from a query for an SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-an-sqlite-database-table)<br>
-* [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
-* [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
-* [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
+
+#### [Versioning](ProSnippets-Geodatabase#versioning)
+
+* [Connecting to a Version](ProSnippets-Geodatabase#connecting-to-a-version)<br>
+* [Reconciling and Posting a Version with its Parent](ProSnippets-Geodatabase#reconciling-and-posting-a-version-with-its-parent)<br>
+* [Working with Versions](ProSnippets-Geodatabase#working-with-versions)<br>
+* [Working with the Default Version](ProSnippets-Geodatabase#working-with-the-default-version)<br>
+* [Creating a Version](ProSnippets-Geodatabase#creating-a-version)<br>
  
 ### Geometry Snippets
+
+#### [SpatialReference](ProSnippets-Geometry#spatialreference)
+
 * [Construct a SpatialReference - from a well-known ID](ProSnippets-Geometry#construct-a-spatialreference---from-a-well-known-id)<br>
 * [Construct a SpatialReference - from a string](ProSnippets-Geometry#construct-a-spatialreference---from-a-string)<br>
 * [Use WGS84 SpatialReference](ProSnippets-Geometry#use-wgs84-spatialreference)<br>
@@ -233,46 +289,80 @@ The following ProSnippets are available:
 * [Determine grid convergence for a SpatialReference at a given point](ProSnippets-Geometry#determine-grid-convergence-for-a-spatialreference-at-a-given-point)<br>
 * [Datum](ProSnippets-Geometry#datum)<br>
 * [SpatialReference Datum and datum properties](ProSnippets-Geometry#spatialreference-datum-and-datum-properties)<br>
+
+#### [Coordinate3D](ProSnippets-Geometry#coordinate3d)
+
 * [Vector Polar Coordinates](ProSnippets-Geometry#vector-polar-coordinates)<br>
 * [Getting vector inclination](ProSnippets-Geometry#getting-vector-inclination)<br>
 * [Getting vector azimuth](ProSnippets-Geometry#getting-vector-azimuth)<br>
 * [Vector Operations](ProSnippets-Geometry#vector-operations)<br>
+
+#### [Builder Properties](ProSnippets-Geometry#builder-properties)
+
 * [Builder Properties](ProSnippets-Geometry#builder-properties)<br>
+
+#### [MapPoint](ProSnippets-Geometry#mappoint)
+
 * [Construct a MapPoint](ProSnippets-Geometry#construct-a-mappoint)<br>
 * [MapPoint Builder Properties](ProSnippets-Geometry#mappoint-builder-properties)<br>
 * [MapPoint IsEqual](ProSnippets-Geometry#mappoint-isequal)<br>
 * [Zoom to a specified point](ProSnippets-Geometry#zoom-to-a-specified-point)<br>
+
+#### [Polyline](ProSnippets-Geometry#polyline)
+
 * [Construct a Polyline - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polyline---from-an-enumeration-of-mappoints)<br>
 * [Get the points of a Polyline](ProSnippets-Geometry#get-the-points-of-a-polyline)<br>
 * [Get the parts of a Polyline](ProSnippets-Geometry#get-the-parts-of-a-polyline)<br>
 * [Enumerate the parts of a Polyline](ProSnippets-Geometry#enumerate-the-parts-of-a-polyline)<br>
 * [Reverse the order of points in a Polyline](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polyline)<br>
+* [Get the segments of a Polyline](ProSnippets-Geometry#get-the-segments-of-a-polyline)<br>
 * [Build a multi-part Polyline](ProSnippets-Geometry#build-a-multi-part-polyline)<br>
 * [StartPoint of a Polyline](ProSnippets-Geometry#startpoint-of-a-polyline)<br>
 * [Construct a Clothoid by Angle](ProSnippets-Geometry#construct-a-clothoid-by-angle)<br>
 * [Construct a Clothoid by Length](ProSnippets-Geometry#construct-a-clothoid-by-length)<br>
 * [Split Polyline at distance](ProSnippets-Geometry#split-polyline-at-distance)<br>
+
+#### [Polygon](ProSnippets-Geometry#polygon)
+
 * [Construct a Polygon - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-polygon---from-an-enumeration-of-mappoints)<br>
 * [Construct a Polygon - from an Envelope](ProSnippets-Geometry#construct-a-polygon---from-an-envelope)<br>
 * [Get the points of a Polygon](ProSnippets-Geometry#get-the-points-of-a-polygon)<br>
 * [Get the parts of a Polygon](ProSnippets-Geometry#get-the-parts-of-a-polygon)<br>
 * [Enumerate the parts of a Polygon](ProSnippets-Geometry#enumerate-the-parts-of-a-polygon)<br>
+* [Get the segments of a Polygon](ProSnippets-Geometry#get-the-segments-of-a-polygon)<br>
 * [Build a donut polygon](ProSnippets-Geometry#build-a-donut-polygon)<br>
+
+#### [Envelope](ProSnippets-Geometry#envelope)
+
 * [Construct an Envelope](ProSnippets-Geometry#construct-an-envelope)<br>
 * [Construct an Envelope - from a JSON string](ProSnippets-Geometry#construct-an-envelope---from-a-json-string)<br>
 * [Union two Envelopes](ProSnippets-Geometry#union-two-envelopes)<br>
+* [Intersect two Envelopes](ProSnippets-Geometry#intersect-two-envelopes)<br>
 * [Expand an Envelope](ProSnippets-Geometry#expand-an-envelope)<br>
 * [Update Coordinates of an Envelope](ProSnippets-Geometry#update-coordinates-of-an-envelope)<br>
+
+#### [Multipoint](ProSnippets-Geometry#multipoint)
+
 * [Construct a Multipoint - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-multipoint---from-an-enumeration-of-mappoints)<br>
 * [Modify the points of a Multipoint](ProSnippets-Geometry#modify-the-points-of-a-multipoint)<br>
 * [Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint](ProSnippets-Geometry#retrieve-points-2d-coordinates-3d-coordinates-from-a-multipoint)<br>
+
+#### [Line Segment](ProSnippets-Geometry#line-segment)
+
 * [Construct a LineSegment using two MapPoints](ProSnippets-Geometry#construct-a-linesegment-using-two-mappoints)<br>
+* [Alter LineSegment Coordinates](ProSnippets-Geometry#alter-linesegment-coordinates)<br>
+
+#### [Cubic Bezier](ProSnippets-Geometry#cubic-bezier)
+
 * [Construct a Cubic Bezier - from Coordinates](ProSnippets-Geometry#construct-a-cubic-bezier---from-coordinates)<br>
 * [Construct a Cubic Bezier - from MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-mappoints)<br>
 * [Construct a Cubic Bezier - from an enumeration of MapPoints](ProSnippets-Geometry#construct-a-cubic-bezier---from-an-enumeration-of-mappoints)<br>
 * [Cubic Bezier Builder Properties](ProSnippets-Geometry#cubic-bezier-builder-properties)<br>
 * [Cubic Bezier Properties](ProSnippets-Geometry#cubic-bezier-properties)<br>
-* [Construct a Polyline (from a Cubic Bezier)](ProSnippets-Geometry#construct-a-polyline-from-a-cubic-bezier)<br>
+* [Construct a Polyline - from a Cubic Bezier](ProSnippets-Geometry#construct-a-polyline---from-a-cubic-bezier)<br>
+
+#### [Arc](ProSnippets-Geometry#arc)
+
 * [Construct a Circular Arc - using an interior point](ProSnippets-Geometry#construct-a-circular-arc---using-an-interior-point)<br>
 * [Construct a Circular Arc - using a chord length and bearing](ProSnippets-Geometry#construct-a-circular-arc---using-a-chord-length-and-bearing)<br>
 * [Construct a Circular Arc - using a center point, angle and radius](ProSnippets-Geometry#construct-a-circular-arc---using-a-center-point-angle-and-radius)<br>
@@ -283,19 +373,44 @@ The following ProSnippets are available:
 * [Construct an Ellipse](ProSnippets-Geometry#construct-an-ellipse)<br>
 * [Elliptic Arc Builder Properties](ProSnippets-Geometry#elliptic-arc-builder-properties)<br>
 * [Elliptic Arc Properties](ProSnippets-Geometry#elliptic-arc-properties)<br>
+
+#### [GeometryBag](ProSnippets-Geometry#geometrybag)
+
 * [Construct GeometryBag](ProSnippets-Geometry#construct-geometrybag)<br>
 * [Construct GeometryBag - from an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---from-an-enumeration-of-geometries)<br>
 * [Construct GeometryBag - from JSON, Xml](ProSnippets-Geometry#construct-geometrybag---from-json-xml)<br>
 * [Construct GeometryBag - adding or inserting an enumeration of geometries](ProSnippets-Geometry#construct-geometrybag---adding-or-inserting-an-enumeration-of-geometries)<br>
+
+#### [Multipatch](ProSnippets-Geometry#multipatch)
+
+* [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
+* [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
+* [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
+* [Get the texture image of a multipatch](ProSnippets-Geometry#get-the-texture-image-of-a-multipatch)<br>
+* [Get the normal coordinate of a multipatch](ProSnippets-Geometry#get-the-normal-coordinate-of-a-multipatch)<br>
+* [Get the normals of a multipatch](ProSnippets-Geometry#get-the-normals-of-a-multipatch)<br>
+* [Get the material properties of a multipatch](ProSnippets-Geometry#get-the-material-properties-of-a-multipatch)<br>
+
+#### [Multiparts](ProSnippets-Geometry#multiparts)
+
 * [Get the individual parts of a multipart feature](ProSnippets-Geometry#get-the-individual-parts-of-a-multipart-feature)<br>
 * [Get the outermost rings of a polygon](ProSnippets-Geometry#get-the-outermost-rings-of-a-polygon)<br>
 * [Determine if a polygon ring is an outer ring or an inner ring](ProSnippets-Geometry#determine-if-a-polygon-ring-is-an-outer-ring-or-an-inner-ring)<br>
+
+#### [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)
+
 * [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)<br>
+
+#### [Import, Export Geometries](ProSnippets-Geometry#import-export-geometries)
+
 * [Import and Export Geometries to well-known Text](ProSnippets-Geometry#import-and-export-geometries-to-well-known-text)<br>
 * [Import and Export Geometries to well-known Binary](ProSnippets-Geometry#import-and-export-geometries-to-well-known-binary)<br>
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
 * [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
+
+#### [GeometryEngine functions](ProSnippets-Geometry#geometryengine-functions)
+
 * [Accelerate Geometries](ProSnippets-Geometry#accelerate-geometries)<br>
 * [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
 * [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
@@ -336,13 +451,13 @@ The following ProSnippets are available:
 * [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
 * [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
 * [Determine label point for a Polygon](ProSnippets-Geometry#determine-label-point-for-a-polygon)<br>
-* [Get the minimum and maximum M values (GetMinMaxM)](ProSnippets-Geometry#get-the-minimum-and-maximum-m-values-getminmaxm)<br>
-* [Determine whether Ms are monotonic and whether ascending or descending (GetMMonotonic)](ProSnippets-Geometry#determine-whether-ms-are-monotonic-and-whether-ascending-or-descending-getmmonotonic)<br>
-* [Get a multipoint corresponding to the locations where the specified M values occur along the geometry (GetPointsAtM)](ProSnippets-Geometry#get-a-multipoint-corresponding-to-the-locations-where-the-specified-m-values-occur-along-the-geometry-getpointsatm)<br>
-* [Get a polyline corresponding to the subcurve(s) between specified M values (GetSubCurveBetweenMs)](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values-getsubcurvebetweenms)<br>
-* [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry (GetNormalsAtM)](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry-getnormalsatm)<br>
-* [Set M values to the cumulative length from the start of the multipart (SetMsAsDistance)](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart-setmsasdistance)<br>
-* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values (SetAndInterpolateMsBetween)](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values-setandinterpolatemsbetween)<br>
+* [Get the minimum and maximum M values - GetMinMaxM](ProSnippets-Geometry#get-the-minimum-and-maximum-m-values---getminmaxm)<br>
+* [Determine whether Ms are monotonic and whether ascending or descending - GetMMonotonic](ProSnippets-Geometry#determine-whether-ms-are-monotonic-and-whether-ascending-or-descending---getmmonotonic)<br>
+* [Get a multipoint corresponding to the locations where the specified M values occur along the geometry - GetPointsAtM](ProSnippets-Geometry#get-a-multipoint-corresponding-to-the-locations-where-the-specified-m-values-occur-along-the-geometry---getpointsatm)<br>
+* [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
+* [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
+* [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
+* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
 * [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>
 * [Move a Polyline](ProSnippets-Geometry#move-a-polyline)<br>
@@ -379,24 +494,40 @@ The following ProSnippets are available:
 * [Union many Polylines](ProSnippets-Geometry#union-many-polylines)<br>
 * [Union many Polygons](ProSnippets-Geometry#union-many-polygons)<br>
 * [MapPoints, Polylines, Polygons within Polygon](ProSnippets-Geometry#mappoints-polylines-polygons-within-polygon)<br>
+
+#### [Transformations](ProSnippets-Geometry#transformations)
+
 * [Create Geographic Transformation](ProSnippets-Geometry#create-geographic-transformation)<br>
 * [Create Composite Geographic Transformation](ProSnippets-Geometry#create-composite-geographic-transformation)<br>
 * [Create Projection Transformation](ProSnippets-Geometry#create-projection-transformation)<br>
 * [Create HV Datum Transformation](ProSnippets-Geometry#create-hv-datum-transformation)<br>
 * [Create Composite HV Datum Transformation](ProSnippets-Geometry#create-composite-hv-datum-transformation)<br>
 * [Determine Transformations](ProSnippets-Geometry#determine-transformations)<br>
+
+#### [MapPoint GeoCoordinateString](ProSnippets-Geometry#mappoint-geocoordinatestring)
+
 * [MapPoint - GeoCoordinateString Conversion](ProSnippets-Geometry#mappoint---geocoordinatestring-conversion)<br>
+
+#### [AngularUnit](ProSnippets-Geometry#angularunit)
+
 * [AngularUnit - Convert between degrees and radians](ProSnippets-Geometry#angularunit---convert-between-degrees-and-radians)<br>
 * [AngularUnit - Create an AngularUnit with a factory code](ProSnippets-Geometry#angularunit---create-an-angularunit-with-a-factory-code)<br>
 * [AngularUnit - Create a Custom AngularUnit](ProSnippets-Geometry#angularunit---create-a-custom-angularunit)<br>
+
+#### [LinearUnit](ProSnippets-Geometry#linearunit)
+
 * [LinearUnit - Convert between feet and meters](ProSnippets-Geometry#linearunit---convert-between-feet-and-meters)<br>
 * [LinearUnit - Convert between centimeters and millimeters](ProSnippets-Geometry#linearunit---convert-between-centimeters-and-millimeters)<br>
 * [LinearUnit - Create a LinearUnit with a factory code](ProSnippets-Geometry#linearunit---create-a-linearunit-with-a-factory-code)<br>
 * [LinearUnit - Create a Custom LinearUnit](ProSnippets-Geometry#linearunit---create-a-custom-linearunit)<br>
+
+#### [AreaUnit](ProSnippets-Geometry#areaunit)
+
 * [AreaUnit - Convert between square feet and square meters](ProSnippets-Geometry#areaunit---convert-between-square-feet-and-square-meters)<br>
 * [AreaUnit - Convert between hectares and acres](ProSnippets-Geometry#areaunit---convert-between-hectares-and-acres)<br>
 * [AreaUnit - Convert between hectares and square miles](ProSnippets-Geometry#areaunit---convert-between-hectares-and-square-miles)<br>
 * [AreaUnit - How many Square meters in various units](ProSnippets-Geometry#areaunit---how-many-square-meters-in-various-units)<br>
+* [AreaUnit - Create an AreaUnit](ProSnippets-Geometry#areaunit---create-an-areaunit)<br>
  
 ### Geoprocessing Snippets
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
@@ -405,8 +536,12 @@ The following ProSnippets are available:
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
 * [Stop a featureclass created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-featureclass-created-with-gp-from-automatically-adding-to-the-map)<br>
 * [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
+* [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
  
 ### Layouts Snippets
+
+#### [Layout Project Items](ProSnippets-Layouts#layout-project-items)
+
 * [Reference layout project items and their associated layout](ProSnippets-Layouts#reference-layout-project-items-and-their-associated-layout)<br>
 * [Open a layout project item in a new view](ProSnippets-Layouts#open-a-layout-project-item-in-a-new-view)<br>
 * [Activate an already open layout view](ProSnippets-Layouts#activate-an-already-open-layout-view)<br>
@@ -416,6 +551,9 @@ The following ProSnippets are available:
 * [Create a new, basic layout and open it](ProSnippets-Layouts#create-a-new-basic-layout-and-open-it)<br>
 * [Create a new layout using a modified CIM and open it](ProSnippets-Layouts#create-a-new-layout-using-a-modified-cim-and-open-it)<br>
 * [Change the layout page size](ProSnippets-Layouts#change-the-layout-page-size)<br>
+
+#### [Create Layout Elements](ProSnippets-Layouts#create-layout-elements)
+
 * [Create point graphic with symbology](ProSnippets-Layouts#create-point-graphic-with-symbology)<br>
 * [Create line graphic with symbology](ProSnippets-Layouts#create-line-graphic-with-symbology)<br>
 * [Create rectangle graphic with simple symbology](ProSnippets-Layouts#create-rectangle-graphic-with-simple-symbology)<br>
@@ -431,6 +569,9 @@ The following ProSnippets are available:
 * [Create a north arrow using a style](ProSnippets-Layouts#create-a-north-arrow-using-a-style)<br>
 * [Create a dynamic text element](ProSnippets-Layouts#create-a-dynamic-text-element)<br>
 * [Create a table frame](ProSnippets-Layouts#create-a-table-frame)<br>
+
+#### [Layout Elements & Selection](ProSnippets-Layouts#layout-elements--selection)
+
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>
 * [Get element selection count](ProSnippets-Layouts#get-element-selection-count)<br>
@@ -438,26 +579,66 @@ The following ProSnippets are available:
 * [Clear the layout selection](ProSnippets-Layouts#clear-the-layout-selection)<br>
 * [Delete an element or elements on a layout](ProSnippets-Layouts#delete-an-element-or-elements-on-a-layout)<br>
 * [Set halo property of north arrow](ProSnippets-Layouts#set-halo-property-of-north-arrow)<br>
+
+#### [Update Layout Elements](ProSnippets-Layouts#update-layout-elements)
+
 * [Update text element properties](ProSnippets-Layouts#update-text-element-properties)<br>
 * [Update a picture element](ProSnippets-Layouts#update-a-picture-element)<br>
 * [Update a map surround](ProSnippets-Layouts#update-a-map-surround)<br>
 * [Lock an element](ProSnippets-Layouts#lock-an-element)<br>
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
+
+#### [Layout MapFrame](ProSnippets-Layouts#layout-mapframe)
+
 * [Change the map associated with a map frame](ProSnippets-Layouts#change-the-map-associated-with-a-map-frame)<br>
 * [Change map frame camera settings](ProSnippets-Layouts#change-map-frame-camera-settings)<br>
 * [Zoom map frame to extent of a single layer](ProSnippets-Layouts#zoom-map-frame-to-extent-of-a-single-layer)<br>
 * [Change map frame extent to selected features in multiple layers](ProSnippets-Layouts#change-map-frame-extent-to-selected-features-in-multiple-layers)<br>
 * [Change map frame extent to single feature with 15 percent buffer](ProSnippets-Layouts#change-map-frame-extent-to-single-feature-with-15-percent-buffer)<br>
+
+#### [Layout MapSeries](ProSnippets-Layouts#layout-mapseries)
+
 * [Modify an existing map series](ProSnippets-Layouts#modify-an-existing-map-series)<br>
 * [Create a new spatial map series](ProSnippets-Layouts#create-a-new-spatial-map-series)<br>
+
+#### [Layout Export](ProSnippets-Layouts#layout-export)
+
 * [Export a layout to PDF](ProSnippets-Layouts#export-a-layout-to-pdf)<br>
 * [Export a map frame to JPG](ProSnippets-Layouts#export-a-map-frame-to-jpg)<br>
 * [Export the map view associated with a map frame to BMP](ProSnippets-Layouts#export-the-map-view-associated-with-a-map-frame-to-bmp)<br>
 * [Export a map series to single PDF](ProSnippets-Layouts#export-a-map-series-to-single-pdf)<br>
 * [Export a map series to individual TIFF files](ProSnippets-Layouts#export-a-map-series-to-individual-tiff-files)<br>
  
+#### Layouts-Reports Snippets
+
+#### [Report Project Items](ProSnippets-Reports#report-project-items)
+
+* [Gets all the reports in the current project](ProSnippets-Reports#gets-all-the-reports-in-the-current-project)<br>
+* [Get a specific report](ProSnippets-Reports#get-a-specific-report)<br>
+
+#### [Create Report](ProSnippets-Reports#create-report)
+
+* [Create report](ProSnippets-Reports#create-report)<br>
+* [Export report to pdf](ProSnippets-Reports#export-report-to-pdf)<br>
+* [Import a report file](ProSnippets-Reports#import-a-report-file)<br>
+* [Delete a report](ProSnippets-Reports#delete-a-report)<br>
+
+#### [Modify Reports](ProSnippets-Reports#modify-reports)
+
+* [Rename Report](ProSnippets-Reports#rename-report)<br>
+* [Modify the Report datasource](ProSnippets-Reports#modify-the-report-datasource)<br>
+* [Modify the report Page](ProSnippets-Reports#modify-the-report-page)<br>
+
+#### [Report Design](ProSnippets-Reports#report-design)
+
+* [Get a report template](ProSnippets-Reports#get-a-report-template)<br>
+* [Get a report styling](ProSnippets-Reports#get-a-report-styling)<br>
+ 
 ### MapAuthoring Snippets
+
+#### [Maps](ProSnippets-MapAuthoring#maps)
+
 * [Get the active map](ProSnippets-MapAuthoring#get-the-active-map)<br>
 * [Create a new map with a default basemap layer](ProSnippets-MapAuthoring#create-a-new-map-with-a-default-basemap-layer)<br>
 * [Find a map within a project and open it](ProSnippets-MapAuthoring#find-a-map-within-a-project-and-open-it)<br>
@@ -466,56 +647,33 @@ The following ProSnippets are available:
 * [Get the Unique List of Maps From the Map Panes](ProSnippets-MapAuthoring#get-the-unique-list-of-maps-from-the-map-panes)<br>
 * [Change the Map name](ProSnippets-MapAuthoring#change-the-map-name)<br>
 * [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
-* [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
+* [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
+
+#### [Create Layer](ProSnippets-MapAuthoring#create-layer)
+
 * [Create and add a layer to the active map](ProSnippets-MapAuthoring#create-and-add-a-layer-to-the-active-map)<br>
+* [Create layer with create-params](ProSnippets-MapAuthoring#create-layer-with-create-params)<br>
+* [Create FeatureLayer and add to Map using LayerCreationParams](ProSnippets-MapAuthoring#create-featurelayer-and-add-to-map-using-layercreationparams)<br>
+* [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
+* [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
+* [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
+* [Create a new SubTypeGroupLayer](ProSnippets-MapAuthoring#create-a-new-subtypegrouplayer)<br>
+* [Create layer from a lyrx file](ProSnippets-MapAuthoring#create-layer-from-a-lyrx-file)<br>
+* [Apply Symbology to a layer from a Layer file](ProSnippets-MapAuthoring#apply-symbology-to-a-layer-from-a-layer-file)<br>
 * [Add a WMS service](ProSnippets-MapAuthoring#add-a-wms-service)<br>
 * [Add a WFS Service](ProSnippets-MapAuthoring#add-a-wfs-service)<br>
-* [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
-* [Convert a 2D Map to a Local Scene](ProSnippets-MapAuthoring#convert-a-2d-map-to-a-local-scene)<br>
-* [Create a New Elevation Surface](ProSnippets-MapAuthoring#create-a-new-elevation-surface)<br>
-* [Set a custom elevation surface to a Z-Aware layer](ProSnippets-MapAuthoring#set-a-custom-elevation-surface-to-a-z-aware-layer)<br>
-* [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
+* [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
 * [Create a feature layer with class breaks renderer with defaults](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer-with-defaults)<br>
 * [Create a feature layer with class breaks renderer](ProSnippets-MapAuthoring#create-a-feature-layer-with-class-breaks-renderer)<br>
-* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
-* [Create a UniqueValueRenderer to specify symbols to values](ProSnippets-MapAuthoring#create-a-uniquevaluerenderer-to-specify-symbols-to-values)<br>
-* [Create a query layer](ProSnippets-MapAuthoring#create-a-query-layer)<br>
+
+#### [Working with Layers](ProSnippets-MapAuthoring#working-with-layers)
+
+* [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
+* [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
-* [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
-* [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
-* [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
-* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
-* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
-* [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
-* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
-* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
-* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
-* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
-* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
-* [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
-* [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
-* [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
-* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
-* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
-* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
-* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
-* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
-* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
-* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
-* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
-* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
-* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
-* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
-* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
-* [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
-* [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
 * [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
 * [Remove basemap layer from a map](ProSnippets-MapAuthoring#remove-basemap-layer-from-a-map)<br>
 * [Find a layer](ProSnippets-MapAuthoring#find-a-layer)<br>
@@ -532,6 +690,63 @@ The following ProSnippets are available:
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Create and apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-and-apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+
+#### [Renderers](ProSnippets-MapAuthoring#renderers)
+
+* [Set unique value renderer to the selected feature layer of the active map](ProSnippets-MapAuthoring#set-unique-value-renderer-to-the-selected-feature-layer-of-the-active-map)<br>
+* [Create a UniqueValueRenderer to specify symbols to values](ProSnippets-MapAuthoring#create-a-uniquevaluerenderer-to-specify-symbols-to-values)<br>
+* [Create a Heatmap Renderer](ProSnippets-MapAuthoring#create-a-heatmap-renderer)<br>
+* [Create an Unclassed Renderer](ProSnippets-MapAuthoring#create-an-unclassed-renderer)<br>
+* [Create a Proportion Renderer with max and min symbol size capped](ProSnippets-MapAuthoring#create-a-proportion-renderer-with-max-and-min-symbol-size-capped)<br>
+* [Create a True Proportion Renderer](ProSnippets-MapAuthoring#create-a-true-proportion-renderer)<br>
+
+#### [Arcade](ProSnippets-MapAuthoring#arcade)
+
+* [Modify renderer using Arcade](ProSnippets-MapAuthoring#modify-renderer-using-arcade)<br>
+* [Modify label expression using Arcade](ProSnippets-MapAuthoring#modify-label-expression-using-arcade)<br>
+
+#### [Elevation Surface](ProSnippets-MapAuthoring#elevation-surface)
+
+* [Create a New Elevation Surface](ProSnippets-MapAuthoring#create-a-new-elevation-surface)<br>
+* [Set a custom elevation surface to a Z-Aware layer](ProSnippets-MapAuthoring#set-a-custom-elevation-surface-to-a-z-aware-layer)<br>
+* [Get Z values from a surface](ProSnippets-MapAuthoring#get-z-values-from-a-surface)<br>
+
+#### [Raster Layers](ProSnippets-MapAuthoring#raster-layers)
+
+* [Create a raster layer](ProSnippets-MapAuthoring#create-a-raster-layer)<br>
+* [Update the raster colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-raster-layer)<br>
+* [Update the RGB colorizer on a raster layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-raster-layer)<br>
+* [Check if a certain colorizer can be applied to a raster layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-raster-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the raster layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-raster-layer)<br>
+* [Create a raster layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-raster-layer-with-a-new-colorizer-definition)<br>
+
+#### [Mosaic Layers](ProSnippets-MapAuthoring#mosaic-layers)
+
+* [Create a mosaic layer](ProSnippets-MapAuthoring#create-a-mosaic-layer)<br>
+* [Update the raster colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-a-mosaic-layer)<br>
+* [Update the RGB colorizer on a mosaic layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-a-mosaic-layer)<br>
+* [Check if a certain colorizer can be applied to a mosaic layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-a-mosaic-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the mosaic layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-mosaic-layer)<br>
+* [Create a mosaic layer with a new colorizer definition](ProSnippets-MapAuthoring#create-a-mosaic-layer-with-a-new-colorizer-definition)<br>
+* [Update the sort order (mosaic method) on a mosaic layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-a-mosaic-layer)<br>
+* [Update the resolve overlap (mosaic operator) on a mosaic layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-a-mosaic-layer)<br>
+
+#### [Image Service Layers](ProSnippets-MapAuthoring#image-service-layers)
+
+* [Create an image service layer](ProSnippets-MapAuthoring#create-an-image-service-layer)<br>
+* [Update the raster colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-raster-colorizer-on-an-image-service-layer)<br>
+* [Update the RGB colorizer on an image service layer](ProSnippets-MapAuthoring#update-the-rgb-colorizer-on-an-image-service-layer)<br>
+* [Check if a certain colorizer can be applied to an image service layer](ProSnippets-MapAuthoring#check-if-a-certain-colorizer-can-be-applied-to-an-image-service-layer)<br>
+* [Create a new colorizer based on a default colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-default-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create a new colorizer based on a custom colorizer definition and apply it to the image service layer](ProSnippets-MapAuthoring#create-a-new-colorizer-based-on-a-custom-colorizer-definition-and-apply-it-to-the-image-service-layer)<br>
+* [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
+* [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
+* [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+
+#### [Style Management](ProSnippets-MapAuthoring#style-management)
+
 * [Get a style in project by name](ProSnippets-MapAuthoring#how-to-get-a-style-in-project-by-name)<br>
 * [Create a new style](ProSnippets-MapAuthoring#how-to-create-a-new-style)<br>
 * [Add a style to project](ProSnippets-MapAuthoring#how-to-add-a-style-to-project)<br>
@@ -542,6 +757,9 @@ The following ProSnippets are available:
 * [Determine if a style is read-only](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-read-only)<br>
 * [Determine if a style is current](ProSnippets-MapAuthoring#how-to-determine-if-a-style-is-current)<br>
 * [Upgrade a style](ProSnippets-MapAuthoring#how-to-upgrade-a-style)<br>
+
+#### [Symbols](ProSnippets-MapAuthoring#symbols)
+
 * [Construct a point symbol of a specific color and size](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-and-size)<br>
 * [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
 * [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
@@ -554,6 +772,12 @@ The following ProSnippets are available:
 * [Construct a multilayer line symbol with circle markers on the line ends](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-circle-markers-on-the-line-ends)<br>
 * [Construct a multilayer line symbol with an arrow head on the end](ProSnippets-MapAuthoring#how-to-construct-a-multilayer-line-symbol-with-an-arrow-head-on-the-end)<br>
 * [Get symbol reference from a symbol](ProSnippets-MapAuthoring#how-to-get-symbol-reference-from-a-symbol)<br>
+* [Modify a point symbol created from a character marker](ProSnippets-MapAuthoring#modify-a-point-symbol-created-from-a-character-marker)<br>
+* [Create a Swatch for a given symbol](ProSnippets-MapAuthoring#create-a-swatch-for-a-given-symbol)<br>
+* [Lookup Symbol](ProSnippets-MapAuthoring#lookup-symbol)<br>
+
+#### [Symbol search](ProSnippets-MapAuthoring#symbol-search)
+
 * [Search for a specific item in a style](ProSnippets-MapAuthoring#how-to-search-for-a-specific-item-in-a-style)<br>
 * [Search for point symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-point-symbols-in-a-style)<br>
 * [Search for line symbols in a style](ProSnippets-MapAuthoring#how-to-search-for-line-symbols-in-a-style)<br>
@@ -563,6 +787,9 @@ The following ProSnippets are available:
 * [Search for north arrows in a style](ProSnippets-MapAuthoring#how-to-search-for-north-arrows-in-a-style)<br>
 * [Search for scale bars in a style](ProSnippets-MapAuthoring#how-to-search-for-scale-bars-in-a-style)<br>
 * [Search for label placements in a style](ProSnippets-MapAuthoring#how-to-search-for-label-placements-in-a-style)<br>
+
+#### [Feature Layer Symbology](ProSnippets-MapAuthoring#feature-layer-symbology)
+
 * [Set symbol for a feature layer symbolized with simple renderer](ProSnippets-MapAuthoring#how-to-set-symbol-for-a-feature-layer-symbolized-with-simple-renderer)<br>
 * [Apply a symbol from style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-symbol-from-style-to-a-feature-layer)<br>
 * [Apply a point symbol from a style to a feature layer](ProSnippets-MapAuthoring#how-to-apply-a-point-symbol-from-a-style-to-a-feature-layer)<br>
@@ -589,36 +816,63 @@ The following ProSnippets are available:
 * [Modify label's Leader Line Anchor point properties (Polygon geometry)](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties-polygon-geometry)<br>
  
 ### MapExploration Snippets
+
+#### [Maps](ProSnippets-MapExploration#maps)
+
 * [Get the active map's name](ProSnippets-MapExploration#get-the-active-maps-name)<br>
-* [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
-* [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
+* [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
+* [MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)<br>
+
+#### [Layers](ProSnippets-MapExploration#layers)
+
+* [Select all feature layers in TOC](ProSnippets-MapExploration#select-all-feature-layers-in-toc)<br>
+* [Flash selected features](ProSnippets-MapExploration#flash-selected-features)<br>
+* [Check if Layer is visible in the given map view](ProSnippets-MapExploration#check-if-layer-is-visible-in-the-given-map-view)<br>
+* [Select a layer and open its layer properties page](ProSnippets-MapExploration#select-a-layer-and-open-its-layer-properties-page)<br>
+* [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
+
+#### [Features](ProSnippets-MapExploration#features)
+
+* [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
 * [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
 * [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
+
+#### [Zoom](ProSnippets-MapExploration#zoom)
+
 * [Zoom to an extent](ProSnippets-MapExploration#zoom-to-an-extent)<br>
 * [Zoom to a specified point](ProSnippets-MapExploration#zoom-to-a-specified-point)<br>
 * [Zoom to visible layers](ProSnippets-MapExploration#zoom-to-visible-layers)<br>
 * [Zoom to selected layers in TOC](ProSnippets-MapExploration#zoom-to-selected-layers-in-toc)<br>
 * [Zoom to previous camera](ProSnippets-MapExploration#zoom-to-previous-camera)<br>
+* [Project camera into a new spatial reference](ProSnippets-MapExploration#project-camera-into-a-new-spatial-reference)<br>
 * [Zoom to a bookmark with a given name](ProSnippets-MapExploration#zoom-to-a-bookmark-with-a-given-name)<br>
+
+#### [Bookmarks](ProSnippets-MapExploration#bookmarks)
+
 * [Create a new bookmark using the active map view](ProSnippets-MapExploration#create-a-new-bookmark-using-the-active-map-view)<br>
 * [Remove bookmark with a given name](ProSnippets-MapExploration#remove-bookmark-with-a-given-name)<br>
 * [Get the collection of bookmarks for the project](ProSnippets-MapExploration#get-the-collection-of-bookmarks-for-the-project)<br>
 * [Change the thumbnail for a bookmark](ProSnippets-MapExploration#change-the-thumbnail-for-a-bookmark)<br>
-* [Project camera into a new spatial reference](ProSnippets-MapExploration#project-camera-into-a-new-spatial-reference)<br>
+
+#### [Time](ProSnippets-MapExploration#time)
+
 * [Step forward in time by 1 month](ProSnippets-MapExploration#step-forward-in-time-by-1-month)<br>
 * [Disable time in the map.](ProSnippets-MapExploration#disable-time-in-the-map)<br>
+
+#### [Graphic overlay](ProSnippets-MapExploration#graphic-overlay)
+
 * [Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)<br>
-* [Select a layer and open its layer properties page](ProSnippets-MapExploration#select-a-layer-and-open-its-layer-properties-page)<br>
-* [Clear selection for a specific layer](ProSnippets-MapExploration#clear-selection-for-a-specific-layer)<br>
-* [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
+* [Graphic Overlay with CIMPictureGraphic](ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)<br>
+* [Add overlay graphic with text](ProSnippets-MapExploration#add-overlay-graphic-with-text)<br>
+
+#### [Tools](ProSnippets-MapExploration#tools)
+
 * [Change symbol for a sketch tool](ProSnippets-MapExploration#change-symbol-for-a-sketch-tool)<br>
 * [Create a tool to the return coordinates of the point clicked in the map](ProSnippets-MapExploration#create-a-tool-to-the-return-coordinates-of-the-point-clicked-in-the-map)<br>
 * [Create a tool to identify the features that intersect the sketch geometry](ProSnippets-MapExploration#create-a-tool-to-identify-the-features-that-intersect-the-sketch-geometry)<br>
-* [Add overlay graphic with text](ProSnippets-MapExploration#add-overlay-graphic-with-text)<br>
 * [Change the cursor of a Tool](ProSnippets-MapExploration#change-the-cursor-of-a-tool)<br>
-* [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
  
 ### Sharing Snippets
 * [ArcGISPortalManager: Get the Current Active Portal](ProSnippets-Sharing#arcgisportalmanager-get-the-current-active-portal)<br>
@@ -641,11 +895,28 @@ The following ProSnippets are available:
 * [EsriHttpClient: Get a Service Layer and Add it to Pro](ProSnippets-Sharing#esrihttpclient-get-a-service-layer-and-add-it-to-pro)<br>
  
 ### UtilityNetwork Snippets
+
+#### [Obtaining Utility Networks](ProSnippets-UtilityNetwork#obtaining-utility-networks)
+
 * [Get a Utility Network from a Table](ProSnippets-UtilityNetwork#get-a-utility-network-from-a-table)<br>
 * [Get a Utility Network from a Layer](ProSnippets-UtilityNetwork#get-a-utility-network-from-a-layer)<br>
+
+#### [Elements](ProSnippets-UtilityNetwork#elements)
+
 * [Fetching a Row from an Element](ProSnippets-UtilityNetwork#fetching-a-row-from-an-element)<br>
+
+#### [Editing Associations](ProSnippets-UtilityNetwork#editing-associations)
+
+* [Create a utility network association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
+* [Create utility network features and associations in a single edit operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
+
+#### [Subnetworks and Tiers](ProSnippets-UtilityNetwork#subnetworks-and-tiers)
+
 * [Find a Tier given a Domain Network name and Tier name](ProSnippets-UtilityNetwork#find-a-tier-given-a-domain-network-name-and-tier-name)<br>
 * [Update all dirty subnetworks in a tier](ProSnippets-UtilityNetwork#update-all-dirty-subnetworks-in-a-tier)<br>
+
+#### [Tracing](ProSnippets-UtilityNetwork#tracing)
+
 * [Create a DownstreamTracer](ProSnippets-UtilityNetwork#create-a-downstreamtracer)<br>
 * [Create a Trace Argument](ProSnippets-UtilityNetwork#create-a-trace-argument)<br>
 * [Create a Condition to compare a Network Attribute against a set of values](ProSnippets-UtilityNetwork#create-a-condition-to-compare-a-network-attribute-against-a-set-of-values)<br>
@@ -654,12 +925,13 @@ The following ProSnippets are available:
 * [Create an output condition](ProSnippets-UtilityNetwork#create-an-output-condition)<br>
 * [Create a Propagator](ProSnippets-UtilityNetwork#create-a-propagator)<br>
 * [Using Function Results](ProSnippets-UtilityNetwork#using-function-results)<br>
+
+#### [Network Diagrams](ProSnippets-UtilityNetwork#network-diagrams)
+
 * [Get a list of inconsistent Network Diagrams](ProSnippets-UtilityNetwork#get-a-list-of-inconsistent-network-diagrams)<br>
 * [Retrieve Diagram Elements](ProSnippets-UtilityNetwork#retrieve-diagram-elements)<br>
 * [Change the Layout of a Network Diagram](ProSnippets-UtilityNetwork#change-the-layout-of-a-network-diagram)<br>
 * [Open a diagram window from a Network Diagram](ProSnippets-UtilityNetwork#open-a-diagram-window-from-a-network-diagram)<br>
-* [Create a utility network association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
-* [Create utility network features and associations in a single edit operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
  
 ### Raster Snippets
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
@@ -670,15 +942,127 @@ The following ProSnippets are available:
 * [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>
 * [Calculate Raster statistics](ProSnippets-Raster#calculate-raster-statistics)<br>
  
+### SceneLayers Snippets
+* [Create a Scene Layer](ProSnippets-SceneLayers#create-a-scene-layer)<br>
+
+#### [Building Discipline Scene Layer](ProSnippets-SceneLayers#building-discipline-scene-layer)
+
+* [Get BuildingDisciplineSceneLayer Discipline](ProSnippets-SceneLayers#get-buildingdisciplinescenelayer-discipline)<br>
+* [Enumerate the Discipline Layers from a Building SceneLayer](ProSnippets-SceneLayers#enumerate-the-discipline-layers-from-a-building-scenelayer)<br>
+
+#### [Building Scene Layer](ProSnippets-SceneLayers#building-scene-layer)
+
+* [Name of BuildingSceneLayer](ProSnippets-SceneLayers#name-of-buildingscenelayer)<br>
+* [Query Building Scene Layer for available Types and Values](ProSnippets-SceneLayers#query-building-scene-layer-for-available-types-and-values)<br>
+* [Create a Default Filter and Get Filter Count](ProSnippets-SceneLayers#create-a-default-filter-and-get-filter-count)<br>
+* [Get all the Filters that Contain WireFrame Blocks](ProSnippets-SceneLayers#get-all-the-filters-that-contain-wireframe-blocks)<br>
+* [Set and Clear Active Filter for BuildingSceneLayer](ProSnippets-SceneLayers#set-and-clear-active-filter-for-buildingscenelayer)<br>
+* [Get BuildingSceneLayer Filter ID and Filter](ProSnippets-SceneLayers#get-buildingscenelayer-filter-id-and-filter)<br>
+* [Modify BuildingSceneLayer Filter Name and Description](ProSnippets-SceneLayers#modify-buildingscenelayer-filter-name-and-description)<br>
+* [Create a Filter using Building Level and Category](ProSnippets-SceneLayers#create-a-filter-using-building-level-and-category)<br>
+* [Modify BuildingSceneLayer Filter Block](ProSnippets-SceneLayers#modify-buildingscenelayer-filter-block)<br>
+* [Remove BuildingSceneLayer Filter](ProSnippets-SceneLayers#remove-buildingscenelayer-filter)<br>
+
+#### [FeatureSceneLayer Editing](ProSnippets-SceneLayers#featurescenelayer-editing)
+
+* [Determine if a FeatureSceneLayer supports editing](ProSnippets-SceneLayers#determine-if-a-featurescenelayer-supports-editing)<br>
+* [Create a new Point feature in FeatureSceneLayer](ProSnippets-SceneLayers#create-a-new-point-feature-in-featurescenelayer)<br>
+* [Delete all the selected features in FeatureSceneLayer](ProSnippets-SceneLayers#delete-all-the-selected-features-in-featurescenelayer)<br>
+* [Edit the attributes of a FeatureSceneLayer](ProSnippets-SceneLayers#edit-the-attributes-of-a-featurescenelayer)<br>
+
+#### [FeatureSceneLayer](ProSnippets-SceneLayers#featurescenelayer)
+
+* [Name of FeatureSceneLayer](ProSnippets-SceneLayers#name-of-featurescenelayer)<br>
+* [Get the Data Source type](ProSnippets-SceneLayers#get-the-data-source-type)<br>
+* [Get the Associated Feature class](ProSnippets-SceneLayers#get-the-associated-feature-class)<br>
+* [Get Field Definitions](ProSnippets-SceneLayers#get-field-definitions)<br>
+* [Set a Definition Query](ProSnippets-SceneLayers#set-a-definition-query)<br>
+* [Select features via the MapView](ProSnippets-SceneLayers#select-features-via-the-mapview)<br>
+* [Has Associated FeatureService](ProSnippets-SceneLayers#has-associated-featureservice)<br>
+* [Search Rows on the FeatureSceneLayer](ProSnippets-SceneLayers#search-rows-on-the-featurescenelayer)<br>
+* [Hide Selected features and Show Hidden features](ProSnippets-SceneLayers#hide-selected-features-and-show-hidden-features)<br>
+* [Use MapView Selection SelectFeaturesEx or GetFeaturesEx](ProSnippets-SceneLayers#use-mapview-selection-selectfeaturesex-or-getfeaturesex)<br>
+* [Use Select or Search with a Spatial Query](ProSnippets-SceneLayers#use-select-or-search-with-a-spatial-query)<br>
+
+#### [PointCloudSceneLayer](ProSnippets-SceneLayers#pointcloudscenelayer)
+
+* [Name of PointCloudSceneLayer](ProSnippets-SceneLayers#name-of-pointcloudscenelayer)<br>
+* [Get Data Source type for PointCloudSceneLayer](ProSnippets-SceneLayers#get-data-source-type-for-pointcloudscenelayer)<br>
+* [Query all class codes and lables in the PointCloudSceneLayer](ProSnippets-SceneLayers#query-all-class-codes-and-lables-in-the-pointcloudscenelayer)<br>
+* [Set a Filter for PointCloudSceneLayer](ProSnippets-SceneLayers#set-a-filter-for-pointcloudscenelayer)<br>
+* [Update the ClassFlags for PointCloudSceneLayer](ProSnippets-SceneLayers#update-the-classflags-for-pointcloudscenelayer)<br>
+* [Get the filters for PointCloudSceneLayer](ProSnippets-SceneLayers#get-the-filters-for-pointcloudscenelayer)<br>
+* [Clear filters in PointCloudSceneLayer](ProSnippets-SceneLayers#clear-filters-in-pointcloudscenelayer)<br>
+* [Get PointCloudSceneLayer Renderer and RendererType](ProSnippets-SceneLayers#get-pointcloudscenelayer-renderer-and-renderertype)<br>
+* [Query PointCloudSceneLayer Renderer fields](ProSnippets-SceneLayers#query-pointcloudscenelayer-renderer-fields)<br>
+* [Create and Set a Stretch Renderer](ProSnippets-SceneLayers#create-and-set-a-stretch-renderer)<br>
+* [Create and Set a ClassBreaks Renderer](ProSnippets-SceneLayers#create-and-set-a-classbreaks-renderer)<br>
+
+#### [PointCloudSceneLayer Extended Properties](ProSnippets-SceneLayers#pointcloudscenelayer-extended-properties)
+
+* [Edit Color Modulation](ProSnippets-SceneLayers#edit-color-modulation)<br>
+* [Edit The Renderer to use Fixed Size](ProSnippets-SceneLayers#edit-the-renderer-to-use-fixed-size)<br>
+* [Edit the Renderer to Scale Size](ProSnippets-SceneLayers#edit-the-renderer-to-scale-size)<br>
+* [Edit Density settings](ProSnippets-SceneLayers#edit-density-settings)<br>
+ 
+### StreamLayers Snippets
+
+#### [Create Stream Layer](ProSnippets-StreamLayers#create-stream-layer)
+
+* [Create Stream Layer with URI](ProSnippets-StreamLayers#create-stream-layer-with-uri)<br>
+* [Create a stream layer with a definition query](ProSnippets-StreamLayers#create-a-stream-layer-with-a-definition-query)<br>
+* [Create a stream layer with a simple renderer](ProSnippets-StreamLayers#create-a-stream-layer-with-a-simple-renderer)<br>
+* [Setting a unique value renderer for latest observations](ProSnippets-StreamLayers#setting-a-unique-value-renderer-for-latest-observations)<br>
+
+#### [Stream Layer settings and properties](ProSnippets-StreamLayers#stream-layer-settings-and-properties)
+
+* [Find all Stream Layers that are Track Aware](ProSnippets-StreamLayers#find-all-stream-layers-that-are-track-aware)<br>
+* [Determine the Stream Layer type](ProSnippets-StreamLayers#determine-the-stream-layer-type)<br>
+* [Check the Stream Layer connection state](ProSnippets-StreamLayers#check-the-stream-layer-connection-state)<br>
+* [Start and stop streaming](ProSnippets-StreamLayers#start-and-stop-streaming)<br>
+* [Delete all current and previous observations](ProSnippets-StreamLayers#delete-all-current-and-previous-observations)<br>
+* [Get the Track Id Field](ProSnippets-StreamLayers#get-the-track-id-field)<br>
+* [Get The Track Type](ProSnippets-StreamLayers#get-the-track-type)<br>
+* [Set the Maximum Count of Previous Observations to be Stored in Memory](ProSnippets-StreamLayers#set-the-maximum-count-of-previous-observations-to-be-stored-in-memory)<br>
+* [Set the Maximum Age of Previous Observations to be Stored in Memory](ProSnippets-StreamLayers#set-the-maximum-age-of-previous-observations-to-be-stored-in-memory)<br>
+* [Set Various Stream Layer properties via the CIM](ProSnippets-StreamLayers#set-various-stream-layer-properties-via-the-cim)<br>
+
+#### [Rendering](ProSnippets-StreamLayers#rendering)
+
+* [Defining a unique value renderer definition](ProSnippets-StreamLayers#defining-a-unique-value-renderer-definition)<br>
+* [Setting a unique value renderer for latest observations](ProSnippets-StreamLayers#setting-a-unique-value-renderer-for-latest-observations)<br>
+* [Setting a unique value renderer for previous observations](ProSnippets-StreamLayers#setting-a-unique-value-renderer-for-previous-observations)<br>
+* [Setting a simple renderer to draw track lines](ProSnippets-StreamLayers#setting-a-simple-renderer-to-draw-track-lines)<br>
+* [Check Previous Observation and Track Line Visibility](ProSnippets-StreamLayers#check-previous-observation-and-track-line-visibility)<br>
+* [Make Track Lines and Previous Observations Visible](ProSnippets-StreamLayers#make-track-lines-and-previous-observations-visible)<br>
+* [Retrieve the current observation renderer](ProSnippets-StreamLayers#retrieve-the-current-observation-renderer)<br>
+* [Retrieve the previous observation renderer](ProSnippets-StreamLayers#retrieve-the-previous-observation-renderer)<br>
+* [Retrieve the track lines renderer](ProSnippets-StreamLayers#retrieve-the-track-lines-renderer)<br>
+
+#### [Subscribe and SearchAndSubscribe](ProSnippets-StreamLayers#subscribe-and-searchandsubscribe)
+
+* [Search And Subscribe for Streaming Data](ProSnippets-StreamLayers#search-and-subscribe-for-streaming-data)<br>
+* [Search And Subscribe With Cancellation](ProSnippets-StreamLayers#search-and-subscribe-with-cancellation)<br>
+* [Explicitly Cancel WaitForRowsAsync](ProSnippets-StreamLayers#explicitly-cancel-waitforrowsasync)<br>
+
+#### [Realtime FeatureClass](ProSnippets-StreamLayers#realtime-featureclass)
+
+* [Connect to a real-time feature class from a real-time datastore](ProSnippets-StreamLayers#connect-to-a-real-time-feature-class-from-a-real-time-datastore)<br>
+* [Check the Realtime Feature Class is Track Aware](ProSnippets-StreamLayers#check-the-realtime-feature-class-is-track-aware)<br>
+* [Get the Track Id Field from the Realtime Feature class](ProSnippets-StreamLayers#get-the-track-id-field-from-the-realtime-feature-class)<br>
+* [Subscribe to Streaming Data](ProSnippets-StreamLayers#subscribe-to-streaming-data)<br>
+* [Search Existing Data and Subscribe for Streaming Data](ProSnippets-StreamLayers#search-existing-data-and-subscribe-for-streaming-data)<br>
+* [Search And Subscribe With Cancellation](ProSnippets-StreamLayers#search-and-subscribe-with-cancellation)<br>
+ 
 ### Tasks Snippets
 * [Retrieve all the Task Items in a Project](ProSnippets-Tasks#retrieve-all-the-task-items-in-a-project)<br>
-* [Open a Task File (*.esriTasks)](ProSnippets-Tasks#open-a-task-file-esritasks)<br>
+* [Open a Task File - .esriTasks file](ProSnippets-Tasks#open-a-task-file---esritasks-file)<br>
 * [Open a Project Task Item](ProSnippets-Tasks#open-a-project-task-item)<br>
 * [Close a Task Item](ProSnippets-Tasks#close-a-task-item)<br>
 * [Export a Task Item](ProSnippets-Tasks#export-a-task-item)<br>
-* [Get Task Information (TaskProjectItem)](ProSnippets-Tasks#get-task-information-taskprojectitem)<br>
-* [Get Task Information (.esriTasks file)](ProSnippets-Tasks#get-task-information-esritasks-file)<br>
-* [Open a specific Task in a Task File (.esriTasks)](ProSnippets-Tasks#open-a-specific-task-in-a-task-file-esritasks)<br>
+* [Get Task Information - from a TaskProjectItem](ProSnippets-Tasks#get-task-information---from-a-taskprojectitem)<br>
+* [Get Task Information - from an .esriTasks file](ProSnippets-Tasks#get-task-information---from-an-esritasks-file)<br>
+* [Open a specific Task in a Task File - .esriTasks file](ProSnippets-Tasks#open-a-specific-task-in-a-task-file---esritasks-file)<br>
 * [Subscribe to Task Events](ProSnippets-Tasks#subscribe-to-task-events)<br>
  
 ### WorkflowManager Snippets

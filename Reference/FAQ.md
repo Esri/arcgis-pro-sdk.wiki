@@ -84,6 +84,14 @@ Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer t
 
 Yes. Automation is supported via Python and the arcpy.mp module.
 
+#### Can I include document content with my add-in
+
+Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-resources). Refer to Document content.
+
+#### Can I use my add-in to install Toolboxes?
+
+Yes. Consult [ProGuide Content and Image Resources](ProGuide-content-and-image-resources). Refer to Embedding Toolboxes.
+
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
 No, the Pro icons will not be released.
@@ -131,7 +139,7 @@ Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-commun
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](../../arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/Esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
 
 #### Where can I find the wiki documentation for a previous release of the SDK?
 Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/ArcGIS/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
@@ -150,21 +158,6 @@ Yes, the [ArcGIS Marketplace](https://marketplace.arcgis.com/) provides this cap
 
 
 ### Installation
-
-#### I have always installed ArcGIS Pro SDK for .NET using the MSI installer previously.  How do I install it now?
-
-Starting with version 2.0, ArcGIS Pro SDK for .NET is exclusively available in VSIX package format only. If you have previously installed ArcGIS Pro SDK for .NET using the MSI mechanism, uninstall it from the control panel.  Refer to the [ProGuide: Installation-and-Upgrade](ProGuide-Installation-and-Upgrade) for detailed instruction to install the SDK.
-
-#### How do I know if I have used the VSIX or MSI mechanism to install a previous version of ArcGIS Pro SDK for .NET?
-
-When you use the MSI mechanism to install ArcGIS Pro SDK, you will not be able to modify or uninstall it from within Visual Studio's Extensions and Updates dialog. 
-
-* In Visual Studio click Tools > Extensions and Updates to bring up the Extensions and Updates dialog. 
-* Select the ArcGIS Pro SDK for .NET item listed under the "Installed > All" folder option (Default). 
-* The Disable and Uninstall button will be grayed and disabled. This indicates that ArcGIS Pro SDK for .NET was installed using the MSI mechanism.
-	![msi-mechanism.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/msi-mechanism.png "MSI mechanism") 	
-* If the Disable\Uninstall button is not grayed out and is enabled, this indicates that ArcGIS Pro SDK for .NET was installed using the VSIX mechanism.
-	![vsix-mechanism.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-mechanism.png "VSIX mechanism") 
 
 #### How do I install ArcGIS Pro SDK for .NET?
 
@@ -188,23 +181,24 @@ In Visual Studio enable/disable auto-updates per extension in Tools -> Extension
 
 Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
 
-#### Why can't the ArcGIS Pro SDK for .NET package listed in Extensions and Updates within Visual Studio be uninstalled?
-
-It is likely that you have installed a previous version of ArcGIS Pro SDK for .NET using the msi program. So to uninstall it, you must use the Control Panel.
-
-![remove-with-control-panel.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/remove-with-control-panel.png "Uninstall MSI using control panel")  
-
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 
-**Scenario 1:** It is likely that you have already installed ArcGIS Pro 2.2 SDK (Final). Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic. Alternatively, you can select Extensions and Updates from the Tools menu in Visual Studio to check if ArcGIS Pro 2.2 SDK is already installed.
-
-**Scenario 2:**  If you have an older (1.4 or previous) version of ArcGIS Pro SDK installed using the MSI program, and you double click a 2.x version of proapp-sdk-templates.vsix you will get this message.  To fix this, access your Control panel to uninstall the 1.x version of ArcGIS Pro SDK, and then double click the 2.x version of proapp-sdk-templates.vsix to install it.
+It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic. Alternatively, you can select Manage Extensions from the Extensions menu in Visual Studio to check if ArcGIS Pro x.x SDK is already installed.
 
 #### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
 
 ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
 
 Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
+
+#### How can I create a new ArcGIS Pro SDK Visual Studio project with Visual Studio 2019?
+
+The workflow to create new projects in Visual Studio 2019 has changed.   
+* Access the **Create New Project** option from the Visual Studio start window.   
+    ![ArcGIS_Pro_Addins_CS1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject_VS2019.png "Create New Project")  
+* Filter all the available Project templates by using custom **ArcGIS Pro SDK** _Project Type_ Filter.  You should see ArcGIS Pro SDK templates. 
+
+    ![ArcGIS_Pro_Addins_CS1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
@@ -214,8 +208,8 @@ Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a pri
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2015 and Visual Studio 2017. Please refer to the [Requirements](../wiki#requirements) section for details.
-Note: With Pro 2.3, Visual Studio 2015 is deprecated. Support will be removed at 2.4.
+The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2017 and Visual Studio 2019. Please refer to the [Requirements](../wiki#requirements) section for details.
+Note: With Pro 2.3, Visual Studio 2015 was deprecated. Support is removed at 2.4.
 
 #### What is the minimum target .NET Framework?
 
@@ -223,7 +217,7 @@ Note: With Pro 2.3, Visual Studio 2015 is deprecated. Support will be removed at
 
 #### What version of C# is supported?
 
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (December 2018), the latest version of C# available with Visual Studio 2017 is version 7.3. C# 7.3 requires update 7.
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (June 2019), the latest version of C# using the .NET Framework available with Visual Studio 2019 is version 7.3. Note: C# 7.3 requires update 7 with Visual Studio 2017.
 
 ### Diagnosing Issues
 
@@ -292,15 +286,15 @@ No. You must use Python or ModelBuilder.
 
 #### Are geodatabase class extensions (class and workspace) supported in Pro?
 
-No. This is not planned.
+No.
 
 #### Are plug-in data sources supported in Pro?
 
-Yes. They are available at version 2.3.
+Yes. They are available since version 2.3.
 
 #### Are Custom Layers supported?
 
-No. This is not planned.
+No.
 
 #### Are custom ArcObjects raster functions be supported in Pro?
 

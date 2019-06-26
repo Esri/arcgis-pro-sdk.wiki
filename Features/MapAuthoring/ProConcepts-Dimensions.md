@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -133,5 +133,31 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
       }
     }
   });
+}
+```
+
+Using a RowBuffer and creating a new DimensionFeature in a DimensionFeatureClass is demonstrated below. The CIMDimensionShape is created from three points for position and initialization of other properties. The dimension style is referenced by ID. Additional properties may be set on the DimensionFeature as needed to customize the appearance such as a custom text point or Dimension line, marker, or extension options.
+
+```
+static void InsertDimensions(MapPoint beginPoint, MapPoint linePoint, MapPoint endPoint, int styleID, DimensionFeatureClass featureClass)
+{
+  //Create the row buffer
+  RowBuffer rowBuffer = featureClass.CreateRowBuffer();
+  Feature feature = featureClass.CreateRow(rowBuffer) as Feature;
+
+  DimensionFeature dimFeat = feature as DimensionFeature;
+
+  var dimensionShape = new CIMDimensionShape();
+  dimensionShape.BeginDimensionPoint = beginPoint;
+  dimensionShape.DimensionLinePoint = linePoint;
+  dimensionShape.EndDimensionPoint = endPoint;
+  dimensionShape.TextPoint = MapPointBuilder.CreateMapPoint(); //empty point
+  dimensionShape.ExtensionLineAngle = Math.PI * 90 / 180.0; //90 degrees in radians
+
+  dimFeat.SetDimensionType(DimensionType.Aligned);
+  dimFeat.SetStyleID(styleID);
+  dimFeat.SetDimensionShape(dimensionShape);
+  feature.Store();
+
 }
 ```

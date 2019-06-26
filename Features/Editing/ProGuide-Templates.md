@@ -4,9 +4,9 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 Templates are a central concept in the editing environment in ArcGIS Pro.  The Editor relies on the use of templates for creating features in feature layers or rows in standalone tables. 
@@ -106,6 +106,9 @@ Open the CreateTemplateWithCIM.cs file.  Replace the existing empty OnClick meth
 
     await QueuedTask.Run(() =>
     {
+      //remove existing templates and regenerate from the renderer
+      layer.AutoGenerateTemplates(true);
+
       //get the CIM layer definition
       var layerDef = layer.GetDefinition() as CIMFeatureLayer;
 
@@ -185,6 +188,9 @@ Open the CreateTemplateWithExt.cs file.  We will create a similar template on th
    
     await QueuedTask.Run(() =>
     {
+      //remove existing templates and regenerate from the renderer
+      layer.AutoGenerateTemplates(true);
+
       // load the schema
       var insp = new Inspector();
       insp.LoadSchema(layer);
@@ -251,6 +257,9 @@ Open the ModifyTemplateCIM.cs file and paste the following into the OnClick meth
 
      await QueuedTask.Run(() =>
      {
+       //remove existing templates and regenerate from the renderer
+       layer.AutoGenerateTemplates(true);
+
        // get the template
        var template = layer.GetTemplate("North Precinct");
        if (template != null)
@@ -436,6 +445,11 @@ Open the CreateGroupTemplateWithCIM.cs file and paste the following into the OnC
 
       await QueuedTask.Run(() =>
       {
+        //remove existing templates and regenerate from the renderer
+        precinctLayer.AutoGenerateTemplates(true);
+        fireLayer.AutoGenerateTemplates(true);
+        policeLayer.AutoGenerateTemplates(true);
+
         // get the templates that will make up the group template
         var precinctTemplate = precinctLayer.GetTemplate("North Precinct");
         var fireTemplate = fireLayer.GetTemplates().FirstOrDefault();
@@ -525,7 +539,58 @@ Debug and start ArcGIS Pro opening the previous project.  Click the Create Group
 
 ![templatesGroupTemplate](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Templates_GroupTemplate.png "Group Template")
 
-Close ArcGIS Pro and return to Visual Studio. 
+Close ArcGIS Pro and return to Visual Studio.
 
+**STEP 7**
 
-Just like we have extension methods for creating templates, we hope to add additional extension methods for group template creation in the 2.4 release of the software to make this an easier process. 
+Open the CreateGroupTemplateWithExt.cs file.  We will create a similar group template as the previous example using extension methods.
+
+Replace the existing empty OnClick method with the following.
+
+```cs
+    protected override async void OnClick()
+    {
+      MapView mapvView = MapView.Active;
+      if (mapvView == null)
+        return;
+
+      // get the layers
+      FeatureLayer precinctLayer = mapvView.Map.GetLayersAsFlattenedList().
+                              OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Portland Precincts");
+      FeatureLayer fireLayer = mapvView.Map.GetLayersAsFlattenedList().
+                        OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Fire Stations");
+      FeatureLayer policeLayer = mapvView.Map.GetLayersAsFlattenedList().
+                        OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Police Stations");
+      if ((precinctLayer == null) || (fireLayer == null) || (policeLayer == null))
+        return;
+
+      await QueuedTask.Run(() =>
+      {
+        // group templates are stored on the primary layer
+        var layerDef = precinctLayer.GetDefinition() as CIMFeatureLayer;
+
+        // create group template from primary layer
+        var myGroupTemplateDef = precinctLayer.CreateGroupTemplateDefinition("My Group Template", "North Precinct", "some desc", new[] { "Group", "Polygon" });
+
+        // set the default construction tool
+        myGroupTemplateDef.SetDefaultToolDamlID("esri_editing_SketchPolygonTool");
+
+        // remove construction tools from being available with this template
+        List<string> filter = new List<string>();
+        // guid = esri_editing_SketchFreehandPolygonTool
+        filter.Add("0A7C16B9-1CFD-467f-8ECE-6BA376192431");
+        // esri_editing_SketchAutoCompleteFreehandPolygonTool
+        filter.Add("ACD53634-CBC7-44d5-BDE9-692FA8D45850");
+        // esri_editing_SketchTracePolygonTool
+        filter.Add("E22F7D98-007D-427C-8282-13704F7C84C3");
+        myGroupTemplateDef.ToolFilter = filter.ToArray();
+
+        // add component parts
+        myGroupTemplateDef = myGroupTemplateDef.AddComponentTemplate(fireLayer, "Fire Stations", GroupTemplateBuilderMethods.builderPointAtPolygonCentroid);
+        myGroupTemplateDef = myGroupTemplateDef.AddComponentTemplate(policeLayer, "Police Stations", GroupTemplateBuilderMethods.builderPointAtPolygonStart);
+
+        // add group template to layer
+        var template = precinctLayer.CreateTemplate(myGroupTemplateDef);
+      });
+    }
+```

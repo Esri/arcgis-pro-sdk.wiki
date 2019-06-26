@@ -6,15 +6,17 @@ Language:      C# and Visual Basic
 Subject:       Raster
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
  * [Raster Datasets](#raster-datasets)
     * [Opening Raster Datasets](#opening-raster-datasets)
+ * [Mosaic Datasets](#mosaic-datasets)
+    * [Opening Mosaic Datasets](#opening-mosaic-datasets)
  * [Raster](#myraster)
  * [PixelBlock](#pixelblock)
  * [Raster Cursor](#raster-cursor)
@@ -75,6 +77,59 @@ RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample"
 ```
 
 In addition to being accessed through a workspace, the `RasterDataset` can also be retrieved from a `Raster` using the `GetRasterDataset` method.
+
+## Mosaic Datasets
+The `MosaicDataset` class represents a mosaic dataset on disk or in a geodatabase. A flag indicating whether a `MosaicDataset` is referenced can accessed using the `MosaicDatasetDefinition` class. The `MosaicDatasetDefinition` associated with a `MosaicDataset` can be obtained using the `GetDefinition` method.
+
+### Opening Mosaic Datasets
+A `MosaicDataset` can be opened using the `FileSystemDataStore` class for a file raster dataset or `Geodatabase` class for a geodatabase raster dataset.
+
+```C#
+// Create a FileGeodatabaseConnectionPath using the path to the gdb.
+FileGeodatabaseConnectionPath connectionPath = new FileGeodatabaseConnectionPath(new System.Uri(dataStorePath));
+// Create a new Geodatabase object using the FileGeodatabaseConnectionPath.
+Geodatabase gdb = new Geodatabase(connectionPath);
+// Open the Mosaic dataset.
+MosaicDataset mosaicDatasetToOpen = gdb.OpenDataset<MosaicDataset>(name);
+```
+
+```C#
+// Create a FileSystemConnectionPath using the path to the folder.
+FileSystemConnectionPath connectionPath = 
+    new FileSystemConnectionPath(new System.Uri(@"c:\test"), FileSystemDatastoreType.Raster);
+// Create a new FileSystemDatastore using the FileSystemConnectionPath.
+FileSystemDatastore dataStore = new FileSystemDatastore(connectionPath);
+// Open the Mosaic dataset.
+MosaicDataset mosaicDatasetToOpen = dataStore.OpenDataset<MosaicDataset>("testmosaicdataset.amd");
+```
+
+The `MosaicDataset` class has methods that allow you to access the tables associated with a mosaic dataset:
+
+ - **GetCatalog**: This method returns a feature class representing the catalog (attribute) table of the mosaic dataset.
+ - **GetBoundary**: This method returns a feature class representing the boundary table of the mosaic dataset.
+ - **GetSeamline**: This  method returns a feature class representing the seamline table of the mosaic dataset if it exists.
+ - **GetStereoTable**: This  method returns a feature class representing the stereo table of the mosaic dataset if it exists.
+
+To access the image related properties of the mosaic dataset, cast the `MosaicDataset` class to the `Raster` class. This will allow you to access image related properties and pixels of the mosaiced image.
+
+To access the raster dataset from the raster field of the mosac dataset catalog table, use the `RasterValue` class.
+
+```C#
+// Get the catalog table from the mosaic dataset
+FeatureClass mdCatalog = mosaicDataset.GetCatalog();
+// Use the row cursor to get rows from the catalog.
+RowCursor catalogCursor = mdCatalog.Search();
+while (catalogCursor.MoveNext())
+{
+    // Get the feature from the current row.
+    Feature currFeature = catalogCursor.Current as Feature;
+    // Get the value for the Raster field.
+    var rasterFieldVal = currFeature["RASTER"];
+    RasterValue rasterVal = rasterFieldVal as RasterValue;
+    // Use the RasterValue class to get the raster dataset.
+    RasterDataset rasterValrasterDataset = rasterVal.GetRasterDataset();
+}
+```
 
 <a id="myraster"></a>
 ## Raster

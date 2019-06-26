@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 This ProGuide demonstrates how to create a construction tool with options allowing users to provide values at run-time.  This feature functionality is new at ArcGIS Pro 2.0.   The interface `IEditingCreateToolControl` has been added to allow this feature.  Use this in conjunction with a new daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 

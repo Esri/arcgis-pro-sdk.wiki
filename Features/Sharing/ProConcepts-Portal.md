@@ -8,8 +8,8 @@ Language:      C# and Visual Basic
 Subject:       Sharing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018 
-ArcGIS Pro:    2.3  
+Date:          6/06/2019 
+ArcGIS Pro:    2.4  
 Visual Studio: 2017
  ```
 

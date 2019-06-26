@@ -4,9 +4,9 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 This ProGuide demonstrates how to use the TableControl to display content from a Catalog view. The code used to illustrate this guide can be found at the [Table Control Sample](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). 
@@ -360,7 +360,7 @@ Build the sample and fix any compile errors. Debug the add-in and start ArcGIS P
 Stop debugging and return to Visual Studio. 
 
 
-**Known Issues at 2.3**
+**Known Issues AT 2.3**
 
 - GetAllObjectIDs, GetSelectedObjectIDs, GetSelectedRowIndexes and Select methods are currently non-operational and throw invalid exceptions. 
 - Setting ViewMode before the table data is loaded will be ignored.  For example, it is currently not possible to have the TableControl start in SelectedRecords mode. However, you can bind to ViewMode and modify the value after content has been loaded. 

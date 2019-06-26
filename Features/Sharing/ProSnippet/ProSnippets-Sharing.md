@@ -4,22 +4,22 @@ Language:              C#
 Subject:               Sharing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## ArcGISPortalManager: Get the Current Active Portal
+### ArcGISPortalManager: Get the Current Active Portal
 ```cs
 var active_portal = ArcGISPortalManager.Current.GetActivePortal();
 string uri = active_portal.PortalUri.ToString();
 
 ```
   
-## ArcGISPortalManager: Get a list of all your Portals
+### ArcGISPortalManager: Get a list of all your Portals
 ```cs
 var portals = ArcGISPortalManager.Current.GetPortals();
 //Make a list of all the Uris
@@ -27,14 +27,14 @@ var portalUris = portals.Select(p => p.PortalUri.ToString()).ToList();
 
 ```
   
-## ArcGISPortalManager: Add a portal to the list of portals
+### ArcGISPortalManager: Add a portal to the list of portals
 ```cs
 var portalUri = new Uri("http://myportal.esri.com/portal/", UriKind.Absolute);
 ArcGISPortalManager.Current.AddPortal(portalUri);
 
 ```
   
-## ArcGISPortalManager: Get a portal and Sign In, Set it Active
+### ArcGISPortalManager: Get a portal and Sign In, Set it Active
 ```cs
 //Find the portal to sign in with using its Uri...
 var portal = ArcGISPortalManager.Current.GetPortal(new Uri(uri, UriKind.Absolute));
@@ -51,7 +51,7 @@ if (!portal.IsSignedOn())
 
 ```
   
-## ArcGISPortalManager: Listen for the Portal Events
+### ArcGISPortalManager: Listen for the Portal Events
 ```cs
 ArcGIS.Desktop.Core.Events.ActivePortalChangedEvent.Subscribe((args) =>
 {
@@ -74,7 +74,7 @@ ArcGIS.Desktop.Core.Events.ArcGISPortalRemovedEvent.Subscribe((args) =>
 
 ```
   
-## Portal: Get the Current signed in User from the active portal
+### Portal: Get the Current signed in User from the active portal
 ```cs
 var portal = ArcGISPortalManager.Current.GetActivePortal();
 //Force login
@@ -85,7 +85,7 @@ var user = portal.GetSignOnUsername();
 
 ```
   
-## Portal: Get the "online" portal view for the current user
+### Portal: Get the "online" portal view for the current user
 ```cs
 //If no-one is signed in, this will be the default view for
 //the anonymous user.
@@ -94,7 +94,7 @@ var portalInfo = await online.GetPortalInfoAsync();
 
 ```
   
-## Portal: Get the portal view of online for the current user
+### Portal: Get the portal view of online for the current user
 ```cs
 //If no-one is signed in, this will be the default view for
 //the anonymous user.
@@ -103,7 +103,7 @@ var portalInfo = await online.GetPortalInfoAsync();
 
 ```
   
-## Portal: Get the organization id for the current user
+### Portal: Get the organization id for the current user
 ```cs
 var portal = ArcGISPortalManager.Current.GetPortal(new Uri(portalUri));
 var portalInfo = await portal.GetPortalInfoAsync();
@@ -111,7 +111,7 @@ var orgid = portalInfo.OrganizationId;
 
 ```
   
-## Portal: Get the user content for the active user from the active portal
+### Portal: Get the user content for the active user from the active portal
 ```cs
 var portal = ArcGISPortalManager.Current.GetActivePortal();
 var owner = portal.GetSignOnUsername();
@@ -132,7 +132,7 @@ foreach (var pi in userContent.PortalItems) {
 
 ```
   
-## Portal: Download any package items in the user content
+### Portal: Download any package items in the user content
 ```cs
 //user content previously from...
 //var userContent = await portal.GetUserContentAsync(owner);
@@ -157,7 +157,7 @@ foreach (var di in userContent.PortalItems.Where(pi => packages.Contains(pi.Port
 
 ```
   
-## Portal: Get the groups for the specified user
+### Portal: Get the groups for the specified user
 ```cs
 //elsewhere...
 //var owner = portal.GetSignOnUsername();
@@ -168,7 +168,7 @@ foreach (var group in groups) {
 
 ```
   
-## Portal: Execute a portal search
+### Portal: Execute a portal search
 ```cs
 var portal = ArcGISPortalManager.Current.GetPortal(portalUri);
 var owner = portal.GetSignOnUsername();
@@ -202,7 +202,7 @@ foreach (var pi in portalItems) {
 
 ```
   
-## EsriHttpClient: Get the Current signed on User
+### EsriHttpClient: Get the Current signed on User
 ```cs
 //Reference Newtonsoft - Json.Net
 //Reference System.Net.Http
@@ -222,7 +222,7 @@ EsriHttpResponseMessage response = new EsriHttpClient().Get(selfURL.Uri.ToString
 
 ```
   
-## Get the Groups for the Current Signed on User
+### Get the Groups for the Current Signed on User
 ```cs
 //Assume that you have executed the "Get the Current signed on User" snippet and have 'userName'
 UriBuilder groupsURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePortal().PortalUri)
@@ -237,7 +237,7 @@ var groupResponse = new EsriHttpClient().Get(groupsURL.Uri.ToString());
 
 ```
   
-## EsriHttpClient: Query for esri content on the active Portal
+### EsriHttpClient: Query for esri content on the active Portal
 ```cs
 //http://www.arcgis.com/sharing/search?q=owner:esri&f=json
 
@@ -268,7 +268,7 @@ EsriHttpClient httpClient = new EsriHttpClient();
 
 ```
   
-## EsriHttpClient: Get a Web Map for the Current User and Add it to Pro
+### EsriHttpClient: Get a Web Map for the Current User and Add it to Pro
 ```cs
 UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePortal().PortalUri)
 {
@@ -311,7 +311,7 @@ EsriHttpClient httpClient = new EsriHttpClient();
 
 ```
   
-## EsriHttpClient: Get a Service Layer and Add it to Pro
+### EsriHttpClient: Get a Service Layer and Add it to Pro
 ```cs
 UriBuilder searchURL = new UriBuilder(ArcGISPortalManager.Current.GetActivePortal().PortalUri)
 {

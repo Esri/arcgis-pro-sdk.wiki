@@ -9,9 +9,9 @@ Language:      C# and Visual Basic
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -31,6 +31,7 @@ Visual Studio: 2015, 2017
     * [Element selection and navigation](#element-selection-and-navigation)
  * [A complete, working example](#a-complete-working-example)
  * [Map Series](#map-series)
+ * [Reports](#reports)
 
 ## Layout class
 
@@ -516,3 +517,17 @@ For example, the following code exports a custom range of pages from a map serie
  });
 
 ```
+
+
+
+## Reports
+
+[Reports](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18662.html) are formatted multi-page documents generated from tabular data. Use the [ReportDataSource](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26274.html) class to define properties such as the fields displayed in the report or a definition query that filters the underlying data before [creating the report](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26306.html). 
+
+```c#
+Report CreateReport(string name, ReportDataSource reportDataSource, CIMPage page,
+                    IEnumerable<ReportFieldStatistic> statistics, ReportTemplate
+                    template, string styling);
+```
+
+A new report project item is generated, but a report view is not initialized. To load a report, use the [GetReport()](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18677.html) method. A report can also be [exported to PDF](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26262.html) with [additional export options](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26291.html).

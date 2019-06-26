@@ -4,11 +4,11 @@ Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          12/17/2018
-ArcGIS Pro:    2.3
+ArcGIS Pro:    2.4
 Visual Studio: 2017
 ```
 
-This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin data source to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin](../../arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
+This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin data source to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin](../../arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
 
 **Prerequisite**
 

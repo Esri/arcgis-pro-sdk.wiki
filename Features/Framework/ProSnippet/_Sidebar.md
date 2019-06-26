@@ -13,6 +13,7 @@
 * [Get ArcGIS Pro version](ProSnippets-Framework#get-arcgis-pro-version)<br>
 * [Close a specific pane](ProSnippets-Framework#close-a-specific-pane)<br>
 * [Activate a pane](ProSnippets-Framework#activate-a-pane)<br>
+* [Get Information on the Currently Installed Add-ins](ProSnippets-Framework#get-information-on-the-currently-installed-add-ins)<br>
 * [Find a dockpane](ProSnippets-Framework#find-a-dockpane)<br>
 * [Dockpane properties and methods](ProSnippets-Framework#dockpane-properties-and-methods)<br>
 * [Dockpane undo / redo](ProSnippets-Framework#dockpane-undo--redo)<br>

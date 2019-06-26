@@ -4,15 +4,15 @@ Language:              C#
 Subject:               CoreHost  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Initializing Core Host
+### Initializing Core Host
 ```cs
 using ArcGIS.Core.Data;
 //There must be a reference to ArcGIS.CoreHost.dll

@@ -2,12 +2,13 @@
 
 ### ProSnippets: Editing
 
-* [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
-* [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
-* [Create feature from modified inspector](ProSnippets-Editing#create-feature-from-modified-inspector)<br>
-* [Create features from a CSV file](ProSnippets-Editing#create-features-from-a-csv-file)<br>
-* [Search for layer features and update a field](ProSnippets-Editing#search-for-layer-features-and-update-a-field)<br>
+
+#### [Edit Operation Methods](ProSnippets-Editing#edit-operation-methods)
+
 * [Edit Operation Create Features](ProSnippets-Editing#edit-operation-create-features)<br>
+* [Create a feature using the current template](ProSnippets-Editing#create-a-feature-using-the-current-template)<br>
+* [Create feature from a modified inspector](ProSnippets-Editing#create-feature-from-a-modified-inspector)<br>
+* [Create features from a CSV file](ProSnippets-Editing#create-features-from-a-csv-file)<br>
 * [Edit Operation Clip Features](ProSnippets-Editing#edit-operation-clip-features)<br>
 * [Edit Operation Cut Features](ProSnippets-Editing#edit-operation-cut-features)<br>
 * [Edit Operation Delete Features](ProSnippets-Editing#edit-operation-delete-features)<br>
@@ -16,6 +17,7 @@
 * [Edit Operation Merge Features](ProSnippets-Editing#edit-operation-merge-features)<br>
 * [Edit Operation Modify single feature](ProSnippets-Editing#edit-operation-modify-single-feature)<br>
 * [Edit Operation Modify multiple features](ProSnippets-Editing#edit-operation-modify-multiple-features)<br>
+* [Search for layer features and update a field](ProSnippets-Editing#search-for-layer-features-and-update-a-field)<br>
 * [Move features](ProSnippets-Editing#move-features)<br>
 * [Move feature to a specific coordinate](ProSnippets-Editing#move-feature-to-a-specific-coordinate)<br>
 * [Edit Operation Planarize Features](ProSnippets-Editing#edit-operation-planarize-features)<br>
@@ -27,18 +29,42 @@
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
+
+#### [Row Events](ProSnippets-Editing#row-events)
+
 * [Stop a delete](ProSnippets-Editing#stop-a-delete)<br>
 * [Determine if Geometry Changed while editing](ProSnippets-Editing#determine-if-geometry-changed-while-editing)<br>
+* [Create a record in a separate table within Row Events](ProSnippets-Editing#create-a-record-in-a-separate-table-within-row-events)<br>
+* [Modify a record within Row Events](ProSnippets-Editing#modify-a-record-within-row-events)<br>
+
+#### [Inspector](ProSnippets-Editing#inspector)
+
+* [Load a feature from a layer into the inspector](ProSnippets-Editing#load-a-feature-from-a-layer-into-the-inspector)<br>
 * [Load map selection into Inspector](ProSnippets-Editing#load-map-selection-into-inspector)<br>
-* [Load the first feature of a layer into the inspector](ProSnippets-Editing#load-the-first-feature-of-a-layer-into-the-inspector)<br>
-* [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
 * [Get selected feature's attribute value](ProSnippets-Editing#get-selected-features-attribute-value)<br>
-* [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
+* [Load map selection into Inspector and Change Attributes](ProSnippets-Editing#load-map-selection-into-inspector-and-change-attributes)<br>
+
+#### [Accessing Blob Fields](ProSnippets-Editing#accessing-blob-fields)
+
+* [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
+* [Read and Write blob fields with a row cursor in a callback](ProSnippets-Editing#read-and-write-blob-fields-with-a-row-cursor-in-a-callback)<br>
+
+#### [Undo / Redo](ProSnippets-Editing#undo--redo)
+
 * [Undo/Redo the Most Recent Operation](ProSnippets-Editing#undoredo-the-most-recent-operation)<br>
+
+#### [Edit Templates](ProSnippets-Editing#edit-templates)
+
+* [Find edit template by name on a layer](ProSnippets-Editing#find-edit-template-by-name-on-a-layer)<br>
 * [Change Default Edit tool for a template](ProSnippets-Editing#change-default-edit-tool-for-a-template)<br>
+* [Hide or show editing tools on templates](ProSnippets-Editing#hide-or-show-editing-tools-on-templates)<br>
 * [Create New Template using layer.CreateTemplate](ProSnippets-Editing#create-new-template-using-layercreatetemplate)<br>
 * [Create Annotation Template](ProSnippets-Editing#create-annotation-template)<br>
+
+#### [Annotation](ProSnippets-Editing#annotation)
+
 * [Annotation Construction Tool](ProSnippets-Editing#annotation-construction-tool)<br>
+* [Programmatically start Edit Annotation](ProSnippets-Editing#programmatically-start-edit-annotation)<br>
 * [Update Annotation Text](ProSnippets-Editing#update-annotation-text)<br>
 * [Modify Annotation Shape](ProSnippets-Editing#modify-annotation-shape)<br>
 * [Modify Annotation Text Graphic](ProSnippets-Editing#modify-annotation-text-graphic)<br>
@@ -46,6 +72,7 @@
 * [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
 * [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
 * [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)<br>
+* [Utility Network](ProSnippets-Editing#utility-network)<br>
 * [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)<br>
 * [Create Utility Network Features and Associations in a Single Edit Operation](ProSnippets-UtilityNetwork#create-utility-network-features-and-associations-in-a-single-edit-operation)<br>
 

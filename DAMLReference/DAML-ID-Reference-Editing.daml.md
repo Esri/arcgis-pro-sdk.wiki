@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/23/2019
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/23/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 
@@ -45,8 +45,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <li><a href="#toolbars">toolbars</a></li>
 </ul>
 
-<h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -66,6 +66,10 @@ Condition: esri_editing_TopologyCondition
 
 Name: Align Features
 ID: esri_editing_AlignFeaturesCommand
+Condition: esri_editing_EditingMapCondition
+
+Name: Align Parcels
+ID: esri_editing_AlignParcels
 Condition: esri_editing_EditingMapCondition
 
 Name: All Caps
@@ -90,6 +94,9 @@ ID: esri_editing_annotationDeleteLeaderButton
 Name: Flip Annotation
 ID: esri_editing_annotationFlipAnnotationButton
 
+Name: Flip Annotation
+ID: esri_editing_annotationFlipAnnotationToolbarButton
+
 Name: Follow Feature Mode
 ID: esri_editing_annotationFollowFeatureModeButton
 
@@ -107,6 +114,12 @@ ID: esri_editing_annotationMakeStraightButton
 
 Name: Stack
 ID: esri_editing_annotationStackButton
+
+Name: Toggle Side
+ID: esri_editing_annotationTabToggleSide
+
+Name: Toggle Side
+ID: esri_editing_annotationToggleSide
 
 Name: Unstack
 ID: esri_editing_annotationUnstackButton
@@ -181,8 +194,15 @@ ID: esri_editing_Attributes_UnselectContextMenuItem
 Name: Zoom To
 ID: esri_editing_Attributes_ZoomToSelectionContextMenuItem
 
+Name: Transfer Attributes
+ID: esri_editing_AttributeTransfer
+Condition: esri_editing_EditingMapCondition
+
 Name: Start Deleting Vertices
 ID: esri_editing_beginDeleteMode
+
+Name: Start Adding Vertices
+ID: esri_editing_beginInsertMode
 
 Name: Bezier Curve Segment
 ID: esri_editing_BezierConstructor
@@ -205,8 +225,14 @@ ID: esri_editing_changesegment_ToCircularArcCommand
 Name: To Line
 ID: esri_editing_changesegment_ToLineCommand
 
+Name: Circular Arc...
+ID: esri_editing_CircularArcContextMenuItem
+
 Name: Cancel
 ID: esri_editing_ClearSketch
+
+Name: Delete Slice
+ID: esri_editing_clearSlice
 
 Name: Clip
 ID: esri_editing_ClipCommand
@@ -235,6 +261,14 @@ Condition: esri_editing_EditingMapCondition
 Name: Create all templates
 ID: esri_editing_CreateAllTemplates
 
+Name: New Record
+ID: esri_editing_createNewRecord
+Condition: esri_editing_parcelToolsVisibleCondition
+
+Name: Create Seeds
+ID: esri_editing_createParcelSeeds
+Condition: esri_editing_activeParcelRecordCondition
+
 Name: Customize...
 ID: esri_editing_CustomizeGalleryButton
 Condition: esri_editing_EditingMapCondition
@@ -252,6 +286,10 @@ ID: esri_editing_DeflectionContextMenuItem
 
 Name: Delete all templates
 ID: esri_editing_DeleteAllTemplates
+
+Name: Delete Parcels
+ID: esri_editing_deleteParcels
+Condition: esri_editing_EditingMapCondition
 
 Name: Delete Vertex
 ID: esri_editing_DeleteVertexContextMenuItem
@@ -275,10 +313,17 @@ ID: esri_editing_DirectionDistanceContextMenuItem
 
 Name: Discard
 ID: esri_editing_DiscardEditsBtn
-Condition: esri_editing_HasEditsCondition
+Condition: esri_editing_CanDiscardCondition
 
 Name: Distance...
 ID: esri_editing_DistanceContextMenuItem
+
+Name: Distance Distance
+ID: esri_editing_DistanceDistanceConstructor
+Condition: esri_editing_EditingMapCondition
+
+Name: Switch Solution
+ID: esri_editing_DistanceDistanceSwitchSolution
 
 Name: Divide
 ID: esri_editing_DivideCommand
@@ -286,7 +331,7 @@ Condition: esri_editing_EditingMapCondition
 
 Name: Duplicate Parcels
 ID: esri_editing_duplicateParcels
-Condition: esri_editing_EditingMapCondition
+Condition: esri_editing_activeParcelRecordCondition
 
 Name: Duplicate Vertical
 ID: esri_editing_DuplicateVerticalCommand
@@ -338,6 +383,9 @@ ID: esri_editing_EllipseWidthContextMenuItem
 Name: Stop Deleting Vertices
 ID: esri_editing_endDeleteMode
 
+Name: Stop Adding Vertices
+ID: esri_editing_endInsertMode
+
 Name: End Point Arc Segment
 ID: esri_editing_EndPointArcConstructor
 Condition: esri_editing_LineSketch_condition
@@ -380,6 +428,10 @@ ID: esri_editing_errorInspectorToggleEditorTracking
 
 Name: Show Shape Length/Area
 ID: esri_editing_errorInspectorToggleShapeLengthArea
+
+Name: Show Status
+ID: esri_editing_errorInspectorToggleShowStatus
+Condition: esri_editing_ReviewerHasRegistryKeyCondition
 
 Name: Rules
 ID: esri_editing_errorInspectorTopologyRuleFilter
@@ -428,6 +480,9 @@ Condition: esri_editing_EditingMapCondition
 Name: Flash Feature
 ID: esri_editing_FlashFeatureButton
 
+Name: Follow Feature Options...
+ID: esri_editing_FollowFeatureOptionsButton
+
 Name: Generalize
 ID: esri_editing_GeneralizeCommand
 Condition: esri_editing_2DMapCondition
@@ -452,11 +507,11 @@ Name: Set Rotation
 ID: esri_editing_GridSetRotationCommand
 Condition: esri_editing_EditingMapCondition
 
-Name: Digitize the ground line and the grid line
+Name: Draw the ground line and the grid line
 ID: esri_editing_GroundToGrid_DigitizeGroundAndGrid
 Condition: esri_editing_EditingMapCondition
 
-Name: Enter the ground line and digitize the grid line
+Name: Enter the ground line and draw the grid line
 ID: esri_editing_GroundToGrid_EnterGroundDigitizeGrid
 Condition: esri_editing_EditingMapCondition
 
@@ -474,6 +529,10 @@ ID: esri_editing_HideVertices
 
 Name: Add Vertex
 ID: esri_editing_InsertVertexContextMenuItem
+
+Name: Intersection
+ID: esri_editing_IntersectionConstructor
+Condition: esri_editing_EditingMapCondition
 
 Name: Large Icons
 ID: esri_editing_largeView
@@ -510,7 +569,7 @@ Name: Properties
 ID: esri_editing_manage_records_RecordProperties
 Condition: esri_editing_EditingMapCondition
 
-Name: Select Parcel Features
+Name: Select Features In Records
 ID: esri_editing_manage_records_SelectFeaturesInRecords
 
 Name: Select Records
@@ -540,12 +599,18 @@ Condition: esri_editing_EditingMapCondition
 Name: Properties
 ID: esri_editing_MpModelSelectorProperties
 
-Name: Point
-ID: esri_editing_MultipointConstructor
+Name: Offset
+ID: esri_editing_OffsetCommand
 Condition: esri_editing_EditingMapCondition
 
 Name: Set Editing Options
 ID: esri_editing_openEditingOptionsButton
+
+Name: Set Editor Settings
+ID: esri_editing_openEditingSettingsButton
+
+Name: Field Mapping...
+ID: esri_editing_openFieldMappingSettingsButton
 
 Name: Pan to Feature
 ID: esri_editing_PanToFeatureButton
@@ -553,7 +618,43 @@ ID: esri_editing_PanToFeatureButton
 Name: Parallel
 ID: esri_editing_ParallelContextMenuItem
 
-Name: Build
+Name: Attribute Table Showing Selection
+ID: esri_editing_parcel_HUD_ActiveRecordAttributeTable
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Properties
+ID: esri_editing_parcel_HUD_ActiveRecordProperties
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Assign Selection To Record
+ID: esri_editing_parcel_HUD_AssignFeaturesToActiveRecord
+Condition: esri_editing_activeRecordAndParcelPolygonsOrLinesSelectedCondition
+
+Name: Manage Records
+ID: esri_editing_parcel_HUD_ManageRecords
+Condition: esri_editing_parcelToolsVisibleCondition
+
+Name: Pan To Record
+ID: esri_editing_parcel_HUD_PanToActiveRecord
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Select Record
+ID: esri_editing_parcel_HUD_SelectActiveRecord
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Select Features In Active Record
+ID: esri_editing_parcel_HUD_SelectFeaturesInActvieRecord
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Zoom To Record
+ID: esri_editing_parcel_HUD_ZoomToActiveRecord
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Build Active
+ID: esri_editing_parcelBuildActiveRecordButton
+Condition: esri_editing_activeParcelRecordCondition
+
+Name: Build Extent
 ID: esri_editing_parcelBuildButton
 Condition: esri_editing_EditingMapCondition
 
@@ -574,6 +675,10 @@ ID: esri_editing_PerpendicularContextMenuItem
 
 Name: Planarize
 ID: esri_editing_PlanarizeLineFeatures
+Condition: esri_editing_EditingMapCondition
+
+Name: Point
+ID: esri_editing_PointConstructor
 Condition: esri_editing_EditingMapCondition
 
 Name: Multipatch Texture
@@ -653,7 +758,7 @@ Condition: esri_editing_LineSketch_condition
 
 Name: Save
 ID: esri_editing_SaveEditsBtn
-Condition: esri_editing_HasEditsCondition
+Condition: esri_editing_CanSaveCondition
 
 Name: Scale...
 ID: esri_editing_ScaleFactorCommand
@@ -669,13 +774,17 @@ Name: Select Features
 ID: esri_editing_SelectFeaturesInActiveRecord
 Condition: esri_editing_activeParcelRecordCondition
 
+Name: Sequential Numbering
+ID: esri_editing_SeqNum
+Condition: esri_mapping_mapPane
+
 Name: Set Current
 ID: esri_editing_SetParcelsAsCurrent
-Condition: esri_editing_parcelPolygonsSelectedCondition
+Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
 
 Name: Set Historic
 ID: esri_editing_SetParcelsAsHistoric
-Condition: esri_editing_activeRecordAndParcelPolygonsSelectedCondition
+Condition: esri_editing_activeRecordAndParcelPolygonsOrLinesSelectedCondition
 
 Name: Attributes
 ID: esri_editing_ShowAttributes
@@ -698,7 +807,7 @@ ID: esri_editing_ShowEditFeaturesFromGallery
 Condition: esri_editing_EditingMapCondition
 
 Name: Error Inspector
-ID: esri_editing_ShowErrorInspector
+ID: esri_editing_ShowErrorInspectorBtn
 
 Name: Error Inspector
 ID: esri_editing_ShowGdbErrorsErrorInspectorBtn
@@ -727,6 +836,26 @@ ID: esri_editing_ShowTopologyErrorInspectorBtn
 Name: Show Vertices
 ID: esri_editing_ShowVertices
 Condition: esri_editing_showVertices_condition
+
+Name: Circle Tool
+ID: esri_editing_SketchCircleLine
+Condition: esri_editing_EditingMapCondition
+
+Name: Circle Tool
+ID: esri_editing_SketchCirclePolygon
+Condition: esri_editing_EditingMapCondition
+
+Name: Three Point Circle Tool
+ID: esri_editing_SketchLineThreePointCircle
+Condition: esri_editing_EditingMapCondition
+
+Name: Three Point Circle Polygon Tool
+ID: esri_editing_SketchPolygonThreePointCircle
+Condition: esri_editing_EditingMapCondition
+
+Name: Slice Multipatch
+ID: esri_editing_SliceMultipatchCommand
+Condition: esri_editing_isSliceVisibleCondition
 
 Name: Small Caps
 ID: esri_editing_SmallCapsText
@@ -858,6 +987,9 @@ ID: esri_editing_tableCalculateGeometryButton
 Name: Clear
 ID: esri_editing_tableClearSelectionButton
 
+Name: Copy
+ID: esri_editing_tableCopyCellButton
+
 Name: Delete
 ID: esri_editing_tableDeleteFieldButton
 
@@ -878,6 +1010,9 @@ Name: Flash
 ID: esri_editing_tableFlashButton
 Condition: esri_editing_tables_spatialCurrentRowCondition
 
+Name: Go To
+ID: esri_editing_tableGoTo
+
 Name: Hide Field
 ID: esri_editing_tableHideFieldButton
 
@@ -894,6 +1029,9 @@ Condition: esri_editing_tables_spatialCurrentRowCondition
 
 Name: Pan To
 ID: esri_editing_tablePanToSelectedButton
+
+Name: Paste
+ID: esri_editing_tablePasteCellButton
 
 Name: Pinned Pop-up
 ID: esri_editing_tablePinnedPopupButton
@@ -960,6 +1098,12 @@ Name: Tangent Curve Segment
 ID: esri_editing_TangentArcConstructor
 Condition: esri_editing_LineSketch_condition
 
+Name: Add folder
+ID: esri_editing_templateAddFolderToRoot
+
+Name: Add folder
+ID: esri_editing_templateAddSubfolder
+
 Name: Delete
 ID: esri_editing_templateDelete
 
@@ -984,11 +1128,26 @@ ID: esri_editing_templateNewPreset
 Name: Properties
 ID: esri_editing_templateProperties
 
+Name: Remove
+ID: esri_editing_templateRemoveFolder
+
+Name: Remove
+ID: esri_editing_templateRemoveFromFolder
+
+Name: Rename
+ID: esri_editing_templateRenameFolder
+
 Name: Revert changes
 ID: esri_editing_templateRevertOverrides
 
 Name: Save As
 ID: esri_editing_templateSaveAs
+
+Name: Move Slice
+ID: esri_editing_toggle_moveHandleVisibility
+
+Name: Rotate Slice
+ID: esri_editing_toggle_rotateHandleVisibility
 
 Name: Switch Gallery Size
 ID: esri_editing_ToggleEditFeaturesGallerySize
@@ -1077,7 +1236,7 @@ Name: Trace
 ID: esri_editing_TraceConstructor
 Condition: esri_editing_traceConstructor_condition
 
-Name: Trace
+Name: Align Features With Traced Path
 ID: esri_editing_TraceParcelFeatures
 Condition: esri_editing_parcelPolygonsSelectedCondition
 
@@ -1131,21 +1290,20 @@ ID: esri_editing_traverseZoomToButton
 Name: Change Length...
 ID: esri_editing_TrimToLengthContextMenuItem
 
+Name: Two-Point Line Options...
+ID: esri_editing_TwoPointLineOptions
+
 Name: Underline
 ID: esri_editing_UnderlineText
+Condition: esri_editing_EditingMapCondition
+
+Name: Update COGO
+ID: esri_editing_UpdateCogoAttributes
 Condition: esri_editing_EditingMapCondition
 
 Name: Disconnect
 ID: esri_editing_UtilityDisconnect
 Condition: esri_editing_EditingMapCondition
-
-Name: Validate All
-ID: esri_editing_ValidateParcel
-Condition: esri_editing_TopologyGDBCondition
-
-Name: Validate Extent
-ID: esri_editing_ValidateParcelExtent
-Condition: esri_editing_TopologyGDBCondition
 
 Name: Validate All
 ID: esri_editing_ValidateTopology
@@ -1160,6 +1318,10 @@ ID: esri_editing_VerticalContextMenuItem
 
 Name: Width...
 ID: esri_editing_WidthContextMenuItem
+
+Name: Zoom To Active Record
+ID: esri_editing_zoomToActiveRecord
+Condition: esri_editing_activeParcelRecordCondition
 
 Name: Zoom to Feature
 ID: esri_editing_ZoomToFeatureButton
@@ -1190,11 +1352,11 @@ Condition: esri_mapping_FeatureLayerRematchAddressesCondition
 
 ```
 
-<h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No comboBox declared.</p>
-<h3><a id="checkbox">checkBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="checkbox">checkBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No checkBox declared.</p>
-<h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1235,7 +1397,7 @@ Condition: esri_editing_ShowTopologyComboCondition
 
 ```
 
-<h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1256,13 +1418,13 @@ ID: esri_editing_topology_RowDynamicMenu
 
 ```
 
-<h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No editBox declared.</p>
-<h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No labelControl declared.</p>
-<h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No spinner declared.</p>
-<h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1278,16 +1440,20 @@ Name: Align Features
 ID: esri_editing_AlignFeaturesTool
 Condition: esri_editing_EditingMapCondition
 
-Name: Align
-ID: esri_editing_AlignParcelFeaturesTool
-Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
-
 Name: Show
 ID: esri_editing_AlignParcelShowBuffer
 Condition: esri_editing_parcelPolygonOrLinesSelectedCondition
 
+Name: Transfer Attributes
+ID: esri_editing_AttributeTransferTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Buffer
 ID: esri_editing_BufferFeaturesTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Clip
+ID: esri_editing_ClipTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Construct Polygons
@@ -1357,11 +1523,11 @@ Condition: esri_editing_EditingMapCondition
 ID: esri_editing_GroundToGrid_EnterGroundTool
 Condition: esri_editing_EditingMapCondition
 
-Name: Enter the ground line and digitize the grid line
+Name: Enter the ground line and draw the grid line
 ID: esri_editing_GroundToGrid_GridTool
 Condition: esri_editing_EditingMapCondition
 
-Name: Digitize the ground line and the grid line
+Name: Draw the ground line and the grid line
 ID: esri_editing_GroundToGrid_GroundTool
 Condition: esri_editing_EditingMapCondition
 
@@ -1387,6 +1553,10 @@ Condition: esri_editing_3DMapCondition
 
 Name: Move To
 ID: esri_editing_MoveToFeaturesTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Offset
+ID: esri_editing_OffsetTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Planarize
@@ -1420,9 +1590,17 @@ Name: Rotated Linear
 ID: esri_editing_RotatedLinearDimensionTool
 Condition: esri_editing_EditingMapCondition
 
+Name: Select Parcels
+ID: esri_editing_SelectParcelsTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Select Topology
 ID: esri_editing_SelectTopologyTool
 Condition: esri_editing_EditingMapCondition
+
+Name: Sequential Numbering
+ID: esri_editing_SeqNumTool
+Condition: esri_mapping_mapPane
 
 Name: AutoComplete Freehand Polygons Tool
 ID: esri_editing_SketchAutoCompleteFreehandPolygonTool
@@ -1466,6 +1644,10 @@ Condition: esri_editing_EditingMapCondition
 
 Name: Horizontal Annotation Tool
 ID: esri_editing_SketchHorizontalAnnoTool
+Condition: esri_editing_EditingMapCondition
+
+Name: Three Point Circle Tool
+ID: esri_editing_SketchLineThreePointCircleTool
 Condition: esri_editing_EditingMapCondition
 
 Name: Line Tool
@@ -1520,6 +1702,10 @@ Name: Point Tool
 ID: esri_editing_SketchPointTool
 Condition: esri_editing_EditingMapCondition
 
+Name: Three Point Circle Polygon Tool
+ID: esri_editing_SketchPolygonThreePointCircleTool
+Condition: esri_editing_EditingMapCondition
+
 Name: Polygon Tool
 ID: esri_editing_SketchPolygonTool
 Condition: esri_editing_EditingMapCondition
@@ -1560,9 +1746,17 @@ Name: Trace Polygon Tool
 ID: esri_editing_SketchTracePolygonTool
 Condition: esri_editing_EditingMapCondition
 
-Name: 2 Point Line Tool
+Name: Two-Point Line Tool
 ID: esri_editing_SketchTwoPointLineTool
 Condition: esri_editing_EditingMapCondition
+
+Name: Slice Multipatch
+ID: esri_editing_SliceMultipatchTool
+Condition: esri_editing_isSliceVisibleCondition
+
+Name: Set snapping tolerance
+ID: esri_editing_SnappingCircleTool
+Condition: esri_editing_2DMapCondition
 
 Name: Split
 ID: esri_editing_SplitFeatureTool
@@ -1588,10 +1782,14 @@ Name: Transform
 ID: esri_editing_TransformTool
 Condition: esri_editing_EditingMapCondition
 
+Name: Update COGO
+ID: esri_editing_UpdateCogoAttributesTool
+Condition: esri_editing_EditingMapCondition
+
 ```
 
-<h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1617,14 +1815,16 @@ ID: esri_editing_ErrorInspector_ErrorTypes
 
 ID: esri_editing_ErrorInspector_Tabs
 
+ID: esri_editing_tableSimplifiedUI
+
 ID: esri_editing_TemplateGroup_BuilderMethods
 
 ID: esri_editing_tool_options
 
 ```
 
-<h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1636,7 +1836,11 @@ ID: esri_editing_3DMapCondition
 
 ID: esri_editing_activeParcelRecordCondition
 
-ID: esri_editing_activeRecordAndParcelPolygonsSelectedCondition
+ID: esri_editing_activeRecordAndParcelPolygonsOrLinesSelectedCondition
+
+ID: esri_editing_CanDiscardCondition
+
+ID: esri_editing_CanSaveCondition
 
 ID: esri_editing_ConstantZEnabledCondition
 
@@ -1654,9 +1858,13 @@ ID: esri_editing_EditingPossibleCondition
 
 ID: esri_editing_EditingRequiresStartCondition
 
+ID: esri_editing_FalseCondition
+
 ID: esri_editing_HasEditsCondition
 
 ID: esri_editing_HasParcelFabricCondition
+
+ID: esri_editing_isSliceVisibleCondition
 
 ID: esri_editing_LineSketch_condition
 
@@ -1664,9 +1872,13 @@ ID: esri_editing_parcelPolygonOrLinesSelectedCondition
 
 ID: esri_editing_parcelPolygonsSelectedCondition
 
+ID: esri_editing_parcelToolsVisibleCondition
+
 ID: esri_editing_PointTemplate_condition
 
 ID: esri_editing_reconcileHasConflicts
+
+ID: esri_editing_ReviewerHasRegistryKeyCondition
 
 ID: esri_editing_SelectTopologyToolActive_condtion
 
@@ -1675,6 +1887,10 @@ ID: esri_editing_ShowEditFeatures
 ID: esri_editing_ShowTopologyComboCondition
 
 ID: esri_editing_showVertices_condition
+
+ID: esri_editing_slice_move_visible_condition
+
+ID: esri_editing_slice_rotate_visible_condition
 
 ID: esri_editing_streamConstructor_condition
 
@@ -1723,6 +1939,8 @@ ID: esri_editing_templatePropertiesAttributesPage_condition
 
 ID: esri_editing_templatePropertiesBuildersPage_condition
 
+ID: esri_editing_templatePropertiesDimensionPage_condition
+
 ID: esri_editing_templatePropertiesFeaturesPage_condition
 
 ID: esri_editing_templatePropertiesRelationshipsPage_condition
@@ -1749,8 +1967,8 @@ ID: esri_mapping_TOCSelectionValidForReconcileAndNotFeatureService_condition
 
 ```
 
-<h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1788,8 +2006,8 @@ Condition: esri_mapping_mapPaneOrLayoutPane
 
 ```
 
-<h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1803,8 +2021,8 @@ Condition: esri_editing_EditingCondition
 
 ```
 
-<h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1831,20 +2049,17 @@ Condition: esri_editing_EditingRequiresStartCondition
 Name: Alignment
 ID: esri_editing_parcelAlignment
 
-Name: Construction
+Name: Construct
 ID: esri_editing_parcelConstructionGroup
 
 Name: Tools
 ID: esri_editing_parcelGallery
 
-Name: Manage Records
-ID: esri_editing_parcelManageRecordGroup
+Name: Manage Edits
+ID: esri_editing_parcelManageEditsGroup
 
-Name: Record Effects
+Name: Records
 ID: esri_editing_parcelRecordGroup
-
-Name: Splits and Merges
-ID: esri_editing_parcelSplitsAndMergesGroup
 
 Name: Selection
 ID: esri_editing_selectionGroup
@@ -1878,10 +2093,13 @@ ID: esri_editing_tableToolsGroup
 
 ```
 
-<h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+Name: Annotation
+ID: esri_editing_AnnotationPropertyPage
 
 Name: Annotation
 ID: esri_editing_annotationTemplatePropertyPage
@@ -1899,9 +2117,16 @@ Name: Builders
 ID: esri_editing_buildersTemplatePropertyPage
 Condition: esri_editing_templatePropertiesBuildersPage_condition
 
+Name: Dimension
+ID: esri_editing_dimensionTemplatePropertyPage
+Condition: esri_editing_templatePropertiesDimensionPage_condition
+
 Name: Features
 ID: esri_editing_featuresTemplatePropertyPage
 Condition: esri_editing_templatePropertiesFeaturesPage_condition
+
+Name: Field Mapping
+ID: esri_editing_FieldMappingsPropertyPage
 
 Name: General
 ID: esri_editing_generalTemplatePropertyPage
@@ -1918,8 +2143,8 @@ ID: esri_editing_toolsTemplatePropertyPage
 
 ```
 
-<h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1971,6 +2196,9 @@ ID: esri_editing_Attributes_SimpleSelectionContextMenu
 Name: Standalone Table
 ID: esri_editing_Attributes_TableContextMenu
 
+Name: Attribute Transfer Menu
+ID: esri_editing_attributeTransferContextMenu
+
 Name: Geodatabase Feature Validation Options
 ID: esri_editing_burgerMenu_geodatabaseFeatureValidationSource_errorInspector
 
@@ -1985,6 +2213,12 @@ ID: esri_editing_CFW_GroupTemplateContextMenu
 
 Name: Properties
 ID: esri_editing_CFW_MpModelSelectorContextMenu
+
+ID: esri_editing_CFW_TemplateFolderContextMenu
+
+ID: esri_editing_CFW_TemplateFolderRootContextMenu
+
+ID: esri_editing_CFW_TemplateWithinFolderContextMenu
 
 Name: Change Segment
 ID: esri_editing_ChangeSegmentMenu
@@ -2003,6 +2237,9 @@ ID: esri_editing_DimensionEditContextMenu
 
 Name: Dimension Sketch Context Menu
 ID: esri_editing_DimensionSketchContextMenu
+
+Name: Distance-Distance Constructor Context Menu
+ID: esri_editing_DistanceDistanceContextMenu
 
 Name: Edit Commands
 ID: esri_editing_EFW_CommandsMenu
@@ -2027,6 +2264,9 @@ ID: esri_editing_FollowFeatureMenu
 
 Name: Grid
 ID: esri_editing_GridContextMenu
+
+Name: Intersection Constructor Context Menu
+ID: esri_editing_IntersectionContextMenu
 
 Name: Sketch Context Menu (Multiaptch)
 ID: esri_editing_menu_PushPullTool
@@ -2064,6 +2304,9 @@ ID: esri_editing_MultipatchSketchContextMenu
 Name: Multipoint Sketch Context Menu
 ID: esri_editing_MultipointSketchContextMenu
 
+Name: Parcel HUD
+ID: esri_editing_ParcelHUDActiveRecordContextMenu
+
 Name: Mange Records
 ID: esri_editing_ParcelManageRecordsPaneContextMenu
 
@@ -2075,6 +2318,9 @@ ID: esri_editing_PointSketchContextMenu
 
 Name: Point Sketch Context Menu for AnnotationTemplate
 ID: esri_editing_PointSketchContextMenuAnnotation
+
+Name: Point Sketch Context Menu for AnnotationTemplate
+ID: esri_editing_PointSketchContextMenuAnnotationOptions
 
 Name: Point Sketch Context Menu for Fillet
 ID: esri_editing_PointSketchContextMenuFillet
@@ -2103,11 +2349,17 @@ ID: esri_editing_SplitbyFeature_SimpleSelectionContextMenu
 Name: Data
 ID: esri_editing_standalonetable_data_menu
 
+Name: Line/Polygon Streaming Sketch Context Menu
+ID: esri_editing_StreamingSketchContextMenu
+
 Name: Editing Options
 ID: esri_editing_SystemCommandsBurgerMenu
 
 Name: Properties
 ID: esri_editing_tableAllRowContextMenu
+
+Name: Properties
+ID: esri_editing_tableCellContextMenu
 
 Name: Properties
 ID: esri_editing_tableColumnContextMenu
@@ -2130,32 +2382,17 @@ ID: esri_editing_tableSortMenu
 Name: Template Tool Context Menu
 ID: esri_editing_TemplateToolContextMenu
 
+Name: Three Point Circle Sketch Context Menu
+ID: esri_editing_ThreePointCircleSketchContextMenu
+
 Name: Fix Tool
 ID: esri_editing_topology_FixToolContextMenu
-
-Name: Editing GDB Topology Error Parcel Lines Must Be Associated To A Parcel Polygon
-ID: esri_editing_topology_PRTLineBelongToParcelContextMenu
-
-Name: Editing GDB Topology Error Parcel Lines Refer To A Parcel That Does Not Exist
-ID: esri_editing_topology_PRTLineRefersToExistingParcelContextMenu
 
 Name: Editing GDB Topology Error Parcel Must Have Non-empty Record ID
 ID: esri_editing_topology_PRTNonEmptyPolygonRecordIdContextMenu
 
 Name: Editing GDB Topology Error Parcels Must Have A Record
 ID: esri_editing_topology_PRTNonEmptyRecordIdContextMenu
-
-Name: Editing GDB Topology Error Parcel Polygons Must Have Their Own Parcel Lines
-ID: esri_editing_topology_PRTParcelBoundaryConsistOfLinesContextMenu
-
-Name: Editing GDB Topology Error Parcel Lines Must Not Overlap With Other Parcel Lines
-ID: esri_editing_topology_PRTParcelLineNoOverlapContextMenu
-
-Name: Editing GDB Topology Error Record Needs Additional Geometry
-ID: esri_editing_topology_PRTRecordGeometryAdditionContextMenu
-
-Name: Editing GDB Topology Error Record Needs Subtracted Geometry
-ID: esri_editing_topology_PRTRecordGeometrySubtractionContextMenu
 
 Name: Editing GDB Topology Error Boundary Must be Covered By
 ID: esri_editing_topology_RuleAreaAreaBoundaryCoveredByLineContextMenu
@@ -2276,16 +2513,20 @@ ID: esri_editing_VertexSketchContextMenu
 
 ```
 
-<h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="minitoolbar">miniToolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="minitoolbar">miniToolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+ID: esri_editing_CreatePointsToolbar
 
 ID: esri_editing_DimensionEditToolbar
 
 ID: esri_editing_FollowFeatureTextEditToolbar
 
 ID: esri_editing_GridToolbar
+
+ID: esri_editing_LineCircleToolbar
 
 ID: esri_editing_ManageTemplatesToolbar
 
@@ -2299,22 +2540,30 @@ ID: esri_editing_MoveUtilityToolbar
 
 ID: esri_editing_MultipointContextToolbar
 
+ID: esri_editing_PolygonCircleToolbar
+
 ID: esri_editing_SegmentSketchContextToolbar
 
 ID: esri_editing_SegmentSketchFinishClearContextToolbar
 
 ID: esri_editing_SketchToolbar
 
+ID: esri_editing_SketchUtilityToolbar
+
 ID: esri_editing_StraightAnnoSketchToolbar
 
 ID: esri_editing_TextEditToolbar
 
+ID: esri_editing_toolbar_OffsetTool
+
 ID: esri_editing_toolbar_PushPullTool
+
+ID: esri_editing_toolbar_SliceMultipatchTool
 
 ```
 
-<h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2323,13 +2572,10 @@ ID: esri_editing_EditingModule
 
 ID: esri_editing_EditingModule_loader
 
-Name: Parcel Fabric
-ID: esri_editing_module
-
 ```
 
-<h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2339,15 +2585,25 @@ ID: esri_editing_ArcConstructorPalette
 Name: Line Palette
 ID: esri_editing_LinePalette
 
+Name: Point Palette
+ID: esri_editing_PointPalette
+
 Name: Tracing Constructors
 ID: esri_editing_TraceConstructorPalette
 
 ```
 
-<h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
-<p>No toolPalette declared.</p>
-<h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+```xml
+
+Name: Sketch
+ID: esri_editing_offsetLineToolPalette
+
+```
+
+<h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2356,12 +2612,12 @@ ID: esri_editing_tablePane
 
 ```
 
-<h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
-Name: Editing Settings
+Name: Editor Settings
 ID: esri_editing_settingsPropertySheet
 
 Name: Feature Template Properties
@@ -2369,13 +2625,21 @@ ID: esri_editing_templatePropertySheet
 
 ```
 
-<h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
-Name: Validate Fabric
-ID: esri_editing_parcelValidateSplitButton
+Name: Align
+ID: esri_editing_alignParcelsSplitButton
+Condition: esri_editing_EditingMapCondition
+
+Name: Manage Record
+ID: esri_editing_manageRecordSplitButton
+Condition: esri_editing_EditingMapCondition
+
+Name: Build
+ID: esri_editing_parcelBuildSplitButton
 Condition: esri_editing_EditingMapCondition
 
 Name: History
@@ -2384,8 +2648,8 @@ Condition: esri_editing_EditingMapCondition
 
 ```
 
-<h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2409,18 +2673,18 @@ ID: esri_editing_table_toolsSubGroup
 
 ```
 
-<h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
-Name: Parcel Manager
+Name: Parcels
 ID: esri_parcelfabric_CoreTabGroup
 
 ```
 
-<h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2434,8 +2698,8 @@ Condition: esri_editing_HasParcelFabricCondition
 
 ```
 
-<h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="toolbar">toolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="toolbar">toolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 

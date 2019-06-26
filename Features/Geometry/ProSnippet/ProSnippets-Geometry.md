@@ -4,30 +4,33 @@ Language:              C#
 Subject:               Geometry  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Construct a SpatialReference - from a well-known ID
+
+## SpatialReference
+
+### Construct a SpatialReference - from a well-known ID
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    // use the builder constructor
-    SpatialReference sr3857 = null;
-    using (SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857))
-      sr3857 = srBuilder.ToSpatialReference();
+{
+  // use the builder constructor
+  SpatialReference sr3857 = null;
+  using (SpatialReferenceBuilder srBuilder = new SpatialReferenceBuilder(3857))
+    sr3857 = srBuilder.ToSpatialReference();
 
-    // or use the convenience method
-    SpatialReference sr_3857 = SpatialReferenceBuilder.CreateSpatialReference(3857);
-  });
+  // or use the convenience method
+  SpatialReference sr_3857 = SpatialReferenceBuilder.CreateSpatialReference(3857);
+});
 ```
   
-## Construct a SpatialReference - from a string
+### Construct a SpatialReference - from a string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -45,7 +48,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Use WGS84 SpatialReference
+### Use WGS84 SpatialReference
 ```cs
 SpatialReference wgs84 = SpatialReferences.WGS84;
 bool isProjected = wgs84.IsProjected;     // false
@@ -53,35 +56,35 @@ bool isGeographic = wgs84.IsGeographic;   // true
 
 ```
   
-## Construct a SpatialReference with a vertical coordinate system - from well-known IDs
+### Construct a SpatialReference with a vertical coordinate system - from well-known IDs
 ```cs
 // see a list of vertical coordinate systems at http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Vertical_coordinate_systems/02r3000000rn000000/
 
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // use the builder constructor
+  // 4326 = GCS_WGS_1984
+  // 115700 = vertical WGS_1984
+  using (SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 115700))
   {
-    // use the builder constructor
-    // 4326 = GCS_WGS_1984
-    // 115700 = vertical WGS_1984
-    using (SpatialReferenceBuilder sb = new SpatialReferenceBuilder(4326, 115700))
-    {
-      SpatialReference sr = sb.ToSpatialReference();
+    SpatialReference sr = sb.ToSpatialReference();
 
-      // spatialReferenceBuilder properties
-      int wkid = sb.Wkid;             // wkid = 4326
-      string wkt = sb.Wkt;          
-      string name = sb.Name;          // name = GCS_WGS_1984
-      int vcsWkid = sb.VcsWkid;       // vcsWkid = 115700
-      string vcsWkt = sb.VcsWkt;
-    }
+    // spatialReferenceBuilder properties
+    int wkid = sb.Wkid;             // wkid = 4326
+    string wkt = sb.Wkt;          
+    string name = sb.Name;          // name = GCS_WGS_1984
+    int vcsWkid = sb.VcsWkid;       // vcsWkid = 115700
+    string vcsWkt = sb.VcsWkt;
+  }
 
-    // or use the convenience method
-    SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, 115700);
-  });
+  // or use the convenience method
+  SpatialReference sr_4326 = SpatialReferenceBuilder.CreateSpatialReference(4326, 115700);
+});
 
 ```
   
-## Construct a SpatialReference with a vertical coordinate system - from a string
+### Construct a SpatialReference with a vertical coordinate system - from a string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -106,7 +109,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a SpatialReference with a custom PCS - from a string
+### Construct a SpatialReference with a custom PCS - from a string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -127,7 +130,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## SpatialReference Properties
+### SpatialReference Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -188,7 +191,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Import and Export Spatial Reference
+### Import and Export Spatial Reference
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -211,7 +214,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine grid convergence for a SpatialReference at a given point
+### Determine grid convergence for a SpatialReference at a given point
 ```cs
 Coordinate2D coordinate = new Coordinate2D(10, 30);
 double angle = SpatialReferences.WGS84.ConvergenceAngle(coordinate);
@@ -234,7 +237,7 @@ angle = srUTM30N.ConvergenceAngle(coordinate) * 180 / Math.PI;
 
 ```
   
-## Datum
+### Datum
 ```cs
 var cimMapDefinition = MapView.Active.Map.GetDefinition();
 // use if map's sr does not have a vertical coordinate system
@@ -243,39 +246,42 @@ var datumTransformations = cimMapDefinition.DatumTransforms;
 var hvDatumTransformations = cimMapDefinition.HVDatumTransforms;  
 ```
   
-## SpatialReference Datum and datum properties
+### SpatialReference Datum and datum properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-        {
-          // get datum of a spatial reference
-          SpatialReference sr = SpatialReferences.WGS84;
-          Datum datum = sr.Datum;
-          // datum.Name = "D_WGS_1984"
-          // datum.Wkid = 6326
-          // datum.SpheroidName = "WGS_1984"
-          // datum.SpheroidWkid = 7030
-          // datum.SpheroidFlattening = 0.0033528106647474805
-          // datum.SpheroidSemiMajorAxis = 6378137.0
-          // datum.SpheroidSemiMinorAxis = 6356752.3142451793
-          
-          // Custom WKT
-          string wkt = "PROJCS[\"Wyoming_State_Pl_NAD_1927\",GEOGCS[\"GCS_North_American_1927\",DATUM[\"D_North_American_1927_Perry\",SPHEROID[\"Clarke_1866_Chase\",6378210.0,250.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"false_easting\",500000.0],PARAMETER[\"false_northing\",0.0],PARAMETER[\"central_meridian\",-107.3333333],PARAMETER[\"scale_factor\",0.9999412],PARAMETER[\"latitude_of_origin\",40.66666667],UNIT[\"Foot_US\",0.3048006096012192]]";
-          sr = SpatialReferenceBuilder.CreateSpatialReference(wkt);
-          datum = sr.Datum;
+{
+  // get datum of a spatial reference
+  SpatialReference sr = SpatialReferences.WGS84;
+  Datum datum = sr.Datum;
+  // datum.Name = "D_WGS_1984"
+  // datum.Wkid = 6326
+  // datum.SpheroidName = "WGS_1984"
+  // datum.SpheroidWkid = 7030
+  // datum.SpheroidFlattening = 0.0033528106647474805
+  // datum.SpheroidSemiMajorAxis = 6378137.0
+  // datum.SpheroidSemiMinorAxis = 6356752.3142451793
+  
+  // Custom WKT
+  string wkt = "PROJCS[\"Wyoming_State_Pl_NAD_1927\",GEOGCS[\"GCS_North_American_1927\",DATUM[\"D_North_American_1927_Perry\",SPHEROID[\"Clarke_1866_Chase\",6378210.0,250.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"false_easting\",500000.0],PARAMETER[\"false_northing\",0.0],PARAMETER[\"central_meridian\",-107.3333333],PARAMETER[\"scale_factor\",0.9999412],PARAMETER[\"latitude_of_origin\",40.66666667],UNIT[\"Foot_US\",0.3048006096012192]]";
+  sr = SpatialReferenceBuilder.CreateSpatialReference(wkt);
+  datum = sr.Datum;
 
-          // datum.Name = "D_North_American_1927_Perry"
-          // datum.Wkid = 0
-          // datum.SpheroidName = "Clarke_1866_Chase"
-          // datum.SpheroidWkid = 0
-          // datum.SpheroidFlattening = 0.004
-          // datum.SpheroidSemiMajorAxis = 6378210.0
-          // datum.SpheroidSemiMinorAxis = 6352697.16
-        });
+  // datum.Name = "D_North_American_1927_Perry"
+  // datum.Wkid = 0
+  // datum.SpheroidName = "Clarke_1866_Chase"
+  // datum.SpheroidWkid = 0
+  // datum.SpheroidFlattening = 0.004
+  // datum.SpheroidSemiMajorAxis = 6378210.0
+  // datum.SpheroidSemiMinorAxis = 6352697.16
+});
 
 ```
   
-## Vector Polar Coordinates
+
+## Coordinate3D
+
+### Vector Polar Coordinates
 ```cs
 Coordinate3D polarVector = new Coordinate3D(0, 7, 0);
 Tuple<double, double, double> polarComponents = polarVector.QueryPolarComponents();
@@ -291,7 +297,7 @@ polarComponents = polarVector.QueryComponents();
 
 ```
   
-## Getting vector inclination
+### Getting vector inclination
 ```cs
 Coordinate3D v = new Coordinate3D(0, 0, 7);
 double inclination = v.Inclination;         // inclination = PI/2
@@ -304,7 +310,7 @@ inclination = v.Inclination;                // inclination = -PI/2
 
 ```
   
-## Getting vector azimuth
+### Getting vector azimuth
 ```cs
 Coordinate3D vector = new Coordinate3D(0, 7, 0);
 double azimuth = vector.Azimuth;      // azimuth = 0
@@ -319,7 +325,7 @@ degrees = AngularUnit.Degrees.ConvertFromRadians(azimuth);              // degre
 
 ```
   
-## Vector Operations
+### Vector Operations
 ```cs
 // Easy 3D vectors
 Coordinate3D v = new Coordinate3D(0, 1, 0);
@@ -365,7 +371,10 @@ w.Move(3, 2, 0);
 // w.Magnitude = 5
 ```
   
+
 ## Builder Properties
+
+### Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -427,7 +436,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a MapPoint
+
+## MapPoint
+
+### Construct a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -449,7 +461,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## MapPoint Builder Properties
+### MapPoint Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -484,7 +496,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## MapPoint IsEqual
+### MapPoint IsEqual
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -519,7 +531,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Zoom to a specified point
+### Zoom to a specified point
 ```cs
 //Note: Run within QueuedTask
 //Create a point
@@ -528,18 +540,20 @@ var pt = MapPointBuilder.CreateMapPoint(x, y, SpatialReferenceBuilder.CreateSpat
 var poly = GeometryEngine.Instance.Buffer(pt, buffer_size);
 
 //do we need to project the buffer polygon?
-
 if (!MapView.Active.Map.SpatialReference.IsEqual(poly.SpatialReference))
 {
-    //project the polygon
-    poly = GeometryEngine.Instance.Project(poly, MapView.Active.Map.SpatialReference);
+  //project the polygon
+  poly = GeometryEngine.Instance.Project(poly, MapView.Active.Map.SpatialReference);
 }
 
 //Zoom - add in a delay for animation effect
 MapView.Active.ZoomTo(poly, new TimeSpan(0, 0, 0, 3));
 ```
   
-## Construct a Polyline - from an enumeration of MapPoints
+
+## Polyline
+
+### Construct a Polyline - from an enumeration of MapPoints
 ```cs
 // methods need to run on MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -563,7 +577,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Get the points of a Polyline
+### Get the points of a Polyline
 ```cs
 // get the points as a readonly Collection
 ReadOnlyPointCollection pts = polyline.Points;
@@ -608,7 +622,7 @@ pts.CopyPointsToList(1, 4, ref subsetMapPoint);      // copy 4 elements from ind
 
 ```
   
-## Get the parts of a Polyline
+### Get the parts of a Polyline
 ```cs
 int numParts = polyline.PartCount;
 // get the parts as a readonly collection
@@ -616,7 +630,7 @@ ReadOnlyPartCollection parts = polyline.Parts;
 
 ```
   
-## Enumerate the parts of a Polyline
+### Enumerate the parts of a Polyline
 ```cs
 ReadOnlyPartCollection polylineParts = polyline.Parts;
 
@@ -664,7 +678,7 @@ foreach (var part in polyline.Parts)
 }
 ```
   
-## Reverse the order of points in a Polyline
+### Reverse the order of points in a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -677,7 +691,24 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Build a multi-part Polyline
+### Get the segments of a Polyline
+```cs
+ICollection<Segment> collection = new List<Segment>();
+polyline.GetAllSegments(ref collection);
+int numSegments = collection.Count;    // = 10
+
+IList<Segment> iList = collection as IList<Segment>;
+for (int i = 0; i < numSegments; i++)
+{
+  // do something with iList[i]
+}
+
+// use the segments to build another polyline
+Polyline polylineFromSegments = PolylineBuilder.CreatePolyline(collection);
+
+```
+  
+### Build a multi-part Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -709,7 +740,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## StartPoint of a Polyline
+### StartPoint of a Polyline
 ```cs
 //Method 1: Get the start point of the polyline by converting the polyline into a collection of points and getting the first point
 //sketchGeometry is a Polyline
@@ -732,7 +763,7 @@ var startPoint = firsLineSegment.StartPoint;
 
 ```
   
-## Construct a Clothoid by Angle
+### Construct a Clothoid by Angle
 ```cs
 // methods need to run on MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -763,7 +794,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a Clothoid by Length
+### Construct a Clothoid by Length
 ```cs
 // methods need to run on MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -815,7 +846,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Split Polyline at distance
+### Split Polyline at distance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -862,7 +893,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a Polygon - from an enumeration of MapPoints
+
+## Polygon
+
+### Construct a Polygon - from an enumeration of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -891,7 +925,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a Polygon - from an Envelope
+### Construct a Polygon - from an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -907,7 +941,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Get the points of a Polygon
+### Get the points of a Polygon
 ```cs
 // get the points as a readonly Collection
 ReadOnlyPointCollection pts = poly.Points;
@@ -922,14 +956,14 @@ IReadOnlyList<Coordinate2D> coordinates = poly.Copy2DCoordinatesToList();
 IReadOnlyList<Coordinate3D> coordinates3D = poly.Copy3DCoordinatesToList();
 ```
   
-## Get the parts of a Polygon
+### Get the parts of a Polygon
 ```cs
 // get the parts as a readonly collection
 ReadOnlyPartCollection parts = poly.Parts;
 
 ```
   
-## Enumerate the parts of a Polygon
+### Enumerate the parts of a Polygon
 ```cs
 int numSegments = 0;
 IEnumerator<ReadOnlySegmentCollection> segments = poly.Parts.GetEnumerator();
@@ -945,7 +979,19 @@ while (segments.MoveNext())
 
 ```
   
-## Build a donut polygon
+### Get the segments of a Polygon
+```cs
+List<Segment> segmentList = new List<Segment>(30);
+ICollection<Segment> collection = segmentList;
+poly.GetAllSegments(ref collection);
+// segmentList.Count = 4
+// segmentList.Capacity = 30
+
+// use the segments to build another polygon
+Polygon polygonFromSegments = PolygonBuilder.CreatePolygon(collection);
+```
+  
+### Build a donut polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -980,7 +1026,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct an Envelope
+
+## Envelope
+
+### Construct an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -996,7 +1045,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct an Envelope - from a JSON string
+### Construct an Envelope - from a JSON string
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1008,7 +1057,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Union two Envelopes
+### Union two Envelopes
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1017,11 +1066,43 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Envelope env2 = EnvelopeBuilder.CreateEnvelope(0.5, 0.5, 1.5, 1.5, SpatialReferences.WGS84);
 
   Envelope env3 = env1.Union(env2);
+
+  double area = env3.Area;
+  double depth = env3.Depth;
+  double height = env3.Height;
+  double width = env3.Width;
+  double len = env3.Length;
+
+  MapPoint centerPt = env3.Center;
+  Coordinate2D coord = env3.CenterCoordinate;
+
+  bool isEmpty = env3.IsEmpty;
+  int pointCount = env3.PointCount;
+
+  // coordinates
+  //env3.XMin, env3.XMax, env3.YMin, env3.YMax
+  //env3.ZMin, env3.ZMax, env3.MMin, env3.MMax
+
+  bool isEqual = env1.IsEqual(env2);    // false
 });
 
 ```
   
-## Expand an Envelope
+### Intersect two Envelopes
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  Envelope env1 = EnvelopeBuilder.CreateEnvelope(0, 0, 1, 1, SpatialReferences.WGS84);
+  Envelope env2 = EnvelopeBuilder.CreateEnvelope(0.5, 0.5, 1.5, 1.5, SpatialReferences.WGS84);
+
+  Envelope env3 = env1.Intersection(env2);
+  bool intersects = env1.Intersects(env2);
+});
+
+```
+  
+### Expand an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1043,7 +1124,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   
 ```
   
-## Update Coordinates of an Envelope
+### Update Coordinates of an Envelope
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1099,7 +1180,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Multipoint - from an enumeration of MapPoints
+
+## Multipoint
+
+### Construct a Multipoint - from an enumeration of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1122,7 +1206,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Modify the points of a Multipoint
+### Modify the points of a Multipoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1148,7 +1232,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint
+### Retrieve Points, 2D Coordinates, 3D Coordinates from a multipoint
 ```cs
 ReadOnlyPointCollection points = multiPt.Points;
 IReadOnlyList<Coordinate2D> coords2d = multiPt.Copy2DCoordinatesToList();
@@ -1156,7 +1240,10 @@ IReadOnlyList<Coordinate3D> coords3d = multiPt.Copy3DCoordinatesToList();
 
 ```
   
-## Construct a LineSegment using two MapPoints
+
+## Line Segment
+
+### Construct a LineSegment using two MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1167,15 +1254,83 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   // use the builder constructor
   using (LineBuilder lb = new LineBuilder(startPt, endPt))
   {
-    LineSegment line = lb.ToSegment();
+    LineSegment lineFromMapPoint = lb.ToSegment();
   }
 
   // or use the convenience method
-  LineSegment anotherLine = LineBuilder.CreateLineSegment(startPt, endPt);
+  LineSegment anotherLineFromMapPoint = LineBuilder.CreateLineSegment(startPt, endPt);
+
+  // coordinate2D
+  Coordinate2D start2d = (Coordinate2D)startPt;
+  Coordinate2D end2d = (Coordinate2D)endPt;
+
+  // use the builder constructor
+  using (LineBuilder lb = new LineBuilder(start2d, end2d))
+  {
+    LineSegment lineFromCoordinate2D = lb.ToSegment();
+  }
+
+  // or use the convenience method
+  LineSegment anotherLineromCoordinate2D = LineBuilder.CreateLineSegment(start2d, end2d);
+
+  // coordinate3D
+  Coordinate3D start3d = (Coordinate3D)startPt;
+  Coordinate3D end3d = (Coordinate3D)endPt;
+
+  // use the builder constructor
+  using (LineBuilder lb = new LineBuilder(start3d, end3d))
+  {
+    LineSegment lineFromCoordinate3D = lb.ToSegment();
+  }
+
+  // or use the convenience method
+  LineSegment anotherLineFromCoordinate3D = LineBuilder.CreateLineSegment(start3d, end3d);
+
+  // lineSegment
+  using (LineBuilder lb = new LineBuilder(anotherLineFromCoordinate3D))
+  {
+    LineSegment lineFromLineSegment = lb.ToSegment();
+  }
+
+  // or use the convenience method
+  LineSegment anotherLineFromLineSegment = LineBuilder.CreateLineSegment(anotherLineFromCoordinate3D);
 });
 ```
   
-## Construct a Cubic Bezier - from Coordinates
+### Alter LineSegment Coordinates
+```cs
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  MapPoint startPt;
+  MapPoint endPt;
+
+  // use the builder constructor
+  using (LineBuilder lb = new LineBuilder(lineSegment))
+  {
+    // find the existing coordinates
+    lb.QueryCoords(out startPt, out endPt);
+
+    // or use 
+    //startPt = lb.StartPoint;
+    //endPt = lb.EndPoint;
+
+    // update the coordinates
+    lb.SetCoords(GeometryEngine.Instance.Move(startPt, 10, 10) as MapPoint, GeometryEngine.Instance.Move(endPt, -10, -10) as MapPoint);
+
+    // or use 
+    //lb.StartPoint = GeometryEngine.Instance.Move(startPt, 10, 10) as MapPoint;
+    //lb.EndPoint = GeometryEngine.Instance.Move(endPt, -10, -10) as MapPoint;
+
+    LineSegment anotherLineSegment = lb.ToSegment();
+  }
+});
+```
+  
+
+## Cubic Bezier
+
+### Construct a Cubic Bezier - from Coordinates
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1198,7 +1353,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Cubic Bezier - from MapPoints
+### Construct a Cubic Bezier - from MapPoints
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1220,7 +1375,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Cubic Bezier - from an enumeration of MapPoints
+### Construct a Cubic Bezier - from an enumeration of MapPoints
 ```cs
 // builders need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1248,7 +1403,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Cubic Bezier Builder Properties
+### Cubic Bezier Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1268,7 +1423,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Cubic Bezier Properties
+### Cubic Bezier Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1286,7 +1441,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a Polyline (from a Cubic Bezier)
+### Construct a Polyline - from a Cubic Bezier
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1296,7 +1451,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct a Circular Arc - using an interior point
+
+## Arc
+
+### Construct a Circular Arc - using an interior point
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1318,7 +1476,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Circular Arc - using a chord length and bearing
+### Construct a Circular Arc - using a chord length and bearing
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1344,7 +1502,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Circular Arc - using a center point, angle and radius
+### Construct a Circular Arc - using a center point, angle and radius
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1371,7 +1529,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Circular Arc - using a center point and rotation angle
+### Construct a Circular Arc - using a center point and rotation angle
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1399,7 +1557,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Circular Arc - using a center point and orientation
+### Construct a Circular Arc - using a center point and orientation
 ```cs
 //  methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1423,7 +1581,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   });
 ```
   
-## Construct a Circular Arc - using two segments and radius
+### Construct a Circular Arc - using two segments and radius
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1456,7 +1614,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct a Circle
+### Construct a Circle
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1491,7 +1649,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Construct an Ellipse
+### Construct an Ellipse
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1512,7 +1670,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Elliptic Arc Builder Properties
+### Elliptic Arc Builder Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1529,12 +1687,13 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     double endAngle = builder.EndAngle;
     double centralAngle = builder.CentralAngle;
     double rotationAngle = builder.RotationAngle;
+    esriArcOrientation orientation = builder.Orientation;
   }
 });
 
 ```
   
-## Elliptic Arc Properties
+### Elliptic Arc Properties
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1546,29 +1705,49 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   Coordinate2D centerPt = arc.CenterPoint;
   bool isCircular = arc.IsCircular;
   bool isMinor = arc.IsMinor;
+  bool isCounterClockwise = arc.IsCounterClockwise;
+  bool isCurve = arc.IsCurve;
+  double len = arc.Length;
+  double ratio = arc.MinorMajorRatio;
 
-  double startAngle, centralAngle, rotationAngle, semiMajorAxis, semiMinorAxis;
-  // or use QueryCoords
+  double semiMajorAxis, semiMinorAxis;
+  // get the axes
+  arc.GetAxes(out semiMajorAxis, out semiMinorAxis);
+  // or use the properties
+  // semiMajorAxis = arc.SemiMajorAxis;
+  // semiMinorAxis = arc.SemiMinorAxis;
+
+  double startAngle, centralAngle, rotationAngle;
+  // or use QueryCoords to get complete information
   arc.QueryCoords(out centerPt, out startAngle, out centralAngle, out rotationAngle, out semiMajorAxis, out semiMinorAxis);
+
+  // use properties to get angle information
+  //double endAngle = arc.EndAngle;
+  //centralAngle = arc.CentralAngle;
+  //rotationAngle = arc.RotationAngle;
+  //startAngle = arc.StartAngle;
 });
 
 ```
   
-## Construct GeometryBag
+
+## GeometryBag
+
+### Construct GeometryBag
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
   using (GeometryBagBuilder builder = new GeometryBagBuilder(SpatialReferences.WGS84))
   {
-    GeometryBag bag = builder.ToGeometry();
+    GeometryBag emptyBag = builder.ToGeometry();
     // bag.IsEmpty = true
 
     MapPoint point = MapPointBuilder.CreateMapPoint(1, 2, SpatialReferences.WebMercator);
     builder.AddGeometry(point);
     // builder.CountGeometries = 1
 
-    bag = builder.ToGeometry();
+    GeometryBag bag = builder.ToGeometry();
     // bag.PartCount = 1
     // bag.PointCount = 1
     // bag.IsEmpty = false
@@ -1576,6 +1755,8 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     IReadOnlyList<Geometry> geometries = bag.Geometries;
     // geometries.Count = 1
     // geometries[0] is MapPoint with a sr of WGS84
+
+    bool isEqual = bag.IsEqual(emptyBag);   // isEqual = false
 
     List<Coordinate2D> coords2D = new List<Coordinate2D>()
     {
@@ -1610,7 +1791,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct GeometryBag - from an enumeration of geometries
+### Construct GeometryBag - from an enumeration of geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1640,7 +1821,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct GeometryBag - from JSON, Xml
+### Construct GeometryBag - from JSON, Xml
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1655,7 +1836,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Construct GeometryBag - adding or inserting an enumeration of geometries
+### Construct GeometryBag - adding or inserting an enumeration of geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1691,70 +1872,250 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Get the individual parts of a multipart feature
+
+## Multipatch
+
+### Construct Multipatch via Extrusion of Polygon or Polyline
 ```cs
-public IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
+// methods need to run on the MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
-  // list holding the part(s) of the input geometry
-  List<Geometry> singleParts = new List<Geometry>();
+  // build a polygon
+  string json = "{\"hasZ\":true,\"rings\":[[[0,0,0],[0,1,0],[1,1,0],[1,0,0],[0,0,0]]],\"spatialReference\":{\"wkid\":4326}}";
+  Polygon polygon = PolygonBuilder.FromJson(json);
 
-  // check if the input is a null pointer or if the geometry is empty
-  if (inputGeometry == null || inputGeometry.IsEmpty)
-    return singleParts;
+  // extrude the polygon by an offset to create a multipatch
+  Multipatch multipatch = GeometryEngine.Instance.ConstructMultipatchExtrude(polygon, 2);
 
-  // based on the type of geometry, take the parts/points and add them individually into a list
-  switch (inputGeometry.GeometryType)
-  {
-    case GeometryType.Envelope:
-      singleParts.Add(inputGeometry.Clone() as Envelope);
-      break;
-    case GeometryType.Multipatch:
-      singleParts.Add(inputGeometry.Clone() as Multipatch);
-      break;
-    case GeometryType.Multipoint:
-      var multiPoint = inputGeometry as Multipoint;
 
-      foreach (var point in multiPoint.Points)
-      {
-        // add each point of collection as a standalone point into the list
-        singleParts.Add(point);
-      }
-      break;
-    case GeometryType.Point:
-      singleParts.Add(inputGeometry.Clone() as MapPoint);
-      break;
-    case GeometryType.Polygon:
-      var polygon = inputGeometry as Polygon;
+  // a different polygon
+  json = "{\"hasZ\":true,\"rings\":[[[0,0,1],[0,1,2],[1,1,3],[1,0,4],[0,0,1]]],\"spatialReference\":{\"wkid\":4326}}";
+  polygon = PolygonBuilder.FromJson(json);
 
-      foreach (var polygonPart in polygon.Parts)
-      {
-        // use the PolygonBuilder turning the segments into a standalone 
-        // polygon instance
-        singleParts.Add(PolygonBuilder.CreatePolygon(polygonPart));
-      }
-      break;
-    case GeometryType.Polyline:
-      var polyline = inputGeometry as Polyline;
+  // extrude between z values to create a multipatch
+  multipatch = GeometryEngine.Instance.ConstructMultipatchExtrudeFromToZ(polygon, -10, 20);
 
-      foreach (var polylinePart in polyline.Parts)
-      {
-        // use the PolylineBuilder turning the segments into a standalone
-        // polyline instance
-        singleParts.Add(PolylineBuilder.CreatePolyline(polylinePart));
-      }
-      break;
-    case GeometryType.Unknown:
-      break;
-    default:
-      break;
-  }
+  // extrude along the axis defined by the coordinate to create a multipatch
+  Coordinate3D coord = new Coordinate3D(10, 18, -10);
+  multipatch = GeometryEngine.Instance.ConstructMultipatchExtrudeAlongVector3D(polygon, coord);
 
-  return singleParts;
+
+
+  // build a polyline
+  json = "{\"hasZ\":true,\"paths\":[[[400,800,1000],[800,1400,1500],[1200,800,2000],[1800,1800,2500],[2200,800,3000]]],\"spatialReference\":{\"wkid\":3857}}";
+  Polyline polyline = PolylineBuilder.FromJson(json);
+
+  // extrude to a specific z value to create a multipatch
+  multipatch = GeometryEngine.Instance.ConstructMultipatchExtrudeToZ(polyline, 500);
+
+  Coordinate3D fromCoord = new Coordinate3D(50, 50, -500);
+  Coordinate3D toCoord = new Coordinate3D(200, 50, 1000);
+
+  // extrude between two coordinates to create a multipatch
+  multipatch = GeometryEngine.Instance.ConstructMultipatchExtrudeAlongLine(polyline, fromCoord, toCoord);
+});
+
+```
+  
+### Multipatch Properties
+```cs
+// number of patches (parts)
+int patchCount = multiPatch.PartCount;
+int pointCount = multiPatch.PointCount;
+
+int textureVertexCount = multiPatch.TextureVertexCount;
+bool hasTextures = multiPatch.HasTextures;
+int materialCount = multiPatch.MaterialCount;
+bool hasMaterials = multiPatch.HasMaterials;
+bool hasNormals = multiPatch.HasNormals;
+
+// properties for an individual patch
+int patchPointCount = multiPatch.GetPatchPointCount(0);
+int patchPriority = multiPatch.GetPatchPriority(0);
+esriPatchType type = multiPatch.GetPatchType(0);
+
+// patch points
+int pointStartIndex = multiPatch.GetPatchStartPointIndex(0);
+var coordinate2D = multiPatch.GetPatchTextureCoordinate(0, pointStartIndex);
+
+int numPatchTexturePoints = multiPatch.GetPatchTextureVertexCount(0);       
+ICollection<Coordinate2D> textures = new List<Coordinate2D>(numPatchTexturePoints);
+multiPatch.GetPatchTextureCoordinates(0, ref textures);
+
+```
+  
+### Construct Multipatch
+```cs
+// export to binary xml
+string binaryXml = multiPatch.ToBinaryXML();
+// import from binaryXML - methods need to run on the MCT
+Multipatch binaryMultipatch = MultipatchBuilder.FromBinaryXML(binaryXml);
+
+// xml export / import
+string xml = multiPatch.ToXML();
+Multipatch xmlMultipatch = MultipatchBuilder.FromXML(xml);
+
+// esriShape export/import
+byte[] buffer = multiPatch.ToEsriShape();
+Multipatch esriPatch = MultipatchBuilder.FromEsriShape(buffer);
+// or use GeometryEngine
+Multipatch patchImport = GeometryEngine.Instance.ImportFromEsriShape(EsriShapeImportFlags.esriShapeImportDefaults, buffer, multiPatch.SpatialReference) as Multipatch;
+```
+  
+### Get the texture image of a multipatch
+```cs
+public void GetMultipatchTextureImage(Multipatch multipatch, int patchIndex)
+{
+  int materialIndex = multipatch.GetPatchMaterialIndex(patchIndex);
+  if (!multipatch.IsMaterialTextured(materialIndex))
+    return;
+
+  esriTextureCompressionType compressionType = multipatch.GetMaterialTextureCompressionType(materialIndex);
+  string ext = compressionType == esriTextureCompressionType.CompressionJPEG ? ".jpg" : ".dat";
+  byte[] textureBuffer = multipatch.GetMaterialTexture(materialIndex);
+
+  Stream imageStream = new MemoryStream(textureBuffer);
+  System.Drawing.Image image = System.Drawing.Image.FromStream(imageStream);
+  image.Save(@"C:\temp\myImage" + ext);
 }
 
 ```
   
-## Get the outermost rings of a polygon
+### Get the normal coordinate of a multipatch
+```cs
+public void DoSomethingWithNormalCoordinate(Multipatch multipatch, int patchIndex)
+{
+  if (multipatch.HasNormals)
+  {
+    // If the multipatch has normals, then the number of normals is equal to the number of points.
+    int numNormals = multipatch.GetPatchPointCount(patchIndex);
+
+    for (int pointIndex = 0; pointIndex < numNormals; pointIndex++)
+    {
+      Coordinate3D normal = multipatch.GetPatchNormal(patchIndex, pointIndex);
+
+      // Do something with the normal coordinate.
+    }
+  }
+}
+
+```
+  
+### Get the normals of a multipatch
+```cs
+public void DoSomethingWithNormalCoordinates(Multipatch multipatch)
+{
+  if (multipatch.HasNormals)
+  {
+    // Allocate the list only once
+    int numPoints = multipatch.PointCount;
+    ICollection<Coordinate3D> normals = new List<Coordinate3D>(numPoints);
+
+    // The parts of a multipatch are also called patches
+    int numPatches = multipatch.PartCount;
+
+    for (int patchIndex = 0; patchIndex < numPatches; patchIndex++)
+    {
+      multipatch.GetPatchNormals(patchIndex, ref normals);
+
+      // Do something with the normals for this patch.
+    }
+  }
+}
+
+```
+  
+### Get the material properties of a multipatch
+```cs
+public void GetMaterialProperties(Multipatch multipatch, int patchIndex)
+{
+  if (multipatch.HasMaterials)
+  {
+    // Get the material index for the specified patch.
+    int materialIndex = multipatch.GetPatchMaterialIndex(patchIndex);
+
+    System.Windows.Media.Color color = multipatch.GetMaterialColor(materialIndex);
+    int tranparencyPercent = multipatch.GetMaterialTransparencyPercent(materialIndex);
+    bool isBackCulled = multipatch.IsMaterialCullBackface(materialIndex);
+
+    if (multipatch.IsMaterialTextured(materialIndex))
+    {
+      int bpp = multipatch.GetMaterialTextureBytesPerPixel(materialIndex);
+      int columnCount = multipatch.GetMaterialTextureColumnCount(materialIndex);
+      int rowCount = multipatch.GetMaterialTextureRowCount(materialIndex);
+    }
+  }
+}
+
+```
+  
+
+## Multiparts
+
+### Get the individual parts of a multipart feature
+```cs
+public IEnumerable<Geometry> MultipartToSinglePart(Geometry inputGeometry)
+  {
+    // list holding the part(s) of the input geometry
+    List<Geometry> singleParts = new List<Geometry>();
+
+    // check if the input is a null pointer or if the geometry is empty
+    if (inputGeometry == null || inputGeometry.IsEmpty)
+      return singleParts;
+
+    // based on the type of geometry, take the parts/points and add them individually into a list
+    switch (inputGeometry.GeometryType)
+    {
+      case GeometryType.Envelope:
+        singleParts.Add(inputGeometry.Clone() as Envelope);
+        break;
+      case GeometryType.Multipatch:
+        singleParts.Add(inputGeometry.Clone() as Multipatch);
+        break;
+      case GeometryType.Multipoint:
+        var multiPoint = inputGeometry as Multipoint;
+
+        foreach (var point in multiPoint.Points)
+        {
+          // add each point of collection as a standalone point into the list
+          singleParts.Add(point);
+        }
+        break;
+      case GeometryType.Point:
+        singleParts.Add(inputGeometry.Clone() as MapPoint);
+        break;
+      case GeometryType.Polygon:
+        var polygon = inputGeometry as Polygon;
+
+        foreach (var polygonPart in polygon.Parts)
+        {
+          // use the PolygonBuilder turning the segments into a standalone 
+          // polygon instance
+          singleParts.Add(PolygonBuilder.CreatePolygon(polygonPart));
+        }
+        break;
+      case GeometryType.Polyline:
+        var polyline = inputGeometry as Polyline;
+
+        foreach (var polylinePart in polyline.Parts)
+        {
+          // use the PolylineBuilder turning the segments into a standalone
+          // polyline instance
+          singleParts.Add(PolylineBuilder.CreatePolyline(polylinePart));
+        }
+        break;
+      case GeometryType.Unknown:
+        break;
+      default:
+        break;
+    }
+
+    return singleParts;
+  }
+
+```
+  
+### Get the outermost rings of a polygon
 ```cs
 public Polygon GetOutermostRings(Polygon inputPolygon)
 {
@@ -1802,12 +2163,12 @@ public Polygon GetOutermostRings(Polygon inputPolygon)
 
     // return the final geometry of the outer rings
     return outerRings.ToGeometry();
+  }
 }
-    }
 
 ```
   
-## Determine if a polygon ring is an outer ring or an inner ring
+### Determine if a polygon ring is an outer ring or an inner ring
 ```cs
 private void FindOrientationSimple(Polygon PolyToCheck)
 {
@@ -1859,7 +2220,10 @@ private void FindOrientationSimple(Polygon PolyToCheck)
 
 ```
   
+
 ## Retrieve Geometry from Geodatabase
+
+### Retrieve Geometry from Geodatabase
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -1914,107 +2278,110 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Import and Export Geometries to well-known Text
+
+## Import, Export Geometries
+
+### Import and Export Geometries to well-known Text
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    // create a point with z, m
-    MapPoint point = MapPointBuilder.CreateMapPoint(100, 200, 300, 400, SpatialReferences.WebMercator);
+{
+  // create a point with z, m
+  MapPoint point = MapPointBuilder.CreateMapPoint(100, 200, 300, 400, SpatialReferences.WebMercator);
 
-    // set the flags
-    WKTExportFlags exportFlags = WKTExportFlags.wktExportDefaults;
-    WKTImportFlags importFlags = WKTImportFlags.wktImportDefaults;
+  // set the flags
+  WKTExportFlags exportFlags = WKTExportFlags.wktExportDefaults;
+  WKTImportFlags importFlags = WKTImportFlags.wktImportDefaults;
 
-    // export and import
-    string wktString = GeometryEngine.Instance.ExportToWKT(exportFlags, point);
-    MapPoint importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  // export and import
+  string wktString = GeometryEngine.Instance.ExportToWKT(exportFlags, point);
+  MapPoint importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
-    double x = importPoint.X;       // x = 100
-    double y = importPoint.Y;       // y = 200
-    bool hasZ = importPoint.HasZ;   // hasZ = true
-    double z = importPoint.Z;       // z = 300
-    bool hasM = importPoint.HasM;   // hasM = true
-    double m = importPoint.M;       // m = 400
+  double x = importPoint.X;       // x = 100
+  double y = importPoint.Y;       // y = 200
+  bool hasZ = importPoint.HasZ;   // hasZ = true
+  double z = importPoint.Z;       // z = 300
+  bool hasM = importPoint.HasM;   // hasM = true
+  double m = importPoint.M;       // m = 400
 
-    // export without z
-    WKTExportFlags exportFlagsNoZ = WKTExportFlags.wktExportStripZs;
-    wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ, point);
-    importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  // export without z
+  WKTExportFlags exportFlagsNoZ = WKTExportFlags.wktExportStripZs;
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
-    x = importPoint.X;        // x = 100
-    y = importPoint.Y;        // y = 200
-    hasZ = importPoint.HasZ;  // hasZ = false
-    z = importPoint.Z;        // z = 0
-    hasM = importPoint.HasM;  // hasM = true
-    m = importPoint.M;        // m = 400
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = false
+  z = importPoint.Z;        // z = 0
+  hasM = importPoint.HasM;  // hasM = true
+  m = importPoint.M;        // m = 400
 
-    // export without m
-    WKTExportFlags exportFlagsNoM = WKTExportFlags.wktExportStripMs;
-    wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoM, point);
-    importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  // export without m
+  WKTExportFlags exportFlagsNoM = WKTExportFlags.wktExportStripMs;
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoM, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
-    x = importPoint.X;        // x = 100
-    y = importPoint.Y;        // y = 200
-    hasZ = importPoint.HasZ;  // hasZ = true
-    z = importPoint.Z;        // z = 300
-    hasM = importPoint.HasM;  // hasM = false
-    m = importPoint.M;        // m = Nan
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = true
+  z = importPoint.Z;        // z = 300
+  hasM = importPoint.HasM;  // hasM = false
+  m = importPoint.M;        // m = Nan
 
-    // export without z, m
-    wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ | exportFlagsNoM, point);
-    importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
+  // export without z, m
+  wktString = GeometryEngine.Instance.ExportToWKT(exportFlagsNoZ | exportFlagsNoM, point);
+  importPoint = GeometryEngine.Instance.ImportFromWKT(importFlags, wktString, SpatialReferences.WebMercator) as MapPoint;
 
-    x = importPoint.X;        // x = 100
-    y = importPoint.Y;        // y = 200
-    hasZ = importPoint.HasZ;  // hasZ = false
-    z = importPoint.Z;        // z = 0
-    hasM = importPoint.HasM;  // hasM = false
-    m = importPoint.M;        // m = Nan
+  x = importPoint.X;        // x = 100
+  y = importPoint.Y;        // y = 200
+  hasZ = importPoint.HasZ;  // hasZ = false
+  z = importPoint.Z;        // z = 0
+  hasM = importPoint.HasM;  // hasM = false
+  m = importPoint.M;        // m = Nan
 
-  });
+});
 
 ```
   
-## Import and Export Geometries to well-known Binary
+### Import and Export Geometries to well-known Binary
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // create a polyline
+  List<Coordinate2D> coords = new List<Coordinate2D> 
   {
-    // create a polyline
-    List<Coordinate2D> coords = new List<Coordinate2D> 
-    {
-      new Coordinate2D(0, 0), 
-      new Coordinate2D(0, 1),
-      new Coordinate2D(1, 1),
-      new Coordinate2D(1, 0)
-    };
+    new Coordinate2D(0, 0), 
+    new Coordinate2D(0, 1),
+    new Coordinate2D(1, 1),
+    new Coordinate2D(1, 0)
+  };
 
-    Polyline polyline = PolylineBuilder.CreatePolyline(coords, SpatialReferences.WGS84);
+  Polyline polyline = PolylineBuilder.CreatePolyline(coords, SpatialReferences.WGS84);
 
-    WKBExportFlags exportFlags = WKBExportFlags.wkbExportDefaults;
-    WKBImportFlags importFlags = WKBImportFlags.wkbImportDefaults;
+  WKBExportFlags exportFlags = WKBExportFlags.wkbExportDefaults;
+  WKBImportFlags importFlags = WKBImportFlags.wkbImportDefaults;
 
-    // export and import
-    byte[] buffer = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline);
-    Geometry geometry = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84);
-    Polyline importPolyline = geometry as Polyline;
+  // export and import
+  byte[] buffer = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline);
+  Geometry geometry = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84);
+  Polyline importPolyline = geometry as Polyline;
 
 
-    // alternatively, determine the size for the buffer
-    int bufferSize = GeometryEngine.Instance.GetWKBSize(exportFlags, polyline);
-    buffer = new byte[bufferSize];
-    // export
-    bufferSize = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline, ref buffer);
-    // import
-    importPolyline = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84) as Polyline;
+  // alternatively, determine the size for the buffer
+  int bufferSize = GeometryEngine.Instance.GetWKBSize(exportFlags, polyline);
+  buffer = new byte[bufferSize];
+  // export
+  bufferSize = GeometryEngine.Instance.ExportToWKB(exportFlags, polyline, ref buffer);
+  // import
+  importPolyline = GeometryEngine.Instance.ImportFromWKB(importFlags, buffer, SpatialReferences.WGS84) as Polyline;
 
-  });
+});
 
 
 ```
   
-## Import and Export Geometries to EsriShape
+### Import and Export Geometries to EsriShape
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2064,7 +2431,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Import and Export Geometries to JSON
+### Import and Export Geometries to JSON
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2205,7 +2572,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Import and Export Geometries to XML
+### Import and Export Geometries to XML
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2252,7 +2619,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Accelerate Geometries
+
+## GeometryEngine functions
+
+### Accelerate Geometries
 ```cs
 // Use acceleration to speed up relational operations.  Accelerate your source geometry only if you are going to test many other geometries against it. 
 // Acceleration is applicable for polylines and polygons only. Note that accelerated geometries take more memory so if you aren't going to get any
@@ -2287,7 +2657,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine area of a polygon
+### Determine area of a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2301,7 +2671,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine the boundary of a multi-part Polygon
+### Determine the boundary of a multi-part Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2336,7 +2706,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Buffer a MapPoint
+### Buffer a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2348,7 +2718,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Buffer a Circular Arc
+### Buffer a Circular Arc
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2367,7 +2737,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Buffer multiple MapPoints
+### Buffer multiple MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2386,7 +2756,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Buffer many different Geometry Types
+### Buffer many different Geometry Types
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2412,7 +2782,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Interpolate Z values on a polyline
+### Interpolate Z values on a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2446,7 +2816,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Interpolate M values on a polygon
+### Interpolate M values on a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2475,7 +2845,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Center an envelope around X,Y
+### Center an envelope around X,Y
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2500,7 +2870,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Find the centroid of geometries
+### Find the centroid of geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2548,7 +2918,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Clip a Polyline
+### Clip a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2563,7 +2933,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Clip a Polyline by a Polygon
+### Clip a Polyline by a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2584,7 +2954,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Polygon contains MapPoints, Polylines, Polygons
+### Polygon contains MapPoints, Polylines, Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2631,7 +3001,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine convex hull
+### Determine convex hull
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2729,7 +3099,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine if two geometries cross
+### Determine if two geometries cross
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2798,7 +3168,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Cut a geometry with a polyline
+### Cut a geometry with a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2849,7 +3219,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Densify by Length
+### Densify by Length
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2880,7 +3250,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Difference between two Polygons
+### Difference between two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -2907,7 +3277,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine if two Geometries are disjoint
+### Determine if two Geometries are disjoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3009,7 +3379,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine distance between two Geometries
+### Determine distance between two Geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3080,7 +3450,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine 3D distance between two Geometries
+### Determine 3D distance between two Geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3124,7 +3494,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Expand envelopes
+### Expand envelopes
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3177,7 +3547,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Extend a polyline
+### Extend a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3244,7 +3614,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Calculate the Geodesic Area of a polygon
+### Calculate the Geodesic Area of a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3262,7 +3632,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Create a buffer polygon at the specified geodesic distance
+### Create a buffer polygon at the specified geodesic distance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3316,7 +3686,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine geodesic distance between two Geometries
+### Determine geodesic distance between two Geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3329,7 +3699,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## GeodesicEllipse
+### GeodesicEllipse
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3352,7 +3722,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## GeodesicSector
+### GeodesicSector
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3379,7 +3749,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## GeodeticDensifyByDeviation - polyline
+### GeodeticDensifyByDeviation - polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3409,7 +3779,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## GeodeticDensifyByLength - polygon
+### GeodeticDensifyByLength - polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3452,7 +3822,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Perform Geodetic Move on a set of MapPoints
+### Perform Geodetic Move on a set of MapPoints
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3479,7 +3849,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Retrieve coordinate systems
+### Retrieve coordinate systems
 ```cs
 // get all the geographic coordinate systems
 IReadOnlyList<CoordinateSystemListEntry> gcs_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem);
@@ -3493,18 +3863,28 @@ IReadOnlyList<CoordinateSystemListEntry> vert_list = GeometryEngine.Instance.Get
 // get geographic and projected coordinate systems
 IReadOnlyList<CoordinateSystemListEntry> combined_list = GeometryEngine.Instance.GetPredefinedCoordinateSystemList(CoordinateSystemFilter.GeographicCoordinateSystem | CoordinateSystemFilter.ProjectedCoordinateSystem);
 
+// investigate one of the entries
+CoordinateSystemListEntry entry = gcs_list[0];
+int wkid = entry.Wkid;
+string category = entry.Category;
+string name = entry.Name;
 ```
   
-## Retrieve system geographic transformations
+### Retrieve system geographic transformations
 ```cs
 // a geographic transformation is the definition of how to project from one spatial reference to another
 IReadOnlyList<GeographicTransformationListEntry> list = GeometryEngine.Instance.GetPredefinedGeographicTransformationList();
 
 // a GeographicTransformationListEntry consists of Name, Wkid, the From SpatialReference Wkid, the To SpatialReference Wkid
+GeographicTransformationListEntry entry = list[0];
 
+int fromWkid = entry.FromSRWkid;
+int toWkid = entry.ToSRWkid;
+int wkid = entry.Wkid;
+string name = entry.Name;
 ```
   
-## Get Sub-curve of a polyline or polygon
+### Get Sub-curve of a polyline or polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3558,7 +3938,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## GraphicBuffer
+### GraphicBuffer
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3583,7 +3963,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## GraphicBuffer Many
+### GraphicBuffer Many
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3598,7 +3978,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Intersection between two Polylines
+### Intersection between two Polylines
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3627,7 +4007,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Intersection between two Polygons
+### Intersection between two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3644,7 +4024,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine label point for a Polygon
+### Determine label point for a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3662,7 +4042,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Get the minimum and maximum M values (GetMinMaxM)
+### Get the minimum and maximum M values - GetMinMaxM
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3692,7 +4072,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine whether Ms are monotonic and whether ascending or descending (GetMMonotonic)
+### Determine whether Ms are monotonic and whether ascending or descending - GetMMonotonic
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3719,7 +4099,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Get a multipoint corresponding to the locations where the specified M values occur along the geometry (GetPointsAtM)
+### Get a multipoint corresponding to the locations where the specified M values occur along the geometry - GetPointsAtM
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3738,7 +4118,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Get a polyline corresponding to the subcurve(s) between specified M values (GetSubCurveBetweenMs)
+### Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3761,7 +4141,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry (GetNormalsAtM)
+### Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3820,7 +4200,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Set M values to the cumulative length from the start of the multipart (SetMsAsDistance)
+### Set M values to the cumulative length from the start of the multipart - SetMsAsDistance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3835,7 +4215,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Set Ms at the beginning and end of the geometry and interpolate M values between the two values (SetAndInterpolateMsBetween)
+### Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3850,7 +4230,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Move a MapPoint
+### Move a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3862,7 +4242,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Move a z-aware MapPoint
+### Move a z-aware MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -3873,7 +4253,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Move a Polyline
+### Move a Polyline
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -3895,7 +4275,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## MovePointAlongLine
+### MovePointAlongLine
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4020,7 +4400,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Separate components of a geometry into single component geometries
+### Separate components of a geometry into single component geometries
 ```cs
 List<Coordinate2D> coords2D = new List<Coordinate2D>()
 {
@@ -4052,7 +4432,7 @@ result = GeometryEngine.Instance.MultipartToSinglePart(bag);
 
 ```
   
-## Nearest Point versus Nearest Vertex
+### Nearest Point versus Nearest Vertex
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -4091,7 +4471,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine Nearest Point in 3D
+### Determine Nearest Point in 3D
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -4130,7 +4510,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Calculate a geometry offset from the source
+### Calculate a geometry offset from the source
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -4194,7 +4574,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Determine if geometries overlap
+### Determine if geometries overlap
 ```cs
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 {
@@ -4238,7 +4618,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Project from WGS84 to WebMercator
+### Project from WGS84 to WebMercator
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4249,7 +4629,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Project from WGS84
+### Project from WGS84
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4273,7 +4653,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## QueryNormal
+### QueryNormal
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4318,7 +4698,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## QueryPoint
+### QueryPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4349,7 +4729,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## QueryPointAndDistance
+### QueryPointAndDistance
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4394,7 +4774,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## QueryTangent
+### QueryTangent
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4424,7 +4804,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Determine relationship between two geometries
+### Determine relationship between two geometries
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4515,7 +4895,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Replace NaN Zs in a polygon
+### Replace NaN Zs in a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4539,7 +4919,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Reverse the order of points in a Polygon
+### Reverse the order of points in a Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4564,7 +4944,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Rotate a MapPoint
+### Rotate a MapPoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4577,7 +4957,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Rotate a Polyline
+### Rotate a Polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4597,7 +4977,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Scale a geometry
+### Scale a geometry
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4634,7 +5014,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Set all Zs in a polyline
+### Set all Zs in a polyline
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4675,7 +5055,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea
+### Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4708,7 +5088,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength
+### Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4738,7 +5118,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## SideBuffer
+### SideBuffer
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4760,7 +5140,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## SideBuffer Many
+### SideBuffer Many
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4790,7 +5170,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Simplify a polygon
+### Simplify a polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4803,7 +5183,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Simplify a polyline with intersections, overlaps
+### Simplify a polyline with intersections, overlaps
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4850,7 +5230,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Polygon touches another Polygon
+### Polygon touches another Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4872,7 +5252,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Transform2D
+### Transform2D
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4931,7 +5311,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Transform3D
+### Transform3D
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4971,7 +5351,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Union two MapPoints - creates a Multipoint
+### Union two MapPoints - creates a Multipoint
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -4984,7 +5364,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Union two Polygons
+### Union two Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5009,7 +5389,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Union many Polylines
+### Union many Polylines
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5037,7 +5417,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Union many Polygons
+### Union many Polygons
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5065,7 +5445,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## MapPoints, Polylines, Polygons within Polygon
+### MapPoints, Polylines, Polygons within Polygon
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5111,12 +5491,16 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 });
 ```
   
-## Create Geographic Transformation
+
+## Transformations
+
+### Create Geographic Transformation
 ```cs
 // create from wkid
 GeographicTransformation gt1478 = ArcGIS.Core.Geometry.GeographicTransformation.Create(1478);
 string name = gt1478.Name;
 string wkt = gt1478.Wkt;
+int wkid = gt1478.Wkid;
 
 // create from wkt
 GeographicTransformation another_gt1478 = ArcGIS.Core.Geometry.GeographicTransformation.Create(wkt);
@@ -5127,7 +5511,7 @@ bool isForward = inverse_gt148.IsForward;
 
 ```
   
-## Create Composite Geographic Transformation
+### Create Composite Geographic Transformation
 ```cs
 // Create singleton from wkid
 CompositeGeographicTransformation cgt = ArcGIS.Core.Geometry.CompositeGeographicTransformation.Create(108272);
@@ -5147,9 +5531,18 @@ CompositeGeographicTransformation inversed_cgt = another_cgt.GetInverse() as Com
 // inversed_cgt[0] is same as gt1
 // inversed_cgt[1] is same as gt0
 
+var wkt = gt0.Wkt;
+// create from string 
+CompositeGeographicTransformation third_cgt = ArcGIS.Core.Geometry.CompositeGeographicTransformation.Create(wkt, gt0.IsForward);
+count = third_cgt.Count;        // count = 1
+
+// create from josn
+string json = cgt.ToJson();
+CompositeGeographicTransformation joson_cgt = DatumTransformation.CreateFromJson(json) as CompositeGeographicTransformation;
+
 ```
   
-## Create Projection Transformation
+### Create Projection Transformation
 ```cs
 // methods need to be on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5177,7 +5570,7 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## Create HV Datum Transformation
+### Create HV Datum Transformation
 ```cs
 // Create from wkid
 HVDatumTransformation hv110018 = HVDatumTransformation.Create(110018);
@@ -5195,7 +5588,7 @@ HVDatumTransformation hv110018Inverse = hv110018.GetInverse() as HVDatumTransfor
 
 ```
   
-## Create Composite HV Datum Transformation
+### Create Composite HV Datum Transformation
 ```cs
 HVDatumTransformation hv1 = HVDatumTransformation.Create(108034);
 HVDatumTransformation hv2 = HVDatumTransformation.Create(108033, false);
@@ -5209,145 +5602,151 @@ List<HVDatumTransformation> transforms = compositehv.Transformations as List<HVD
 HVDatumTransformation tranform = transforms[0];
 // transform.Wkid = 108034
 
-string xml = compositehv.ToXML();
+// get inverse
+CompositeHVDatumTransformation inverse_compositehv = compositehv.GetInverse() as CompositeHVDatumTransformation;
 
 // create from xml
-CompositeHVDatumTransformation another_compositehv = CompositeHVDatumTransformation.CreateFromXML(xml);
+string xml = compositehv.ToXML();
+CompositeHVDatumTransformation xml_compositehv = CompositeHVDatumTransformation.CreateFromXML(xml);
 
-// get inverse
-CompositeHVDatumTransformation inverse_compositehv = another_compositehv.GetInverse() as CompositeHVDatumTransformation;
+// create from json
+string json = compositehv.ToJson();
+CompositeHVDatumTransformation json_compositehv = DatumTransformation.CreateFromJson(json) as CompositeHVDatumTransformation;
 
 ```
   
-## Determine Transformations
+### Determine Transformations
 ```cs
 // methods need to run on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-  {
-    //
-    // find the first transformation used between spatial references 4267 and 4326
-    //
-    SpatialReference sr4267 = SpatialReferenceBuilder.CreateSpatialReference(4267);
-    SpatialReference sr4326 = SpatialReferences.WGS84;
+{
+  //
+  // find the first transformation used between spatial references 4267 and 4326
+  //
+  SpatialReference sr4267 = SpatialReferenceBuilder.CreateSpatialReference(4267);
+  SpatialReference sr4326 = SpatialReferences.WGS84;
 
-    List<ProjectionTransformation> transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326);
-    // transformations.Count = 1
-    ProjectionTransformation projTrans = transformations[0];
-    CompositeGeographicTransformation compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    GeographicTransformation gt = compositeGT[0];
-    // gt.Wkid = 15851
-    // gt.Name = "NAD_1927_To_WGS_1984_79_CONUS"
-    // gt.IsForward = true
-
-
-    //
-    // find the first five transformation used between spatial references 4267 and 4326
-    //
-    transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, numResults: 5);
-    // transformations.Count = 5
-    projTrans = transformations[0];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 1
-    // compositeGT[0].Wkid = 15851
-    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_79_CONUS"
-    // compositeGT[0].IsForward = true
-
-    projTrans = transformations[1];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 1
-    // compositeGT[0].Wkid = 1173
-    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_4"
-    // compositeGT[0].IsForward = true
-
-    projTrans = transformations[2];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 1
-    // compositeGT[0].Wkid = 1172
-    // compositeGT[0].Name = "NAD_1927_To_WGS_1984_3"
-    // compositeGT[0].IsForward = true
-
-    projTrans = transformations[3];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 2
-    // compositeGT[0].Wkid = 1241
-    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
-    // compositeGT[0].IsForward = true
-
-    // compositeGT[1].Wkid = 108190
-    // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
-    // compositeGT[1].IsForward = false
-
-    projTrans = transformations[4];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 2
-    // compositeGT[0].Wkid = 1241
-    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
-    // compositeGT[0].IsForward = true
-
-    // compositeGT[1].Wkid = 1515
-    // compositeGT[1].Name = "NAD_1983_To_WGS_1984_5"
-    // compositeGT[1].IsForward = true
+  List<ProjectionTransformation> transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326);
+  // transformations.Count = 1
+  ProjectionTransformation projTrans = transformations[0];
+  CompositeGeographicTransformation compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  GeographicTransformation gt = compositeGT[0];
+  // gt.Wkid = 15851
+  // gt.Name = "NAD_1927_To_WGS_1984_79_CONUS"
+  // gt.IsForward = true
 
 
-    //
-    // find the first transformation used between spatial references 4267 and 4326 within Alaska
-    //
+  //
+  // find the first five transformation used between spatial references 4267 and 4326
+  //
+  transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, numResults: 5);
+  // transformations.Count = 5
+  projTrans = transformations[0];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 1
+  // compositeGT[0].Wkid = 15851
+  // compositeGT[0].Name = "NAD_1927_To_WGS_1984_79_CONUS"
+  // compositeGT[0].IsForward = true
 
-    // Alaska
-    Envelope envelope = EnvelopeBuilder.CreateEnvelope(-161, 61, -145, 69);
-    transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, envelope);
-    // transformations.Count = 1
-    projTrans = transformations[0];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 2
-    // compositeGT[0].Wkid = 1243
-    // compositeGT[0].Name = "NAD_1927_To_NAD_1983_Alaska"
-    // compositeGT[0].IsForward = true
+  projTrans = transformations[1];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 1
+  // compositeGT[0].Wkid = 1173
+  // compositeGT[0].Name = "NAD_1927_To_WGS_1984_4"
+  // compositeGT[0].IsForward = true
 
-    // compositeGT[1].Wkid = 108190
-    // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
-    // compositeGT[1].IsForward = false
+  projTrans = transformations[2];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 1
+  // compositeGT[0].Wkid = 1172
+  // compositeGT[0].Name = "NAD_1927_To_WGS_1984_3"
+  // compositeGT[0].IsForward = true
+
+  projTrans = transformations[3];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 2
+  // compositeGT[0].Wkid = 1241
+  // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
+  // compositeGT[0].IsForward = true
+
+  // compositeGT[1].Wkid = 108190
+  // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
+  // compositeGT[1].IsForward = false
+
+  projTrans = transformations[4];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 2
+  // compositeGT[0].Wkid = 1241
+  // compositeGT[0].Name = "NAD_1927_To_NAD_1983_NADCON"
+  // compositeGT[0].IsForward = true
+
+  // compositeGT[1].Wkid = 1515
+  // compositeGT[1].Name = "NAD_1983_To_WGS_1984_5"
+  // compositeGT[1].IsForward = true
 
 
-    //
-    // find the first geographic transformation used between two spatial references with VCS  (use vertical = false)
-    //
+  //
+  // find the first transformation used between spatial references 4267 and 4326 within Alaska
+  //
 
-    SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4269, 115702);
-    SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 3855);
+  // Alaska
+  Envelope envelope = EnvelopeBuilder.CreateEnvelope(-161, 61, -145, 69);
+  transformations = ProjectionTransformation.FindTransformations(sr4267, sr4326, envelope);
+  // transformations.Count = 1
+  projTrans = transformations[0];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 2
+  // compositeGT[0].Wkid = 1243
+  // compositeGT[0].Name = "NAD_1927_To_NAD_1983_Alaska"
+  // compositeGT[0].IsForward = true
 
-    // Even though each spatial reference has a VCS, vertical = false should return geographic transformations.
-    transformations = ProjectionTransformation.FindTransformations(inSR, outSR);
-    // transformations.Count = 1
-    projTrans = transformations[0];
-    compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
-    // compositeGT.Count = 1
-    // compositeGT[0].Wkid = 108190
-    // compositeGT[0].Name = ""WGS_1984_(ITRF00)_To_NAD_1983"
-    // compositeGT[0].IsForward = false
+  // compositeGT[1].Wkid = 108190
+  // compositeGT[1].Name = "WGS_1984_(ITRF00)_To_NAD_1983"
+  // compositeGT[1].IsForward = false
 
 
-    //
-    // find the first vertical transformation used between two spatial references with VCS  (use vertical = true)
-    //
+  //
+  // find the first geographic transformation used between two spatial references with VCS  (use vertical = false)
+  //
 
-    transformations = ProjectionTransformation.FindTransformations(inSR, outSR, vertical: true);
-    // transformations.Count = 1
-    projTrans = transformations[0];
+  SpatialReference inSR = SpatialReferenceBuilder.CreateSpatialReference(4269, 115702);
+  SpatialReference outSR = SpatialReferenceBuilder.CreateSpatialReference(4326, 3855);
 
-    CompositeHVDatumTransformation compositeHV = projTrans.Transformation as CompositeHVDatumTransformation;
-    // compositeHV.Count = 2
-    // compositeHV[0].Wkid = 1188
-    // compositeHV[0].Name = "NAD_1983_To_WGS_1984_1"
-    // compositeHV[0].IsForward = true
+  // Even though each spatial reference has a VCS, vertical = false should return geographic transformations.
+  transformations = ProjectionTransformation.FindTransformations(inSR, outSR);
+  // transformations.Count = 1
+  projTrans = transformations[0];
+  compositeGT = projTrans.Transformation as CompositeGeographicTransformation;
+  // compositeGT.Count = 1
+  // compositeGT[0].Wkid = 108190
+  // compositeGT[0].Name = ""WGS_1984_(ITRF00)_To_NAD_1983"
+  // compositeGT[0].IsForward = false
 
-    // compositeHV[1].Wkid = 110019
-    // compositeHV[1].Name = "WGS_1984_To_WGS_1984_EGM2008_2.5x2.5_Height"
-    // compositeHV[1].IsForward = true
-  });
+
+  //
+  // find the first vertical transformation used between two spatial references with VCS  (use vertical = true)
+  //
+
+  transformations = ProjectionTransformation.FindTransformations(inSR, outSR, vertical: true);
+  // transformations.Count = 1
+  projTrans = transformations[0];
+
+  CompositeHVDatumTransformation compositeHV = projTrans.Transformation as CompositeHVDatumTransformation;
+  // compositeHV.Count = 2
+  // compositeHV[0].Wkid = 1188
+  // compositeHV[0].Name = "NAD_1983_To_WGS_1984_1"
+  // compositeHV[0].IsForward = true
+
+  // compositeHV[1].Wkid = 110019
+  // compositeHV[1].Name = "WGS_1984_To_WGS_1984_EGM2008_2.5x2.5_Height"
+  // compositeHV[1].IsForward = true
+});
 ```
   
-## MapPoint - GeoCoordinateString Conversion
+
+## MapPoint GeoCoordinateString
+
+### MapPoint - GeoCoordinateString Conversion
 ```cs
 // methods need to be on the MCT
 ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
@@ -5406,7 +5805,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
 
 ```
   
-## AngularUnit - Convert between degrees and radians
+
+## AngularUnit
+
+### AngularUnit - Convert between degrees and radians
 ```cs
 // convert 45 degrees to radians
 double radians = AngularUnit.Degrees.ConvertToRadians(45);
@@ -5416,7 +5818,7 @@ double degrees = AngularUnit.Degrees.ConvertFromRadians(Math.PI);
 
 ```
   
-## AngularUnit - Create an AngularUnit with a factory code
+### AngularUnit - Create an AngularUnit with a factory code
 ```cs
 try
 {
@@ -5442,14 +5844,14 @@ catch (ArgumentException)
 
 ```
   
-## AngularUnit - Create a Custom AngularUnit
+### AngularUnit - Create a Custom AngularUnit
 ```cs
 // custom unit - 3 radians per unit
 var myAngularUnit = AngularUnit.CreateAngularUnit("myCustomAngularUnit", 3);
-string Name = myAngularUnit.Name;               // myCustomAngularUnit
-double Factor = myAngularUnit.ConversionFactor;   // 3
-int Code = myAngularUnit.FactoryCode;             // 0 because it is a custom angular unit
-double radiansUnit = myAngularUnit.RadiansPerUnit; // 3
+string Name = myAngularUnit.Name;                   // myCustomAngularUnit
+double Factor = myAngularUnit.ConversionFactor;     // 3
+int Code = myAngularUnit.FactoryCode;               // 0 because it is a custom angular unit
+double radiansUnit = myAngularUnit.RadiansPerUnit;  // 3
 
 // convert 10 degrees to my unit
 double converted = AngularUnit.Degrees.ConvertTo(10, myAngularUnit);
@@ -5459,9 +5861,21 @@ converted = myAngularUnit.ConvertTo(converted, AngularUnit.Degrees);
 // convert 1 radian into my angular units
 converted = myAngularUnit.ConvertFromRadians(1);
 
+// get the wkt
+string wkt = myAngularUnit.Wkt;
+
+// create an angular unit from this wkt
+var anotherAngularUnit = AngularUnit.CreateAngularUnit(wkt);
+// anotherAngularUnit.ConversionFactor = 3
+// anotherAngularUnit.FactoryCode = 0    
+// anotherAngularUnit.RadiansPerUnit = 3
+
 ```
   
-## LinearUnit - Convert between feet and meters
+
+## LinearUnit
+
+### LinearUnit - Convert between feet and meters
 ```cs
 // convert 10 feet to meters
 double metres = LinearUnit.Feet.ConvertToMeters(10);
@@ -5470,7 +5884,7 @@ double metres = LinearUnit.Feet.ConvertToMeters(10);
 double feet = LinearUnit.Feet.ConvertFromMeters(20.0);
 ```
   
-## LinearUnit - Convert between centimeters and millimeters
+### LinearUnit - Convert between centimeters and millimeters
 ```cs
 // convert 11 centimeters to millimeters
 double mm = LinearUnit.Centimeters.ConvertTo(11, LinearUnit.Millimeters);
@@ -5483,7 +5897,7 @@ double meters = LinearUnit.Millimeters.ConvertToMeters(mm);
 
 ```
   
-## LinearUnit - Create a LinearUnit with a factory code
+### LinearUnit - Create a LinearUnit with a factory code
 ```cs
 try
 {
@@ -5509,7 +5923,7 @@ catch (ArgumentException)
 
 ```
   
-## LinearUnit - Create a Custom LinearUnit
+### LinearUnit - Create a Custom LinearUnit
 ```cs
 // create a custom linear unit - there are 0.33 meters per myLinearUnit
 var myLinearUnit = LinearUnit.CreateLinearUnit("myCustomLinearUnit", 0.33);
@@ -5522,9 +5936,21 @@ string toString = myLinearUnit.ToString();                // same as Name - myCu
 // convert 10 centimeters to myLinearUnit 
 double convertedVal = LinearUnit.Centimeters.ConvertTo(10, myLinearUnit);
 
+
+// get the wkt
+string lu_wkt = myLinearUnit.Wkt;
+
+// create an angular unit from this wkt
+var anotherLinearUnit = LinearUnit.CreateLinearUnit(lu_wkt);
+// anotherLinearUnit.ConversionFactor = 0.33
+// anotherLinearUnit.FactoryCode = 0    
+// anotherLinearUnit.MetersPerUnit = 0.33
 ```
   
-## AreaUnit - Convert between square feet and square meters
+
+## AreaUnit
+
+### AreaUnit - Convert between square feet and square meters
 ```cs
 // convert 700 square meters to square feet
 double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
@@ -5533,20 +5959,20 @@ double sqFeet = AreaUnit.SquareFeet.ConvertFromSquareMeters(700);
 double sqMeters = AreaUnit.SquareFeet.ConvertToSquareMeters(1000);
 ```
   
-## AreaUnit - Convert between hectares and acres
+### AreaUnit - Convert between hectares and acres
 ```cs
 // convert 2 hectares to acres
 double acres = AreaUnit.Hectares.ConvertTo(2, AreaUnit.Acres);
 
 ```
   
-## AreaUnit - Convert between hectares and square miles
+### AreaUnit - Convert between hectares and square miles
 ```cs
 // convert 300 hectares to square miles
 double sqMiles = AreaUnit.Hectares.ConvertTo(300, AreaUnit.SquareMiles);
 ```
   
-## AreaUnit - How many Square meters in various units
+### AreaUnit - How many Square meters in various units
 ```cs
 double sqMetersPerUnit = AreaUnit.Acres.SquareMetersPerUnit;
 sqMetersPerUnit = AreaUnit.Ares.SquareMetersPerUnit;
@@ -5554,6 +5980,26 @@ sqMetersPerUnit = AreaUnit.Hectares.SquareMetersPerUnit;
 sqMetersPerUnit = AreaUnit.SquareKilometers.SquareMetersPerUnit;
 sqMetersPerUnit = AreaUnit.SquareMiles.SquareMetersPerUnit;
 sqMetersPerUnit = AreaUnit.SquareYards.SquareMetersPerUnit;
+
+```
+  
+### AreaUnit - Create an AreaUnit
+```cs
+try
+{
+
+  var myFactoryCodeInit = AreaUnit.CreateAreaUnit(109439);     // 109439 is the factory code for square miles
+
+  var myWktUnit = AreaUnit.CreateAreaUnit("HECTARE_AREAUNIT[\"H\",10000.0]");
+
+  var myCustomUnit = AreaUnit.CreateAreaUnit("myAreaUnit", 12);
+}
+catch (ArgumentException)
+{
+  // ArgumentException will be thrown by CreateAreaUnit in the following scenarios
+  // - if the factory code used is a non-areal factory code  (i.e. it corresponds to degrees which is an angular unit code)
+  // - if the factory code used is invalid (i.e. it is negative or doesn't correspond to any factory code)
+}
 
 ```
   

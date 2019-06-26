@@ -8,9 +8,9 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -32,6 +32,8 @@ Visual Studio: 2015, 2017
  * [Animation](#animation)
  * [MapControl](#mapcontrol)
  * [TableControl](#tablecontrol)
+ * [MapView Graphic Overlay](#mapView-graphic-overlay)
+ * [MapView Overlay Control](#mapview-overlay-control)
 
 
 ## MapView
@@ -428,3 +430,98 @@ The static [TableControlCommands](https://pro.arcgis.com/en/pro-app/sdk/api-refe
 The functionality exposed by the commands in TableControlCommands is also available as methods on the table control class itself.  For example there are [CanSwitchSelection](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22289.html)  and [SwitchSelection](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22272.html), [CanClearSelection](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22278.html) and [ClearSelection](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22253.html), and [CanSelectAll](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22285.html) and [SelectAll](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22267.html) methods amongst others.  Use these within your ViewModel or code-behind if you need to combine them with additional functionalities. 
 
 A sample using the Table control can be found at [TableControl](../../arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/TableControl). The [ProGuide TableControl](ProGuide-TableControl) provides additional documentation and accompanies the sample. 
+
+## MapView Graphic Overlay
+Temporary graphics can be added to your map view or scene view using something called a "graphic overlay" associated with the map or scene views. The overlays are for showing temporary data that's not persisted when the view is closed. Overlay graphics are defined using a geometry to specify its location and a corresponding CIM symbol (technically a CIM symbol _symbol reference_). A CIMGraphic can also be used (which basically combines the geometry and symbol into a single entity). Graphics can be points, lines, polygon, or text (to include callouts).
+
+In the image below, a point geometry symbolized with a star has been added to the overlay. Additionally, a second text graphic has been added, using a callout, to "add" a label to the star.
+
+![graphicOverlay](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/GeometryWithSymboloverlay.png "Geometry with Symbol overlay")
+
+To create a Graphic overlay, use the MapView [AddOverlay](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9965.html) method.  There are 3 overloads for this method that use a geometry and a Symbol reference; a CIMGraphic; or a feature oid (for the location) and Symbol Reference.  
+
+```cs
+public static IDisposable AddOverlay( MapView mapView, Geometry geom, CIMSymbolReference symbol)
+public static IDisposable AddOverlay(MapView mapView, CIMGraphic graphic)
+public static IDisposable AddOverlay(MapView mapView, Layer layer, long oid, CIMSymbolReference symbol)
+```
+The AddOverlay method returns an IDisposable which can be used to clear the graphic. To remove the graphic, call "Dispose" on the returned `IDisposable` (eg `_graphic.Dispose()`). Save the IDisposable in a member variable if you need to maintain a reference to it. If you do not remove the graphic, it will automatically be removed when the mapview is closed.
+
+The following code snippet illustrates how to create a graphic using a geometry and CIM symbol (reference).
+
+```cs
+	    private IDisposable _graphic = null; //defined elsewhere
+
+            // Add point graphic to the overlay at the center of the mapView
+	    // Note: Run within QueuedTask.Run
+            _graphic = mapView.AddOverlay(mapView.Extent.Center, SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.RedRGB, 40.0, SimpleMarkerStyle.Star).MakeSymbolReference());
+
+	    // Note: Update graphic using UpdateOverlay
+	    // mapView.UpdateOverlay(_graphic,...);
+
+	    _graphic.Dispose(); //Removes the graphic
+```
+
+[Sample: OverlayExamples](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/OverlayExamples)  
+[ProSnippet: Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)  
+[ProSnippet: Graphic Overlay with CIMPictureGraphic](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)   
+[ProSnippet: Add overlay graphic with text](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#add-overlay-graphic-with-text)
+
+## MapView Overlay Control
+WPF User Controls can also be added "on top of" the mapview or scene using a `MapViewOverlayControl` wrapper passed as the parameter to `mapView.AddOverlayControl(...)`.   
+
+![MapViewOverlayControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/OverlayControl.png "Overlay Control")
+
+To add a user control on top of Pro's mapview, first create a [MapViewOverlayControl](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17215.html). The first parameter in the MapViewOverlayControl constructor is the WPF user control that you want to display on top of the map view.  The MapViewOverlayControl constructor has parameters to configure various aspects of your user control's display and behavior such as its initial position, and whether it can be moved or resized, etc.  
+
+```cs
+public MapViewOverlayControl( 
+   FrameworkElement control,
+   bool canMove,
+   bool canResizeHorizontally,
+   bool canResizeVertically,
+   OverlayControlRelativePosition relativePosition,
+   double initialXRatio,
+   double initialYRatio
+)
+```
+
+Our custom WPF User Control xaml (in this case two text blocks surrounded with a maroon border):
+
+```xml
+<UserControl x:Class="OverlayControlExample.ExampleControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             ...>
+    <Grid>
+        <Border Background="Beige" BorderBrush="Maroon" BorderThickness="4">
+            <StackPanel Orientation="Vertical" >
+                <TextBlock FontSize="20" FontWeight="Bold" Margin="50, 10"> MapView Overlay Control</TextBlock>
+                <TextBlock FontSize="20" FontWeight="Bold" Margin="50, 20"><Run Text="Insert controls here."/></TextBlock>
+            </StackPanel>
+        </Border>            
+    </Grid>
+</UserControl>
+```
+
+To add our custom user control to the mapview overlay, we create the required MapViewOverlayControl wrapper and pass an instance of or user control to the MapViewOverlayControl constructor along with the desired placement settings. We then invoke `mapView.AddOverlayControl(...)` to add our user control to the mapview overlay:
+
+```cs
+var exampleControl = new ExampleControl(); //User Control
+
+//allow it to be moved and resized
+var MapViewOverlayControl = new MapViewOverlayControl(exampleControl, true, true, true, OverlayControlRelativePosition.TopLeft);    
+
+//add the wrapper to the overlay        
+mapView.AddOverlayControl(MapViewOverlayControl);
+```
+
+Refer to [MapView.AddOverlayControl](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17211.html). This method takes a MapViewOverlayControl as its parameter. 
+
+```cs
+   public void AddOverlayControl(IMapViewOverlayControl overlayControl)
+```
+
+The MapViewOverlayControl should be held in a member variable if access is required later, or to send to [RemoveOverlayControl](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17214.html) when it is no longer needed (and should be removed from the overlay). If RemoveOverlayControl is not called, the overlay control is removed automatically when the mapview is closed.
+
+[Sample: ScribbleControl_ArcGISPro](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ScribbleControl_ArcGISPro)
+[ProSnippet: MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)  

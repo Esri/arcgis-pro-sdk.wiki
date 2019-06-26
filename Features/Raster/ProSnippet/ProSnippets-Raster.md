@@ -4,15 +4,15 @@ Language:              C#
 Subject:               Raster  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Open raster dataset in a folder.
+### Open raster dataset in a folder.
 ```cs
 // Create a FileSystemConnectionPath using the folder path.
 FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new System.Uri(@"C:\Temp"), FileSystemDatastoreType.Raster);
@@ -22,7 +22,7 @@ FileSystemDatastore dataStore = new FileSystemDatastore(connectionPath);
 RasterDataset fileRasterDataset = dataStore.OpenDataset<RasterDataset>("Sample.tif");
 ```
   
-## Open raster dataset in a geodatabase.
+### Open raster dataset in a geodatabase.
 ```cs
 // Create a FileGeodatabaseConnectionPath using the path to the gdb. Note: This can be a path to a .sde file.
 FileGeodatabaseConnectionPath geodatabaseConnectionPath = new FileGeodatabaseConnectionPath(new Uri(@"C:\Temp\rasters.gdb"));
@@ -32,7 +32,7 @@ Geodatabase geodatabase = new Geodatabase(geodatabaseConnectionPath);
 RasterDataset gdbRasterDataset = geodatabase.OpenDataset<RasterDataset>("sample");
 ```
   
-## Get the raster dataset definition from a raster dataset.
+### Get the raster dataset definition from a raster dataset.
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -41,7 +41,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Create a raster cursor to iterate through the raster data.
+### Create a raster cursor to iterate through the raster data.
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -68,7 +68,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Read and Write pixels from and to a raster dataset using pixel blocks.
+### Read and Write pixels from and to a raster dataset using pixel blocks.
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -92,7 +92,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Process pixels using a pixel block
+### Process pixels using a pixel block
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -135,7 +135,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Calculate Raster statistics
+### Calculate Raster statistics
 ```cs
 //If a raster dataset has statistics, you can create a raster layer and get these statistics by accessing the colorizer.
 await QueuedTask.Run(() =>

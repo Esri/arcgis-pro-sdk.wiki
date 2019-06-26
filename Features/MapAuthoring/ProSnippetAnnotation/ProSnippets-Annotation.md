@@ -1,18 +1,18 @@
   
 ```
 Language:              C#  
-Subject:               MapAuthoring  
+Subject:               Annotation  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Create Annotation Construction Tool
+### Create Annotation Construction Tool
 ```cs
 //In your config.daml...set the categoryRefID
 //<tool id="..." categoryRefID="esri_editing_construction_annotation" caption="Create Anno" ...>
@@ -60,7 +60,7 @@ internal Task<Polyline> CreatePolylineFromPointAsync(MapPoint pt, double toleran
 
 ```
   
-## Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist
+### Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist
 ```cs
 //See "Change Annotation Text Graphic" for an alternative if TEXTSTRING is missing from the schema
 await QueuedTask.Run(() =>
@@ -93,7 +93,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Rotate or Move the Annotation
+### Rotate or Move the Annotation
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -134,7 +134,7 @@ await QueuedTask.Run(() =>
 
 ```
   
-## Change Annotation Text Graphic
+### Change Annotation Text Graphic
 ```cs
 await QueuedTask.Run(() =>
 {

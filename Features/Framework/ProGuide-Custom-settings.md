@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 This guide will discuss defining custom Project and Application level settings using the Pro SDK.  Project and Application settings can be accessed off the Options property page dialog, via Options on the Pro backstage. 
@@ -167,10 +167,10 @@ Notice that, if any of our properties are changed, we set our `IsModified` flag 
 The Pro SDK Property Sheet template adds new property pages, by default, to a custom property sheet category in your Config.daml. We need to change the property sheet category for our page from the custom one to the Pro Options category. Additionally, we need to make sure our page will show up in the "Project" section on the Pro Options property sheet dialog.
 
  * In the DAML, find the `<propertySheets>` collection (it should be at the bottom of the DAML file). Change the insertSheet element to be an **updateSheet** element: i.e. Change this `<insertSheet ...></insertSheet>` to this `<updateSheet ...></updateSheet>`.
-
+ * Change the `page` element to be an **insertPage** element: i.e. Change this `<page ...></page>` to this `<insertPage ...></insertPage>`.
  * Delete **all** the attributes on your newly named "updateSheet" element (id, caption, hasGroups).
  * Add a `refID="esri_core_optionsPropertySheet"` attribute. This is referencing the Pro options cateogry (which we are updating).
- * Change the `group="Group 1"` attribute on the `<page ...>` element to `group="Project"`. This will add our page to the Project group on the Pro options dialog.
+ * Change the `group="Group 1"` attribute on the `<insertPage ...>` element to `group="Project"`. This will add our page to the Project group on the Pro options dialog.
 
 Your completed DAML should look like this:
 
@@ -436,7 +436,7 @@ ApplicationSettingsViewModel.cs:
 
 #### Step 3: Define and declare the new property sheet in the add-in’s Config.daml  
 
-We want the new property page to appear in Pro’s Options dialog under the “Application” section. Repeat the process you followed in **Step 4: Modify the ProjectSettings Property Sheet** above.
+We want the new property page to appear in Pro’s Options dialog under the “Application” section. Repeat the process you followed in **Step 5: Add the Property Page to the Project Options in the Config.daml** above.
 
 Set the `group` attribute of the page element to `group="Application"`
 
@@ -526,6 +526,24 @@ Notice that we __save__ the changes immediately whenever the application setting
 Build the add-in project and launch the debugger. ArcGIS Pro will launch. Open any project and test the new Application settings page. Change your custom application settings and click "Ok" on the Pro Options dialog.
 
 When you stop and restart the application, your "Sample App Settings" page should reflect your last saved application values.
+
+#### Step 7: Optional: Persist Application settings across multiple Pro versions
+Custom application settings can be persisted across multiple versions of Pro. These are the steps to persist the custom application settings:
+
+* In Visual Studio, open the Settings file in Designer mode.
+* Add a new property of type "bool" called UpgradeNeeded. Set its default value to True.
+* Click the "View Code" button.
+     ![ViewCode](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/ViewCode.png "ViewCode")
+* A Settings.cs class file is created.  In the class constructor, add this code snippet:
+     ```cs
+      if (UpgradeNeeded)
+       {
+            UpgradeNeeded = false;
+            Save();
+            Upgrade();
+       }
+     ```
+* When you upgrade to a newer version of ArcGIS Pro, the values of the two application settings - IsOtherExpanded and GeneralSetting will be persisted to the newer version.
 
 To see a sample with a complete workflow download the [BackStage_PropertyPage sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/BackStage_PropertyPage) from the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples).
 

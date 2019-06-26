@@ -8,8 +8,8 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          12/20/2018  
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
  ```
 
 ********
@@ -73,7 +73,8 @@ Visual Studio: 2015, 2017
   * [TabIndicator](#tabindicator)
   * [Waiting cursor](#waiting-cursor)
 * [XAML Icons](#xaml-icons)
-* [Run time API](#runtime-api)
+* [Runtime API](#runtime-api)
+  * [Add-in metadata](#add-in-metadata)
   * [Events](#events)
     * [Publishing](#publishing)
     * [Subscribing](#subscribing)
@@ -81,12 +82,12 @@ Visual Studio: 2015, 2017
   * [RelayCommand](#relaycommand)
   * [Check-in and Check-out licences](#check-in-and-check-out-licences)
   * [Undo/Redo framework](#undoredo-framework)
-  * [Drag and drop support](#drag-and-drop-support)
+  * [Drag and drop](#drag-and-drop)
     * [Drop support](#drop-support)
-      * [Dropping in a pane](#dropping-in-a-pane)
-      * [Dropping in a dock pane](#dropping-in-a-dock-pane)
-      * [Dropping in a WPF window](#dropping-in-a-wpf-window)
-      * [Custom drop handlers](#custom-drop-handlers)
+      * [Dropping-on-a-pane](#dropping-on-a-pane)
+      * [Dropping on a control](#dropping-on-a-control)
+      * [Dropping on a Pro window](#dropping-on-a-pro-window)
+      * [Custom drop handlers in DAML](#custom-drop-handlers-in-daml)
     * [Drag support](#drag-support)
   * [Quick Access Toolbar, QAT](#quick-access-toolbar-qat)
   * [Notifications](#notifications)
@@ -2119,6 +2120,59 @@ The following steps describe how to use vector xaml icons in your add-ins for th
 
 When ArcGIS Pro loads your add-in, it will create the button with your vector xaml icon(s).  Since your add-in includes the vector xaml icons for dark and light themes in the Images and DarkImages folder, your button will automatically show the correct icon for the theme being used by the application.
 
+## Runtime API
+
+## Add-in metadata
+
+Add-ins that want to interrogate the metadata for all probed add-ins (for the given session) can use the `FrameworkApplication.GetAddInInfos()` method which returns a collection of `ArcGIS.Desktop.Framework.AddinInfo`s.
+
+Each `AddinInfo` provides the following metadata per add-in:  
+
+```cs
+public class AddInInfo : PropertyChangedBase
+  {
+    public AddInInfo();
+
+    public string Name { get; set; }        //<AddInInfo ..><Name>
+    public string Description { get; set; } //<AddInInfo ..><Description>
+    public string ImagePath { get; set; }   //<AddInInfo ..><Image>
+    public string Author { get; set; }      //<AddInInfo ..><Author>
+    public string Company { get; set; }     //<AddInInfo ..><Company>
+    public string Date { get; set; }        //<AddInInfo ..><Date>
+    public string Version { get; set; }     //<AddInInfo version="...">
+    public string FullPath { get; set; }    //The well-known folder location
+    public string DigitalSignature { get; set; } //the signature or "None"
+    public bool IsCompatible { get; set; } 
+    public bool IsDeleted { get; set; }
+    public string TargetVersion { get; set; } //<AddInInfo desktopVersion="...">
+    public string ErrorMsg { get; set; }
+    public string ID { get; set; }            //<AddInInfo id="...">
+    public ImageSource Image { get; set; }
+  }
+
+```
+
+If the system contains no addins then the returned list can contain a single _null_ entry. Here is an example showing the proper handling:
+
+```cs
+
+  //retrieve add-in metadata for the current session:
+  var addin_infos = FrameworkApplication.GetAddInInfos();
+  StringBuilder sb = new StringBuilder();
+
+  foreach (var info in addin_infos)
+  {
+     if (info == null)
+        break;//no addins probed
+
+     //Get the add-in metadata
+     sb.AppendLine($"Addin: {info.Name}");
+     sb.AppendLine($"Description {info.Description}");
+     //etc
+  }
+  MessageBox.Show(sb.ToString(), "Addin Infos");
+```
+
 ## Events
 
 The framework provides an event mechanism that enables communication between loosely coupled components in the application. This mechanism allows publishers and subscribers to communicate through events without having a direct reference to each other. This helps with application modularization.  
@@ -2226,177 +2280,259 @@ To create an operation, add a class that derives from Operation, and call *Do()*
 
 Operations can also be categorized so that operations belonging only to a specific category can be undone. For example, ArcGIS Pro has editing and mapping operations; if these operations are intermixed, users can elect to undo the editing operations and skip the mapping operations. Categorized operations must be mutually exclusive.  
 
-## Drag and drop support
+## Drag and drop
 
-To drag and drop objects in a WPF application, you need to set the *AllowDrop* property to true for the target window, and add a drop event handler. See [WPF tutorial.net](http://www.wpftutorial.net/DragAndDrop.html "WPF Tutorial") for detailed steps.  
+Drag-and-drop commonly refers to a method of data transfer that involves using a mouse (or some other pointing device) to select one or more objects, dragging these objects over some desired drop target in the user interface (UI), and dropping them. Drag and drop behavior always involves two parties: The _drag_ source from which the source object being dragged originates and the _drop_ target which is the intended recipient (of the source). The drag source and drop target can be the same or different windows. See [Drag and Drop in WPF](http://www.wpftutorial.net/DragAndDrop.html) for details on implementing drag and drop from scratch and [Drag and Drop Overview](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/drag-and-drop-overview) for additional background information.
 
-The ArcGIS Pro framework help supports drag and drop operations for Panes and *Dockpanes* by providing the virtual functions *OnDragOver* and *OnDrop* to simplify the implementation.  
+Details of Pro support for drag and drop within add-ins follows:
 
 ### Drop support
 
-#### Dropping in a pane
+### Dropping on a pane
 
-Panes automatically have their *OnDragOver()* called. If the pane wants to allow the drop, it should set the drop effects accordingly. The implementation of *OnDrop* can mark the drop operation as handled, or it can let the operation pass down to other drop handlers—if there are any—by setting Handle = False. For example:  
-
-```C#
-  public override void OnDragOver(DropInfo dropInfo)
-    {
-      if (dropInfo.Data is LayerViewModel && dropInfo.TargetItem is MapViewModel)
-      {
-        // Choose drop target adorner to Highlight or Insert
-        dropInfo.DropTargetAdorner = DropTargetAdorners.Highlight;
-
-        // Choose drag drop effects to Copy, Move, Link or Scroll
-        dropInfo.Effects = DragDropEffects.All;   
-      }
-    }
-
-  public override void OnDrop(DropData dropInfo)
-    {
-      foreach (var item in dropInfo.Items)
-      {
-        if (System.IO.Path.GetExtension(item.Data as string) == ".aprx")
-          item.Handled = true;
-      }
-    } 
-```
-
-However, if a pane contains WPF controls that have their own drag and drop logic, you can set the pane’s DAML attribute *isDropTarget* to false to allow the inner controls to handle the operation instead. The default is true.  
-
-#### Dropping in a dock pane
-
-Dock panes also have the option of allowing the drop target to either be the entire DockPane itself or a specific inner control such as TreeView or ListView.  
-
-* To drop to the DockPane, set the DAML attribute *isDropTarget* to true.
+Panes and Dockpanes inherit two virtual methods *OnDragOver* and *OnDrop* from `ArcGIS.Desktop.Framework.Contracts.PaneBase`. For panes, OnDragOver and OnDrop is always called. However, dock panes must explicitly set themselves as drop targets by adding `isDropTarget="true"` to their DAML declaration*.
 
 ```xml
-  <dockPane id="TOC" caption="Contents" className="DockPanes.TOCContents" 
-            dock="left" initiallyVisible="true" isDropTarget="true"> 
+ <!-- declaring a drop-able dockpane in the config.daml -->
+  <dockPanes>
+    <dockPane id="DragAndDrop_DropDockpane1" caption="Drop Dockpane" className="..." 
+           ... isDropTarget="true">
+          <content className="DropDockpane1View" />
+        </dockPane>
+      </dockPanes>
 ```
-The DockPane just needs to override *OnDragOver* and *OnDrop* as described above.  
 
-* To drop to a specific child control, set the DAML attribute *isDropTarget* to false. Here the default is false, meaning the DockPane should specify a UI element in XAML as the drop target. In the following example, only the ListBox handles the drop:  
+*`isDropTarget="true"` sets the entire dock pane as a drop target. See [Dropping on a control](#dropping-on-a-control) for configuring individual controls to be drop targets (in which case, isDropTarget="**false**").
 
-```xml    
-  <UserControl x:Class="ArcGIS.Desktop.Mapping.TOC.TOCDockPane"
-  xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;assembly=ArcGIS.Desktop.Framework" >
-  ……….
-     <Style x:Key="bookmarkListBoxStyle" TargetType="{x:Type ListBox}">
-        <Setter Property="dragDrop:DragDrop.IsDragSource" Value="True" />
+**OnDragOver**  
+OnDragOver allows your UI to preview the dragged data when the mouse cursor passes over the top of your pane or dockpane. Whatever is being dragged is contained within the `dropInfo.Data` parameter. For example, if you support drop of file geodatabase folders you might want to examine the data to determine if it contained the path to a file geodatabase folder. Additionally, if the drag originated within the Pro application (as opposed, to say, from the Windows Explorer), the associated `dropInfo.DragInfo` can provide information on the source of the drag. If the payload is not relevant the add-in should set the `dropInfo.Effects` to `DragDropEffects.None` otherwise it should set the `dropInfo.Effects` accordingly.
+
+**OnDrop**  
+Assuming the `dropInfo.Effects` was set to something other than `DragDropEffects.None` in `OnDragOver` and the payload is "dropped" over your pane/dockpane, `OnDrop(DropInfo dropInfo)` is called. Add-ins typically process two potential sources of data in their OnDrop implementation: data dragged from Pro catalog and data dragged from Windows Explorer. Data dragged from Pro catalog will be formatted as one or more `ArcGIS.Desktop.Core.ClipboardItem`s. Data dragged from Windows Explorer will consist of one or more strings. Each string will contain the full path to the source data (being dragged). Data is extracted from the dropInfo and handled by your add-in logic as needed. OnDrop should set `dropInfo.Handled = true` to prevent the drop from being further processed. 
+
+Here is an example of an OnDragOver and OnDrop override:
+
+```cs
+  //just assume we handle it
+  public override void OnDragOver(DropInfo dropInfo) {
+      dropInfo.Effects = DragDropEffects.All;
+  }
+
+ public override async void OnDrop(DropInfo dropInfo) {
+   //check for List<ClipboardItem> - this is a drag originating with Catalog
+   string data_path = "";
+   if (dropInfo.Data is List<ClipboardItem> clipboardItems)
+   {
+     //in this example, we handle just the first item if there are multiples being dragged
+     var thisItem = clipboardItems.First();
+     var data_path = thisItem.CatalogPath;
+   } 
+   //Dragged from Windows Explorer?
+   else if (dropInfo.DragEventArgs.Data.GetDataPresent(DataFormats.FileDrop))
+   {
+     data_path = dropInfo.Items[0].Data.ToString();//just the first in this example
+   }
+   if (string.IsNullOrEmpty(data_path))
+     return;//we don't handle this
+   //TODO
+   //process the drop
+   ...
+
+   //set to true indicating we handled the drop
+   dropInfo.Handled = true;
+}
+```
+
+#### Dropping on a control
+
+Dock panes have the option of allowing the drop target to either be the entire DockPane itself or confining it to one or more "inner" controls such as Textboxes, ListBoxes, TreeViews, ListViews, etc. To confine the drop target to just one or more specific controls:
+
+ 1. Set `isDropTarget = false` on the dockpane declaration in the config.daml. 
+ 1. Add the attached properties `DragDrop.IsDropTarget` and `DragDrop.DropHandler` (from the `ArcGIS.Desktop.Framework.DragDrop` namespace) to each control on the dockpane for which you want drop supported. DragDrop.DropHandler should bind to the property on the dockpane that provides the implementation for `OnDragOver` and `OnDrop`. This can be the dockpane itself or a separate class that derives from `ArcGIS.Desktop.Framework.Contracts.DropHandlerBase`. 
+
+Assume the dockpane provides the "DropHandler" implementation:
+
+```xml
+<UserControl x:Class="DropDockpane1View"  ...
+   xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;
+                   assembly=ArcGIS.Desktop.Framework">
+  ...
+  <!-- we allow drop on a text box - the dockpane implements OnDragOver and OnDrop-->
+  <TextBox MinWidth="250" Text="{Binding ...}" 
+          dragDrop:DragDrop.IsDropTarget" Value="True"
+          dragDrop:DragDrop.DropHandler" Value="{Binding}" />
+```
+
+```cs
+  //drop is implemented by the dockpane (OnDragOver and OnDrop)
+  //drop allowed on the textbox only so isDropTarget=false in the config.daml
+  internal class DropDockpane1 : DockPane {
+    public override void OnDragOver(DropInfo dropInfo) {
+       ...
+    public override void OnDrop(DropInfo dropInfo) {
+```
+
+In this example, assume the "DropHandler" implementation is provided by a separate DropHandlerBase implementation instead of the dockpane (notice the difference in the DropHandler **Binding** statement)
+
+```xml
+
+  <!-- we allow drop on a text box - a DropHandlerBase implements OnDragOver and OnDrop-->
+  <TextBox MinWidth="250" Text="{Binding ...}" 
+          dragDrop:DragDrop.IsDropTarget" Value="True"
+          dragDrop:DragDrop.DropHandler" Value="{Binding DropHandler}" />
+```
+```cs
+  //provide a DropHandlerBase implementation in the add-in
+  public class MyCustomHandler : DropHandlerBase {
+     
+    public override void OnDragOver(DropInfo dropInfo) {
+       ...
+    public override void OnDrop(DropInfo dropInfo) {
+
+  //expose the DropHandlerBase on the dock pane
+  //drop allowed on the textbox only so isDropTarget=false in the config.daml
+  internal class DropDockpane1 : DockPane  {
+         ...
+         public MyCustomHandler DropHandler => _dropHandler;
+```
+
+The implementation of OnDragOver and OnDrop is the same as before. 
+
+Rather than adding the attached properties directly to the individual control(s), they can be also be within a style per control type and the style(s) referenced instead. Which approach you use is really just a matter of preference. Here's an example that uses a style to assign the attached "drop" properties to the textbox:
+
+```xml
+ <!-- define drop support as a style. Apply the style to the textbox -->
+ <Style x:Key="MyTextBoxStyle" TargetType="{x:Type TextBox}">
         <Setter Property="dragDrop:DragDrop.IsDropTarget" Value="True" />
         <Setter Property="dragDrop:DragDrop.DropHandler" Value="{Binding}" />
-        <Setter Property="dragDrop:DragDrop.DragHandler" Value="{Binding}" />
-      </Style>
+ </Style>
+
+ <!-- any Textbox that is to support drop references the style -->
+ <TextBox MinWidth="250" Text="{Binding ...}" Style="{StaticResource MyTextBoxStyle}" />
 ```
 
-Since the drop handler binds directly to the DockPane, the DockPane can still override *OnDragOver* and *OnDrop* to process these events.
+Drag and drop for a dock pane is also covered in the [ProGuide Dockpanes](ProGuide-Dockpanes#support-drag-and-drop)
 
-To set the drop handler to an object other than DockPane, modify the binding.
+#### Dropping on a Pro window 
 
-```C#
-  <TreeView x:Name="TOC" Grid.Row="0" ItemsSource="{Binding Maps}" 
-                uiFramework:DragDrop.IsDropTarget="True"
-                uiFramework:DragDrop.DropHandler="{Binding TOCMapViewModel.TOCDropHandler}" 
-                uiFramework:DragDrop.DragHandler="{Binding TOCMapViewModel.TOCDropHandler}">
-  </TreeView>
-```
-
-In the example above, TOCDropHandler should return an instance of DropHandlerBase, which implements *OnDragOver* and *OnDrop*.
-
-```C#
-  internal class TOCMapViewDropHandler : DropHandlerBase,  IDragSource
-  {….}
-  
-  _tocDropHandler = new TOCMapViewDropHandler(this);
-  public TOCMapViewDropHandler TOCDropHandler
-  {
-    get
-    {
-      return _tocDropHandler; // Instance of DropHandlerBase
-    }
-  }
-```
-
-#### Dropping in a WPF window 
-
-The framework also helps support drag and drop operations in WPF windows. The steps are similar to those described above.   
-
-1) Add drop handler in XAML:
+The framework also support drag and drop operations in Pro windows (i.e. dialogs). The steps are similar to those described above, only, in this case you are adding the attached properties to either the Pro window itself or one or more child controls within it.   
 
 ```xml
-  <UserControl x:Class="UIFramework.WPFWindowVM"
-               xmlns:uiFramework="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;
+  <controls:ProWindow x:Class="DropExample.CustomProWindow"
+               xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;
 				assembly=ArcGIS.Desktop.Framework"
-               uiFramework:DragDrop.IsDropTarget="True"
-			   uiFramework:DragDrop.DropHandler="{Binding DropHandler}"
-               d:DesignHeight="300" d:DesignWidth="350">
+               ...>
+    <Grid>...
+      <TextBox Text={Binding ...} dragDrop:DragDrop.IsDropTarget="True"
+               dragDrop:DragDrop.DropHandler="{Binding WindowDropHandler}" .../>
 ```
 
-2) Create a custom drop handler class:  
+Pro windows derive from `ArcGIS.Desktop.Framework.Controls.ProWindow` which does not provide `OnDragOver` and `OnDrop` overrides. Therefore, drop behavior for a Pro window must be handled via a drop handler implementation exposed as a property on the window's view model:
 
-```C#
-  internal class CustomDropHandler : DropHandlerBase
-  {
-    public override void OnDragOver(DropInfo dropInfo)
-    {
+```cs
+  //provide a DropHandlerBase implementation in the add-in
+  public class MyCustomHandler : DropHandlerBase {
+     //implemented as before with the dockpane
+     ...
+ 
+ //expose the drop handler on the window view model.
+ public partial class CustomProWindow: ProWindow, INotifyPropertyChanged {
 
-      dropInfo.Effects = DragDropEffects.All;
-    }
+    public CustomProWindow() {
+      InitializeComponent();
+      (this.Content as FrameworkElement).DataContext = this;
+      ...
 
-    public override void OnDrop(DropData dropInfo)
-    {
-      System.Windows.MessageBox.Show("custom handler");
-    }
-  }
+   //drophandler referenced in the xaml via dragDrop:DragDrop.DropHandler
+   public MyCustomHandler WindowDropHandler => _dropHandler;
+
 ```
 
-3) In the window’s ViewModel, add the binding property *DropHandler*, which returns an instance of a CustomDropHandler:  
+#### Custom drop handlers in DAML
 
-```C#
-  internal class WPFWindowVM : SomeBaseClass
-  {
-      private CustomDropHandler _drophandler;
-      public object DropHandler
-      {
-        Get{return _drophandler;}
-      }……….}
-  }
-```
+A custom drop handler can be registered within your config.daml to override the default drop behavior of Pro panes and/or dockpanes. This can be useful if you want your add-in to augment the default drop behavior for a map to handle a proprietary data type or any spatial data type not handled "out of the box" when dropped on a map in Pro. The custom drop handler registers the data types it supports (typically a collection of file suffixes) within the config.daml. When a file of _that_ specified file type is being dragged over Pro, your custom drop handler will be invoked _before_ the underlying Pro pane to handle, or _not_ handle, the drop. The same rules apply as previously discussed for handling `OnDragOver` and `OnDrop`. If the handler does not handle the drop then it is passed on to the underlying pane or dockpane.
 
-#### Custom drop handlers 
-
-You can handle drop operations on an external DockPane (that supports custom handlers) by registering a custom drop handler in DAML. Each drop handler should specify its supported data types as either file extensions or object types. The drop handler class must inherit from *ArcGIS.Desktop.Framework.Contracts.DropHandlerBase*. When data is dragged over a Pane or *DockPane* and the data types match, the appropriate drop handler is instantiated, and its *OnDragOver* and *OnDrop* are called. 
-
+In this example, a custom DropHandler is registered in the config.daml for excel datatypes.
 ```xml
   <dropHandlers>
-    <insertHandler id="h1" className="Panes.Drophandler"
-		dataTypes=".aprx|.mxd|UIFramework.TestApp.DockPanes.TOCContents+MapViewModel"/>
-    <insertHandler id="h2" className="Panes.Drophandler2" dataTypes="*"/>
+    <insertHandler id="DragDropExample_ExcelDropHandler" 
+         className="ExcelDropHandler" dataTypes=".XLSX|.xlsx|.XLS|.xls" />
   </dropHandlers>
 ```
 
+The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
+
+Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
+
 ### Drag support
 
-Implement the IDragSource interface on your drag source to customize the drag behavior:
+Drag support can be added to a dockpane (or pane but that is unusual) and/or individual controls on the dockpane using the `DragDrop.IsDragSource` and `DragDrop.DragHandler` attached properties in conjunction with an implementation of `ArcGIS.Desktop.Framework.DragDrop.IDragSource`.  
+IDragSource can be implemented on the dockpane directly or on a separate custom drag handler (which can be the same class that implements drop behavior via the `DropHandlerBase` base class if desired). IDragSource can be added to any class and does not require a specific inheritance hierarchy as is the case with drop.
 
-```C#
+`IDragSource.StartDrag` is invoked on the drag source when dragging has been initiated. Withing StartDrag, the `IDragSource` can check what is being dragged via the `dragInfo.SourceItem` property (or via its own context mechanism). If the drag is being initiated on something the drag source supports, your `IDragSource` allows it to continue otherwise the drag is stopped.  
+It is the responsibility of the IDragSource to ensure that the `dragInfo.Data` is correctly set when the drag is allowed to continue. The `dragInfo.Data` will be null when it is passed in to your `StartDrag` callback. `dragInfo.Data` can be set to any format, however, to support drag off your dockpane to one of _Pro_'s dockpanes or panes (eg the Map, Catalog, etc), the data payload should be formatted as a list of `ClipboardItem`s. `StartDrag` must also set the `dragInfo.Effects` to something other than `System.Windows.DragDropEffects.None`. Leaving `dragInfo.Effects` set to DragDropEffects.None (the default) effectively terminates the drag.
+
+Assume in the below example, there is a treeview on a custom Dockpane that is displaying the feature classes and tables contained within a file geodatabase. Items in the treeview are represented by a custom `GDBBaseItem` class defined in the add-in. Each `GDBBaseItem` provides the path to, and name of, a feature class or table shown in the tree view.
+
+Users drag any file geodatabase onto the custom dockpane to populate the treeview. Users can likewise drag off any feature class or table from the treeview and onto the map. The map's default drop handler adds the dropped data as a layer (or standalone table).
+
+```xaml
+ <!-- enable drag on our treeview -->
+ <TreeView ItemsSource="{Binding GDBItems}" ...
+           dragDrop:DragDrop.IsDragSource="True"
+           dragDrop:DragDrop.DragHandler="{Binding}">
+```
+and in the code behind:
+
+```cs
+  //our custom wrapper of a feature class or table for the treeview
+  public class GDBBaseItem {
+      public string Path ...
+      public string Name ...
+
+      //get an iteminfovalue for use with the ClipboardItem
+      public virtual ItemInfoValue GetItemInfoValue() {
+         var uri = Path + @"\" + Name;  //i.e. a "catalog" path format
+         var gdb_item = ItemFactory.Instance.Create(uri);
+
+         //ClipboardItem needs an ItemInfoValue
+         return new ItemInfoValue() {
+            name = gdb_item.Name,
+            title = gdb_item.Name,
+            catalogPath = gdb_item.Path,
+            type = gdb_item.Type,
+            typeID = gdb_item.TypeID,
+            isContainer = "false"
+         };
+       }
+    
+ //Custom drag for the dockpane - note the IDragSource declaration
+ internal class DragDockpane1ViewModel : DockPane, IDragSource {
+
+   //IDragSource implementation
    public void StartDrag(DragInfo dragInfo)
-   {
-      // Block certain type, or change DragDropEffects
-      LayerViewModel layer = (LayerViewModel)dragInfo.SourceItem;
+    {
+      if (dragInfo.SourceItem == null)
+        return;
+      var gdbItem = dragInfo.SourceItem as GDBBaseItem;
+      ...
+      //Add the drag content as a List<ClipboardItem>
+      List<ClipboardItem> clip_items = new List<ClipboardItem>();
+      clip_items.Add(new ClipboardItem() {
+        ItemInfoValue = gdbItem.GetItemInfoValue()
+      });
+      dragInfo.Data = clip_items;
+      dragInfo.Effects = DragDropEffects.Copy;
+    }
 
-      if (layer.FullName != "layer 2")
-      {
-        dragInfo.Effects = DragDropEffects.All;
-        dragInfo.Data = layer;
-      }
-   }
 ```
 
-You can optionally change the drag adorner, which is a transparent image that shows a preview of the data being dragged, by setting the attached property *DragAdornerTemplate*.
+The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
+
+Note: You can optionally change the drag adorner, which is a transparent image that shows a preview of the data being dragged, by setting the attached property *DragAdornerTemplate*.
 
 ```xml
-  uiFramework:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
+  dragDrop:DragDrop.DragAdornerTemplate="{StaticResource LayerDragAdorner}"
 ```
 
 ## Notifications

@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -142,10 +142,12 @@ By default, the **isDropTarget** attribute is set to false, meaning the dockpane
 xmlns:dragDrop="clr-namespace:ArcGIS.Desktop.Framework.DragDrop;assembly=ArcGIS.Desktop.Framework" >
 ……….
    <Style x:Key="bookmarkListBoxStyle" TargetType="{x:Type ListBox}">
-      <Setter Property="dragDrop:DragDrop.IsDragSource" Value="True" />
       <Setter Property="dragDrop:DragDrop.IsDropTarget" Value="True" />
       <Setter Property="dragDrop:DragDrop.DropHandler" Value="{Binding}" />
+     <!-- add these when implementing drag
+     <Setter Property="dragDrop:DragDrop.IsDragSource" Value="True" />
       <Setter Property="dragDrop:DragDrop.DragHandler" Value="{Binding}" />
+     -->
     </Style>
 ```
 
@@ -157,12 +159,11 @@ However in some cases, you may want to set the drop handler to a different objec
 <TreeView x:Name="TOC" Grid.Row="0" ItemsSource="{Binding Maps}" 
               dragDrop:DragDrop.IsDropTarget="True"
               dragDrop:DragDrop.DropHandler="{Binding DropHandler}" 
-              dragDrop:DragDrop.DragHandler="{Binding DropHandler}"
               >
 </TreeView>
 ```
 
-In this case, the DropHandler function should return an instance of DropHandlerBase, which has **OnDragOver** and **OnDrop** methods.
+In this case, the "DropHandler" property (referenced in the DropHandler binding) should return an instance of DropHandlerBase, which has **OnDragOver** and **OnDrop** methods.
 ```c#
 internal class TOCMapViewDropHandler : DropHandlerBase,  IDragSource
 {
@@ -189,6 +190,8 @@ public TOCMapViewDropHandler DropHandler
    get { return _tocDropHandler; }      // Instance of DropHandlerBase 
 }
 ```
+
+Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.
 
 #### Reset Panes
 

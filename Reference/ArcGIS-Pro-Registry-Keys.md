@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
@@ -62,6 +62,10 @@ blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
 <div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+
+#### BlockMajorUpdateNotifications
+
+DWORD.  Set it to 1 to block major version software updates only.
 
 #### CheckForUpdatesAtStartup  
 

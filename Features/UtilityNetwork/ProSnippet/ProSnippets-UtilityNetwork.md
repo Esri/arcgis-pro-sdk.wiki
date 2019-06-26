@@ -4,15 +4,18 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Get a Utility Network from a Table
+
+## Obtaining Utility Networks
+
+### Get a Utility Network from a Table
 ```cs
 public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
 {
@@ -41,7 +44,7 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
 
 ```
   
-## Get a Utility Network from a Layer
+### Get a Utility Network from a Layer
 ```cs
 // This routine obtains a utility network from a FeatureLayer, SubtypeGroupLayer, or UtilityNetworkLayer
 public static UtilityNetwork GetUtilityNetworkFromLayer(Layer layer)
@@ -88,7 +91,10 @@ public static UtilityNetwork GetUtilityNetworkFromLayer(Layer layer)
 
 ```
   
-## Fetching a Row from an Element
+
+## Elements
+
+### Fetching a Row from an Element
 ```cs
 public static Row FetchRowFromElement(UtilityNetwork utilityNetwork, Element element)
 {
@@ -114,7 +120,64 @@ public static Row FetchRowFromElement(UtilityNetwork utilityNetwork, Element ele
 }
 ```
   
-## Find a Tier given a Domain Network name and Tier name
+
+## Editing Associations
+
+### Create a utility network association
+```cs
+// Create edit operation
+
+EditOperation editOperation = new EditOperation();
+editOperation.Name = "Create structural attachment association";
+
+// Create a RowHandle for the pole
+
+Element poleElement = utilityNetwork.CreateElement(poleAssetType, poleGlobalID);
+RowHandle poleRowHandle = new RowHandle(poleElement, utilityNetwork);
+
+// Create a RowHandle for the transformer bank
+
+Element transformerBankElement = utilityNetwork.CreateElement(transformerBankAssetType, transformerBankGlobalID);
+RowHandle transformerBankRowHandle = new RowHandle(transformerBankElement, utilityNetwork);
+
+// Attach the transformer bank to the pole
+
+StructuralAttachmentAssociationDescription structuralAttachmentAssociationDescription = new StructuralAttachmentAssociationDescription(poleRowHandle, transformerBankRowHandle);
+editOperation.Create(structuralAttachmentAssociationDescription);
+editOperation.Execute();
+
+```
+  
+### Create utility network features and associations in a single edit operation
+```cs
+// Create an EditOperation
+EditOperation editOperation = new EditOperation();
+editOperation.Name = "Create pole; create transformer bank; attach transformer bank to pole";
+
+// Create the transformer bank
+RowToken transformerBankToken = editOperation.CreateEx(transformerBankLayer, transformerBankAttributes);
+
+// Create a pole
+RowToken poleToken = editOperation.CreateEx(poleLayer, poleAttributes);
+
+// Create a structural attachment association between the pole and the transformer bank
+RowHandle poleHandle = new RowHandle(poleToken);
+RowHandle transformerBankHandle = new RowHandle(transformerBankToken);
+
+StructuralAttachmentAssociationDescription poleAttachment = new StructuralAttachmentAssociationDescription(poleHandle, transformerBankHandle);
+
+editOperation.Create(poleAttachment);
+
+// Execute the EditOperation
+editOperation.Execute();
+
+
+```
+  
+
+## Subnetworks and Tiers
+
+### Find a Tier given a Domain Network name and Tier name
 ```cs
 using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDefinition())
 {
@@ -125,7 +188,7 @@ using (UtilityNetworkDefinition utilityNetworkDefinition = utilityNetwork.GetDef
 
 ```
   
-## Update all dirty subnetworks in a tier
+### Update all dirty subnetworks in a tier
 ```cs
 using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager())
 {
@@ -138,7 +201,10 @@ using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager
 
 ```
   
-## Create a DownstreamTracer
+
+## Tracing
+
+### Create a DownstreamTracer
 ```cs
 using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 {
@@ -149,7 +215,7 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 
 ```
   
-## Create a Trace Argument
+### Create a Trace Argument
 ```cs
 IReadOnlyList<Element> startingPointList = new List<Element>();
 
@@ -165,7 +231,7 @@ traceArgument.Configuration = traceConfiguration;
 
 ```
   
-## Create a Condition to compare a Network Attribute against a set of values
+### Create a Condition to compare a Network Attribute against a set of values
 ```cs
 // Create a NetworkAttribute object for the Lifecycle network attribute from the UtilityNetworkDefinition
 using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("Lifecycle"))
@@ -185,7 +251,7 @@ using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.Get
 
 ```
   
-## Create a Function
+### Create a Function
 ```cs
 // Get a NetworkAttribute object for the Load network attribute from the UtilityNetworkDefinition
 using (NetworkAttribute loadNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("Load"))
@@ -201,7 +267,7 @@ using (NetworkAttribute loadNetworkAttribute = utilityNetworkDefinition.GetNetwo
 
 ```
   
-## Create a FunctionBarrier
+### Create a FunctionBarrier
 ```cs
 // Create a NetworkAttribute object for the Shape length network attribute from the UtilityNetworkDefinition
 using (NetworkAttribute shapeLengthNetworkAttribute = utilityNetworkDefinition.GetNetworkAttribute("Shape length"))
@@ -218,7 +284,7 @@ using (NetworkAttribute shapeLengthNetworkAttribute = utilityNetworkDefinition.G
 
 ```
   
-## Create an output condition
+### Create an output condition
 ```cs
 // Create an output category to filter the trace results to only include
 // features with the "Service Point" category assigned
@@ -226,7 +292,7 @@ traceConfiguration.OutputCondition = new CategoryComparison(CategoryOperator.IsE
 
 ```
   
-## Create a Propagator
+### Create a Propagator
 ```cs
 // Get a NetworkAttribute object for the Phases Normal attribute from the UtilityNetworkDefinition
 using (NetworkAttribute normalPhaseAttribute = utilityNetworkDefinition.GetNetworkAttribute("Phases Normal"))
@@ -242,7 +308,7 @@ using (NetworkAttribute normalPhaseAttribute = utilityNetworkDefinition.GetNetwo
 
 ```
   
-## Using Function Results
+### Using Function Results
 ```cs
 // Get the FunctionOutputResult from the trace results
 FunctionOutputResult functionOutputResult = traceResults.OfType<FunctionOutputResult>().First();
@@ -256,7 +322,10 @@ double totalLoad = (double)functionOutput.Value;
 
 ```
   
-## Get a list of inconsistent Network Diagrams
+
+## Network Diagrams
+
+### Get a list of inconsistent Network Diagrams
 ```cs
 public List<NetworkDiagram> GetInconsistentDiagrams(UtilityNetwork utilityNetwork)
 {
@@ -289,7 +358,7 @@ public List<NetworkDiagram> GetInconsistentDiagrams(UtilityNetwork utilityNetwor
 }
 ```
   
-## Retrieve Diagram Elements
+### Retrieve Diagram Elements
 ```cs
 public void RetrieveDiagramElements(MapView mapView, NetworkDiagram networkDiagram)
 {
@@ -312,7 +381,7 @@ public void RetrieveDiagramElements(MapView mapView, NetworkDiagram networkDiagr
 }
 ```
   
-## Change the Layout of a Network Diagram
+### Change the Layout of a Network Diagram
 ```cs
 public void DiagramElementQueryResultAndNetworkDiagramSubsetClasses(Geodatabase geodatabase, DiagramManager diagramManager, string diagramName)
 {
@@ -344,7 +413,7 @@ public void DiagramElementQueryResultAndNetworkDiagramSubsetClasses(Geodatabase 
 }
 ```
   
-## Open a diagram window from a Network Diagram
+### Open a diagram window from a Network Diagram
 ```cs
 // Create a diagram layer from a NetworkDiagram (myDiagram)
 DiagramLayer diagramLayer = await QueuedTask.Run<DiagramLayer>(() =>
@@ -362,57 +431,6 @@ DiagramLayer diagramLayer = await QueuedTask.Run<DiagramLayer>(() =>
   //Add the diagram to the map
   return newMap.AddDiagramLayer(myDiagram);
 });
-
-```
-  
-## Create a utility network association
-```cs
-// Create edit operation
-
-EditOperation editOperation = new EditOperation();
-editOperation.Name = "Create structural attachment association";
-
-// Create a RowHandle for the pole
-
-Element poleElement = utilityNetwork.CreateElement(poleAssetType, poleGlobalID);
-RowHandle poleRowHandle = new RowHandle(poleElement, utilityNetwork);
-
-// Create a RowHandle for the transformer bank
-
-Element transformerBankElement = utilityNetwork.CreateElement(transformerBankAssetType, transformerBankGlobalID);
-RowHandle transformerBankRowHandle = new RowHandle(transformerBankElement, utilityNetwork);
-
-// Attach the transformer bank to the pole
-
-StructuralAttachmentAssociationDescription structuralAttachmentAssociationDescription = new StructuralAttachmentAssociationDescription(poleRowHandle, transformerBankRowHandle);
-editOperation.Create(structuralAttachmentAssociationDescription);
-editOperation.Execute();
-
-```
-  
-## Create utility network features and associations in a single edit operation
-```cs
-// Create an EditOperation
-EditOperation editOperation = new EditOperation();
-editOperation.Name = "Create pole; create transformer bank; attach transformer bank to pole";
-
-// Create the transformer bank
-RowToken transformerBankToken = editOperation.CreateEx(transformerBankLayer, transformerBankAttributes);
-
-// Create a pole
-RowToken poleToken = editOperation.CreateEx(poleLayer, poleAttributes);
-
-// Create a structural attachment association between the pole and the transformer bank
-RowHandle poleHandle = new RowHandle(poleToken);
-RowHandle transformerBankHandle = new RowHandle(transformerBankToken);
-
-StructuralAttachmentAssociationDescription poleAttachment = new StructuralAttachmentAssociationDescription(poleHandle, transformerBankHandle);
-
-editOperation.Create(poleAttachment);
-
-// Execute the EditOperation
-editOperation.Execute();
-
 
 ```
   

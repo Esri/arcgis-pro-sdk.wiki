@@ -7,9 +7,9 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/28/2018
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic
@@ -816,7 +816,29 @@ In ArcGIS Pro, the row events are public, but the subscription is on a per-datas
 
 The row events are published _during_ the execution of the edit operation (whereas the `EditCompletedEvent` is published _after_ the entire edit operation has completed). For every individual create or edit, for every dataset for which you have registered, a corresponding RowEvent is fired. For example, if you create 3 features in an edit operation and you are registered for RowCreate events for the corresponding dataset(s), then you will receive 3 RowCreatedEvent callbacks - one for each create. Similarly for modifies or deletes. Each individual modify and delete results in a RowEvent being fired per edit per feature.
 
-A `RowChangedEventsArgs`, [topic 9815](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9815.html), with a [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9823.html) property that is the row being created, modified, or deleted, is passed in as an argument to your RowEvent handler. You can query the Row using `Row.HasValueChanged` to determine which values have changed. You can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9820.html) method. Cancelling within a row event will cancel the entire transaction (and edit operation Execute will return false) rolling back all undo-able edits to that point. 
+The following snippet subscribes to the RowCreatedEvent, RowChangedEvent for the 'Addresses' layer and the RowCreatedEvent for the 'Buildings' layer
+
+```c#
+  var map = MapView.Active.Map;
+  var addrLayer = map.GetLayersAsFlattenedList().FirstOrDefault(l => l.Name == "Addresses") as FeatureLayer;
+  if (addrLayer == null)
+    return;
+  var bldgLayer = map.GetLayersAsFlattenedList().FirstOrDefault(l => l.Name == "Buildings") as FeatureLayer;
+  if (bldgLayer == null)
+    return;
+
+  QueuedTask.Run(() =>
+  {  
+    ArcGIS.Desktop.Editing.Events.RowCreatedEvent.Subscribe(RowCreated, addrLayer.GetTable());
+    ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(RowChanged, addrLayer.GetTable());
+
+    ArcGIS.Desktop.Editing.Events.RowCreatedEvent.Subscribe(RowCreated, bldgLayer.GetTable());
+  });
+```
+
+A [RowChangedEventArgs](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9815.html), with a [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9823.html) property that is the row being created, modified, or deleted, is passed in as an argument to your RowEvent handler. RowEvent callbacks are always called on the `QueuedTask` so there is no need to wrap your code within a `QueuedTask.Run` lambda. 
+
+You can query the Row using `Row.HasValueChanged` to determine which values have changed. You can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9820.html) method. Cancelling within a row event will cancel the entire transaction (and edit operation Execute will return false) rolling back all undo-able edits to that point. 
 
 In the following example, any changes to the "POLICE_DISTRICT" field in "crimes_fc" are validated. If a "POLICE_DISTRICT" value fails validation, the edit operation is cancelled.
 
@@ -833,15 +855,72 @@ In the following example, any changes to the "POLICE_DISTRICT" field in "crimes_
 
 ```
 
-If you need to edit additional tables within the RowEvent you must use the `ArcGIS.Core.Data` API to edit the tables directly. Do not use a new edit operation to create or modify features or rows in your RowEvent callbacks. RowEvent callbacks are always called on the `QueuedTask` so there is no need to wrap your code within a `QueuedTask.Run` lambda.   
+In addition to validating field values in modified or created features,  you may wish to make additional edits by creating new features or modifying rows in your RowEvent callbacks. Do **not** use a new edit operation object. Prior to ArcGIS Pro 2.4, use the `ArcGIS.Core.Data` API to make additional edits. 
+
+The following snippet shows how to make further modifications to an edited row and add a record to an audit table after subscribing to the RowChangedEvent. 
+
+```c#
+  private Guid _currentRowChangedGuid = Guid.Empty;
+  private void RowChanged(RowChangedEventArgs args)
+  {
+    try
+    {
+      // prevent re-entrance 
+      if (_currentRowChangedGuid == args.Guid)
+        return;
+
+      var row = args.Row;
+      row["Description"] = description;
+
+      // calling store will result in a recursive row changed event as long as any
+      // attribute columns have changed
+      // I need to look at args.Guid to prevent re-entrance
+      _currentRowChangedGuid = args.Guid;
+      row.Store();
+
+      // now add a record to the history table
+      if (history != null)
+      {
+        using (var table = row.GetTable())
+        using (var hist_table = history.GetTable())
+        {
+          using (var rowBuff = hist_table.CreateRowBuffer())
+          {
+            rowBuff["TABLENAME"] = table.GetName();
+            rowBuff["DESCRIPTION"] = description;
+            rowBuff["WHO"] = Environment.UserName;
+            rowBuff["WHAT"] = args.EditType.ToString();
+            hist_table.CreateRow(rowBuff);
+          }
+        }
+      }
+
+      // clear the cached row guid
+      _currentRowChangedGuid = Guid.Empty;
+    }
+  }
+
+```
+
+
+At 2.4, if you need to edit additional tables within the RowEvent you can make use of the running `EditOperation` passed via `RowChangedEventArgs`. Any additional operations are included in the current operation and appear as one entry in the undo/redo stack. 
+
+```c#
+    private void OnRowCreatedEvent(RowChangedEventArgs obj)
+    {
+      //update routing string with todays value
+      var parentEditOp = obj.Operation;
+      parentEditOp.Modify(obj.Row, "Routing", _currentRoute);
+
+      // add a record to the history table
+      if (history != null)
+      {
+        var atts = new Dictionary<string, object>();
+        atts.Add("DESCRIPTION", description);
+
+        parentEditOp.Create(history, atts);
+      }
+    }
+```
 
 Keep in mind that any modifications performed within the RowEvent handler can also cause cascaded events to be generated. This can occur if you edit rows or features _other than the row participating in the current row event_ (passed to you via the `RowChangedEventArg.Row` property). A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). Make sure you have an exit condition to avoid infinite recursion. For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, on a different row then consider tracking that row/feature's object id to ignore the corresponding RowChangedEvent your attribute change will generate.  Also, do **not** dispose the row obtained from the RowChangedEventArgs. The same row can be used for calling more than one event handler.
-
-
-
-
-
-
-
-
-

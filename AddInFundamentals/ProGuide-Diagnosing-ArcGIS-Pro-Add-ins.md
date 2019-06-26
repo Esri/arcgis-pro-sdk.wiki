@@ -3,9 +3,9 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          12/28/2018  
-ArcGIS Pro:    2.3  
-Visual Studio: 2015, 2017  
+Date:          6/06/2019  
+ArcGIS Pro:    2.4  
+Visual Studio: 2017, 2019  
 ```
 
 
@@ -224,8 +224,6 @@ If you are having problems viewing these controls in the Visual Studio Designer,
 ###### Issue
 
 In Visual Studio, when you attempt to create a new Add-in\Configurations project you are not able to see the templates listed under the ArcGIS Pro Add-ins folder.
-
-![NETfwkReqWrong.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqWrong.png ".NET Framework version wrong")
 
 ###### Cause  
 

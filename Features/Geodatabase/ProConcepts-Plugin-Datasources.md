@@ -6,8 +6,8 @@ Subject:       Plugin Datasources
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/14/2019
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017  
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -88,6 +88,7 @@ This plug-in datasource concrete class must implement the following public routi
 Method | Description
 ---------------------------------------------------  | ----------- 
 [`void Open(Uri connectionPath)`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21985.html) | This method should establish a connection to the underlying data source specified by *connectionPath*.  For example, if this Plugin Datasource reads MySQL databases, this method would establish a connection to a MySQL database.
+[`bool CanOpen(Uri connectionPath)`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic25695.html) | Some of the ArcGIS Pro subsystems may need to query this method to determine if a given data source can be opened by this data store.  For example, if your Plugin Datastore exposes an Excel spreadsheet as a datasource, you should return true if the connectionPath URI represents an Excel file.
  [`void Close()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21980.html) | This method closes the connection to the underlying data source that was established by the `Open` call.  It should be used to release database connections, close file handles, and similar cleanup. 
 [`IReadonlyList<string> GetTableNames()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21983.html) | `GetTableNames` should return a list of all of the *tables* and *feature classes* that can be opened by the Plugin Datasource.  Remember that the underlying data source might not be composed of database tables; these are entities that exposed to ArcGIS Pro as tables.  For example, a Plugin Datasource that exposes an Excel spreadsheet as a datasource might treat each pane in the spreadsheet as an individual table. The format of the strings returned is up to the developer; the only stipulation is that the strings returned by `GetTableNames` can be used in calls to `OpenTable`. 
 [`PluginTableTemplate OpenTable(string name)`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21986.html) | This routine conceptually opens a table, although again the backing datastore need not be a database table. The developer should create and return a plug-in table, which is a class that inherits from [`PluginTableTemplate`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic22017.html).  Conceptually, a .NET client calls the `PluginDatastore.OpenTable()` method which calls this routine, wraps up the returned PluginTableTemplate concrete instance as a `ArcGIS.Core.Data.Table` or `ArcGIS.Core.Data.FeatureClass`.

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/23/2019
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017
+Date:          6/23/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019
 ```
 
 
@@ -45,8 +45,8 @@ Click this link to view [ADMapping.daml](../blob/master/DAML/ADMapping.daml.xml)
 <li><a href="#toolbars">toolbars</a></li>
 </ul>
 
-<h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -152,22 +152,6 @@ Name: New Domain
 ID: esri_domainview_createnewdomainButton
 Condition: esri_mapping_domainsView_canEditDomainsCondition
 
-Name: Copy
-ID: esri_domainview_editCopyButton
-Condition: esri_mapping_domainsView_selectedCondition
-
-Name: Cut
-ID: esri_domainview_editCutButton
-Condition: esri_mapping_domainsView_cutCondition
-
-Name: Delete
-ID: esri_domainview_editDeleteButton
-Condition: esri_mapping_domainsView_deleteCondition
-
-Name: Paste
-ID: esri_domainview_editPasteButton
-Condition: esri_mapping_domainsView_copiedCondition
-
 Name: Select All In Layer
 ID: esri_editing_selectAllInLayer
 Condition: esri_mapping_mapPane
@@ -191,22 +175,6 @@ Condition: esri_mapping_fieldsView_canOpenContingentValues
 Name: Domains
 ID: esri_fieldview_domainsButton
 Condition: esri_mapping_fieldsView_canOpenDomains
-
-Name: Copy
-ID: esri_fieldview_editCopyButton
-Condition: esri_mapping_fieldsView_selectedCondition
-
-Name: Cut
-ID: esri_fieldview_editCutButton
-Condition: esri_mapping_fieldsView_cutCondition
-
-Name: Delete
-ID: esri_fieldview_editDeleteButton
-Condition: esri_mapping_fieldsView_deleteCondition
-
-Name: Paste
-ID: esri_fieldview_editPasteButton
-Condition: esri_mapping_fieldsView_copiedCondition
 
 Name: Field Groups
 ID: esri_fieldview_fieldGroupsButton
@@ -266,6 +234,9 @@ Name: Lock View Size
 ID: esri_mapping_animationLockViewSizeButton
 Condition: esri_mapping_mapPaneOrLayoutPane
 
+Name: Overlay Properties
+ID: esri_mapping_animationOverlayPropertiesButton
+
 Name: Preview
 ID: esri_mapping_animationPreviewButton
 Condition: esri_mapping_mapPaneOrLayoutPane
@@ -288,6 +259,9 @@ Condition: esri_mapping_mapPaneOrLayoutPane
 
 Name: Attach to Camera
 ID: esri_mapping_attachSlicePlaneToCameraButton
+
+Name: Auto-complete
+ID: esri_mapping_autoCompleteProfileButton
 
 Name: Summary Statistics
 ID: esri_mapping_binningStatsButton
@@ -422,6 +396,9 @@ Name: Layer From Selection
 ID: esri_mapping_createSelectionLayerButton_Ribbon
 Condition: esri_mapping_mapPane
 
+Name: Create Surfaces From Sources
+ID: esri_mapping_createSurfacesFromSourcesButton
+
 Name: Create Thumbnail
 ID: esri_mapping_createThumbnail
 
@@ -431,6 +408,15 @@ Condition: esri_mapping_mapPane
 
 Name: Custom
 ID: esri_mapping_customBandCombinationButton
+
+Name: Delete Cut And Fill
+ID: esri_mapping_CutFillDeleteButton
+
+Name: Move Cut And Fill
+ID: esri_mapping_CutFillMoveButton
+
+Name: Tilt Cut And Fill
+ID: esri_mapping_CutFillRotateButton
 
 Name: Cut
 ID: esri_mapping_cutStyleItemButton
@@ -470,8 +456,26 @@ Name: Binning
 ID: esri_mapping_enableBinningButton
 Condition: esri_mapping_singleBinningLayerSelectedCondition
 
+Name: Eye-Dome Lighting
+ID: esri_mapping_enableEyeDomeLightingButton
+Condition: esri_mapping_EDLEnabledCondition
+
+Name: Enable Lighting
+ID: esri_mapping_enableLightingButton
+
+Name: Locked Ranges
+ID: esri_mapping_enableLockedRangesButton
+
 Name: Enable Pop-ups
 ID: esri_mapping_enablePopupsButton
+
+Name: Active Range
+ID: esri_mapping_enableRangeButton
+Condition: esri_mapping_rangeEnabledCondition
+
+Name: Time
+ID: esri_mapping_enableTimeButton
+Condition: esri_mapping_timeEnabledCondition
 
 Name: End Snapping
 ID: esri_mapping_endSnappingButton
@@ -480,6 +484,10 @@ Condition: esri_mapping_mapPane
 Name: Explore
 ID: esri_mapping_exploreContext
 Condition: esri_mapping_mapPane
+
+Name: Export Bookmarks...
+ID: esri_mapping_exportBookmarksToFile
+Condition: esri_mapping_activeMapHasBookmarksCondition
 
 Name: Extruded Path and Keyframes
 ID: esri_mapping_extrudedPathFeedbackButton
@@ -567,19 +575,20 @@ Name: Hop
 ID: esri_mapping_hopAppendTransitionButton
 Condition: esri_mapping_mapPaneOrLayoutPane
 
+Name: Ignore Range
+ID: esri_mapping_ignoreBookmarkRange
+
+Name: Ignore Time
+ID: esri_mapping_ignoreBookmarkTime
+
+Name: Import Bookmarks...
+ID: esri_mapping_importBookmarksFromFile
+
 Name: Import
 ID: esri_mapping_importFileStyleButton
 
 Name: Add Style
 ID: esri_mapping_importFileStylxButton
-
-Name: Import Map
-ID: esri_mapping_importMapButton
-Condition: esri_mapping_openProjectCondition
-
-Name: Import
-ID: esri_mapping_importMapLocalButton
-Condition: esri_mapping_openProjectCondition
 
 Name: Add Style
 ID: esri_mapping_importPortalStylxButton
@@ -600,6 +609,10 @@ Condition: esri_mapping_mapPane
 Name: Configure Infographics
 ID: esri_mapping_infographicSettingsButton
 Condition: esri_mapping_infographic_signedIn_condition
+
+Name: No Pop-ups
+ID: esri_mapping_infoNoneButton
+Condition: esri_mapping_mapPane
 
 Name: Selectable Layers
 ID: esri_mapping_infoSelectableLayersButton
@@ -702,6 +715,10 @@ Condition: esri_mapping_mapViewingMode2DCondition
 Name: Convert To Annotation
 ID: esri_mapping_labelConvertLabelsToAnnoRibbonButton
 Condition: esri_mapping_mapViewingMode2DCondition
+
+Name: Convert Labels To Annotation...
+ID: esri_mapping_labelConvertLayerLabelsToAnnoMenuButton
+Condition: esri_mapping_singleFeatureLayerSelectedCondition
 
 Name: Use Maplex Label Engine
 ID: esri_mapping_labelEngineButton
@@ -967,6 +984,9 @@ Name: Build Definition Query
 ID: esri_mapping_openDefQueryButton
 Condition: esri_mapping_queryDefSupportedSingleLayerSelectedCondition
 
+Name: Share and Download Options
+ID: esri_mapping_openLocationOptionsButton
+
 Name: Range
 ID: esri_mapping_openRangeDefinitionPageButton
 Condition: esri_mapping_imageServiceAndMosaicLayerSelectedCondition
@@ -1029,6 +1049,21 @@ Condition: esri_mapping_mapPane
 
 Name: Previous Extent
 ID: esri_mapping_prevExtentButton
+
+Name: Finish Profile
+ID: esri_mapping_ProfileFinishButton
+
+Name: Move Away
+ID: esri_mapping_ProfileMoveAwayButton
+
+Name: Move and Rotate Profile
+ID: esri_mapping_ProfileMoveRotateButton
+
+Name: Move Towards
+ID: esri_mapping_ProfileMoveTowardsButton
+
+Name: Scale Profile
+ID: esri_mapping_ProfileScaleButton
 
 Name: Settings
 ID: esri_mapping_projectSettingsButton
@@ -1099,6 +1134,10 @@ ID: esri_mapping_saveToStyleButton
 Name: Local
 ID: esri_mapping_scene3DViewButton
 Condition: esri_mapping_mapPane
+
+Name: Planar Navigation
+ID: esri_mapping_screenPlanePanButton
+Condition: esri_mapping_ViewingMode3DCondition
 
 Name: Select All
 ID: esri_mapping_selectAllLayerSelectionButton
@@ -1218,6 +1257,10 @@ Name: Labeling
 ID: esri_mapping_showLabelingTOC
 
 Name: Symbology
+ID: esri_mapping_showLayerBinsSymbologyDockPane
+Condition: esri_mapping_EnableDrawingCondition
+
+Name: Symbology
 ID: esri_mapping_showLayerSymbologyDockPane
 Condition: esri_mapping_EnableDrawingCondition
 
@@ -1228,6 +1271,9 @@ Condition: esri_mapping_locateProvidersReadyToUseWithMap
 Name: Ortho Mapping
 ID: esri_mapping_showOrthoMappingTOC
 
+Name: Symbology
+ID: esri_mapping_showPointCloudLayerSymbologyDockPane
+
 Name: Project
 ID: esri_mapping_showProjectDockPane
 Condition: esri_mapping_openProjectCondition
@@ -1237,9 +1283,6 @@ ID: esri_mapping_showSelectionTOC
 
 Name: Snapping
 ID: esri_mapping_showSnappingTOC
-
-Name: Video Metadata
-ID: esri_mapping_showStandaloneVideoMetadataPaneButton
 
 Name: Properties
 ID: esri_mapping_singleSelectedLayerPropertiesButton
@@ -1282,10 +1325,6 @@ Condition: esri_mapping_mapPane
 Name: Snapping Options
 ID: esri_mapping_snappingOptionsButton
 Condition: esri_mapping_mapPane
-
-Name: Configure FMV Workspace
-ID: esri_mapping_standaloneVideosWorkspace
-Condition: esri_mapping_mapPaneOrLayoutPane
 
 Name: Interactive Analysis
 ID: esri_mapping_startInteractiveAnalysisButton
@@ -1386,6 +1425,33 @@ ID: esri_mapping_viewDomePropertiesButton
 Name: Viewshed Properties
 ID: esri_mapping_viewshedPropertiesButton
 
+Name: Exclude From Slices
+ID: esri_mapping_voxelIsosurface_excludeFromSlicesButton
+
+Name: Modify
+ID: esri_mapping_voxelIsosurface_modifyButton
+
+Name: Pin
+ID: esri_mapping_voxelIsosurface_pinButton
+
+Name: Remove
+ID: esri_mapping_voxelIsosurface_removeButton
+
+Name: Reset Color
+ID: esri_mapping_voxelIsosurface_resetColorButton
+
+Name: Remove All Isosurfaces
+ID: esri_mapping_voxelIsosurfaces_removeAllGroupIsosurfacesButton
+
+Name: Remove All Isosurfaces
+ID: esri_mapping_voxelIsosurfaces_removeAllIsosurfacesButton
+
+Name: Create Isosurface
+ID: esri_mapping_voxelLayer_createIsosurfaceButton
+
+Name: Create Section
+ID: esri_mapping_voxelLayer_createSectionButton
+
 Name: Use Wizard
 ID: esri_mapping_wizardGeocodeTableButton
 
@@ -1462,22 +1528,6 @@ Name: Domains
 ID: esri_subtypeview_domainsButton
 Condition: esri_mapping_subtypesPane
 
-Name: Copy
-ID: esri_subtypeview_editCopyButton
-Condition: esri_mapping_subtypesView_selectedCondition
-
-Name: Cut
-ID: esri_subtypeview_editCutButton
-Condition: esri_mapping_subtypesView_selectedCondition
-
-Name: Delete
-ID: esri_subtypeview_editDeleteButton
-Condition: esri_mapping_subtypesView_selectedCondition
-
-Name: Paste
-ID: esri_subtypeview_editPasteButton
-Condition: esri_mapping_subtypesView_copiedCondition
-
 Name: Redo
 ID: esri_subtypeview_editRedo
 Condition: esri_mapping_subtypesView_redoCondition
@@ -1521,13 +1571,9 @@ ID: RGDBProjectItemSyncButton
 
 ```
 
-<h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
-
-Name: Coordinate System
-ID: esri_mapping_binningCoordinateSystemComboBox
-Condition: esri_mapping_kmlLayersSelectedCondition
 
 Name: Expression
 ID: esri_mapping_labelClassExpressionComboBox
@@ -1566,13 +1612,9 @@ ID: esri_versionview_versionOwnerComboBox
 
 ```
 
-<h3><a id="checkbox">checkBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="checkbox">checkBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
-
-Name: Lock Bin Level
-ID: esri_mapping_binningLockLevelCheckBox
-Condition: esri_mapping_singleBinningLayerSelectedCondition
 
 Name: Label Features In This Class
 ID: esri_mapping_labelClassEnableCheckBox
@@ -1591,7 +1633,7 @@ Condition: esri_mapping_singleStreamLayerSupportTrackLinesSelectedCondition
 
 ```
 
-<h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1610,7 +1652,13 @@ ID: esri_mapping_animationOverlayControl
 Name: Animation Playback
 ID: esri_mapping_animationPlaybackControl
 
-Name: Binning
+ID: esri_mapping_binningAppearanceCustomControl
+Condition: esri_mapping_singleBinningLayerSelectedCondition
+
+ID: esri_mapping_binningLockLevelCustomControl
+Condition: esri_mapping_singleBinningLayerSelectedCondition
+
+Name: Shows more or less detail in binning layers.
 ID: esri_mapping_binningSizeTweaker
 
 ID: esri_mapping_binningThresholdControl
@@ -1631,6 +1679,10 @@ ID: esri_mapping_elevationSurfaceDrawing
 
 Name: Surface
 ID: esri_mapping_elevationSurfaceRibbon
+
+Name: Eye-Dome lighting
+ID: esri_mapping_EyeDomeLightingSliderControl
+Condition: esri_mapping_EDLEnabledCondition
 
 Name: Full Range
 ID: esri_mapping_fullRangeControl
@@ -1666,6 +1718,7 @@ Name: Contrast
 ID: esri_mapping_layerContrast
 Condition: esri_mapping_allRasterLayersSelectedCondition
 
+Name: Layer Extrusion
 ID: esri_mapping_layerExtrusionFieldAndUnit
 
 Name: Gamma
@@ -1684,6 +1737,13 @@ ID: esri_mapping_layerOutBeyondComboBox
 
 Name: Transparency
 ID: esri_mapping_layerTransparency
+
+Name: Point Display Controls
+ID: esri_mapping_PointCloudRibbonThinning_CustomControl
+Condition: esri_mapping_singlePointCloudLayerSelectedCondition
+
+ID: esri_mapping_profileViewControl
+Condition: esri_mapping_ViewingMode3DCondition
 
 Name: Range Playback
 ID: esri_mapping_rangePlaybackSpeedControl
@@ -1719,7 +1779,7 @@ ID: esri_mapping_timeZoneControl
 
 ```
 
-<h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1743,7 +1803,7 @@ ID: esri_projectItemAddToMapDynamicMenu
 
 ```
 
-<h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1765,7 +1825,7 @@ Condition: esri_mapping_VersionsPane
 
 ```
 
-<h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1798,7 +1858,7 @@ ID: esri_mapping_rangeNameLabel
 
 ```
 
-<h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1817,9 +1877,17 @@ Condition: esri_mapping_ViewingMode3DCondition
 
 ```
 
-<h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+Name: Create
+ID: esri_mapping_createProfileViewTool
+Condition: esri_mapping_ViewingMode3DCondition
+
+Name: Cut and Fill
+ID: esri_mapping_cutFillTool
+Condition: esri_mapping_ViewingMode3DCondition
 
 Name: Swipe
 ID: esri_mapping_elevationSurfaceSwipeTool
@@ -1959,8 +2027,8 @@ Condition: esri_mapping_ViewingMode3DCondition
 
 ```
 
-<h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1970,6 +2038,8 @@ ID: esri_mapping_layerFactories
 
 ID: esri_mapping_mapViews
 
+ID: esri_mapping_showSimplifiedTOC
+
 ID: esri_mapping_styleFileManager
 
 ID: esri_mapping_toc_mapMemberChildLoaders
@@ -1978,8 +2048,8 @@ ID: esri_mapping_tocViews
 
 ```
 
-<h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -1991,6 +2061,11 @@ ID: esri_license_hasStandardLicenseCondition
 
 Name: License is standard or datasource is file geodatabase
 ID: esri_license_hasStandardLicenseOrDatasourceIsFileGDBCondition
+
+ID: esri_mapping_3DLightingAndShading
+
+Name: MapHasBookmarks
+ID: esri_mapping_activeMapHasBookmarksCondition
 
 Name: The active map view has selected features.
 ID: esri_mapping_activeMapView_hasFeatureSelectionCondition
@@ -2104,6 +2179,8 @@ ID: esri_mapping_domainsView_selectedCondition
 
 Name: An image service layer with table is selected
 ID: esri_mapping_dynamicImageServiceLayerWithTableSelectedCondition
+
+ID: esri_mapping_EDLEnabledCondition
 
 Name: An elevation source is selected
 ID: esri_mapping_ElevationSourceSelectedCondition
@@ -2330,6 +2407,9 @@ ID: esri_mapping_onlyMosaicImageSubLayersSelectedCondition
 
 ID: esri_mapping_onlyMosaicLayersSelectedCondition
 
+Name: Only point cloud layers are selected
+ID: esri_mapping_onlyPointCloudLayersSelectedCondition
+
 ID: esri_mapping_onlyRasterLayersSelectedCondition
 
 ID: esri_mapping_onlyStreamLayersSelectedCondition
@@ -2428,6 +2508,9 @@ ID: esri_mapping_singleLayerSelectedCondition
 
 Name: A single map member is selected
 ID: esri_mapping_singleMapMemberSelectedCondition
+
+Name: Exactly one point cloud layer is selected
+ID: esri_mapping_singlePointCloudLayerSelectedCondition
 
 Name: A single standalone table is selected
 ID: esri_mapping_singleStandaloneTableSelectedCondition
@@ -2545,8 +2628,8 @@ ID: esri_versionManager_canDeleteVersion
 
 ```
 
-<h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2569,6 +2652,10 @@ Condition: esri_mapping_mapPaneOrLayoutPane
 Name: Bookmarks
 ID: esri_mapping_bookmarksManagerDockPane
 Condition: esri_mapping_mapProjectItemCondition
+
+Name: Isosurface
+ID: esri_mapping_buildingSceneLayerIsosurfaceDockPane
+Condition: esri_mapping_mapPaneOrLayoutPane
 
 Name: Building Filter
 ID: esri_mapping_buildingSceneLayerObject3DRenderingFilterDockPane
@@ -2613,8 +2700,8 @@ Condition: esri_mapping_mapPane
 
 ```
 
-<h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2672,6 +2759,10 @@ Name: Lighting
 ID: esri_mapping_layer3DLightingGallery
 Condition: esri_mapping_LightingCondition
 
+Name: Symbology
+ID: esri_mapping_layerBinsSymbologyGallery
+Condition: esri_mapping_EnableSymbologyCondition
+
 Name: Type
 ID: esri_mapping_layerExtrusionTypeGallery
 Condition: esri_mapping_onlyFeatureLayersSelectedOn3DViewCondition
@@ -2685,6 +2776,10 @@ Condition: esri_mapping_EnableSymbologyCondition
 
 Name: Filter
 ID: esri_mapping_locatorFilterGallery
+
+Name: Symbology
+ID: esri_mapping_pointCloudLayerSymbologyGallery
+Condition: esri_mapping_singlePointCloudLayerSelectedCondition
 
 Name: Basemap
 ID: esri_mapping_previewBasemapGallery
@@ -2742,8 +2837,8 @@ Condition: esri_mapping_WMSSubLayerSelectedCondition
 
 ```
 
-<h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -2753,17 +2848,11 @@ ID: esri_contingentvalues_designViewGroup
 Name:  Changes 
 ID: esri_domainview_changesGroup
 
-Name:   Clipboard  
-ID: esri_domainview_clipboardGroup
-
 Name: Filter
 ID: esri_domainview_filterGroup
 
 Name:  Changes 
 ID: esri_fieldview_changesGroup
-
-Name:   Clipboard  
-ID: esri_fieldview_clipboardGroup
 
 Name: Design
 ID: esri_fieldview_designGroup
@@ -2822,8 +2911,14 @@ ID: esri_mapping_binningAppearanceGroup
 Name: Drawing
 ID: esri_mapping_binningDrawingGroup
 
+Name: Drawing
+ID: esri_mapping_binningLayerDrawingGroup
+
 Name: Layer
 ID: esri_mapping_binningLayerGroup
+
+Name: Size
+ID: esri_mapping_binningSizeGroup
 
 Name: Summary
 ID: esri_mapping_binningSummaryGroup
@@ -2927,7 +3022,7 @@ ID: esri_mapping_labelingScalesGroup
 Name: Text Symbol
 ID: esri_mapping_labelingTextSymbolGroup
 
-Name: 3D
+Name: Faces
 ID: esri_mapping_layer3DGroup
 
 Name: Archiving
@@ -2972,6 +3067,14 @@ ID: esri_mapping_layerToolsGroup
 Name: Versioning
 ID: esri_mapping_layerVersioningGroup
 
+Name: Lighting and Shading
+ID: esri_mapping_lightingAndShading_LAS_PCL
+Condition: esri_mapping_3DLightingAndShading
+
+Name: Lighting and Shading
+ID: esri_mapping_lightingAndShadingGroup
+Condition: esri_mapping_3DLightingAndShading
+
 Name: Layer
 ID: esri_mapping_mapGroup
 
@@ -2990,8 +3093,21 @@ ID: esri_mapping_offlineGroup
 Name: Organize
 ID: esri_mapping_organizeStyles
 
+Name: Drawing
+ID: esri_mapping_pointCloudLayerAppearanceDrawingGroup
+
+Name: Point Display
+ID: esri_mapping_pointCloudLayerAppearancePointThinningGroup
+
+Name: Profile Viewing
+ID: esri_mapping_profileViewGroup
+Condition: esri_mapping_ViewingMode3DCondition
+
 Name: Project
 ID: esri_mapping_projectFile
+
+Name: View
+ID: esri_mapping_range
 
 Name: Playback
 ID: esri_mapping_rangePlayback
@@ -3053,6 +3169,9 @@ ID: esri_mapping_syncViewGroup
 Name: Thumbnail
 ID: esri_mapping_thumbnailGroup
 
+Name: View
+ID: esri_mapping_time
+
 Name: Playback
 ID: esri_mapping_timePlayback
 
@@ -3074,7 +3193,7 @@ ID: esri_mapping_VersionChangesGroup
 Name:  Map View 
 ID: esri_mapping_versionMapViewGroup
 
-Name: View clipping
+Name: View Clipping
 ID: esri_mapping_viewClippingGroup
 
 Name: View
@@ -3098,9 +3217,6 @@ ID: esri_project_styles_project
 Name:  Changes 
 ID: esri_subtypeview_changesGroup
 
-Name:   Clipboard  
-ID: esri_subtypeview_clipboardGroup
-
 Name: Design
 ID: esri_subtypeview_designViewGroup
 
@@ -3109,10 +3225,16 @@ ID: esri_subtypeview_managementGroup
 
 ```
 
-<h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+Name: Feature Layers
+ID: esri_catalog_parcelFeatureLayersPropertyPage
+
+Name: Parcel Rules
+ID: esri_catalog_parcelRulesPropertyPage
 
 Name: Annotation Class
 ID: esri_mapping_annotationSubLayerAnnotationClassPage
@@ -3129,6 +3251,9 @@ ID: esri_mapping_binningSummaryStatisticsPage
 Name: Clip Layers
 ID: esri_mapping_clipLayersPropertyPage
 Condition: esri_mapping_mapNotBaseMapCondition
+
+Name: Color Management
+ID: esri_mapping_colorManagementPropertyPage
 
 Name: About the locator
 ID: esri_mapping_CompositeLocatorGeneralPropertyPage
@@ -3150,6 +3275,15 @@ ID: esri_mapping_coordinateSystemPropertyPage
 
 Name: Extent
 ID: esri_mapping_customFullExtentMapPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
+
+Name: Metadata
+ID: esri_mapping_descriptionPropertyPage
 
 Name: Metadata
 ID: esri_mapping_descriptionPropertyPage
@@ -3309,6 +3443,15 @@ Name: General
 ID: esri_mapping_generalLayerPropertyPage
 
 Name: General
+ID: esri_mapping_generalLayerPropertyPage
+
+Name: General
+ID: esri_mapping_generalLayerPropertyPage
+
+Name: General
+ID: esri_mapping_generalLayerPropertyPage
+
+Name: General
 ID: esri_mapping_generalMapPropertyPage
 
 Name: General
@@ -3399,6 +3542,14 @@ Name: Cache
 ID: esri_mapping_layerCachePropertyPage
 Condition: esri_mapping_compositeSublayerNotSelectedCondition
 
+Name: Cache
+ID: esri_mapping_layerCachePropertyPage
+Condition: esri_mapping_compositeSublayerNotSelectedCondition
+
+Name: Cache
+ID: esri_mapping_layerCachePropertyPage
+Condition: esri_mapping_compositeSublayerNotSelectedCondition
+
 Name: Definition Query
 ID: esri_mapping_layerDefintionQueryPage
 Condition: esri_mapping_SubtypeValueLayerNotSelectedCondition
@@ -3422,6 +3573,9 @@ ID: esri_mapping_layerDisplayPropertyPage
 Name: Display
 ID: esri_mapping_layerDisplayPropertyPage
 
+Name: Display
+ID: esri_mapping_layerDisplayPropertyPage
+
 Name: Elevation
 ID: esri_mapping_layerElevationPropertyPage
 Condition: esri_mapping_showLayerElevationCondition
@@ -3461,6 +3615,18 @@ Condition: esri_mapping_compositeSublayerNotSelectedCondition
 Name: Elevation
 ID: esri_mapping_layerElevationPropertyPage
 Condition: esri_mapping_compositeSublayerNotSelectedCondition
+
+Name: Elevation
+ID: esri_mapping_layerElevationPropertyPage
+Condition: esri_mapping_showLayerElevationCondition
+
+Name: Elevation
+ID: esri_mapping_layerElevationPropertyPage
+Condition: esri_mapping_showLayerElevationCondition
+
+Name: Elevation
+ID: esri_mapping_layerElevationPropertyPage
+Condition: esri_mapping_showLayerElevationCondition
 
 Name: Elevation
 ID: esri_mapping_layerElevationPropertyPage
@@ -3613,6 +3779,18 @@ Name: Source
 ID: esri_mapping_layerSourcePropertyPage
 Condition: esri_mapping_dataLayerSelectedCondition
 
+Name: Source
+ID: esri_mapping_layerSourcePropertyPage
+Condition: esri_mapping_dataLayerSelectedCondition
+
+Name: Source
+ID: esri_mapping_layerSourcePropertyPage
+Condition: esri_mapping_dataLayerSelectedCondition
+
+Name: Source
+ID: esri_mapping_layerSourcePropertyPage
+Condition: esri_mapping_dataLayerSelectedCondition
+
 Name: Time
 ID: esri_mapping_layerTimePage
 Condition: esri_mapping_subtypeValueLayerAndStreamServiceNotSelectedCondition
@@ -3681,6 +3859,22 @@ ID: esri_mapping_naLayerTravelModePropertyPage
 
 Name: Travel Modes
 ID: esri_mapping_ndsLayerTravelModesPropertyPage
+
+Name: Cache
+ID: esri_mapping_pointCloudLayerCachePropertyPage
+
+Name: Elevation
+ID: esri_mapping_pointCloudLayerElevationPropertyPage
+
+Name: Point Cloud Layer Filter
+ID: esri_mapping_pointCloudLayerFilterPropertyPage
+
+Name: General
+ID: esri_mapping_pointCloudLayerGeneralPropertyPage
+
+Name: Source
+ID: esri_mapping_pointCloudLayerSourcePropertyPage
+Condition: esri_mapping_dataLayerSelectedCondition
 
 Name: Query Parameters
 ID: esri_mapping_queryParametersPropertyPage
@@ -3755,8 +3949,8 @@ Condition: esri_mapping_WMSServiceLayerSelectedCondition
 
 ```
 
-<h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4043,12 +4237,30 @@ ID: esri_mapping_utilityNetworkLayerContextMenu
 Name: Open VectorTiles layer context menu
 ID: esri_mapping_vectorTilesLayerContextMenu
 
+Name: Open isosurface context menu
+ID: esri_mapping_voxelIsosurfaceContextMenu
+
+Name: Open isosurface group context menu
+ID: esri_mapping_voxelIsosurfaceGroupContainerContextMenu
+
+Name: Open isosurfaces container context menu
+ID: esri_mapping_voxelIsosurfacesContainerContextMenu
+
+Name: Open layer context menu
+ID: esri_mapping_voxelLayerContextMenu
+
 ```
 
-<h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="minitoolbar">miniToolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="minitoolbar">miniToolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
+
+ID: esri_mapping_cutFillPolygonToolbar
+
+ID: esri_mapping_profileCreatingToolbar
+
+ID: esri_mapping_profileViewingToolbar
 
 ID: esri_mapping_sliceBoxToolbar
 
@@ -4060,8 +4272,8 @@ ID: esri_mapping_sliceSphereToolbar
 
 ```
 
-<h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4070,8 +4282,8 @@ ID: esri_mapping
 
 ```
 
-<h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4086,7 +4298,7 @@ ID: esri_mapping_syncViewExtentPalette
 
 ```
 
-<h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4110,8 +4322,8 @@ ID: esri_mapping_selectToolPalette
 
 ```
 
-<h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4138,8 +4350,8 @@ ID: esri_mapping_versionsPane
 
 ```
 
-<h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4178,6 +4390,9 @@ ID: esri_mapping_imageMosaicSubLayerPropertySheet
 
 Name: Image Service Layer Properties
 ID: esri_mapping_imageServiceLayerPropertySheet
+
+Name: Layer Properties
+ID: esri_mapping_integratedMeshSceneServicelayerPropertySheet
 
 Name: Layer Properties
 ID: esri_mapping_kmlLayerPropertySheet
@@ -4230,6 +4445,12 @@ ID: esri_mapping_ndsLayerPropertySheet
 Name: Network Diagram Layer Properties
 ID: esri_mapping_networkDiagramLayerPropertySheet
 
+Name: Parcel Fabric Layer Properties
+ID: esri_mapping_parcelLayerPropertySheet
+
+Name: Point Cloud Layer Properties
+ID: esri_mapping_pointCloudLayerPropertySheet
+
 Name: Raster Layer Properties
 ID: esri_mapping_rasterLayerPropertySheet
 
@@ -4260,10 +4481,13 @@ ID: esri_mapping_utilityNetworkLayerPropertySheet
 Name: Layer Properties
 ID: esri_mapping_vectorTileLayerPropertySheet
 
+Name: Layer Properties
+ID: esri_mapping_voxelLayerPropertySheet
+
 ```
 
-<h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4286,10 +4510,19 @@ Name: Open exploratory analysis palette
 ID: esri_mapping_interactiveAnalysisSplitButton
 
 Name: Open current layer symbology
+ID: esri_mapping_layerBinsSymbologySplitButton
+
+Name: Open current layer symbology
 ID: esri_mapping_layerSymbologySplitButton
 
 Name: Open current WMS sub layer symbology
 ID: esri_mapping_layerSymbologyWMSSubLayerSplitButton
+
+Name: Controls the display of point cloud points
+ID: esri_mapping_pointCloudLayerSymbologySplitButton
+
+Name: Open profile tool
+ID: esri_mapping_profileViewSplitButton
 
 Name: Choose a stretch type for the raster layer
 ID: esri_mapping_rasterLayerStretchTypeSplitButton
@@ -4299,8 +4532,8 @@ ID: esri_mapping_rasterLayerSymbologySplitButton
 
 ```
 
-<h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4310,8 +4543,8 @@ ID: esri_mapping_mapSubGroup
 
 ```
 
-<h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4366,6 +4599,9 @@ ID: esri_mapping_mosaicImageSubLayerTabGroup
 Name: Mosaic Layer
 ID: esri_mapping_mosaicLayerTabGroup
 
+Name: Point Cloud Layer
+ID: esri_mapping_pointCloudLayerTabGroup
+
 Name: Raster Layer
 ID: esri_mapping_rasterLayerTabGroup
 
@@ -4395,8 +4631,8 @@ ID: esri_mapping_wmsSubLayerTabGroup
 
 ```
 
-<h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 
@@ -4548,6 +4784,10 @@ Name: Data
 ID: esri_mapping_mosaicLayerDataTab
 Condition: esri_mapping_onlyMosaicLayersSelectedCondition
 
+Name: Appearance
+ID: esri_mapping_pointCloudLayerAppearanceTab
+Condition: esri_mapping_onlyPointCloudLayersSelectedCondition
+
 Name: Range
 ID: esri_mapping_rangeTab
 Condition: esri_mapping_rangeEnabledCondition
@@ -4618,8 +4858,8 @@ Condition: esri_mapping_WMSSubLayerSelectedCondition
 
 ```
 
-<h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="toolbar">toolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="http://arcgis.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<h3><a id="toolbar">toolbar</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
 ```xml
 

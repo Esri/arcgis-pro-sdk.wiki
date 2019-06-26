@@ -4,132 +4,18 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Find edit template by name on a layer
-```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-  //get the templates
-  var map = ArcGIS.Desktop.Mapping.MapView.Active.Map;
-  if (map == null)
-    return;
 
-  var mainTemplate = map.FindLayers("main").FirstOrDefault()?.GetTemplate("Distribution");
-  var mhTemplate = map.FindLayers("Manhole").FirstOrDefault()?.GetTemplate("Active");
-});
-```
-  
-## Create a feature using the current template
-```cs
-var myTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
-var myGeometry = _geometry;
+## Edit Operation Methods
 
-//Create edit operation and execute
-var op = new ArcGIS.Desktop.Editing.EditOperation();
-op.Name = "Create my feature";
-op.Create(myTemplate, myGeometry);
-op.Execute();
-```
-  
-## Create feature from modified inspector
-```cs
-var disLayer = ArcGIS.Desktop.Mapping.MapView.Active.Map.FindLayers("Distribution mains").FirstOrDefault() as BasicFeatureLayer;
-
-var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-insp.Load(disLayer, 86);
-
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-  // modify attributes if necessary
-  // insp["Field1"] = newValue;
-
-  //Create new feature from an existing inspector (copying the feature)
-  var op = new ArcGIS.Desktop.Editing.EditOperation();
-  op.Name = "Create from insp";
-  op.Create(insp.MapMember, insp.ToDictionary(a => a.FieldName, a => a.CurrentValue));
-  op.Execute();
-});
-```
-  
-## Create features from a CSV file
-```cs
-//Run on MCT
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-  //Create the edit operation
-  var createOperation = new ArcGIS.Desktop.Editing.EditOperation();
-  createOperation.Name = "Generate points";
-  createOperation.SelectNewFeatures = false;
-
-  // determine the shape field name - it may not be 'Shape' 
-  string shapeField = layer.GetFeatureClass().GetDefinition().GetShapeField();
-
-  //Loop through csv data
-  foreach (var item in csvData)
-  {
-
-    //Create the point geometry
-    ArcGIS.Core.Geometry.MapPoint newMapPoint = ArcGIS.Core.Geometry.MapPointBuilder.CreateMapPoint(item.X, item.Y);
-
-    // include the attributes via a dictionary
-    var atts = new Dictionary<string, object>();
-    atts.Add("StopOrder", item.StopOrder);
-    atts.Add("FacilityID", item.FacilityID);
-    atts.Add(shapeField, newMapPoint);   
-
-    // queue feature creation
-    createOperation.Create(layer, atts);
-  }
-
-  // execute the edit (feature creation) operation
-  return createOperation.Execute();
-});
-```
-  
-## Search for layer features and update a field
-```cs
-ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
-{
-  //find layer
-  var disLayer = ArcGIS.Desktop.Mapping.MapView.Active.Map.FindLayers("Distribution mains").FirstOrDefault() as BasicFeatureLayer;
-
-  //Search by attribute
-  var queryFilter = new ArcGIS.Core.Data.QueryFilter();
-  queryFilter.WhereClause = "CONTRACTOR = 'KCGM'";
-
-  var oidSet = new List<long>();
-  using (var rc = disLayer.Search(queryFilter))
-  {
-    //Create list of oids to update
-    while (rc.MoveNext())
-    {
-      oidSet.Add(rc.Current.GetObjectID());
-    }
-  }
-
-  //Create edit operation 
-  var op = new ArcGIS.Desktop.Editing.EditOperation();
-  op.Name = "Update date";
-
-  // load features into inspector and update field
-  var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-  insp.Load(disLayer, oidSet);
-  insp["InspDate"] = "9/21/2013";
-
-  // modify and execute
-  op.Modify(insp);
-  op.Execute();
-});
-```
-  
-## Edit Operation Create Features
+### Edit Operation Create Features
 ```cs
 var createFeatures = new EditOperation();
 createFeatures.Name = "Create Features";
@@ -164,7 +50,72 @@ createFeatures.Execute();
 
 ```
   
-## Edit Operation Clip Features
+### Create a feature using the current template
+```cs
+var myTemplate = ArcGIS.Desktop.Editing.Templates.EditingTemplate.Current;
+var myGeometry = _geometry;
+
+//Create edit operation and execute
+var op = new ArcGIS.Desktop.Editing.EditOperation();
+op.Name = "Create my feature";
+op.Create(myTemplate, myGeometry);
+op.Execute();
+```
+  
+### Create feature from a modified inspector
+```cs
+var insp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+insp.Load(layer, 86);
+
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  // modify attributes if necessary
+  // insp["Field1"] = newValue;
+
+  //Create new feature from an existing inspector (copying the feature)
+  var createOp = new ArcGIS.Desktop.Editing.EditOperation();
+  createOp.Name = "Create from insp";
+  createOp.Create(insp.MapMember, insp.ToDictionary(a => a.FieldName, a => a.CurrentValue));
+  createOp.Execute();
+});
+```
+  
+### Create features from a CSV file
+```cs
+//Run on MCT
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  //Create the edit operation
+  var createOperation = new ArcGIS.Desktop.Editing.EditOperation();
+  createOperation.Name = "Generate points";
+  createOperation.SelectNewFeatures = false;
+
+  // determine the shape field name - it may not be 'Shape' 
+  string shapeField = layer.GetFeatureClass().GetDefinition().GetShapeField();
+
+  //Loop through csv data
+  foreach (var item in csvData)
+  {
+
+    //Create the point geometry
+    ArcGIS.Core.Geometry.MapPoint newMapPoint = ArcGIS.Core.Geometry.MapPointBuilder.CreateMapPoint(item.X, item.Y);
+
+    // include the attributes via a dictionary
+    var atts = new Dictionary<string, object>();
+    atts.Add("StopOrder", item.StopOrder);
+    atts.Add("FacilityID", item.FacilityID);
+    atts.Add(shapeField, newMapPoint);
+
+    // queue feature creation
+    createOperation.Create(layer, atts);
+  }
+
+  // execute the edit (feature creation) operation
+  return createOperation.Execute();
+});
+```
+  
+### Edit Operation Clip Features
 ```cs
 var clipFeatures = new EditOperation();
 clipFeatures.Name = "Clip Features";
@@ -178,7 +129,7 @@ clipFeatures.Execute();
 
 ```
   
-## Edit Operation Cut Features
+### Edit Operation Cut Features
 ```cs
 var select = MapView.Active.SelectFeatures(clipPoly);
 
@@ -201,7 +152,7 @@ cutFeatures.Execute();
 
 ```
   
-## Edit Operation Delete Features
+### Edit Operation Delete Features
 ```cs
 var deleteFeatures = new EditOperation();
 deleteFeatures.Name = "Delete Features";
@@ -225,7 +176,7 @@ deleteFeatures.Execute();
 
 ```
   
-## Edit Operation Duplicate Features
+### Edit Operation Duplicate Features
 ```cs
 var duplicateFeatures = new EditOperation();
 duplicateFeatures.Name = "Duplicate Features";
@@ -242,7 +193,7 @@ duplicateFeatures.Execute();
 
 ```
   
-## Edit Operation Explode Features
+### Edit Operation Explode Features
 ```cs
 var explodeFeatures = new EditOperation();
 explodeFeatures.Name = "Explode Features";
@@ -260,7 +211,7 @@ explodeFeatures.Execute();
 
 ```
   
-## Edit Operation Merge Features
+### Edit Operation Merge Features
 ```cs
 var mergeFeatures = new EditOperation();
 mergeFeatures.Name = "Merge Features";
@@ -292,7 +243,7 @@ mergeFeatures.Execute();
 
 ```
   
-## Edit Operation Modify single feature
+### Edit Operation Modify single feature
 ```cs
 var modifyFeature = new EditOperation();
 modifyFeature.Name = "Modify a feature";
@@ -321,7 +272,7 @@ modifyFeature.Execute();
 
 ```
   
-## Edit Operation Modify multiple features
+### Edit Operation Modify multiple features
 ```cs
 //Search by attribute
 var queryFilter = new QueryFilter();
@@ -339,14 +290,50 @@ var modifyFeatures = new EditOperation();
 modifyFeatures.Name = "Modify features";
 modifyFeatures.ShowProgressor = true;
 
-var insp = new Inspector();
-insp.Load(featureLayer, oidSet);
-insp["MOMC"] = 24;
-modifyFeatures.Modify(insp);
+var muultipleFeaturesInsp = new Inspector();
+muultipleFeaturesInsp.Load(featureLayer, oidSet);
+muultipleFeaturesInsp["MOMC"] = 24;
+modifyFeatures.Modify(muultipleFeaturesInsp);
 modifyFeatures.ExecuteAsync();
 ```
   
-## Move features
+### Search for layer features and update a field
+```cs
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  //find layer
+  var disLayer = ArcGIS.Desktop.Mapping.MapView.Active.Map.FindLayers("Distribution mains").FirstOrDefault() as BasicFeatureLayer;
+
+  //Search by attribute
+  var filter = new ArcGIS.Core.Data.QueryFilter();
+  filter.WhereClause = "CONTRACTOR = 'KCGM'";
+
+  var oids = new List<long>();
+  using (var rc = disLayer.Search(filter))
+  {
+    //Create list of oids to update
+    while (rc.MoveNext())
+    {
+      oids.Add(rc.Current.GetObjectID());
+    }
+  }
+
+  //Create edit operation 
+  var modifyOp = new ArcGIS.Desktop.Editing.EditOperation();
+  modifyOp.Name = "Update date";
+
+  // load features into inspector and update field
+  var dateInsp = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  dateInsp.Load(disLayer, oids);
+  dateInsp["InspDate"] = "9/21/2013";
+
+  // modify and execute
+  modifyOp.Modify(insp);
+  modifyOp.Execute();
+});
+```
+  
+### Move features
 ```cs
 //Get all of the selected ObjectIDs from the layer.
 var firstLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
@@ -363,7 +350,7 @@ moveFeature.Move(selectionDictionary, 10, 10);  //specify your units along axis 
 moveFeature.Execute();
 ```
   
-## Move feature to a specific coordinate
+### Move feature to a specific coordinate
 ```cs
 //Get all of the selected ObjectIDs from the layer.
 var abLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
@@ -379,7 +366,7 @@ modifyFeatureCoord.Execute();
 
 ```
   
-## Edit Operation Planarize Features
+### Edit Operation Planarize Features
 ```cs
 var planarizeFeatures = new EditOperation();
 planarizeFeatures.Name = "Planarize Features";
@@ -396,7 +383,7 @@ planarizeFeatures.Execute();
 
 ```
   
-## Edit Operation Reshape Features
+### Edit Operation Reshape Features
 ```cs
 var reshapeFeatures = new EditOperation();
 reshapeFeatures.Name = "Reshape Features";
@@ -418,7 +405,7 @@ reshapeFeatures.Execute();
 
 ```
   
-## Edit Operation Rotate Features
+### Edit Operation Rotate Features
 ```cs
 var rotateFeatures = new EditOperation();
 rotateFeatures.Name = "Rotate Features";
@@ -440,7 +427,7 @@ rotateFeatures.Execute();
 
 ```
   
-## Edit Operation Scale Features
+### Edit Operation Scale Features
 ```cs
 var scaleFeatures = new EditOperation();
 scaleFeatures.Name = "Scale Features";
@@ -461,7 +448,7 @@ scaleFeatures.Execute();
 
 ```
   
-## Edit Operation Split Features
+### Edit Operation Split Features
 ```cs
 var splitFeatures = new EditOperation();
 splitFeatures.Name = "Split Features";
@@ -497,7 +484,7 @@ splitFeatures.Execute();
 
 ```
   
-## Edit Operation Transform Features
+### Edit Operation Transform Features
 ```cs
 var transformFeatures = new EditOperation();
 transformFeatures.Name = "Transform Features";
@@ -523,7 +510,7 @@ transformFeatures.Execute();
 
 ```
   
-## Edit Operation Perform a Clip, Cut, and Planarize
+### Edit Operation Perform a Clip, Cut, and Planarize
 ```cs
 //Multiple operations can be performed by a single
 //edit operation.
@@ -542,7 +529,7 @@ clipCutPlanarizeFeatures.Execute();
 
 ```
   
-## Edit Operation Chain Edit Operations
+### Edit Operation Chain Edit Operations
 ```cs
 //Chaining operations is a special case. Use "Chained Operations" when you require multiple transactions 
 //to be undo-able with a single "Undo".
@@ -578,7 +565,7 @@ editOperation2.Execute();
 
 ```
   
-## SetOnUndone, SetOnRedone, SetOnComitted
+### SetOnUndone, SetOnRedone, SetOnComitted
 ```cs
 // SetOnUndone, SetOnRedone and SetOnComittedManage can be used to manage 
 // external actions(such as writing to a log table) that are associated with 
@@ -618,10 +605,14 @@ updateTestField.Execute();
 
 ```
   
-## Stop a delete
+
+## Row Events
+
+### Stop a delete
 ```cs
 public static void StopADelete()
 {
+  // subscribe to the RowDeletedEvent for the appropriate table
   Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
   RowDeletedEvent.Subscribe(OnRowDeletedEvent, table);
 }
@@ -638,50 +629,95 @@ private static void OnRowDeletedEvent(RowChangedEventArgs obj)
 }
 ```
   
-## Determine if Geometry Changed while editing
+### Determine if Geometry Changed while editing
 ```cs
 private static FeatureLayer featureLayer;
 private static void DetermineGeometryChange()
 {
-    featureLayer = MapView.Active?.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
-    if (featureLayer == null)
-        return;
-    QueuedTask.Run(() => {
-        //Listen to the RowChangedEvent that occurs when a Row is changed.
-        ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(OnRowChangedEvent, featureLayer.GetTable());
-    });
+  featureLayer = MapView.Active?.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
+  if (featureLayer == null)
+      return;
+
+  QueuedTask.Run(() => {
+      //Listen to the RowChangedEvent that occurs when a Row is changed.
+      ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(OnRowChangedEvent, featureLayer.GetTable());
+  });
 }
 private static void OnRowChangedEvent(RowChangedEventArgs obj)
 {
-    //Get the layer's definition
-    var lyrDefn = featureLayer.GetFeatureClass().GetDefinition();
-    //Get the shape field of the feature class
-    string shapeField = lyrDefn.GetShapeField();
-    //Index of the shape field
-    var shapeIndex = lyrDefn.FindField(shapeField);
-    //Original geometry of the modified row
-    var geomOrig = obj.Row.GetOriginalValue(shapeIndex) as Geometry;
-    //New geometry of the modified row
-    var geomNew = obj.Row[shapeIndex] as Geometry;
-    //Compare the two
-    bool shapeChanged = geomOrig.IsEqual(geomNew);
+  //Get the layer's definition
+  var lyrDefn = featureLayer.GetFeatureClass().GetDefinition();
+  //Get the shape field of the feature class
+  string shapeField = lyrDefn.GetShapeField();
+  //Index of the shape field
+  var shapeIndex = lyrDefn.FindField(shapeField);
+  //Original geometry of the modified row
+  var geomOrig = obj.Row.GetOriginalValue(shapeIndex) as Geometry;
+  //New geometry of the modified row
+  var geomNew = obj.Row[shapeIndex] as Geometry;
+  //Compare the two
+  bool shapeChanged = geomOrig.IsEqual(geomNew);
 }
 ```
   
-## Load map selection into Inspector
+### Create a record in a separate table within Row Events
 ```cs
-// get the currently selected features in the map
-var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
-// get the first layer and its corresponding selected feature OIDs
-var firstSelectionSet = selectedFeatures.First();
+// Use the EditOperation in the RowChangedEventArgs to append actions to be executed. 
+//  Your actions will become part of the operation and combined into one item on the undo stack
 
-// create an instance of the inspector class
-var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
-// load the selected features into the inspector using a list of object IDs
-await inspector.LoadAsync(firstSelectionSet.Key, firstSelectionSet.Value);
+private void HookEvents()
+{
+  // subscribe to the RowCreatedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowCreatedEvent.Subscribe(MyRowCreatedEvent, table);
+}
+
+private void MyRowCreatedEvent(RowChangedEventArgs obj)
+{
+  // get the edit operation
+  var parentEditOp = obj.Operation;
+
+  // set up some attributes
+  var attribues = new Dictionary<string, object> { };
+  attribues.Add("Layer", "Parcels");
+  attribues.Add("Description", "OID: " + obj.Row.GetObjectID().ToString() + " " + DateTime.Now.ToShortTimeString());
+
+  //create a record in an audit table
+  var sTable = MapView.Active.Map.FindStandaloneTables("EditHistory").First();
+  var table = sTable.GetTable();
+  parentEditOp.Create(table, attribues);
+}
 ```
   
-## Load the first feature of a layer into the inspector
+### Modify a record within Row Events
+```cs
+private void HookChangedEvent()
+{
+  // subscribe to the RowChangedEvent
+  Table table = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault().GetTable();
+  RowChangedEvent.Subscribe(MyRowChangedEvent, table);
+}
+
+private void MyRowChangedEvent(RowChangedEventArgs obj)
+{
+  //example of modifying a field on a row that has been created
+  var parentEditOp = obj.Operation;
+
+  // avoid recursion
+  if (_lastEdit != obj.Guid)
+  {
+    //update field on change
+    parentEditOp.Modify(obj.Row, "ZONING", "New");
+
+    _lastEdit = obj.Guid;
+  }
+}
+```
+  
+
+## Inspector
+
+### Load a feature from a layer into the inspector
 ```cs
 // get the first feature layer in the map
 var firstFeatureLayer = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetLayersAsFlattenedList().
@@ -694,7 +730,38 @@ await inspector.LoadAsync(firstFeatureLayer, oid);
 
 ```
   
-## Load map selection into Inspector and Change Attributes
+### Load map selection into Inspector
+```cs
+// get the currently selected features in the map
+var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
+// get the first layer and its corresponding selected feature OIDs
+var firstSelectionSet = selectedFeatures.First();
+
+// create an instance of the inspector class
+var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+// load the selected features into the inspector using a list of object IDs
+await inspector.LoadAsync(firstSelectionSet.Key, firstSelectionSet.Value);
+```
+  
+### Get selected feature's attribute value
+```cs
+// get the currently selected features in the map
+var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
+
+// get the first layer and its corresponding selected feature OIDs
+var firstSelectionSet = selectedFeatures.First();
+
+// create an instance of the inspector class
+var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+
+// load the selected features into the inspector using a list of object IDs
+inspector.Load(firstSelectionSet.Key, firstSelectionSet.Value);
+
+//get the value of
+var pscode = inspector["STATE_NAME"];
+```
+  
+### Load map selection into Inspector and Change Attributes
 ```cs
 // get the currently selected features in the map
 var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
@@ -713,32 +780,80 @@ inspector["Description"] = "The new value.";
 await inspector.ApplyAsync();
 ```
   
-## Get selected feature's attribute value
+
+## Accessing Blob Fields
+
+### Read and Write blob fields with the attribute inspector
 ```cs
-// get the currently selected features in the map
-var selectedFeatures = ArcGIS.Desktop.Mapping.MapView.Active.Map.GetSelection();
+QueuedTask.Run(() =>
+{
+  //get selected feature into inspector
+  var selectedFeatures = MapView.Active.Map.GetSelection();
+  var insp = new Inspector();
+  insp.Load(selectedFeatures.Keys.First(), selectedFeatures.Values.First());
 
-// get the first layer and its corresponding selected feature OIDs
-var firstSelectionSet = selectedFeatures.First();
+  //read file into memory stream
+  var msr = new MemoryStream();
+  using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
+  {
+    file.CopyTo(msr);
+  }
 
-// create an instance of the inspector class
-var inspector = new ArcGIS.Desktop.Editing.Attributes.Inspector();
+  //put the memory stream in the blob field
+  var op = new EditOperation();
+  op.Name = "Blob Inspector";
+  insp["Blobfield"] = msr;
+  op.Modify(insp);
+  op.Execute();
 
-// load the selected features into the inspector using a list of object IDs
-inspector.Load(firstSelectionSet.Key, firstSelectionSet.Value);
-
-//get the value of
-var pscode = inspector["STATE_NAME"];
+  //read a blob field and save to a file
+  //assume inspector has been loaded with a feature
+  var msw = new MemoryStream();
+  msw = insp["Blobfield"] as MemoryStream;
+  using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+  {
+    msw.WriteTo(file);
+  }
+});
 ```
   
-## Programmatically start Edit Annotation
+### Read and Write blob fields with a row cursor in a callback
 ```cs
-var plugin = FrameworkApplication.GetPlugInWrapper("esri_editing_EditVerticesText");
-if (plugin.Enabled)
-    ((ICommand)plugin).Execute(null);
+QueuedTask.Run(() =>
+{
+  var editOp = new EditOperation();
+  editOp.Name = "Blob Cursor";
+  var featLayer = MapView.Active.Map.FindLayers("Hydrant").First() as FeatureLayer;
+
+  editOp.Callback((context) => {
+    using (var rc = featLayer.GetTable().Search(null, false))
+    {
+      while (rc.MoveNext())
+      {
+        //read file into memory stream
+        var msr = new MemoryStream();
+        using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
+        {file.CopyTo(msr);}
+
+        rc.Current["BlobField"] = msr;
+        rc.Current.Store();
+
+        //read the blob field to a file
+        var msw = new MemoryStream();
+        msw = rc.Current["BlobField"] as MemoryStream;
+        using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+        {msw.WriteTo(file);}
+      }
+    }
+  }, featLayer.GetTable());
+  editOp.Execute();
+});
 ```
   
-## Undo/Redo the Most Recent Operation
+
+## Undo / Redo
+
+### Undo/Redo the Most Recent Operation
 ```cs
 //undo
 if (MapView.Active.Map.OperationManager.CanUndo)
@@ -750,7 +865,24 @@ if (MapView.Active.Map.OperationManager.CanRedo)
 
 ```
   
-## Change Default Edit tool for a template
+
+## Edit Templates
+
+### Find edit template by name on a layer
+```cs
+ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+{
+  //get the templates
+  var map = ArcGIS.Desktop.Mapping.MapView.Active.Map;
+  if (map == null)
+    return;
+
+  var mainTemplate = map.FindLayers("main").FirstOrDefault()?.GetTemplate("Distribution");
+  var mhTemplate = map.FindLayers("Manhole").FirstOrDefault()?.GetTemplate("Active");
+});
+```
+  
+### Change Default Edit tool for a template
 ```cs
 public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer flayer,
                   string toolContentGUID, string templateName)
@@ -797,7 +929,40 @@ public Task ChangeTemplateDefaultToolAsync(ArcGIS.Desktop.Mapping.FeatureLayer f
 
 ```
   
-## Create New Template using layer.CreateTemplate
+### Hide or show editing tools on templates
+```cs
+QueuedTask.Run(() =>
+{
+  //hide all tools except line tool on layer
+  var featLayer = MapView.Active.Map.FindLayers("Roads").First();
+
+  var editTemplates = featLayer.GetTemplates();
+  var newCIMEditingTemplates = new List<CIMEditingTemplate>();
+
+  foreach (var et in editTemplates)
+  {
+    //initialize template by activating default tool
+    et.ActivateDefaultToolAsync();
+    var cimEditTemplate = et.GetDefinition();
+    //get the visible tools on this template
+    var allTools = et.ToolIDs.ToList();
+    //add the hidden tools on this template
+    allTools.AddRange(cimEditTemplate.GetExcludedToolDamlIds().ToList());
+    //hide all the tools then allow the line tool
+    cimEditTemplate.SetExcludedToolDamlIds(allTools.ToArray());
+    cimEditTemplate.AllowToolDamlID("esri_editing_SketchLineTool");
+    newCIMEditingTemplates.Add(cimEditTemplate);
+  }
+  //update the layer templates
+  var layerDef = featLayer.GetDefinition() as CIMFeatureLayer;
+  // Set AutoGenerateFeatureTemplates to false for template changes to stick
+  layerDef.AutoGenerateFeatureTemplates = false;
+  layerDef.FeatureTemplates = newCIMEditingTemplates.ToArray();
+  featLayer.SetDefinition(layerDef);
+});
+```
+  
+### Create New Template using layer.CreateTemplate
 ```cs
 var layer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault();
 if (layer == null)
@@ -824,7 +989,7 @@ QueuedTask.Run(() =>
 });
 ```
   
-## Create Annotation Template
+### Create Annotation Template
 ```cs
 // get an anno layer
 AnnotationLayer annoLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<AnnotationLayer>().FirstOrDefault();
@@ -904,7 +1069,10 @@ QueuedTask.Run(() =>
 
 ```
   
-## Annotation Construction Tool
+
+## Annotation
+
+### Annotation Construction Tool
 ```cs
 //In your config.daml...set the categoryRefID
 //<tool id="..." categoryRefID="esri_editing_construction_annotation" caption="Create Anno" ...>
@@ -953,7 +1121,14 @@ protected async override Task<bool> OnSketchCompleteAsync(Geometry geometry)
 
 ```
   
-## Update Annotation Text
+### Programmatically start Edit Annotation
+```cs
+var plugin = FrameworkApplication.GetPlugInWrapper("esri_editing_EditVerticesText");
+if (plugin.Enabled)
+  ((ICommand)plugin).Execute(null);
+```
+  
+### Update Annotation Text
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -978,7 +1153,7 @@ await QueuedTask.Run(() =>
 });
 ```
   
-## Modify Annotation Shape
+### Modify Annotation Shape
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -1012,7 +1187,7 @@ await QueuedTask.Run(() =>
 
 ```
   
-## Modify Annotation Text Graphic
+### Modify Annotation Text Graphic
 ```cs
 await QueuedTask.Run(() =>
 {
@@ -1065,6 +1240,8 @@ await QueuedTask.Run(() =>
 #### [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)
   
 #### [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)
+
+## Utility Network
 
 #### [Create a Utility Network Association](ProSnippets-UtilityNetwork#create-a-utility-network-association)
 

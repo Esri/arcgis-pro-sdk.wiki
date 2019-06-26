@@ -1,18 +1,18 @@
   
 ```
 Language:              C#  
-Subject:               MapAuthoring  
+Subject:               Labeling  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## Get the active map's labeling engine - Maplex or Standard labeling engine
+### Get the active map's labeling engine - Maplex or Standard labeling engine
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the active map's definition - CIMMap.
@@ -21,7 +21,7 @@ var cimMap = MapView.Active.Map.GetDefinition();
 CIMGeneralPlacementProperties labelEngine = cimMap.GeneralPlacementProperties;
 ```
   
-## Change the active map's labeling engine from Standard to Maplex or vice versa
+### Change the active map's labeling engine from Standard to Maplex or vice versa
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the active map's definition - CIMMap.
@@ -53,7 +53,7 @@ else
 MapView.Active.Map.SetDefinition(cimMap);
 ```
   
-## Apply text symbol to a feature layer
+### Apply text symbol to a feature layer
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -71,14 +71,14 @@ featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 featureLayer.SetLabelVisibility(true);
 ```
   
-## Enable labeling of a layer
+### Enable labeling of a layer
 ```cs
 //Note: call within QueuedTask.Run()
 //set the label's visiblity
 featureLayer.SetLabelVisibility(true);
 ```
   
-## Modify the Placement/Position of labels (Point geometry)
+### Modify the Placement/Position of labels (Point geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -98,7 +98,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Modify the Placement/Position of labels (Line geometry)
+### Modify the Placement/Position of labels (Line geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -132,7 +132,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Modify the Placement/Position of labels (Polygon geometry)
+### Modify the Placement/Position of labels (Polygon geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -164,7 +164,7 @@ featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 featureLayer.SetLabelVisibility(true);
 ```
   
-## Modify Orientation of a label using the MaplexEngine (Points and Polygon geometry)
+### Modify Orientation of a label using the MaplexEngine (Points and Polygon geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -180,7 +180,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Modify Orientation of a label using the MaplexEngine (Line geometry)
+### Modify Orientation of a label using the MaplexEngine (Line geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -195,7 +195,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Modify label Rotation (Point geometry)
+### Modify label Rotation (Point geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -218,7 +218,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Spread labels across Polygon geometry
+### Spread labels across Polygon geometry
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition
@@ -236,7 +236,7 @@ lyrDefn.LabelClasses = listLabelClasses.ToArray(); //Set the labelClasses back
 featureLayer.SetDefinition(lyrDefn); //set the layer's definition
 ```
   
-## Modify label's Leader Line Anchor point properties (Polygon geometry)
+### Modify label's Leader Line Anchor point properties (Polygon geometry)
 ```cs
 //Note: call within QueuedTask.Run()
 //Get the layer's definition

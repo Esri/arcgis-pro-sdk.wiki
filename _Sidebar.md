@@ -68,6 +68,8 @@
 
 * [ProSnippets: Content](ProSnippets-content)
 * [ProConcepts: Project Items](ProConcepts-Content-and-Items)
+* [ProConcepts: Custom Items](ProConcepts-Custom-Items)
+* [ProGuide: Custom Items](ProGuide-Custom-Items)
 
 --------------------------
 
@@ -131,6 +133,9 @@
 * [ProSnippets: Layouts](ProSnippets-Layouts)
 * [ProConcepts: Layouts](ProConcepts-Layouts)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**Reports**
+* [ProSnippets: Reports](ProSnippets-Reports)
+
 --------------------------
 
 ### Map Authoring
@@ -145,6 +150,15 @@
 * [ProConcepts: Annotation](ProConcepts-Annotation)
 * [ProConcepts: Dimensions](ProConcepts-Dimensions)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Scene**
+* [ProSnippets: Scene Layers](ProSnippets-SceneLayers)
+* [ProConcepts: Scene Layers](ProConcepts-Scene-Layers)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Stream**
+* [ProSnippets: Stream Layers](ProSnippets-StreamLayers)
+* [ProConcepts: Stream Layers](ProConcepts-Stream-Layers)
+
 
 --------------------------
 

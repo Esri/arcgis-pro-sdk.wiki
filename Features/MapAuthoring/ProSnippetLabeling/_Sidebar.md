@@ -1,6 +1,6 @@
 [Home](../wiki)
 
-### ProSnippets: MapAuthoring
+### ProSnippets: Labeling
 
 * [Get the active map's labeling engine - Maplex or Standard labeling engine](ProSnippets-Labeling#get-the-active-maps-labeling-engine---maplex-or-standard-labeling-engine)<br>
 * [Change the active map's labeling engine from Standard to Maplex or vice versa](ProSnippets-Labeling#change-the-active-maps-labeling-engine-from-standard-to-maplex-or-vice-versa)<br>

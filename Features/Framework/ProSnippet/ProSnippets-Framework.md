@@ -4,15 +4,15 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/23/2019  
-ArcGIS Pro:            2.3  
-Visual Studio:         2015, 2017  
+Date:                  6/23/2019  
+ArcGIS Pro:            2.4  
+Visual Studio:         2017, 2019  
 .NET Target Framework: 4.6.1  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
-## How to subscribe and unsubscribe to events when the dockpane is visible or hidden
+### How to subscribe and unsubscribe to events when the dockpane is visible or hidden
 ```cs
 private SubscriptionToken _eventToken = null;
 // Called when the visibility of the DockPane changes.
@@ -36,7 +36,7 @@ private void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
 }
 ```
   
-## Execute a command
+### Execute a command
 ```cs
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_ShowAttributes");
 var command = wrapper as ICommand; // tool and command(Button) supports this
@@ -46,7 +46,7 @@ if ((command != null) && command.CanExecute(null))
 
 ```
   
-## Set the current tool
+### Set the current tool
 ```cs
 // use SetCurrentToolAsync
 FrameworkApplication.SetCurrentToolAsync("esri_mapping_selectByRectangleTool");
@@ -57,12 +57,12 @@ if ((cmd != null) && cmd.CanExecute(null))
   cmd.Execute(null);
 ```
   
-## Activate a tab
+### Activate a tab
 ```cs
 FrameworkApplication.ActivateTab("esri_mapping_insertTab");
 ```
   
-## Activate/Deactivate a state - to modify a condition
+### Activate/Deactivate a state - to modify a condition
 ```cs
 // Define the condition in the DAML file based on the state 
 if (activate)
@@ -71,7 +71,7 @@ else
   FrameworkApplication.State.Deactivate("someState");
 ```
   
-## Determine if the application is busy
+### Determine if the application is busy
 ```cs
 // The application is considered busy if a task is currently running on the main worker thread or any 
 // pane or dock pane reports that it is busy or intiializing.   
@@ -82,7 +82,7 @@ else
 bool isbusy = FrameworkApplication.IsBusy;
 ```
   
-## Get the Application main window
+### Get the Application main window
 ```cs
 System.Windows.Window window = FrameworkApplication.Current.MainWindow;
 
@@ -93,18 +93,18 @@ FrameworkApplication.Current.MainWindow.Top = rect.Top + (rect.Height - Framewor
 
 ```
   
-## Close ArcGIS Pro
+### Close ArcGIS Pro
 ```cs
 FrameworkApplication.Close();
 ```
   
-## Get ArcGIS Pro version
+### Get ArcGIS Pro version
 ```cs
 //"GetEntryAssembly" should be ArcGISPro.exe 
 string version = System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
 ```
   
-## Close a specific pane
+### Close a specific pane
 ```cs
 string _viewPaneID = "my pane"; //DAML ID of your pane
 //You could have multiple instances (InstanceIDs) of your pane. 
@@ -123,7 +123,7 @@ foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
 }
 ```
   
-## Activate a pane
+### Activate a pane
 ```cs
 var mapPanes = ProApp.Panes.OfType<IMapPane>();
 foreach (Pane pane in mapPanes)
@@ -136,14 +136,42 @@ foreach (Pane pane in mapPanes)
 }
 ```
   
-## Find a dockpane
+### Get Information on the Currently Installed Add-ins
+```cs
+var addin_infos = FrameworkApplication.GetAddInInfos();
+StringBuilder sb = new StringBuilder();
+
+foreach(var info in addin_infos)
+{
+  sb.AppendLine($"Addin: {info.Name}");
+  sb.AppendLine($"Description {info.Description}");
+  sb.AppendLine($"ImagePath {info.ImagePath}");
+  sb.AppendLine($"Author {info.Author}");
+  sb.AppendLine($"Company {info.Company}");
+  sb.AppendLine($"Date {info.Date}");
+  sb.AppendLine($"Version {info.Version}");
+  sb.AppendLine($"FullPath {info.FullPath}");
+  sb.AppendLine($"DigitalSignature {info.DigitalSignature}");
+  sb.AppendLine($"IsCompatible {info.IsCompatible}");
+  sb.AppendLine($"IsDeleted {info.IsDeleted}");
+  sb.AppendLine($"TargetVersion {info.TargetVersion}");
+  sb.AppendLine($"ErrorMsg {info.ErrorMsg}");
+  sb.AppendLine($"ID {info.ID}");
+  sb.AppendLine("");
+}
+System.Diagnostics.Debug.WriteLine(sb.ToString());
+MessageBox.Show(sb.ToString(), "Addin Infos");
+
+```
+  
+### Find a dockpane
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
 
 ```
   
-## Dockpane properties and methods
+### Dockpane properties and methods
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_ProjectDockPane");
@@ -165,7 +193,7 @@ pane.Hide();
 
 ```
   
-## Dockpane undo / redo
+### Dockpane undo / redo
 ```cs
 // in order to find a dockpane you need to know it's DAML id
 var pane = FrameworkApplication.DockPaneManager.Find("esri_core_contentsDockPane");
@@ -188,7 +216,7 @@ if (manager != null)
 }
 ```
   
-## Find a dockpane and obtain its ViewModel
+### Find a dockpane and obtain its ViewModel
 ```cs
 // in order to find a dockpane you need to know it's DAML id.  
 
@@ -204,13 +232,13 @@ if (manager != null)
 Dockpane1ViewModel vm = FrameworkApplication.DockPaneManager.Find("MySample_Dockpane") as Dockpane1ViewModel;
 ```
   
-## Open the Backstage tab
+### Open the Backstage tab
 ```cs
 //Opens the Backstage to the "About ArcGIS Pro" tab.
 FrameworkApplication.OpenBackstage("esri_core_aboutTab");
 ```
   
-## Access the current theme
+### Access the current theme
 ```cs
 //Gets the application's theme
 var theme = FrameworkApplication.ApplicationTheme;
@@ -228,12 +256,12 @@ if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default) {
 
 ```
   
-## Display a Pro MessageBox
+### Display a Pro MessageBox
 ```cs
 ArcGIS.Desktop.Framework.Dialogs.MessageBox.Show("Some Message", "Some title", MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes);
 ```
   
-## Add a toast notification
+### Add a toast notification
 ```cs
 Notification notification = new Notification();
 notification.Title = FrameworkApplication.Title;
@@ -243,7 +271,7 @@ notification.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;compon
 ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification(notification);
 ```
   
-## Change a buttons caption or image
+### Change a buttons caption or image
 ```cs
 private void ChangeCaptionImage()
 {
@@ -273,14 +301,14 @@ private Uri PackUriForResource(string resourceName)
 
 ```
   
-## Get a button's tooltip heading
+### Get a button's tooltip heading
 ```cs
 //Pass in the daml id of your button. Or pass in any Pro button ID.
 IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("button_id_from daml");
 var buttonTooltipHeading = wrapper.TooltipHeading;
 ```
   
-## Subscribe to Active Tool Changed Event
+### Subscribe to Active Tool Changed Event
 ```cs
 private void SubscribeEvent()
     {
@@ -297,7 +325,7 @@ private void SubscribeEvent()
     }
 ```
   
-## Progressor - Simple and non-cancelable
+### Progressor - Simple and non-cancelable
 ```cs
 public async Task Progressor_NonCancelable()
 {
@@ -310,7 +338,7 @@ public async Task Progressor_NonCancelable()
 
 ```
   
-## Progressor - Cancelable
+### Progressor - Cancelable
 ```cs
 public async Task Progressor_Cancelable()
 {
@@ -346,7 +374,7 @@ public async Task Progressor_Cancelable()
 }
 ```
   
-## customize the disabedText property of a button or tool
+### customize the disabedText property of a button or tool
 ```cs
 //Set the tool's loadOnClick attribute to "false" in the config.daml. 
 //This will allow the tool to be created when Pro launches, so that the disabledText property can display customized text at startup.
@@ -376,7 +404,7 @@ internal class SnippetButton : ArcGIS.Desktop.Framework.Contracts.Button
 }
 ```
   
-## Get an Image Resource from the Current Assembly
+### Get an Image Resource from the Current Assembly
 ```cs
 public static void ExampleUsage() {
     //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
@@ -398,7 +426,7 @@ public static Uri PackUriForResource(string resourceName, string folderName = "I
 
 ```
   
-## Prevent ArcGIS Pro from Closing
+### Prevent ArcGIS Pro from Closing
 ```cs
 // There are two ways to prevent ArcGIS Pro from closing
 // 1. Override the CanUnload method on your add-in's module and return false.
@@ -449,7 +477,7 @@ internal class Module1 : Module
       }
 ```
   
-## How to position an embeddable control inside a MapView
+### How to position an embeddable control inside a MapView
 ```cs
 public ProSnippetMapTool()
 {

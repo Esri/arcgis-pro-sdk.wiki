@@ -5,9 +5,9 @@ Language:      C# and Visual Basic
 Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/7/2019
-ArcGIS Pro:    2.3
-Visual Studio: 2015, 2017  
+Date:          6/06/2019
+ArcGIS Pro:    2.4
+Visual Studio: 2017, 2019  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -681,7 +681,7 @@ using (SubnetworkManager subnetworkManager = utilityNetwork.GetSubnetworkManager
 
 ### Retrieving subnetworks
 
-Existing subnetworks can be retrieved by calling the `GetSubnetworks()` method on the `SubnetworkManager` object. The parameter takes a tier parameter, as well as a `SubnetworkStates` value, which can include multiple values or'd together. This method returns a list of subnetwork objects.
+Existing subnetworks can be retrieved by calling the `GetSubnetworks()` method on the `SubnetworkManager` object. The method takes a tier parameter, as well as a `SubnetworkStates` value, which can include multiple values or'd together. This method returns a list of subnetwork objects. Alternatively, the `GetSubnetwork()` method can be called.  This method takes a string, which represents a subnetwork name.
 
 In addition to a number of properties, the `Subnetwork` class also contains the `Update()` method described above. Other methods include `GetControllers()`, which returns a list of subnetwork controller objects, and `GetLineFeature()`, which returns the SubnetLine feature that corresponds to this subnetwork.
 
@@ -789,6 +789,8 @@ The following table lists the basic properties in the TraceConfiguration object 
 | IncludeContent | Includes content of trace results in the result set. `IncludeContent` is recursive. If set to true, if a result element contains other elements that are themselves containers, the contents of the nested containers are also returned. The default is false. |
 | IncludeStructures | Includes structures with attachments that are trace results in the result set. The default is false.    |
 | IncludeBarriersWithResults | Determines whether the row that met one of the barrier criterion (described in the Traversability and Filter sections below) is included in the trace results. For example, it is typical to include an open switch when performing an electric circuit trace, so in these cases, the property should be set to `True`.|
+| IncludeIsolatedFeatures | Determines whether or not the isolated features are returned with trace results.  The default is false, which only returns those features that stop the trace (e.g., valves).|
+| IgnoreBarriersAtStartingPoint | Determines whether or not barriers at starting points are ignored.  One typical use case is performing an upstream trace, stopping at each protective device.  Each subsequent trace would use as a starting point the end point of the previous trace. Without this setting, subsequent traces would stop at the starting point, and not return any results. The default is false.|
 | ShortestPathNetworkAttribute | This property is only used by `ShortestPathTracer` and is used by that tracer to determine the shortest path. Typically, shape length is used. However, other network attributes can be used to calculate cost. For example, if you are looking for the shortest path through an underground system, you might prefer a longer path via duct banks versus a shorter path through a trench that requires excavation.    |
 | DomainNetwork | The `DomainNetwork` property is required and only used with subnetwork-based tracers. |
 | SourceTier | This property is only used with subnetwork-based traces. If `DomainNetwork` represents a partitioned network, the `SourceTier` property is optional. If `DomainNetwork` represents a hierarchical network, the `SourceTier` property is required. Since rows in hierarchical networks can belong to multiple tiers, this property notifies the tracer which tier to use for tracing. If this property is included, the trace code will perform an additional check to validate that the starting points and barriers belong to this [tier](#tiers-and-tier-groups).|
@@ -1124,9 +1126,11 @@ Not all of the [TraceConfiguration](#trace-configuration) properties apply in th
 | DomainNetwork ||
 |Filter ||
 |Functions | ✔|
+|IgnoreBarriersAtStartingPoint||
 |IncludeBarriersWithResults | ✔|
 |IncludeContainers ||
 |IncludeContent ||
+|IncludeIsolatedFeatures||
 |IncludeStructures ||
 |OutputAssetTypes ||
 | OutputCondition ||
@@ -1152,6 +1156,7 @@ Not all the TraceConfiguration properties apply in this scenario as shown in the
 |DomainNetwork ||
 |Filter ||
 |Functions ||
+|IgnoreBarriersAtStartingPoint||
 |IncludeBarriersWithResults | ✔|
 |IncludeContainers ||
 |IncludeContent ||
