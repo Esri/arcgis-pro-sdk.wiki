@@ -265,9 +265,9 @@ To rename a *Custom Project Item* from within the ArcGIS Pro Catalog pane we can
 Build the sample and start debugging.  Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
 After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  Rename *earthquakes.quake* by using the rename Context Menu button or by simply clicking on the *Custom Project Item* name to enable editing of the name.
 
-![Custom Project Item Context Menu](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/CustomItemContextMenu.png "Custom project item Context Menu sample")
+![Custom Project Item Rename Context Menu](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrename.png "Custom project item Rename Context Menu")
 
-![Custom Project Item Renaming](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrename.png "Custom project item renaming")
+![Custom Project Item Renaming](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrenaming.png "Custom project item renaming")
 
 
-A sample using the of a *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProItemEarthQuake).
+A sample using the of a *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake).
