@@ -35,7 +35,7 @@ Notice that the SimplePointPlugin project contains 3 source files (4 if you incl
  * ProPluginTableTemplate
  * ProPluginCursorTemplate
 
-`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](replace-me).
+`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](#ProConcepts-Plugin-Datasources).
 
 Note: To create a new Plugin project, run the 'ArcGIS Pro Plugin" project template installed with the 2.3+ Pro SDK.
 
