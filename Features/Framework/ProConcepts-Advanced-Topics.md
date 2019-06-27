@@ -234,7 +234,7 @@ In this case, the given add-in, "Add-in A", will load after its add-in dependenc
 
 ### Configurations Loading Scheme
 
-When a configuration is specified on the [command line](ProGuide-Command-lines-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
+When a configuration is specified on the [command line](ProGuide-Command-line-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
 
  1. A well-known folder declared within the [Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) registry key.
  1. The default configuration folder:
