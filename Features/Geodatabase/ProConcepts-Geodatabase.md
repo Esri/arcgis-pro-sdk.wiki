@@ -1254,7 +1254,7 @@ The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/p
 
 To connect to a version represented by a [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object obtained from [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html), you can call the [Connect](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7762.html) method on the [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object, which returns the corresponding [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object so that datasets in that version of the geodatabase can be obtained.
 
-To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.htm).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
+To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
 
 To find differences, one workflow could be as follows:
 
@@ -1421,7 +1421,7 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/sdk/api-refe
 | AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
 | Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
 | Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
-| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic23320.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
+| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
 
   The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21894.html) object, which is used to determine the number of errors found.
 
