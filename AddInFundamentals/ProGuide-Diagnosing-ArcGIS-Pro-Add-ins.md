@@ -20,8 +20,8 @@ In this guide, you'll find solutions to the following issues sometimes encounter
 * [Error in Visual Studio Designer while working with ArcGIS Pro controls](#error-in-visual-studio-designer-while-working-with-arcgis-pro-controls)
 * [ArcGIS Pro SDK Templates not found in Visual Studio](#arcgis-pro-sdk-templates-not-found-in-visual-studio)
 * Utilities to troubleshoot add-ins:
-  * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
-  * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
+  * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
+  * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
 
 
@@ -57,8 +57,8 @@ Upgrade the ArcGIS Pro version on your machine to match the add-in version. The 
 
 > The following two utilities can be used to troubleshoot issues with ArcGIS Pro add-ins:
 
-> * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-lines-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
-> * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-lines-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
+> * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
+> * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
 Note: if the add-in you are attempting to load has a `desktopVersion` attribute value in the config.daml file of 1.4 or _earlier_ you must migrate your add-in to 2.0 or later. 2.0 was a breaking change release. You may incur compiler errors when migrating your add-in that will have to be fixed. Consult the [ProConcepts 2.0 Migration Guide, Migration Procedure](ProConcepts-2.0-Migration-Guide#migration-procedure) for the migration procedure.
 
