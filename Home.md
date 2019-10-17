@@ -280,6 +280,7 @@ Updates to the SDK Resources include, but are not limited to:
 * [ProGuide: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items)
 * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
 * The API Changes section of the [What’s New for Developers 2.4](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page. 
+* [Dictionary Renderer Toolkit](https://github.com/Esri/dictionary-renderer-toolkit)
 
 ## Previous versions
 
