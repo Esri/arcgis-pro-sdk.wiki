@@ -224,4 +224,5 @@
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](FAQ)
+* [Dev Summit Tech Sessions](tech-sessions)
 
