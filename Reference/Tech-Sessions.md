@@ -3,9 +3,7 @@
 
 This document provides links to downloadable material covering any **ArcGIS Pro SDK for .NET** techinical sessions that were presented at Esri Developer Summits in Palm Spring or Berlin.  
 
-### 2018
-
-#### Palm Springs
+#### 2018 Palm Springs
 
 * Application Architecture Overview
 
@@ -20,9 +18,9 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * Geodatabase API
 * Utility Network API
 
-#### Berlin
+#### 2018 Berlin
 
-* [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/Beginning Pro Customization and Extensibility.zip) 
+* [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/Beginning%20Pro%20Customization%20and%20Extensibility.zip) 
 * Map Interaction and MVVM
 * Layer and Layout Customization
 
@@ -30,11 +28,9 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * AdvancedEdit
 * AdvancedCustomization
 
-### 2019
+#### 2019 Palm Springs
 
-#### Palm Springs
-
-* [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/Beginning Pro Customization and Extensibility.zip) 
+* [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/Beginning%20Pro%20Customization%20and%20Extensibility.zip) 
 
 * Intermediate Pro Customization Mapping and Layout
 * Advanced Pro Customization Categories Settings
@@ -46,9 +42,9 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * Understanding FeatureServices - A Developers Guide
 * Understanding The CIM - A Developers Guide
 
-#### Berlin
+#### 2019 Berlin
 
-* Learning Customization and Extensibility ![Learning Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png) 
-* Understanding the CIM ![Understanding the CIM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png) 
-* Intermediate Editing ![Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png) 
-* Advanced Customization Patterns with a Focus on Categories ![Advanced Customization Patterns with a Focus on Categories](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png) 
+* Learning Customization and Extensibility <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
+* Understanding the CIM <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
+* Intermediate Editing <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
+* Advanced Customization Patterns with a Focus on Categories <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
