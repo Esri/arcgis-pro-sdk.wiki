@@ -5,42 +5,41 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 
 #### 2018 Palm Springs
 
-* Application Architecture Overview
+* [Application Architecture Overview](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/ArchitectureOverviewDevSummit.zip) 
 
-* Beginning Pro Customization and Extensibility
-* Mapping and Layout
+* [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/BeginningProCustomizationAndExtensibility.zip) 
+* [Mapping and Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/MappingAndLayout.zip) 
 * [Advanced Customization](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/AdvancedCustomization.zip) 
 
-* Beginning Editing and Editing UI Patterns
-* Advanced Editing
+* [Beginning Editing and Editing UI Patterns](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/BeginningEditing.zip) 
+* [Advanced Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/AdvancedEditing.zip) 
 
-* Raster API and Manipulating Pixel Blocks
-* Geodatabase API
-* Utility Network API
+* [Raster API and Manipulating Pixel Blocks](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/RasterAPIandManipulatingPixelBlocks.zip) 
+* [Geodatabase API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/GeodatabaseAPI.zip) 
+* [Utility Network API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/PalmSprings/UtilityNetworkAPI.zip) 
 
 #### 2018 Berlin
 
 * [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/Beginning%20Pro%20Customization%20and%20Extensibility.zip) 
-* Map Interaction and MVVM
-* Layer and Layout Customization
+* [Map Interaction and MVVM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/MapInteractionAndMVVM.zip)
+* [Layer and Layout Customization](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/MappingAndLayout.zip)
 
-* BeginningEdit
-* AdvancedEdit
-* AdvancedCustomization
+* [BeginningEdit](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/BeginningEditing.zip)
+* [AdvancedEdit](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/AdvancedEditing.zip)
+* [AdvancedCustomization](https://Esri.github.io/arcgis-pro-sdk/techsessions/2018/Berlin/AdvancedCustomization.zip)
 
 #### 2019 Palm Springs
 
 * [Beginning Pro Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/Beginning%20Pro%20Customization%20and%20Extensibility.zip) 
+* [Intermediate Pro Customization Mapping and Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/IntermediateProCustomizationMappingLayout.zip) 
+* [Advanced Pro Customization Categories Settings](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/AdvancedProCustomizationCategoriesSettings.zip) 
 
-* Intermediate Pro Customization Mapping and Layout
-* Advanced Pro Customization Categories Settings
+* [Beginning Editing - EditOperation, Inspector](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/BeginningEditing.zip) 
+* [Intermediate Editing - UI Customizations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/IntermediateEditing.zip) 
+* [Advanced Editing - EditOperations, TransactionTypes, Events](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/AdvancedEditing.zip) 
 
-* Beginning Editing - EditOperation, Inspector
-* Intermediate Editing - UI Customizations
-* Advanced Editing - EditOperations, TransactionTypes, Events
-
-* Understanding FeatureServices - A Developers Guide
-* Understanding The CIM - A Developers Guide
+* [Understanding FeatureServices - A Developers Guide](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/UnderstandingFeatureServices.zip) 
+* [Understanding The CIM - A Developers Guide](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/PalmSprings/UnderstandingTheCIM.zip) 
 
 #### 2019 Berlin
 
