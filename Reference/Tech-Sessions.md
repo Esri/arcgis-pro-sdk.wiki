@@ -43,7 +43,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 
 #### 2019 Berlin
 
-* Learning Customization and Extensibility <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
-* Understanding the CIM <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
-* Intermediate Editing <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
-* Advanced Customization Patterns with a Focus on Categories <img src="https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/comingsoon.png" width="20%"> 
+* [Learning Customization and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/BeginningProCustomizationAndExtensibility.zip) 
+* [Understanding the CIM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/UnderstandingTheCIM-aDevelopersGuide.zip) 
+* [Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/IntermediateEditing.zip) 
+* [Advanced Customization Patterns with a Focus on Categories](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/AdvancedCustomizationPatterns.zip) 
