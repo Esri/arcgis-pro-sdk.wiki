@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/26/2019  
-ArcGIS Pro:    2.4
+Date:          21/16/2019  
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
  ```
 
@@ -67,6 +67,7 @@ Visual Studio: 2017, 2019
   * [Wizard](#wizard)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
+  * [ChromiumWebBrowser](#chromiumwebbrowser)
   * [Circular animation](#circular-animation)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
@@ -2002,6 +2003,59 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ```
 
 ![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+
+### ChromiumWebBrowser
+
+ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27858.html) control is a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control. It can be used on any pane or dockpane within your add-in UIs. The current version of CEF used by the Pro browser control is `75.1.141`.
+
+To use the control:
+ * Add references to the following ArcGIS Pro CEF sharp assemblies:
+   * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.dll`
+   * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.Core.dll`
+   * * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.Wpf.dll`
+
+ Note: Be sure to set Copy Local = **false** on the assembly references. Visual Studio will set these to _true_ by default.
+
+ * Add a reference to the ChromiumWebBrowser control in your add-in UI xaml (eg on a dockpane):
+
+```xml
+  <UserControl x:Class="..."
+    ...
+    xmlns:fc="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework">
+     <UserControl.Resources>...</UserControl.Resources>
+     <Grid>
+        <Border BorderBrush="Red" BorderThickness="2,2">
+		<fc:ChromiumWebBrowser x:Name="webControl" Address="www.google.com">       
+		</fc:ChromiumWebBrowser>
+	</Border>
+     </Grid>
+</UserControl>
+```
+
+You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown is handled automatically by the control for you. Additionally, the Pro ChromiumWebBrowser sets the ArcGIS Pro main window as its `CleanupElement` (the CleanupElement controls when the browser resources will be cleaned up).
+
+Note: if you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on the CefSharp assemblies. Make sure Copy Local is set to **false** on each CefSharp assembly.
+
+**Using the CefSharp ChromiumWebBrowser control directly**
+
+If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method which you should call on the UI thread before your user control's `InitializeComponent()` is executed (note: do not use the Cef `Cef.Initialize(...)` or `Cef.Shutdown()` methods in your add-in - always use the Pro provided `InitializeCef()` method). If the CEF Framework has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are essentially no-ops otherwise the CEF Framework will be correctly initialized with the required settings for use within Pro. Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent.
+
+Additionally, your browser control instance `CleanupElement` should be set to the Pro application main window to prevent the CEF Framwework being prematurely shutdown when your add-in UI is closed.
+
+```cs
+ //This is the constructor of the View (i.e. MyCustomDockpaneView.xaml.cs) _not_ the view model
+ //Initialize the CEF Framework "by hand" when not using the Pro ChromiumWebBrowser control
+ public partial class MyCustomDockpaneView: UserControl {
+
+    public MyCustomDockpaneView() {
+       //Initialize CEF via the Pro FrameworkApplication
+      ((FrameworkApplication)FrameworkApplication.Current).InitializeCef();
+
+      InitializeComponent();
+      //"webBrowser" is the x:Name on the ChromiumWebBrowser xaml element
+      this.webBrowser.CleanupElement = FrameworkApplication.Current.MainWindow;
+     }
+```
 
 ### Circular animation
 
