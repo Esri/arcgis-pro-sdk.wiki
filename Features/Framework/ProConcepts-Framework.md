@@ -2036,19 +2036,19 @@ If`/enablediagnostics` is specified as a [command line argument](ProGuide-Comman
 
 **Using the CefSharp ChromiumWebBrowser control**
 
-If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method.  which you should call on the UI thread in your add-in before any user control `InitializeComponent()` is executed that references the CefSharp browser control. Do not use the Cef `Cef.Initialize(...)` method in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
+If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
 
 Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framwework being prematurely shutdown when your add-in UI is closed.
 
 ```cs
  //This is the constructor of the View (i.e. MyCustomDockpaneView.xaml.cs) _not_ the 
- //view model. How to initialize the CEF Framework "by hand" when _not_ using the 
- //Pro ChromiumWebBrowser control...
+ //view model. This snippet shows how to initialize the CEF Framework "by hand" (required
+ //when _not_ using the Pro ChromiumWebBrowser control wrapper)...
  public partial class MyCustomDockpaneView: UserControl {
 
     public MyCustomDockpaneView() {
        //Initialize CEF via the Pro FrameworkApplication using InitializeCef
-       //~before~ InitializeComponent
+       //~before~ InitializeComponent. We are on the UI thread.
        ((FrameworkApplication)FrameworkApplication.Current).InitializeCef();
 
        InitializeComponent();
