@@ -2006,17 +2006,15 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 
 ### ChromiumWebBrowser
 
-ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27858.html) control provides a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control for use on your add-in UIs. The current version of CEF used by the Pro browser control is `75.1.141`.
-
-To use the control:
+ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27858.html) control provides a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control for use on your add-in UIs. To use the control:
  * Add references to the following **ArcGIS Pro** CEF sharp assemblies (do not use the CefSharp.Wpf nuget):
    * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.dll`
    * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.Core.dll`
    * `<ArcGIS Pro Install Folder>\bin\cef\CefSharp.Wpf.dll`
 
-Set Copy Local = **false** on the assembly references.
+Set Copy Local = **false** on the assembly references. Note: The current version of CEF used by Pro is `75.1.141`.
 
- * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml (eg on a dockpane):
+ * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml where needed (eg on a dockpane):
 
 ```xml
   <UserControl x:Class="..."
@@ -2025,18 +2023,20 @@ Set Copy Local = **false** on the assembly references.
      <UserControl.Resources>...</UserControl.Resources>
      <Grid>
         <Border BorderBrush="Red" BorderThickness="2,2">
-	   <fwk:ChromiumWebBrowser x:Name="webBrowser" Address="www.google.com">       
+	   <fwk:ChromiumWebBrowser x:Name="webBrowser" Address="www.esri.com">       
 	   </fwk:ChromiumWebBrowser>
 	</Border>
      </Grid>
 </UserControl>
 ```
 
-You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown will be handled automatically for you by the control. If you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on your CefSharp assembly references. Make sure Copy Local is set to **false** on each CefSharp assembly.
+You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown is handled automatically for you by the control. If you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on your CefSharp assembly references and make sure they are set to **false** on each CefSharp assembly.
 
-**Using the CefSharp ChromiumWebBrowser control directly**
+When `/enablediagnostics` is specified as a [command line argument](ProGuide-Command-line-switches-for-ArcGISPro.exe) when starting the application, a debug log file "CEF.log" will be written to your `<UserName>\Documents\ArcGIS\Diagnostics` directory.
 
-If you do use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method which you should call on the UI thread in your add-in before your user control's `InitializeComponent()` is executed (note: do not use the Cef `Cef.Initialize(...)` method in your add-in - always use the Pro provided `InitializeCef()` method). Calling InitializeCef will initialize the CEF framework with the required settings for use within Pro. If the CEF Framework has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops. 
+**Using the CefSharp ChromiumWebBrowser control**
+
+If you do use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method which you should call on the UI thread in your add-in before any user control `InitializeComponent()` is executed that references the CefSharp browser control. Do not use the Cef `Cef.Initialize(...)` method in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
 
 Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framwework being prematurely shutdown when your add-in UI is closed.
 
