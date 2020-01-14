@@ -9,7 +9,7 @@ Date:          6/06/2019
 ArcGIS Pro:    2.4
 Visual Studio: 2017, 2019
 ```
-**Prerequisite:** Before you can build your first add-in, you have to install ArcGIS Pro and the corresponding version of the ArcGIS Pro SDK on your development machine. For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).
+**Prerequisite:** Before you can build your first add-in, you have to install ArcGIS Pro and the corresponding version of the ArcGIS Pro SDK on your development machine. For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).
 
 **Note:** The process to create a new project has changed in Visual Studio 2019.  This guide shows the steps to create a new project using Visual Studio 2017.  To create a new project using Visual Studio 2019, refer to this link: [Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
 
