@@ -21,6 +21,9 @@
 
 * [Find a Tier given a Domain Network name and Tier name](ProSnippets-UtilityNetwork#find-a-tier-given-a-domain-network-name-and-tier-name)<br>
 * [Update all dirty subnetworks in a tier](ProSnippets-UtilityNetwork#update-all-dirty-subnetworks-in-a-tier)<br>
+* [Life cycle for a simple radial subnetwork with one controller](ProSnippets-UtilityNetwork#life-cycle-for-a-simple-radial-subnetwork-with-one-controller)<br>
+* [Life cycle for a mesh subnetwork with multiple controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-mesh-subnetwork-with-multiple-controllers)<br>
+* [Life cycle for a multifeed radial subnetwork with two controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-multifeed-radial-subnetwork-with-two-controllers)<br>
 
 #### [Tracing](ProSnippets-UtilityNetwork#tracing)
 

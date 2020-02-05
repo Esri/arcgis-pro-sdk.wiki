@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019  
-ArcGIS Pro:    2.4  
+Date:          1/10/2020  
+ArcGIS Pro:    2.5  
 Visual Studio: 2017, 2019
  ```
 
@@ -32,6 +32,13 @@ Visual Studio: 2017, 2019
    * [Getting Selected Items](#getting-selected-items)
    * [Selecting Items](#selecting-items)
    * [ProjectWindowSelectedItemsChangedEvent](#projectwindowselecteditemschangedevent)
+ * [Browse Dialog Filters](#browse-dialog-filters)
+   * [Composite Filters](#composite-filters)
+   * [Customizing Filters By Type ID](#customizing-filters-by-type-id)
+   * [Customizing Filters By Flags](#customizing-filters-by-flags)
+   * [Browse Places](#browse-places)
+   * [Configure Filters in DAML](#configure-filters-in-daml)
+ 
    
 ## Overview
 
@@ -47,25 +54,43 @@ A complete list of the supported data types and items for Pro can be found [here
 
 Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](http://pro.arcgis.com/en/pro-app/help/sharing/overview/project-package.htm)&#41;
 
-In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem` &#40;[topic 15851](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15851.html)&#41; which is the required parameter type for adding and removing content to and from Pro &#40; `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15951.html)&#41;. Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
+In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem`, [topic 15851](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15851.html), which is the required parameter type for adding and removing content to and from Pro: `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15951.html). Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
 
 The public API currently provides the following project items:
 
 <table>
 <tr><th>Class</th><th>Namespace</th><th>Assembly</th></tr>
+
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8950.html">FolderConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8955.html">GDBProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11036.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11042.html">HistoryProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8987.html">LocatorsConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20313.html">StatisticalDataCollectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td></td><td></td><td></td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9429.html">ReviewerBatchJobProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9434.html">ReviewerResultsProjectItem</a></td><td>ArcGIS.Desktop.DataReviewer</td><td>ArcGIS.Desktop.DataReviewer.dll</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11036.html">GeoprocessingProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11042.html">HistoryProjectItem</a></td><td>ArcGIS.Desktop.GeoProcessing</td><td>ArcGIS.Desktop.GeoProcessing.dll</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11105.html">LayoutProjectItem</a></td><td>ArcGIS.Desktop.Layouts</td><td>ArcGIS.Desktop.Layouts.dll</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11937.html">MapProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12322.html">StyleProjectItem</a></td><td>ArcGIS.Desktop.Mapping</td><td>ArcGIS.Desktop.Mapping.dll</td></tr>
-<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9011.html">ServerConnectionProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td></td><td></td><td></td></tr>
 <tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic13019.html">TaskProjectItem</a></td><td>ArcGIS.Desktop.TaskAssistant</td><td>ArcGIS.Desktop.TaskAssistant.dll</td></tr>
 </table>
+
+<!--
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27468.html">BusinessAnalystProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#27480.html">HuffModelProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27498.html">SegmentationProfileProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27506.html">SegmentationProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+<tr><td><a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27511.html">SegmentationTargetGroupProjectItem</a></td><td>ArcGIS.Desktop.Catalog</td><td>ArcGIS.Desktop.Catalog.dll</td></tr>
+
+-->
 
 ### Portal Content
 
@@ -475,7 +500,7 @@ Containers have a localizable display name (their "Name" attribute) which is sho
 
 Note: `Project.Current.ProjectItemContainers`, like many collections in Pro, is a snapshot selection. What that means is, depending on the actual content of a given project at any given point in time, the list of instantiated project containers can __vary__. In other words, depending on your project content, some containers can be null. (Databases, Folders, Layouts, Locators, Maps, Styles, and Toolboxes are always present). There are also non-visible internal project containers within the collection of containers which can be ignored.
 
-**Public Containers**
+#### Public Containers
 <table>
 <tr><td><b>Display Name (English)</b></td><td><b>Path or "Key" (Non-localizable)</b></td><td><b>Item content</b></td></tr>
 <tr><td>Databases</td><td>GDB</td><td>Database content</td></tr>
@@ -561,3 +586,251 @@ ArcGIS.Desktop.Core.Events.ProjectWindowSelectedItemsChangedEvent.Subscribe((arg
       });
     ...
 ```
+
+### Browse Dialog Filters  
+
+ArcGIS Pro allows developers to programmatically create and configure browse dialog filters for use with the [`OpenItemDialog`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8992.html) and [`SaveItemDialog`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9001.html) to control what is visible and can be browsed. 
+
+To create browse dialog filters, developers can either create an instance of the [`BrowseProjectFilter class`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27531.html) configuring it with the item types they wish to filter for, or can use one of the many predefined filters, or can do both. In Pro, filters are identified by DAML ids which are registered in the _"esri_browseFilters"_ category in the respective DAML files for each Pro extension. 
+
+To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filterName)` static method where `filterName` is the DAML id of the filter to be retrieved. Pro also provides an [ArcGIS.Desktop.Catalog.ItemFilters](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8983.html) class which has a number of properties defined representing the DAML ids for filters for many of the most common ArcGIS Pro content types. Refer to [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters) for usage examples of every ArcGIS Pro filter. By default, a new (unconfigured) BrowseProjectFilter will browse all file types supported by Pro.
+
+```cs
+ //Retrieve the pre-defined filter for all file types 
+ var fileFilter = BrowseProjectFilter.GetFilter("esri_browseDialogFilters_browseFiles");
+ fileFilter.FileExtension = "*.*";//restrict to specific extensions as needed
+ fileFilter.BrowsingFilesMode = true;
+ //Specify a name to show in the filter dropdown combo box - otherwise the name
+ //will show as "Default"
+ fileFilter.Name = "All Files";
+
+ //This is equivalent to configuring a filter to retrieve all supported file types
+ var defaultFilter = new BrowseProjectFilter();
+ //Specify a name to show in the filter dropdown combo box - otherwise the name
+ //will show as "Default"
+ defaultFilter.Name = "All Pro Files";
+
+ //Retrieve the pre-defined filter for adding content to a map using ItemFilters
+ //Note: this is an example of a composite filter which is covered in the next
+ //section
+ var contentFilter = BrowseProjectFilter.GetFilter(ItemFilters.composite_addToMap);
+ 
+ //Use the filter with the OpenItemDialog
+ var dlg = new OpenItemDialog() {
+    BrowseFilter = fileFilter, //or use defaultFilter or contentFilter...
+    Title = "Browse Content"
+ };
+ //show the dialog and retrieve the selection if there was one
+ if (!dlg.ShowDialog().Value)
+   return;
+ var item = dlg.Items.First();
+```
+
+#### Composite Filters
+
+Filters can be combined with other filters to build your own composites. Composite filters show up as multiple entries in the Open and Save ItemDialogs filter combos - with each entry representing an individual filter contained within the overall composite. For example, the screenshot below shows the names of the individual filters comprising the `esri_browseDialogFilters_composite_addToMap` filter - identified by the `ItemFilters.composite_addToMap` member (and used in the example above):
+
+ ![OpenItemDialogCombo](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
+
+To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
+
+```cs	
+  var compositeFilter = new BrowseProjectFilter();//this will be our composite
+  //Add the Pro filter for .lyr files
+  compositeFilter.AddFilter(BrowseProjectFilter.GetFilter(
+                                          "esri_browseDialogFilters_layers_lyr"));
+  //Add the Pro filter for .lyr _X_ files
+  compositeFilter.AddFilter(BrowseProjectFilter.GetFilter(
+                                          "esri_browseDialogFilters_layers_lyrx"));
+
+  //Display the composite filter in an Open Item dialog
+  var dlg = new OpenItemDialog {
+    Title = "Open LYR and LYRX files",
+    InitialLocation = @"E:\Pro",
+    BrowseFilter = compositeFilter
+  };
+  bool? ok = dlg.ShowDialog();
+```	
+
+Notice that the names of both the filters show up in the browse dialog:
+
+![compositeFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
+
+#### Customizing Filters By Type ID
+
+At its most granular level, filters work by filtering in (or out) items based on their underlying _type id_. Type ids are string identifiers assigned to each, individual, item _type_ in Pro to uniquely identify its given content _type_. Content _types_ include file types such as mxds, layer files, package types and so forth as well as geodatabase types and online types as well. Content type ids are declared in the Pro extension daml files within the `esri_item` category. The complete Pro type id reference can be found here: [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference). The corresponding type id for a given item is accessed via its [Item.TypeID](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9141.html) property.
+
+Content types can be added or removed to an existing filter via the `BrowseProjectFilter` [AddCanBeTypeId](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic27539.html) and [AddMustNotBeTypeId](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic27546.html) methods. Using our previous example, instead of making a composite filter to show .lyr and .lyrx files, we will instead modify the `esri_browseDialogFilters_layers_lyrx` filter to also include .lyr files. The example uses `BrowseProjectFilter.AddCanBeTypeId("layer_general")` to add the type id "layer_general" to the filter. `layer_general` is the corresponding type id for .lyr files:
+
+```cs
+  var layerFileFilter = BrowseProjectFilter.GetFilter(
+                          "esri_browseDialogFilters_layers_lyrx"));
+  //Add lyr files to this browse filter by type id
+  layerFileFilter.AddCanBeTypeId("layer_general");
+  //Provide a display name for the filter (optional)
+  layerFileFilter.Name = "Layer Files (LYRX) and Layer Files (LYR)";
+ 
+  //TODO: Show the OpenItemDialog as before...
+```
+
+Notice this is a single filter for both .lyr and .lyrx files and not a composite as before:
+
+  ![BrowseFilterNamedDAMLParameter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
+
+
+Type ids can also be used in-lieu of predefined filters to create your own custom browse experience from scratch. In the following example, the filter is configured to browse only for polygon features. Notice the use of `BrowseProjectFilter.AddCanBeTypeId("fgdb_fc_polygon")` to specify just polygon feature classes as the filtered type to be shown in the dialog:
+
+```cs
+  //In this case we do not use a pre-defined filter
+  var polyFilter = new BrowseProjectFilter();//this will be our polygon-only filter
+  polyFilter.AddCanBeTypeId("fgdb_fc_polygon");//filter only polygons
+  polyFilter.Name = "Polygons only";
+
+  //Display the filter in an Open Item dialog
+  var dlg = new OpenItemDialog {
+    Title = "Open Polygon Feature Classes",
+    InitialLocation = @"E:\Pro",
+    BrowseFilter = polyFilter
+  };
+  bool? ok = dlg.ShowDialog();
+```
+<br/>
+
+ ![BrowseFilterPolygonsOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
+
+
+You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic27540.html) and [AddDontBrowseIntoTypeId](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic27542.html) respectively.
+
+#### Customizing Filters By Flags
+
+In conjunction with type ids, filters also allow similar customizations via predefined `BrowseProjectFilter.FilterFlags`. The complete set of available filter flags are found here: [BrowseProjectFilter.FilterFlag enumeration](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic27529.html). They work in exactly the same way as type ids except that the flags operate at a higher-level of granularity (than type ids). An individual flag typically represents the consolidation of multiple type ids where the name of the flag gives an indication of the respective content types it filters. For example the flags `BrowseProjectFilter.FilterFlag.FeatureClass`, `BrowseProjectFilter.FilterFlag.Layer`, and `BrowseProjectFilter.FilterFlag.AddToMap` represent feature class, layer file, and "all types suitable for adding to a map" content types respectively. In many cases they are synonymous with equivalent (predefined) filters declared in `ItemFilters`.
+
+Use flags in the same way as you use type ids. Add or Exclude content types via the [AddCanBeFlag](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27538.html) and [AddMustNotBeFlag](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27545.html) methods and configure the browse behavior of containers with flags via [AddDontBrowseIntoFlag](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27541.html). 
+
+Use of flags is **not** mutually exclusive from the use of type ids. In fact, Flags can be combined with type ids to provide both a coarse and very fine grained level of filter customization. For example a flag can be used to "add" a large number of content types to a filter which can then be refined by excluding or including very specific content types via their type id. For example, here we create a browse filter to show all feature content _except_ polygon feature classes using a combination of the `BrowseProjectFilter.FilterFlag.FeatureClass` flag and `fgdb_fc_polygon` type id.
+
+```cs
+ var noPolyFilter = new BrowseProjectFilter();//this will be our polygon-only filter
+ //Show all feature class types using the FeatureClass flag
+ noPolyFilter.AddMustBeFlag(BrowseProjectFilter.FilterFlag.FeatureClass);
+ //Refine the filter to exclude polygons
+ noPolyFilter.AddMustNotBeTypeId("fgdb_fc_polygon");
+ noPolyFilter.Name = "No Polygons";
+
+ //Display the filter in an Open Item dialog
+ var dlg = new OpenItemDialog {
+    Title = "No Polygon Feature Classes",
+    InitialLocation = @"E:\Pro",
+    BrowseFilter = noPolyFilter
+ };
+ bool? ok = dlg.ShowDialog();
+```
+<br/>
+
+ ![BrowseFilterNoPolygons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
+
+#### Browse Places
+
+Browse places are the set of available nodes shown in the treeview (in the left pane) of the Open and Save item dialogs. There are currently three available "browse places" (all shown by default): A Project, Portal (or "Online"), and Computer browse place, each of which can be expanded to browse its content. Which browse places are _included_ "in" or _excluded_ "from" the dialog can be controlled via the `BrowseProjectFilter` [Includes](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27560.html) and [Excludes](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27557.html) collections. Add the string identifier of the browse place to be included or excluded from the corresponding collection to the relevant "Includes" or "Excludes" collection (see below). Note: Browse Places are _**always implicitly included**_ so "including" a browse place is, in reality, equivalent to a no-op. 
+
+The project browse place node can be further refined by including or excluding individual item containers from within it by specifying _their_ container _path_ or "**key**" in the same "Includes" or "Excludes" collections. By default, all project containers are included in the Project browse place.
+
+**Open and Save Item Dialog Browse Place Identifiers**  
+
+<table>
+<tr><th>Browse Place</th><th>Identifier</th><th>Notes</th></tr>
+<tr><td>Project</td><td>project_browse_place_project</td><td>Can be customized via container keys</td></tr>
+<tr><td>Portal (Online)</td><td>esri_browsePlaces_Online</td><td></td></tr>
+<tr><td>Computer</td><td>esri_browsePlaces_Computer</td><td></td></tr>
+</table>
+
+In this example, the Project browse place is limited to showing just the Folders, Databases, Styles, and Servers containers. The Portal browse place has been excluded. The dialog is using a default browse project filter (no explicit filtering specified). The Project and Computer browse places did **not** have to be _explicitly_ included to be shown:
+
+```cs
+  var defaultFilter = new BrowseProjectFilter();
+
+  //Exclude Portal. Project and Computer are implicitly included.
+  defaultFilter.Excludes.Add("esri_browsePlaces_Online");
+
+  //Customize the containers shown in the Project Browse Place.
+  //Listing _any_ included container restricts the Project Browse Place to
+  //showing _just those explicitly included_ in the list.
+  defaultFilter.Includes.Add("FolderConnection");
+  defaultFilter.Includes.Add("Style");
+  defaultFilter.Includes.Add("GDB");
+  defaultFilter.Includes.Add("ServerConnection");
+
+  var dlg = new OpenItemDialog {
+    Title = "Customized Browse Places",
+    InitialLocation = @"E:\Pro",
+    BrowseFilter = defaultFilter
+  };
+  bool? ok = dlg.ShowDialog();
+```
+<br/>
+
+ ![BrowsePlacesCustomized](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
+
+Note: The complete list of project containers can be found in the [Public Containers](#public-containers) table in this document.
+
+#### Configure Filters in DAML
+
+BrowseProjectFilters can be declared in DAML in addition to being configured in code.  A new browse filter in DAML must be registered as a component with the `esri_browseFilters` Pro category. The newly added browse filter component specifies: 
+ 
+ * A unique identifier. This will be specified as the "id" attribute. This string will be passed as a parameter to the BrowseProjectFilter constructor to create an instance of the filter.
+ * A `<content>` child element containing:
+   * `displayName` attribute.
+   * `include` attribute that corresponds to the BrowseProjectFilter.Includes collection.
+   * `exclude` attribute that corresponds to the BrowseProjectFilter.Excludes collection.
+ * One or more filter configuration child elements, each of which can have multiple `<type>` child elements with an id attribute. These elements are used to build the "Allow" and "Deny" list of typeIDs and/or flags to display in the filter:
+  
+   * `<canBeTypeIds>` - TypeIDs that will be displayed by the filter. 
+   * `<canBeFlags>` - Content type flags to be displayed by the filter.
+   * `<mustNotBeTypeIds>` - Specific TypeIDs to be excluded by the filter.
+   * `<mustBeFlags>` - Content type flags that browsed content must be
+   * `<mustNotBeFlags>` - Content type flags that will be excluded
+   * `<doBrowseIntoTypeIds>` - TypeIDs that you can browse into. For example, using the typeID "raster_tiff" will allow the filter to browse into tiff images.
+   * `<dontBrowseIntoTypeIds>` - Specific TypeIDs to prevent from being browsable.
+   * `<dontBrowseIntoFlags>` - Content type flags of containers not to be browsed into
+	
+As an example, here is a DAML code snippet that creates a new filter to display just line feature classes within File Geodatabases only:
+
+```xml
+  <ArcGIS>
+    ...
+    <categories>
+     <updateCategory refID="esri_browseFilters">
+       <insertComponent id="NewLineFeatures_Filter">
+        <content displayName="Line feature class in FGDB" include="FolderConnection, GDB"
+                 exclude="esri_browsePlaces_Online">
+           <canBeTypeIds>
+             <type id="fgdb_fc_line"/>
+           </canBeTypeIds>
+           <dontBrowseIntoFlags>
+             <type id="DontBrowseFiles" /><!-- note this is a flag not a type id -->
+           </dontBrowseIntoFlags>
+	   <doBrowseIntoTypeIds>
+	      <type id="database_fgdb" />
+	   </doBrowseIntoTypeIds>
+	 </content>
+        </insertComponent>
+    </categories>
+    ....
+```
+
+With this filter defined in the add-in Config.daml, it is available for use at anytime (by any add-in) in the Pro session. Invoke the BrowseFilterClass constructor passing in the DAML id of the custom filter as its parameter - `NewLineFeatures_Filter` in this case.
+
+```cs
+ var customFilterFromDaml = new BrowseProjectFilter("NewLineFeatures_Filter");
+ var dlg= new OpenItemDialog {
+   Title = "Open Line Feature classes",
+   InitialLocation = @"C:\Data",
+   BrowseFilter = customFilterFromDaml
+ };
+ bool? ok = dlg.ShowDialog();
+```
+<br/>
+	
+![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
+
+An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.

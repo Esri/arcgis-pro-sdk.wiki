@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2019
-ArcGIS Pro:    2.4
+Date:          1/24/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -24,12 +24,12 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 </ul>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>
-<li><a href="#dockpanes">dockPanes</a></li>
+<li><a href="#dockpanes">dockpanes</a></li>
 <li><a href="#galleries">galleries</a></li>
 <li><a href="#groups">groups</a></li>
-<li><a href="#insertsheet">insertSheet</a></li>
+<li><a href="#insertsheet">insertsheet</a></li>
 <li><a href="#menus">menus</a></li>
-<li><a href="#minitoolbars">miniToolbars</a></li>
+<li><a href="#minitoolbars">minitoolbars</a></li>
 <li><a href="#modules">modules</a></li>
 <li><a href="#palettes">palettes</a></li>
 <ul>
@@ -37,109 +37,157 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 <li><a href="#toolpalette">toolPalette</a></li>
 </ul>
 <li><a href="#panes">panes</a></li>
-<li><a href="#propertysheets">propertySheets</a></li>
-<li><a href="#splitbuttons">splitButtons</a></li>
+<li><a href="#propertysheets">propertysheets</a></li>
+<li><a href="#splitbuttons">splitbuttons</a></li>
 <li><a href="#subgroups">subgroups</a></li>
-<li><a href="#tabgroups">tabGroups</a></li>
+<li><a href="#tabgroups">tabgroups</a></li>
 <li><a href="#tabs">tabs</a></li>
 <li><a href="#toolbars">toolbars</a></li>
+<li><a href="#typeIDs">typeIDs</a></li>
+<li><a href="#esri_browsefilters">esri_browsefilters</a></li>
 </ul>
 
 <h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Update Results
-ID: esri_dataReviewer_ActivateUpdateResultsPane
+<tr>
+<td><span title="esri_dataReviewer_ActivateUpdateResultsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerUpdateResults16.png"></span></td>
+<td>Name: Update Results<br/>ID: esri_dataReviewer_ActivateUpdateResultsPane</td>
+</tr>
 
-Name: Add Reviewer Batch Jobs
-ID: esri_dataReviewer_addBatchJobsButton
+<tr>
+<td><span title="esri_dataReviewer_addBatchJobsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerBatchChecksAdd32.png"></span></td>
+<td>Name: Add Reviewer Batch Jobs<br/>ID: esri_dataReviewer_addBatchJobsButton</td>
+</tr>
 
-Name: Add Reviewer Results
-ID: esri_dataReviewer_addReviewerConnectionButton
-Condition: esri_datareviewer_reviewerWorkspaceCondition
+<tr>
+<td><span title="esri_dataReviewer_addReviewerConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResourcesAdd32.png"></span></td>
+<td>Name: Add Reviewer Results<br/>ID: esri_dataReviewer_addReviewerConnectionButton<br/>Condition: esri_datareviewer_reviewerWorkspaceCondition</td>
+</tr>
 
-Name: Active Map Extent
-ID: esri_dataReviewer_batchJob_currentMapExtent
-Condition: esri_dataReviewer_executeBatchJobCondition
+<tr>
+<td><span title="esri_dataReviewer_batchJob_currentMapExtent"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksActivMap16.png"></span></td>
+<td>Name: Active Map Extent<br/>ID: esri_dataReviewer_batchJob_currentMapExtent<br/>Condition: esri_dataReviewer_executeBatchJobCondition</td>
+</tr>
 
-Name: Full Database
-ID: esri_dataReviewer_batchJob_fullDatabase
-Condition: esri_dataReviewer_executeBatchJobCondition
+<tr>
+<td><span title="esri_dataReviewer_batchJob_fullDatabase"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksFullDatabase32.png"></span></td>
+<td>Name: Full Database<br/>ID: esri_dataReviewer_batchJob_fullDatabase<br/>Condition: esri_dataReviewer_executeBatchJobCondition</td>
+</tr>
 
-Name: Remove
-ID: esri_dataReviewer_BatchJob_Remove
+<tr>
+<td><span title="esri_dataReviewer_BatchJob_Remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>Name: Remove<br/>ID: esri_dataReviewer_BatchJob_Remove</td>
+</tr>
 
-Name: Add To Project
-ID: esri_dataReviewer_batchJobAddToProjectButton
-Condition: esri_mapping_openProjectCondition
+<tr>
+<td><span title="esri_dataReviewer_batchJobAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
+<td>Name: Add To Project<br/>ID: esri_dataReviewer_batchJobAddToProjectButton<br/>Condition: esri_mapping_openProjectCondition</td>
+</tr>
 
-Name: Close Manage Quality
-ID: esri_dataReviewer_CloseManageQuality
+<tr>
+<td><span title="esri_dataReviewer_CloseManageQuality"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td>
+<td>Name: Close Manage Quality<br/>ID: esri_dataReviewer_CloseManageQuality</td>
+</tr>
 
-Name: Delete
-ID: esri_dataReviewer_DeleteReviewerRules
-Condition: esri_dataReviewer_deleteRuleCondition
+<tr>
+<td><span title="esri_dataReviewer_DeleteReviewerRules"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>Name: Delete<br/>ID: esri_dataReviewer_DeleteReviewerRules<br/>Condition: esri_dataReviewer_deleteRuleCondition</td>
+</tr>
 
-Name: Browse Features
-ID: esri_dataReviewer_evalFeaturesButton
+<tr>
+<td><span title="esri_dataReviewer_evalFeaturesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EvaluateFeatures32.png"></span></td>
+<td>Name: Browse Features<br/>ID: esri_dataReviewer_evalFeaturesButton</td>
+</tr>
 
-Name: Flash
-ID: esri_dataReviewer_EvalFeaturesFlash
+<tr>
+<td><span title="esri_dataReviewer_EvalFeaturesFlash"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td>
+<td>Name: Flash<br/>ID: esri_dataReviewer_EvalFeaturesFlash</td>
+</tr>
 
-Name: Pan To
-ID: esri_dataReviewer_EvalFeaturesPanTo
+<tr>
+<td><span title="esri_dataReviewer_EvalFeaturesPanTo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td>
+<td>Name: Pan To<br/>ID: esri_dataReviewer_EvalFeaturesPanTo</td>
+</tr>
 
-Name: Zoom To
-ID: esri_dataReviewer_EvalFeaturesZoomTo
+<tr>
+<td><span title="esri_dataReviewer_EvalFeaturesZoomTo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToSelectedItems16.png"></span></td>
+<td>Name: Zoom To<br/>ID: esri_dataReviewer_EvalFeaturesZoomTo</td>
+</tr>
 
-Name: Import...
-ID: esri_dataReviewer_ImportRules
+<tr>
+<td><span title="esri_dataReviewer_ImportRules"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerImportRules32.png"></span></td>
+<td>Name: Import...<br/>ID: esri_dataReviewer_ImportRules</td>
+</tr>
 
-Name: Manage Quality
-ID: esri_dataReviewer_ManageQuality
-Condition: esri_mapping_mapPane
+<tr>
+<td><span title="esri_dataReviewer_ManageQuality"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerLifecycleVerified32.png"></span></td>
+<td>Name: Manage Quality<br/>ID: esri_dataReviewer_ManageQuality<br/>Condition: esri_mapping_mapPane</td>
+</tr>
 
-Name: Open
-ID: esri_dataReviewer_OpenMetadataSelectedItems
+<tr>
+<td><span title="esri_dataReviewer_OpenMetadataSelectedItems"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td>
+<td>Name: Open<br/>ID: esri_dataReviewer_OpenMetadataSelectedItems</td>
+</tr>
 
-Name: Reviewer Rules
-ID: esri_dataReviewer_OpenRulesViewButton
-Condition: esri_dataReviewer_RelevantLayersCondition
+<tr>
+<td><span title="esri_dataReviewer_OpenRulesViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerReviewerRule32.png"></span></td>
+<td>Name: Reviewer Rules<br/>ID: esri_dataReviewer_OpenRulesViewButton<br/>Condition: esri_dataReviewer_RelevantLayersCondition</td>
+</tr>
 
-Name: Pan To Results
-ID: esri_dataReviewer_PanToSelectedItems
+<tr>
+<td><span title="esri_dataReviewer_PanToSelectedItems"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td>
+<td>Name: Pan To Results<br/>ID: esri_dataReviewer_PanToSelectedItems</td>
+</tr>
 
-Name: Add Session
-ID: esri_dataReviewer_ReviewResults_AddSession
+<tr>
+<td><span title="esri_dataReviewer_ReviewResults_AddSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
+<td>Name: Add Session<br/>ID: esri_dataReviewer_ReviewResults_AddSession</td>
+</tr>
 
-Name: New Session
-ID: esri_dataReviewer_ReviewResults_NewSession
+<tr>
+<td><span title="esri_dataReviewer_ReviewResults_NewSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerSessionNew32.png"></span></td>
+<td>Name: New Session<br/>ID: esri_dataReviewer_ReviewResults_NewSession</td>
+</tr>
 
-Name: Remove Results Connection
-ID: esri_dataReviewer_ReviewResults_RemoveConnection
+<tr>
+<td><span title="esri_dataReviewer_ReviewResults_RemoveConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>Name: Remove Results Connection<br/>ID: esri_dataReviewer_ReviewResults_RemoveConnection</td>
+</tr>
 
-Name: Update Results Connection...
-ID: esri_dataReviewer_ReviewResults_UpdateConnection
+<tr>
+<td><span title="esri_dataReviewer_ReviewResults_UpdateConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerConnection16.png"></span></td>
+<td>Name: Update Results Connection...<br/>ID: esri_dataReviewer_ReviewResults_UpdateConnection</td>
+</tr>
 
-Name: Delete...
-ID: esri_dataReviewer_Session_DeleteSession
+<tr>
+<td><span title="esri_dataReviewer_Session_DeleteSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>Name: Delete...<br/>ID: esri_dataReviewer_Session_DeleteSession</td>
+</tr>
 
-Name: Make Default
-ID: esri_dataReviewer_Session_MakeDefault
+<tr>
+<td><span title="esri_dataReviewer_Session_MakeDefault"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td>
+<td>Name: Make Default<br/>ID: esri_dataReviewer_Session_MakeDefault</td>
+</tr>
 
-Name: Open
-ID: esri_dataReviewer_Session_OpenResults
+<tr>
+<td><span title="esri_dataReviewer_Session_OpenResults"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResultsShow16.png"></span></td>
+<td>Name: Open<br/>ID: esri_dataReviewer_Session_OpenResults</td>
+</tr>
 
-Name: Remove
-ID: esri_dataReviewer_Session_RemoveSession
-Condition: esri_dataReviewer_RemoveSessionCondition
+<tr>
+<td><span title="esri_dataReviewer_Session_RemoveSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>Name: Remove<br/>ID: esri_dataReviewer_Session_RemoveSession<br/>Condition: esri_dataReviewer_RemoveSessionCondition</td>
+</tr>
 
-Name: Zoom To Results
-ID: esri_dataReviewer_ZoomToSelectedItems
+<tr>
+<td><span title="esri_dataReviewer_ZoomToSelectedItems"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToSelectedItems16.png"></span></td>
+<td>Name: Zoom To Results<br/>ID: esri_dataReviewer_ZoomToSelectedItems</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No comboBox declared.</p>
@@ -147,24 +195,29 @@ ID: esri_dataReviewer_ZoomToSelectedItems
 <p>No checkBox declared.</p>
 <h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Flag Missing Features
-ID: esri_dataReviewer_FlagMissingFeatures
-Condition: esri_dataReviewer_FlagMissingFeaturesCondition
+<tr>
+<td></td>
+<td>Name: Flag Missing Features<br/>ID: esri_dataReviewer_FlagMissingFeatures<br/>Condition: esri_dataReviewer_FlagMissingFeaturesCondition</td>
+</tr>
 
-Name: Run Reviewer Rules
-ID: esri_dataReviewer_RunRules
-Condition: esri_dataReviewer_MapOrTableViewCondition
+<tr>
+<td></td>
+<td>Name: Run Reviewer Rules<br/>ID: esri_dataReviewer_RunRules<br/>Condition: esri_dataReviewer_MapOrTableViewCondition</td>
+</tr>
 
-Name: Symbolize
-ID: esri_dataReviewer_Symbolize
-Condition: esri_dataReviewer_SymbolizationCondition
+<tr>
+<td></td>
+<td>Name: Symbolize<br/>ID: esri_dataReviewer_Symbolize<br/>Condition: esri_dataReviewer_SymbolizationCondition</td>
+</tr>
 
-Name: History
-ID: esri_dataReviewer_ValidationResultsHistory
+<tr>
+<td><span title="esri_dataReviewer_ValidationResultsHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Geodatabase32.png"></span></td>
+<td>Name: History<br/>ID: esri_dataReviewer_ValidationResultsHistory</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No dynamicMenu declared.</p>
@@ -176,182 +229,221 @@ ID: esri_dataReviewer_ValidationResultsHistory
 <p>No spinner declared.</p>
 <h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-ID: esri_dataReviewer_evalfeaturesmapcoord
+<tr>
+<td>ID: esri_dataReviewer_evalfeaturesmapcoord</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No categories declared.</p>
 <h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: no rules selected
-ID: esri_dataReviewer_deleteRuleCondition
+<tr>
+<td>Name: no rules selected<br/>ID: esri_dataReviewer_deleteRuleCondition</td>
+</tr>
 
-Name: cannot execute batch job
-ID: esri_dataReviewer_executeBatchJobCondition
+<tr>
+<td>Name: cannot execute batch job<br/>ID: esri_dataReviewer_executeBatchJobCondition</td>
+</tr>
 
-ID: esri_dataReviewer_FeatureLayersOrTableSelectedCondition
+<tr>
+<td>ID: esri_dataReviewer_FeatureLayersOrTableSelectedCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_FlagMissingFeaturesCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_FlagMissingFeaturesCondition</td>
+</tr>
 
-ID: esri_dataReviewer_HasSelectedItemsCondition
+<tr>
+<td>ID: esri_dataReviewer_HasSelectedItemsCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_ManageQualityCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_ManageQualityCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_MapOrTableViewCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_MapOrTableViewCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_RelevantLayersCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_RelevantLayersCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_RemoveSessionCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_RemoveSessionCondition</td>
+</tr>
 
-Name: no review result
-ID: esri_datareviewer_reviewerWorkspaceCondition
+<tr>
+<td>Name: no review result<br/>ID: esri_datareviewer_reviewerWorkspaceCondition</td>
+</tr>
 
-ID: esri_dataReviewer_SelectedOnlyFeatureItemsCondition
+<tr>
+<td>ID: esri_dataReviewer_SelectedOnlyFeatureItemsCondition</td>
+</tr>
 
-Name: ...
-ID: esri_dataReviewer_SymbolizationCondition
+<tr>
+<td>Name: ...<br/>ID: esri_dataReviewer_SymbolizationCondition</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Browse Features
-ID: esri_dataReviewer_evaluateFeaturesPane
+<tr>
+<td>Name: Browse Features<br/>ID: esri_dataReviewer_evaluateFeaturesPane</td>
+</tr>
 
-Name: Update Results
-ID: esri_dataReviewer_ResultsPaneAttributeEditor
+<tr>
+<td>Name: Update Results<br/>ID: esri_dataReviewer_ResultsPaneAttributeEditor</td>
+</tr>
 
-Name: Reviewer Results
-ID: esri_dataReviewer_reviewerResultsDockPane
+<tr>
+<td>Name: Reviewer Results<br/>ID: esri_dataReviewer_reviewerResultsDockPane</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: New Rule
-ID: esri_dataReviewer_newRulesGallery
+<tr>
+<td><span title="esri_dataReviewer_newRulesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerBatchChecksAdd32.png"></span></td>
+<td>Name: New Rule<br/>ID: esri_dataReviewer_newRulesGallery</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Automated Review
-ID: esri_dataReviewer_AutomatedReviewGroup
+<tr>
+<td>Name: Automated Review<br/>ID: esri_dataReviewer_AutomatedReviewGroup</td>
+</tr>
 
-Name: Close
-ID: esri_dataReviewer_CloseGroup
+<tr>
+<td>Name: Close<br/>ID: esri_dataReviewer_CloseGroup</td>
+</tr>
 
-Name: Data Reviewer
-ID: esri_dataReviewer_DataReviewerGroup
+<tr>
+<td>Name: Data Reviewer<br/>ID: esri_dataReviewer_DataReviewerGroup</td>
+</tr>
 
-Name: New Rule
-ID: esri_dataReviewer_NewRulesGroup
+<tr>
+<td>Name: New Rule<br/>ID: esri_dataReviewer_NewRulesGroup</td>
+</tr>
 
-Name: Results
-ID: esri_dataReviewer_Results
+<tr>
+<td>Name: Results<br/>ID: esri_dataReviewer_Results</td>
+</tr>
 
-Name: Clipboard
-ID: esri_dataReviewer_RulesClipboardGroup
+<tr>
+<td>Name: Clipboard<br/>ID: esri_dataReviewer_RulesClipboardGroup</td>
+</tr>
 
-Name: Selection
-ID: esri_dataReviewer_Selection
+<tr>
+<td>Name: Selection<br/>ID: esri_dataReviewer_Selection</td>
+</tr>
 
-Name: Semi-Automated Review
-ID: esri_dataReviewer_VisualReviewGroup
+<tr>
+<td>Name: Semi-Automated Review<br/>ID: esri_dataReviewer_VisualReviewGroup</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No insertSheet declared.</p>
 <h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Batch Job Menu
-ID: esri_dataReviewer_batchJobFolderConnectionMenu
+<tr>
+<td>Name: Batch Job Menu<br/>ID: esri_dataReviewer_batchJobFolderConnectionMenu</td>
+</tr>
 
-Name: Batch Jobs Menu
-ID: esri_dataReviewer_BatchJobsContextMenu
+<tr>
+<td>Name: Batch Jobs Menu<br/>ID: esri_dataReviewer_BatchJobsContextMenu</td>
+</tr>
 
-Name: Common Context Menu for All Results Type
-ID: esri_dataReviewer_CommonContextMenu
+<tr>
+<td>Name: Common Context Menu for All Results Type<br/>ID: esri_dataReviewer_CommonContextMenu</td>
+</tr>
 
-Name: Reviewer Batch Jobs
-ID: esri_dataReviewer_DataReviewerBatchJobContainerMenu
+<tr>
+<td>Name: Reviewer Batch Jobs<br/>ID: esri_dataReviewer_DataReviewerBatchJobContainerMenu</td>
+</tr>
 
-Name: Reviewer Results
-ID: esri_dataReviewer_DataReviewerResourcesContainerMenu
+<tr>
+<td>Name: Reviewer Results<br/>ID: esri_dataReviewer_DataReviewerResourcesContainerMenu</td>
+</tr>
 
-Name: Evaluate Features Context Menu
-ID: esri_dataReviewer_EvaluateFeaturesContextMenu
+<tr>
+<td>Name: Evaluate Features Context Menu<br/>ID: esri_dataReviewer_EvaluateFeaturesContextMenu</td>
+</tr>
 
-Name: Execute
-ID: esri_dataReviewer_ExecuteBatchJobMenu
+<tr>
+<td>Name: Execute<br/>ID: esri_dataReviewer_ExecuteBatchJobMenu</td>
+</tr>
 
-Name: Selected Metadata Results Context Menu
-ID: esri_dataReviewer_MetadataResultsContextMenu
+<tr>
+<td>Name: Selected Metadata Results Context Menu<br/>ID: esri_dataReviewer_MetadataResultsContextMenu</td>
+</tr>
 
-Name: Reviewer Results Pane Menu
-ID: esri_dataReviewer_ResultsPaneBurgerButtonContextMenu
+<tr>
+<td>Name: Reviewer Results Pane Menu<br/>ID: esri_dataReviewer_ResultsPaneBurgerButtonContextMenu</td>
+</tr>
 
-Name: Reviewer Results
-ID: esri_dataReviewer_ReviewResultsContextMenu
+<tr>
+<td>Name: Reviewer Results<br/>ID: esri_dataReviewer_ReviewResultsContextMenu</td>
+</tr>
 
-Name: Selected Results Context Menu
-ID: esri_dataReviewer_SelectedResultsContextMenu
+<tr>
+<td>Name: Selected Results Context Menu<br/>ID: esri_dataReviewer_SelectedResultsContextMenu</td>
+</tr>
 
-Name: Selected Rules Context Menu
-ID: esri_dataReviewer_SelectedRulesContextMenu
+<tr>
+<td>Name: Selected Rules Context Menu<br/>ID: esri_dataReviewer_SelectedRulesContextMenu</td>
+</tr>
 
-Name: Reviewer Session
-ID: esri_dataReviewer_SessionContextMenu
+<tr>
+<td>Name: Reviewer Session<br/>ID: esri_dataReviewer_SessionContextMenu</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No miniToolbars declared.</p>
 <h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: ArcGIS Data Reviewer
-ID: esri_dataReviewer_dataReviewerModule
+<tr>
+<td>Name: ArcGIS Data Reviewer<br/>ID: esri_dataReviewer_dataReviewerModule</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No palettes declared.</p>
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Reviewer Rules: 
-ID: esri_dataReviewer_reviewerRulesPane
+<tr>
+<td><span title="esri_dataReviewer_reviewerRulesPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerReviewerRule16.png"></span></td>
+<td>Name: Reviewer Rules: <br/>ID: esri_dataReviewer_reviewerRulesPane</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No propertySheets declared.</p>
@@ -362,34 +454,37 @@ ID: esri_dataReviewer_reviewerRulesPane
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No tabGroups declared.</p>
 <h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Analysis
-ID: esri_dataReviewer_analysisTab
-Condition: esri_dataReviewer_reviewerRulesPane
+<tr>
+<td>Name: Analysis<br/>ID: esri_dataReviewer_analysisTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td>
+</tr>
 
-Name: Insert
-ID: esri_dataReviewer_insertTab
-Condition: esri_dataReviewer_reviewerRulesPane
+<tr>
+<td>Name: Insert<br/>ID: esri_dataReviewer_insertTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td>
+</tr>
 
-Name: Manage Quality
-ID: esri_dataReviewer_ManageQualityTab
-Condition: esri_dataReviewer_ManageQualityCondition
+<tr>
+<td>Name: Manage Quality<br/>ID: esri_dataReviewer_ManageQualityTab<br/>Condition: esri_dataReviewer_ManageQualityCondition</td>
+</tr>
 
-Name: Reviewer Rules
-ID: esri_dataReviewer_validationTab
-Condition: esri_dataReviewer_reviewerRulesPane
+<tr>
+<td>Name: Reviewer Rules<br/>ID: esri_dataReviewer_validationTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td>
+</tr>
 
-Name: View
-ID: esri_dataReviewer_viewTab
-Condition: esri_dataReviewer_reviewerRulesPane
+<tr>
+<td>Name: View<br/>ID: esri_dataReviewer_viewTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
+<h2><a id="typeids">typeIDs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No typeIDs declared.</p>
+<h2><a id="esri_browsefilters">esri_browseFilters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No esri_browseFilters declared.</p>
 
 
 Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.daml.xml).

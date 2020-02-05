@@ -4,6 +4,7 @@
 
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
+* [Create new project using Pro's default settings](ProSnippets-Content#create-new-project-using-pros-default-settings)<br>
 * [New project using a custom template file](ProSnippets-Content#new-project-using-a-custom-template-file)<br>
 * [Create project using template available with ArcGIS Pro](ProSnippets-Content#create-project-using-template-available-with-arcgis-pro)<br>
 * [Open project](ProSnippets-Content#open-project)<br>

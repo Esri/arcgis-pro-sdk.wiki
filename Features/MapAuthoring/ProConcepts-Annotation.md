@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -33,19 +33,19 @@ In the ArcGIS.Core.Data.Mapping API, the [AnnotationFeatureClass](https://pro.ar
 
 * From the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object:
 
-```C#
+```cs
 AnnotationFeatureClass annoFeatureClass = 
         geodatabase.OpenDataset<AnnotationFeatureClass>("AnnotationFeatureClassName");
 ```
 In the case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the annotation feature class.
 
-```C#
+```cs
 AnnotationFeatureClass annoFeatureClass = 
                     geodatabase.OpenDataset<AnnotationFeatureClass>("1");
 ```
 * From the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11366.html) object:
 
-```C#
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.AnnotationLayer)
 {
@@ -59,7 +59,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.AnnotationLayer)
 ```
 * From the [AnnotationFeature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17399.html) object:
 
-```C#
+```cs
 ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 {
   Row row = args.Row;
@@ -74,7 +74,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 
 You can open a [AnnotationFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17412.html) object using the following code:
 
-```C#
+```cs
 Table table = geodatabase.OpenDataset<Table>("FeatureClassName");
 ```
 The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS.Core.Data.Mapping.AnnotationFeatureClass object. You could cast the table reference as an AnnotationFeatureClass, and the cast would work as expected.
@@ -83,7 +83,7 @@ The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS
 
 You can open a [AnnotationFeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17412.html) object using the following code:
 
-```C#
+```cs
 FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("FeatureClassName");
 ```
 The featureClass is an ArcGIS.Core.Data.FeatureClass reference, but in reality, it's an ArcGIS.Core.Data.Mapping.AnnotationFeatureClass object. You could cast the featureClass reference as an AnnotationFeatureClass, and the cast would work as expected.
@@ -94,13 +94,13 @@ Annotation feature classes have their own Definition object, [AnnotationFeatureC
 
 * Opening an [AnnotationFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic17419.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
 
-```C#
+```cs
 AnnotationFeatureClassDefinition definition = geodatabase.GetDefinition<AnnotationFeatureClassDefinition>("AnnotationFeatureClassName");
 ```
 
 * Opening the [AnnotationFeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic17419.html) from the dataset—This is used when the dataset is already open and the reference is accessible.
 
-```C#
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.AnnotationLayer)
 {
@@ -124,7 +124,7 @@ The [CIMTextGraphic](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.h
 
 There are three main properties of the CIMTextGraphic: the Text, the Shape, and the Symbol. The Text is the text string drawn by the text graphic and updates to the string are common in Annotation editing workflows. The Text string can also contain [Text formatting tags](http://pro.arcgis.com/en/pro-app/help/mapping/text/text-formatting-tags.htm) for inline styling changes to the annotation. For instance, the color of a subset of characters in the string can be changed. To change the color of a single word in the middle of three words, use syntax as demonstrated below to change the word 'Special' to red.
 
-```
+```xml
 My <CLR red="255" green="0" blue="0">Special</CLR> Text
 ```
 
@@ -134,7 +134,7 @@ The Symbol of a CIMTextGraphic is a [CIMSymbolReference](https://pro.arcgis.com/
 
 * Opening a cursor on an AnnotationFeatureClass and making updates to the CIMTextGraphic of the AnnotationFeature is demonstrated below. Note that this example changes the text symbol height and the symbol in the symbol collection that is being referenced. The symbol ID of the symbol collection is an integer but the SymbolName property is a string, so it must be set as a string.
 
-```
+```cs
 QueryFilter qf = new QueryFilter();
 qf.WhereClause = "OBJECTID < 100";
 //Note: this is a non-recycling cursor off the Table, ~not~ the layer
@@ -163,7 +163,7 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
 
 * Using a RowBuffer and creating a new AnnotationFeature in an AnnotationFeatureClass is demonstrated below. The CIMTextGraphic is created and the position, text string, and CIMTextSymbol properties are specified. The text symbol from the symbol collection is referenced by ID. The symbol ID of the symbol collection is an integer but the SymbolName property is a string, so it must be set as a string. The AnnotationFeature will optimize the storage of the feature with overrides on the Store() call.
 
-```
+```cs
 static void InsertAnno(string textString, MapPoint mapPoint, int symbolID, AnnotationFeatureClass featureClass)
 {
   //Create the row buffer

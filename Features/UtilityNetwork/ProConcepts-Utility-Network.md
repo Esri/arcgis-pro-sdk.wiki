@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019  
 ```  
   
@@ -82,13 +82,13 @@ Visual Studio: 2017, 2019
 * Almost all of the methods in the utility network API should be called on the Main CIM Thread (MCT).
 The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
-* In standard usage, access to a utility network takes place via services and not client-server. The utility network API is likewise based on a services-only architecture and is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
+* In standard usage, access to a utility network takes place via services or with file geodatabases.  The utility network API is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
 
 >Note: This topic assumes a basic understanding of the utility network information model. See the online help for more information.
 
 ### Resource Management
 
-Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is a services-based system, many of these resources actually exist on the server. 
+Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is often a services-based system, many of these resources actually exist on the server. 
 
 The preferred pattern to manage these underlying unmanaged resources is by calling Dispose once you are done using them. Dispose frees up the unmanaged resources, releasing any underlying file locks or active database connections (You can also use a “using” construct that will call Dispose for you - there are many examples of “using” in the Pro snippets and samples). 
 
@@ -112,6 +112,8 @@ These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot b
 Most of the utility network-related REST services are synchronous. These use the Utility Network Server and have low processing overhead. Unfortunately, they can be susceptible to timeout if processing takes too long. To work around this, several of the REST endpoints provide asynchronous versions. Processing is offloaded from the Utility Network Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With these services, ArcGIS Pro will poll the service until the operation completes.
 
 Some of the C# methods in the utility network API can provide access to the asynchronous versions of these REST endpoints. These take an `InvocationTarget` as a parameter, which is an enum with two values: `SynchronousService` and `AsynchronousService`. It's important to note that from a C# developer's perspective, these are *synchronous* C# methods. Like other methods in the API, they will block the current thread until the operation completes.
+
+When calling these routines on a file geodatabase, the `InvocationTarget` parameter is ignored.
 
 ### Organization of the utility network API
 
@@ -229,7 +231,7 @@ Domain networks can return lists of network sources (`DomainNetwork.NetworkSourc
 | Property | Description |
 | ----------- | --------- |
 | IsStructureNetwork | Returns whether this domain network represents the structure network.|
-| SubnetworkControllerCategory | Returns the type of subnetwork controllers supported in this domain network. Valid values in the `SubnetworkControllerCategory` enum are `Source` and `Sink`. |
+| SubnetworkControllerCategory | Returns the type of subnetwork controllers supported in this domain network. Valid values in the `SubnetworkControllerCategory` enum are `Source`, `Sink`, and `None` (for structure networks). |
 | TierDefinition | Returns the type of subnetworks supported in this domain network. Valid values in the `TierDefinition` enum are `Hierarchical` (typically used with pressure networks) and `Partitioned` (typically used with electrical networks). |
 
 ### Tiers and Tier Groups
@@ -352,7 +354,7 @@ Each terminal is defined by an ID, a name, and an `IsUpstreamTerminal` property.
 
 #### Configuration Paths
 
-Terminal configurations can contain one or more configuration paths, which specify a flow path through terminals. Configuration paths can only be specified for devices with fewer than 5 terminals. Configuration paths can specify whether flow through them is one-way or bidirectional.  
+Terminal configurations can contain one or more configuration paths, which specify a flow path through terminals. Configuration paths can only be specified for devices with fewer than five terminals. Configuration paths can specify whether flow through them is one-way or bidirectional.  
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configurationpath-class-diagram.png "ConfigurationPath class diagram")
 
@@ -501,7 +503,7 @@ There are a number of different overloads of this method:
 | `ValidateNetworkTopologyInEditOperation(Geometry extent)` | Validates the topology within the given extent. Intended for use with small areas, the synchronous version of the service is used.|
 | `ValidateNetworkTopologyInEditOperation(Geometry extent, InvocationTarget invocationTarget)` | Providing complete control for the application developer, this version validates the topology within the given extent (pass in null for the entire extent) using the endpoint version specified. |
 
-See the section [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services) for more information on the different invocation patterns.
+See the section [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services) for more information on the different invocation patterns. If using a file geodatabase, the invocation pattern is ignored.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `ValidateNetworkTopology` base method on the `UtilityNetwork` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 

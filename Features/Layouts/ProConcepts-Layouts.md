@@ -9,8 +9,8 @@ Language:      C# and Visual Basic
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -303,7 +303,7 @@ if (layoutItem != null)
 ```
 
 ### Open a new view
-As mentioned in the [Create a new element](#create-a-new-element) section, when a layout is created using the SDK, a layout view is not automatically generated.  You must open the layout in a new view using the [CreateLayoutPaneAsync](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19625.html) method.  Be sure to call this on the main GUI thread and use the <b>await</b> statement. 
+As mentioned in the [Create a new element](#create-a-new-element) section, when a layout is created using the SDK, a layout view is not automatically generated.  You must open the layout in a new view using the [CreateLayoutPaneAsync](https://pro.arcgis.com/en/pro-app/sdk/api-reference/topic19624.html) method.  Be sure to call this on the main GUI thread and use the <b>await</b> statement. 
 
 ```C#
   //As a continuation of the code in the previous section

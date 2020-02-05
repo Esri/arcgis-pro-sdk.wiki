@@ -4,8 +4,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -31,7 +31,7 @@ Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis
 
 Open Visual Studio, select File | New | Project, drill down to Installed | Templates | Visual C# | ArcGIS | ArcGIS Pro Add-ins | ArcGIS Pro Managed Configuration. Name the solution "MyConfiguration".  
 
-![ProGuide: Configuration Manager - Organizational Branding - Create New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep1.png "Configuration Manager - Organizational Branding - Create New Project")
+![ProGuide: Configuration Manager - Organizational Branding - Create New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/BrandingStep1_new.png "Configuration Manager - Organizational Branding - Create New Project")
 
 ### Step 2: Debugging a Configuration project
 

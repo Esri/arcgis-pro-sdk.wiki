@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -13,8 +13,9 @@ Often you need to include content and resources within your add-in. For example,
 * [Image content](#image-content)
 * [Images as AddinContent](#images-as-addincontent)
 * [Images as resources](#images-as-resources)
-* [Images as embedded resources](#images-as-embedded-resources)
+  * [Using images from a resource dll](#using-images-from-a-resource-dll)
 * [Referencing images from ArcGIS Pro](#referencing-images-from-arcgis-pro)
+* [Images as embedded resources](#images-as-embedded-resources)
 
 ***
 
@@ -45,7 +46,7 @@ Resources with a Build Action of AddinContent are added to your add-in archive r
 To use AddinContent:
 
 1. Set the Build Action to AddinContent. Set Copy to Output Directory to Do not copy.
-2. Specify the _relative_ path to the image resource in your DAML. Because you are specifying a path to a resource in the add-in archive, you must use "\" (backslash) as the path separator (and not "/" (forwardslash) as with pack URI syntax.
+2. Specify the _relative_ path to the image resource in your DAML. Because you are specifying a path to a resource in the add-in archive, you must use "`\`" (backslash) as the path separator (and not "/" (forwardslash) as with pack URI syntax.
 
 For example, given an image AddinDesktop32.png in a project folder called Images, to reference it in DAML:
 
@@ -144,6 +145,55 @@ In the control XAML:
 <Image Stretch="None" Source="{Binding Path=ContentImageSource}"/>
 
 ```
+##### Using images from a resource dll
+When you have many image resources in your add-in development, you can create a separate project in your add-in solution ("resource dll") that holds all these image resources.   
+
+Images referenced using the Pack URI from this resource dll will display only when the dll is **loaded and in memory**. If the dll is not loaded, the resource dictionary that Pro has in memory does not contain your image. There are 2 ways to load the resource dll when Pro launches in order to access these images within. In both cases, you must set the **insertModule** autoLoad attribute to **true** in your Config.daml (the default is false for delay loading).
+
+1. Create a class in your resource dll that you instantiate in your add-in's module class. This will load the resource dll when the add-in is loaded, which will allow the image to be displayed. 
+
+2. In your module class's initialize override, load the resource assembly using the code snippet below.  
+
+```cs
+// In Add-in's module class:
+
+protected override bool Initialize()
+{
+   Load();
+   return base.Initialize();
+}
+private void Load()
+ {
+   string assemblyName = "ResourceDllWithUserControl";
+   string folderPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+   string assemblyPath = Path.Combine(folderPath, string.Format("{0}.dll", new AssemblyName(assemblyName).Name));
+   Assembly assembly = Assembly.LoadFrom(assemblyPath);
+}
+```
+
+### Referencing images from ArcGIS Pro
+
+ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at startup, by the Pro application. By default, the Pro SDK item templates that generate ribbon content (such as buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll. Prior to 2.0, the default add-in images (such as GenericButtonBlue32.png, GenericButtonRed32.png, and so forth) were physically deployed, within the Images folder, as a component of the add-in with the build action set to "AddinContent". The advantage to AddinContent is that images with this build action could be referenced within the Config.daml without the need to load the add-in dll. However, as `ArcGIS.Desktop.Resources.dll` is always loaded at start-up, the need to use AddinContent is negated (in this case). Additionally, the pack Uri reference will work equally within the Config.daml or within a WPF User Control - an added benefit over the AddinContent type.
+
+The complete Pro icon reference can be found here: [DAML ID Reference Icons](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons) and also includes the Pro SDK Icons as well. The generic pack Uri syntax to use when referencing the `ArcGIS.Desktop.Resources.dll` is:
+
+```xml
+<Button id="acme_module1_Button1" className="Button1" caption="Button1"
+ largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericButtonBlue32.png">
+```
+
+where `ArcGIS.Desktop.Resources` is the name of the resource assembly (Pro's resource assembly in this case), `Images/` is the path component to their location in the resource assembly and `GenericButtonBlue32.png` is the name of the image being referenced. A complete guide to the pack Uri syntax is available here: [Pack URIs in WPF](https://docs.microsoft.com/en-us/dotnet/framework/wpf/app-development/pack-uris-in-wpf).
+
+Here is another example referencing the &quot;ColorSelector&quot; image (used by the color selector button in the mapping module) within the Config.daml:
+
+```XML
+<!-- Use a Pro image for a custom Add-in button -->
+<button id="acme_module1_Button1" className="Button1" caption="Button1"
+ largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"/>
+
+```
+
+As mentioned, unlike add-in image content, the Pro image resources _are_ loaded at startup; therefore, you can safely use a pack URI to reference them _and_ the same pack Uri can be used to reference Pro Image resources within your WPF .xaml content as well. 
 
 ### Images as embedded resources
 
@@ -161,27 +211,9 @@ If you do need to use embedded resources with Pro, you can only access them in c
   embeddedResource.EndInit();
 ```
 
-### Referencing images from ArcGIS Pro
-
-Assume you want to reuse an image on the ArcGIS Pro ribbon for your own add-in, then:
-
-1. Locate the image's URI for the image you want to use in the relevant Pro extension DAML file.
-2. Copy the image URI into your config.daml, XAML, or code.
-
-Note: Unlike add-in image content, the Pro image resources _are_ loaded at startup; therefore, you can safely use a pack URI to reference them. Pro resources can be found in ArcGIS.Desktop.Resources.dll.
-
-For example, assume you want to reference the &quot;ColorSelector&quot; image from the color selector button in the mapping module within your add-in:
-
-Find the URI in ADMapping.daml (located in your ArcGIS Pro bin\Extensions\Mapping folder), and copy and paste it into your code or DAML.
-
-```XML
-<!-- Use a Pro image for a custom Add-in button -->
-<button id="acme_module1_Button1" className="Button1" caption="Button1"
- largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ColorSelector32.png"/>
-
-```
-
+<br/>&nbsp;
 ***
+<br/>
 
 ### Document content
 
@@ -229,6 +261,10 @@ Step 2: Append the relative path to the document content. For example, assume yo
 
 ```
 
+<br/>&nbsp;
+***
+<br/>
+
 ### Embedding Toolboxes
 
 Toolboxes(.tbx) and Python Toolboxes (.pyt) files to include supporting scripts and/or python modules and any other associated content (help, messages, metadata, etc) can be included within an add-in for deployment to the ArcGIS system toolboxes.  
@@ -240,7 +276,7 @@ Assuming your Add-in project is open within Visual Studio:
 
  ![Toolboxes folder](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder.png)
 
- 3. Add any required subfolders to the Toolboxes folder. For example, subfolders for a toolbox, a python toolbox, a python module used by the toolbox, and/or any other supported files used by the toolbox. Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com/en/pro-app/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.htm) for some examples.
+ 3. Add any required subfolders to the Toolboxes folder. For example, subfolders for a toolbox, a python toolbox, a python module used by the toolbox, and/or any other supported files used by the toolbox. Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com/en/pro-app/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.htm) for some examples. Also, this Geonet post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro)
 
  4. Right-click on the Toolboxes folder, or any of its sub-folders, select Add->Existing Item
  5. Browse to the Toolbox(es) and supporting file content you wish to embed in your add-in within the Toolboxes folder and each respective subfolder if there are any.

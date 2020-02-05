@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019  
-ArcGIS Pro:    2.4  
+Date:          1/10/2020  
+ArcGIS Pro:    2.5  
 Visual Studio: 2017, 2019
  ```
 ********
@@ -47,11 +47,11 @@ In the second screen shot, the same ".quake" file has also been added as content
 
 One of the primary use cases for custom items is their use in-conjunction with a plugin datasource. [Plugin datasources](ProConcepts-Plugin-Datasources) are custom datasources that can be used by Pro to read proprietary GIS data as a `PluginDataStore` with (read only) access to its content as tables and feature classes (same as a plugin _workspace_ provides via 10.x Arcobjects in Arcmap).  
 In addition to being able to add the custom datasource content (via the plugin) to maps and scenes, it is also typically desirable to add search and browse support for the custom datasource content as well. This is where the custom item comes in. Pairing a custom item with a plugin datasource allows your custom content to be integrated both into the Pro catalog and browse experience and as a consumable datasource for content in the map as well.  
-The combination of a *Plugin datasource* and *Custom Item* is illustrated in the [ProDataReader sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader). The ProDataReader uses a plugin to consume a variety of different data types including photos with GIS metadata (.jpg), GPX tracking data (.gpx), and Personal Geodatabase (.mdb) files. ProDataReader uses custom items to integrate the browsing and consumption of the different data types seamlessly into the Pro catalog.
+The combination of a *Plugin datasource* and *Custom Item* is illustrated in the [ProDataReader sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader). The ProDataReader uses a plugin to consume a variety of different data types including photos with GIS metadata (.jpg), and GPX tracking data (.gpx) files. ProDataReader uses custom items to integrate the browsing and consumption of the different data types seamlessly into the Pro catalog.
 
 ProDataReader sample:
 
-![Sample Custom Item and Plugin Datasource](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/ProDataReaderSample.png "ProDataReader a Sample Custom Item and Plugin Datasource")
+![Sample Custom Item and Plugin Datasource](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/ProDataReaderSample.png "ProDataReader a Sample Custom Item and Plugin Datasource")
 
 ### A Note for Developers
 
@@ -91,6 +91,8 @@ The newly added component specifies:
    * The associated file extension (optional). Files with this extension will be associated with your custom item.
    * Any keywords relevant for search.
    * An associated context menu (optional)
+   * A `<filterFlag>` child element that allows you to define default behavior for the custom item. The values of the `<type>` child element can be any one of the values of the [BrowseProjectFilter.FilterFlag Enumeration](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27529.html)  For example, if you use the `AddToMap` flag, the custom item will be displayed in Pro's Add To Map browse dialog.
+
 
 Note: The Pro SDK custom item template will add the required daml with default values and category component registration automatically for you.
 
@@ -100,7 +102,12 @@ Note: The Pro SDK custom item template will add the required daml with default v
    <insertComponent id="CustomItem_ProCustomItem1" className="ProCustomItem1">
      <content displayName="ProCustomItem 1" fileExtension="xyz123" isContainer="false" 
 			   keywords="ProCustomItem 1" 
-			   contextMenuID="CustomItem_ProCustomItem1_ContextMenu" />
+			   contextMenuID="CustomItem_ProCustomItem1_ContextMenu">
+         <filterFlags>
+            <!--Change this flag as needed. See FilterFlag enum. Example: AddToMap, DontBrowseFiles...-->
+            <type id="File" />
+          </filterFlags>
+        </content>
    </insertComponent>
  </updateCategory>
  ...

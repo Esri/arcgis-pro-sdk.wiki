@@ -3,14 +3,23 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/22/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
 <h2>Pack URI</h2> 
 
-To reference these image resources in your config.daml or XAML, build the Pack URI using the following syntax: `pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<FileNameHere>`. For example, the Pack URI for FavoriteStar16.png will be `pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/FavoriteStar16.png`
+To reference these image resources in your config.daml or XAML, build the Pack URI using the following syntax: 
+
+```xml
+<button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<ImageNameHere>"/>
+```
+
+For example, the Pack URI for FavoriteStar16.png will be 
+```xml
+<button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/FavoriteStar16.png"/>
+```
 <ul>
 <li><a href="#adgeodatabase.daml">ADGeoDatabase.daml</a></li>
 <li><a href="#adcore.daml">ADCore.daml</a></li>
@@ -23,6 +32,7 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <li><a href="#editing.daml">Editing.daml</a></li>
 <li><a href="#networkanalysisfacility.daml">NetworkAnalysisFacility.daml</a></li>
 <li><a href="#taskassistant.daml">TaskAssistant.daml</a></li>
+<li><a href="#sdk icons">SDK Icons</a></li>
 </ul>
 
 <h2><a id="adgeodatabase.daml">ADGeoDatabase.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -33,18 +43,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
-<td>FavoriteStar16.png</td>
+<td><span title="esri_catalog_CreateSceneLayerPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SceneLayerPackage32.png"></span></td>
+<td>SceneLayerPackage32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_addProjectItemToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
-<td>FavoriteStar16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_DatabasePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
-<td>GenericProperties16.png</td>
+<td><span title="esri_DatabasePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
 </tr>
 
 <tr>
@@ -63,8 +68,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_favoriteItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_favoriteItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -78,23 +83,28 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_folderConnectionAddButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAdd16.png"></span></td>
-<td>FolderConnectionAdd16.png</td>
+<td><span title="esri_folderConnectionAddButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAdd32.png"></span></td>
+<td>FolderConnectionAdd32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_folderConnectionMakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td>
-<td>GenericHome_B_16.png</td>
+<td><span title="esri_folderConnectionAddExistingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAdd32.png"></span></td>
+<td>FolderConnectionAdd32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_folderConnectionRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_folderConnectionMakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_32.png"></span></td>
+<td>GenericHome_B_32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_GDBAddParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_folderConnectionRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_GDBAddParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -103,18 +113,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_GDBCopy"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_GDBCreateAddressLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td>
 <td>GenericNewSparkleLarge16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_GDBCreateAnnotationFeatureClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassAnnotation16.png"></span></td>
-<td>GeodatabaseFeatureClassAnnotation16.png</td>
 </tr>
 
 <tr>
@@ -148,6 +148,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_GDBCreateNewGeoPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td>
+<td>GeodatabaseNew32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_GDBCreateNewPythonToolboxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxPythonNew16.png"></span></td>
 <td>GeoprocessingToolboxPythonNew16.png</td>
 </tr>
@@ -168,8 +173,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_GDBCreateParcelFabricButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_GDBCreateParcelFabricButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -208,13 +213,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_GDBMakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td>
-<td>GenericHome_B_16.png</td>
+<td><span title="esri_GDBMakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_32.png"></span></td>
+<td>GenericHome_B_32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_GDBNewDiagramTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_GDBNewDiagramTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -253,13 +258,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_GDBRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_GDBRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_geodatabase_AddExistingStatisticalDataCollectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAddFavorites32.png"></span></td>
-<td>FolderConnectionAddFavorites32.png</td>
+<td><span title="esri_GDBRemoveParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_GDBShapeFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShapefileEmpty32.png"></span></td>
+<td>ShapefileEmpty32.png</td>
 </tr>
 
 <tr>
@@ -318,28 +328,33 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_itemInfoAddPackageToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_geodatabase_refreshLocatorsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td>
+<td>GenericRefresh16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_itemInfoAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_itemInfoAddPackageToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_layoutItemPAGXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_itemInfoAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_locatorsConnectionRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_layoutItemPAGXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapItemMAPXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_locatorsConnectionRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapItemMAPXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -358,43 +373,23 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_AddOnlineStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_mapping_AddOnlineStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_AGSUserConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew32.png"></span></td>
+<td><span title="esri_mapping_AGSConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew32.png"></span></td>
 <td>ServerArcGISNew32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_AGSUserConnectionToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew32.png"></span></td>
+<td><span title="esri_mapping_AGSConnectionToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew32.png"></span></td>
 <td>ServerArcGISNew32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_mapping_annotationFeatureClassProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnnotationFeatureClassProperties16.png"></span></td>
 <td>AnnotationFeatureClassProperties16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_compositeLocatorProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
-<td>GeocodeAddressLocator16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_LocatorProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
-<td>GeocodeAddressLocator16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_portalLocatorProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
-<td>GeocodeAddressLocator16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_serverLocatorProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
-<td>GeocodeAddressLocator16.png</td>
 </tr>
 
 <tr>
@@ -438,8 +433,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_packageItemUnpackOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_packageItemUnpackOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -448,12 +443,12 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_projectItemAddAGSUserConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td>
+<td><span title="esri_projectItemAddAGSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td>
 <td>ServerArcGISNew16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_projectItemAddAGSUserConnectionToFavorites"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td>
+<td><span title="esri_projectItemAddAGSConnectionToFavorites"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td>
 <td>ServerArcGISNew16.png</td>
 </tr>
 
@@ -468,8 +463,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_projectItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_projectItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -503,13 +498,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_projectItemServerConnectionRefreshItemAsync"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td>
-<td>GenericRefresh16.png</td>
+<td><span title="esri_projectItemServerConnectionRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_projectItemServerConnectionRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_projectItemStatisticalDataCollectionRemove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
 </tr>
 
 <tr>
@@ -523,6 +518,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_reportItemRPTXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_SqlitePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
 <td>GenericProperties16.png</td>
 </tr>
@@ -533,8 +533,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_taskItemTaskImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_taskItemTaskImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
@@ -543,13 +543,23 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_webMapItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_webMapItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_WorkspaceDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView16.png"></span></td>
-<td>TableDomainsView16.png</td>
+<td><span title="esri_WorkspaceDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td>
+<td>TableDomainsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="BusinessAnalystContainerAddSubMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
+<td>GenericAdd16.png</td>
+</tr>
+
+<tr>
+<td><span title="BusinessAnalystContainerNewSubMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td>
+<td>GenericNewSparkleLarge16.png</td>
 </tr>
 
 <tr>
@@ -560,6 +570,16 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_insertToFavoritesMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd32.png"></span></td>
 <td>FavoriteStarAdd32.png</td>
+</tr>
+
+<tr>
+<td><span title="FolderConnectionProjectNewItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td>
+<td>GenericNewSparkleLarge32.png</td>
+</tr>
+
+<tr>
+<td><span title="GDBProjectNewItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td>
+<td>GenericNewSparkleLarge32.png</td>
 </tr>
 
 <tr>
@@ -582,6 +602,21 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
+<td>FavoriteStar16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_addProjectItemToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
+<td>FavoriteStar16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_addToProject"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_core_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
 <td>EditCopy32.png</td>
 </tr>
@@ -592,8 +627,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_core_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
-<td>GenericDeleteBlack32.png</td>
+<td><span title="esri_core_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
 </tr>
 
 <tr>
@@ -604,11 +639,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_core_editPasteSpecialButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
 <td>EditPaste32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_core_editRepairButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
-<td>GenericDeleteBlack32.png</td>
 </tr>
 
 <tr>
@@ -682,13 +712,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_core_Remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_core_refresh"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td>
+<td>GenericRefresh32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_core_rename"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil16.png"></span></td>
-<td>GenericPencil16.png</td>
+<td><span title="esri_core_Remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_rename"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td>
+<td>GenericPencil32.png</td>
 </tr>
 
 <tr>
@@ -719,6 +754,36 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_core_showProjectView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject32.png"></span></td>
 <td>ArcGISProject32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortCategory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortClear"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortDate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortKey"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortName"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
 </tr>
 
 <tr>
@@ -762,7 +827,32 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_core_addItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>GenericAddGreen32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_importItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>GenericImport32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_newItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td>
+<td>GenericNewSparkleLarge32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortColumns"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>SortCustom32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_core_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>EditPaste16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_create"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
 <td>EditPaste16.png</td>
 </tr>
 
@@ -970,11 +1060,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_cad_GeorefStartButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CadGeoreferencing-32.png"></span></td>
-<td>CadGeoreferencing-32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_datainterop_newETLTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FMEgpTool16.png"></span></td>
 <td>FMEgpTool16.png</td>
 </tr>
@@ -985,18 +1070,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_Add_ModelTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel16.png"></span></td>
-<td>GeoprocessingModel16.png</td>
+<td><span title="esri_geoprocessing_Add_ModelTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel32.png"></span></td>
+<td>GeoprocessingModel32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_Add_ScriptTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript16.png"></span></td>
-<td>GeoprocessingScript16.png</td>
+<td><span title="esri_geoprocessing_Add_ScriptTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td>
+<td>GeoprocessingScript32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_Add_Toolset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolset16.png"></span></td>
-<td>GeoprocessingToolset16.png</td>
+<td><span title="esri_geoprocessing_Add_Toolset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolset32.png"></span></td>
+<td>GeoprocessingToolset32.png</td>
 </tr>
 
 <tr>
@@ -1005,8 +1090,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_addToolboxFromFolderButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
-<td>GenericAdd32.png</td>
+<td><span title="esri_geoprocessing_DeleteSchedule"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>GenericDeleteRed16.png</td>
 </tr>
 
 <tr>
@@ -1030,6 +1115,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_geoprocessing_EditSchedule"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil16.png"></span></td>
+<td>GenericPencil16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_geoprocessing_editToolboxProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
 <td>GenericProperties16.png</td>
 </tr>
@@ -1050,6 +1140,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_geoprocessing_helpCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HelpSystemBlue16.png"></span></td>
+<td>HelpSystemBlue16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_geoprocessing_importSymbologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerImportSymbology32.png"></span></td>
 <td>LayerImportSymbology32.png</td>
 </tr>
@@ -1057,6 +1152,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_geoprocessing_ItemUnpackOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
 <td>GenericAdd16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_geoprocessing_makePythonScript"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript16.png"></span></td>
+<td>GeoprocessingScript16.png</td>
 </tr>
 
 <tr>
@@ -1090,8 +1190,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_ProjectItem_Toolbox_remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_geoprocessing_ProjectItem_Toolbox_remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>GenericDeleteBlack16.png</td>
 </tr>
 
 <tr>
@@ -1142,6 +1242,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_geoprocessing_sendToPythonWindow"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow16.png"></span></td>
 <td>GeoprocessingPythonWindowShow16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_geoprocessing_serviceInformation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Text_File16.png"></span></td>
+<td>Text_File16.png</td>
 </tr>
 
 <tr>
@@ -1220,8 +1325,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_Toolbox_MakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td>
-<td>GenericHome_B_16.png</td>
+<td><span title="esri_geoprocessing_Toolbox_MakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_32.png"></span></td>
+<td>GenericHome_B_32.png</td>
 </tr>
 
 <tr>
@@ -1230,43 +1335,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_georeferencing_CloseSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td>
-<td>Close32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_LoadControlPointsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
-<td>GenericImport32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_MoveToDisplayButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterGeoRefFitDisplay32.png"></span></td>
-<td>RasterGeoRefFitDisplay32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_ResetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td>
-<td>EditUndo_B_32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_SaveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
-<td>EditingSaveEdits_B_32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_SaveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td>
-<td>GenericSave32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_SaveToWorkspaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
-<td>EditingSaveEdits_B_32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_SetMapSRSButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CoordinateSystem32.png"></span></td>
-<td>CoordinateSystem32.png</td>
+<td><span title="esri_geoprocessing_toolsViewTabButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolbox32.png"></span></td>
+<td>GeoprocessingToolbox32.png</td>
 </tr>
 
 <tr>
@@ -1281,6 +1351,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 
 <tr>
 <td><span title="esri_modelbuilder_autoLayoutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAutoLayout32.png"></span></td>
+<td>ModelBuilderAutoLayout32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_modelbuilder_autoLayoutDiagramButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAutoLayout32.png"></span></td>
 <td>ModelBuilderAutoLayout32.png</td>
 </tr>
 
@@ -1335,8 +1410,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_modelbuilder_cutConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
-<td>EditCut16.png</td>
+<td><span title="esri_modelbuilder_cutConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
+<td>GenericDeleteRed16.png</td>
 </tr>
 
 <tr>
@@ -1365,6 +1440,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingScript32.png"></span></td>
+<td>GeoprocessingScript32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_modelbuilder_exportGroupToModel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td>
 <td>ModelBuilderNewModel32.png</td>
 </tr>
@@ -1372,11 +1452,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_modelbuilder_exportImageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel32.png"></span></td>
 <td>GeoprocessingModel32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_modelbuilder_exportReportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingTextSymbolTabFormatting32.png"></span></td>
-<td>LabelingTextSymbolTabFormatting32.png</td>
 </tr>
 
 <tr>
@@ -1585,6 +1660,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_modelbuilder_SentModelToPythonWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td>
+<td>GeoprocessingPythonWindowShow32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_modelbuilder_stopButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddStop32.png"></span></td>
 <td>ModelBuilderAddStop32.png</td>
 </tr>
@@ -1615,6 +1695,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_pnotebook_Save"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td>
+<td>GenericSave32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_geoprocessing_insertMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolbox32.png"></span></td>
 <td>GeoprocessingToolbox32.png</td>
 </tr>
@@ -1630,6 +1715,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_geoprocessing_Toolbox_AddMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td>
+<td>GenericNewSparkleLarge32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_modelbuilder_iteratorPalette"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td>
 <td>ModelBuilderIterator32.png</td>
 </tr>
@@ -1637,21 +1727,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_modelbuilder_utilitiesPalette"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddModelOnlyTools32.png"></span></td>
 <td>ModelBuilderAddModelOnlyTools32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_MoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
-<td>EditingMoveTool32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_RotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
-<td>EditingRotateTool32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_ScaleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingScaleTool32.png"></span></td>
-<td>EditingScaleTool32.png</td>
 </tr>
 
 <tr>
@@ -1702,11 +1777,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_geoprocessing_portal"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td>
 <td>GeoprocessingTool16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_georeferencing_PrepareGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
-<td>TextSymbolGroup16.png</td>
 </tr>
 
 <tr>
@@ -1790,11 +1860,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_geoprocessing_georeferencing_ControlLinkTablePane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterGeoRefControlPointTable16.png"></span></td>
-<td>RasterGeoRefControlPointTable16.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_geoprocessing_MBReportPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingModel16.png"></span></td>
 <td>GeoprocessingModel16.png</td>
 </tr>
@@ -1814,6 +1879,46 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_attributeRulesView_domainsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td>
+<td>TableDomainsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_attributeRulesView_fieldsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td>
+<td>TableFieldsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_attributeRulesView_saveRulesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
+<td>EditingSaveEdits_B_32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_attributeRulesView_subtypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td>
+<td>TableSubtypesView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_contingentValuesView_commitButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
+<td>EditingSaveEdits_B_32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_contingentvaluesview_domainsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td>
+<td>TableDomainsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_contingentvaluesview_fieldsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td>
+<td>TableFieldsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_contingentvaluesview_subtypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td>
+<td>TableSubtypesView32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_domainview_commitButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
 <td>EditingSaveEdits_B_32.png</td>
 </tr>
@@ -1821,26 +1926,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_domainview_createnewdomainButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainNew32.png"></span></td>
 <td>TableDomainNew32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_domainview_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_domainview_editCutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
-<td>EditCut16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_domainview_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
-<td>GenericDeleteBlack16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_domainview_editPasteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
-<td>EditPaste32.png</td>
 </tr>
 
 <tr>
@@ -1864,26 +1949,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_fieldview_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_fieldview_editCutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
-<td>EditCut16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_fieldview_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
-<td>GenericDeleteBlack16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_fieldview_editPasteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
-<td>EditPaste32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_fieldview_subtypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView32.png"></span></td>
 <td>TableSubtypesView32.png</td>
 </tr>
@@ -1899,18 +1964,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addCoreStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd16.png"></span></td>
-<td>StylexFileAdd16.png</td>
+<td><span title="esri_mapping_addCoreStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd32.png"></span></td>
+<td>StylexFileAdd32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addCoverageDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataAdd32.png"></span></td>
-<td>DataAdd32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_addCustomStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd16.png"></span></td>
-<td>StylexFileAdd16.png</td>
+<td><span title="esri_mapping_addCustomStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd32.png"></span></td>
+<td>StylexFileAdd32.png</td>
 </tr>
 
 <tr>
@@ -1924,23 +1984,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addFileDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataAdd32.png"></span></td>
-<td>DataAdd32.png</td>
+<td><span title="esri_mapping_addFromFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
+<td>AddContent32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addFromFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataAdd32.png"></span></td>
-<td>DataAdd32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_addGeoDatabaseDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseAdd32.png"></span></td>
-<td>GeodatabaseAdd32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_addQueryLayerDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQueryLayer32.png"></span></td>
-<td>SQLQueryLayer32.png</td>
+<td><span title="esri_mapping_addGDBErrorTablesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroup16.png"></span></td>
+<td>LayerGroup16.png</td>
 </tr>
 
 <tr>
@@ -1949,18 +1999,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addServiceDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerGenericAdd32.png"></span></td>
-<td>ServerGenericAdd32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_addToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericStarGreen16.png"></span></td>
-<td>GenericStarGreen16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_addXYDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoToXY32.png"></span></td>
-<td>GoToXY32.png</td>
+<td><span title="esri_mapping_addToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar32.png"></span></td>
+<td>FavoriteStar32.png</td>
 </tr>
 
 <tr>
@@ -1976,6 +2016,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_animationLockViewSizeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td>
 <td>MapFrame32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_animationOverlayPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>GenericOptions32.png</td>
 </tr>
 
 <tr>
@@ -1999,6 +2044,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_binningStatsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Statistics32.png"></span></td>
+<td>Statistics32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_bringForwardButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Bring_Forward32.png"></span></td>
 <td>Layer_Bring_Forward32.png</td>
 </tr>
@@ -2011,6 +2061,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_browseThumbnailButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport16.png"></span></td>
 <td>GenericImport16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_cameraPropertiesControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPictureSymbol32.png"></span></td>
+<td>ElementPictureSymbol32.png</td>
 </tr>
 
 <tr>
@@ -2046,6 +2101,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_clearSelectionLasPointsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected16.png"></span></td>
 <td>SelectionClearSelected16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_clearStandaloneTableSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td>
+<td>SelectionClearSelected32.png</td>
 </tr>
 
 <tr>
@@ -2089,13 +2149,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_copySelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
+<td><span title="esri_mapping_copySelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
+<td>EditCopy32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_copyStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
+<td><span title="esri_mapping_copyStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
+<td>EditCopy32.png</td>
 </tr>
 
 <tr>
@@ -2119,6 +2179,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_createSurfacesFromSourcesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
+<td>GenericAdd16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_createThumbnail"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
 <td>ItemThumbnailCreate32.png</td>
 </tr>
@@ -2129,8 +2194,28 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_cutStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
-<td>EditCut16.png</td>
+<td><span title="esri_mapping_CutFillDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_CutFillMoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
+<td>EditingMoveTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_cutFillPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td>
+<td>AttributesWindow32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_CutFillRotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
+<td>EditingRotateTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_cutStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut32.png"></span></td>
+<td>EditCut32.png</td>
 </tr>
 
 <tr>
@@ -2139,8 +2224,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_deleteStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_mapping_deleteStyleItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
 </tr>
 
 <tr>
@@ -2169,8 +2254,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_enablePopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool16.png"></span></td>
-<td>HTMLPopUpTool16.png</td>
+<td><span title="esri_mapping_enablePopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
+<td>HTMLPopUpTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_enableRangeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange32.png"></span></td>
+<td>MapRange32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_enableTimeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime32.png"></span></td>
+<td>MapTime32.png</td>
 </tr>
 
 <tr>
@@ -2209,8 +2304,43 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_flashSelectedKMLPlacemarks"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KMLFlashPlacemark32.png"></span></td>
-<td>KMLFlashPlacemark32.png</td>
+<td><span title="esri_mapping_flashSelectedKMLPlacemarks"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td>
+<td>GenericFlash16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_CloseSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td>
+<td>Close32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_LoadControlPointsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>GenericImport32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_ResetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td>
+<td>EditUndo_B_32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_SaveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
+<td>EditingSaveEdits_B_32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_SaveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td>
+<td>GenericSave32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_SaveToWorkspaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
+<td>EditingSaveEdits_B_32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeferenceing_StartSessionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CadGeoreferencing-32.png"></span></td>
+<td>CadGeoreferencing-32.png</td>
 </tr>
 
 <tr>
@@ -2224,11 +2354,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_gotoXY"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoToXY16.png"></span></td>
-<td>GoToXY16.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_mapping_gotoXYControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoToXY32.png"></span></td>
 <td>GoToXY32.png</td>
 </tr>
@@ -2239,8 +2364,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_groupSelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroup16.png"></span></td>
-<td>LayerGroup16.png</td>
+<td><span title="esri_mapping_groupSelectedLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerGroup32.png"></span></td>
+<td>LayerGroup32.png</td>
 </tr>
 
 <tr>
@@ -2259,33 +2384,28 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_importFileStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileImport16.png"></span></td>
-<td>StylxFileImport16.png</td>
+<td><span title="esri_mapping_importFileStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileImport32.png"></span></td>
+<td>StylxFileImport32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_importFileStylxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd16.png"></span></td>
-<td>StylexFileAdd16.png</td>
+<td><span title="esri_mapping_importFileStylxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd32.png"></span></td>
+<td>StylexFileAdd32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_importMapButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapDocumentImport32.png"></span></td>
-<td>MapDocumentImport32.png</td>
+<td><span title="esri_mapping_importPortalStylxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd32.png"></span></td>
+<td>StylexFileAdd32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_importMapLocalButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
-<td>GenericImport32.png</td>
+<td><span title="esri_mapping_importStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileImport32.png"></span></td>
+<td>StylxFileImport32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_importPortalStylxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd16.png"></span></td>
-<td>StylexFileAdd16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_importStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileImport16.png"></span></td>
-<td>StylxFileImport16.png</td>
+<td><span title="esri_mapping_importStyleRibbonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileImport32.png"></span></td>
+<td>StylxFileImport32.png</td>
 </tr>
 
 <tr>
@@ -2394,8 +2514,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_labelConvertLayerLabelsToAnnoMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingConvertToAnnotation32.png"></span></td>
+<td>LabelingConvertToAnnotation32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_labelFeatureLayerEnableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingOnOff32.png"></span></td>
 <td>LabelingOnOff32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_labelingOptionsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
+<td>GenericOptions16.png</td>
 </tr>
 
 <tr>
@@ -2406,6 +2536,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_labelKMLLayerEnableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingOnOff32.png"></span></td>
 <td>LabelingOnOff32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_labelLockButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingLockLabels32.png"></span></td>
+<td>LabelingLockLabels32.png</td>
 </tr>
 
 <tr>
@@ -2459,8 +2594,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_layerFlickerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker16.png"></span></td>
-<td>EffectsFlicker16.png</td>
+<td><span title="esri_mapping_layerFlickerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsFlicker32.png"></span></td>
+<td>EffectsFlicker32.png</td>
 </tr>
 
 <tr>
@@ -2474,8 +2609,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_localFeatureCacheClearCache"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch16.png"></span></td>
-<td>SelectionSwitch16.png</td>
+<td><span title="esri_mapping_localFeatureCacheClearCache"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch32.png"></span></td>
+<td>SelectionSwitch32.png</td>
 </tr>
 
 <tr>
@@ -2504,18 +2639,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_ManageStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CogWheel16.png"></span></td>
-<td>CogWheel16.png</td>
+<td><span title="esri_mapping_ManageStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CogWheel32.png"></span></td>
+<td>CogWheel32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_mapping_map2DViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map32.png"></span></td>
 <td>Map32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_mapContextMenu_ExportMap"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td>
-<td>GenericExport32.png</td>
 </tr>
 
 <tr>
@@ -2559,8 +2689,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_mapContextMenuRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td>
-<td>GenericDeleteRed16.png</td>
+<td><span title="esri_mapping_mapContextMenuRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
 </tr>
 
 <tr>
@@ -2569,8 +2699,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_mapPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
-<td>GenericProperties16.png</td>
+<td><span title="esri_mapping_mapPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
 </tr>
 
 <tr>
@@ -2664,8 +2794,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_newMobileStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MobileStyleNew16.png"></span></td>
-<td>MobileStyleNew16.png</td>
+<td><span title="esri_mapping_newMobileStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MobileStyleNew32.png"></span></td>
+<td>MobileStyleNew32.png</td>
 </tr>
 
 <tr>
@@ -2689,8 +2819,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_newStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileNew16.png"></span></td>
-<td>StylxFileNew16.png</td>
+<td><span title="esri_mapping_newStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileNew32.png"></span></td>
+<td>StylxFileNew32.png</td>
 </tr>
 
 <tr>
@@ -2766,6 +2896,21 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_prevExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td>
 <td>GenericBlueLeftArrowLongTail16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_ProfileFinishButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark32.png"></span></td>
+<td>GenericCheckMark32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_ProfileMoveAwayButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlackArrowUpLongTail32.png"></span></td>
+<td>GenericBlackArrowUpLongTail32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_ProfileScaleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingScaleTool32.png"></span></td>
+<td>EditingScaleTool32.png</td>
 </tr>
 
 <tr>
@@ -2849,8 +2994,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_saveToStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_16.png"></span></td>
-<td>EditingSaveEdits_B_16.png</td>
+<td><span title="esri_mapping_saveToStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td>
+<td>EditingSaveEdits_B_32.png</td>
 </tr>
 
 <tr>
@@ -2865,6 +3010,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 
 <tr>
 <td><span title="esri_mapping_selectAllSceneLayerSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll32.png"></span></td>
+<td>SelectionSelectAll32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_selectAllStandaloneTableSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll32.png"></span></td>
 <td>SelectionSelectAll32.png</td>
 </tr>
 
@@ -2884,12 +3034,22 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_selectedBinningLayerPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td>
+<td>LayerProperties32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_selectedElevationSourcePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties32.png"></span></td>
 <td>LayerProperties32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_mapping_selectedLayerDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td>
+<td>TableDomainsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_selectedLayerFieldsGroupDialogButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td>
 <td>TableDomainsView32.png</td>
 </tr>
 
@@ -2915,6 +3075,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 
 <tr>
 <td><span title="esri_mapping_selectedTablePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_selectedVideoPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
 <td>GenericProperties32.png</td>
 </tr>
 
@@ -2954,8 +3119,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_showCandidateDetails"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
+<td>HTMLPopUpTool32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_showKMLPopup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
 <td>HTMLPopUpTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_showLayerBinsSymbologyDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td>GenericLayerSymbology32.png</td>
 </tr>
 
 <tr>
@@ -2966,6 +3141,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_showLocateDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Find32.png"></span></td>
 <td>Find32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_showPointCloudLayerSymbologyDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td>GenericLayerSymbology32.png</td>
 </tr>
 
 <tr>
@@ -3034,6 +3214,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_snappingToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowListBySnapping32.png"></span></td>
+<td>ContentsWindowListBySnapping32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_steppedAppendTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimSteppedTransition32.png"></span></td>
 <td>AnimSteppedTransition32.png</td>
 </tr>
@@ -3059,17 +3244,12 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_styleViewIcon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewGallery32.png"></span></td>
-<td>ViewGallery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_mapping_styleViewList"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewDetails_B_32.png"></span></td>
-<td>ViewDetails_B_32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_mapping_switchLayerSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch32.png"></span></td>
+<td>SelectionSwitch32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_switchStandaloneTableSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSwitch32.png"></span></td>
 <td>SelectionSwitch32.png</td>
 </tr>
 
@@ -3119,8 +3299,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_UpgradeStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade16.png"></span></td>
-<td>GenericUpgrade16.png</td>
+<td><span title="esri_mapping_UpgradeStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade32.png"></span></td>
+<td>GenericUpgrade32.png</td>
 </tr>
 
 <tr>
@@ -3144,6 +3324,96 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_voxelIsosurface_excludeFromSlicesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurface_lockColorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurface_modifyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurface_pinButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurface_removeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurfaces_removeAllGroupIsosurfacesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelIsosurfaces_removeAllIsosurfacesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelLayer_createIsosurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelLayer_createIsosurfaceButton2"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSection_createButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSection_CreateForVariableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSection_removeAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSection_removeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSection_SyncWithSymbologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSlice_createButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSlice_editButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSlice_removeAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_voxelSlice_removeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_wizardGeocodeTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator32.png"></span></td>
 <td>GeocodeAddressLocator32.png</td>
 </tr>
@@ -3154,8 +3424,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_zoomToCandidateLocation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric_B_32.png"></span></td>
-<td>ZoomGeneric_B_32.png</td>
+<td><span title="esri_mapping_zoomToCandidateLocation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_ZoomToElevationSourceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td>
+<td>LayerZoomTo16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_ZoomToElevationSurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo16.png"></span></td>
+<td>LayerZoomTo16.png</td>
 </tr>
 
 <tr>
@@ -3169,8 +3449,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_zoomToSelectedKMLFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KMLZoomToNode32.png"></span></td>
-<td>KMLZoomToNode32.png</td>
+<td><span title="esri_mapping_zoomToSelectedKMLFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
 </tr>
 
 <tr>
@@ -3214,26 +3494,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_subtypeview_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td>
-<td>EditCopy16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_subtypeview_editCutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut16.png"></span></td>
-<td>EditCut16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_subtypeview_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
-<td>GenericDeleteBlack16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_subtypeview_editPasteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
-<td>EditPaste32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_subtypeview_editRedo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_32.png"></span></td>
 <td>EditRedo_B_32.png</td>
 </tr>
@@ -3249,8 +3509,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_versionview_ChangeToSelectedVersionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionChange32.png"></span></td>
-<td>VersionChange32.png</td>
+<td><span title="esri_versionview_ChangeToSelectedVersionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ChangeVersion32.png"></span></td>
+<td>ChangeVersion32.png</td>
 </tr>
 
 <tr>
@@ -3289,11 +3549,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_addDataMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td>
-<td>AddContent32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_mapping_addStyleMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylexFileAdd32.png"></span></td>
 <td>StylexFileAdd32.png</td>
 </tr>
@@ -3314,8 +3569,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_labelingOptionsMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingProperties16.png"></span></td>
-<td>LabelingProperties16.png</td>
+<td><span title="esri_mapping_labelingOptionsMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingProperties32.png"></span></td>
+<td>LabelingProperties32.png</td>
 </tr>
 
 <tr>
@@ -3329,7 +3584,17 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_layercandidate_multiselection_menu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder32.png"></span></td>
+<td>StylesFolder32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_locatecandidate_menu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder32.png"></span></td>
+<td>StylesFolder32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_locatecandidate_multiselection_menu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder32.png"></span></td>
 <td>StylesFolder32.png</td>
 </tr>
 
@@ -3359,6 +3624,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_createProfileViewTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DAnalystInterpolateProfileGraphCreate32.png"></span></td>
+<td>3DAnalystInterpolateProfileGraphCreate32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_elevationSurfaceSwipeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsSwipe32.png"></span></td>
 <td>EffectsSwipe32.png</td>
 </tr>
@@ -3374,8 +3644,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_graphicalSelectTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionProperties32.png"></span></td>
-<td>SelectionProperties32.png</td>
+<td><span title="esri_mapping_georeference_MoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
+<td>EditingMoveTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_RotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
+<td>EditingRotateTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_ScaleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingScaleTool32.png"></span></td>
+<td>EditingScaleTool32.png</td>
 </tr>
 
 <tr>
@@ -3479,6 +3759,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_voxelLayer_sliceTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_labelClassInBeyondComboBox"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerScaleMax16.png"></span></td>
 <td>LayerScaleMax16.png</td>
 </tr>
@@ -3564,6 +3849,26 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_binningLayerDrawingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td>GenericLayerSymbology16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_binningSizeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlackUpArrowNoTail16.png"></span></td>
+<td>GenericBlackUpArrowNoTail16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_binningSummaryGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Statistics16.png"></span></td>
+<td>Statistics16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_binningThresholdGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapReferenceScale16.png"></span></td>
+<td>MapReferenceScale16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_currentRange"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
 <td>MapRange16.png</td>
 </tr>
@@ -3571,6 +3876,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_currentTime"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime16.png"></span></td>
 <td>MapTime16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_designView_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>EditPaste16.png</td>
 </tr>
 
 <tr>
@@ -3606,6 +3916,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_geocodeToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td>
 <td>GeocodeAddressLocator16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_georeference_PrepareGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
+<td>TextSymbolGroup16.png</td>
 </tr>
 
 <tr>
@@ -3714,8 +4029,23 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_lightingAndShading_LAS_PCL"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td>
+<td>LayerFaceCullingHideBack16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_lightingAndShadingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td>
+<td>LayerFaceCullingHideBack16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_mapGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent16.png"></span></td>
 <td>AddContent16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_mdimRasterLayerAnalysisGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterIScientificVariables16.png"></span></td>
+<td>RasterIScientificVariables16.png</td>
 </tr>
 
 <tr>
@@ -3736,6 +4066,26 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_mapping_offlineGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterBandCombinationLandUse16.png"></span></td>
 <td>RasterBandCombinationLandUse16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_organizeStyles"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>EditPaste16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_pointCloudLayerAppearanceDrawingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td>
+<td>GenericLayerSymbology16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_pointCloudLayerAppearancePointThinningGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PointDensity16.png"></span></td>
+<td>PointDensity16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_range"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRange16.png"></span></td>
+<td>MapRange16.png</td>
 </tr>
 
 <tr>
@@ -3829,6 +4179,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_time"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapTime16.png"></span></td>
+<td>MapTime16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_timePlayback"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliderPlay16.png"></span></td>
 <td>SliderPlay16.png</td>
 </tr>
@@ -3854,8 +4209,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_viewClippingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingClipFeatures16.png"></span></td>
+<td>EditingClipFeatures16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_viewGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td>
 <td>Map16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_project_mapping_home"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td>StylesFolder16.png</td>
 </tr>
 
 <tr>
@@ -3864,7 +4229,17 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_project_styles_home"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td><span title="esri_project_styles_create"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td>StylesFolder16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_project_styles_manage"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
+<td>StylesFolder16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_project_styles_project"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolder16.png"></span></td>
 <td>StylesFolder16.png</td>
 </tr>
 
@@ -3879,13 +4254,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_attributeRules_addRuleGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
+<td>GenericAdd32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_basemapGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td>
 <td>Basemap32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_mapping_bookmarksNavigateGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkCreate32.png"></span></td>
-<td>BookmarkCreate32.png</td>
+<td><span title="esri_mapping_bookmarksNavigateGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Bookmark32.png"></span></td>
+<td>Bookmark32.png</td>
 </tr>
 
 <tr>
@@ -3914,7 +4294,17 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_layerBinsSymbologyGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td>GenericLayerSymbology32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_layerSymbologyGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td>GenericLayerSymbology32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_mapping_pointCloudLayerSymbologyGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
 <td>GenericLayerSymbology32.png</td>
 </tr>
 
@@ -3974,6 +4364,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_mapping_voxelLayerSymbologyGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
+<td>GenericLayerSymbology32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_mapping_wmsSubLayerSymbologyGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td>
 <td>GenericLayerSymbology32.png</td>
 </tr>
@@ -3999,8 +4394,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_mapping_versionsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView16.png"></span></td>
-<td>TableDomainsView16.png</td>
+<td><span title="esri_mapping_versionsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager16.png"></span></td>
+<td>VersionManager16.png</td>
 </tr>
 
 </table>
@@ -4188,11 +4583,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_workflow_workflowConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnectionAdd32.png"></span></td>
-<td>WorkflowConnectionAdd32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_workflow_workflowConnectionContextMenuAddUserToGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
 <td>User16.png</td>
 </tr>
@@ -4352,6 +4742,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_addVerticesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAddVertex32.png"></span></td>
+<td>EditingAddVertex32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_alignBottom"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignBottom16.png"></span></td>
 <td>ElementAlignBottom16.png</td>
 </tr>
@@ -4407,13 +4802,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_layouts_colorNullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>EmptyColor32.png</td>
+<td><span title="esri_layouts_clearSketchButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchDiscard32.png"></span></td>
+<td>EditingSketchDiscard32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_layouts_colorSelectorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td>
 <td>ColorSelector32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_continueVerticesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditLine32.png"></span></td>
+<td>EditingEditLine32.png</td>
 </tr>
 
 <tr>
@@ -4424,6 +4824,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_createNewSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodNew16.png"></span></td>
 <td>SelectionMethodNew16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_createThumbnail"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
+<td>ItemThumbnailCreate32.png</td>
 </tr>
 
 <tr>
@@ -4472,6 +4877,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_defaultSlopeGuideStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_defaultTextStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
 <td>GenericProperties32.png</td>
 </tr>
@@ -4479,6 +4889,16 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_defineSeries"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapSeries32.png"></span></td>
 <td>MapSeries32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_DeleteVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
+<td>GenericDeleteBlack32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_deleteVerticesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDeleteVertex32.png"></span></td>
+<td>EditingDeleteVertex32.png</td>
 </tr>
 
 <tr>
@@ -4497,6 +4917,16 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_editVerticesContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditVertices32.png"></span></td>
+<td>EditingEditVertices32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_EditVerticesContinue"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditLine32.png"></span></td>
+<td>EditingEditLine32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_elevationGuideBarStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
 <td>GenericProperties32.png</td>
 </tr>
@@ -4507,8 +4937,33 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_finishSketchButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
+<td>EditingSketchFinish32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_groupSelectedElementsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementGroup16.png"></span></td>
 <td>ElementGroup16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_importMap"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapDocumentImport32.png"></span></td>
+<td>MapDocumentImport32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_importMapContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapDocumentImport32.png"></span></td>
+<td>MapDocumentImport32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_importThumbnail"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>GenericImport32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_InsertVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
+<td>GenericAdd32.png</td>
 </tr>
 
 <tr>
@@ -4547,6 +5002,21 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_MoveContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
+<td>EditingXYZDeltaContructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_MoveToContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZAbsoluteContructor32.png"></span></td>
+<td>EditingXYZAbsoluteContructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_moveVerticesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSelectVertexLassoTool32.png"></span></td>
+<td>EditingSelectVertexLassoTool32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_navigateContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td>
 <td>LayoutNavigateTool32.png</td>
 </tr>
@@ -4557,28 +5027,8 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_layouts_newMapFrameButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNew32.png"></span></td>
-<td>MapFrameNew32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_newNorthArrowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow32.png"></span></td>
-<td>NorthArrow32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_newScaleBarButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBar32.png"></span></td>
-<td>ScaleBar32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_layouts_northArrowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
 <td>GenericProperties32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_outlineColorNullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>EmptyColor32.png</td>
 </tr>
 
 <tr>
@@ -4599,11 +5049,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_pageNavigate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementsZoomToSelected16.png"></span></td>
 <td>ElementsZoomToSelected16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_pageNavigateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td>
-<td>LayoutNavigateTool32.png</td>
 </tr>
 
 <tr>
@@ -4647,13 +5092,13 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_layouts_projectContainer_ImportPAGX"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport16.png"></span></td>
-<td>GenericImport16.png</td>
+<td><span title="esri_layouts_printMapSeries"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPrint16.png"></span></td>
+<td>GenericPrint16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_layouts_projectContainer_NewLayout"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNew16.png"></span></td>
-<td>LayoutNew16.png</td>
+<td><span title="esri_layouts_projectContainer_NewLayout"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNew32.png"></span></td>
+<td>LayoutNew32.png</td>
 </tr>
 
 <tr>
@@ -4667,7 +5112,7 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_layouts_projectItem_OpenLayoutView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layout16.png"></span></td>
+<td><span title="esri_layouts_projectItem_OpenLayout"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layout16.png"></span></td>
 <td>Layout16.png</td>
 </tr>
 
@@ -4702,7 +5147,17 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_ReverseDirectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFlipLine32.png"></span></td>
+<td>EditingFlipLine32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_saveAsDefaultLegendItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolderOpenState32.png"></span></td>
+<td>StylesFolderOpenState32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_saveAsDefaultTableFrameField"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylesFolderOpenState32.png"></span></td>
 <td>StylesFolderOpenState32.png</td>
 </tr>
 
@@ -4802,6 +5257,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_showSlopeGuideStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_showTextSymbolDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
 <td>GenericProperties32.png</td>
 </tr>
@@ -4812,13 +5272,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_layouts_tableOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDBase32.png"></span></td>
-<td>TableDBase32.png</td>
+<td><span title="esri_layouts_slopeGuideStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_layouts_textColorNullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyColor32.png"></span></td>
-<td>EmptyColor32.png</td>
+<td><span title="esri_layouts_slopeGuideStyleDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_tableOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDBase32.png"></span></td>
+<td>TableDBase32.png</td>
 </tr>
 
 <tr>
@@ -4842,18 +5307,23 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_topoNorthArrowStyleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_ungroupSelectedElementsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementUnGroup16.png"></span></td>
 <td>ElementUnGroup16.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_reports_addGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td>
-<td>GenericAdd16.png</td>
+<td><span title="esri_mapping_mapContextMenu_ExportMap"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td>
+<td>GenericExport32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_reports_addStdDevStatisticButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StandardDeviation16.png"></span></td>
-<td>StandardDeviation16.png</td>
+<td><span title="esri_reports_clearSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutClearSelected32.png"></span></td>
+<td>LayoutClearSelected32.png</td>
 </tr>
 
 <tr>
@@ -4862,13 +5332,18 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
-<td><span title="esri_reports_openFieldsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td>
-<td>TableFieldsView32.png</td>
+<td><span title="esri_reports_navigateContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td>
+<td>LayoutNavigateTool32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_reports_openWatermarksButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OverlayWatermarkPreset32.png"></span></td>
-<td>OverlayWatermarkPreset32.png</td>
+<td><span title="esri_reports_pageZoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutZoomWholePage16.png"></span></td>
+<td>LayoutZoomWholePage16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_projectContainer_importReportFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport16.png"></span></td>
+<td>GenericImport16.png</td>
 </tr>
 
 <tr>
@@ -4887,18 +5362,38 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_reports_reportPageSetupPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
+<td>GenericProperties16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_reportPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td>
+<td>GenericProperties16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_selectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectAll32.png"></span></td>
+<td>LayoutSelectAll32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_showElementDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td>
+<td>GenericProperties32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_zoomToActiveSection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementsZoomToSelected16.png"></span></td>
+<td>ElementsZoomToSelected16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_alignMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td>
 <td>ElementAlign32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_reports_statisticsMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSummaryStatistics32.png"></span></td>
-<td>TableSummaryStatistics32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_reports_statisticsMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSummaryStatistics32.png"></span></td>
-<td>TableSummaryStatistics32.png</td>
+<td><span title="esri_layouts_editVerticesTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditVertices32.png"></span></td>
+<td>EditingEditVertices32.png</td>
 </tr>
 
 <tr>
@@ -4912,6 +5407,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_newChartFrameTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/New_Chart32.png"></span></td>
+<td>New_Chart32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_newCircleParagraphTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircleText32.png"></span></td>
 <td>ElementCircleText32.png</td>
 </tr>
@@ -4919,11 +5419,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_newCircleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td>
 <td>ElementCircle32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_newDynamicTextTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangleText32.png"></span></td>
-<td>ElementRectangleText32.png</td>
 </tr>
 
 <tr>
@@ -4949,6 +5444,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_newLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLine32.png"></span></td>
 <td>ElementLine32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_newNorthArrowTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow32.png"></span></td>
+<td>NorthArrow32.png</td>
 </tr>
 
 <tr>
@@ -4992,6 +5492,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_newScaleBarTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBar32.png"></span></td>
+<td>ScaleBar32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_newSplinedTextTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementSplinedText32.png"></span></td>
 <td>ElementSplinedText32.png</td>
 </tr>
@@ -5019,16 +5524,6 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_reshapeMapFrameEllipseTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReshapeMapFrameEllipse32.png"></span></td>
 <td>ReshapeMapFrameEllipse32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_reshapeMapFrameLassoTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNewLasso32.png"></span></td>
-<td>MapFrameNewLasso32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_layouts_reshapeMapFramePolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNewPolygon32.png"></span></td>
-<td>MapFrameNewPolygon32.png</td>
 </tr>
 
 <tr>
@@ -5062,6 +5557,71 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_reports_addStdDevStatisticTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StandardDeviation32.png"></span></td>
+<td>StandardDeviation32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newBezierCurveTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCurve32.png"></span></td>
+<td>ElementCurve32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newCircleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td>
+<td>ElementCircle32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newEllipseTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td>
+<td>ElementEllipse32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newFieldElementTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td>
+<td>TableFieldsView32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newLassoTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLasso32.png"></span></td>
+<td>ElementLasso32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementLine32.png"></span></td>
+<td>ElementLine32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newOpenLassoTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td>
+<td>ElementFreehand32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newPictureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture32.png"></span></td>
+<td>Picture32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newPointTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementMarker32.png"></span></td>
+<td>ElementMarker32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygon32.png"></span></td>
+<td>ElementPolygon32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newRectangleParagraphTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangleText32.png"></span></td>
+<td>ElementRectangleText32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_newRectangleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td>
+<td>ElementRectangle32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_reshapeMapFrameSource_Existing"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectOpenState16.png"></span></td>
 <td>ArcGISProjectOpenState16.png</td>
 </tr>
@@ -5079,6 +5639,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_borderFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td>
 <td>SymbolSymbolTab16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_editGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMarkBlueCircleOn32.png"></span></td>
+<td>GenericCheckMarkBlueCircleOn32.png</td>
 </tr>
 
 <tr>
@@ -5157,6 +5722,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_reviewGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMarkBlueCircleOn32.png"></span></td>
+<td>GenericCheckMarkBlueCircleOn32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_scaleBarDivisionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarDivisions16.png"></span></td>
 <td>ScaleBarDivisions16.png</td>
 </tr>
@@ -5197,6 +5767,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_layouts_slopeGuideFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td>
+<td>SymbolGroup16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_layouts_subElementGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CurrentSelectionGroup16.png"></span></td>
 <td>CurrentSelectionGroup16.png</td>
 </tr>
@@ -5204,6 +5779,11 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_textFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td>
 <td>TextSymbolGroup16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_layouts_thumbnailGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate16.png"></span></td>
+<td>ItemThumbnailCreate16.png</td>
 </tr>
 
 <tr>
@@ -5222,8 +5802,28 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 </tr>
 
 <tr>
+<td><span title="esri_reports_insertGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td>
+<td>Picture16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_insertTextGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td>
+<td>ElementText16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_reports_pageDesignGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td>
 <td>LayoutPortrait16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_pageNavigateGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td>
+<td>LayoutNavigateTool16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool16.png"></span></td>
+<td>LayoutSelectTool16.png</td>
 </tr>
 
 <tr>
@@ -5289,6 +5889,21 @@ To reference these image resources in your config.daml or XAML, build the Pack U
 <tr>
 <td><span title="esri_layouts_seriesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapSeries32.png"></span></td>
 <td>MapSeries32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_dynamicTextGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td>
+<td>ElementDynamicText32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_pageOrientationGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutOrientation32.png"></span></td>
+<td>LayoutOrientation32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_reports_pageSizeGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSize16.png"></span></td>
+<td>LayoutSize16.png</td>
 </tr>
 
 <tr>
@@ -5398,6 +6013,16 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_Attributes_OpenPinnedPopupSelectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
+<td>HTMLPopUpTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_Attributes_OpenPopupSelectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td>
+<td>HTMLPopUpTool32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_Attributes_OpenTableContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen32.png"></span></td>
 <td>TableOpen32.png</td>
 </tr>
@@ -5463,8 +6088,18 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_clearSlice"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_ClipCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingClipFeatures32.png"></span></td>
 <td>EditingClipFeatures32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ConstantElevationModeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingConstantZ32.png"></span></td>
+<td>EditingConstantZ32.png</td>
 </tr>
 
 <tr>
@@ -5488,6 +6123,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_CreateRasterClassifyObjectTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchTool32.png"></span></td>
+<td>EditingSketchTool32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_CycleThroughFindText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
 <td>EditingSketchFinish32.png</td>
 </tr>
@@ -5505,6 +6145,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_DeleteVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td>
 <td>GenericDeleteBlack32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_DeleteVertices_Command"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
 </tr>
 
 <tr>
@@ -5528,6 +6173,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_DirectionDistanceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDirectionDistanceConstructor32.png"></span></td>
+<td>EditingDirectionDistanceConstructor32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_DirectionDistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceDirectionConstructor32.png"></span></td>
 <td>EditingDistanceDirectionConstructor32.png</td>
 </tr>
@@ -5540,6 +6190,21 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_DistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceConstructor32.png"></span></td>
 <td>EditingDistanceConstructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_DistanceDistanceCommitSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
+<td>EditingXYZDeltaContructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_DistanceDistanceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceDistanceConstructor32.png"></span></td>
+<td>EditingDistanceDistanceConstructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_DistanceDistanceSwitchSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
+<td>EditingXYZDeltaContructor32.png</td>
 </tr>
 
 <tr>
@@ -5560,6 +6225,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_EditVerticesContinue"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditLine32.png"></span></td>
 <td>EditingEditLine32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_editVerticesCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditVertices32.png"></span></td>
+<td>EditingEditVertices32.png</td>
 </tr>
 
 <tr>
@@ -5638,8 +6308,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_errorInspectorPanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToRow16.png"></span></td>
-<td>TablePanToRow16.png</td>
+<td><span title="esri_editing_errorInspectorPanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td>
+<td>PanTool_B_16.png</td>
 </tr>
 
 <tr>
@@ -5678,8 +6348,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_errorInspectorZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoRow16.png"></span></td>
-<td>TableZoomtoRow16.png</td>
+<td><span title="esri_editing_errorInspectorZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
 </tr>
 
 <tr>
@@ -5693,8 +6363,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_ExportTraverse"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td>
+<td>GenericExport32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_ExtendTrimFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExtendTrim32.png"></span></td>
 <td>EditingExtendTrim32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_Fillet"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFilletTool32.png"></span></td>
+<td>EditingFilletTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_FilletRadiusContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRadius32.png"></span></td>
+<td>EditingRadius32.png</td>
 </tr>
 
 <tr>
@@ -5708,8 +6393,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_FlashFeatureButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Flash32.png"></span></td>
-<td>Flash32.png</td>
+<td><span title="esri_editing_FollowFeatureOptionsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>GenericOptions32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_GeneralizeCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGeneralize32.png"></span></td>
+<td>EditingGeneralize32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_geometryViewClearSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableClearSelection16.png"></span></td>
+<td>TableClearSelection16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_geometryViewSelectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSelectAll16.png"></span></td>
+<td>TableSelectAll16.png</td>
 </tr>
 
 <tr>
@@ -5748,8 +6448,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_HideVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
+<td>EditingTraceTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ImportTraverse"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>GenericImport32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_InsertVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td>
 <td>GenericAdd32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_IntersectionConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingIntersectionConstructor32.png"></span></td>
+<td>EditingIntersectionConstructor32.png</td>
 </tr>
 
 <tr>
@@ -5758,8 +6473,43 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_LineIntersection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineIntersectionTool32.png"></span></td>
+<td>EditingLineIntersectionTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_LineIntersectionCommitSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
+<td>EditingXYZDeltaContructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_LineIntersectionCycleSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
+<td>EditingXYZDeltaContructor32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_MakeOnlyEditableLayerCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OnlyEditableLayer32.png"></span></td>
 <td>OnlyEditableLayer32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_manage_records_DeleteRecords"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_manage_records_RecordAttributes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpenSelected32.png"></span></td>
+<td>TableOpenSelected32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_manage_records_RecordProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail32.png"></span></td>
+<td>GenericBlueRightArrowLongTail32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_manage_records_SelectRecords"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td>
+<td>SelectionSelectTool32.png</td>
 </tr>
 
 <tr>
@@ -5768,8 +6518,18 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_MirrorDistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceConstructor32.png"></span></td>
+<td>EditingDistanceConstructor32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_MoveContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td>
 <td>EditingXYZDeltaContructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_moveCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
+<td>EditingMoveTool32.png</td>
 </tr>
 
 <tr>
@@ -5798,8 +6558,28 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_parcelAddToActiveRecord"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDuplicateVertical32.png"></span></td>
-<td>EditingDuplicateVertical32.png</td>
+<td><span title="esri_editing_parcel_HUD_ActiveRecordAttributeTable"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpenSelected32.png"></span></td>
+<td>TableOpenSelected32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_parcel_HUD_ActiveRecordProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail32.png"></span></td>
+<td>GenericBlueRightArrowLongTail32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_parcel_HUD_SelectActiveRecord"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td>
+<td>SelectionSelectTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_part_DeleteCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_part_SelectAllCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll32.png"></span></td>
+<td>SelectionSelectAll32.png</td>
 </tr>
 
 <tr>
@@ -5813,13 +6593,18 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_RadiusContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRadius32.png"></span></td>
-<td>EditingRadius32.png</td>
+<td><span title="esri_editing_PointConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td>
+<td>EditingPointTool32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_editing_rematchAllAddresses"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
+<td><span title="esri_editing_PushPullCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/multipatch-editor-32.png"></span></td>
+<td>multipatch-editor-32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_RadiusContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRadius32.png"></span></td>
+<td>EditingRadius32.png</td>
 </tr>
 
 <tr>
@@ -5828,42 +6613,17 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_rematchMapAllSuggestions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric_B_32.png"></span></td>
-<td>ZoomGeneric_B_32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryCustom"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryMatchedTied"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryScoreAbove80"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryScoreBelow80"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryUnmatched"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_rematchQueryUnmatchedTied"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td>
-<td>GenericQuery32.png</td>
+<td><span title="esri_editing_rematchMapAllSuggestions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_editing_ReplaceGeometry"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td>
+<td>EditingReplaceGeometry32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_replaceGeometryCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td>
 <td>EditingReplaceGeometry32.png</td>
 </tr>
 
@@ -5873,7 +6633,22 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_ReplacePoint"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td>
+<td>EditingPointTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ReplacePointAtLineEndPoints"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointAtEndofLine32.png"></span></td>
+<td>EditingPointAtEndofLine32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_ReshapeCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReshapeFeatureTool32.png"></span></td>
+<td>EditingReshapeFeatureTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_reshapeCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReshapeFeatureTool32.png"></span></td>
 <td>EditingReshapeFeatureTool32.png</td>
 </tr>
 
@@ -5928,7 +6703,12 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_ShowErrorInspector"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
+<td><span title="esri_editing_ShowErrorInspectorBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
+<td>ErrorInspector32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ShowGdbErrorsErrorInspectorBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td>
 <td>ErrorInspector32.png</td>
 </tr>
 
@@ -5953,6 +6733,21 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_ShowVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
+<td>EditingTraceTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_SketchCircleLine"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td>
+<td>ElementCircle32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_SketchCirclePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td>
+<td>ElementCircle32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_SmallCapsText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
 <td>EditingSketchFinish32.png</td>
 </tr>
@@ -5963,8 +6758,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_splitCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitFeaturesTool32.png"></span></td>
+<td>EditingSplitFeaturesTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_SplitOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>GenericOptions32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_SquareAndFinishCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchSquareAndFinish32.png"></span></td>
 <td>EditingSketchSquareAndFinish32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_standaloneTable_openSelectedTablePaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpenSelected32.png"></span></td>
+<td>TableOpenSelected32.png</td>
 </tr>
 
 <tr>
@@ -5978,7 +6788,12 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_StretchTopology"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStretchProportional32.png"></span></td>
+<td><span title="esri_editing_StreamingOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>GenericOptions32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_StretchVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStretchProportional32.png"></span></td>
 <td>EditingStretchProportional32.png</td>
 </tr>
 
@@ -5990,6 +6805,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_SuperscriptText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
 <td>EditingSketchFinish32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_SurfaceElevationModeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSurfaceZ32.png"></span></td>
+<td>EditingSurfaceZ32.png</td>
 </tr>
 
 <tr>
@@ -6073,6 +6893,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_tableCopyCellButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
+<td>EditCopy32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_tableDeleteFieldButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDeleteField32.png"></span></td>
 <td>TableDeleteField32.png</td>
 </tr>
@@ -6098,8 +6923,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_tableFindNext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueDownArrowLongTail32.png"></span></td>
+<td>GenericBlueDownArrowLongTail32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableFindPrevious"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueUpArrowLongTail32.png"></span></td>
+<td>GenericBlueUpArrowLongTail32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_tableFlashButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td>
 <td>GenericFlash16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableFreezeFieldButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFreezeField32.png"></span></td>
+<td>TableFreezeField32.png</td>
 </tr>
 
 <tr>
@@ -6118,13 +6958,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_tablePanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToRow16.png"></span></td>
-<td>TablePanToRow16.png</td>
+<td><span title="esri_editing_tablePanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td>
+<td>PanTool_B_16.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_editing_tablePanToSelectedButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToSelection16.png"></span></td>
 <td>TablePanToSelection16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tablePasteCellButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
+<td>EditPaste32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tablePinnedPopupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupPane32.png"></span></td>
+<td>PopupPane32.png</td>
 </tr>
 
 <tr>
@@ -6168,18 +7018,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_tableSortAscButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortAscendingAZ16.png"></span></td>
-<td>SortAscendingAZ16.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_editing_tableSortCustomButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom16.png"></span></td>
 <td>SortCustom16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_tableSortDescButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortDescendingZA16.png"></span></td>
-<td>SortDescendingZA16.png</td>
 </tr>
 
 <tr>
@@ -6198,8 +7038,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_tableZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoRow16.png"></span></td>
-<td>TableZoomtoRow16.png</td>
+<td><span title="esri_editing_tableZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
 </tr>
 
 <tr>
@@ -6210,6 +7050,16 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_TangentArcConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTangentArcConstructor32.png"></span></td>
 <td>EditingTangentArcConstructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_templateAddFolderToRoot"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAddFavorites32.png"></span></td>
+<td>FolderConnectionAddFavorites32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_templateAddSubfolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAddFavorites32.png"></span></td>
+<td>FolderConnectionAddFavorites32.png</td>
 </tr>
 
 <tr>
@@ -6248,6 +7098,21 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_templateRemoveFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_templateRemoveFromFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>GenericDeleteRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_templateRenameFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td>
+<td>GenericPencil32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_templateRevertOverrides"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td>
 <td>EditUndo_B_32.png</td>
 </tr>
@@ -6258,23 +7123,28 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_topology_fix_AssignToActiveRecordContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
-<td>EditingExplode32.png</td>
+<td><span title="esri_editing_toggle_moveHandleVisibility"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td>
+<td>EditingMoveTool32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_editing_topology_fix_AssociateToValidParcelContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
-<td>EditingExplode32.png</td>
+<td><span title="esri_editing_toggle_rotateHandleVisibility"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td>
+<td>EditingRotateTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ToggleEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStartEditing32.png"></span></td>
+<td>EditingStartEditing32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_ToggleShowVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
+<td>EditingTraceTool32.png</td>
 </tr>
 
 <tr>
 <td><span title="esri_editing_topology_fix_CreateContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td>
 <td>EditingCreateFeaturesWindowShow32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_topology_fix_CreateRecordContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
-<td>EditingExplode32.png</td>
 </tr>
 
 <tr>
@@ -6313,11 +7183,6 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_topology_fix_PlanarizeContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
-<td>EditingExplode32.png</td>
-</tr>
-
-<tr>
 <td><span title="esri_editing_topology_fix_RemoveOverlapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td>
 <td>EditingTopologySubtract32.png</td>
 </tr>
@@ -6350,6 +7215,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_TraceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td>
 <td>EditingTraceTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_TraceParcelFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignToShape32.png"></span></td>
+<td>EditingAlignToShape32.png</td>
 </tr>
 
 <tr>
@@ -6393,8 +7263,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_traversePanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TablePanToRow16.png"></span></td>
-<td>TablePanToRow16.png</td>
+<td><span title="esri_editing_traversePanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td>
+<td>PanTool_B_16.png</td>
 </tr>
 
 <tr>
@@ -6408,8 +7278,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_traverseZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableZoomtoRow16.png"></span></td>
-<td>TableZoomtoRow16.png</td>
+<td><span title="esri_editing_traverseZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td>
+<td>ZoomGeneric32.png</td>
 </tr>
 
 <tr>
@@ -6418,18 +7288,23 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_TwoPointLineOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>GenericOptions32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_UnderlineText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td>
 <td>EditingSketchFinish32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_editing_ValidateParcel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateAll32.png"></span></td>
-<td>ValidateAll32.png</td>
+<td><span title="esri_editing_UpdateMValues_Command"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditSketchCalculateM32.png"></span></td>
+<td>EditingEditSketchCalculateM32.png</td>
 </tr>
 
 <tr>
-<td><span title="esri_editing_ValidateParcelExtent"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateExtent32.png"></span></td>
-<td>ValidateExtent32.png</td>
+<td><span title="esri_editing_UpdateZValues_Command"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditSketchCalculateZ32.png"></span></td>
+<td>EditingEditSketchCalculateZ32.png</td>
 </tr>
 
 <tr>
@@ -6523,6 +7398,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_ClipTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingClipFeatures32.png"></span></td>
+<td>EditingClipFeatures32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_CopyParallelTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCopyParallel32.png"></span></td>
 <td>EditingCopyParallel32.png</td>
 </tr>
@@ -6553,6 +7433,16 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_FilletTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFilletTool32.png"></span></td>
+<td>EditingFilletTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_GeneralizeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGeneralize32.png"></span></td>
+<td>EditingGeneralize32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_GetPointTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td>
 <td>EditingPointTool32.png</td>
 </tr>
@@ -6575,6 +7465,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_InteractiveExplodeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td>
 <td>EditingExplode32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_LineIntersectionTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineIntersectionTool32.png"></span></td>
+<td>EditingLineIntersectionTool32.png</td>
 </tr>
 
 <tr>
@@ -6625,6 +7520,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_RightAngleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRightAngleConstructor32.png"></span></td>
 <td>EditingRightAngleConstructor32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_SelectParcelsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td>
+<td>SelectionSelectTool32.png</td>
 </tr>
 
 <tr>
@@ -6788,13 +7688,8 @@ No Icons in this extensions
 </tr>
 
 <tr>
-<td><span title="esri_editing_SplitFeatureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitFeaturesTool32.png"></span></td>
-<td>EditingSplitFeaturesTool32.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_SplitLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitLineTool32.png"></span></td>
-<td>EditingSplitLineTool32.png</td>
+<td><span title="esri_editing_SnappingCircleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingTolerenceTool32.png"></span></td>
+<td>SnappingTolerenceTool32.png</td>
 </tr>
 
 <tr>
@@ -6810,6 +7705,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_TraceTraverseTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTraceTool32.png"></span></td>
 <td>SelectionSelectTraceTool32.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_TransformTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAdjustmentAdjust32.png"></span></td>
+<td>EditingAdjustmentAdjust32.png</td>
 </tr>
 
 <tr>
@@ -6833,6 +7733,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_ManageEditSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td>
+<td>EditingInfo16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_editing_parcelConstructionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
 <td>EditingCreateFeaturesWindowShow16.png</td>
 </tr>
@@ -6840,11 +7745,6 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_parcelGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow16.png"></span></td>
 <td>EditingToolBarShow16.png</td>
-</tr>
-
-<tr>
-<td><span title="esri_editing_parcelSplitsAndMergesGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td>
-<td>EditingCreateFeaturesWindowShow16.png</td>
 </tr>
 
 <tr>
@@ -6863,6 +7763,41 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_editing_tableExportGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportTable16.png"></span></td>
+<td>ExportTable16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableFieldsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableAddField16.png"></span></td>
+<td>TableAddField16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableFilterGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFilter16.png"></span></td>
+<td>TableFilter16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableRelationshipGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableJoins16.png"></span></td>
+<td>TableJoins16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableRowGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric16.png"></span></td>
+<td>ZoomGeneric16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableSelectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpenSelected16.png"></span></td>
+<td>TableOpenSelected16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_tableToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableCalculateField16.png"></span></td>
+<td>TableCalculateField16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_EditFeaturesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td>
 <td>EditingToolBarShow32.png</td>
 </tr>
@@ -6875,6 +7810,11 @@ No Icons in this extensions
 <tr>
 <td><span title="esri_editing_tablePane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td>
 <td>TableOpen16.png</td>
+</tr>
+
+<tr>
+<td><span title="esri_editing_versionConflictsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView16.png"></span></td>
+<td>TableDomainsView16.png</td>
 </tr>
 
 </table>
@@ -7026,6 +7966,11 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_tasks_ImportTaskFileBrowse"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderOpenState16.png"></span></td>
+<td>FolderOpenState16.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_tasks_NewPalette"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TaskNewPalette16.png"></span></td>
 <td>TaskNewPalette16.png</td>
 </tr>
@@ -7096,8 +8041,112 @@ No Icons in this extensions
 </tr>
 
 <tr>
+<td><span title="esri_tasks_ImportTaskFileMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>GenericImport32.png</td>
+</tr>
+
+<tr>
 <td><span title="esri_tasks_ShareProjectItemContextMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td>
 <td>GenericExport32.png</td>
+</tr>
+
+</table>
+
+<h2><a id="sdk icons">SDK Icons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<table class="tg table table-bordered table-striped">
+<tr>
+<th>Icon</th>
+<th>Icon file name</th>
+</tr>
+
+<tr>
+<td><span title="GenericButtonYellow32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonYellow32.png"></span></td>
+<td>GenericButtonYellow32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonRed32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonRed32.png"></span></td>
+<td>GenericButtonRed32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonPurple32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonPurple32.png"></span></td>
+<td>GenericButtonPurple32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonOrange32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonOrange32.png"></span></td>
+<td>GenericButtonOrange32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonGrey32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonGrey32.png"></span></td>
+<td>GenericButtonGrey32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonGreen32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonGreen32.png"></span></td>
+<td>GenericButtonGreen32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonBlue32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonBlue32.png"></span></td>
+<td>GenericButtonBlue32.png</td>
+</tr>
+
+<tr>
+<td><span title="GenericButtonBlack32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonBlack32.png"></span></td>
+<td>GenericButtonBlack32.png</td>
+</tr>
+
+<tr>
+<td><span title="Bessy32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Bessy32.png"></span></td>
+<td>Bessy32.png</td>
+</tr>
+
+<tr>
+<td><span title="BexDog32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BexDog32.png"></span></td>
+<td>BexDog32.png</td>
+</tr>
+
+<tr>
+<td><span title="colorwheel-32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/colorwheel-32.png"></span></td>
+<td>colorwheel-32.png</td>
+</tr>
+
+<tr>
+<td><span title="Dino32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Dino32.png"></span></td>
+<td>Dino32.png</td>
+</tr>
+
+<tr>
+<td><span title="EvilGenius32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EvilGenius32.png"></span></td>
+<td>EvilGenius32.png</td>
+</tr>
+
+<tr>
+<td><span title="Margarita32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Margarita32.png"></span></td>
+<td>Margarita32.png</td>
+</tr>
+
+<tr>
+<td><span title="MarsCat32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MarsCat32.png"></span></td>
+<td>MarsCat32.png</td>
+</tr>
+
+<tr>
+<td><span title="panda-32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/panda-32.png"></span></td>
+<td>panda-32.png</td>
+</tr>
+
+<tr>
+<td><span title="Pizza32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Pizza32.png"></span></td>
+<td>Pizza32.png</td>
+</tr>
+
+<tr>
+<td><span title="Rabbit32.png"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Rabbit32.png"></span></td>
+<td>Rabbit32.png</td>
 </tr>
 
 </table>

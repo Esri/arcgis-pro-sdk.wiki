@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Editing  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -282,7 +282,12 @@ var oidSet = new List<long>();
 using (var rc = featureLayer.Search(queryFilter))
 {
   while (rc.MoveNext())
-    oidSet.Add(rc.Current.GetObjectID());
+  {
+    using (var record = rc.Current)
+    {
+      oidSet.Add(record.GetObjectID());
+    }
+  }
 }
 
 //create and execute the edit operation
@@ -314,7 +319,10 @@ ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
     //Create list of oids to update
     while (rc.MoveNext())
     {
-      oids.Add(rc.Current.GetObjectID());
+      using (var record = rc.Current)
+      {
+        oidSet.Add(record.GetObjectID());
+      }
     }
   }
 
@@ -565,6 +573,21 @@ editOperation2.Execute();
 
 ```
   
+### Edit Operation add attachment via RowToken
+```cs
+//ArcGIS Pro 2.5 extends the EditOperation.AddAttachment method to take a RowToken as a paramter.
+//This allows you to create a feature, using EditOperation.CreateEx, and add an attachment in one transaction.
+
+var editOpAttach = new EditOperation();
+editOperation1.Name = string.Format("Create point in '{0}'", CurrentTemplate.Layer.Name);
+
+var attachRowToken = editOpAttach.CreateEx(this.CurrentTemplate, polygon);
+editOpAttach.AddAttachment(attachRowToken, @"c:\temp\image.jpg");
+
+//Must be within a QueuedTask
+editOpAttach.Execute();
+```
+  
 ### SetOnUndone, SetOnRedone, SetOnComitted
 ```cs
 // SetOnUndone, SetOnRedone and SetOnComittedManage can be used to manage 
@@ -603,6 +626,7 @@ updateTestField.SetOnComitted((bool b) => //called on edit session save(true)/di
 
 updateTestField.Execute();
 
+    }
 ```
   
 
@@ -833,16 +857,23 @@ QueuedTask.Run(() =>
         //read file into memory stream
         var msr = new MemoryStream();
         using (FileStream file = new FileStream(@"d:\images\Hydrant.jpg", FileMode.Open, FileAccess.Read))
-        {file.CopyTo(msr);}
+        {
+          file.CopyTo(msr);
+        }
 
-        rc.Current["BlobField"] = msr;
-        rc.Current.Store();
+        using (var record = rc.Current)
+        {
+          record["BlobField"] = msr;
+          record.Store();
 
-        //read the blob field to a file
-        var msw = new MemoryStream();
-        msw = rc.Current["BlobField"] as MemoryStream;
-        using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
-        {msw.WriteTo(file);}
+          //read the blob field to a file
+          var msw = new MemoryStream();
+          msw = record["BlobField"] as MemoryStream;
+          using (FileStream file = new FileStream(@"d:\temp\blob.jpg", FileMode.Create, FileAccess.Write))
+          {
+            msw.WriteTo(file);
+          }
+        }
       }
     }
   }, featLayer.GetTable());

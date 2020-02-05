@@ -5,8 +5,8 @@ This document is an overview of approaches, best practices, and implementation c
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          6/06/2019 
-    ArcGIS Pro:    2.4  
+    Date:          1/10/2020 
+    ArcGIS Pro:    2.5  
     Visual Studio: 2017, 2019
 ```
 
@@ -211,7 +211,7 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**Pro SDK Documentation**](https://github.com/esri/arcgis-pro-sdk/wiki) - This is the site you are currently on. Consult the Table of Contents, TOC, for many foundational ProConcept and ProGuide documents, code snippets, and resource links. 
 
-* [**Pro SDK DevLabs**](https://developers.arcgis.com/labs/?product=Pro-SDK&topic=any) - The Pro SDK DevLabs are a great way to walk through trying out new areas of the SDK with code samples.
+* [**Pro SDK Tutorials**](https://developers.arcgis.com/labs/?product=Pro-SDK&topic=any) - The Pro SDK tutorials offer an easy, walk-through format for getting started building add-ins with code samples.
 
 * [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – Samples are categorized by Pro functional area – Framework, Content, Editing, Geodatabase, Map Exploration and so on. Also, download the [sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) for use with the samples. There is a helpful guide on how to begin to use the samples [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples).
 
@@ -225,7 +225,9 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**Videos**](https://www.youtube.com/results?search_query=arcgis+pro+sdk) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel.
 
-* [**Blog posts**](https://www.esri.com/arcgis-blog/?s=#ArcGIS+Pro+SDK&products=arcgis-pro-net) – The ArcGIS Blog and GeoNet group above contain helpful updates and resource links.
+* [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – Instructor-led training is available in the 3-day Esri course "Extending ArcGIS Pro with Add-Ins".
+
+* [**Blog posts**](https://www.esri.com/arcgis-blog/?s=#ArcGIS+Pro&products=arcgis-pro-net) – The ArcGIS Blog and GeoNet group above contain helpful updates and resource links.
 
 In general, spending some time getting familiar with each of the above sites can usually help you to find the specific information you need.
 
@@ -237,7 +239,7 @@ An important opportunity for providing your feedback is after you have conducted
 
 ### The ArcGIS Marketplace
 
-A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of ArcGIS Pro add-ins, and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm).  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
+A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://marketplace.arcgis.com/index.html?start=1&view=grid&sortOrder=desc&sortField=uploaded&type=addin), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
 
 
 

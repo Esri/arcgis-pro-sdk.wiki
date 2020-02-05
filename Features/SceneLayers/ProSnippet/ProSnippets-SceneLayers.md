@@ -4,10 +4,10 @@ Language:              C#
 Subject:               SceneLayers  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -462,19 +462,22 @@ await QueuedTask.Run(() =>
   {
     while (rowCursor.MoveNext())
     {
-      var feature = rowCursor.Current as Feature;
-      var oid = feature.GetObjectID();
-      var shape = feature.GetShape();
-      var attrib = feature["Name"];
-      if (is3dObject)
+      using (var feature = rowCursor.Current as Feature)
       {
-        //shape is a multipatch
+        var oid = feature.GetObjectID();
+        var shape = feature.GetShape();
+        var attrib = feature["Name"];
+        if (is3dObject)
+        {
+          //shape is a multipatch
+        }
+        else
+        {
+          //shape is a point
+        }
+        rowCount += 1;
       }
-      else
-      {
-        //shape is a point
-      }
-      rowCount += 1;
+
     }
   }
 
@@ -576,9 +579,11 @@ await QueuedTask.Run(() =>
     {
       while (rc.MoveNext())
       {
-        var feature = rc.Current as Feature;
-        var oid = feature.GetObjectID();
-        //etc.
+        using (var feature = rc.Current as Feature)
+        {
+          var oid = feature.GetObjectID();
+          //etc.
+        }
       }
     }
   }

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -14,7 +14,7 @@ This ProGuide explains the command line switches that can be used with ArcGISPro
 ArcGISPro.exe [/config:config_name] [/enablediagnostics] [/dumpcombineddaml] [/disableaddins] [project filename]
 
 /config:config_name   Runs the named Managed Configuration on Pro startup (must be **first** argument)
-/enablediagnostics    Launches ArcGIS Pro in diagnostic mode, which can be used from both managed and native code
+/enablediagnostics    Launches ArcGIS Pro in diagnostic mode
 /dumpcombineddaml     Consolidates the DAML from all extensions and add-ins into one representation of the UI 
 /disableaddins        Blocks all configurations and add-ins from loading.
 project filename      Fullpath to an .aprx file to be opened by default
@@ -46,7 +46,7 @@ loads the configuration `ProConfiguration1.proConfigX` at Pro startup.
 
 ### Enable dynamic mode event logging
 
-ArcGIS Pro supports a diagnostic mode that can be used from both managed and native code. The mode is enabled through the following command line switch:
+ArcGIS Pro supports a diagnostic mode that is enabled through the following command line switch:
 
 ```
 ArcGISPro.exe /enablediagnostics
@@ -93,8 +93,13 @@ Example contents of a log:
 ```
 
 ```cs
-EventLog.Write(EventLog.EventType.Warning, String.Format("Add-In {0} has been disabled due to an exception thrown during component initialization.", id));
+ EventLog.Write(EventLog.EventType.Warning, 
+   String.Format(
+       "Add-In {0} disabled due to an exception during component initialization.", id));
 ```
+#### Diagnostic mode with Pro's ChromiumWebBrowser
+
+When running Pro in diagnostic mode with the Pro, a debug file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory (in addition to the `ArcGISProLog.xml` log file). Use CEF.log to debug Chromium web browser control issues.
 
 #### Diagnostic Counters
 

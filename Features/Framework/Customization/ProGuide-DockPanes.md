@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -20,6 +20,7 @@ This ProGuide explains the step by step process on how to declare a dockpane. Ho
 * [Support Undo/Redo](#support-undoredo)
 * [Support drag and drop](#support-drag-and-drop)<br>
 * [Reset Panes](#reset-panes)
+* [Enable contextual help for a dockpane](#enable-contextual-help-for-a-dockpane)
 
 ### How to declare a dockpane
 Dockpanes are modeless dialogs that can be docked at the top, right, left, or bottom of the view area within the application. Dockpanes can also be grouped with other dockpanes and docked relative to each other (that is, below, above, and so on), and can also be undocked and floated. Finally, dockpanes can also be pinned or unpinned so that they slide back into the frame to save space.  For each dockpane — each a logical singleton — the framework persists and preserves the docking state so that when shown in subsequent sessions, dockpanes appear in the same positions and in the same state.
@@ -191,7 +192,7 @@ public TOCMapViewDropHandler DropHandler
 }
 ```
 
-Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.
+Refer to [ProConcepts-Framework drag and drop](ProConcepts-Framework#drag-and-drop) for more information.  A sample dock pane implementing both drag and drop is also available: [DragAndDrop sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
 #### Reset Panes
 
@@ -212,3 +213,46 @@ In the screenshots below, the image on the left shows the default Reset Pane opt
 
 ![ResetPaneComparisons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
 
+#### Enable contextual help for a dockpane
+
+ArcGIS Pro provides a standard mechanism to enable contextual help on dockpanes and windows.  In the screenshot below you can see two sample implementations of dockpane and window help.
+
+![ProHelpConcepts](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpconcept.png "Pro Implementation of Contextual Help")
+
+You can implement help for your dockpane by adding the hasHelp="true" attribute to the dockPane tag in DAML and override the **OnHelpRequested** method of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
+
+Below the hasHelp attribute for the dockPane tag is set to "true":
+
+```xml
+<dockPanes>
+  <dockPane id="DockpaneWithHelp_..." hasHelp="true" 
+            caption="..." className="..." dock="..." dockWith="...">
+    <content className="DockpaneWithHelpView" />
+  </dockPane>
+</dockPanes>
+```
+
+Below is the code-behind implementation to override the **OnHelpRequested** method of the base ArcGIS.Desktop.Framework.Controls.DockPane class with our desired custom behavior that occurs when the help icon is clicked or the F1 key is pressed.  In the sample below the help action simply spawns a browser showing the ArcGIS Pro help page.
+
+```c#
+internal class DockpaneWithHelpViewModel : DockPane
+{
+  private const string _dockPaneID = "DockpaneWithHelp_...";
+
+  protected DockpaneWithHelpViewModel() { }
+  
+  ...
+
+  /// <summary>
+  /// Override the default behavior when the dockpane's help icon is clicked
+  /// or the F1 key is pressed.
+  /// </summary>
+  protected override void OnHelpRequested()
+  {
+      System.Diagnostics.Process.Start (@"https://pro.arcgis.com/en/pro-app/help/main");
+  }
+}
+```
+The help action is triggered when the operator clicks on the dockpane's help icon or the F1 key is pressed while the dockpane window is the active window.
+
+![ProHelpUsage](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2019
-ArcGIS Pro:    2.4
+Date:          1/24/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -24,12 +24,12 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 </ul>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>
-<li><a href="#dockpanes">dockPanes</a></li>
+<li><a href="#dockpanes">dockpanes</a></li>
 <li><a href="#galleries">galleries</a></li>
 <li><a href="#groups">groups</a></li>
-<li><a href="#insertsheet">insertSheet</a></li>
+<li><a href="#insertsheet">insertsheet</a></li>
 <li><a href="#menus">menus</a></li>
-<li><a href="#minitoolbars">miniToolbars</a></li>
+<li><a href="#minitoolbars">minitoolbars</a></li>
 <li><a href="#modules">modules</a></li>
 <li><a href="#palettes">palettes</a></li>
 <ul>
@@ -37,12 +37,14 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 <li><a href="#toolpalette">toolPalette</a></li>
 </ul>
 <li><a href="#panes">panes</a></li>
-<li><a href="#propertysheets">propertySheets</a></li>
-<li><a href="#splitbuttons">splitButtons</a></li>
+<li><a href="#propertysheets">propertysheets</a></li>
+<li><a href="#splitbuttons">splitbuttons</a></li>
 <li><a href="#subgroups">subgroups</a></li>
-<li><a href="#tabgroups">tabGroups</a></li>
+<li><a href="#tabgroups">tabgroups</a></li>
 <li><a href="#tabs">tabs</a></li>
 <li><a href="#toolbars">toolbars</a></li>
+<li><a href="#typeIDs">typeIDs</a></li>
+<li><a href="#esri_browsefilters">esri_browsefilters</a></li>
 </ul>
 
 <h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -64,14 +66,14 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 <h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No miniToolbars declared.</p>
 <h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Extensions
-ID: esri_desktopextensions_DesktopExtensionsModule
+<tr>
+<td>Name: Extensions<br/>ID: esri_desktopextensions_DesktopExtensionsModule</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No palettes declared.</p>
@@ -89,6 +91,10 @@ ID: esri_desktopextensions_DesktopExtensionsModule
 <p>No tabs declared.</p>
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
+<h2><a id="typeids">typeIDs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No typeIDs declared.</p>
+<h2><a id="esri_browsefilters">esri_browseFilters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No esri_browseFilters declared.</p>
 
 
 Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExtensions.daml.xml).

@@ -1,13 +1,13 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
+Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 The following ProSnippets are available:  
@@ -23,6 +23,7 @@ The following ProSnippets are available:
 * [ProSnippets for Layouts](#layouts-snippets)
 * [ProSnippets for MapAuthoring](#mapauthoring-snippets)
 * [ProSnippets for MapExploration](#mapexploration-snippets)
+* [ProSnippets for Parcel Fabric](#parcelfabric-snippets)
 * [ProSnippets for Raster](#raster-snippets)
 * [ProSnippets for SceneLayers](#scenelayers-snippets)
 * [ProSnippets for StreamLayers](#streamlayers-snippets)
@@ -70,6 +71,7 @@ The following ProSnippets are available:
 ### Content Snippets
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
+* [Create new project using Pro's default settings](ProSnippets-Content#create-new-project-using-pros-default-settings)<br>
 * [New project using a custom template file](ProSnippets-Content#new-project-using-a-custom-template-file)<br>
 * [Create project using template available with ArcGIS Pro](ProSnippets-Content#create-project-using-template-available-with-arcgis-pro)<br>
 * [Open project](ProSnippets-Content#open-project)<br>
@@ -151,6 +153,7 @@ The following ProSnippets are available:
 * [Edit Operation Transform Features](ProSnippets-Editing#edit-operation-transform-features)<br>
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
+* [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
 #### [Row Events](ProSnippets-Editing#row-events)
@@ -385,7 +388,12 @@ The following ProSnippets are available:
 
 * [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
 * [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
-* [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
+* [Construct Multipatch via Xml, Esri Shape](ProSnippets-Geometry#construct-multipatch-via-xml-esri-shape)<br>
+* [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
+* [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
+* [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
+* [Create BasicMaterial with JPEG texture](ProSnippets-Geometry#create-basicmaterial-with-jpeg-texture)<br>
+* [Create BasicMaterial with Uncompressed texture](ProSnippets-Geometry#create-basicmaterial-with-uncompressed-texture)<br>
 * [Get the texture image of a multipatch](ProSnippets-Geometry#get-the-texture-image-of-a-multipatch)<br>
 * [Get the normal coordinate of a multipatch](ProSnippets-Geometry#get-the-normal-coordinate-of-a-multipatch)<br>
 * [Get the normals of a multipatch](ProSnippets-Geometry#get-the-normals-of-a-multipatch)<br>
@@ -473,6 +481,7 @@ The following ProSnippets are available:
 * [QueryPoint](ProSnippets-Geometry#querypoint)<br>
 * [QueryPointAndDistance](ProSnippets-Geometry#querypointanddistance)<br>
 * [QueryTangent](ProSnippets-Geometry#querytangent)<br>
+* [Reflect a polygon about a line](ProSnippets-Geometry#reflect-a-polygon-about-a-line)<br>
 * [Determine relationship between two geometries](ProSnippets-Geometry#determine-relationship-between-two-geometries)<br>
 * [Replace NaN Zs in a polygon](ProSnippets-Geometry#replace-nan-zs-in-a-polygon)<br>
 * [Reverse the order of points in a Polygon](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polygon)<br>
@@ -486,6 +495,7 @@ The following ProSnippets are available:
 * [SideBuffer Many](ProSnippets-Geometry#sidebuffer-many)<br>
 * [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
+* [Split multipart at point](ProSnippets-Geometry#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
 * [Transform2D](ProSnippets-Geometry#transform2d)<br>
 * [Transform3D](ProSnippets-Geometry#transform3d)<br>
@@ -838,6 +848,8 @@ The following ProSnippets are available:
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
 * [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
 * [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
+* [Show a pop-up for a feature using pop-up window properties](ProSnippets-MapExploration#show-a-pop-up-for-a-feature-using-pop-up-window-properties)<br>
+* [Show a custom pop-up using pop-up window properties](ProSnippets-MapExploration#show-a-custom-pop-up-using-pop-up-window-properties)<br>
 
 #### [Zoom](ProSnippets-MapExploration#zoom)
 
@@ -914,6 +926,9 @@ The following ProSnippets are available:
 
 * [Find a Tier given a Domain Network name and Tier name](ProSnippets-UtilityNetwork#find-a-tier-given-a-domain-network-name-and-tier-name)<br>
 * [Update all dirty subnetworks in a tier](ProSnippets-UtilityNetwork#update-all-dirty-subnetworks-in-a-tier)<br>
+* [Life cycle for a simple radial subnetwork with one controller](ProSnippets-UtilityNetwork#life-cycle-for-a-simple-radial-subnetwork-with-one-controller)<br>
+* [Life cycle for a mesh subnetwork with multiple controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-mesh-subnetwork-with-multiple-controllers)<br>
+* [Life cycle for a multifeed radial subnetwork with two controllers](ProSnippets-UtilityNetwork#life-cycle-for-a-multifeed-radial-subnetwork-with-two-controllers)<br>
 
 #### [Tracing](ProSnippets-UtilityNetwork#tracing)
 
@@ -933,10 +948,24 @@ The following ProSnippets are available:
 * [Change the Layout of a Network Diagram](ProSnippets-UtilityNetwork#change-the-layout-of-a-network-diagram)<br>
 * [Open a diagram window from a Network Diagram](ProSnippets-UtilityNetwork#open-a-diagram-window-from-a-network-diagram)<br>
  
+### ParcelFabric Snippets
+* [Get the active record](ProSnippets-ParcelFabric#get-the-active-record)<br>
+* [Set the active record](ProSnippets-ParcelFabric#set-the-active-record)<br>
+* [Create a new record](ProSnippets-ParcelFabric#create-a-new-record)<br>
+* [Copy standard line features into a parcel type](ProSnippets-ParcelFabric#copy-standard-line-features-into-a-parcel-type)<br>
+* [Copy parcel lines to a parcel type](ProSnippets-ParcelFabric#copy-parcel-lines-to-a-parcel-type)<br>
+* [Assign features to active record](ProSnippets-ParcelFabric#assign-features-to-active-record)<br>
+* [Create parcel seeds](ProSnippets-ParcelFabric#create-parcel-seeds)<br>
+* [Build parcels](ProSnippets-ParcelFabric#build-parcels)<br>
+* [Duplicate parcels](ProSnippets-ParcelFabric#duplicate-parcels)<br>
+* [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
+* [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
+ 
 ### Raster Snippets
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>
 * [Open raster dataset in a geodatabase.](ProSnippets-Raster#open-raster-dataset-in-a-geodatabase)<br>
 * [Get the raster dataset definition from a raster dataset.](ProSnippets-Raster#get-the-raster-dataset-definition-from-a-raster-dataset)<br>
+* [Access rows in a raster attribute table.](ProSnippets-Raster#access-rows-in-a-raster-attribute-table)<br>
 * [Create a raster cursor to iterate through the raster data.](ProSnippets-Raster#create-a-raster-cursor-to-iterate-through-the-raster-data)<br>
 * [Read and Write pixels from and to a raster dataset using pixel blocks.](ProSnippets-Raster#read-and-write-pixels-from-and-to-a-raster-dataset-using-pixel-blocks)<br>
 * [Process pixels using a pixel block](ProSnippets-Raster#process-pixels-using-a-pixel-block)<br>

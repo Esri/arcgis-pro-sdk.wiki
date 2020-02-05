@@ -1,18 +1,20 @@
 ```
 Language:      C# 7.2
-Subject:       Geodatabase
+Subject:       Plugin
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/17/2018
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017
 ```
 
 This ProGuide discusses how to build and interact with a Plugin Datasource at Pro 2.3+. Use a plugin data source to wrap an unsupported data source type. We will be using, as our example, the [Simple Point Plugin](../../arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) which wraps .csv formatted files. Plugin data sources are *read-only*
 
+Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources.
+
 **Prerequisite**
 
-Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
+Download the [community samples data sets](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) from the CommunitySampleData zip. Unzip the data to a `C:\Data` folder. You will need the `C:\Data\SimplePointData` folder for the plugin sample. You will also need the entire source code from the [Simple Point Plugin sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest). You must have **Visual Studio 2017** installed to compile and build the plugin sample.
 
 **Step 1**
 
@@ -35,7 +37,7 @@ Notice that the SimplePointPlugin project contains 3 source files (4 if you incl
  * ProPluginTableTemplate
  * ProPluginCursorTemplate
 
-`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](replace-me).
+`ProPluginDatasourceTemplate` implements our custom data source wrapper, known as a `PluginDatasourceTemplate`. `ProPluginTableTemplate` derives from `PluginTableTemplate` and provides read/search/query capabilities of the underlying csv files(s). `ProPluginCursorTemplate` derives from `PluginCursorTemplate` and provides forward cursor access to selected rows from the ProPluginTableTemplate. The purpose of each template is described fully in [ProConcepts Plugin Datasource](#ProConcepts-Plugin-Datasources).
 
 Note: To create a new Plugin project, run the 'ArcGIS Pro Plugin" project template installed with the 2.3+ Pro SDK.
 

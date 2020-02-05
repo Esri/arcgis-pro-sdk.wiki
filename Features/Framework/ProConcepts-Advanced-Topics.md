@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          6/06/2019 
-ArcGIS Pro:    2.4  
+Date:          1/10/2020 
+ArcGIS Pro:    2.5  
 Visual Studio: 2017, 2019 
 ```
 
@@ -210,9 +210,13 @@ Plugins follow the same scheme as add-ins with the exception that additional wel
 
 #### Control order of add-in loading using DAML  
 
+**This is for versions 2.0 and 2.1 only**. As of version 2.2+, the use of a `<dependency/>` element is no longer needed.
+
 In certain situations, you may need one add-in to be able to update the UI created by another add-in (eg to add or remove a button to/from a group defined in the another add-in's DAML). In this case, you need the add-in you are updating to be loaded **before** your add-in (so your DAML _can_ update it), regardless of which well-known folder it is located in. 
 
-To control the order of add-in loading, relative to your add-in, add a `<dependencies>` DAML element to your Config.daml with a `<dependency name="...">` child element per add-in _your_ add-in is dependent on. Add a name attribute to the `<dependency>` element set to the id of the add-in you depend on. The id of an add-in can be found in its Config.daml on the `AddinInfo` element.
+In versions 2.0 and 2.1, a `<dependency/>` element is required to control the add-in loading order. At version 2.2 and later, ArcGIS Pro automatically sequences add-in loading order to resolve any "cross-addin" dependencies within the Config.daml. 
+
+At 2.0 and 2.1, to control the order of add-in loading, relative to your add-in, you must add a `<dependencies>` DAML element to your Config.daml with a `<dependency name="...">` child element per add-in _your_ add-in is dependent on. Add a name attribute to the `<dependency>` element set to the id of the add-in you depend on. The id of an add-in can be found in its Config.daml on the `AddinInfo` element.
 
 For example:
 
@@ -222,6 +226,7 @@ For example:
       ...
    </AddinInfo>
 
+   <!-- Required for ArcGIS Pro 2.0 and 2.1 only -->
    <!--Add-in "A" will include this snippet in its Config.daml-->
    <dependencies>
      <dependency name="{c1a60c8f-2f6f-4198-a5d6-ea964ebf678c}" /> <!-- id of "Add-in B" -->
@@ -234,7 +239,7 @@ In this case, the given add-in, "Add-in A", will load after its add-in dependenc
 
 ### Configurations Loading Scheme
 
-When a configuration is specified on the [command line](ProGuide-Command-lines-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
+When a configuration is specified on the [command line](ProGuide-Command-line-switches-for-ArcGISPro.exe#run-the-named-managed-configuration) or in the registry, the ArcGIS Pro framework will probe for the configuration in the following order:
 
  1. A well-known folder declared within the [Configuration Folders](ArcGIS-Pro-Registry-Keys#configuration-folders) registry key.
  1. The default configuration folder:

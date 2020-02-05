@@ -4,9 +4,12 @@
 * [Availability](#availability)
 * [Diagnosing Issues](#diagnosing-issues)
 * [Migration from 10x](#migration-from-10x)
-* [2.0 Migration](#20-migration)
 
 ### General
+
+#### Is a development license required to build add-ins with the ArcGIS Pro SDK?
+
+No development license is required for the Pro SDK itself, although a licensed installation of ArcGIS Pro is required for development and use of add-ins.  The SDK can be used with any [ArcGIS Desktop license level](https://pro.arcgis.com/en/pro-app/get-started/license-levels.htm) (Basic, Standard and Advanced) which Pro will use.  Developers are able to create add-ins with functionality for a Desktop license level, and users of the add-in will need to have the appropriate level of license. 
 
 #### How do I provide feedback for the ArcGIS Pro SDK?
 
@@ -76,7 +79,7 @@ Consult [ArcGIS Pro Registry Keys: UsePublicConfigurationFolders](ArcGIS-Pro-Reg
 
 No. Only one configuration can be loaded per session. Consult [ProConcepts Configurations](ProConcepts-Configurations) for more information.
 
-#### Does the ArcGIS Pro .NET SDK support stand-alone applications?
+#### Does the ArcGIS Pro SDK support stand-alone applications?
 
 Use of Geometry and Geodatabase classes in ArcGIS.Core.dll is supported. Refer to [ProConcepts CoreHost](../wiki/proconcepts-CoreHost) for more information.
 
@@ -144,6 +147,8 @@ The samples per release can be accessed here: [https://github.com/Esri/arcgis-pr
 #### Where can I find the wiki documentation for a previous release of the SDK?
 Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/Esri/arcgis-pro-sdk/wiki](https://github.com/ArcGIS/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
 
+<!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
+<!--
 #### Why are my Custom Application and Project Settings not saved when I migrate my add-in from Pro 1.x to 2.x?
 
 Custom settings are not converted from ArcGIS Pro 1.x to ArcGIS 2.x.
@@ -155,7 +160,7 @@ Yes. Consult the [ProConcepts Geoprocessing](ProConcepts-Geoprocessing) document
 #### Is there a central location where I can distribute and sell my add-ins?
 
 Yes, the [ArcGIS Marketplace](https://marketplace.arcgis.com/) provides this capability to registered Marketplace providers.
-
+-->
 
 ### Installation
 
@@ -167,6 +172,8 @@ The Pro SDK templates and utilities are available as Visual Studio extensions (V
 
 Please consult the [ProGuide Installation and Upgrade](ProGuide-Installation-and-Upgrade#upgrade-arcgis-pro-sdk-for-net) document's upgrade section.
 	
+<!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
+<!--
 ####  Why do I get the message "ArcGIS Pro 2.x SDK for .NET cannot be installed over ArcGIS Pro 1.x.xxxx" in Visual Studio when I attempt to create a new ArcGIS Pro add-in?
 
 Each version of the ArcGIS Pro SDK .NET requires that you have installed the corresponding ArcGIS Pro application or newer. For example, ArcGIS Pro 2.2 SDK for .NET requires ArcGIS Pro **2.2** or better. If you are seeing this error then you have installed the latest ArcGIS Pro 2.x SDK for .NET but have not upgraded to the corresponding minimum version of ArcGIS Pro. So when you attempt to create an ArcGIS Pro add-in in Visual Studio, the missing dependency on ArcGIS Pro 2.x is detected and this message is seen.  
@@ -176,7 +183,8 @@ Note: If you have the "Automatically update extensions" option turned **on** in 
  ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
 
 In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
- 
+ -->
+
 #### How do I revert back to an older version of ArcGIS Pro SDK?
 
 Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/Esri/arcgis-pro-sdk/releases
@@ -187,7 +195,7 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 #### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
 
-ArcGIS Pro SDK requires .NET Framework 4.6.1 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.6.1 or higher.
+As of ArcGIS Pro 2.5, ArcGIS Pro SDK requires .NET Framework 4.8 or higher.  In the New Project dialog in Visual Studio, check the version of .NET Framework listed in the combo box.  The version needs to be .NET Framework 4.8 or higher.
 
 Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
@@ -195,10 +203,10 @@ Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](Pro
 
 The workflow to create new projects in Visual Studio 2019 has changed.   
 * Access the **Create New Project** option from the Visual Studio start window.   
-    ![ArcGIS_Pro_Addins_CS1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject_VS2019.png "Create New Project")  
+    ![CreateNewProject_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject_VS2019.png "Create New Project")  
 * Filter all the available Project templates by using custom **ArcGIS Pro SDK** _Project Type_ Filter.  You should see ArcGIS Pro SDK templates. 
 
-    ![ArcGIS_Pro_Addins_CS1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
+    ![ArcGIS_Pro_Addins_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
 
 #### How can I distribute ArcGIS Pro SDK for .NET using a private gallery within an intranet?
 
@@ -208,16 +216,15 @@ Refer to this topic in the wiki: [Distribute ArcGIS Pro SDK for .NET using a pri
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET will be certified on Visual Studio 2017 and Visual Studio 2019. Please refer to the [Requirements](../wiki#requirements) section for details.
-Note: With Pro 2.3, Visual Studio 2015 was deprecated. Support is removed at 2.4.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2017 and Visual Studio 2019. Please refer to the [Requirements](../wiki#requirements) section for details.
 
 #### What is the minimum target .NET Framework?
 
-.NET version 4.6.1
+.NET version 4.8
 
 #### What version of C# is supported?
 
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (June 2019), the latest version of C# using the .NET Framework available with Visual Studio 2019 is version 7.3. Note: C# 7.3 requires update 7 with Visual Studio 2017.
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (December 2019), the latest version of C# using the .NET Framework, 4.8, available with Visual Studio 2019, is version 7.3. Note: C# 7.3 requires update 7 with Visual Studio 2017.
 
 ### Diagnosing Issues
 
@@ -290,7 +297,7 @@ No.
 
 #### Are plug-in data sources supported in Pro?
 
-Yes. They are available since version 2.3.
+Yes. They are available since version 2.3. [ProConcepts Plugin Datasources](ProConcepts-Plugin-Datasources)
 
 #### Are Custom Layers supported?
 
@@ -300,6 +307,7 @@ No.
 
 No. The pattern in Pro is to use python to develop your custom functions. Refer to [Python Raster Function](http://desktop.arcgis.com/en/desktop/latest/manage-data/raster-and-images/python-raster-function.htm).
 
+<!--
 ### 2.0 Migration
 
 _Note:_  ArcGIS Pro 2.0 was a breaking change release.
@@ -365,3 +373,4 @@ Generally, yes, as long as the different versions of the assemblies you referenc
 #### Have the Pro WPF styles, brushes, and colors changed at 2.0?
 
 Yes. The previous Pro WPF styles, brushes, and colors are still present in the ArcGIS Pro resources but they are **no longer supported** and should be considered internal for use by ArcGIS Pro only. You must change your UI styling that uses the Pro 1.x WPF resources to now reference the new Pro WPF styles, brushes, and colors made available for SDK use at 2.0. Please refer to the [ProGuide Style Guide](Proguide-style-guide) for more information.
+-->

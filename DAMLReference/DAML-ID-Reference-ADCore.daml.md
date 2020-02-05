@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2019
-ArcGIS Pro:    2.4
+Date:          1/24/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -24,12 +24,12 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 </ul>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>
-<li><a href="#dockpanes">dockPanes</a></li>
+<li><a href="#dockpanes">dockpanes</a></li>
 <li><a href="#galleries">galleries</a></li>
 <li><a href="#groups">groups</a></li>
-<li><a href="#insertsheet">insertSheet</a></li>
+<li><a href="#insertsheet">insertsheet</a></li>
 <li><a href="#menus">menus</a></li>
-<li><a href="#minitoolbars">miniToolbars</a></li>
+<li><a href="#minitoolbars">minitoolbars</a></li>
 <li><a href="#modules">modules</a></li>
 <li><a href="#palettes">palettes</a></li>
 <ul>
@@ -37,523 +37,760 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <li><a href="#toolpalette">toolPalette</a></li>
 </ul>
 <li><a href="#panes">panes</a></li>
-<li><a href="#propertysheets">propertySheets</a></li>
-<li><a href="#splitbuttons">splitButtons</a></li>
+<li><a href="#propertysheets">propertysheets</a></li>
+<li><a href="#splitbuttons">splitbuttons</a></li>
 <li><a href="#subgroups">subgroups</a></li>
-<li><a href="#tabgroups">tabGroups</a></li>
+<li><a href="#tabgroups">tabgroups</a></li>
 <li><a href="#tabs">tabs</a></li>
 <li><a href="#toolbars">toolbars</a></li>
+<li><a href="#typeIDs">typeIDs</a></li>
+<li><a href="#esri_browsefilters">esri_browsefilters</a></li>
 </ul>
 
 <h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Add To Favorites
-ID: esri_addFavoriteButton
-Condition: esri_projectItem_isValidAndOpenProjectCondition
+<tr>
+<td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
+<td>Name: Add To Favorites<br/>ID: esri_addFavoriteButton<br/>Condition: esri_projectItem_isValidAndOpenProjectCondition</td>
+</tr>
 
-Name: Add To New Projects
-ID: esri_addProjectItemToNewProjectsButton
-Condition: esri_projectItem_isValidAndOpenProjectCondition
+<tr>
+<td><span title="esri_addProjectItemToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
+<td>Name: Add To New Projects<br/>ID: esri_addProjectItemToNewProjectsButton<br/>Condition: esri_projectItem_isValidAndOpenProjectCondition</td>
+</tr>
 
-Name: Add To Project
-ID: esri_core_addToProject
+<tr>
+<td><span title="esri_core_addToProject"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>Name: Add To Project<br/>ID: esri_core_addToProject</td>
+</tr>
 
-Name: Copy
-ID: esri_core_editCopyButton
+<tr>
+<td><span title="esri_core_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td>
+<td>Name: Copy<br/>ID: esri_core_editCopyButton</td>
+</tr>
 
-Name: Copy Path
-ID: esri_core_editCopyPaths
+<tr>
+<td></td>
+<td>Name: Copy Path<br/>ID: esri_core_editCopyPaths</td>
+</tr>
 
-Name: Cut
-ID: esri_core_editCutButton
+<tr>
+<td><span title="esri_core_editCutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut32.png"></span></td>
+<td>Name: Cut<br/>ID: esri_core_editCutButton</td>
+</tr>
 
-Name: Delete
-ID: esri_core_editDeleteButton
+<tr>
+<td><span title="esri_core_editDeleteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td>
+<td>Name: Delete<br/>ID: esri_core_editDeleteButton</td>
+</tr>
 
-Name: Paste
-ID: esri_core_editPasteButton
+<tr>
+<td><span title="esri_core_editPasteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
+<td>Name: Paste<br/>ID: esri_core_editPasteButton</td>
+</tr>
 
-Name: Paste Special
-ID: esri_core_editPasteSpecialButton
+<tr>
+<td><span title="esri_core_editPasteSpecialButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td>
+<td>Name: Paste Special<br/>ID: esri_core_editPasteSpecialButton</td>
+</tr>
 
-Name: Exit
-ID: esri_core_exitApplicationButton
+<tr>
+<td><span title="esri_core_exitApplicationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close16.png"></span></td>
+<td>Name: Exit<br/>ID: esri_core_exitApplicationButton</td>
+</tr>
 
-Name: Folder
-ID: esri_core_newFolderButton
+<tr>
+<td></td>
+<td>Name: Hide Pop-ups<br/>ID: esri_core_HideItemTooltips</td>
+</tr>
 
-Name: New
-ID: esri_core_newProjectButton
+<tr>
+<td><span title="esri_core_newFolderButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderNew32.png"></span></td>
+<td>Name: Folder<br/>ID: esri_core_newFolderButton</td>
+</tr>
 
-Name: Open
-ID: esri_core_openButton
+<tr>
+<td><span title="esri_core_newProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectNew16.png"></span></td>
+<td>Name: New<br/>ID: esri_core_newProjectButton</td>
+</tr>
 
-Name: Open
-ID: esri_core_openProjectButton
+<tr>
+<td></td>
+<td>Name: Open<br/>ID: esri_core_openButton</td>
+</tr>
 
-Name: Create Thumbnail
-ID: esri_core_previewCaptureThumbnail
-Condition: esri_core_previewCaptureThumbnail_condition
+<tr>
+<td><span title="esri_core_openProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectOpenState32.png"></span></td>
+<td>Name: Open<br/>ID: esri_core_openProjectButton</td>
+</tr>
 
-Name: Fixed Zoom In
-ID: esri_core_previewFixedZoomInButton
+<tr>
+<td><span title="esri_core_previewCaptureThumbnail"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td>
+<td>Name: Create Thumbnail<br/>ID: esri_core_previewCaptureThumbnail<br/>Condition: esri_core_previewCaptureThumbnail_condition</td>
+</tr>
 
-Name: Fixed Zoom Out
-ID: esri_core_previewFixedZoomOutButton
+<tr>
+<td><span title="esri_core_previewFixedZoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td>
+<td>Name: Fixed Zoom In<br/>ID: esri_core_previewFixedZoomInButton</td>
+</tr>
 
-Name: Next Extent
-ID: esri_core_previewNextExtentButton
+<tr>
+<td><span title="esri_core_previewFixedZoomOutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomOut_B_16.png"></span></td>
+<td>Name: Fixed Zoom Out<br/>ID: esri_core_previewFixedZoomOutButton</td>
+</tr>
 
-Name: Previous Extent
-ID: esri_core_previewPrevExtentButton
+<tr>
+<td><span title="esri_core_previewNextExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail16.png"></span></td>
+<td>Name: Next Extent<br/>ID: esri_core_previewNextExtentButton</td>
+</tr>
 
-Name: Zoom Full Extent
-ID: esri_core_previewZoomFullButton
+<tr>
+<td><span title="esri_core_previewPrevExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td>
+<td>Name: Previous Extent<br/>ID: esri_core_previewPrevExtentButton</td>
+</tr>
 
-Name: Zoom To Selection
-ID: esri_core_previewZoomToSelectionButton
-Condition: esri_core_previewZoomToSelectionButton
+<tr>
+<td><span title="esri_core_previewZoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td>
+<td>Name: Zoom Full Extent<br/>ID: esri_core_previewZoomFullButton</td>
+</tr>
 
-Name: Columns
-ID: esri_core_projectDetailsView
-Condition: esri_core_resourcesPane
+<tr>
+<td><span title="esri_core_previewZoomToSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected16.png"></span></td>
+<td>Name: Zoom To Selection<br/>ID: esri_core_previewZoomToSelectionButton<br/>Condition: esri_core_previewZoomToSelectionButton</td>
+</tr>
 
-Name: Tiles
-ID: esri_core_projectTilesView
-Condition: esri_core_resourcesPane
+<tr>
+<td></td>
+<td>Name: Columns<br/>ID: esri_core_projectDetailsView<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Default Sort
-ID: esri_core_projectViewClearSort
-Condition: esri_core_resourcesPane
+<tr>
+<td><span title="esri_core_projectTilesView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewGallery32.png"></span></td>
+<td>Name: Tiles<br/>ID: esri_core_projectTilesView<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Redo
-ID: esri_core_redoButton
+<tr>
+<td><span title="esri_core_projectViewClearSort"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Default Sort<br/>ID: esri_core_projectViewClearSort<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Refresh
-ID: esri_core_refresh
+<tr>
+<td></td>
+<td>Name: Details Panel<br/>ID: esri_core_projectViewLayoutCheckBoxOpen<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Remove
-ID: esri_core_Remove
+<tr>
+<td></td>
+<td>Name: Search All<br/>ID: esri_core_projectViewOptionsSearchAll<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Rename
-ID: esri_core_rename
+<tr>
+<td></td>
+<td>Name: Search My Organization<br/>ID: esri_core_projectViewOptionsSearchOrg<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Repair
-ID: esri_core_repairProjectItem
+<tr>
+<td><span title="esri_core_redoButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_32.png"></span></td>
+<td>Name: Redo<br/>ID: esri_core_redoButton</td>
+</tr>
 
-Name: Save As
-ID: esri_core_saveProjectAsButton
-Condition: esri_mapping_openProjectCondition
+<tr>
+<td><span title="esri_core_refresh"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td>
+<td>Name: Refresh<br/>ID: esri_core_refresh</td>
+</tr>
 
-Name: Save
-ID: esri_core_saveProjectButton
-Condition: esri_mapping_openProjectCondition
+<tr>
+<td><span title="esri_core_Remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td>
+<td>Name: Remove<br/>ID: esri_core_Remove</td>
+</tr>
 
-Name: Contents
-ID: esri_core_showContentsDockPane
+<tr>
+<td><span title="esri_core_rename"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td>
+<td>Name: Rename<br/>ID: esri_core_rename</td>
+</tr>
 
-Name: Help
-ID: esri_core_showHelpButton
+<tr>
+<td></td>
+<td>Name: Repair<br/>ID: esri_core_repairProjectItem</td>
+</tr>
 
-Name: Options
-ID: esri_core_showOptionsSheetButton
+<tr>
+<td><span title="esri_core_saveProjectAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectSaveAs32.png"></span></td>
+<td>Name: Save As<br/>ID: esri_core_saveProjectAsButton<br/>Condition: esri_mapping_openProjectCondition</td>
+</tr>
 
-Name: Catalog Pane
-ID: esri_core_showProjectDockPane
-Condition: esri_mapping_openProjectCondition
+<tr>
+<td><span title="esri_core_saveProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectSave32.png"></span></td>
+<td>Name: Save<br/>ID: esri_core_saveProjectButton<br/>Condition: esri_mapping_openProjectCondition</td>
+</tr>
 
-Name: Catalog View
-ID: esri_core_showProjectView
-Condition: esri_mapping_openProjectCondition
+<tr>
+<td><span title="esri_core_showContentsDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowShow32.png"></span></td>
+<td>Name: Contents<br/>ID: esri_core_showContentsDockPane</td>
+</tr>
 
-Name: Category
-ID: esri_core_sortCategory
+<tr>
+<td></td>
+<td>Name: Show Detailed Pop-ups<br/>ID: esri_core_ShowDetailedItemTooltips</td>
+</tr>
 
-Name: Clear
-ID: esri_core_sortClear
+<tr>
+<td></td>
+<td>Name: Help<br/>ID: esri_core_showHelpButton</td>
+</tr>
 
-Name: Date
-ID: esri_core_sortDate
+<tr>
+<td></td>
+<td>Name: Show Pop-ups<br/>ID: esri_core_ShowItemTooltips</td>
+</tr>
 
-Name: Key
-ID: esri_core_sortKey
+<tr>
+<td><span title="esri_core_showOptionsSheetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td>
+<td>Name: Options<br/>ID: esri_core_showOptionsSheetButton</td>
+</tr>
 
-Name: Name
-ID: esri_core_sortName
+<tr>
+<td><span title="esri_core_showProjectDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow32.png"></span></td>
+<td>Name: Catalog Pane<br/>ID: esri_core_showProjectDockPane<br/>Condition: esri_mapping_openProjectCondition</td>
+</tr>
 
-Name: Type
-ID: esri_core_sortType
+<tr>
+<td><span title="esri_core_showProjectView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject32.png"></span></td>
+<td>Name: Catalog View<br/>ID: esri_core_showProjectView<br/>Condition: esri_mapping_openProjectCondition</td>
+</tr>
 
-Name: Update
-ID: esri_core_syncPortalItemButton
+<tr>
+<td><span title="esri_core_sortCategory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Category<br/>ID: esri_core_sortCategory</td>
+</tr>
 
-Name: Undo
-ID: esri_core_undoButton
+<tr>
+<td><span title="esri_core_sortClear"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Clear<br/>ID: esri_core_sortClear</td>
+</tr>
 
-Name: Unlink
-ID: esri_core_unlinkPortalItemButton
+<tr>
+<td><span title="esri_core_sortDate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Date<br/>ID: esri_core_sortDate</td>
+</tr>
 
-Name: Refresh
-ID: esri_itemInfoRefreshButton
+<tr>
+<td><span title="esri_core_sortKey"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Key<br/>ID: esri_core_sortKey</td>
+</tr>
 
-```
+<tr>
+<td><span title="esri_core_sortName"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Name<br/>ID: esri_core_sortName</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_sortType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Type<br/>ID: esri_core_sortType</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_syncPortalItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOnlineSync16.png"></span></td>
+<td>Name: Update<br/>ID: esri_core_syncPortalItemButton</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_undoButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_32.png"></span></td>
+<td>Name: Undo<br/>ID: esri_core_undoButton</td>
+</tr>
+
+<tr>
+<td><span title="esri_core_unlinkPortalItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOverlayLinked16.png"></span></td>
+<td>Name: Unlink<br/>ID: esri_core_unlinkPortalItemButton</td>
+</tr>
+
+<tr>
+<td><span title="esri_itemInfoRefreshButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh16.png"></span></td>
+<td>Name: Refresh<br/>ID: esri_itemInfoRefreshButton</td>
+</tr>
+
+</table>
 
 <h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No comboBox declared.</p>
 <h3><a id="checkbox">checkBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Show Basemap
-ID: esri_core_previewShowBasemap
-Condition: esri_core_previewShowBasemapCondition
+<tr>
+<td>Name: Show Basemap<br/>ID: esri_core_previewShowBasemap<br/>Condition: esri_core_previewShowBasemapCondition</td>
+</tr>
 
-Name: More Detail
-ID: esri_core_projectViewLayoutBrowseDetail
-Condition: esri_core_resourcesPane
-
-Name: Show Details Panel
-ID: esri_core_projectViewLayoutCheckBoxOpen
-Condition: esri_core_resourcesPane
-
-Name: Search My Organization
-ID: esri_core_projectViewOptionsSearchOrg
-Condition: esri_core_resourcesPane
-
-Name: Show Pop-ups
-ID: esri_core_projectViewShowTooltips
-
-```
+</table>
 
 <h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: test
-ID: esri_core_notificationControl
+<tr>
+<td><span title="esri_core_notificationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
+<td>Name: test<br/>ID: esri_core_notificationControl</td>
+</tr>
 
-Name: Redo
-ID: esri_core_redoHistory
+<tr>
+<td><span title="esri_core_redoHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_16.png"></span></td>
+<td>Name: Redo<br/>ID: esri_core_redoHistory</td>
+</tr>
 
-Name: Not Signed In
-ID: esri_core_signOnControl
+<tr>
+<td><span title="esri_core_signOnControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td>
+<td>Name: Not Signed In<br/>ID: esri_core_signOnControl</td>
+</tr>
 
-Name: Undo
-ID: esri_core_undoHistory
+<tr>
+<td><span title="esri_core_undoHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditUndo_B_16.png"></span></td>
+<td>Name: Undo<br/>ID: esri_core_undoHistory</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="dynamicmenu">dynamicMenu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Add
-ID: esri_core_addItemsDynamicMenu
+<tr>
+<td><span title="esri_core_addItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td>
+<td>Name: Add<br/>ID: esri_core_addItemsDynamicMenu</td>
+</tr>
 
-Name: Import
-ID: esri_core_importItemsDynamicMenu
+<tr>
+<td><span title="esri_core_importItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td>
+<td>Name: Import<br/>ID: esri_core_importItemsDynamicMenu</td>
+</tr>
 
-Name: New
-ID: esri_core_newItemsDynamicMenu
+<tr>
+<td><span title="esri_core_newItemsDynamicMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td>
+<td>Name: New<br/>ID: esri_core_newItemsDynamicMenu</td>
+</tr>
 
-Name: Sort
-ID: esri_core_sortColumns
+<tr>
+<td><span title="esri_core_sortColumns"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortCustom32.png"></span></td>
+<td>Name: Sort<br/>ID: esri_core_sortColumns</td>
+</tr>
 
-Name: Reset Panes
-ID: esri_dockPaneSetDynamicMenu
+<tr>
+<td></td>
+<td>Name: Reset Panes<br/>ID: esri_dockPaneSetDynamicMenu</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="editbox">editBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No editBox declared.</p>
 <h3><a id="labelcontrol">labelControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name:  
-ID: esri_emptyLabel1
+<tr>
+<td>Name:  <br/>ID: esri_emptyLabel1</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="spinner">spinner</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No spinner declared.</p>
 <h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No tool declared.</p>
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcategory">insertCategory</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-ID: esri_browseDialogFilters
+<tr>
+<td>ID: esri_browseDialogFilters</td>
+</tr>
 
-ID: esri_browsePlaces
+<tr>
+<td>ID: esri_browseFilters</td>
+</tr>
 
-ID: esri_core_dataTemplates
+<tr>
+<td>ID: esri_browsePlaces</td>
+</tr>
 
-ID: esri_core_itemCategories
+<tr>
+<td>ID: esri_cef_customSchemes</td>
+</tr>
 
-ID: esri_core_multiSelectRecognizer
+<tr>
+<td>ID: esri_core_dataTemplates</td>
+</tr>
 
-ID: esri_core_projectContainers
+<tr>
+<td>ID: esri_core_itemCategories</td>
+</tr>
 
-ID: esri_core_projectViewProviders
+<tr>
+<td>ID: esri_core_multiSelectRecognizer</td>
+</tr>
 
-ID: esri_customItems
+<tr>
+<td>ID: esri_core_projectContainers</td>
+</tr>
 
-ID: esri_customizedCommandsCategory
+<tr>
+<td>ID: esri_core_projectViewProviders</td>
+</tr>
 
-ID: esri_embeddableControls
+<tr>
+<td>ID: esri_customItems</td>
+</tr>
 
-ID: esri_itemInfoType
+<tr>
+<td>ID: esri_customizedCommandsCategory</td>
+</tr>
 
-ID: esri_project_historyControls
+<tr>
+<td>ID: esri_embeddableControls</td>
+</tr>
 
-ID: esri_sharingCategory
+<tr>
+<td>ID: esri_item</td>
+</tr>
 
-ID: esri_tasks_embeddableControls
+<tr>
+<td>ID: esri_itemInfoType</td>
+</tr>
 
-```
+<tr>
+<td>ID: esri_project_historyControls</td>
+</tr>
+
+<tr>
+<td>ID: esri_sharingCategory</td>
+</tr>
+
+<tr>
+<td>ID: esri_tasks_embeddableControls</td>
+</tr>
+
+</table>
 
 <h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Browse Places Online
-ID: esri_browsePlaces_Online_Condition
+<tr>
+<td>Name: Browse Places Online<br/>ID: esri_browsePlaces_Online_Condition</td>
+</tr>
 
-ID: esri_core_ColorManagementEnabledCondition
+<tr>
+<td>ID: esri_core_noCustomize</td>
+</tr>
 
-ID: esri_core_noCustomize
+<tr>
+<td>Name: No panes active<br/>ID: esri_core_noPanesCondition</td>
+</tr>
 
-Name: No panes active
-ID: esri_core_noPanesCondition
+<tr>
+<td>ID: esri_core_previewActiveCondition</td>
+</tr>
 
-ID: esri_core_previewActiveCondition
+<tr>
+<td>ID: esri_core_previewShowBasemapCondition</td>
+</tr>
 
-ID: esri_core_previewShowBasemapCondition
+<tr>
+<td>ID: esri_core_projectItem_resourcesOnlyPane</td>
+</tr>
 
-ID: esri_core_projectItem_resourcesOnlyPane
+<tr>
+<td>ID: esri_core_projectItem_resourcesPane</td>
+</tr>
 
-ID: esri_core_projectItem_resourcesPane
+<tr>
+<td>ID: esri_core_search_orgOnlyCondition</td>
+</tr>
 
-ID: esri_core_search_orgOnlyCondition
-
-```
+</table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Contents
-ID: esri_core_contentsDockPane
+<tr>
+<td>Name: Contents<br/>ID: esri_core_contentsDockPane</td>
+</tr>
 
-Name: Notifications
-ID: esri_core_notificationDockPane
+<tr>
+<td>Name: Notifications<br/>ID: esri_core_notificationDockPane</td>
+</tr>
 
-Name: Catalog
-ID: esri_core_projectDockPane
+<tr>
+<td>Name: Catalog<br/>ID: esri_core_projectDockPane</td>
+</tr>
 
-```
+<tr>
+<td>Name: History<br/>ID: esri_core_projectHistoryDockPane</td>
+</tr>
+
+</table>
 
 <h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No galleries declared.</p>
 <h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Clipboard
-ID: esri_core_clipboardGroup
+<tr>
+<td><span title="esri_core_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>Name: Clipboard<br/>ID: esri_core_clipboardGroup</td>
+</tr>
 
-Name: Create
-ID: esri_core_create
+<tr>
+<td><span title="esri_core_create"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>Name: Create<br/>ID: esri_core_create</td>
+</tr>
 
-Name: Windows
-ID: esri_core_dockWindows
+<tr>
+<td><span title="esri_core_dockWindows"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow16.png"></span></td>
+<td>Name: Windows<br/>ID: esri_core_dockWindows</td>
+</tr>
 
-Name: Favorites
-ID: esri_core_favoritesData
+<tr>
+<td><span title="esri_core_favoritesData"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td>
+<td>Name: Favorites<br/>ID: esri_core_favoritesData</td>
+</tr>
 
-Name: Organize
-ID: esri_core_organize
+<tr>
+<td><span title="esri_core_organize"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td>
+<td>Name: Organize<br/>ID: esri_core_organize</td>
+</tr>
 
-Name: Navigate
-ID: esri_core_previewNavigateGroup
+<tr>
+<td></td>
+<td>Name: Navigate<br/>ID: esri_core_previewNavigateGroup</td>
+</tr>
 
-Name: Preview
-ID: esri_core_previewPreviewGroup
+<tr>
+<td></td>
+<td>Name: Preview<br/>ID: esri_core_previewPreviewGroup</td>
+</tr>
 
-Name: Project
-ID: esri_core_projectData
+<tr>
+<td><span title="esri_core_projectData"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td>
+<td>Name: Project<br/>ID: esri_core_projectData</td>
+</tr>
 
-Name: Options
-ID: esri_core_projectViewOptionsGroup
+<tr>
+<td><span title="esri_core_projectViewOptionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
+<td>Name: Options<br/>ID: esri_core_projectViewOptionsGroup</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: General
-ID: esri_core_ApplicationOptionsPropertyPage
+<tr>
+<td>Name: General<br/>ID: esri_core_ApplicationOptionsPropertyPage</td>
+</tr>
 
-Name: Language
-ID: esri_core_LanguagePropertyPage
+<tr>
+<td>Name: Language<br/>ID: esri_core_LanguagePropertyPage</td>
+</tr>
 
-Name: Current Settings
-ID: esri_core_ProjectOptionsPropertyPage
+<tr>
+<td>Name: Current Settings<br/>ID: esri_core_ProjectOptionsPropertyPage</td>
+</tr>
 
-Name: Proofing
-ID: esri_core_Proofing
+<tr>
+<td>Name: Proofing<br/>ID: esri_core_Proofing</td>
+</tr>
 
-Name: Customize the Ribbon
-ID: esri_mapping_customizePropertyPage
-Condition: esri_core_noCustomize
+<tr>
+<td>Name: User Interface<br/>ID: esri_core_userInterfacePropertyPage</td>
+</tr>
 
-Name: Quick Access Toolbar
-ID: esri_mapping_customizeQATPropertyPage
-Condition: esri_core_noCustomize
+<tr>
+<td>Name: Customize the Ribbon<br/>ID: esri_mapping_customizePropertyPage<br/>Condition: esri_core_noCustomize</td>
+</tr>
 
-Name: Share and Download
-ID: esri_sharing_SharingPropertyPage
+<tr>
+<td>Name: Quick Access Toolbar<br/>ID: esri_mapping_customizeQATPropertyPage<br/>Condition: esri_core_noCustomize</td>
+</tr>
 
-```
+<tr>
+<td>Name: Share and Download<br/>ID: esri_sharing_SharingPropertyPage</td>
+</tr>
+
+</table>
 
 <h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="menu">menu</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Folder General Item
-ID: esri_BrowseDialog_FolderGeneral
+<tr>
+<td>Name: Folder General Item<br/>ID: esri_BrowseDialog_FolderGeneral</td>
+</tr>
 
-Name: Browse Dialog Single Rename Item
-ID: esri_BrowseDialog_SingleItem
+<tr>
+<td>Name: Browse Dialog Single Rename Item<br/>ID: esri_BrowseDialog_SingleItem</td>
+</tr>
 
-Name: Display Type
-ID: esri_core_projectViewDisplayType
+<tr>
+<td>Name: -<br/>ID: esri_favoritesItemDefaultContextMenu</td>
+</tr>
 
-Name: -
-ID: esri_favoritesItemDefaultContextMenu
+<tr>
+<td>Name: -<br/>ID: esri_projectDefaultContextMenu</td>
+</tr>
 
-Name: -
-ID: esri_projectDefaultContextMenu
-
-```
+</table>
 
 <h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No miniToolbars declared.</p>
 <h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Project Module
-ID: esri_core_module
+<tr>
+<td>Name: Project Module<br/>ID: esri_core_module</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No palettes declared.</p>
+<h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+
+<table class="tg table table-bordered table-striped">
+
+<tr>
+<td>Name: Item Pop-ups<br/>ID: esri_core_popupTooltipPalette</td>
+</tr>
+
+<tr>
+<td>Name: Display Type<br/>ID: esri_core_projectViewDisplayType</td>
+</tr>
+
+<tr>
+<td>Name: Portal Search<br/>ID: esri_core_searchPalette</td>
+</tr>
+
+</table>
+
+<h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
+<p>No toolPalette declared.</p>
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="pane">pane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Catalog
-ID: esri_core_resourcesPane
+<tr>
+<td><span title="esri_core_resourcesPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td>
+<td>Name: Catalog<br/>ID: esri_core_resourcesPane</td>
+</tr>
 
-Name: Start Page
-ID: esri_core_startPage
+<tr>
+<td><span title="esri_core_startPage"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StartPage16.png"></span></td>
+<td>Name: Start Page<br/>ID: esri_core_startPage</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Options
-ID: esri_core_optionsPropertySheet
+<tr>
+<td>Name: Options<br/>ID: esri_core_optionsPropertySheet</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-ID: esri_core_editPasteSplitButton
+<tr>
+<td>ID: esri_core_editPasteSplitButton</td>
+</tr>
 
-ID: esri_core_redoSplitButton
+<tr>
+<td>ID: esri_core_redoSplitButton</td>
+</tr>
 
-ID: esri_core_undoSplitButton
+<tr>
+<td>ID: esri_core_undoSplitButton</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="subgroup">subgroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-ID: esri_core_editBtns
+<tr>
+<td>ID: esri_core_editBtns</td>
+</tr>
 
-ID: esri_core_newItems
+<tr>
+<td>ID: esri_core_newItems</td>
+</tr>
 
-ID: esri_core_organizeItems1
+<tr>
+<td>ID: esri_core_organizeItems1</td>
+</tr>
 
-ID: esri_core_organizeItems2
+<tr>
+<td>ID: esri_core_organizeItems2</td>
+</tr>
 
-ID: esri_core_organizeItems3
+<tr>
+<td>ID: esri_core_organizeItems3</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Catalog View
-ID: esri_core_previewTabGroup
+<tr>
+<td>Name: Catalog View<br/>ID: esri_core_previewTabGroup</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Analysis
-ID: esri_core_analysisTab
-Condition: esri_core_projectItem_resourcesPane
+<tr>
+<td>Name: Analysis<br/>ID: esri_core_analysisTab<br/>Condition: esri_core_projectItem_resourcesPane</td>
+</tr>
 
-Name: Catalog
-ID: esri_core_homeTab
-Condition: esri_core_resourcesPane
+<tr>
+<td>Name: Catalog<br/>ID: esri_core_homeTab<br/>Condition: esri_core_resourcesPane</td>
+</tr>
 
-Name: Insert
-ID: esri_core_insertTab
-Condition: esri_core_projectItem_resourcesPane
+<tr>
+<td>Name: Insert<br/>ID: esri_core_insertTab<br/>Condition: esri_core_projectItem_resourcesPane</td>
+</tr>
 
-Name: Preview
-ID: esri_core_previewTab
-Condition: esri_core_previewActiveCondition
+<tr>
+<td>Name: Preview<br/>ID: esri_core_previewTab<br/>Condition: esri_core_previewActiveCondition</td>
+</tr>
 
-Name: View
-ID: esri_core_viewTab
-Condition: esri_core_projectItem_resourcesPane
+<tr>
+<td>Name: View<br/>ID: esri_core_viewTab<br/>Condition: esri_core_projectItem_resourcesPane</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
+<h2><a id="typeids">typeIDs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No typeIDs declared.</p>
+<h2><a id="esri_browsefilters">esri_browseFilters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No esri_browseFilters declared.</p>
 
 
 Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).

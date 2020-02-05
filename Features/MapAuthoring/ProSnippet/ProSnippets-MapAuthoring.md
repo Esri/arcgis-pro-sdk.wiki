@@ -4,10 +4,10 @@ Language:              C#
 Subject:               MapAuthoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -330,6 +330,7 @@ var cimLyrDoc = lyrDocFromLyrxFile.GetCIMLayerDocument();
 var rendererFromLayerFile = ((CIMFeatureLayer)cimLyrDoc.LayerDefinitions[0]).Renderer as CIMUniqueValueRenderer;
 
 //Apply the renderer to the feature layer
+//Note: If working with a raster layer, use the SetColorizer method.
 featureLayer?.SetRenderer(rendererFromLayerFile);
 ```
   
@@ -499,13 +500,14 @@ var count = await QueuedTask.Run(() =>
     //Getting the first selected feature layer of the map view
     var flyr = (FeatureLayer)MapView.Active.GetSelectedLayers()
                       .OfType<FeatureLayer>().FirstOrDefault();
-    RowCursor rows = flyr.Search(qf);//execute
-
+  using (RowCursor rows = flyr.Search(qf)) //execute
+  {
     //Looping through to count
     int i = 0;
     while (rows.MoveNext()) i++;
 
     return i;
+  }
 });
 MessageBox.Show(String.Format(
    "Total features that matched the search criteria: {0}", count));

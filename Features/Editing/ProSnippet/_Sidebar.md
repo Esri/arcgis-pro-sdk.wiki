@@ -28,6 +28,7 @@
 * [Edit Operation Transform Features](ProSnippets-Editing#edit-operation-transform-features)<br>
 * [Edit Operation Perform a Clip, Cut, and Planarize](ProSnippets-Editing#edit-operation-perform-a-clip-cut-and-planarize)<br>
 * [Edit Operation Chain Edit Operations](ProSnippets-Editing#edit-operation-chain-edit-operations)<br>
+* [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
 #### [Row Events](ProSnippets-Editing#row-events)

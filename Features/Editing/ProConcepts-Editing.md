@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -71,7 +71,7 @@ Tools allow you to interact with the display in some manner. They can be used to
 
 Sketch tools are used to create an edit sketch in the display. The returned geometry is then used for further edit operations such as editing existing features.
 
-You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool (A MapTool can sketch a feedback on the UI when its `this.IsSketchTool` property is set to true. For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
+You can use the ArcGIS Pro MapTool template in Visual Studio to create a sketch tool. A MapTool can sketch feedback on the UI when its `this.IsSketchTool` property is set to true. For more information on MapTools, see the [MapTool](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
 
 #### Construction Tools ####
 
@@ -122,7 +122,7 @@ All edits specified for a given edit operation instance are combined into a sing
 
 Each edit specified on an edit operation instance must be independent of the other edits also specified. For example, a modify cannot depend on the completion of a create or a clip specified on the same edit operation nor on the completion of a move or rotate, and so on. If edits _are_ dependent on each other, the canonical example being the creation of a feature combined with the creation of an attachment, then those operations must be _chained_ &#40;see [chaining edit operations](#chaining-edit-operations)&#41;. The ordering of the EditOperation methods in your add-in code has no bearing on the order in which the edits are executed. Edits within an edit operation are executed in an arbitrary order though the [edit operation callback](#edit-operation-callback) is always executed last. 
 
-If the underlying datastores on which the edits are being performed support undo/redo then the EditOperation adds an entry to Pro's Undo operation stack. If a single edit specified within the execute fails then _all_ edits in the edit operation will be failed. The value in the "ErrorMessage" property will be applicable to the first operation that failed. The [ExecuteAsync and Execute](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9569.html) property is populated with an error description, if known. At the conclusion of the execute, the edit operation also ensures that any underlying layer and table caches are invalidated.
+If the underlying datastores on which the edits are being performed support undo/redo then the EditOperation adds an entry to Pro's Undo operation stack. If a single edit specified within the execute fails then _all_ edits in the edit operation will fail. The [ExecuteAsync and Execute](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9519.html) methods return a Boolean indicating the success of the edit. If the edit fails, returning false, the [ErrorMessage](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9569.html) property is populated with an error description, if known. The value in the "ErrorMessage" property will be applicable to the first operation that failed. At the conclusion of the execute, the edit operation also ensures that any underlying layer and table caches are invalidated.
 
 Here are 3 examples of editing using edit operations:
 
@@ -234,11 +234,11 @@ The code snippet below illustrates this example of a chained edit linking the Cr
 
 ### Edit Operations and Utility Network Associations ###
 
-In Utility Network Topology, features are related to each other through geometric coincidence (features co-located at the same physical x, y) or via association mechanisms (of which Pro supports three associations). An association is used when features to be "associated" are not necessarily geometrically coincident. One feature can have many associations (eg a utility pole and a transformer, a vault and a switch or fuse, and so on). When creating features and associations, it may be desirable to create the features and their associations in a single transaction. Similar to the "create feature and attachment" scenario, the challenge is the features must be created _before_ they can be associated.
+In the Utility Network topology, features are related to each other through geometric coincidence (features co-located at the same physical x, y, z coordinates) or via association mechanisms (of which Pro supports three types). An association is used when features to be "associated" are not necessarily geometrically coincident. One feature can have many associations (e.g., a utility pole and a transformer, a vault and a switch or fuse, and so on). When creating features and associations, it may be desirable to create the features and their associations in a single transaction. Similar to the "create feature and attachment" scenario, the challenge is the features must be created _before_ they can be associated.
 
-Therefore, to allow feature and association creation to be combined, associations between features can be defined using a placeholder for the Global IDs of the features "to be" created that will end up being associated. The special placeholder is an `ArcGIS.Desktop.Editing.RowHandle`, [topic 19603](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19603.html). The RowHandle can either be a real row (in the case of an association made on existing features) or can represent a row that will be made in the _future_ (i.e. at some point within the scope of the edit operation execute). To create a RowHandle for features to be created (and associated), use a `ArcGIS.Desktop.Editing.RowToken`, [topic 19317](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19317.html), when constructing the association RowHandles.
+Therefore, to allow feature and association creation to be combined, associations between features can be defined using a placeholder for the Global IDs of the features "to be" created that will end up being associated. The special placeholder is an [`ArcGIS.Desktop.Editing.RowHandle`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19603.html). The RowHandle can either be a real row (in the case of an association made on existing features) or can represent a row that will be made in the _future_ (i.e., at some point within the scope of the edit operation execute). To create a RowHandle for features to be created (and associated), use an [`ArcGIS.Desktop.Editing.RowToken`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19317.html), when constructing the association RowHandles.
 
-Edit Operation provides a series of [CreateEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19288.html) overloads that return a RowToken immediately they are called (before `EditOperation.Execute`). The RowToken can be passed into the constructor of the RowHandle when creating the appropriate association. When the edit operation is executed, the RowTokens are replaced with the real rows and the association is created in-conjunction with the feature creates. The creation of the features and association(s) are treated as a single undo-able operation on the Undo/Redo stack (same as chaining edit operations).
+The `EditOperation` class provides a series of [CreateEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19288.html) overloads that return a RowToken immediately after they are called (before `EditOperation.Execute`). The RowToken can be passed into the constructor of the RowHandle when creating the appropriate association. When the edit operation is executed, the RowTokens are replaced with the real rows and the association is created in conjunction with the feature creates. The creation of the features and association(s) are treated as a single undo-able operation on the Undo/Redo stack (same as chaining edit operations).
 
 In this example, a utility pole and a transformer are created and associated within a single edit operation:
 
@@ -248,12 +248,12 @@ In this example, a utility pole and a transformer are created and associated wit
    editOp.Name = "Create pole + transformer bank. Attach bank to pole";
 
    //Create the transformer and pole
-   RowToken transToken = editOp.CreateEx(transformerLayer, transAttrib);
-   RowToken poleToken = editOp.CreateEx(poleLayer, poleAttrib);
+   RowToken transformerToken = editOp.CreateEx(transformerLayer, transformerAttributes);
+   RowToken poleToken = editOp.CreateEx(poleLayer, poleAttributes);
    
    //Create association using the row tokens not features
    var poleAttachment = new StructuralAttachmentAssociationDescription(
-        new RowHandle(poleToken), new RowHandle(transToken));
+        new RowHandle(poleToken), new RowHandle(transformerToken));
 
    editOp.Create(poleAttachment);
 
@@ -656,7 +656,7 @@ internal class MyCustomTool1 : MapTool {
 
 ## Edit Operations and Long and Short Transactions ##
 
-By way of recap, long transactions support an underlying edit session whereas short transactions do not. An edit session supports save, discard, undo, and redo. Both long and short transactions do support canceling edits in-progress (though to varying degrees depending on the underlying workspace type). By default, any given edit operation allows datasets with short and long transaction semantics to be _mixed_ within the same execute of an edit operation. The transaction semantics of an EditOperation can be inspected at runtime via its `EditOperation.EditOperationType` property, [topic 9568](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9568.html). It has three possible values:
+By way of recap, long transactions support an underlying edit session whereas short transactions do not*. An edit session supports save, discard, undo, and redo. Both long and short transactions do support canceling edits in-progress (though to varying degrees depending on the underlying workspace type). By default, any given edit operation allows datasets with short and long transaction semantics to be _mixed_ within the same execute of an edit operation. The transaction semantics of an EditOperation can be inspected at runtime via its `EditOperation.EditOperationType` property, [topic 9568](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9568.html). It has three possible values:
 
  * Null. This is the default. Mixing short and long semantics is ok.
  * Long. No mixing. All datasets in the edit operation must support long transaction semantics
@@ -670,13 +670,15 @@ Mixing datasets with long and short transaction semantics (the default behavior)
 
 If you are mixing versioned and non-versioned data from the **same _datastore_** (e.g. some datasets are registered as versioned in the datastore whereas some datasets are not) then all edits against the versioned data (in that datastore) must be saved or discarded before executing any operations against non-versioned data (from that same datastore) unless the non-versioned datasets are edited first. Said another way, when mixing versioned and non-versioned data from the same datastore, the non-versioned data must always be edited first. Attempting to execute edit operations against non-versioned data when there are already pending edits for versioned data in the same datastore will throw an exception.  
 
+Note: As of ArcGIS Pro **2.5** non-versioned feature services support an edit session with undo and redo capabilities. However, the `EditOperationType` still requires `Short` (rather than `Long`). This is a **known issue**.
+
 ### EditOperationType ###
 
 Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying `ArcGIS.Core.Data.GeodatabaseType`, [topic 6821](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6821.html), and `ArcGIS.Core.Data.RegistrationType`, [topic 6822](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). Consult the [DatasetCompatibility](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/DatasetCompatibility) sample for an example implementation.
 
 Use the following tables to reference the participating EditOperationType for a given dataset and its characteristics with respect to Cancel Edit, Undo/Redo, Save/Discard:
 
-**EditOperationType by dataset**
+**EditOperationType by dataset at ArcGIS Pro 2.4 and earlier**
 
 <table>
 <tr><th>Dataset</th><th>GeodatabaseType</th><th>RegistrationType</th><th>Version</th><th>EditOperationType</th></tr>
@@ -690,8 +692,23 @@ Use the following tables to reference the participating EditOperationType for a 
 <tr><td>Feature Service (Branch)</td><td>Service</td><td>Versioned</td><td>Named</td><td>LONG</td></tr>
 </table>  
 
+**EditOperationType by dataset at ArcGIS Pro 2.5**
 
-**Characteristics by dataset by participating EditOperationType**
+<table>
+<tr><th>Dataset</th><th>GeodatabaseType</th><th>RegistrationType</th><th>Version</th><th>EditOperationType</th></tr>
+<tr><td>Shape file</td><td>FileSystem</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>File GDB</td><td>LocalDatabase</td><td>N/A</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Enterprise (Versioned)</td><td>RemoteDatabase</td><td>Versioned</td><td>N/A</td><td>LONG</td></tr>
+<tr><td>Enterprise (Direct)</td><td>RemoteDatabase</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Hosted)*</td><td>Service</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Standard)*</td><td>Service</td><td>NonVersioned</td><td>N/A</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch)</td><td>Service</td><td>Versioned</td><td>Default</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch)</td><td>Service</td><td>Versioned</td><td>Named</td><td>LONG</td></tr>
+</table>  
+
+&#42;As of ArcGIS Pro **2.5** non-versioned feature services **do** support an edit session with undo and redo capabilities. However, the `EditOperationType` still requires `SHORT` (rather than `LONG`). This is a **known issue**.
+
+**Characteristics by dataset by participating EditOperationType at ArGIS Pro 2.4 and earlier**
 
 <table>
 <tr><th>Dataset</th><th>Cancel Edit</th><th>Undo/Redo</th><th>Save/Discard</th><th>EditOperationType</th></tr>
@@ -706,6 +723,22 @@ Use the following tables to reference the participating EditOperationType for a 
 </table>
 
 &#42;Prior to 2.3, there is no Cancel Edit for feature creates. At 2.3, cancelling a create on a hosted or standard feature service generates another edit event (essentially, the "cancel" performs a delete).
+
+**Characteristics by dataset by participating EditOperationType at ArGIS Pro 2.5**
+
+<table>
+<tr><th>Dataset</th><th>Cancel Edit</th><th>Undo/Redo</th><th>Save/Discard</th><th>EditOperationType</th></tr>
+<tr><td>Shape file</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>File GDB</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Enterprise (Versioned)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+<tr><td>Enterprise (Direct)</td><td>Yes</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Hosted)*</td><td>Yes</td><td>Yes</td><td>Yes</td><td>SHORT*</td></tr>
+<tr><td>Feature Service (Standard)*</td><td>Yes</td><td>Yes</td><td>Yes</td><td>SHORT*</td></tr>
+<tr><td>Feature Service (Branch, Default)</td><td>Yes</td><td>No</td><td>No</td><td>SHORT</td></tr>
+<tr><td>Feature Service (Branch, Named)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>LONG</td></tr>
+</table>
+
+&#42;As of ArcGIS Pro **2.5** non-versioned feature services **do** support an edit session with undo and redo capabilities. However, the `EditOperationType` still requires `SHORT` (rather than `LONG`). This is a **known issue**.
 
 Note: `PluginDatastore` is a new type introduced at Pro 2.3. Plugin data stores are **read-only**. They do not have a corresponding GeodatabaseType or EditOperationType.
 
@@ -809,12 +842,14 @@ In ArcGIS Pro, the row events are public, but the subscription is on a per-datas
  * Make changes to the row being edited (changes become part of the ongoing transaction)
  * Validate row attributes that have been changed
  * Cancel row transactions* (e.g. if they fail validation)
- * Custom logging/audit trail
+ * Add custom logging/audit trail functionality
 
 &#42;Prior to 2.3, feature creates on Hosted and Standard Feature Services cannot be cancelled.  
 &#42;Short transaction edits already committed within the ongoing transaction will not be undone.
 
 The row events are published _during_ the execution of the edit operation (whereas the `EditCompletedEvent` is published _after_ the entire edit operation has completed). For every individual create or edit, for every dataset for which you have registered, a corresponding RowEvent is fired. For example, if you create 3 features in an edit operation and you are registered for RowCreate events for the corresponding dataset(s), then you will receive 3 RowCreatedEvent callbacks - one for each create. Similarly for modifies or deletes. Each individual modify and delete results in a RowEvent being fired per edit per feature.
+
+Note that RowEvent callbacks are always called on the `QueuedTask` so there is no need to wrap your code within a `QueuedTask.Run` lambda. 
 
 The following snippet subscribes to the RowCreatedEvent, RowChangedEvent for the 'Addresses' layer and the RowCreatedEvent for the 'Buildings' layer
 
@@ -836,9 +871,9 @@ The following snippet subscribes to the RowCreatedEvent, RowChangedEvent for the
   });
 ```
 
-A [RowChangedEventArgs](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9815.html), with a [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9823.html) property that is the row being created, modified, or deleted, is passed in as an argument to your RowEvent handler. RowEvent callbacks are always called on the `QueuedTask` so there is no need to wrap your code within a `QueuedTask.Run` lambda. 
+A [RowChangedEventArgs](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9815.html) is passed in as an argument to your RowEvent handler. There are two important properties on the RowChangedEventArgs object; the [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9823.html) property that is the row being created, modified, or deleted, and the [Operation](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic18268.html) property which is the EditOperation object that is currently being executed. You can query the Row using `Row.HasValueChanged` to determine which values have changed. 
 
-You can query the Row using `Row.HasValueChanged` to determine which values have changed. You can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9820.html) method. Cancelling within a row event will cancel the entire transaction (and edit operation Execute will return false) rolling back all undo-able edits to that point. 
+Because the events are published _during_ the execution of the edit operation, you can cancel the ongoing transaction by calling the RowChangedEventArgs [CancelEdit](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9820.html) method. Cancelling within a row event will cancel the entire transaction (and edit operation Execute will return false) rolling back all undo-able edits to that point. 
 
 In the following example, any changes to the "POLICE_DISTRICT" field in "crimes_fc" are validated. If a "POLICE_DISTRICT" value fails validation, the edit operation is cancelled.
 
@@ -855,9 +890,11 @@ In the following example, any changes to the "POLICE_DISTRICT" field in "crimes_
 
 ```
 
-In addition to validating field values in modified or created features,  you may wish to make additional edits by creating new features or modifying rows in your RowEvent callbacks. Do **not** use a new edit operation object. Prior to ArcGIS Pro 2.4, use the `ArcGIS.Core.Data` API to make additional edits. 
+In addition to validating field values in modified or created features,  you may wish to make additional edits by creating new features or modifying other rows in your RowEvent callbacks. Do **not** use a new edit operation object. 
 
-The following snippet shows how to make further modifications to an edited row and add a record to an audit table after subscribing to the RowChangedEvent. 
+The following snippets show how to make further modifications to an edited row and add a record to an audit table after subscribing to the RowChangedEvent.   
+
+The first uses the `ArcGIS.Core.Data` API to make additional edits and is the required pattern if you are working with ArcGIS prior to version 2.4. 
 
 ```c#
   private Guid _currentRowChangedGuid = Guid.Empty;
@@ -872,13 +909,15 @@ The following snippet shows how to make further modifications to an edited row a
       var row = args.Row;
       row["Description"] = description;
 
-      // calling store will result in a recursive row changed event as long as any
-      // attribute columns have changed
-      // I need to look at args.Guid to prevent re-entrance
+      // calling store will also result in a RowChanged event if any
+      // attribute columns have changed. 
+      // I need to keep track of args.Guid to prevent re-entrance and a 
+      //    recursive situation (see check above)
       _currentRowChangedGuid = args.Guid;
       row.Store();
 
       // now add a record to the history table
+      //    use the geodatabase API
       if (history != null)
       {
         using (var table = row.GetTable())
@@ -902,25 +941,130 @@ The following snippet shows how to make further modifications to an edited row a
 
 ```
 
+At 2.4, you can make use of the running `EditOperation` passed via `RowChangedEventArgs.Operation`. Any additional edits are included in the current operation and appear as one entry in the undo/redo stack. 
 
-At 2.4, if you need to edit additional tables within the RowEvent you can make use of the running `EditOperation` passed via `RowChangedEventArgs`. Any additional operations are included in the current operation and appear as one entry in the undo/redo stack. 
 
 ```c#
-    private void OnRowCreatedEvent(RowChangedEventArgs obj)
+  private Guid _currentRowChangedGuid = Guid.Empty;
+  private void RowChanged(RowChangedEventArgs args)
+  {
+    try
     {
-      //update routing string with todays value
-      var parentEditOp = obj.Operation;
-      parentEditOp.Modify(obj.Row, "Routing", _currentRoute);
+      // prevent re-entrance 
+      if (_currentRowChangedGuid == args.Guid)
+        return;
 
-      // add a record to the history table
+      var row = args.Row;
+      row["Description"] = description;
+
+      // calling store will also result in a RowChanged event if any
+      // attribute columns have changed. 
+      // I need to keep track of args.Guid to prevent re-entrance and a 
+      //    recursive situation (see check above)
+      _currentRowChangedGuid = args.Guid;
+      row.Store();
+
+      // now add a record to the history table
+      //    use the running EditOperation
       if (history != null)
       {
-        var atts = new Dictionary<string, object>();
-        atts.Add("DESCRIPTION", description);
+         // get the current EditOperation
+         var parentEditOp = obj.Operation;
 
-        parentEditOp.Create(history, atts);
+         // build attributes
+         using (var table = row.GetTable())
+         {
+           var atts = new Dictionary<string, object>();         
+           atts.Add("TABLENAME", table.GetName());
+           atts.Add("DESCRIPTION", description);
+           atts.Add("WHO", Environment.UserName);
+           atts.Add("WHAT", args.EditType.ToString());
+
+           parentEditOp.Create(history, atts);
+         }
       }
+
+      // clear the cached row guid
+      _currentRowChangedGuid = Guid.Empty;
     }
+  }
+
 ```
 
-Keep in mind that any modifications performed within the RowEvent handler can also cause cascaded events to be generated. This can occur if you edit rows or features _other than the row participating in the current row event_ (passed to you via the `RowChangedEventArg.Row` property). A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). Make sure you have an exit condition to avoid infinite recursion. For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, on a different row then consider tracking that row/feature's object id to ignore the corresponding RowChangedEvent your attribute change will generate.  Also, do **not** dispose the row obtained from the RowChangedEventArgs. The same row can be used for calling more than one event handler.
+Note if the history table does not exist in your current map, then you will need to use a combination of the `ArcGIS.Core.Data` API and the running EditOperation to accomplish the logging. 
+
+```c#
+  private Guid _currentRowChangedGuid = Guid.Empty;
+  private void RowChanged(RowChangedEventArgs args)
+  {
+    try
+    {
+      // prevent re-entrance 
+      if (_currentRowChangedGuid == args.Guid)
+        return;
+
+      var row = args.Row;
+      row["Description"] = description;
+
+      // calling store will also result in a RowChanged event if any
+      // attribute columns have changed. 
+      // I need to keep track of args.Guid to prevent re-entrance and a 
+      //    recursive situation (see check above)
+      _currentRowChangedGuid = args.Guid;
+      row.Store();
+
+      // now add a record to the history table
+      //    use the running EditOperation
+      using (var geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"D:\Data\MyHistoryGDB.gdb"))))
+      {
+        using (var historyTable = geodatabase.OpenDataset<Table>("History"))
+        {
+           // get the current EditOperation
+           var parentEditOp = obj.Operation;
+
+           // build attributes
+           using (var table = row.GetTable())
+           {
+             var atts = new Dictionary<string, object>();         
+             atts.Add("TABLENAME", table.GetName());
+             atts.Add("DESCRIPTION", description);
+             atts.Add("WHO", Environment.UserName);
+             atts.Add("WHAT", args.EditType.ToString());
+
+             parentEditOp.Create(historyTable, atts);
+           }
+        }
+      }
+
+      // clear the cached row guid
+      _currentRowChangedGuid = Guid.Empty;
+    }
+  }
+
+```
+
+
+Here's another example of how to use the current operation within the row events.  In this scenario we wish to add an attachment to a newly created feature.  Previously we discussed this example as requiring you to chain edit operations together in order to have the two edits participate in a single undo/redo action; because the AddAttachment method requires the feature to already be created. The RowChangedEventArgs.Operation property provides us with an alternative implementation if we use the RowCreated event. 
+
+```c#
+  private void OnRowCreatedEvent(RowChangedEventArgs obj)
+  {
+    // get the row and the current operation
+    var row = args.Row;
+    var parentEditOp = obj.Operation;
+
+    // retrieve the row objectid
+    var sOid = row["objectid"].ToString();
+    if (long.TryParse(sOid, out long oid))
+      // add the attachment
+      parentEditOp.AddAttachment(layer, oid, @"C:\Temp\Painting.jpg");
+  }
+```
+
+There are a couple of important things to keep in mind when using the row events.  
+
+Firstly, any modifications performed within the RowEvent handlers can also cause cascaded events to be generated. This can occur if you edit rows or features _other than the row participating in the current row event_ (passed to you via the `RowChangedEventArg.Row` property). A `RowChangedEvent` will be raised immediately whenever Row.Store() or Feature.Store() is executed (the same is also true for `RowCreatedEvent` and `RowDeletedEvent` in response to a row create or delete). Make sure you have an exit condition to avoid infinite recursion.   For example, if you are changing a feature attribute within a RowCreatedEvent or RowChangedEvent, on a different row then consider tracking that row/feature's object id to ignore the corresponding RowChangedEvent your attribute change will generate.  
+
+Additionally, do **not** dispose the row obtained from the RowChangedEventArgs. The same row can be used for calling more than one event handler.
+
+Finally with the new RowChangedEventArgs.Operation property, note that you **cannot** chain or execute the running operation within the events.  Attempting to do so will cause exceptions to be thrown. 

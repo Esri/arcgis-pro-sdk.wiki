@@ -9,8 +9,8 @@ Language:      C# and Visual Basic
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/23/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -144,10 +144,6 @@ The OnSketchCompleteAsync method as defined by the Visual Studio template wizard
    return createOperation.ExecuteAsync();
  }
 ```
-
-**Known Issues**
-
-The cursor feedback for a dimension construction tool is missing when sketching. It does not represent the dimension style as the out-of-the-box construction tools do. 
 
 
 ### Modifying Dimension Features

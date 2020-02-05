@@ -4,10 +4,10 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -230,6 +230,51 @@ public void ShowCustomPopup()
         new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
     };
     mapView.ShowCustomPopup(popups);
+}
+
+```
+  
+### Show a pop-up for a feature using pop-up window properties
+```cs
+public void ShowPopupWithWindowDef(MapMember mapMember, long objectID)
+{
+    if (MapView.Active == null) return;
+    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+    var topLeftCornerPoint = new System.Windows.Point(200, 200);
+    var popupDef = new PopupDefinition()
+    {
+        Append = true,      // if true new record is appended to existing (if any)
+        Dockable = true,    // if true popup is dockable - if false Append is not applicable
+        Position = topLeftCornerPoint,  // Position of top left corner of the popup (in pixels)
+        Size = new System.Windows.Size(200, 400)    // size of the popup (in pixels)
+    };
+    MapView.Active.ShowPopup(mapMember, objectID, popupDef);
+}
+
+```
+  
+### Show a custom pop-up using pop-up window properties
+```cs
+public void ShowCustomPopupWithWindowDef()
+{
+    if (MapView.Active == null) return;
+
+    //Create custom popup content
+    var popups = new List<PopupContent>
+    {
+        new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
+        new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
+    };
+    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+    var topLeftCornerPoint = new System.Windows.Point(200, 200);
+    var popupDef = new PopupDefinition()
+    {
+        Append = true,      // if true new record is appended to existing (if any)
+        Dockable = true,    // if true popup is dockable - if false Append is not applicable
+        Position = topLeftCornerPoint,  // Position of top left corner of the popup (in pixels)
+        Size = new System.Windows.Size(200, 400)    // size of the popup (in pixels)
+    };
+    MapView.Active.ShowCustomPopup(popups, null, true, popupDef);
 }
 
 ```

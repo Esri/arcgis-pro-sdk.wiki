@@ -24,6 +24,8 @@
 * [Mask feature](ProSnippets-MapExploration#mask-feature)<br>
 * [Show a pop-up for a feature](ProSnippets-MapExploration#show-a-pop-up-for-a-feature)<br>
 * [Show a custom pop-up](ProSnippets-MapExploration#show-a-custom-pop-up)<br>
+* [Show a pop-up for a feature using pop-up window properties](ProSnippets-MapExploration#show-a-pop-up-for-a-feature-using-pop-up-window-properties)<br>
+* [Show a custom pop-up using pop-up window properties](ProSnippets-MapExploration#show-a-custom-pop-up-using-pop-up-window-properties)<br>
 
 #### [Zoom](ProSnippets-MapExploration#zoom)
 

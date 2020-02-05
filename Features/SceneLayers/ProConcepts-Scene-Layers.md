@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -38,14 +38,14 @@ In April 2015, ESRI released the indexed 3D scene layers, I3S, [specification](h
 
 ## I3S Scene Layer Types and Profiles
 
-I3S allows for the definition of multiple layer types and can be used to represent different categories of data. Currently, the I3S specification describes scene layer types for 3D objects, points, point clouds, building scene layer, and integrated meshes. From the [I3S specification](https://devtopia.esri.com/ArcGISPro/i3s-spec):
+I3S allows for the definition of multiple layer types and can be used to represent different categories of data. Currently, the I3S specification describes scene layer types for 3D objects, points, point clouds, building scene layer, and integrated meshes. From the [I3S specification](https://github.com/Esri/i3s-spec):
 
 _The following layer types have been specified and the standard validated via implementation and production deployments_:
 
  * [3D Objects](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/3Dobject_ReadMe.md) _(e.g. building exteriors, from GIS data as well as 3D models in various formats)_
  * [Integrated Mesh](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/IntegratedMesh_ReadMe.md) _(e.g. an integrated surface representing the skin of the earth, from satellite, aerial or drone imagery via dense matching photogrammetric software)_
  * [Point](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/Point_ReadMe.md) _(e.g. hospitals or schools, trees, street furniture, signs, from GIS data)_
- * [Point cloud](https://github.com/Esri/i3s-spec/blob/master/docs/2.0/pcsl_README.md) _(e.g. large point data from LiDAR)_
+ * [Point cloud](https://github.com/Esri/i3s-spec/blob/master/docs/2.0/pcsl_ReadMe.md) _(e.g. large point data from LiDAR)_
  * [Building Scene Layer](https://github.com/Esri/i3s-spec/blob/master/docs/1.6/BSL_ReadMe.md) _(e.g. comprehensive building model including building components)_
 
 The complete IS3 format specification can be found [here](https://github.com/Esri/i3s-spec/blob/master/format/Indexed%203d%20Scene%20Layer%20Format%20Specification.md)

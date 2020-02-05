@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -1010,15 +1010,17 @@ await QueuedTask.Run(() =>
     while (rowCursor.MoveNext())
     {
       //Get the shape from the row and set extent
-      ArcGIS.Core.Data.Feature feature = rowCursor.Current as ArcGIS.Core.Data.Feature;
-      Polygon polygon = feature.GetShape() as Polygon;
-      Envelope env = polygon.Extent as Envelope;
-      mf.SetCamera(env);
+      using (var feature = rowCursor.Current as ArcGIS.Core.Data.Feature)
+      {
+        Polygon polygon = feature.GetShape() as Polygon;
+        Envelope env = polygon.Extent as Envelope;
+        mf.SetCamera(env);
 
-      //Zoom out 15 percent
-      Camera cam = mf.Camera;
-      cam.Scale = cam.Scale * 1.15;
-      mf.SetCamera(cam);
+        //Zoom out 15 percent
+        Camera cam = mf.Camera;
+        cam.Scale = cam.Scale * 1.15;
+        mf.SetCamera(cam);
+      }
     }
   }
 });

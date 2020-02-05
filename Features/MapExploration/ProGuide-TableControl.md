@@ -4,8 +4,8 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -359,6 +359,7 @@ Build the sample and fix any compile errors. Debug the add-in and start ArcGIS P
 
 Stop debugging and return to Visual Studio. 
 
+<!--
 
 **Known Issues AT 2.3**
 
@@ -366,7 +367,7 @@ Stop debugging and return to Visual Studio.
 - Setting ViewMode before the table data is loaded will be ignored.  For example, it is currently not possible to have the TableControl start in SelectedRecords mode. However, you can bind to ViewMode and modify the value after content has been loaded. 
 - A similar issue exists for the ActiveRowIndex and ActiveFieldIndex properties. 
 - RowContextMenu, SelectedRowContextMenu and ColumnContextMenu are initially set to null and cannot be accessed.  Use the pattern illustrated in this guide for adding custom items to a context menu.  
-
+-->
 
 
 

@@ -3,8 +3,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 #### ArcGIS Pro Extensions Nuget
@@ -19,7 +19,7 @@ Beginning with ArcGIS Pro 2.4, a new ArcGIS Pro Extensions NuGet is available on
   * [Signing Add-ins on a Build Server](#signing-add-ins-on-a-build-server)
 * [Using the ArcGIS Pro Extensions NuGet](#using-the-the-arcgis-pro-extensions-nuget)
 * [Benefits of the ArcGIS Pro Extension NuGet](#benefits-of-the-arcgis-pro-extension-nuget)
-* [Use NuGet with older versions of ArcGIS Pro SDK projects](#use-nuget-with-older-versions-of-arcgis-pro-sdk-projects)
+* [Use 2.4 NuGet with older versions of ArcGIS Pro SDK projects](#use-24-nuget-with-older-versions-of-arcgis-pro-sdk-projects)
 
 ***
 
@@ -32,6 +32,7 @@ NuGet packages are gaining in popularity within the .NET Developer community as 
 The ArcGIS Pro Extensions NuGet will only work with:
 * **Visual Studio 2017 update 8 or higher** (Professional, Enterprise, and Community Editions)
 * NuGet Package Management format setting in Visual Studio must be `PackageReference`.  
+* As of Pro 2.5, ..Net Target Framework must be set to 4.8. This is important if you are adding the Nuget to a pre 2.5 add-in project.
 
 The default NuGet Package Management format in Visual Studio needs to be `PackageReference` in order for the ArcGIS Pro Assemblies in the Nuget to be included correctly as references in your add-in or configuration project (the default is `Packages.config` which is incorrect). Within Visual Studio Select "Tools-&gt;Options-&gt;NuGet Package Manager-&gt;General" and change the Default package management format to `PackageReference`:
 
@@ -84,9 +85,9 @@ There are a few benefits to using a NuGet package reference over file-based refe
           <img src="https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/schemawarning.png"> 
 * **Build add-ins easily against different versions of ArcGIS Pro**:  Assuming that, over time, multiple versions of the ArcGIS Pro Extensions Nuget become available, the NuGet package manager in Visual Studio makes switching between different versions of the NuGet easy to accomplish. On the "Manage Nuget Packages for Solution..." tab select the ArcGIS Pro Extensions Nuget and toggle between available versions using the "**Version:**" combo on the tab.
 
-### Use NuGet with older versions of ArcGIS Pro SDK projects
+### Use 2.4 NuGet with older versions of ArcGIS Pro SDK projects
 
-If you have an add-in or configuration project that was created with an older version of the Pro SDK (older than 2.3), you can still use the ArcGIS Pro Extensions NuGet by following the steps below to modify your project file.  
+If you have an add-in or configuration project that was created with an older version of the Pro SDK (older than 2.3), you can still use the **2.4**&#42; ArcGIS Pro Extensions NuGet by following the steps below to modify your project file.  
 
 1. In Visual Studio in the Solution Explorer, right click the add-in or configuration project node. Select `Unload Project` from the context menu.
 1. After the project is unloaded, right click the project node again to access the context menu. Click `Edit <Project Name>` menu item.  
@@ -108,6 +109,10 @@ If you have an add-in or configuration project that was created with an older ve
 1. Right click the project node again in Solution Explorer and select `Reload project`.
 1. Delete the references to the Esri.* Pro assemblies and install the ArcGIS Pro Extensions NuGet using the [Installation Instructions](#install-instructions).
 1. Build your project.
+
+Note: to maintain consistent Add-in desktop versioning you should change the `desktopVersion` in your add-in Config.daml to **2.4**. Consult [ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) for details.
+
+&#42;To use the Pro 2.5 Nuget or better you must also change your add-in project .Net Target Framework to **4.8**.
 
 
 

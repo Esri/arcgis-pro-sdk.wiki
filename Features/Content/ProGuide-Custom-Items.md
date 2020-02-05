@@ -4,8 +4,8 @@ Language:      C# and Visual Basic
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -265,9 +265,82 @@ To rename a *Custom Project Item* from within the ArcGIS Pro Catalog pane we can
 Build the sample and start debugging.  Open the *C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx* project sample.  
 After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and drill down to *Folders* | *QuakeCustomItem* | *earthquakes.quake*.  Rename *earthquakes.quake* by using the rename Context Menu button or by simply clicking on the *Custom Project Item* name to enable editing of the name.
 
-![Custom Project Item Context Menu](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/CustomItemContextMenu.png "Custom project item Context Menu sample")
 
-![Custom Project Item Renaming](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrename.png "Custom project item renaming")
+![Custom Project Item Rename Context Menu](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrename.png "Custom project item Rename Context Menu")
 
+![Custom Project Item Renaming](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitemrenaming.png "Custom project item renaming")
 
-A sample using the of a *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProItemEarthQuake).
+**Step 6**  
+*Add support for browsing for custom project items*  
+
+In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
+
+In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeFilterDialog*.  QuakeFilterDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files.
+
+In the OnClick method that is stubbed out, add the following code.  We first create the *BrowseProjectFilter* instance and then set the filter properties for this class using the *AddCanBeTypeId* method. *acme_quake_handler* is passed to the AddCanBeTypeId method as the typeID for the "quake" item.  We then create the OpenItemDialog and set the *BrowseFilter* property to the BrowseProjectFilter instance created.
+
+```cs
+protected override void OnClick() {
+  var bf = new BrowseProjectFilter();
+  //This allows us to view the .quake custom item (the "container")
+  bf.AddCanBeTypeId("acme_quake_handler"); //TypeID for the ".quake" custom project item        
+  bf.Name = "Quake Item";
+
+  var openItemDialog = new OpenItemDialog {
+     Title = "Open Quake Item",
+     InitialLocation = @"C:\Data\CustomItem\QuakeCustomItem",
+     BrowseFilter = bf
+  };
+  bool? ok = openItemDialog.ShowDialog();
+}
+```
+
+Rebuild the add-in solution. Run the add-in in debug mode. 
+
+Open the C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx project sample.  Click the Add-In tab and click the newly added *QuakeFilterDialog* button. The OpenItemDialog will display.  Browse to C:\Data\CustomItem\QuakeCustomItem folder if needed. You will see the .quake item displayed.
+
+![ProGuide Step 6 a](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/FilterQuakeItem.png "ProGuide: Step 6 a")
+
+Since the quake item is a "container" that holds the individual quake events, we can modify the filter behavior to allow browse _into_ the custom quake project item and display the quake events in the container. 
+
+First, we use the *AddDoBrowseIntoTypeID* method on the BrowseProjectFilter instance and pass in the *acme_quake_handler* typeID of the quake item. This enables browsing into the .quake event. Additionally, to allow us to view the individual events _within_ the "quake" container, we add the `acme_quake_event` TypeID (for the quake events) using *AddCanBeTypeId*.
+
+```cs
+ //Enable browsing of the .quake item to access the events inside
+ bf.AddDoBrowseIntoTypeId("acme_quake_handler");
+ //This allows the quake events contained in the .quake item to be shown
+ bf.AddCanBeTypeId("acme_quake_event");
+```
+
+The entire OnClick method is shown below.
+
+```cs
+protected override void OnClick()
+{
+  var bf = new BrowseProjectFilter();
+  //Enable browsing of the .quake item to access the events inside
+  bf.AddCanBeTypeId("acme_quake_handler");
+  //This allows the .quake item to be browsable to access the events inside
+  bf.AddDoBrowseIntoTypeId("acme_quake_handler");
+  //This allows the quake events contained in the .quake item to be shown
+  bf.AddCanBeTypeId("acme_quake_event"); //TypeID for the quake events contained in the .quake item
+  bf.Name = "Quake Item";
+
+  var openItemDialog = new OpenItemDialog {
+    Title = "Open Quake Item",
+    InitialLocation = @"C:\Data\CustomItem\QuakeCustomItem",
+    BrowseFilter = bf
+  };
+  bool? ok = openItemDialog.ShowDialog();
+}
+```
+
+Rebuild the add-in solution. Run the add-in in debug mode. 
+
+Open the C:\Data\CustomItem\QuakeCustomItem\QuakeCustomItem.aprx project sample.  Click the Add-In tab and click the newly added *QuakeFilterDialog* button. The OpenItemDialog will display.  Browse to C:\Data\CustomItem\QuakeCustomItem folder if needed. 
+
+You will see the .quake item displayed.  Double click the .quake item to display its contents. You will see the quake event child items displayed in the browse dialog.
+
+![ProGuide Step 6 b](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Custom-Items/FilterQuakeItemExpanded.png "ProGuide: Step 6 b")
+
+A sample using the *Custom Project Item* implementation can be found at [Project Item EarthQuake](../../arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake).

@@ -112,7 +112,12 @@
 
 * [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
 * [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
-* [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
+* [Construct Multipatch via Xml, Esri Shape](ProSnippets-Geometry#construct-multipatch-via-xml-esri-shape)<br>
+* [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
+* [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
+* [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
+* [Create BasicMaterial with JPEG texture](ProSnippets-Geometry#create-basicmaterial-with-jpeg-texture)<br>
+* [Create BasicMaterial with Uncompressed texture](ProSnippets-Geometry#create-basicmaterial-with-uncompressed-texture)<br>
 * [Get the texture image of a multipatch](ProSnippets-Geometry#get-the-texture-image-of-a-multipatch)<br>
 * [Get the normal coordinate of a multipatch](ProSnippets-Geometry#get-the-normal-coordinate-of-a-multipatch)<br>
 * [Get the normals of a multipatch](ProSnippets-Geometry#get-the-normals-of-a-multipatch)<br>
@@ -200,6 +205,7 @@
 * [QueryPoint](ProSnippets-Geometry#querypoint)<br>
 * [QueryPointAndDistance](ProSnippets-Geometry#querypointanddistance)<br>
 * [QueryTangent](ProSnippets-Geometry#querytangent)<br>
+* [Reflect a polygon about a line](ProSnippets-Geometry#reflect-a-polygon-about-a-line)<br>
 * [Determine relationship between two geometries](ProSnippets-Geometry#determine-relationship-between-two-geometries)<br>
 * [Replace NaN Zs in a polygon](ProSnippets-Geometry#replace-nan-zs-in-a-polygon)<br>
 * [Reverse the order of points in a Polygon](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polygon)<br>
@@ -213,6 +219,7 @@
 * [SideBuffer Many](ProSnippets-Geometry#sidebuffer-many)<br>
 * [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
 * [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
+* [Split multipart at point](ProSnippets-Geometry#split-multipart-at-point)<br>
 * [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
 * [Transform2D](ProSnippets-Geometry#transform2d)<br>
 * [Transform3D](ProSnippets-Geometry#transform3d)<br>

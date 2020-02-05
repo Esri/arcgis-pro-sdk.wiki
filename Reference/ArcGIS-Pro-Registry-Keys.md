@@ -3,12 +3,14 @@ Language:      C# and Visual Basic
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
 The following registry keys can be set to configure ArcGIS, ArcGIS Pro add-ins, and configurations.
+
+Note: Please refer to [Pro Plugin registry key](#pro-plugin-registry-keys) settings for use with Pro Plugin data sources.
 
 ## HKey Local Machine
 
@@ -66,6 +68,8 @@ blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is remo
 #### BlockMajorUpdateNotifications
 
 DWORD.  Set it to 1 to block major version software updates only.
+
+Refer to [Get ArcGIS Pro software updates](https://prodev.arcgis.com/en/pro-app/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
 
 #### CheckForUpdatesAtStartup  
 
@@ -130,6 +134,70 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 ### Settings <u>_Keys_</u>
 
-#### Add-In Folders
+#### AddinFolders
 
 Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Add-ins. This is in addition to any Administrator folder locations specified in `HKLM\Software\ESRI\ArcGISPro\Settings\Add-In Folders`. This is equivalent to adding additional folders via the Add-In Manager Options in ArcGIS Pro.
+
+## Pro Plugin Registry Keys
+
+Pro Plugins use a different set of registry keys than Pro Add-ins and Configurations. Please use the following registry keys to configure Pro Plugins.  
+
+Note: Plugin registry keys can only be set by hand. They **cannot** be set via the Pro Add-In Manager.
+
+### Versioned Registry keys
+
+Plugin registry keys follow the general pattern of:
+
+`HKLM or HKCU\Software\ESRI\ArcGISPro<version>\Settings`  
+
+Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to or less than the current version of ArcGIS Pro installed. For example, if your current version of Pro is 2.4 then the key would be `ArcGISPro2.4`. If your current version of Pro is 2.3 then the key would be `ArcGISPro2.3` and so on.
+
+Pro Plugins are forwards compatible same as Add-ins so 2.3 settings are read by 2.3 and 2.4, 2.2 settings are read by 2.2, 2.3, and 2.4 and so on. The same holds true for registry keys. In other words a `ArcGISPro2.3` registry key will be read by both 2.3 _and_ 2.4. So there is no need to add duplicate registry keys under a "ArcGISPro2.4" key for use by ArcGIS Pro 2.4 if an "ArcGISPro2.3" key has already been established. 2.4 will simply use the 2.3 keys. The same will be true with a 2.5, a 2.6 and so on. They would also read the 2.3 keys (and any 2.4 keys for that matter).
+
+### HKLM
+
+These are administrator settings. They are located at `HKLM\Software\ESRI\ArcGISPro<version>\Settings`.
+
+#### AdminAddInLock  
+
+REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **BlockAddIns** security level (via the HKCU BlockAddIns Key) for Plugins. False is the default if no registry key is set.
+
+#### BlockAddIns
+
+REG_DWORD. These Blockaddins keys apply to **Plugins**. The BlockAddIns security levels for Plugins are independent of the BlockAddIns security levels set for Add-ins.
+
+Use the following table of values:
+
+<table>
+<tr><td><b>Security level</b></td><td><b>Description</b></td></tr>
+<tr><td>0 (default)</td><td>Load all plugins regardless of whether or not they have digital signatures</td></tr>
+<tr><td>1</td><td>Only load and use plugins that are digitally signed by a trusted certificate authority</td></tr>
+<tr><td>2</td><td>Only load and use plugins that have been published by ESRI</td></tr>
+<tr><td>3</td><td>loads plugins from only administrative folders and that are digitally signed by a trusted publisher</td></tr>
+<tr><td>4</td><td>Do not load or execute any plugins in this application</td></tr>
+</table>
+
+Level 0 is the default if no registry key is set.   
+
+#### AddinFolders
+
+Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Plugins. Folders that are logical drive path letters only (e.g. "C:\", "D:\", "E:\", etc.) are **not** allowed.
+
+### HKCU
+
+These are per user settings. They are located at `HKCU\Software\ESRI\ArcGISPro<version>\Settings`
+
+#### BlockAddIns
+
+REG_DWORD. BlockAddIns security level can be set by the user under the following conditions:
+
+* There is no Administrator BlockAddIns security level set for Plugins or the user BlockAddIns security level is greater than the Administrator BlockAddIns security level*
+* The value of AdminAddInLock in the HKLM hive (for Plugins) is 0x0 (False) or the value is not present
+
+*If a user sets the BlockAddIns security level to a level less than an Administrator BlockAddIns security level it is ignored.
+  
+
+#### AddinFolders
+
+Add one or more string values (REG_SZ) whose names are the full paths to the folder locations or UNC shares that are to be searched for Plugins. Folders that are logical drive path letters only (e.g. "C:\", "D:\", "E:\", etc.) are **not** allowed.
+

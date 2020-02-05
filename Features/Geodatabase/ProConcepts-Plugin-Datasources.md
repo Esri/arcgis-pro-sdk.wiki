@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Plugin Datasources
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/14/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019  
 ```  
   
@@ -18,15 +18,16 @@ Visual Studio: 2017, 2019
 * [Introduction to Plugin Datasources](#introduction-to-plugin-datasources)
 * [Understanding the Plugin Datasource Architecture](#understanding-the-plugin-datasource-architecture)
 * [Implementing a Plugin Datasource](#implementing-a-plugin-datasource)
-	* [Implementing the Datastore](#implementing-the-datastore)
-	* [Using the PluginDatasourceConnectionPath Connector](#using-the-plugindatasourceconnectionpath-connector)
-	* [Implementing the Table](#implementing-the-table)
-	* [Implementing the Cursor](#implementing-the-cursor)
-	* [The PluginRow class](#the-pluginrow-class)
+  * [Implementing the Datastore](#implementing-the-datastore)
+  * [Using the PluginDatasourceConnectionPath Connector](#using-the-plugindatasourceconnectionpath-connector)
+  * [Implementing the Table](#implementing-the-table)
+  * [Implementing the Cursor](#implementing-the-cursor)
+  * [The PluginRow class](#the-pluginrow-class)
 * [For More Information](#for-more-information)
+  * [Registry Keys](#registry-keys)
+ 
 
-
-## Introduction  to Plugin Datasources
+## Introduction to Plugin Datasources
 
 ArcGIS Pro supports data from a large variety of data sources and formats.  From shape files to Oracle databases, ArcGIS Pro can display and analyze data from many different formats.  As extensive as the list is however, there are many other data formats that are *not* supported.  This includes other relational databases such as MySQL, non-relational databases such as MongoDB, and a myriad of other proprietary or obscure file-based data stores.  
 
@@ -170,5 +171,9 @@ The [`ArcGIS.Core.Data.PluginDatastore.PluginRow`](https://pro.arcgis.com/en/pro
 ## For More Information
 
 For more information about how to implement plugin datasources, see the [Pro Guide Plugin Datasources](ProGuide-Plugin-Datasources).
+
+### Registry Keys
+
+Consult [Pro Plugin Registry Keys](ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) within the **ArcGIS Pro Registry Keys** document.
 
 

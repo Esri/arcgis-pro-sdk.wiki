@@ -5,8 +5,8 @@ Language:      C# and Visual Basic
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:         1/14/2019
-ArcGIS Pro:    2.4
+Date:         1/29/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 
@@ -54,7 +54,7 @@ Visual Studio: 2017, 2019
     * [Calculating Statistics](#calculating-statistics)<br>
     * [When to use different query constructs](#when-to-use-different-query-constructs) <br>
   * [Versioning](#versioning) <br>
-  * [Archiving](#archiving)<br>
+  * [Archiving and historical versions](#archiving-and-historical-versions)<br>
   * [Working with relationship classes](#working-with-relationship-classes) <br>
   * [Attachments](#attachments) <br>
     * [Adding attachments](#adding-attachments) <br>
@@ -66,6 +66,7 @@ Visual Studio: 2017, 2019
   * [Editing in add-in mode](#editing-in-addin-mode) <br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) <br>
 * [Miscellaneous Topics](#miscellaneous-topics)
+  * [Executing SQL](#executing-SQL)
   * [MCT exclusions](#mct-exclusions)
   * [Unique instancing](#unique-instancing)
   * [Known issues](#known-issues)<br>
@@ -94,19 +95,19 @@ The implicit control pattern that uses Finalize should be considered a fail-safe
 
 Although the usage of Dispose may appear obvious, developers should be careful about code that unintentionally acquires Core.Data instances. For example, consider code that chains together sequences of .NET calls to navigate across the geodatabase hierarchy. The following two statements that appear to be convenient and compact are actually problematic:  
 
-```
+```cs
 Geodatabase gdb = featureLayer.GetFeatureClass().GetDatastore() as Geodatabase;
 ```
 
 and 
 
-```
+```cs
 var id = row.GetTable().GetID();
 ```
 
 In the first case, a feature class instance is acquired and in the second case, a table instance is acquired and neither of them is disposed.  The developer is probably unaware that they indirectly instantiated a feature class and/or table instance that will hold on to their unmanaged resources until such a time as they are garbage collected. Instead, the correct way to code these statements is to explicitly acquire the Core.Data instances as variables and Dispose of them after their use. A using statement is a convenient way of accomplishing this:
  
-```
+```cs
 using (FeatureClass featureClass = featureLayer.GetFeatureClass())
 using (Geodatabase gdb = featureClass.GetDatastore() as Geodatabase)
 {
@@ -114,7 +115,7 @@ using (Geodatabase gdb = featureClass.GetDatastore() as Geodatabase)
 }
 ```
 
-```
+```cs
 using (Table table = row.GetTable())
 {
   var id = table.GetID();
@@ -126,7 +127,7 @@ Another benefit to the using statement is that it will ensure Dispose is called 
 
 Another use case to consider is when an API method returns a list of Core.Data objects.  For example, consider `Table.GetControllerDatasets()`, which returns an `IReadOnlyList<Dataset>`.  In this case, a using statement is not sufficient, and each of the list items must be individually disposed.
 
-```
+```cs
   IReadOnlyList<Dataset> controllerDatasets = table.GetControllerDatasets();
 
   // Do something with the list
@@ -170,13 +171,13 @@ File geodatabases, enterprise geodatabases and web geodatabases (i.e., [feature 
 
 To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14990.html) should be passed to the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14999.html) constructor as follows:
 
-```
+```cs
 Geodatabase fileGeodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
 ```
 
 There are two ways to open an enterprise geodatabase, via an [SDE connection file](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6936.html) or a set of [connection properties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14997.html):
 
-```
+```cs
 Geodatabase enterpriseGeodatabaseViaConnectionFile = new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
 
 DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
@@ -202,7 +203,7 @@ QueryDef is a construct that allows for querying the Geodatabase Datastore to ob
 
 The [QueryDef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14111.html) class provides the properties to specify the [query details](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14113.html). The [Evaluate](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14110.html) method on the Geodatabase class takes a QueryDef object and returns the [RowCursor](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7621.html) providing access to the rows that satisfy the query. The Evaluate method also has a Boolean parameter to specify whether recycling should be used while returning the successive rows from the cursor.
 
-```
+```cs
 QueryDef queryDef = new QueryDef
 {
   Tables      = "Highways",
@@ -248,7 +249,7 @@ Query tables are virtual tables that represent queries involving one or more tab
 
 To create a query table, the first step is to create a [QueryDef](#querydef).  The QueryDef is then used to create a [QueryTableDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14547.html). Other properties that can be set include the name of the query table, and a comma-delimited list of key fields to manufacture the ObjectID. When the MakeCopy boolean property is set to true, and the key fields are not set, a local client-side copy of the data is used to generate the query table. Finally, the QueryTableDescription is used to obtain an ArcGIS.Core.Data.Table by invoking  [Geodatabase.OpenQueryTable(QueryTableDescription)](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14519.html).
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
 {
   QueryDef queryDef = new QueryDef
@@ -275,7 +276,7 @@ An instance of Database Datastore can be opened using one of the three construct
 
 DatabaseConnectionProperties specifies the enterprise database platform (specified by the [EnterpriseDatabaseType](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6819.html) enum), and the connection details specific to that platform can be specified using the properties on DatabaseConnectionProperties. 
 
-```
+```cs
 // SQL Server
 DatabaseConnectionProperties databaseConnectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
 {
@@ -291,13 +292,13 @@ Database database = new Database(databaseConnectionProperties);
 
 DatabaseConnectionFile accepts a Uri to the file location of a .sde connection file.
 
-```
+```cs
 Database database = new Database(new DatabaseConnectionFile(new Uri("path\\to\\.sde\\file")));
 ```
 
 SQLiteConnectionPath accepts a Uri to the SQLite database file location.
 
-```
+```cs
 Database database = new Database(new SQLiteConnectionPath(new Uri("path\\to\\sqlite\\file")));
 ```
 
@@ -357,14 +358,14 @@ The three kinds of environments in which feature services can be hosted are as f
 
 For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](http://pro.arcgis.com/en/pro-app/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
 
-```
+```cs
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("http://federated-server.com/server/rest/services/Hosted/CampusEditing/FeatureServer"));
 Geodatabase geodatabase = new Geodatabase(serviceConnectionProperties);
 ```
 
 For feature services hosted on a stand-alone ArcGIS server site (which is not federated with an Enterprise portal), the credentials must be passed in by assigning them to the User and Password properties on the ServiceConnectionProperties object.
 
-```
+```cs
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("https://non-federated-server.com/arcgis/rest/services/UnitedStatesWest/FeatureServer"))
 {
   User     = "username",
@@ -395,7 +396,7 @@ The following include some limitations you should take into consideration:
 
 A shapefile can be opened using the [FileSystemDatastore](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15342.html) constructor, which takes a [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15333.html) whose constructor is specified as [FileSystemDatastoreType.Shapefile](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15327.html):
 
-```
+```cs
 FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new Uri("path\\to\\shapefiles\\directory"), FileSystemDatastoreType.Shapefile);
 FileSystemDatastore shapefile = new FileSystemDatastore(connectionPath);
 ```
@@ -420,7 +421,7 @@ To obtain metadata about the shapefile FeatureClass or Table, the [GetDefinition
 * GetAreaField
 * GetLengthField
 
-```
+```cs
 FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new Uri("path\\to\\shapefiles\\directory"), FileSystemDatastoreType.Shapefile);
 FileSystemDatastore shapefile = new FileSystemDatastore(connectionPath);
 
@@ -488,19 +489,19 @@ In the ArcGIS.Core.Data API, [Table](https://pro.arcgis.com/en/pro-app/sdk/api-r
 
 * From the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object:
 
-```
+```cs
 Table table = geodatabase.OpenDataset<Table>("TableName");
 ```
 
 In case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the table
 
-```
+```cs
 Table table = geodatabase.OpenDataset<Table>("2");
 ```
 
 * From the [FeatureLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11584.html) object:
 
-```
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 {
@@ -510,7 +511,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 
 * From the [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) object:
 
-```
+```cs
 ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 {
   ArcGIS.Core.Data.Row row     = args.Row;
@@ -530,19 +531,19 @@ In the ArcGIS.Core.Data API, the [FeatureClass](https://pro.arcgis.com/en/pro-ap
 
 * From the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object:
 
-```
+```cs
 FeatureClass table = geodatabase.OpenDataset<FeatureClass>("FeatureClassName");
 ```
 
 In case of a Geodatabase object representing a FeatureService, the OpenDataset<T> can be called with the string representation of the ID for the feature class
 
-```
+```cs
 FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("2");
 ```
 
 * From the [FeatureLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11584.html) object:
 
-```
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 {
@@ -557,7 +558,7 @@ if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 
 * From the [Feature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6998.html) object:
 
-```
+```cs
 ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 {
   Row row = args.Row;
@@ -573,7 +574,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 
 You can open a [FeatureClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7008.html) object using the following code:
 
-```
+```cs
 Table table = geodatabase.OpenDataset<Table>("FeatureClassName");
 ```
 The table is an ArcGIS.Core.Data.Table reference, but in reality, it's an ArcGIS.Core.Data.FeatureClass object. You could cast the table reference as a FeatureClass, and the cast would work as expected.
@@ -584,7 +585,7 @@ A feature dataset is a collection of related feature classes that share a common
 
 The [ArcGIS.Core.Data.FeatureDataset](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7032.html) object can only be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object.
 
-```
+```cs
 FeatureDataset FeatureDataset = geodatabase.OpenDataset<FeatureDataset>("FeatureDatasetName");
 ```
 
@@ -610,19 +611,19 @@ Note: Many-to-many relationship classes are considered attributed relationship c
 
 The [ArcGIS.Core.Data.RelationshipClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7565.html) object can be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object. If the name of the relationship class is known, it can be opened using the `Geodatabase.OpenDataset<RelationshipClass>` method:
 
-```
+```cs
 RelationshipClass relationshipClass = geodatabase.OpenDataset<RelationshipClass>("RelClassName");
 ```
 
 Alternatively, you can fetch all of the relationship classes between two tables or feature classes by using the [OpenRelationshipClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15003.html)  method. The first parameter is the origin table name and the second parameter is the destination table name. The return value is an IReadOnlyList of RelationshipClass objects, because there could be more than one relationship between the specified tables. Note that the order of the parameters makes a difference as to what relationship classes are returned.
 
-```
+```cs
 IReadOnlyList<RelationshipClass> relationshipClasses = geodatabase.OpenRelationshipClass("SourceTableName", "DestinationTableName");
 ```
 
 If using a feature service geodatabase, the table names should be layer ID strings or the names of the feature classes as they are exposed via the feature service.
 
-```
+```cs
 IReadOnlyList<RelationshipClass> srcToDestRelClasses = geodatabase.OpenRelationshipClass("0", "2"));
 IReadOnlyList<RelationshipClass> srcToDestRelClassesAlternate = geodatabase.OpenRelationshipClass("L3States", "L2Counties");
 ```
@@ -639,19 +640,19 @@ In the ArcGIS.Core.Data API, the [AttributedRelationshipClass](https://pro.arcgi
 
 The [ArcGIS.Core.Data.AttributedRelationshipClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6861.html) object can be obtained from the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object. If the name of the attributed relationship class is known, it can be opened using the `Geodatabase.OpenDataset<AttributedRelationshipClass>` method:
 
-```
+```cs
 AttributedRelationshipClass attrRelationshipClass = geodatabase.OpenDataset<AttributedRelationshipClass>("AttrRelClassName");
 ```
 
 Alternatively, you can fetch all of the relationship classes between two tables or feature classes by using the [OpenRelationshipClass](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15003.html)  method. The first parameter is the origin table name and the second parameter is the destination table name. The return value is an IReadOnlyList of Relationship class objects, because there could be more than one relationship between the specified tables. Note that the order of the parameters makes a difference as to what relationship classes are returned.
 
-```
+```cs
 IReadOnlyList<RelationshipClass> relationshipClasses = geodatabase.OpenRelationshipClass("SourceTableName", "DestinationTableName");
 ```
 
 If using a feature service geodatabase, the table names should be layer ID strings or the names of the feature classes as they are exposed via the feature service.
 
-```
+```cs
 IReadOnlyList<RelationshipClass> srcToDestRelClasses = geodatabase.OpenRelationshipClass("0", "2"));
 IReadOnlyList<RelationshipClass> srcToDestRelClassesAlternate = geodatabase.OpenRelationshipClass("L3States", "L2Counties");
 ```
@@ -685,13 +686,13 @@ The two options for accessing [Definitions](https://pro.arcgis.com/en/pro-app/sd
 
 * Opening a [Definition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6975.html) from a [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html)—Typically this is used when it is not anticipated that the dataset will be opened.
 
-```
+```cs
 FeatureDatasetDefinition definition = geodatabase.GetDefinition<FeatureDatasetDefinition>("FeatureDatasetName");
 ```
 
 * Opening the [Definition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6975.html) from the dataset—This is used when the dataset is already open and the reference is accessible.
 
-```
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 {
@@ -726,7 +727,7 @@ For the same dataset, the collection of fields obtained at the same time from th
 
 After obtaining the read-only collection, you can use [LINQ](https://msdn.microsoft.com/en-us/library/bb397926.aspx) to filter the list as shown below:
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
 using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
 {
@@ -751,7 +752,7 @@ Domains can be accessed in two ways.  If a Domain is accessed on the [Field](htt
 
 Another way to access Domains is via the Geodatabase object's [GetDomains](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15002.html) method.  Calling this method will return a read-only list of _Domain_ instances whose derived types are _CodedValueDomain_ and _RangeDomain_.
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
 using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.FacilitySite"))
 {
@@ -787,7 +788,7 @@ using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClas
 
 Subtypes for the table or feature class can be obtained via [TableDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7722.html) and [FeatureClassDefinition](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7018.html). Using the [GetSubtypes](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7740.html) method returns a read-only list of [subtype](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7695.html) objects. Each [subtype](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7695.html) object provides access to the subtype code and the subtype name.
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri("path\\to\\gdb"))))
 using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClass>("Fittings"))
 {
@@ -821,7 +822,7 @@ Query filters are used to create cursors and selections and are common throughou
 
 [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) represents the class for creating a query filter. It is one of the very few objects in the ArcGIS.Core.Data API that is thread-agnostic (that is, you can create a [QueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) on a non-MCT thread).
 
-```
+```cs
 QueryFilter queryFilter = new QueryFilter();
 
 string whereClause = "OWNER_NAME = 'ADA IAN'";
@@ -837,9 +838,11 @@ string subFields = "OBJECTID, OWNER_NAME";
 queryFilter.SubFields = subFields;
 ```
 
+(Note that using keywords such as `Distinct` in prefix and postifx clauses only work on databases that support these keywords.)
+
 [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7679.html) inherits from [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) and has additional properties to specify the filter geometry and spatial relationship type (using the [ArcGIS.Core.Data.SpatialRelationship](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6828.html) enum) to use for the filter geometry to filter the results.
 
-```
+```cs
 MapPoint minPoint = new MapPointBuilder(-123, 41).ToGeometry();
 MapPoint maxPoint = new MapPointBuilder(-121, 43).ToGeometry();
 
@@ -889,7 +892,7 @@ The following are example statements:
 
 The `ObjectIDs` property on the QueryFilter class provides a shortcut for fetching a set of rows that correspond to a set of ObjectIDs.  Notably, some underlying database systems limit the number of values that can be specified within an SQL `in` clause.  This property works around this limitation by automatically breaking up the request into multiple requests,  as needed. The `ObjectIDs` property  can also be combined with a Where clause.
 
-```
+```cs
 public RowCursor SearchingATable(Table table, IReadOnlyList<long> objectIDs)
 {
   QueryFilter queryFilter = new QueryFilter()
@@ -911,7 +914,7 @@ In the ArcGIS.Core.Data API, to obtain a [Selection](https://pro.arcgis.com/en/p
   * SelectionOption.OnlyOne—Gives the first record matching the filter.
   * SelectionOption.None—Gives an empty selection. This is intended to be used for combining multiple selections.
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
 using (Table enterpriseTable = geodatabase.OpenDataset<Table>("LocalGovernment.GDB.piCIPCost"))
 {
@@ -950,7 +953,7 @@ To Search a [Table](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic77
 * [QueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html)—Specifies the filter for fetching the rows matching the filter. The default value is null, and a null value fetches all the rows in the table.
 * Boolean for Recycling—Specifies whether successive rows obtained from the row cursor will use a new memory location for each row or use the same memory location as MoveNext is called. [Recycling](#recycling) is explained in more detail in later sections. The default is true.
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
 using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.SchoolBoundary"))
 {
@@ -986,6 +989,8 @@ using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<Feature
 }
 ```
 
+Note that if `RowCursor.MoveNext()` returns true, a `Row` (or `Feature`)  object is created. Even if this row (`RowCursor.Current`) is not otherwise needed, it should be properly disposed through a call to `System.IDisposable.Dispose` or with the use of a using statement.
+
 ##### Working with rows and features
 
 [ArcGIS.Core.Data.Feature](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6998.html) inherits from [ArcGIS.Core.Data.Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) and adds the methods for getting and setting the shape on the feature. 
@@ -1000,7 +1005,7 @@ Recycling can be used for better performance while accessing complex and large d
 
 To enable recycling, the second parameter to the [Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) is set to true (which is the default parameter value). When using recycling, for successive [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) references obtained while calling [MoveNext](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7628.html) on the [RowCursor](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7621.html), all references obtained in previous iterations of [MoveNext](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7628.html) will point to the current [Row](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7590.html) the [RowCursor.Current](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7629.html) is referring to. This means that once [MoveNext](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7628.html) is called, the previous row is no longer available. 
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
 using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<FeatureClass>("LocalGovernment.GDB.SchoolBoundary"))
 {
@@ -1067,7 +1072,7 @@ Joins are used to combine fields from two tables into a single table representat
 
 To obtain a [Join](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14520.html) in ArcGIS.Core.Data API, the first step is to obtain the relationship class. This can be a RelationshipClass that is opened from the geodatabase, or you can create an in-memory RelationshipClass using the [VirtualRelationshipClassDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14586.html). To create a VirtualRelationshipClassDescription you need both the left and right tables.  For example,
 
-```
+```cs
 ArcGIS.Desktop.Mapping.Layer selectedLayer = MapView.Active.GetSelectedLayers()[0];
 if (selectedLayer is ArcGIS.Desktop.Mapping.FeatureLayer)
 {
@@ -1095,7 +1100,7 @@ Once you have a relationship class, use the JoinDescription to specify the attri
 * QueryFilter: To filter the contents of the Join based on a query.
 * Selection: The selection to be used in creating the join.
 
-```
+```cs
 JoinDescription joinDescription = new JoinDescription(relationshipClass)
 {
   JoinType      = JoinType.LeftOuterJoin,
@@ -1128,7 +1133,7 @@ The SortDescription class allows sorting on a particular field.  Properties on t
 
 The following snippet returns a sorts a *World Cities* table by country name, and then city name:
 
-```
+```cs
 public RowCursor SortWorldCities(FeatureClass worldCitiesTable)
 {
   using (FeatureClassDefinition featureClassDefinition = worldCitiesTable.GetDefinition())
@@ -1191,7 +1196,7 @@ The `Table.CalculateStatistics()` method would return a list of TableStatisticsR
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
 
 The following code sample matches the example above:
-```
+```cs
 // Calculate the Sum and Average of the Population_1990 and Population_2000 fields, grouped and ordered by Region
 public void CalculateStatistics(FeatureClass countryFeatureClass)
 {
@@ -1254,7 +1259,7 @@ The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/p
 
 To connect to a version represented by a [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object obtained from [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html), you can call the [Connect](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7762.html) method on the [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object, which returns the corresponding [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object so that datasets in that version of the geodatabase can be obtained.
 
-To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.htm).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
+To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
 
 To find differences, one workflow could be as follows:
 
@@ -1268,7 +1273,7 @@ The type of difference can be specified as a parameter to the [Differences](http
 
 On feature service workspaces, only branch versioning with ArcGIS Enterprise 7.0 or higher is supported.  The source table must be from a child branch and the target table must be from DEFAULT. The difference type `DeleteNoChange` will return deletions made in the child version, `Insert` will return inserts made in the child version, and `UpdateNoChange` will return all updates in the child version.  No other difference types are supported.
 
-```
+```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
 using (VersionManager versionManager = geodatabase.GetVersionManager())
 {
@@ -1331,7 +1336,7 @@ Reconciling and posting of versions is accomplished by the `Reconcile()` method 
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileDescriptionClass.png "ReconcileDescription class diagram")  
 
-### Archiving
+### Archiving and historical versions
 
 Archiving provides the functionality to record and access changes made to all or a subset of data in a geodatabase. Archiving is the mechanism for capturing, managing, and analyzing data change over time.  
 
@@ -1343,12 +1348,14 @@ Organizations need to preserve the changes made to their data in order to answer
 
 Archiving assists you in answering these types of questions by preserving data changes. It is important to understand that archiving maintains change on a dataset from the moment archiving is enabled until archiving is disabled.
 
-Archiving allows you to connect to a moment in time using a historical marker or by providing a specific date and time. A historical marker is a named moment in time that you create, for example, "Completion of Subdivision 158" referencing the date 2:13 p.m. July 11, 2012. Connecting to a historical moment gives you a read-only representation of what the data looked like at that specific time.
-
 Like all DDL (data-definition language) operations, enabling and disabling archiving on datasets is accomplished through Python or geoprocessing tools.  Two routines in the geodatabase API provide access to archiving.  
 
 * `Table.IsArchiveEnabled()` returns true if archiving is enabled on the table.  
 * If so, `Table.GetArchiveTable()` can be used to return the actual archive table.
+
+Although you can view individual archived tables as shown above, it is often easier to connect to a *historical version* using routines on the `VersionManager` class.  A historical version provides a read-only representation of what all archived datasets in that geodatabase looked like at a specific time.  Historical versions can be accessed with a date and time, or with a named historical marker.  A historical marker is a particular date and time that has been assigned a name.  For example, a historical marker called “Twin Pines Mall safety incident”, may reference the date and time of 1:15 AM on October 26, 1985. Historical markers can be created using the [`CreateHistoricalVersion`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27280.html) method.
+
+The [`GetHistoricalVersion` overrides](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27281.html) obtain a historical version object from either a date and time or a historical marker name.  In addition, the [`GetHistoricalVersions`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7779.html) method can be used to get a list of all of the historical markers on a geodatabase. Once you have obtained the [`HistoricalVersion`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7499.html) object, the [`Connect`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7504.html) method returns a read-only geodatabase connection of that particular point in time. 
 
 
 ### Working with relationship classes
@@ -1369,7 +1376,7 @@ To add attachments, you first need to enable attachments on the feature class or
 
 Since ArcGIS.Core.Data API is a DML only API, one option to enable attachments programmatically is to use the [Geoprocessing API](ProConcepts-Geoprocessing).
 
-```
+```cs
 IReadOnlyList<string> parameters = Geoprocessing.MakeValueArray("path\\to\\sde\\connection.sde\\FeatureClassName");
 IGPResult gpResult = await Geoprocessing.ExecuteToolAsync("management.EnableAttachments", parameters);
 ```
@@ -1421,7 +1428,7 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/sdk/api-refe
 | AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
 | Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
 | Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
-| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic23320.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
+| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
 
   The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic21894.html) object, which is used to determine the number of errors found.
 
@@ -1430,8 +1437,6 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/sdk/api-refe
 When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing take too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
 
 The [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19961.html) enum, which has two values: `SynchronousService` and `AsynchronousService`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
-
-> In ArcGIS Pro 2.3, different overloads for AttributeRuleManager.Evaluate() were provided.  These variations have now been deprecated in favor of `AttributeRuleManager.EvaluateInEditOperation(AttributeRuleEvaluationDescription)`.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
@@ -1460,7 +1465,7 @@ This is the normal mode of performing edits in a transaction while authoring add
 
 When the ArcGIS.Core API is used outside ArcGIS Pro (for example, in a console application) using the [ArcGIS.CoreHost](proconcepts-CoreHost) API support, it is referred to as stand-alone mode. In this mode, when performing edits in a transaction, the [ArcGIS.Core.Data.Geodatabase.ApplyEdits](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7093.html) method should be used.
 
-```
+```cs
 using (RowCursor rowCursor = featureClass.Search(new QueryFilter { WhereClause = "NAME = 'Kern'" }, false))
 {
   if (!rowCursor.MoveNext())
@@ -1505,6 +1510,10 @@ It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. F
 
 ## Miscellaneous topics
 
+### Executing SQL
+
+If a database supports a native programming language such as SQL, statements may be executed using the static [`ExecuteStatement`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6935.html) method on the [`DatabaseClient`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6929.html) class. The statement can be any DDL (data definition language) or DML (data manipulation language) statement but cannot return any result sets. The syntax for the SQL is as required by the underlying database.
+
 ### MCT exclusions
 
 As explained previously, all methods in the ArcGIS.Core.Data API must be invoked on the Main CIM Thread (MCT). However, some exclusions exist. [ArcGIS.Core.Data.SpatialQueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7679.html) and [ArcGIS.Core.Data.QueryFilter](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7540.html) can be constructed on any thread; however, [Search](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7715.html) and [Select](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7716.html) using the QueryFilter still have to be called on the MCT.
@@ -1517,7 +1526,7 @@ If you have previously developed code in ArcObjects that depends on the unique i
 
 As previously mentioned in the opening Architecture section, remember to explicitly Dispose unmanaged resources.  For example, avoid code like the following:  
 
-```
+```cs
   if (row.GetTable().Handle == _handle)
   {
     //etc.
@@ -1527,7 +1536,7 @@ when evaluating an object’s handle . This code will instantiate a managed Core
  
 Instead, an explicit reference to the table should be acquired each time and disposed after its Handle property has been evaluated.
  
-```
+```cs
   using (Table table = row.GetTable())
   {
     if (table.Handle == _handle)

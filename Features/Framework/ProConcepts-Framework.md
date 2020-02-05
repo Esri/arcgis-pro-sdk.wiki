@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/20/2018  
-ArcGIS Pro:    2.4
+Date:          1/10/2020  
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
  ```
 
@@ -67,6 +67,8 @@ Visual Studio: 2017, 2019
   * [Wizard](#wizard)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
+  * [ChromiumWebBrowser](#chromiumwebbrowser)
+    * [Custom Schemes](#custom-schemes)
   * [Circular animation](#circular-animation)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
@@ -151,18 +153,18 @@ More information on Configurations can be found in [ProConcepts Configurations](
 
 ## Plugin Datasource
 
-Plugin Datasource was a pattern first released in ArcObjects to allow 3rd parties to integrate custom ("unsupported") data sources into Esri software. Starting at 2.3, the Pro framework has been extended to incorporate custom plugin data sources into Pro. Whereas in ArcObjects, plugin data source (or "workspace") implementations are COM dlls, in Pro, plugin data sources are **_addins_**. As _addins_ they enjoy many of the same benefits such as double-click registration via RegisterAddin.exe, xcopy-style deployment to well-known folders, forward compatibility, and, implementation in .NET using the ArcGIS.Core.Data api.
+Plugin Datasource was a pattern first released in ArcObjects to allow 3rd parties to integrate custom ("unsupported") data sources into Esri software. Starting at 2.3, the Pro framework was extended to incorporate custom plugin data sources into Pro. Whereas in ArcObjects, plugin data source (or "workspace") implementations are COM dlls, in Pro, plugin data sources are **_addins_**. As _addins_ they enjoy many of the same benefits such as double-click registration via RegisterAddin.exe, xcopy-style deployment to well-known folders, forward compatibility, and, implementation in .NET using the ArcGIS.Core.Data api.
 
-The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](replace-me) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasource). The Pro SDK at 2.3 also provides a new project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
+The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources). The Pro SDK, since 2.3, provides a project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
 
 ![PluginTemplate.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginTemplate.png)
 
 
-Custom plugin data sources are implemented **entirely in .NET**. They have a .esriPlugin extension and are deployed to the same well-known folder location as "regular" Pro add-ins with one exception. Whereas Pro addins are copied to a versionless "ArcGISPro" folder, the default plugin deployment folder _is_ versioned (ArcGISPro2.3 in this case). However, plugins still have the same loading characteristics as regular addins - such as previous versions will be loaded by later versions of Pro, Pro assembly references are automatically forwarded, latest version of a plugin wins, etc. The versioned default deployment folder is an idiosyncrasy of the way plugins are loaded in Pro.
+Custom plugin data sources are implemented **entirely in .NET**. They have a .esriPlugin extension and are deployed to the same well-known folder location as "regular" Pro add-ins with one exception. Whereas Pro addins are copied to a versionless "ArcGISPro" folder, the default plugin deployment folder _is_ versioned (ArcGISPro2.3, ArcGISPro2.4, or ArcGISPro2.5 in this case). However, plugins still have the same loading characteristics as regular addins - such as previous versions will be loaded by later versions of Pro, Pro assembly references are automatically forwarded, latest version of a plugin wins, etc. The versioned default deployment folder is an idiosyncrasy of the way plugins are loaded in Pro.
 
 ![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
-Plugins are actually loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage but they still honor all of the same user settings (and machine settings) with regard to addin security level and well-known folders. No separate registry or admin settings for plugins are required.
+Plugins are actually loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 As custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, they can be used as the data source to layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer.
 
@@ -170,7 +172,7 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 
 ![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
-Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the new Pro SDK Nuget, available for preview at 2.3. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geodatabase/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
+Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the new Pro SDK Nuget, available for preview at 2.3. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 
 ## Display End user license agreement, EULA, with Addin installation  
 
@@ -198,12 +200,12 @@ The following DAML shows the beginnings of a new add-in; in this case, a new tab
 		file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
 
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
-             version="1.0" desktopVersion="1.1.2829">
+             version="1.0" desktopVersion="2.4.2829">
     <Name>Acme</Name>
     <Description>Acme Extension</Description>
     <Image>Images\AddinDesktop32.png</Image>
     <Company>Acme</Company>
-    <Date>5/28/2015 10:28:50 AM, 2015</Date>
+    <Date>1/10/2020 10:28:50 AM, 2019</Date>
 	<Subject>Mapping</Subject>
   </AddInInfo>
 
@@ -375,11 +377,11 @@ To receive notifications, override:
 
 ```c#
 
-  protected override void OnPaneClosing(Pane pane, CancelRoutedEventArgs e)
-  protected override void OnPaneClosed(Pane pane)
-  protected override void OnPaneOpened(Pane pane)
-  protected override void OnPaneActivated(Pane incomingPane)
-  protected override void OnPaneDeactivated(Pane outgoingPane)
+  protected override void OnPaneClosing(Pane pane, CancelRoutedEventArgs e);
+  protected override void OnPaneClosed(Pane pane);
+  protected override void OnPaneOpened(Pane pane);
+  protected override void OnPaneActivated(Pane incomingPane);
+  protected override void OnPaneDeactivated(Pane outgoingPane);
 
 ```
 
@@ -410,9 +412,11 @@ In the sample below we are implementing a DelegateCommand using a static method 
      <tabs>...</tabs>
      <groups>...</groups>
      <controls>
-        <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
-      <tooltip>Tooltip text</tooltip>
-  </button>
+        <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" 
+           caption="Button1" largeImage="Images\GenericButtonBlack32.png" 
+            smallImage="Images\GenericButtonBlack16.png">
+           <tooltip>Tooltip text</tooltip>
+       </button>
      </controls>
   </insertModule> 
 
@@ -475,9 +479,11 @@ The `<extensionConfig .../>` DAML element controls the content of the licensing 
 
 For example, the DAML shown below results in the following External Extension list entry:
 
-![LIcensing_3_Extension.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+![Licensing_3_Extension.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
 
 Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
+
+Implementing `IExtensionConfig` is covered in detail in the [ProGuide License Your Add-in](ProGuide-License-Your-Add-in).
 
 ### JIT Loading
 
@@ -773,6 +779,11 @@ Test each returned component element for the presence of your contract (whether 
       //a list...
 ```
 
+Two fully worked examples of custom categories are available in the Pro SDK Samples:
+ * [Configure Gallery](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigureGallery)
+ * [Custom Categories](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomCategories)
+**Configure Gallery** shows implementation of a custom category to configure (the loading of) buttons and tools into a gallery on Pro's ribbon. **Custom Categories** shows implementation of a custom category to configure a Pro Window.
+
 ## Daml Elements  
 
 ## Backstage  
@@ -841,15 +852,15 @@ Galleries are declared in DAML under the *galleries* element.
 
 ```xml
   <gallery id="acme_MapGallery" 
-           className="acme_Maps"    
-           caption="Maps" 
-           itemsInRow="3" 
-           itemWidth="140" 
-           dataTemplateFile="pack://application:,,,/Acme;component/Styles/GalleryTemplates.xaml" 
-           templateID="BaseMapTemplate" 
-           showItemCaption="true" 
-           resizable="true" 
-           largeImage="Images\Basemap32.png">
+     className="acme_Maps"    
+     caption="Maps" 
+     itemsInRow="3" 
+     itemWidth="140" 
+     dataTemplateFile="pack://application:,,,/Acme;component/Styles/GalleryTemplates.xaml" 
+     templateID="BaseMapTemplate" 
+     showItemCaption="true" 
+     resizable="true" 
+     largeImage="Images\Basemap32.png">
     <tooltip>Choose a map.</tooltip>
     <button refID="acme_Button1"/>
     <button refID="acme_Button2"/>
@@ -877,7 +888,8 @@ Galleries are implemented by inheriting from the framework Gallery base class.
   
       for (int x = 0; x < 28; x++)
       {
-        GalleryItem galleryItem = new GalleryItem("GalleryItem " + x.ToString(), null, "tip: " + x.ToString());
+        GalleryItem galleryItem = new GalleryItem("GalleryItem " + x.ToString(), 
+              null, "tip: " + x.ToString());
         this.Add(galleryItem);
       }
       _initialized = true;
@@ -938,9 +950,10 @@ Alternatively, you can create a public DataTemplateSelector and specify its reso
     public DataTemplate OtherMapTemplate { get; set; }
 
     public BaseMapTemplateSelector(){}
-    ///<summary>When overridden in a derived class, returns a System.Windows.DataTemplate based on custom logic.
-    ///</summary>
-    ///<returns>Returns a System.Windows.DataTemplate or null. The default value is null.</returns>    
+    ///<summary>When overridden in a derived class, returns a System.Windows.DataTemplate 
+    ///based on custom logic.</summary>
+    ///<returns>Returns a System.Windows.DataTemplate or null. The default value is null.
+    ///</returns>    
     public override DataTemplate SelectTemplate(object item, DependencyObject container)
     {
       BaseMap basemap = item as BaseMap;
@@ -988,7 +1001,7 @@ To specify tooltips for gallery items and not just the in-ribbon gallery itself,
 
 ```xml
   <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                        xmlns:ribbon="http://schemas.actiprosoftware.com/winfx/xaml/ribbon">
+                    xmlns:ribbon="http://schemas.actiprosoftware.com/winfx/xaml/ribbon">
   
      <DataTemplate x:Key="BaseMapTemplate">
         <Grid ... 
@@ -1092,8 +1105,8 @@ What is currently selected can be accessed off the `IProjectWindow.SelectedItems
 
 ```cs
  //get the currently selected item(s) in the catalog pane (note: more
- //than one item can be selected) window will be null if the ActiveWindow is not the Catalog dock pane 
- //or a Catalog view.
+ //than one item can be selected) window will be null if the ActiveWindow is not the 
+ //Catalog dock pane or a Catalog view.
  var window = FrameworkApplication.ActiveWindow as ArcGIS.Desktop.Core.IProjectWindow;
  var item = window?.SelectedItems.First();
 
@@ -1246,10 +1259,12 @@ To support accessibility, an appropriate *keytip* should be supplied for each co
 Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To resolve this, use the *extendedCaption* attribute to provide more details. The extendedCaption appears alongside the caption _in parentheses_ in the Customize the Ribbon and Task dialogs.
 
 ```c#
-  <tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" condition="esri_layouts_polygonCondition" tabGroupID="esri_layouts_polygonTabGroup">
-      <group refID="esri_layouts_polygonFormatGroup" />
-      <group refID="esri_layouts_textFormatGroup" />
-      <group refID="esri_layouts_sizeAndPositionGroup" />
+  <tab id="esri_layouts_polygonFormatTab" caption="FORMAT" extendedCaption="polygons" 
+              condition="esri_layouts_polygonCondition" 
+              tabGroupID="esri_layouts_polygonTabGroup">
+      <group refID="esri_layouts_polygonFormatGroup"/>
+      <group refID="esri_layouts_textFormatGroup"/>
+      <group refID="esri_layouts_sizeAndPositionGroup"/>
   </tab>
 ```
 
@@ -1292,7 +1307,8 @@ Check boxes work exactly the same as buttons.
             className="AutoSave"
             caption="Auto Save"
             keytip="AS">
-    <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits.</tooltip>
+    <tooltip heading="Auto Save" image="Images\AutoSave16.png">Automatically save edits
+    </tooltip>
   </checkBox
 ```
 
@@ -1436,7 +1452,7 @@ Dynamic menus can reside directly on the ribbon or on other menus. If the dynami
 
 Dynamic menus are implemented by deriving from the DynamicMenu base class. The following example shows three types of buttons being added: a delegate menu item, a regular menu item, and several DAML buttons:  
 
-```xml
+```cs
   sealed class DynoMenu : ArcGIS.Desktop.Framework.Contracts.DynamicMenu
   {
     internal delegate void MathAction(double number);
@@ -1447,7 +1463,8 @@ Dynamic menus are implemented by deriving from the DynamicMenu base class. The f
   
       MathAction action = Test;
   
-      this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, false, action, angle);
+      this.Add("item 1", @"pack://application:,,,/Images/Image1.png", true, true, 
+               false, action, angle);
       this.Add("item 2", @"pack://application:,,,/Images/Image2.png");
       this.AddSeparator();
       this.AddReference("acme_basicButton");
@@ -1624,7 +1641,7 @@ Dock panes can be declared so that they are positioned relative to other dock pa
 
 All dock panes must derive from the *DockPane* base class which in turn inherits from the *PlugIn* base class. Dock panes are managed by the *DockPaneManager* class available via *FrameworkApplication.Dockpanes*. Dock panes are found rather than created since they are logically singletons. Use *FrameworkApplication.DockPanes*.Find to find and create dock panes.
 
-```xml
+```cs
   class TOCDockPaneViewModel : ArcGIS.Desktop.Framework.Contracts.DockPane
   {
     protected override Task InitializeAsync()
@@ -1737,7 +1754,6 @@ The property sheet dialog box includes a title bar and several buttons: OK, Canc
 
 Finally, when a property sheet closes, each loaded page will have its *Page.Uninitialize* invoked where it can perform any necessary cleanup.
 
-
 ## Tab and group
 
 You’ll note that declaring a control does not establish where and how the control will actually appear. The location of controls on the ribbon, including their size and relative placement, is established using the *group* and *tab* elements.  
@@ -1751,31 +1767,31 @@ Each tab is composed of one or more groups, small rectangular regions having a c
 Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. Groups are declared as lists of controls within a *groups* container element.  
 
 ```xml
-  <groups>
-    <group id="esri_mapping_navigateGroup" caption="Navigate" 
+ <groups>
+   <group id="esri_mapping_navigateGroup" caption="Navigate" 
            launcherButtonID="esri_mapping_navigationOptionsButton" 
            smallImage="Images/3DNavigationTool16.png" 
            launcherKeytip="NG">
-      <tool refID="esri_mapping_exploreSplitButton" size="large" />
-      <button refID="esri_mapping_zoomFullButton" size="small" />
-      <button refID="esri_mapping_fixedZoomInButton" size="small" />
-      <button refID="esri_mapping_prevExtentButton" size="small" />
-      <button refID="esri_mapping_zoomToSelectionButton" size="small" />
-      <button refID="esri_mapping_fixedZoomOutButton" size="small" />
-      <button refID="esri_mapping_nextExtentButton" size="small" />
-      <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large" />
-    </group>  
-    <group id="esri_mapping_labelingLayerGroup" caption="Layer"
+     <tool refID="esri_mapping_exploreSplitButton" size="large"/>
+     <button refID="esri_mapping_zoomFullButton" size="small"/>
+     <button refID="esri_mapping_fixedZoomInButton" size="small"/>
+     <button refID="esri_mapping_prevExtentButton" size="small"/>
+     <button refID="esri_mapping_zoomToSelectionButton" size="small"/>
+     <button refID="esri_mapping_fixedZoomOutButton" size="small"/>
+     <button refID="esri_mapping_nextExtentButton" size="small"/>
+     <gallery refID="esri_mapping_bookmarksNavigateGallery" inline="false" size="large"/>
+   </group>  
+   <group id="esri_mapping_labelingLayerGroup" caption="Layer"
          smallImage="Images/LabelingRibbonLayer16.png" keytip="ZL">
-      <button refID="esri_mapping_labelLayerEnableButton" size="large" />
-    </group>
+     <button refID="esri_mapping_labelLayerEnableButton" size="large"/>
+   </group>
     <group id="esri_mapping_labelingGroup" caption="Labeling"
            smallImage="Images/MapRibbonLabeling16.png" keytip="ZL">
       <button refID="esri_mapping_labelPauseButton" size="middle" />
-      <button refID="esri_mapping_labelViewUnplacedButton" size="middle" />
+      <button refID="esri_mapping_labelViewUnplacedButton" size="middle"/>
       <menu refID="esri_mapping_labelingOptionsMenu" size="middle"/>         
     </group>
-  </groups>
+ </groups>
 ```
 
 In the example above, several groups are declared, and each group lists its contents. Note that the elements refer to previously declared controls. Notice how buttons, for example, specify their image in their declaration under controls, but their size is specified in the group. This is because the same control can appear differently in more than one group (large in group A, but small in group B). Use a label control to provide additional textual information for a group; use a separator to segregate multiple controls in the same group.  
@@ -1865,7 +1881,8 @@ Subgroups are optionally declared inside groups. Subgroups provide finer control
 ```xml
 <subgroups>
     <!-- Can only have 3 items in a subgroup-->
-    <subgroup id="esri_core_editBtns" size="MediumThenSmallWhenSmall" verticalAlignment="Center" >
+    <subgroup id="esri_core_editBtns" size="MediumThenSmallWhenSmall" 
+                                          verticalAlignment="Center" >
 		<button refID="esri_core_editCutButton"/>
 		<button refID="esri_core_editCopyButton"/>
 		<button refID="esri_core_editCopyPaths"/> 
@@ -1898,28 +1915,33 @@ size can be one of the following:
 Multiple subgroups can be declared within a group. 
 ```xml
 <subgroups>
-	  	  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup1" verticalAlignment="Top" size="Default">
-			<button refID="esri_datasourcesraster_georefAutoFitToRefButton"/>
-			<button refID="esri_datasourcesraster_georefImportControlPointsButton"/>
-			<button refID="esri_datasourcesraster_georefAddControlPointsButton" separator="false" />
-		  </subgroup>
-		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup2" verticalAlignment="Center" size="LargeThenSmallWhenMedium">
-			<gallery refID="esri_datasourcesraster_georefXformTypesGallery"/>
-			<button refID="esri_datasourcesraster_georefAutoAdjustButton" separator="false" />	
-		  </subgroup>        
-		  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup3" verticalAlignment="Top" size="MediumThenSmallWhenSmall">
-			<button refID="esri_datasourcesraster_georefUpdateDisplayButton"/>
-			<button refID="esri_datasourcesraster_georefResetXformButton"/>	
-		  </subgroup> 
+  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup1" 
+         verticalAlignment="Top" size="Default">
+    <button refID="esri_datasourcesraster_georefAutoFitToRefButton"/>
+    <button refID="esri_datasourcesraster_georefImportControlPointsButton"/>
+    <button refID="esri_datasourcesraster_georefAddControlPointsButton" 
+          separator="false" />
+  </subgroup>
+  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup2" 
+         verticalAlignment="Center" size="LargeThenSmallWhenMedium">
+    <gallery refID="esri_datasourcesraster_georefXformTypesGallery"/>
+    <button refID="esri_datasourcesraster_georefAutoAdjustButton" 
+          separator="false" />	
+  </subgroup>        
+  <subgroup id="esri_datasourcesraster_georefAdjustSubGroup3" 
+         verticalAlignment="Top" size="MediumThenSmallWhenSmall">
+    <button refID="esri_datasourcesraster_georefUpdateDisplayButton"/>
+    <button refID="esri_datasourcesraster_georefResetXformButton"/>	
+  </subgroup> 
 </subgroups>
 ```
 	  
 Each of the subgroup can then be placed in a desired group(s).
 ```xml
 <group id="esri_datasourcesraster_georefAdjustGroup" caption="Adjust" smallImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/RasterGeoRefTransform16.png">
-	        <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
-			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
-			<subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
+  <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup1"/>
+  <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup2"/>
+  <subgroup refID="esri_datasourcesraster_georefAdjustSubGroup3"/>
 </group>
 ```
 
@@ -1956,7 +1978,8 @@ This DAML example shows the definition for the geodatabase "New Feature Class" w
                   pageHeight="400" pageWidth="600"
                   isPageListVisible="true"
                   resizable="true">
-      <page id="esri_Geodatabase_FeatureClassPage1" caption="Name" className="Wizards.WizardPage1">
+      <page id="esri_Geodatabase_FeatureClassPage1" caption="Name" 
+              className="Wizards.WizardPage1">
         <tooltip>Step 1</tooltip>
         <content className="Wizards.WizardView1"/>
       </page>
@@ -1970,14 +1993,17 @@ Use the static `FrameworkApplication.ShowWizard` method to open a wizard. Pass t
 ```cs
 protected override void OnClick()
 {
-  bool? success = FrameworkApplication.ShowWizard("esri_Geodatabase_FeatureClassWizard", new TestData());
+  bool? success = FrameworkApplication.ShowWizard("esri_Geodatabase_FeatureClassWizard", 
+                                                     new TestData());
   ...
 ```
 
 You create pages for the wizard by inheriting from WizardPage
 
 ```cs
-internal class CustomWizardPage1 : ArcGIS.Desktop.Framework.Contracts.WizardPage {
+ internal class CustomWizardPage1 : ArcGIS.Desktop.Framework.Contracts.WizardPage {
+   ...
+ }
 
 ```
 
@@ -2002,6 +2028,121 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 ```
 
 ![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+
+### ChromiumWebBrowser
+
+ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27858.html) control provides a wrapper around the underlying Chromium Embedded Framework, CEF, CefSharp WPF web browser control for use on your add-in UIs. To use the control:
+ * Add references to the following **ArcGIS Pro** CEF sharp assemblies (do not use the CefSharp.Wpf nuget):
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.dll
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Core.dll
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Wpf.dll
+
+Set Copy Local = **false** on the assembly references. Note: The current version of CEF used by Pro is **75.1.141**.
+
+ * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml where needed (eg on a dockpane):
+
+```xml
+ <UserControl x:Class="..."
+   ...
+   xmlns:fwk="clr-namespace:ArcGIS.Desktop.Framework.Controls;
+                                    assembly=ArcGIS.Desktop.Framework">
+   <UserControl.Resources>...</UserControl.Resources>
+   <Grid>
+     <Border BorderBrush="Red" BorderThickness="2,2">
+       <fwk:ChromiumWebBrowser x:Name="webBrowser" Address="www.esri.com">       
+       </fwk:ChromiumWebBrowser>
+     </Border>
+     </Grid>
+ </UserControl>
+```
+
+The Visual Studio designer will "complain" that it _cannot_ locate the `ChromiumWebBrowser` control from the ArcGIS.Desktop.Framework assembly _unless_ you change your solution build configuration to **x64**. You must also change the Platform on the project properties (build tab or via the configuration manager) to x64 as well. The compiler, in addition to the designer, will also complain about the Cef assembly references- however, your Add-in will still build and run just fine if you choose _not_ to change the build settings to `x64`.
+
+![BuildSettings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/BuildSettings.png)
+
+You do **not** need to explicitly [initialize or shutdown](https://github.com/cefsharp/CefSharp/wiki/General-Usage#initialize-and-shutdown) the CEF framework when using the Pro ChromiumWebBrowser control. CEF Framework initialization and shutdown is handled automatically for you by the control. If you get exceptions from within your UI's `InitializeComponent()` call, check the Copy Local setting on your CefSharp assembly references and make sure they are set to **false** on each CefSharp assembly.
+
+If`/enablediagnostics` is specified as a [command line argument](ProGuide-Command-line-switches-for-ArcGISPro.exe) when using the Pro ChromiumWebBrowser control, a debug log file "CEF.log" will be written to your &lt;UserName&gt;\Documents\ArcGIS\Diagnostics directory.
+
+**Using the CefSharp ChromiumWebBrowser control**
+
+If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
+
+Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, do set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framework being prematurely shutdown when your add-in UI is closed.
+
+```cs
+ //This is the constructor of the View (i.e. MyCustomDockpaneView.xaml.cs) _not_ the 
+ //view model. This snippet shows how to initialize the CEF Framework "by hand" (required
+ //when _not_ using the Pro ChromiumWebBrowser control wrapper)...
+ public partial class MyCustomDockpaneView: UserControl {
+
+    public MyCustomDockpaneView() {
+       //Initialize CEF via the Pro FrameworkApplication using InitializeCef
+       //~before~ InitializeComponent. We are on the UI thread.
+       ((FrameworkApplication)FrameworkApplication.Current).InitializeCef();
+
+       InitializeComponent();
+
+       //set the CleanupElement to be the MainWindow
+       //"webBrowser" is just an arbitrary x:Name on the ChromiumWebBrowser xaml element
+       this.webBrowser.CleanupElement = FrameworkApplication.Current.MainWindow;
+     }
+```
+
+**System.Windows.Markup.XamlParseException**  
+
+If your control constructor `InitializeComponent();` call throws a *System.Windows.Markup.XamlParseException* with an Inner Exception `FileNotFoundException: CefSettings BrowserSubprocessPath not found.` check the Copy Local setting on your CefSharp assembly references. Copy Local must be set to **false**.
+
+![CefSharpException](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/cefsharp_exception.png)
+
+#### Custom Schemes
+
+The ChromiumWebBrowser control supports use of custom schemes (via your own custom protocol resource handlers). There is a tutorial online explaining what a custom scheme is in this blog post [serve content in CEF without http server](https://bbonczek.github.io/jekyll/update/2018/04/24/serve-content-in-cef-without-http-server.html) and, in an older tutorial, [theChrisKent - Use Embedded Resources in CefSharp](https://thechriskent.com/2014/05/12/use-embedded-resources-in-cefsharp/), you will find a slightly more in depth description. Just be advised that the syntax has changed somewhat since that tutorial was written but it still serves as a useful introduction to the topic.
+
+The Pro SDK sample [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) shows how to implement two custom schemes: one for WPF resources and one for "old-school" Windows embedded resources using the Pro ChromiumWebBrowser control. You must implement a custom [CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm) and register your handler in the `esri_cef_customSchemes` cateogry within your add-in Config.daml. Entries in the `esri_cef_customSchemes` category are scanned by the Pro Framework at startup and the corresponding `[CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) entries are initialized for the underlying Cef framework. To find out more about custom schemes and their corresponding custom protocol resource handlers, you should consult the [CefSharp](https://github.com/cefsharp/CefSharp/wiki) documentation.
+
+An example Config.daml entry showing the registration of a component in the `esri_cef_customSchemes` category:
+```xml
+<categories>
+ <updateCategory refID="esri_cef_customSchemes">
+  <-- registration of a custom scheme called "resource" (note the SchemeName="resource")
+      on the <content /> element. Scheme name is a completely arbitrary string and could
+      just as equally have been called foo, frank, orange, etc. rather than "resource"
+       - it is simply _the_ string that will prefix your  "custom" urls much in the same 
+      way as built-in schemes like http, https, ftp, file, etc. already do -->
+   <insertComponent id="ChromiumWebBrowserSample_Custom_ResourceHandler" 
+        className="ChromiumWebBrowserSample.Custom.ImageResourceSchemeHandler">
+	   <content SchemeName="resource" />
+   </insertComponent>
+</categories>
+```
+
+and in the add-in is the implementation of the resource handler &#41;taken from [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample)&#42;:
+
+```cs
+ ///<summary>Implementation of the custom resource handler for the "resource"
+ ///custom scheme</summary>
+ public class ImageResourceSchemeHandler : CefSharp.ResourceHandler
+ {
+   public ImageResourceSchemeHandler() {
+   }
+
+    public override CefReturnValue ProcessRequestAsync(
+            IRequest request, ICallback callback)  {
+	//TODO - Implement ProcessRequestAsync. Consult the Pro SDK Sample
+        //ChromiumWebBrowserSample for implementation details
+     }
+ }
+
+```
+
+**Note:** Custom scheme names must follow the [RFC 3986](https://tools.ietf.org/pdf/rfc3986.pdf) with regards to scheme names. Namely (from section 3.1. Scheme):
+```
+Scheme names consist of a sequence of characters beginning with a  letter and 
+followed by any combination of letters, digits, plus ("+"), period ("."), or 
+hyphen ("-"). Although schemes are case-insensitive, the canonical form is lowercase 
+and documents that specify schemes must do so with lowercase letters.
+```
 
 ### Circular animation
 
@@ -2059,18 +2200,18 @@ You can create your own content panes (Dockpane, etc..) and include the TabIndic
 
 
 ```xml
-...
-    <UserControl.Resources>
-        <ResourceDictionary>
-            <!--Datatemplate to view the items in the  Sub Panel Indicator list box control-->
-            <DataTemplate x:Key="SubPanelListItem" DataType="{x:Type localMenu:OptionsMenuItem}">
-                <Image Stretch="Fill" Width="24" Height="24" Source="{Binding Path=ImageSource}" >
-                    <Image.ToolTip>
-                        <ToolTip Content="{Binding Path=OptionString}"/>
-                    </Image.ToolTip>
-                </Image>
-            </DataTemplate>
-...
+  ...
+ <UserControl.Resources>
+   <ResourceDictionary>
+      <!--Datatemplate to view the items in the  Sub Panel Indicator list box control-->
+      <DataTemplate x:Key="SubPanelListItem" DataType="{x:Type localMenu:OptionsMenuItem}">
+         <Image Stretch="Fill" Width="24" Height="24" Source="{Binding Path=ImageSource}" >
+            <Image.ToolTip>
+              <ToolTip Content="{Binding Path=OptionString}"/>
+            </Image.ToolTip>
+          </Image>
+       </DataTemplate>
+  ...
 ...
  <Grid>
         <StackPanel Grid.Row="0">
@@ -2108,13 +2249,14 @@ The following steps describe how to use vector xaml icons in your add-ins for th
 
 ```xml     
  <controls>
-     <!-- add your controls here -->
-     <!--This button uses a vector based XAML Icon-->
-     <button id="XAML_Icons_XAMLIcons" caption="Button 1" className="XAMLIcon" 
-             loadOnClick="true" smallImage="Images\EvilGenius16.xaml" 
-                                largeImage="Images\EvilGenius32.xaml">
-      <tooltip heading="XAML Icon">This button uses a vector based XAML Icon<disabledText /></tooltip>
-     </button>
+  <!-- add your controls here -->
+  <!--This button uses a vector based XAML Icon-->
+  <button id="XAML_Icons_XAMLIcons" caption="Button 1" className="XAMLIcon" 
+           loadOnClick="true" smallImage="Images\EvilGenius16.xaml" 
+                              largeImage="Images\EvilGenius32.xaml">
+    <tooltip heading="XAML Icon">This button uses a vector based XAML Icon<disabledText/>
+    </tooltip>
+   </button>
  </controls>
 ```
 
@@ -2184,9 +2326,11 @@ The framework maintains a weak delegate reference to the subscriber’s handler 
 Publishers raise an event by retrieving the event from the **EventAggregator** and calling the **Publish** or **PublishAsync** methods. For example, the following code demonstrates publishing the **LayerSelectionChanged** event:
 
 ```C#
-  LayerSelectionEventArgs layerSelectionChangedArgs = new LayerSelectionEventArgs(_layer, _toc.LayerSelection);
+  LayerSelectionEventArgs layerSelectionChangedArgs = new LayerSelectionEventArgs(
+                                                        _layer, _toc.LayerSelection);
   
-  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Publish(layerSelectionChangedArgs);
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Publish(
+                                                              layerSelectionChangedArgs);
 ```
 
 The PublishAsync method returns the caller a Task that does not need to process immediately. This is useful in cases where the event sinks need to make asynchronous calls in reaction to the event, and you as the publisher need to wait until all of the child tasks have completed and responded before continuing.  
@@ -2196,7 +2340,8 @@ The PublishAsync method returns the caller a Task that does not need to process 
 For a minimal or default subscription, the subscriber must provide a callback method with the appropriate signature that receives the event notification. For example, the handler for the **LayerSelectionChangedEvent** requires the method take a string parameter as shown here:  
 
 ```C#
-  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged);
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(
+                                                                  OnLayerSelectionChanged);
   
   public void OnLayerSelectionChanged(LayerSelectionEventArgs e)
   {
@@ -2211,7 +2356,8 @@ If you're raising multiple events in a short period of time and have noticed per
 ```C#
   bool keepSubscriberReferenceAlive = true;
   
-  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(OnLayerSelectionChanged, keepSubscriberReferenceAlive);
+  FrameworkApplication.EventAggregator.GetEvent<LayerSelectionChangedEvents>().Subscribe(
+                                   OnLayerSelectionChanged, keepSubscriberReferenceAlive);
 ```
 ## RelayCommand
 One of the important components of the Model-View-ViewModel (MVVM) programming pattern is the Command. Commands allow a separation between the view (user interface) and the command handler method via data binding.  Commands implement Microsoft's [ICommand](https://msdn.microsoft.com/en-us/library/system.windows.input.icommand(v=vs.110).aspx) interface which is part of the .NET Framework. ArcGIS Pro framework provides the `RelayCommands` class [topic10252](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10252.html) to implement a Command's "Execute" and "CanExecute" functionality. 
@@ -2258,7 +2404,8 @@ internal class CheckoutButton : Button
         }
       }
       //User must acknowledge messagebox
-      System.Windows.MessageBox.Show(sb.ToString() + "\r\n\r\n" + sb2.ToString(),"Extensions checked out");
+      System.Windows.MessageBox.Show(sb.ToString() + "\r\n\r\n" + sb2.ToString(),
+                                                         "Extensions checked out");
 
       //check all the licenses back in again
       foreach (var lc in checkedOut)
@@ -2544,12 +2691,13 @@ Toast notifications appear as transient popups in the upper right corner of the 
 Notifications can be associated with a title, a caption, and an image.  You also handle the click notification so that the Toast performs a particular action when clicked. Create a Notification using the `ArcGIS.Desktop.Framework.Notification` class, [topic10177.html](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10177.html). Add the notification to Pro via the static `ArcGIS.Desktop.Framework.FrameworkApplication.AddNotification()` method, [topic10141.html](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10141.html).
 
 ```cs
-      Notification toast = new Notification();
-      toast.Title = "Attention!";
-      toast.Message = "This is an example notification";
-      toast.ImageUrl = @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
+  Notification toast = new Notification();
+  toast.Title = "Attention!";
+  toast.Message = "This is an example notification";
+  toast.ImageUrl = 
+   @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
 
-      FrameworkApplication.AddNotification(toast);
+  FrameworkApplication.AddNotification(toast);
 ```
 
 ### Quick Access Toolbar, QAT
@@ -2652,7 +2800,10 @@ Example contents of a log:
 ```
 
 ```cs
-EventLog.Write(EventLog.EventType.Warning, String.Format("Add-In {0} has been disabled due to an exception thrown during component initialization.", id));
+  EventLog.Write(EventLog.EventType.Warning, 
+    String.Format(
+      "Add-In {0} has been disabled due to an exception thrown during component initialization.", 
+         id));
 ```
 
 ### Diagnostic Counters
@@ -2869,9 +3020,10 @@ The third override will automatically create and show a progress dialog box when
 CancelableProgressors require an additional argument that specifies what the cancel message should say. The cancel message will appear as soon as the user clicks the Cancel button on the dialog box.  
 
 ```C#
-  public CancelableProgressorSource(Action<CancelableProgressor> callback)
-  public CancelableProgressorSource(ProgressDialog progDlg)
-  public CancelableProgressorSource(string message, string cancelMessage, bool delayedShow = false)
+  public CancelableProgressorSource(Action<CancelableProgressor> callback);
+  public CancelableProgressorSource(ProgressDialog progDlg);
+  public CancelableProgressorSource(string message, string cancelMessage, 
+             bool delayedShow = false);
 ```
 
 ### Example Method Implementation Using Cancelation  
@@ -2981,8 +3133,8 @@ ReadOnlyObservableCollection wrappers are commonly used to enforce read-only sem
     }
   // The public property used for binding 
   public ReadOnlyObservableCollection<string> Items { get { return _itemsRO; } }
-  Within the worker function below, the lock is entered before altering the collection:
-  
+
+  //Within the worker function below, the lock is entered before altering the collection:
   public void FillCollectionAsync()
   {
     QueuedTask.Run(() =>
@@ -3014,7 +3166,7 @@ This can be done synchronously.
   });
 ```
 Or asynchronously:
-```
+```cs
   FrameworkApplication.Current.Dispatcher.BeginInvoke(()=>
   {
     // Do something on the GUI thread

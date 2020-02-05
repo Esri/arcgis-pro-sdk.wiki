@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/23/2019
-ArcGIS Pro:    2.4
+Date:          1/24/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 
@@ -24,12 +24,12 @@ Click this link to view [NetworkAnalysisFacility.daml](../blob/master/DAML/Netwo
 </ul>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>
-<li><a href="#dockpanes">dockPanes</a></li>
+<li><a href="#dockpanes">dockpanes</a></li>
 <li><a href="#galleries">galleries</a></li>
 <li><a href="#groups">groups</a></li>
-<li><a href="#insertsheet">insertSheet</a></li>
+<li><a href="#insertsheet">insertsheet</a></li>
 <li><a href="#menus">menus</a></li>
-<li><a href="#minitoolbars">miniToolbars</a></li>
+<li><a href="#minitoolbars">minitoolbars</a></li>
 <li><a href="#modules">modules</a></li>
 <li><a href="#palettes">palettes</a></li>
 <ul>
@@ -37,93 +37,127 @@ Click this link to view [NetworkAnalysisFacility.daml](../blob/master/DAML/Netwo
 <li><a href="#toolpalette">toolPalette</a></li>
 </ul>
 <li><a href="#panes">panes</a></li>
-<li><a href="#propertysheets">propertySheets</a></li>
-<li><a href="#splitbuttons">splitButtons</a></li>
+<li><a href="#propertysheets">propertysheets</a></li>
+<li><a href="#splitbuttons">splitbuttons</a></li>
 <li><a href="#subgroups">subgroups</a></li>
-<li><a href="#tabgroups">tabGroups</a></li>
+<li><a href="#tabgroups">tabgroups</a></li>
 <li><a href="#tabs">tabs</a></li>
 <li><a href="#toolbars">toolbars</a></li>
+<li><a href="#typeIDs">typeIDs</a></li>
+<li><a href="#esri_browsefilters">esri_browsefilters</a></li>
 </ul>
 
 <h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="button">button</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Hide
-ID: esri_networkanalysis_HideContentBtn
-Condition: esri_networkanalysis_utility_DisplayContent_Condition
+<tr>
+<td><span title="esri_networkanalysis_HideContentBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFilterByLayerChecked32.png"></span></td>
+<td>Name: Hide<br/>ID: esri_networkanalysis_HideContentBtn<br/>Condition: esri_networkanalysis_utility_DisplayContent_Condition</td>
+</tr>
 
-Name: Show
-ID: esri_networkanalysis_ShowContentBtn
-Condition: esri_networkanalysis_utility_DisplayContent_Condition
+<tr>
+<td><span title="esri_networkanalysis_ShowContentBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFilterByLayer32.png"></span></td>
+<td>Name: Show<br/>ID: esri_networkanalysis_ShowContentBtn<br/>Condition: esri_networkanalysis_utility_DisplayContent_Condition</td>
+</tr>
 
-Name: Modify
-ID: esri_networkanalysis_ShowModifyAssociationsBtn
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td></td>
+<td>Name: Modify<br/>ID: esri_networkanalysis_ShowModifyAssociationsBtn<br/>Condition: esri_networkanalysis_utility_not_trace_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Terminal Connections
-ID: esri_networkanalysis_ShowModifyConnectionBtn
-Condition: esri_networkanalysis_utility_TerminalConnections_Condition
+<tr>
+<td><span title="esri_networkanalysis_ShowModifyConnectionBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModifyConnection32.png"></span></td>
+<td>Name: Terminal Connections<br/>ID: esri_networkanalysis_ShowModifyConnectionBtn<br/>Condition: esri_networkanalysis_utility_TerminalConnections_Condition</td>
+</tr>
 
-Name: Terminal Paths
-ID: esri_networkanalysis_ShowModifyDeviceBtn
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_ShowModifyDeviceBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModifyDevice32.png"></span></td>
+<td>Name: Terminal Paths<br/>ID: esri_networkanalysis_ShowModifyDeviceBtn<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Clear All
-ID: esri_networkanalysis_trace_ClearAllBtn
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td></td>
+<td>Name: Current extent<br/>ID: esri_networkanalysis_tn_validate_current_BuildTools_Btn<br/>Condition: esri_networkanalysis_trace_ValidateTool_Condition</td>
+</tr>
 
-Name: Barriers
-ID: esri_networkanalysis_trace_ShowSetBarriersBtn
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td></td>
+<td>Name: Entire extent<br/>ID: esri_networkanalysis_tn_validate_entire_BuildTools_Btn<br/>Condition: esri_networkanalysis_trace_ValidateTool_Condition</td>
+</tr>
 
-Name: Starting Points
-ID: esri_networkanalysis_trace_ShowSetStartingPointsBtn
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td></td>
+<td>Name: Clear All<br/>ID: esri_networkanalysis_trace_ClearAllBtn<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Apply To Maps
-ID: esri_networkanalysis_utility_ApplySelection_Btn
-Condition: esri_networkanalysis_utility_PropagateSelection_Condition
+<tr>
+<td></td>
+<td>Name: Barriers<br/>ID: esri_networkanalysis_trace_ShowSetBarriersBtn<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Exit Containment
-ID: esri_networkanalysis_utility_Container_EditMode_Btn
-Condition: esri_networkanalysis_utility_Container_Activated_Condition
+<tr>
+<td></td>
+<td>Name: Starting Points<br/>ID: esri_networkanalysis_trace_ShowSetStartingPointsBtn<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Find
-ID: esri_networkanalysis_utility_FindSubnetworks_Btn
-Condition: esri_mapping_utilityNetworkCondition
+<tr>
+<td></td>
+<td>Name: Current extent<br/>ID: esri_networkanalysis_un_validate_current_BuildTools_Btn<br/>Condition: esri_networkanalysis_utility_ValidateTool_Condition</td>
+</tr>
 
-Name: Modify Controller
-ID: esri_networkanalysis_utility_ShowModifySourceBtn
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td></td>
+<td>Name: Entire extent<br/>ID: esri_networkanalysis_un_validate_entire_BuildTools_Btn<br/>Condition: esri_networkanalysis_utility_ValidateTool_Condition</td>
+</tr>
 
-Name: View
-ID: esri_networkanalysis_utility_View_Associations_Mode_Btn
-Condition: esri_networkanalysis_utility_ViewAssociations_Condition
+<tr>
+<td></td>
+<td>Name: Apply To Maps<br/>ID: esri_networkanalysis_utility_ApplySelection_Btn<br/>Condition: esri_networkanalysis_utility_PropagateSelection_Condition</td>
+</tr>
 
-Name: View Associations Options
-ID: esri_networkanalysis_utility_View_Associations_Settings_Btn
+<tr>
+<td></td>
+<td>Name: Exit Containment<br/>ID: esri_networkanalysis_utility_Container_EditMode_Btn<br/>Condition: esri_networkanalysis_utility_Container_Activated_Condition</td>
+</tr>
 
-Name: View
-ID: esri_networkanalysis_utility_ViewSubnetworks_Btn
-Condition: esri_mapping_utilityNetworkCondition
+<tr>
+<td></td>
+<td>Name: Find<br/>ID: esri_networkanalysis_utility_FindSubnetworks_Btn<br/>Condition: esri_mapping_utilityNetworkCondition</td>
+</tr>
 
-Name: Zoom
-ID: esri_networkanalysis_utility_ZoomTo_NetworkElement
+<tr>
+<td></td>
+<td>Name: Modify Controller<br/>ID: esri_networkanalysis_utility_ShowModifySourceBtn<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Current extent
-ID: esri_networkanalysis_validate_current_BuildTools_Btn
-Condition: esri_networkanalysis_utility_ValidateTool_Condition
+<tr>
+<td></td>
+<td>Name: View<br/>ID: esri_networkanalysis_utility_View_Associations_Mode_Btn<br/>Condition: esri_networkanalysis_utility_ViewAssociations_Condition</td>
+</tr>
 
-Name: Entire extent
-ID: esri_networkanalysis_validate_entire_BuildTools_Btn
-Condition: esri_networkanalysis_utility_ValidateTool_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_View_Associations_Settings_Btn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td>
+<td>Name: View Associations Options<br/>ID: esri_networkanalysis_utility_View_Associations_Settings_Btn</td>
+</tr>
 
-Name: Customize...
-ID: esri_utilitynetwork_ShowCustomizeGallery
+<tr>
+<td></td>
+<td>Name: View<br/>ID: esri_networkanalysis_utility_ViewSubnetworks_Btn<br/>Condition: esri_mapping_utilityNetworkCondition</td>
+</tr>
 
-```
+<tr>
+<td><span title="esri_networkanalysis_utility_ZoomTo_NetworkElement"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomIn32.png"></span></td>
+<td>Name: Zoom<br/>ID: esri_networkanalysis_utility_ZoomTo_NetworkElement</td>
+</tr>
+
+<tr>
+<td></td>
+<td>Name: Customize...<br/>ID: esri_utilitynetwork_ShowCustomizeGallery</td>
+</tr>
+
+</table>
 
 <h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 <p>No comboBox declared.</p>
@@ -141,258 +175,339 @@ ID: esri_utilitynetwork_ShowCustomizeGallery
 <p>No spinner declared.</p>
 <h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Select barriers
-ID: esri_networkanalysis_trace_SelectBarriersTool
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td><span title="esri_networkanalysis_trace_SelectBarriersTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select barriers<br/>ID: esri_networkanalysis_trace_SelectBarriersTool<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Select starting points
-ID: esri_networkanalysis_trace_SelectStartingPointsTool
-Condition: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td><span title="esri_networkanalysis_trace_SelectStartingPointsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select starting points<br/>ID: esri_networkanalysis_trace_SelectStartingPointsTool<br/>Condition: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-Name: Select attachments
-ID: esri_networkanalysis_utility_associations_SelectAttachmentsTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectAttachmentsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select attachments<br/>ID: esri_networkanalysis_utility_associations_SelectAttachmentsTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select junctions
-ID: esri_networkanalysis_utility_associations_SelectChildConnectionsTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectChildConnectionsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select junctions<br/>ID: esri_networkanalysis_utility_associations_SelectChildConnectionsTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select Device
-ID: esri_networkanalysis_utility_associations_SelectConnectionDeviceFeatureTool
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectConnectionDeviceFeatureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select Device<br/>ID: esri_networkanalysis_utility_associations_SelectConnectionDeviceFeatureTool</td>
+</tr>
 
-Name: Select Line
-ID: esri_networkanalysis_utility_associations_SelectConnectionLineFeatureTool
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectConnectionLineFeatureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select Line<br/>ID: esri_networkanalysis_utility_associations_SelectConnectionLineFeatureTool</td>
+</tr>
 
-Name: Select junctions
-ID: esri_networkanalysis_utility_associations_SelectConnectionsTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectConnectionsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select junctions<br/>ID: esri_networkanalysis_utility_associations_SelectConnectionsTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select containers
-ID: esri_networkanalysis_utility_associations_SelectContainersTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectContainersTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select containers<br/>ID: esri_networkanalysis_utility_associations_SelectContainersTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select content
-ID: esri_networkanalysis_utility_associations_SelectContentTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectContentTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select content<br/>ID: esri_networkanalysis_utility_associations_SelectContentTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select source feature
-ID: esri_networkanalysis_utility_associations_SelectSourceFeatureTool
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectSourceFeatureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select source feature<br/>ID: esri_networkanalysis_utility_associations_SelectSourceFeatureTool</td>
+</tr>
 
-Name: Select structures
-ID: esri_networkanalysis_utility_associations_SelectStructuresTool
-Condition: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectStructuresTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select structures<br/>ID: esri_networkanalysis_utility_associations_SelectStructuresTool<br/>Condition: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Select Terminal
-ID: esri_networkanalysis_utility_associations_SelectTerminalFeatureTool
+<tr>
+<td><span title="esri_networkanalysis_utility_associations_SelectTerminalFeatureTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td>
+<td>Name: Select Terminal<br/>ID: esri_networkanalysis_utility_associations_SelectTerminalFeatureTool</td>
+</tr>
 
-Name: Enter Containment
-ID: esri_networkanalysis_utility_Containment_Btn
-Condition: esri_networkanalysis_utility_OpenContainer_Condition
+<tr>
+<td></td>
+<td>Name: Enter Containment<br/>ID: esri_networkanalysis_utility_Containment_Btn<br/>Condition: esri_networkanalysis_utility_OpenContainer_Condition</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="categories">categories</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No categories declared.</p>
 <h2><a id="conditions">conditions</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertcondition">insertCondition</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Geographic map is active and utility network layer is selected
-ID: esri_networkanalysis_utility_ConnectivityInfoTool_Condition
+<tr>
+<td>Name: Geographic map is active and trace network layer is available<br/>ID: esri_networkanalysis_trace_ValidateTool_Condition</td>
+</tr>
 
-Name: Utility network layer has an active container
-ID: esri_networkanalysis_utility_Container_Activated_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is selected<br/>ID: esri_networkanalysis_utility_ConnectivityInfoTool_Condition</td>
+</tr>
 
-Name: Geographic map is active and utility network layer is selected
-ID: esri_networkanalysis_utility_DisplayContent_Condition
+<tr>
+<td>Name: Utility network layer has an active container<br/>ID: esri_networkanalysis_utility_Container_Activated_Condition</td>
+</tr>
 
-Name: Geographic map is active and utility network layer is selected
-ID: esri_networkanalysis_utility_ModifyAssociations_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is selected<br/>ID: esri_networkanalysis_utility_DisplayContent_Condition</td>
+</tr>
 
-Name: Utility network layer is active and a selection exists
-ID: esri_networkanalysis_utility_OpenContainer_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is selected<br/>ID: esri_networkanalysis_utility_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Utility network layer is active and a selection exists
-ID: esri_networkanalysis_utility_PropagateSelection_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is selected<br/>ID: esri_networkanalysis_utility_not_trace_ModifyAssociations_Condition</td>
+</tr>
 
-Name: Geographic map is active and utility network layer is selected
-ID: esri_networkanalysis_utility_TerminalConnections_Condition
+<tr>
+<td>Name: Utility network layer is active and a selection exists<br/>ID: esri_networkanalysis_utility_OpenContainer_Condition</td>
+</tr>
 
-Name: Geographic map is active and utility network layer is feature service
-ID: esri_networkanalysis_utility_TraceTool_Condition
+<tr>
+<td>Name: Utility network layer is active and a selection exists<br/>ID: esri_networkanalysis_utility_PropagateSelection_Condition</td>
+</tr>
 
-Name: Geographic map is active and utility network layer is feature service
-ID: esri_networkanalysis_utility_ValidateTool_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is selected<br/>ID: esri_networkanalysis_utility_TerminalConnections_Condition</td>
+</tr>
 
-Name: Utility network layer is active and the map scale is valid.
-ID: esri_networkanalysis_utility_ViewAssociations_Condition
+<tr>
+<td>Name: Geographic map is active and utility network layer is feature service<br/>ID: esri_networkanalysis_utility_TraceTool_Condition</td>
+</tr>
 
-```
+<tr>
+<td>Name: Geographic map is active and utility network layer is feature service<br/>ID: esri_networkanalysis_utility_ValidateTool_Condition</td>
+</tr>
+
+<tr>
+<td>Name: Utility network layer is active and the map scale is valid.<br/>ID: esri_networkanalysis_utility_ViewAssociations_Condition</td>
+</tr>
+
+</table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="dockpane">dockPane</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Find Subnetworks
-ID: esri_networkanalysis_utility_FindSubnetworkPane
+<tr>
+<td>Name: Find Subnetworks<br/>ID: esri_networkanalysis_utility_FindSubnetworkPane</td>
+</tr>
 
-Name: Modify Associations
-ID: esri_networkanalysis_utility_ModifyAssociationsPane
+<tr>
+<td>Name: Modify Associations<br/>ID: esri_networkanalysis_utility_ModifyAssociationsPane</td>
+</tr>
 
-Name: Modify Terminal Paths
-ID: esri_networkanalysis_utility_ModifyDeviceTerminalPane
+<tr>
+<td>Name: Modify Terminal Paths<br/>ID: esri_networkanalysis_utility_ModifyDeviceTerminalPane</td>
+</tr>
 
-Name: Modify Subnetwork Controller
-ID: esri_networkanalysis_utility_ModifySourcePane
+<tr>
+<td>Name: Modify Subnetwork Controller<br/>ID: esri_networkanalysis_utility_ModifySourcePane</td>
+</tr>
 
-Name: Trace Locations
-ID: esri_networkanalysis_utility_ModifyStartingPointsAndBarriersPane
+<tr>
+<td>Name: Trace Locations<br/>ID: esri_networkanalysis_utility_ModifyStartingPointsAndBarriersPane</td>
+</tr>
 
-Name: Modify Terminal Connections
-ID: esri_networkanalysis_utility_ModifyTerminalConnectionsPane
+<tr>
+<td>Name: Modify Terminal Connections<br/>ID: esri_networkanalysis_utility_ModifyTerminalConnectionsPane</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="galleries">galleries</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="gallery">gallery</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Propagate Selection Gallery
-ID: esri_networkanalysis_utility_ApplySelectionGallery
-Condition: esri_networkanalysis_utility_PropagateSelection_Condition
+<tr>
+<td></td>
+<td>Name: Trace Network Tool Gallery<br/>ID: esri_networkanalysis_trace_ToolsGallery</td>
+</tr>
 
-Name: Utility Network Tool Gallery
-ID: esri_networkanalysis_utility_ToolsGallery
+<tr>
+<td><span title="esri_networkanalysis_utility_ApplySelectionGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodNew32.png"></span></td>
+<td>Name: Propagate Selection Gallery<br/>ID: esri_networkanalysis_utility_ApplySelectionGallery<br/>Condition: esri_networkanalysis_utility_PropagateSelection_Condition</td>
+</tr>
 
-```
+<tr>
+<td></td>
+<td>Name: Utility Network Tool Gallery<br/>ID: esri_networkanalysis_utility_ToolsGallery</td>
+</tr>
+
+</table>
 
 <h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="group">group</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Associations
-ID: esri_networkanalysis_utility_Associations_Group
+<tr>
+<td>Name: Associations<br/>ID: esri_networkanalysis_trace_Associations_Group</td>
+</tr>
 
-Name: Selection
-ID: esri_networkanalysis_utility_Selection_Group
+<tr>
+<td>Name: Tools<br/>ID: esri_networkanalysis_trace_Tools_Group</td>
+</tr>
 
-Name: Subnetwork
-ID: esri_networkanalysis_utility_SubnetworkManagement_Group
+<tr>
+<td>Name: Network Topology<br/>ID: esri_networkanalysis_trace_Validate_Group</td>
+</tr>
 
-Name: Tools
-ID: esri_networkanalysis_utility_Tools_Group
+<tr>
+<td>Name: Associations<br/>ID: esri_networkanalysis_utility_Associations_Group</td>
+</tr>
 
-Name: Network Topology
-ID: esri_networkanalysis_utility_Validate_Group
+<tr>
+<td>Name: Selection<br/>ID: esri_networkanalysis_utility_Selection_Group</td>
+</tr>
 
-```
+<tr>
+<td>Name: Subnetwork<br/>ID: esri_networkanalysis_utility_SubnetworkManagement_Group</td>
+</tr>
+
+<tr>
+<td>Name: Tools<br/>ID: esri_networkanalysis_utility_Tools_Group</td>
+</tr>
+
+<tr>
+<td>Name: Network Topology<br/>ID: esri_networkanalysis_utility_Validate_Group</td>
+</tr>
+
+</table>
 
 <h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="page">page</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Associations
-ID: esri_networkanalysis_optionsPropertyPage
-Condition: esri_networkanalysis_utility_ViewAssociations_Condition
+<tr>
+<td>Name: Associations<br/>ID: esri_networkanalysis_optionsPropertyPage<br/>Condition: esri_networkanalysis_utility_ViewAssociations_Condition</td>
+</tr>
 
-Name: Network Diagrams
-ID: esri_networkDiagrams_optionsPropertyPage
+<tr>
+<td>Name: Network Diagrams<br/>ID: esri_networkDiagrams_optionsPropertyPage</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="menus">menus</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No menus declared.</p>
 <h2><a id="minitoolbars">miniToolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No miniToolbars declared.</p>
 <h2><a id="modules">modules</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertmodule">insertModule</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Utility Network
-ID: esri_networkanalysis_utility_module
+<tr>
+<td>Name: GDB Networks<br/>ID: esri_networkanalysis_utility_module</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <h3><a id="buttonpalette">buttonPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Cross Section
-ID: esri_networkanalysis_utility_CrossSection_BtnPalette
+<tr>
+<td>Name: Cross Section<br/>ID: esri_networkanalysis_utility_CrossSection_BtnPalette</td>
+</tr>
 
-```
+</table>
 
 <h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Display Content
-ID: esri_networkanalysis_utility_DisplayFilterBtnPalette
+<tr>
+<td>Name: Build<br/>ID: esri_networkanalysis_trace_BuildBtnPalette</td>
+</tr>
 
-Name: Trace Locations
-ID: esri_networkanalysis_utility_SetTracingLocationsBtnPalette
+<tr>
+<td>Name: Display Content<br/>ID: esri_networkanalysis_utility_DisplayFilterBtnPalette</td>
+</tr>
 
-Name: Validate
-ID: esri_networkanalysis_utility_ValidateBtnPalette
+<tr>
+<td>Name: Trace Locations<br/>ID: esri_networkanalysis_utility_SetTracingLocationsBtnPalette</td>
+</tr>
 
-```
+<tr>
+<td>Name: Validate<br/>ID: esri_networkanalysis_utility_ValidateBtnPalette</td>
+</tr>
+
+</table>
 
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No panes declared.</p>
 <h2><a id="propertysheets">propertySheets</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Utility Network Options
-ID: esri_utilityNetwork_optionsPropertySheet
+<tr>
+<td>Name: Utility Network Options<br/>ID: esri_utilityNetwork_optionsPropertySheet</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="splitbuttons">splitButtons</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="splitbutton">splitButton</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Apply the selection to another network map
-ID: esri_networkanalysis_utility_ApplySelectionSplitButton
+<tr>
+<td>Name: Apply the selection to another network map<br/>ID: esri_networkanalysis_utility_ApplySelectionSplitButton</td>
+</tr>
 
-```
+</table>
 
 <h2><a id="subgroups">subgroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No subgroups declared.</p>
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tabgroup">tabGroup</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Utility Network
-ID: esri_networkanalysis_utility_TabGroup
+<tr>
+<td>Name: Trace Network<br/>ID: esri_networkanalysis_trace_TabGroup</td>
+</tr>
 
-```
+<tr>
+<td>Name: Utility Network<br/>ID: esri_networkanalysis_utility_TabGroup</td>
+</tr>
+
+</table>
 
 <h2><a id="tabs">tabs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<h3><a id="tab">tab</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
 
-```xml
+<table class="tg table table-bordered table-striped">
 
-Name: Data
-ID: esri_networkanalysis_utility_Data_Tab
-Condition: esri_mapping_utilityNetworkCondition
+<tr>
+<td>Name: Data<br/>ID: esri_networkanalysis_trace_Data_Tab<br/>Condition: esri_mapping_traceNetworkCondition</td>
+</tr>
 
-```
+<tr>
+<td>Name: Data<br/>ID: esri_networkanalysis_utility_Data_Tab<br/>Condition: esri_mapping_utilityNetworkCondition</td>
+</tr>
+
+</table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
+<h2><a id="typeids">typeIDs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No typeIDs declared.</p>
+<h2><a id="esri_browsefilters">esri_browseFilters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<p>No esri_browseFilters declared.</p>
 
 
 Click this link to view [NetworkAnalysisFacility.daml](../blob/master/DAML/NetworkAnalysisFacility.daml.xml).

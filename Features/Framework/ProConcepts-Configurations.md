@@ -6,8 +6,8 @@ Language:      C# and Visual Basic
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4  
+Date:          1/10/2020
+ArcGIS Pro:    2.5  
 Visual Studio: 2017, 2019
  ```
 
@@ -77,7 +77,7 @@ A configuration is a zip archive file with extension .proConfigX and an internal
 
 The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration).
 
-![ManagedConfiguration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template.png "Managed Configuration project template")
+![ManagedConfiguration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template2.png "Managed Configuration project template")
 
 ## Runtime
 
@@ -212,14 +212,14 @@ Failure to follow these constraints **will** crash the Pro application. Correct 
  //The ConfigurationManager contract
  public class ArcGIS.Desktop.Framework.Contracts.ConfigurationManager {
 
+    //Gets a replacement DAML file at run-time.
+    protected internal virtual string RuntimeDamlFile { get; }
+
     //Gets the new application name
     protected internal virtual string ApplicationName { get; }
 
     //Gets the new application icon
     protected internal virtual ImageSource Icon { get; }
-
-    //Gets a replacement DAML file at run-time.
-    protected internal virtual string RuntimeDamlFile { get; }
 
     //Called when the application is initializing. Denotes it is now safe to 
     //communicate with Portal at this time. The DAML records have not been processed 

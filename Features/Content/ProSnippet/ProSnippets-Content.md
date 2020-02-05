@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/23/2019  
-ArcGIS Pro:            2.4  
+Date:                  1/16/2020  
+ArcGIS Pro:            2.5  
 Visual Studio:         2017, 2019  
-.NET Target Framework: 4.6.1  
+.NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -31,20 +31,28 @@ CreateProjectSettings projectSettings = new CreateProjectSettings()
 await Project.CreateAsync(projectSettings);
 ```
   
+### Create new project using Pro's default settings
+```cs
+//Get Pro's default project settings.
+var defaultProjectSettings = Project.GetDefaultProjectSettings();
+//Create a new project using the default project settings
+await Project.CreateAsync(defaultProjectSettings);
+```
+  
 ### New project using a custom template file
 ```cs
 //Settings used to create a new project
 CreateProjectSettings projectSettings = new CreateProjectSettings()
-{        
-  //Sets the project's name
-  Name = "New Project",
-  //Path where new project will be stored in
-  LocationPath = @"C:\Data\NewProject",
-  //Sets the project template that will be used to create the new project
-  TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
-};
-//Create the new project
-await Project.CreateAsync(projectSettings);
+      {        
+        //Sets the project's name
+        Name = "New Project",
+        //Path where new project will be stored in
+        LocationPath = @"C:\Data\NewProject",
+        //Sets the project template that will be used to create the new project
+        TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
+      };
+      //Create the new project
+      await Project.CreateAsync(projectSettings);
 ```
   
 ### Create project using template available with ArcGIS Pro

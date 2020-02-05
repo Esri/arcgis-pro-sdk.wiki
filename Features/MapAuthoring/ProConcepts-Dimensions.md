@@ -7,8 +7,8 @@ Language:      C# and Visual Basic
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -116,7 +116,7 @@ Additionally the DimensionFeature provides Set and Get methods for the Dimension
 
 Opening a cursor on a DimensionFeatureClass and making updates to the DimensionFeature is demonstrated below. Note that this example changes the DimensionExtensionOption using the DimensionPartOptions enumeration.
 
-```
+```cs
 QueryFilter qf = new QueryFilter();
 qf.WhereClause = "OBJECTID < 100";
 //Note: this is a non-recycling cursor off the Table, ~not~ the layer
@@ -138,7 +138,7 @@ using (RowCursor rowCursor = featureClass.Search(qf, false))
 
 Using a RowBuffer and creating a new DimensionFeature in a DimensionFeatureClass is demonstrated below. The CIMDimensionShape is created from three points for position and initialization of other properties. The dimension style is referenced by ID. Additional properties may be set on the DimensionFeature as needed to customize the appearance such as a custom text point or Dimension line, marker, or extension options.
 
-```
+```cs
 static void InsertDimensions(MapPoint beginPoint, MapPoint linePoint, MapPoint endPoint, int styleID, DimensionFeatureClass featureClass)
 {
   //Create the row buffer

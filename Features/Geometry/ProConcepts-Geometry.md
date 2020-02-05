@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/06/2019
-ArcGIS Pro:    2.4
+Date:          1/10/2020
+ArcGIS Pro:    2.5
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -181,7 +181,7 @@ The supported curve objects are as follows:
     Converted to EllipticArcSegment class  
     Defined by end point and an interior point where interior point is a point on the arc between the start point and the end point 
 
-  `{"c": [[x, y, &lt;z&gt;, &lt;m&gt;], [interior_x, interior_y]]}`
+  `{"c": [[x, y, <z>, <m>], [interior_x, interior_y]]}`
 
 * Arc "a"
   * Elliptic Arc  
@@ -208,7 +208,7 @@ The supported curve objects are as follows:
     Converted to CubicBezierSegment class  
     Defined by end point and two control points
 
-  `{"b": [[x, y, &lt;z&gt;, &lt;m&gt;], [x, y], [x, y]]}`
+  `{"b": [[x, y, <z>, <m>], [x, y], [x, y]]}`
 
  ###   Polyline with Curves
 A JSON string representing a polyline with curves contains an array of curvePaths and an optional "spatialReference". Each curve path is represented as an array containing points and curve objects. 
