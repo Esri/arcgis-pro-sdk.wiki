@@ -266,7 +266,7 @@ There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get u
 
 Updates to the SDK Resources include, but are not limited to:
 
-* [ProConcepts: Framework](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Framework)
+* [ProConcepts: Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
 * [ProGuide: Custom Dictionary Style](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Dictionary-Style)
 * [ProConcepts: Content and Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
 * [ProConcepts: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)

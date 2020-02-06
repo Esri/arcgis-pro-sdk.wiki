@@ -250,7 +250,7 @@ CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
 
-There are more examples of Renderers in the [Map Authoring](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
+There are more examples of Renderers in the [Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.

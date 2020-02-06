@@ -175,7 +175,7 @@ private void Load()
 
 ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at startup, by the Pro application. By default, the Pro SDK item templates that generate ribbon content (such as buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll. Prior to 2.0, the default add-in images (such as GenericButtonBlue32.png, GenericButtonRed32.png, and so forth) were physically deployed, within the Images folder, as a component of the add-in with the build action set to "AddinContent". The advantage to AddinContent is that images with this build action could be referenced within the Config.daml without the need to load the add-in dll. However, as `ArcGIS.Desktop.Resources.dll` is always loaded at start-up, the need to use AddinContent is negated (in this case). Additionally, the pack Uri reference will work equally within the Config.daml or within a WPF User Control - an added benefit over the AddinContent type.
 
-The complete Pro icon reference can be found here: [DAML ID Reference Icons](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons) and also includes the Pro SDK Icons as well. The generic pack Uri syntax to use when referencing the `ArcGIS.Desktop.Resources.dll` is:
+The complete Pro icon reference can be found here: [DAML ID Reference Icons](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons) and also includes the Pro SDK Icons as well. The generic pack Uri syntax to use when referencing the `ArcGIS.Desktop.Resources.dll` is:
 
 ```xml
 <Button id="acme_module1_Button1" className="Button1" caption="Button1"
