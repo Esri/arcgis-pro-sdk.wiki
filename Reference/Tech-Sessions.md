@@ -47,3 +47,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [Understanding the CIM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/UnderstandingTheCIM-aDevelopersGuide.zip) 
 * [Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/IntermediateEditing.zip) 
 * [Advanced Customization Patterns with a Focus on Categories](https://Esri.github.io/arcgis-pro-sdk/techsessions/2019/Berlin/AdvancedCustomizationPatterns.zip) 
+
+
+#### 2020 Palm Springs
+* Coming soon
