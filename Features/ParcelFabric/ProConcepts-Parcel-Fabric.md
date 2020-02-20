@@ -74,7 +74,7 @@ The items of the parcel fabric are included in the `ArcGIS.Desktop.Editing names
 
 The parcel fabric is a controller dataset that handles a set of simple feature classes, a single geodatabase topology, and a set of parcel rules. Multiple parcel types can be added to a fabric. Each parcel type is represented by a polygon-polyline featureclass-pair. Each parcel type’s featureclass-pair has its own schema and can be extended with additional fields, domains and subtypes. Validating a parcel fabric’s topology rules and parcel rules may result in error features being created that report on rules that are outside their defined limits. To learn more, see the help topic [Parcel fabric data model.](https://pro.arcgis.com/en/pro-app/help/data/parcel-editing/aboutparcelfabricschema.htm)
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-information-model.png "Parcel fabric data model ")
 
 # Parcel layer
 Only one parcel layer can be added to a map view. Attempting to add a second parcel layer to a map view through the user interface or through code is prevented by the system, and an error is returned. Hence there can be a reliable expectation that there will only be one fabric layer in the map view. Consequently the following line of code is reliable for accessing the parcel layer.
@@ -92,27 +92,127 @@ When editing a parcel fabric there are two high-level conceptual workflow modes:
 ## Record driven workflows and the Active Record
 Record driven workflows are those that update the legal parcel information, and the parcel lineage; the parent parcel is retired when its child parcel(s) are created. This happens when entering data from a legal land record document such as a Deed, Subdivision Plan, Record of Survey, and so on. For example, an existing parcel gets subdivided into two portions. This subdivision occurs as a result of a legal document; we refer to that document as the legal record. The original parent parcel is retired by that record, and the two new parcels are created by that record. From the user workflow perspective, this requires that the first step is to create the record in the fabric and then to set that new record as active.
 
-`` //TODO: add code snippet to create a new record and set it active.``
+```C#
+     await QueuedTask.Run( () =>
+      {
+        Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
+        string sNewRecord = Microsoft.VisualBasic.Interaction.InputBox("New Record Name:", "Create Parcel Fabric Record", "MyRecordName");
+
+        if (sNewRecord.Trim().Length == 0)
+          return;
+        var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+
+        //if there is no fabric in the map then bail
+        if (myParcelFabricLayer == null)
+          return;
+
+        var recordsLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Records");
+        var spatRef = recordsLayer.Map.SpatialReference;
+        var editOper = new EditOperation()
+        {
+          Name = "Create Parcel Fabric Record",
+          ProgressMessage = "Create Parcel Fabric Record...",
+          ShowModalMessageAfterFailure = true,
+          SelectNewFeatures = false,
+          SelectModifiedFeatures = false
+        };
+        Polygon newPolygon = null;
+        newPolygon = PolygonBuilder.CreatePolygon(spatRef);
+        if (newPolygon != null)
+        {
+          RecordAttributes.Add("Name", sNewRecord);
+          var editRowToken = editOper.CreateEx(recordsLayer, newPolygon, RecordAttributes);
+          RecordAttributes.Clear();
+          if (!editOper.Execute())
+           return;
+
+          //Default Guid
+          var defGuid = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd");
+          var defOID = -1;
+          var guid = editRowToken.GlobalID.HasValue ? editRowToken.GlobalID.Value : defGuid;
+          var lOid = editRowToken.ObjectID.HasValue ? editRowToken.ObjectID.Value : defOID;
+
+          if (guid == defGuid | lOid == defOID)
+            return;
+          ParcelRecord parcelRecord = new ParcelRecord(myParcelFabricLayer.Map, sNewRecord, guid, lOid);
+          myParcelFabricLayer.SetActiveRecord(parcelRecord);
+        }
+      });
+```
 
 The active record’s globally unique identifier (guid) is used to populate the fields called `RetiredByRecord` and `CreatedByRecord`. These fields are populated when new parcel fabric features are created, or when existing parcels are retired when they are being replaced by new parcels.
 
 The concept of a record being "active" is client specific. The server does not persist any information related to a record being active. The client has a state, whereas the server is stateless.
-`//TODO: Code snippet showing how to get the active record`
 
+```C#
+var pRec = myParcelFabricLayer.GetActiveRecord();
+```
 When the active record is set, the edits that create new parcel features are tagged with this active record’s guid, and edits like Merge, Divide, Build will apply the correct parcel edits, and parcel lineage edits, such as in the above subdivide example.
-`//TODO: Code snippet showing Merge and Build.`
+
+```C#
+await QueuedTask.Run( () =>
+{
+  // check for selected layer
+  if (MapView.Active.GetSelectedLayers().Count == 0)
+  {
+    System.Windows.MessageBox.Show("Please select a feature layer in the table of contents", "Merge");
+    return;
+  }
+  string sTargetParcelType = Microsoft.VisualBasic.Interaction.InputBox("Target Parcel Type:", "Merge To Parcel Type", "Tax");
+
+  if (sTargetParcelType.Trim().Length == 0)
+    return;
+
+  //first get the feature layer that's selected in the table of contents
+  var featSrcLyr= MapView.Active.GetSelectedLayers().OfType<FeatureLayer>().First();
+  var featTargetLyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == sTargetParcelType);
+
+  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var pRec = myParcelFabricLayer.GetActiveRecord();
+
+  if (pRec == null)
+  {
+    System.Windows.MessageBox.Show("There is no Active Record. Please set the active record and try again.", "Merge Parcels");
+    return;
+  }
+  if (featSrcLyr.SelectionCount == 0)
+  {
+    System.Windows.MessageBox.Show("There is no selection on the source layer.", "Merge Parcels");
+    return;
+  }
+  var opMerge = new EditOperation()
+  {
+    Name = "Merge",
+    ProgressMessage = "Merging parcels...",
+    ShowModalMessageAfterFailure = true,
+    SelectNewFeatures = true,
+    SelectModifiedFeatures = false
+  };
+  opMerge.Merge(featTargetLyr, featSrcLyr, featSrcLyr.GetSelection().GetObjectIDs());
+  opMerge.Execute();
+  //When active record is set, and merging into the same parcel type, the original parcels are set historic with RetiredByRecord GUID field
+  //When active record is set, the new merged parcel will be tagged with the Active record.
+});
+```
 
 When the active record is not set, then the edits are standard edits, and from a parcel editing perspective are considered to be quality driven workflows.
+```C#
+// Check if there is an active record. If no active record then prompt user to set it or create it. 
+// Otherwise, warn user that new features will not have an active record.
+  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
+  var pRec = myParcelFabricLayer.GetActiveRecord();
 
-`//TODO: Code snippet showing how to check if there is an active record. If no active record then prompt user to set it or create it. Otherwise, warn user that new features will not have an active record.`
-
+  if (pRec == null)
+  {
+    System.Windows.MessageBox.Show("There is no Active Record. Please set the active record and try again.", "Merge Parcels");
+    return;
+  }
+```
 ## Quality driven workflows
 The quality driven workflows are used for things like attribute edits, such as correcting a parcel name, its stated area, or the attributed distance on a parcel’s boundary line. These quality driven workflows can also be geometry based such as re-aligning parcel boundaries. In general, quality driven workflows do not require an active record to be set and if an active record is set for the map, it will have no impact on the quality driven workflows.
 
 ## Parcel types
 The fabric has user-defined parcel types. Each parcel type is represented by a polygon feature class and a polyline feature class. A parcel type is created with a given name, such as 'Tax' or 'Lot', for example, and the parcel type is represented in the fabric as a polygon featureclass and polyline featureclass.
-
-`//TODO: Code snippet showing how to get parcel type`
 
 If polygons in a parcel type exist without lines, then you build the lines for the parcels. Similarly, if there are lines in a parcel type that form loops, but that do not enclose a parcel, then you can build parcel polygons from the parcel lines. The fabric also has points. The points are shared between parcel types, so a parcel’s points do not have a parcel type. Points are also tagged with a record when they are created.
 
@@ -120,7 +220,7 @@ If polygons in a parcel type exist without lines, then you build the lines for t
 
 Conceptually, seeds are the preliminary geometries for parcels. The seeds are used to help the user work with the parcel by maintaining the parcel's attributes in a compact geometry that is easy to move and place while in its un-built state. A seed is usually a small circular polygon geometry that is inside a closed loop of lines. 
 
-`//TODO: add a picture showing seeds inside closed loops of parcel lines.`
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ParcelFabric/parcel-fabric-seeds.png "Parcel seeds ")
 
 A seed is a row in the feature class table of a parcel type’s polygon feature class. 
 
@@ -146,7 +246,7 @@ The current active record can be accessed as follows:
 ```C#
 protected async override void OnClick()
 {
-  await QueuedTask.Run(async () =>
+  await QueuedTask.Run( () =>
   {
     var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
@@ -188,7 +288,7 @@ using (RowCursor rowCursor = pFeatClass.Search(queryFilter, false))
 }
 
 var parcelRecord=new ParcelRecord(myParcelFabricLayer.Map, sExistingRecord, guid, lOID);
-await theParcelFabricLayer.SetActiveRecord(parcelRecord);
+theParcelFabricLayer.SetActiveRecord(parcelRecord);
 ```
 ## Creating a new Record
 
@@ -215,7 +315,7 @@ if (newPolygon != null)
   RecordAttributes.Add("Name", sNewRecordName);
   var editRowToken = editOper.CreateEx(recordsLayer, newPolygon, RecordAttributes);
   RecordAttributes.Clear();
-  if (!await editOper.ExecuteAsync())
+  if (!editOper.Execute())
     return;
 
   //Default Guid
@@ -228,7 +328,7 @@ if (newPolygon != null)
     return;
 
   ParcelRecord parcelRecord = new ParcelRecord(myParcelFabricLayer.Map, sNewRecordName, guid, lOid);
-  await myParcelFabricLayer.SetActiveRecord(parcelRecord);
+  myParcelFabricLayer.SetActiveRecord(parcelRecord);
 }
 ```
 
@@ -268,8 +368,7 @@ if (newPoint != null)
   PointAttributes.Add("IsFixed", 1);
   var editRowToken = editOper.CreateEx(pointLyr, newPoint, PointAttributes);
 
-  if (!await editOper.ExecuteAsync())
-    return;
+  editOper.Execute()
 }
 ```
 
@@ -311,7 +410,7 @@ In addition to copying the source lines into the parcel type's line, the followi
 ```C#
 editOper.CopyLineFeaturesToParcelType(srcStandardLineFeatureLayer, StandardLineObjectIds, 
               destParcelTypeLineLayer, destParcelTypePolygonLayer);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
 The above code does not use a `ParcelEditToken` object; use of a token is optional. The code in the next section shows how a parcel edit token is used.
 
@@ -335,7 +434,7 @@ var sourceParcelPolygonFeatures = new List<KeyValuePair<MapMember, List<long>>> 
 ParcelEditToken peToken = editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, sourceParcelPolygonFeatures, 
              destParcelTypeLineLayer, destParcelTypePolygonLayer, null, true, false, true);
 var createdIDsSelectionSet = peToken.CreatedFeatures;
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
 
 ## Create parcel seeds for closed loops of parcel lines
@@ -349,7 +448,7 @@ if (theActiveRecord == null)
   return;
 }
 
-await myParcelFabricLayer.SetActiveRecord(theActiveRecord);
+myParcelFabricLayer.SetActiveRecord(theActiveRecord);
 var guid = theActiveRecord.Guid;
 
 var editOper = new EditOperation()
@@ -362,9 +461,8 @@ var editOper = new EditOperation()
 };
 
 editOper.CreateParcelSeeds(myParcelFabricLayer, MapView.Active.Extent, guid);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
-```//TODO add code to show how to get the newly created seeds.```
 
 
 ## Build parcels from parcel seeds
@@ -372,7 +470,7 @@ await editOper.ExecuteAsync();
 ```C#
 protected async override void OnClick()
 {
-  await QueuedTask.Run(async () =>
+  await QueuedTask.Run( () =>
   {
     var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
     var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
@@ -431,7 +529,7 @@ var editOper  = new EditOperation()
 
 editOper.DuplicateParcels(myParcelFabricLayer, sourceFeatures, guid, targetParcelTypePolygonLayer, -1);
 
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
 # Updating parcels
 Parcels can be directly updated in the fabric through code using the standard editing API. The parcel fabric API also has additional methods for updating existing parcels. The following sections and code snippets provide some examples of these.
@@ -453,7 +551,7 @@ var editOper= new EditOperation()
   SelectModifiedFeatures = false
 };
 editOper.AssignFeaturesToRecord(myParcelFabricLayer, sourceFeatures, guid, ParcelRecordAttribute.CreatedByRecord);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
 
 ## History: setting parcels historic or current
@@ -484,7 +582,7 @@ var editOper = new EditOperation()
 };
 
 editOper.UpdateParcelHistory(myParcelFabricLayer, sourceFeatures,guid,true);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
 
 
@@ -506,7 +604,7 @@ var opCpToPT = new EditOperation()
 };
 
 opCpToPT.ChangeParcelType(myParcelFabricLayer, sourceParcelPolygonFeatures, targetParcelPolygonFeatLyr, -1);
-await opCpToPT.ExecuteAsync();
+opCpToPT.Execute();
 ```
 
 # Deleting parcels
@@ -527,5 +625,5 @@ if (ids.Count == 0)
   };
 
 editOper.DeleteParcels(theParcelTypePolygonFeatLyr, ids);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```

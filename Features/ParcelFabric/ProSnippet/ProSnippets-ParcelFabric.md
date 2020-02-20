@@ -4,8 +4,8 @@ Language:              C#
 Subject:               ParcelFabric  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  2/20/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -14,7 +14,7 @@ Visual Studio:         2017, 2019
 
 ### Get the active record
 ```cs
-await QueuedTask.Run(async () =>
+await QueuedTask.Run( () =>
 {
   var layers = MapView.Active.Map.GetLayersAsFlattenedList();
   var myParcelFabricLayer = layers.FirstOrDefault(l => l is ParcelLayer) as ParcelLayer;
@@ -66,10 +66,11 @@ await QueuedTask.Run(async () =>
 ```cs
 await QueuedTask.Run(async () =>
 {
+  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
   Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
-  var layers = MapView.Active.Map.GetLayersAsFlattenedList();
-  var recordsLayer = layers.FirstOrDefault(l => l.Name == "Records" && l is FeatureLayer);
-  var myParcelFabricLayer = layers.FirstOrDefault(l => l is ParcelLayer) as ParcelLayer;
+ // var layers = MapView.Active.Map.GetLayersAsFlattenedList();
+  var recordsLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Records");
+
   var spatRef = recordsLayer.Map.SpatialReference;
 
   var editOper = new EditOperation()
@@ -109,7 +110,7 @@ await QueuedTask.Run(async () =>
   
 ### Copy standard line features into a parcel type
 ```cs
-await QueuedTask.Run(async () =>
+await QueuedTask.Run( () =>
 {
   // check for selected layer
   if (MapView.Active.GetSelectedLayers().Count == 0)
@@ -128,20 +129,19 @@ await QueuedTask.Run(async () =>
     return;
   }
 
-  var layers = MapView.Active.Map.GetLayersAsFlattenedList();
-  var srcFeatLyr = layers.FirstOrDefault(l => l.Name == "Lines" && l is FeatureLayer);
-  var myParcelFabricLayer = layers.FirstOrDefault(l => l is ParcelLayer) as ParcelLayer;
+  var srcFeatLyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Lines");
+  var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
 
   string destLineLyrName1 = destPolygonL.Name + "_Lines";
   string destLineLyrName2 = destPolygonL.Name + " Lines";
   string destLineLyrName3 = destPolygonL.Name + "Lines";
 
-  var destLineL = layers.FirstOrDefault(l => l.Name == destLineLyrName1 && l is FeatureLayer);
+  var destLineL = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == destLineLyrName1);
   if (destLineL == null)
-    destLineL = layers.FirstOrDefault(l => l.Name == destLineLyrName2 && l is FeatureLayer);
+    destLineL = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == destLineLyrName2);
 
   if (destLineL == null)
-    destLineL = layers.FirstOrDefault(l => l.Name == destLineLyrName3 && l is FeatureLayer);
+    destLineL = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == destLineLyrName3);
 
   if (myParcelFabricLayer == null || destLineL == null || destPolygonL == null)
     return;
@@ -153,7 +153,14 @@ await QueuedTask.Run(async () =>
     System.Windows.MessageBox.Show("There is no Active Record. Please set the active record and try again.", "Copy Line Features To");
     return;
   }
+  //add the standard feature line layers source, and their feature ids to a new KeyValuePair
+  var ids = new List<long>((srcFeatLyr as FeatureLayer).GetSelection().GetObjectIDs());
 
+  if (ids.Count == 0)
+  {
+    System.Windows.MessageBox.Show("No selected lines were found. Please select line features and try again.", "Copy Line Features To");
+    return;
+  }
   var editOper = new EditOperation()
   {
     Name = "Copy Line Features To Parcel Type",
@@ -162,15 +169,7 @@ await QueuedTask.Run(async () =>
     SelectNewFeatures = true,
     SelectModifiedFeatures = false
   };
-  //add the standard feature line layers source, and their feature ids to a new KeyValuePair
-  MapMember mapMemberSource = srcFeatLyr as MapMember;
-  var ids = new List<long>((srcFeatLyr as FeatureLayer).GetSelection().GetObjectIDs());
 
-  if (ids.Count == 0)
-  {
-    System.Windows.MessageBox.Show("No selected lines were found. Please select line features and try again.", "Copy Line Features To");
-    return;
-  }
   editOper.CopyLineFeaturesToParcelType(srcFeatLyr, ids, destLineL, destPolygonL);
 });
 ```
@@ -194,7 +193,6 @@ var editOper = new EditOperation()
   SelectModifiedFeatures = false
 };
 
-MapMember mapMemberSource = srcParcelFeatLyr as MapMember;
 var ids = new List<long>(srcParcelFeatLyr.GetSelection().GetObjectIDs());
 
 if (ids.Count == 0)
@@ -203,11 +201,11 @@ if (ids.Count == 0)
   return;
 }
 //add the standard feature line layers source, and their feature ids to a new KeyValuePair
-var kvp = new KeyValuePair<MapMember, List<long>>(mapMemberSource, ids);
+var kvp = new KeyValuePair<MapMember, List<long>>(srcParcelFeatLyr, ids);
 var sourceParcelFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp };
 ParcelEditToken peToken = editOper.CopyParcelLinesToParcelType(myParcelFabricLayer, sourceParcelFeatures, destLineL, destPolygonL, null, true, false, true);
 var createdIDsSelectionSet = peToken.CreatedFeatures;
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
   
 ### Assign features to active record
@@ -222,13 +220,12 @@ var editOper= new EditOperation()
   SelectModifiedFeatures = false
 };
 //add parcel type layers and their feature ids to a new KeyValuePair
-MapMember mapMemberSource = srcFeatLyr as MapMember;
 var ids = new List<long>(srcFeatLyr.GetSelection().GetObjectIDs());
-var kvp = new KeyValuePair<MapMember, List<long>>(mapMemberSource, ids);
+var kvp = new KeyValuePair<MapMember, List<long>>(srcFeatLyr, ids);
 var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp };
 
 editOper.AssignFeaturesToRecord(myParcelFabricLayer, sourceFeatures, guid, ParcelRecordAttribute.CreatedByRecord); 
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
   
 ### Create parcel seeds
@@ -244,7 +241,7 @@ var editOper = new EditOperation()
 };
 
 editOper.CreateParcelSeeds(myParcelFabricLayer, MapView.Active.Extent, guid);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
   
 ### Build parcels
@@ -257,15 +254,14 @@ var editOper = new EditOperation()
   SelectNewFeatures = true,
   SelectModifiedFeatures = true
 };
-editOper.BuildParcelsByRecord(myParcelFabricLayer,guid);
-await editOper.ExecuteAsync();
+editOper.BuildParcelsByRecord(myParcelFabricLayer, guid);
+editOper.Execute();
 ```
   
 ### Duplicate parcels
 ```cs
 //get the polygon layer from the parcel fabric layer type, in this case a layer called Tax
-var targetFeatLyr = layers.FirstOrDefault(l => l.Name == "Tax" && l is FeatureLayer) as FeatureLayer;
-MapMember mapMemberSource = sourcePolygonL as MapMember; //a parcel polygon feature layer
+var targetFeatLyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Tax") as FeatureLayer;
 var ids = new List<long>(sourcePolygonL.GetSelection().GetObjectIDs());
 
 if (ids.Count == 0)
@@ -275,7 +271,7 @@ if (ids.Count == 0)
 }
 
 //add polygon layers and the feature ids to be duplicated to a new KeyValuePair
-var kvp = new KeyValuePair<MapMember, List<long>>(mapMemberSource, ids);
+var kvp = new KeyValuePair<MapMember, List<long>>(sourcePolygonL, ids);
 var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp };
 var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
 
@@ -295,7 +291,7 @@ var editOper  = new EditOperation()
   SelectModifiedFeatures = false
 };
 editOper.DuplicateParcels(myParcelFabricLayer, sourceFeatures, guid, targetFeatLyr, -1);
-await editOper.ExecuteAsync();
+editOper.Execute();
 ```
   
 ### Set parcels historic
@@ -316,21 +312,20 @@ var editOper = new EditOperation()
   SelectModifiedFeatures = false
 };
 
-editOper.UpdateParcelHistory(myParcelFabricLayer, sourceFeatures, guid,true);
-await editOper.ExecuteAsync();
+editOper.UpdateParcelHistory(myParcelFabricLayer, sourceFeatures, guid, true);
+editOper.Execute();
 ```
   
 ### Change parcel type
 ```cs
-var targetFeatLyr = layers.FirstOrDefault(l => l.Name == "Tax" && l is FeatureLayer) as FeatureLayer; //the target parcel polygon feature layer
+var targetFeatLyr = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Tax"); //the target parcel polygon feature layer
 
-if (pfL == null || sourcePolygonL == null)
+if (myParcelFabricLayer == null || sourcePolygonL == null)
   return;
 
 //add polygon layers and the feature ids to change the type on to a new KeyValuePair
-MapMember mapMemberSource = sourcePolygonL as MapMember;
 var ids = new List<long>(sourcePolygonL.GetSelection().GetObjectIDs());
-var kvp = new KeyValuePair<MapMember, List<long>>(mapMemberSource, ids);
+var kvp = new KeyValuePair<MapMember, List<long>>(sourcePolygonL, ids);
 var sourceFeatures = new List<KeyValuePair<MapMember, List<long>>> { kvp };
 
 var editOper = new EditOperation()
@@ -342,8 +337,8 @@ var editOper = new EditOperation()
   SelectModifiedFeatures = false
 };
 
-editOper.ChangeParcelType(pfL, sourceFeatures, targetFeatLyr, -1);
-await editOper.ExecuteAsync();
+editOper.ChangeParcelType(myParcelFabricLayer, sourceFeatures, targetFeatLyr, -1);
+editOper.Execute();
 ```
   
 
