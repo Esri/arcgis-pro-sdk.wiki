@@ -50,4 +50,5 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 
 
 #### 2020 Palm Springs
-* Coming soon
+
+* [Beginning Pro Customization showing Pro Extensibility Patterns of the SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Pro_Customization.zip) 
