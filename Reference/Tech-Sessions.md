@@ -53,3 +53,4 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 
 * [Beginning Pro Customization showing Pro Extensibility Patterns of the SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Pro_Customization.zip) 
 * [Diagnosing issues with performance and responsiveness in ArcGIS Pro](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Perf_Session.zip) 
+* [Understanding Feature Services](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Understanding_Feature_Services.zip)
