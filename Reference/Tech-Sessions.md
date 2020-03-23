@@ -53,6 +53,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 
 * [Beginning Pro Customization showing Pro Extensibility Patterns of the SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Pro_Customization.zip) 
 * [Enhancing the Managed API using the CIM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Enhancing_the_Managed_API_using_the_CIM.zip)
+* [Enhancing the Managed API using the CIM Data](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Enhancing_the_Managed_API_using_the_CIM_Data.zip)
 * [Beginning Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Editing.zip)
 * [Advanced Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Advanced_Editing.zip)
 * [Understanding Feature Services](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Understanding_Feature_Services.zip)
