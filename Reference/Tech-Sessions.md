@@ -52,5 +52,10 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 #### 2020 Palm Springs
 
 * [Beginning Pro Customization showing Pro Extensibility Patterns of the SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Pro_Customization.zip) 
-* [Diagnosing issues with performance and responsiveness in ArcGIS Pro](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Perf_Session.zip) 
+* [Enhancing the Managed API using the CIM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Enhancing_the_Managed_API_using_the_CIM.zip)
+* [Beginning Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Editing.zip)
+* [Advanced Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Advanced_Editing.zip)
 * [Understanding Feature Services](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Understanding_Feature_Services.zip)
+* [Introduction to the Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Introduction_to_the_Parcel_Fabric_API.zip)
+* [Diagnosing issues with performance and responsiveness in ArcGIS Pro](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Perf_Session.zip) 
+* [Demonstrating Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Demonstrating_Extensibility.zip)
