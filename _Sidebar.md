@@ -10,6 +10,7 @@
 * [Getting started](Home#getting-started) 
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 * [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
+* [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 * [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
@@ -59,8 +60,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -185,7 +186,7 @@
 
 --------------------------
 
-### Parcel Fabric <img src="https://Esri.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
+### Parcel Fabric <img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
 * [ProSnippets: Parcel Fabric](ProSnippets-ParcelFabric)
 * [ProConcepts: Parcel Fabric](ProConcepts-Parcel-Fabric)
 
@@ -215,7 +216,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -228,9 +229,9 @@
 
 ### Reference
 
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
-* <a href="https://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
+* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
+* <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
