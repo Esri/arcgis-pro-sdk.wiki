@@ -72,6 +72,7 @@ Any *Custom Item* implementation also requires an entry in config.daml, specific
 
 *Custom Items* are normally triggered by browsing to a specific file extension which is specified in config.daml, however, there are some restrictions on the file extensions that can be used:
 * File extensions, not _folder_ extensions, during search or browse trigger a Custom Item*. Directory names, even if they have an extension, (think file geodatabase ".gdb") do not trigger custom items.
+* File extensions specified in the config.daml are case sensitive, hence only files with file extensions that a matched using a case sensitive compare will work.
 * File extension already in use by ArcGIS Pro (including portal, on-line, geodatabases, toolboxes, etc) cannot be overridden/extended with a custom item.  This includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc.  Custom items defined on content types in use by ArcGIS Pro will be ignored.
 
 *Custom items can also be containers. Containers can contain content that is part of, or "a record in", a "parent" file as is the case with the [quake sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake). Container items are responsible for retrieval of their child items from the "contents" of their file. Retrieval of child _as items_ is triggered by a `Fetch` on the parent item. Within `Fetch`, the parent item reads its content and provides the requisite "child" custom items to be shown in Pro.
