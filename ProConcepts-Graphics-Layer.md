@@ -128,7 +128,8 @@ Each `GraphicElement` contains the original `CIMGraphic` used to create it. To a
 
 ```cs
   
-  var all_text = graphicsLayer.GetElementsAsFlattenedList().Where(e => e.GetGraphic() is CIMTextGraphic);
+  var all_text = graphicsLayer.GetElementsAsFlattenedList()
+                    .Where(e => e.GetGraphic() is CIMTextGraphic);
 ```
 
 Changes can be made to symbology and/or geometry of the graphic element and applied back via SetGraphic.
