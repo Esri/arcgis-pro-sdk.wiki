@@ -12,8 +12,18 @@ Visual Studio: 2017, 2019
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
 
- *[Background](#background)
-
+ * [Background](#background)
+ * [Creating Graphics Layer](#creating-graphics-layer)
+ * [Accessing Graphics Layer](#accessing-graphics-layer)
+    * [TargetGraphicsLayer](#targetgraphicslayer)
+    * [CIM Definition](#cimdefinition)
+ * [Add Elements](#add-elements)
+    * [CIMGraphic](#cimgraphic)
+ * [Select and UnSelect Elements](#select-and-unselect-elements)
+ * [ElementSelectionChangedEvent](#elmentselectionchangedevent)
+ * [Group and Ungroup Elements](#group-and-ungroup-elements)
+ * [Remove Elements](#remove-elements)
+ * [Z-Order](#z-order)
 
 ## Background
 
@@ -39,7 +49,8 @@ To create a [GraphicsLayer](https://prodev.arcgis.com/en/pro-app/sdk/api-referen
    var grahicsLayer = LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map);
 
    //or add to the bottom of the TOC
-   //LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map, LayerPosition.AddToBottom);
+   //LayerFactory.Instance.CreateLayer<GraphicsLayer>(gl_param, map, 
+   //                                                   LayerPosition.AddToBottom);
 
    //or add a graphics layer to a group layer...
    //var group_layer = map.GetLayersAsFlattenedList().OfType<GroupLayer>().First();
@@ -70,7 +81,7 @@ The ["TargetGraphicsLayer"](https://prodev.arcgis.com/en/pro-app/sdk/api-referen
 
 Like all layers, Graphics Layers contain a CIM Definition, in this case `CIMGraphicsLayer`. The CIM Definition, however, does not contain the graphics elements. For optimization reasons, the graphics themselves are stored in what is called "Element Storage", an external binary file managed by native (cpp) code associated with the layer. The "normal" layer properties, such as visibility, selectablity, minimum and maximum viewing scales, names and so forth are accessible via the CIM (in addition to the managed properties and "set" methods on the model).
 
-## Adding Graphics
+## Add Elements
 
 Graphics layer provides a number of [AddElement](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29410.html) overloads for adding elements as CIMGraphics. Point, multi-point, line, envelope, polygon, text, and picture graphics can currently be added to a graphics layer. Multipatch geometry is currently not supported.
 
@@ -91,7 +102,8 @@ To add an element either provide the "raw" geometry and a (optional) symbol or c
     var cimGraphic = ge.GetGraphic() as CIMPointGraphic;//get the contained CIMGraphic
 
     //specify a symbol
-    var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(ColorFactory.Instance.GreenRGB);
+    var pt_symbol = SymbolFactory.Instance.ConstructPointSymbol(
+                          ColorFactory.Instance.GreenRGB);
     graphicsLayer.AddElement(location, pt_symbol);
 
     //create a CIMGraphic 
@@ -104,7 +116,13 @@ To add an element either provide the "raw" geometry and a (optional) symbol or c
 
 ```
 
-### Accessing the CIMGraphic
+Note: there are two limits for adding elements to a graphics layer (or layout):
+ * A maximum graphics count of 4000 elements (to include group elements) per map
+ * A total combined size limit of 10MB per map (meaning the combined size of all elements cannot exceed the size limit)
+
+Whichever limit is hit first (if a limit is hit) will result in a `InValidOperationException`. Elements will have to be removed at that point before more can be added.
+
+### CIMGraphic
 
 Each `GraphicElement` contains the original `CIMGraphic` used to create it. To access and update the contained CIMCGraphic use the `GraphicElement.GetGraphic(), SetGraphic(cimGraphic)` method pair. For example, use the contained graphic to retrieve all text elements within a graphics layer:
 
@@ -123,9 +141,9 @@ Changes can be made to symbology and/or geometry of the graphic element and appl
  if (graphic is CIMLineGraphic lineGraphic) {
     //change its symbol
     lineGraphic.Symbol = 
-        SymbolFactory.Instance.ConstructLineSymbol(
-            SymbolFactory.Instance.ConstructStroke(
-	      ColorFactory.Instance.BlueRGB, 2, SimpleLineStyle.DashDot)).MakeSymbolReference();
+     SymbolFactory.Instance.ConstructLineSymbol(
+       SymbolFactory.Instance.ConstructStroke(
+	 ColorFactory.Instance.BlueRGB, 2, SimpleLineStyle.DashDot)).MakeSymbolReference();
      //apply the change
      ge.SetGraphic(lineGraphic);
   }
@@ -133,7 +151,7 @@ Changes can be made to symbology and/or geometry of the graphic element and appl
 
 Note: The `GraphicElement.Graphic` property is deprecated at 2.6. Use GetGraphic instead.
 
-## Selection and UnSelection
+## Select and UnSelect Elements
 
 When a graphics element or group element is selected, it means its bounding box is displayed on the view and grab handles are also shown. Selected elements can be moved and resized interactively with any of the COTS graphics tools.
 
@@ -142,7 +160,8 @@ Setting elements as selected can be done programmatically or graphically on the 
 ```cs
 
  //on the QueuedTask
- var elements = graphicsLayer.GetElementsAsFlattenedList().Where(e => e.Name.StartsWith("Text"));
+ var elements = graphicsLayer.GetElementsAsFlattenedList()
+                     .Where(e => e.Name.StartsWith("Text"));
  graphicsLayer.SelectElements(elements);
 
 ```
@@ -168,7 +187,8 @@ When selecting elements programmatically, only a group element or its children c
 In this example, a group element and its children are being specified for selection. The selection logic will filter out the children selecting only the (top most) parent - the group element in this case.
 
 ```cs
- //on the QueuedTask...get a group element
+ //on the QueuedTask
+ //get a group element
  var group = graphicsLayer.GetElements().OfType<GroupElement>().First();
  //try to select the group element and its children
  var elements = new List<Element>() { group };
@@ -181,6 +201,7 @@ In this example, a group element and its children are being specified for select
 Unselecting elements is the same as programmatic selection only in reverse. The list of elements provided as the argument to UnSelectElements (or UnSelectElement if a single element is unselected) are unselected. Their highlight on the view is cleared. Specifying an empty or null list of elements as the parameter results in all elements for the graphics layer being unselected. Specify a null element as the element to be unselected via UnSelectElement (singular) will throw a `ArgumentNullException`.
 
 ```cs
+  //On the QueuedTask...
   //unselect the first element in the currently selected elements
   var elem = graphicsLayer.GetSelectedElements().FirstOrDefault();
   if (elem != null)
@@ -215,7 +236,7 @@ Whenever the selection on a graphics layer changes (elements are selected or uns
    });
 ```
 
-### Grouping and Ungrouping Graphics
+## Group and Ungroup Elements
 
 To add or remove elements to a group use the [GroupElements](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29435.html) and [UnGroupElement](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29446.html) or [UnGroupElements](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29447.html) methods respectively.
 
@@ -227,10 +248,21 @@ Accessing elements contained within a nested hierarchy requires recursing the `E
 
 ```cs
 
+ //on the QueuedTask
+ //group some elements
+ var group_elem = graphicsLayer.GroupElements(graphicsLayer.GetSelectedElements());
+
  //flattening the element collection of a GroupElement
  var flat_list = new List<Element>();
- Flatten(groupElement.Elements, flat_list);
+ Flatten(group_elem.Elements, flat_list);
  ...
+ 
+ //check the parent
+ var parent = group_elem.Elements.First().GetParent();//will be the group element
+ //top-most parent
+ var top_most = group_elem.Elements.First().GetParent(true);//will be the GraphicsLayer
+
+ //flatten the list of elements
  private static void Flatten(IEnumerable<Element> elements, IList<Element> flattened) {
       foreach (var element in elements)
       {
@@ -242,3 +274,17 @@ Accessing elements contained within a nested hierarchy requires recursing the `E
       }
     }
 ```
+
+## Remove Elements
+
+Use [RemoveElement](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29436.html) or [RemoveElements](https://prodev.arcgis.com/en/pro-app/sdk/api-reference/#topic29437.html) specifying the element or elements to be removed. Removing a Group Element will remove all of its children. Specifying null or an empty list as the list of elements to be removed results in a no-op.
+
+```cs
+ //on the QueuedTask
+ //remove all the currently selected elements
+ graphicsLayer.RemoveElements(graphicsLayer.GetSelectedElements());
+
+```
+
+## Z-Order
+
