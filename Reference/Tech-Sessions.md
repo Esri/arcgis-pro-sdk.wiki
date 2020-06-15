@@ -61,4 +61,4 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [Demonstrating Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Demonstrating_Extensibility.zip)
 * [Overview of the Geodatabase API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Overview_of_the_Geodatabase_API.zip)
 * [Overview of the Utility Network API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Overview_of_the_Utility_Network_API.zip)
-* [Real-time Analysis and Visualization using ArcGIS Pro Real-time API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/Real_time_Analysis_and_Visualization_using_ArcGIS_Pro_Real_time_API.zip)
+* [Real-time Analysis and Visualization using ArcGIS Pro Real-time API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Real_time_Analysis_and_Visualization_using_ArcGIS_Pro_Real_time_API.zip)
