@@ -43,7 +43,7 @@ Note: Use "&#35;&#35;" for a level 2 heading , "&#35;&#35;&#35;" for a level 3, 
 ### Sub-Topic 1 For Topic 1
 This is a sub topic of the parent [Topic 1](#topic-1). Use a level 3 heading: ```### Sub Topic Heading```. Sub Topics are **_included_** in the TOC, indented under their parent topic.
 
-This is an image link. Examine the markdown to see the URL used (http://**ArcGIS.github.io**/arcgis-pro-sdk/**images**/&lt;image name&gt;.png). Refer to [this link](http://sdkgallery/Guides/knowledge-base/ArcGIS%20Pro%20SDK%20Contribution%20Guide.html#images) for detailed instructions.
+This is an image link. Examine the markdown to see the URL used (http://**Esri.github.io**/arcgis-pro-sdk/**images**/&lt;image name&gt;.png). Refer to [this link](http://sdkgallery/Guides/knowledge-base/ArcGIS%20Pro%20SDK%20Contribution%20Guide.html#images) for detailed instructions.
 
 `![Sample Image](https://Esri.github.io/arcgis-pro-sdk/images/480x270.png "Sample Image")`
 
