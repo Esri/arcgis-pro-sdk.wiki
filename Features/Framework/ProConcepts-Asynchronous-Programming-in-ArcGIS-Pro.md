@@ -45,19 +45,19 @@ Visual Studio: 2017, 2019
 
 ArcGIS Pro is an asynchronous application. ArcGIS Pro leverages asynchronicity for many reasons but, for add-in developers, the primary purpose of the asynchronous API is to allow add-ins to do "work" whilst allowing the Pro UI to remain responsive. "Responsive" , in this context, means allowing the UI to draw content and refresh its UI while processing is going on in the background. Contrast this with the Arcmap experience where the UI "freezes" and can become _non_-responsive during long running operations. The primary purpose of the asynchronous API is not really to provide parallelism or concurrency* to add-in developers. As we will see, use of ArcGIS Pro's primary worker thread, via the API, prevents concurrency by queuing all submitted background operations (whether from add-ins or Pro code) so that they run in sequential order. More on this in the following sections.
 
->&#42;Concurrent background operations can now be supported at **2.6** with [BackgroundTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28965.html)
+>&#42;Concurrent background operations can now be supported at **2.6** with [BackgroundTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29050.html)
 <br/>
 
 ## Threads in ArcGIS Pro
 
-Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) has been introduced for use by add-in developers called [BackgroundTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28965.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=netframework-4.8) class, they have some important differences described below:
+Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) has been introduced for use by add-in developers called [BackgroundTask](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29050.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=netframework-4.8) class, they have some important differences described below:
 
  * QueuedTask and BackgroundTask make use of [single-threaded apartments](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) which are compatible for use with COM components and components that have thread affinity&#42;.
  * QueuedTask and BackgroundTask execute operations on Pro's managed thread pools, not on the Microsoft _Task_ thread pool.
  * QueuedTask operations are queued and performed in a FIFO sequence to prevent logical conflicts. This ensures the proper ordering of calls, reduces the risk of conflicts, and allows the maintenance of a consistent application state. As separate operations on the QueuedTask do not execute in parallel, it lowers the difficulty of authoring Tasks as compared to using the Microsoft `System.Threading.Tasks.Task` (and, Pro's BackgroundTask).
 
 
->&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28935.html) of type `TaskPriority.single`.
+>&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29020.html) of type `TaskPriority.single`.
 
 
 ### QueuedTask
@@ -318,7 +318,7 @@ Add-ins should dispose of the CancellationTokenSource after use, especially if i
 
 The majority of methods in the Pro API are synchronous and most all of the Pro synchronous methods require that they are run on the special Pro worker thread called the MCT. Synchronous methods that require the Pro worker thread are marked, in Intellisense, and the API reference, with "This method must be called on the MCT. Use QueuedTask.Run".
 
-![call_on_mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
+![call_on_mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
 
 This tells the developer that the method must be executed (within an operation) within the context of a QueuedTask.Run. The QueuedTask.Run (and BackgroundTask.Run) returns a task to the caller when it is invoked that can be awaited while it completes. 
 
@@ -388,7 +388,7 @@ internal class SelectFeaturesButton : Button {
 
 When the add-in developer does an initial debug of the code, the developer immediately gets a CalledOnWrongThreadException exception thrown:
 
-![call_on_mct2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png) 
+![call_on_mct2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png) 
 
 
 On examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures, the EnvelopeBuilder property setters, and EnvelopeBuilder.ToGeometry method all require the use of the MCT and must be invoked within a QueuedTask.Run. Executing any one of them on the UI thread will throw a CalledOnWrongThreadException. 

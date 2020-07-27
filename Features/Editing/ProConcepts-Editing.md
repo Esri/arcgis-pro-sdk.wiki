@@ -221,17 +221,17 @@ Every add-in creates a module that you can add custom code to. In an editing con
 **New at 2.6**.
 Editing in the application at 2.6 can be enabled and disabled via the UI. For users this means _first_ checking on the "Enable and disable editing from the Edit tab" in the Session section of the Editing options on the Pro backstage.
 
-![EnableAndDisableEditing](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-1.png "Enable and Disable editing")
+![EnableAndDisableEditing](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-1.png "Enable and Disable editing")
 
 If this checkbox is checked, the "Toggle editing on/off" button becomes visible on the Edit UI ribbon and users *must* enable editing within a project before doing any edits (they can also disable editing or "toggle it off" once they have enabled it or "toggled it on"). If the "Enable and disable editing" checkbox has been checked, then editing must always be enabled for any project after it is opened; the editing state of a project is not preserved on close. 
 
-![ToggleEditing](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-2.png "Toggle editing on/off")
+![ToggleEditing](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-2.png "Toggle editing on/off")
 
 Custom editing tools and buttons that want to be enabled and disabled in concert with the Pro editing tools, in response to the editing status of the application, can use either the pre-existing `esri_editing_EditingPossibleCondition` condition or, for (map) tools, they can use the slightly more robust `esri_editing_EditingMapCondition` condition which additionally checks that a 2D map has been activated. If a user disables editing on the UI, Edit Operations in core tools and add-ins will *not* execute and return *false* (see "EditOperation" sub-section below).
 
 #### Enable and Disable Editing via the API ####
 
-By default, unless the user has explicitly checked the "Enable and disable editing" checkbox (or an add-in has disabled editing), editing in a project will always be enabled. Add-ins can check the editing enabled status within a given project via the [Project.Current.IsEditingEnabled](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29003.html) property. To enable or disable editing via the api, add-ins can call [Project.Current.SetIsEditingEnabledAsync](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29002.html) with true or false respectively. 
+By default, unless the user has explicitly checked the "Enable and disable editing" checkbox (or an add-in has disabled editing), editing in a project will always be enabled. Add-ins can check the editing enabled status within a given project via the [Project.Current.IsEditingEnabled](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29086.html) property. To enable or disable editing via the api, add-ins can call [Project.Current.SetIsEditingEnabledAsync](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29085.html) with true or false respectively. 
 
 If Project.Current.SetIsEditingEnabledAsync is called with "true", editing is enabled and the editing UI will likewise be enabled. If Project.Current.SetIsEditingEnabledAsync is called with "false", any on-going editing is stopped and further editing is disabled. The editing UI is also disabled. Before add-ins can disable editing any pending edits must either be discarded or saved or the call to `Project.Current.SetIsEditingEnabledAsync(false)` will fail. Enabling and disabling editing via the api is shown in the following example:
 
@@ -1112,8 +1112,8 @@ MapViews with the same underlying map or scene always share the operation manage
 
 The editing assembly provides events to listen for changes to objects at row level and for the progress and execution of an edit operation. The specific events in the `ArcGIS.Desktop.Editing.Events` namespace are as follows:
 
-* [EditStartedEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/)—Raised when an EditOperation is starting execution.
-* [EditCompletingEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/)—Raised when an EditOperation is completing execution.
+* [EditStartedEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29149.html)—Raised when an EditOperation is starting execution.
+* [EditCompletingEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20522.html)—Raised when an EditOperation is completing execution.
 * [EditCompletedEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9762.html)—Raised when an EditOperation execution is completed successfully.
 * [RowCreatedEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9824.html)—Raised when a row is created (Table.CreateRow()/FeatureClass.CreateRow())
 * [RowChangedEvent](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9808.html)—Raised when a row is modified (Row.Store()/Feature.Store())
@@ -1422,7 +1422,7 @@ Finally with the new RowChangedEventArgs.Operation property, note that you **can
 
 ### Geometry Vertices
 
-The [Geometry control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29104.html) provides a UI for viewing vertices. 
+The [Geometry control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic29140.html) provides a UI for viewing vertices. 
 
 Use it in Geometry mode to display the vertices of a geometry.  It can be a geometry that is created on-the-fly or a geometry of an existing feature.  If the geometry is Z-aware or M-aware the control will display the Z, M values. In this mode the control acts like the Geometry tab on the Attributes pane.
 
@@ -1444,7 +1444,7 @@ The Geometry property in the associated viewModel is defined as
     }
 ```
 
-![geometryControlGeometry](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/GeometryVertices.png "Geometry Vertices")
+![geometryControlGeometry](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/GeometryVertices.png "Geometry Vertices")
 
 
 In Sketch mode, the control responds when you sketch on the map allowing you to view and modify the vertices of the current sketch.  If the SketchLayer property is set; the properties of the layer's feature class determines whether the GeometryControl displays Z, M values as you sketch.   If no SketchLayer is set, the GeometryControl only displays X,Y coordinates.  When the sketch is finished or cancelled, the control is cleared.
@@ -1468,7 +1468,7 @@ The SketchLayer property is defined as
     }
 ```
 
-![geometryControlSketch](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
+![geometryControlSketch](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Sketchvertices2.png "Sketch Vertices")
 
 
 A sample using the Geometry control can be found at [GeometryControl](../../arcgis-pro-sdk-community-samples/tree/master/Editing/GeometryControl).
