@@ -4,7 +4,7 @@ Language:              C#
 Subject:               ParcelFabric  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/20/2020  
+Date:                  7/9/2020  
 ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
@@ -30,48 +30,29 @@ await QueuedTask.Run( () =>
   
 ### Set the active record
 ```cs
-await QueuedTask.Run(async () =>
+await QueuedTask.Run( async () =>
 {
   var layers = MapView.Active.Map.GetLayersAsFlattenedList();
   var myParcelFabricLayer = layers.FirstOrDefault(l => l is ParcelLayer) as ParcelLayer;
-  var recordsLayer = layers.FirstOrDefault(l => l.Name == "Records" && l is FeatureLayer);
   string sExistingRecord = "MyRecordName";
-  
-  var pFeatClass = (recordsLayer as FeatureLayer).GetFeatureClass();
-  QueryFilter queryFilter = new QueryFilter
+  if (!await myParcelFabricLayer.SetActiveRecordAsync(sExistingRecord))
   {
-    WhereClause = "Name = '" + sExistingRecord + "'"
-  };
-  Guid guid = new Guid();
-  long lOID = -1;
-
-  using (RowCursor rowCursor = pFeatClass.Search(queryFilter, false))
-  {
-    while (rowCursor.MoveNext())
-    {
-      using (Row row = rowCursor.Current)
-      {
-        guid = row.GetGlobalID();
-        long oid = row.GetObjectID();
-      }
-    }
+    MessageBox.Show("The active record could not be set.", "Set Active Record");
+    return;
   }
-
-  var parcelRecord=new ParcelRecord(myParcelFabricLayer.Map, sExistingRecord, guid, lOID);
-  await myParcelFabricLayer.SetActiveRecord(parcelRecord);
 });
 ```
   
 ### Create a new record
 ```cs
-await QueuedTask.Run(async () =>
+await QueuedTask.Run( async () =>
 {
   var myParcelFabricLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<ParcelLayer>().FirstOrDefault();
-  Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
- // var layers = MapView.Active.Map.GetLayersAsFlattenedList();
-  var recordsLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == "Records");
 
-  var spatRef = recordsLayer.Map.SpatialReference;
+  string sNewRecordName = "myNewRecord";
+  Dictionary<string, object> RecordAttributes = new Dictionary<string, object>();
+
+  var recordsLayer = await myParcelFabricLayer.GetParcelSubLayerAsync(ParcelSubLayerType.Records);
 
   var editOper = new EditOperation()
   {
@@ -82,35 +63,23 @@ await QueuedTask.Run(async () =>
     SelectModifiedFeatures = false
   };
 
-  string sNewRecordName = "myNewRecord";
-  Polygon newPolygon = null;
-  newPolygon = PolygonBuilder.CreatePolygon(spatRef);
-  if (newPolygon != null)
-  {
-    RecordAttributes.Add("Name", sNewRecordName);
-    var editRowToken = editOper.CreateEx(recordsLayer, newPolygon, RecordAttributes);
-    RecordAttributes.Clear();
-    if (!await editOper.ExecuteAsync())
-      return;
+  RecordAttributes.Add("Name", sNewRecordName);
+  var editRowToken = editOper.CreateEx(recordsLayer, RecordAttributes);
+  RowHandle rowHandle = new RowHandle(editRowToken);
 
-    //Default Guid
-    var defGuid = new Guid("dddddddd-dddd-dddd-dddd-dddddddddddd");
-    var defOID = -1;
-    var guid = editRowToken.GlobalID.HasValue ? editRowToken.GlobalID.Value : defGuid;
-    var lOid = editRowToken.ObjectID.HasValue ? editRowToken.ObjectID.Value : defOID;
+  if (!editOper.Execute())
+    return;
 
-    if (guid == defGuid | lOid == defOID)
-      return;
+  long lOid = rowHandle.ObjectID.Value;
+  Guid guid = rowHandle.GlobalID.Value;
+  await myParcelFabricLayer.SetActiveRecordAsync(guid);
 
-    ParcelRecord parcelRecord = new ParcelRecord(myParcelFabricLayer.Map, sNewRecordName, guid, lOid);
-    await myParcelFabricLayer.SetActiveRecord(parcelRecord);
-  }
 });
 ```
   
 ### Copy standard line features into a parcel type
 ```cs
-await QueuedTask.Run( () =>
+await QueuedTask.Run( async () =>
 {
   // check for selected layer
   if (MapView.Active.GetSelectedLayers().Count == 0)
@@ -124,6 +93,12 @@ await QueuedTask.Run( () =>
   var fcDefinition = destPolygonL.GetFeatureClass().GetDefinition();
   GeometryType geomType = fcDefinition.GetShapeType();
   if (geomType != GeometryType.Polygon)
+  {
+    System.Windows.MessageBox.Show("Please select a target parcel polygon layer in the table of contents", "Copy Line Features To");
+    return;
+  }
+
+  if (! await destPolygonL.IsControlledByParcelFabric(ParcelFabricType.ParcelFabric))
   {
     System.Windows.MessageBox.Show("Please select a target parcel polygon layer in the table of contents", "Copy Line Features To");
     return;
@@ -144,6 +119,9 @@ await QueuedTask.Run( () =>
     destLineL = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(l => l.Name == destLineLyrName3);
 
   if (myParcelFabricLayer == null || destLineL == null || destPolygonL == null)
+    return;
+
+  if (!await destLineL.IsControlledByParcelFabric(ParcelFabricType.ParcelFabric))
     return;
 
   var theActiveRecord = myParcelFabricLayer.GetActiveRecord();
@@ -339,6 +317,24 @@ var editOper = new EditOperation()
 
 editOper.ChangeParcelType(myParcelFabricLayer, sourceFeatures, targetFeatLyr, -1);
 editOper.Execute();
+```
+  
+### Check if a layer has a parcel fabric source
+```cs
+var myTestLayer = MapView.Active.GetSelectedLayers().First();
+
+bool bIsProFabric = await myTestLayer.IsControlledByParcelFabric(ParcelFabricType.ParcelFabric);
+bool bIsArcMapFabric = await myTestLayer.IsControlledByParcelFabric(ParcelFabricType.ParcelFabricForArcMap);
+
+if (bIsProFabric)
+  MessageBox.Show("This is a layer controlled by a Pro Parcel Fabric");
+else if (bIsArcMapFabric)
+  MessageBox.Show("This is a layer from a Parcel Fabric For ArcMap");
+else
+  MessageBox.Show("This layer is not a fabric layer.");
+
+if (bIsArcMapFabric && bIsProFabric)
+  MessageBox.Show("This should not be possible.");
 ```
   
 

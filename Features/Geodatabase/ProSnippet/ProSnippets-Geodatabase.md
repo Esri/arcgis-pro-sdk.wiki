@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Geodatabase  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -131,6 +131,20 @@ public async Task ObtainingGeodatabaseFromFeatureLayer()
 
 ```
   
+### Executing SQL Statements
+```cs
+// Executes raw SQL on the underlying database management system.
+//  Any SQL is permitted (DDL or DML), but no results can be returned
+public void ExecuteSQLOnGeodatabase(Geodatabase geodatabase, string statement)
+{
+  QueuedTask.Run(() =>
+  {
+    DatabaseClient.ExecuteStatement(geodatabase, statement);
+  });
+}
+
+```
+  
 
 ## Definitions
 
@@ -205,6 +219,34 @@ public async Task ObtainingRelatedDefinitionsFromGeodatabase()
   });
 }
 
+```
+  
+### Getting a Table Definition from a Layer
+```cs
+// GetDefinitionFromLayer - This code works even if the layer has a join to another table
+private TableDefinition GetDefinitionFromLayer(FeatureLayer featureLayer)
+{
+  // Get feature class from the layer
+  FeatureClass featureClass = featureLayer.GetFeatureClass();
+
+  // Determine if feature class is a join
+  if (featureClass.IsJoinedTable())
+  {
+
+    // Get join from feature class
+    Join join = featureClass.GetJoin();
+
+    // Get origin table from join
+    Table originTable = join.GetOriginTable();
+
+    // Return feature class definition from the join's origin table
+    return originTable.GetDefinition();
+  }
+  else
+  {
+    return featureClass.GetDefinition();
+  }
+}
 ```
   
 
@@ -1423,15 +1465,16 @@ public async Task UpdatingAttachments()
       {
         while (landUseCursor.MoveNext())
         {
-          Feature rezoningUseCase = (Feature)landUseCursor.Current;
-
-          IReadOnlyList<Attachment> rezoningAttachments = rezoningUseCase.GetAttachments();
-          IEnumerable<Attachment> filteredAttachments = rezoningAttachments.Where(attachment => !attachment.GetName().Contains("rezoning"));
-
-          foreach (Attachment attachmentToUpdate in filteredAttachments)
+          using (Feature rezoningUseCase = (Feature)landUseCursor.Current)
           {
-            attachmentToUpdate.SetName(attachmentToUpdate.GetName().Replace(".pdf", "Rezoning.pdf"));
-            rezoningUseCase.UpdateAttachment(attachmentToUpdate);
+            IReadOnlyList<Attachment> rezoningAttachments = rezoningUseCase.GetAttachments();
+            IEnumerable<Attachment> filteredAttachments = rezoningAttachments.Where(attachment => !attachment.GetName().Contains("rezoning"));
+
+            foreach (Attachment attachmentToUpdate in filteredAttachments)
+            {
+              attachmentToUpdate.SetName(attachmentToUpdate.GetName().Replace(".pdf", "Rezoning.pdf"));
+              rezoningUseCase.UpdateAttachment(attachmentToUpdate);
+            }
           }
         }
       }
@@ -1685,6 +1728,39 @@ public async Task DeletingARelationship()
   });
 }
 
+```
+  
+### Using an Insert Cursor
+```cs
+// Insert Cursors are intended for use in CoreHost applications, not Pro Add-ins
+public void UsingInsertCursor()
+{
+  using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file"))))
+  using (Table citiesTable = geodatabase.OpenDataset<Table>("name\\of\\cities_table"))
+  {
+    geodatabase.ApplyEdits(() =>
+    {
+      using (InsertCursor insertCursor = citiesTable.CreateInsertCursor())
+      using (RowBuffer rowBuffer = citiesTable.CreateRowBuffer())
+      {
+        rowBuffer["State"] = "Colorado";
+
+        rowBuffer["Name"] = "Fort Collins";
+        rowBuffer["Population"] = 167830;
+        insertCursor.Insert(rowBuffer);
+
+        rowBuffer["Name"] = "Denver";
+        rowBuffer["Population"] = 727211;
+        insertCursor.Insert(rowBuffer);
+
+        // Insert more rows here
+        // A more realistic example would be reading source data from a file
+
+        insertCursor.Flush();
+      }
+    });
+  }
+}
 ```
   
 

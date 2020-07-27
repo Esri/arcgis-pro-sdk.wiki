@@ -1,10 +1,10 @@
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 

@@ -8,14 +8,186 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
 
+## ChartRenderers  
+### Pie chart renderer for a feature layer
+
+ Renders a feature layer using Pie chart symbols to represent data
+ 
+ ![Pie chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ 
+```cs
+internal static Task PieChartRendererAsync()
+{
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
+  {
+    //Fields to use for the pie chart slices
+    var chartFields = new string[]
+    {
+            "WHITE10",
+             "BLACK10",
+             "AMERIND10",
+             "ASIAN10",
+             "HISPPOP10",
+             "HAMERIND10",
+             "HWHITE10",
+             "HASIAN10",
+             "HPACIFIC10",
+             "HBLACK10",
+              "HOTHRACE10"
+    };
+
+    PieChartRendererDefinition pieChartRendererDefn = new PieChartRendererDefinition()
+    {
+      ChartFields = chartFields,
+      ColorRamp = SDKHelpers.GetColorRamp(),
+      SizeOption = PieChartSizeOptions.Field,
+      FieldName = "BLACK10",
+      FixedSize = 36.89,
+      DisplayIn3D = true,
+      ShowOutline = true,
+      Orientation = PieChartOrientation.CounterClockwise,
+    };
+    //Creates a "Renderer"
+    var pieChartRenderer = featureLayer.CreateRenderer(pieChartRendererDefn);
+
+    //Sets the renderer to the feature layer
+    featureLayer.SetRenderer(pieChartRenderer);
+  });
+}
+```
+  
+### Bar Chart Value renderer for a feature layer
+
+ Renders a feature layer using Bar chart symbols to represent data
+ 
+ ![bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ 
+```cs
+internal static Task BarChartRendererAsync()
+{
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
+  {
+    var chartFields = new string[]
+        {
+            "WHITE10",
+             "BLACK10",
+             "AMERIND10",
+             "ASIAN10",
+             "HISPPOP10",
+             "HAMERIND10",
+             "HWHITE10",
+             "HASIAN10",
+             "HPACIFIC10",
+             "HBLACK10",
+              "HOTHRACE10"
+        };
+
+    QueuedTask.Run(() =>
+    {
+      BarChartRendererDefinition barChartRendererDefn = new BarChartRendererDefinition()
+      {
+        ChartFields = chartFields,
+        BarWidth = 12,
+        BarSpacing = 1,
+        MaximumBarLength = 65,
+        Orientation = ChartOrientation.Vertical,
+        DisplayIn3D = true,
+        ShowAxes = true,
+        ColorRamp = SDKHelpers.GetColorRamp()
+
+      };
+      //Creates a "Renderer"
+      var barChartChartRenderer = featureLayer.CreateRenderer(barChartRendererDefn);
+
+      //Sets the renderer to the feature layer
+      featureLayer.SetRenderer(barChartChartRenderer);
+    });
+  });
+}
+```
+  
+### Stacked bar chart renderer for a feature layer
+
+ Renders a feature layer using stacked bar chart symbols to represent data
+ 
+ ![stacked bar chart renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ 
+```cs
+internal static Task StackedBarChartRendererAsync()
+{
+  //Check feature layer name
+  //Code works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data
+  var featureLayer = MapView.Active.Map.GetLayersAsFlattenedList().OfType<FeatureLayer>().FirstOrDefault(f => f.Name == "USDemographics");
+  if (featureLayer == null)
+  {
+    MessageBox.Show("This renderer works with the USDemographics feature layer available with the ArcGIS Pro SDK Sample data", "Data missing");
+    return Task.FromResult(0);
+  }
+  return QueuedTask.Run(() =>
+  {
+    var chartFields = new string[]
+        {
+            "WHITE10",
+             "BLACK10",
+             "AMERIND10",
+             "ASIAN10",
+             "HISPPOP10",
+             "HAMERIND10",
+             "HWHITE10",
+             "HASIAN10",
+             "HPACIFIC10",
+             "HBLACK10",
+              "HOTHRACE10"
+        };
+
+    QueuedTask.Run(() =>
+    {
+      StackedChartRendererDefinition barChartpieChartRendererDefn = new StackedChartRendererDefinition()
+      {
+        ChartFields = chartFields,
+        SizeOption = StackChartSizeOptions.SumSelectedFields,
+        Orientation = ChartOrientation.Horizontal,
+        ShowOutline = true,
+        DisplayIn3D = true,
+        StackWidth = 8,
+        StackLength = 25.87,
+        ColorRamp = SDKHelpers.GetColorRamp()
+
+      };
+      //Creates a "Renderer"
+      var stackedBarChartChartRenderer = featureLayer.CreateRenderer(barChartpieChartRendererDefn);
+
+      //Sets the renderer to the feature layer
+      featureLayer.SetRenderer(stackedBarChartChartRenderer);
+    });
+  });
+}
+```
+  
 ## ClassBreakRenderers  
 ### Class Breaks renderer with graduated colors.
 
@@ -46,7 +218,7 @@ internal static Task CBRendererGraduatedColors(FeatureLayer featureLayer)
  ![graduatedColorOutline.png](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 ```cs
-internal static Task CBRendererGraduatedColorsOutline(FeatureLayer featureLayer)
+internal static Task CBRendererGraduatedColorsOutlineAsync(FeatureLayer featureLayer)
 {
     return QueuedTask.Run(() =>
     {
@@ -194,6 +366,9 @@ internal static Task CBGraduatedColorsManualBreaks(FeatureLayer featureLayer)
             ClassBreakType = ClassBreakType.GraduatedColor,
             ClassificationMethod = ClassificationMethod.Manual,
             Field = SDKHelpers.GetNumericField(featureLayer),
+            //Important to add the Minimum break for your data to be classified correctly.
+            //This is vital especially if you have data with negative values.
+            //MinimumBreak = 
             Breaks = listClassBreaks.ToArray()
         };
    
@@ -239,7 +414,7 @@ internal static Task HeatMapRenderersAsync(FeatureLayer featureLayer)
  ![Proportional Symbols renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 ```cs
-internal static Task ProportionalRenderer(FeatureLayer featureLayer)
+internal static Task ProportionalRendererAsync(FeatureLayer featureLayer)
 {
     return QueuedTask.Run(() =>
     {
@@ -259,6 +434,7 @@ internal static Task ProportionalRenderer(FeatureLayer featureLayer)
         featureLayer.SetRenderer(propRndr);
     });
 }
+
 ```
   
 ## SimpleRenderers  
@@ -351,7 +527,7 @@ internal static Task SimpleRendererLine(FeatureLayer featureLayer)
  ![Unique Value renderer](https://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 ```cs
-internal static Task UniqueValueRenderer(FeatureLayer featureLayer)
+internal static Task UniqueValueRendererAsync(FeatureLayer featureLayer)
 {
     return QueuedTask.Run(() =>
     {                

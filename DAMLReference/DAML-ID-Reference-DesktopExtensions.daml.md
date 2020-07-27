@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/24/2020
-ArcGIS Pro:    2.5
+Date:          7/9/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 
@@ -43,8 +43,6 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 <li><a href="#tabgroups">tabgroups</a></li>
 <li><a href="#tabs">tabs</a></li>
 <li><a href="#toolbars">toolbars</a></li>
-<li><a href="#typeIDs">typeIDs</a></li>
-<li><a href="#esri_browsefilters">esri_browsefilters</a></li>
 </ul>
 
 <h2><a id="controls">controls</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -69,10 +67,7 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 
 <table class="tg table table-bordered table-striped">
 
-<tr>
-<td>Name: Extensions<br/>ID: esri_desktopextensions_DesktopExtensionsModule</td>
-</tr>
-
+<tr><td>Name: Extensions<br/>ID: esri_desktopextensions_DesktopExtensionsModule</td></tr>
 </table>
 
 <h2><a id="palettes">palettes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -91,10 +86,6 @@ Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExte
 <p>No tabs declared.</p>
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <p>No toolbars declared.</p>
-<h2><a id="typeids">typeIDs</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No typeIDs declared.</p>
-<h2><a id="esri_browsefilters">esri_browseFilters</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<p>No esri_browseFilters declared.</p>
 
 
 Click this link to view [DesktopExtensions.daml](../blob/master/DAML/DesktopExtensions.daml.xml).

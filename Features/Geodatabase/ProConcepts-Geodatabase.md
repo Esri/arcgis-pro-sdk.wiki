@@ -1,11 +1,11 @@
 Functionality that uses the fine-grained Geodatabase API. Geodatabase API functionality is found in ArcGIS.Core.dll. The Geodatabase API is commonly used in conjunction with map exploration, map authoring, and editing.
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:         1/29/2020
+Date:         04/08/2020
 ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
@@ -69,8 +69,8 @@ Visual Studio: 2017, 2019
   * [Executing SQL](#executing-SQL)
   * [MCT exclusions](#mct-exclusions)
   * [Unique instancing](#unique-instancing)
+  * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing)
   * [Known issues](#known-issues)<br>
-
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -193,7 +193,7 @@ DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProper
 Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(connectionProperties);
 ```
 
-As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19545.html).  This can be useful if you wish to replace the User and Password properties inside a connection file.
+As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19545.html).  This can be useful if you wish to replace the User and Password properties inside a connection file. You cannot open a connection to an enterprise geodatabase with a connection file that is missing user name and password information.
 
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 
@@ -1248,7 +1248,7 @@ The following are the four primary abilities that are provided by the API:
 * Lists the differences between Tables and FeatureClasses from different versions
 * Reconcile and post
 
-The [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) object can be accessed from the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object. [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. It should also be noted that [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) is only accessible if the [IsVersioningSupported](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7102.html) method on the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object returns true.
+The [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) object can be accessed from the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object. [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. It should also be noted that [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html) is only accessible if the [IsVersioningSupported](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7102.html) method on the [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object returns true. The type of versioning in use by a particular geodatabase, branch or traditional, can be determined by calling [`VersionManager.GetVersioningType()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28411.html).
 
 The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) objects, which provide access to the following:
 
@@ -1258,6 +1258,8 @@ The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/p
 * Whether the current user is the owner of the version
 
 To connect to a version represented by a [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object obtained from [VersionManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html), you can call the [Connect](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7762.html) method on the [Version](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7757.html) object, which returns the corresponding [Geodatabase](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7085.html) object so that datasets in that version of the geodatabase can be obtained.
+
+Another method on the `VersionManager` class, [`GetVersionNames()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28412.html) provides a list of version names, rather than the versions themselves.  If the goal is to display a list of applicable versions, this routine is fast and lightweight.  The name can later be used to get the `Version` by calling [`VersionManager.GetVersion(string)`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17122.html).
 
 To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
 
@@ -1271,7 +1273,7 @@ To find differences, one workflow could be as follows:
 
 The type of difference can be specified as a parameter to the [Differences](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7712.html) method using the [ArcGIS.Core.Data.DifferenceType](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic6818.html) enum.
 
-On feature service workspaces, only branch versioning with ArcGIS Enterprise 7.0 or higher is supported.  The source table must be from a child branch and the target table must be from DEFAULT. The difference type `DeleteNoChange` will return deletions made in the child version, `Insert` will return inserts made in the child version, and `UpdateNoChange` will return all updates in the child version.  No other difference types are supported.
+On feature service workspaces, only branch versioning with ArcGIS Enterprise 10.7 or higher is supported.  The source table must be from a child branch and the target table must be from DEFAULT. The difference type `DeleteNoChange` will return deletions made in the child version, `Insert` will return inserts made in the child version, and `UpdateNoChange` will return all updates in the child version.  No other difference types are supported.
 
 ```cs
 using (Geodatabase geodatabase = new Geodatabase(new DatabaseConnectionFile(new Uri("path\\to\\sde\\file\\sdefile.sde"))))
@@ -1332,9 +1334,11 @@ using (VersionManager versionManager = geodatabase.GetVersionManager())
 }
 ```
 
-Reconciling and posting of versions is accomplished by the `Reconcile()` method on the Version class.  This method takes a `ReconcileDescription` object as an argument.  The object specifies the conflict resolution method, target version (use null to specify the default version), and whether or not to post after the reconcile (there is no separate Post method).
+Reconciling and posting of versions is accomplished by the `Reconcile()` method on the Version class.  This method takes a `ReconcileDescription` object as an argument.  The object specifies the conflict resolution method (abort or continue if conflicts are found), conflict detection type (by row or by column), target version (use null to specify the default version), and whether or not to post after the reconcile (there is no separate Post method). When using traditional versioning, you can also specify whether to resolve conflicts in favor of the target or edit version by setting the conflict resolution type.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileDescriptionClass.png "ReconcileDescription class diagram")  
+
+The owner of a branch version can be changed by calling the [`Version.ChangeOwner`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28840.html) routine.
 
 ### Archiving and historical versions
 
@@ -1348,7 +1352,7 @@ Organizations need to preserve the changes made to their data in order to answer
 
 Archiving assists you in answering these types of questions by preserving data changes. It is important to understand that archiving maintains change on a dataset from the moment archiving is enabled until archiving is disabled.
 
-Like all DDL (data-definition language) operations, enabling and disabling archiving on datasets is accomplished through Python or geoprocessing tools.  Two routines in the geodatabase API provide access to archiving.  
+Like all DDL (data definition language) operations, enabling and disabling archiving on datasets is accomplished through Python or geoprocessing tools.  Two routines in the geodatabase API provide access to archiving.  
 
 * `Table.IsArchiveEnabled()` returns true if archiving is enabled on the table.  
 * If so, `Table.GetArchiveTable()` can be used to return the actual archive table.
@@ -1466,32 +1470,23 @@ This is the normal mode of performing edits in a transaction while authoring add
 When the ArcGIS.Core API is used outside ArcGIS Pro (for example, in a console application) using the [ArcGIS.CoreHost](proconcepts-CoreHost) API support, it is referred to as stand-alone mode. In this mode, when performing edits in a transaction, the [ArcGIS.Core.Data.Geodatabase.ApplyEdits](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7093.html) method should be used.
 
 ```cs
-using (RowCursor rowCursor = featureClass.Search(new QueryFilter { WhereClause = "NAME = 'Kern'" }, false))
+geodatabase.ApplyEdits(() =>
 {
-  if (!rowCursor.MoveNext())
-    return;
-
-  geodatabase.ApplyEdits(() =>
+  using (RowBuffer rowBuffer = citiesTable.CreateRowBuffer())
   {
-    using (Row row = rowCursor.Current)
-    {
-      row["NAME"] = "Kern-Another";
-      row.Store();
-    }
+    rowBuffer["State"] = "Colorado";
 
-    using (RowBuffer rowBuffer = featureClass.CreateRowBuffer())
-    {
-      // Create our first feature row. Dispose is used to properly release the newly-created Feature object
-      rowBuffer[FileGDBPathsAndNames.CountyNameColumn] = "Santa Ana";
-      rowBuffer[FileGDBPathsAndNames.StateNameColumn]  = "California";
-      featureClass.CreateRow(rowBuffer).Dispose();
-      
-      // Create our second feature row. Dispose is used to properly release the newly-created Feature object
-      rowBuffer[FileGDBPathsAndNames.CountyNameColumn] = "Irvine";
-      featureClass.CreateRow(rowBuffer).Dispose();
-    }
-  });
-}
+    rowBuffer["Name"] = "Fort Collins";
+    rowBuffer["Population"] = 167830;
+    citiesTable.CreateRow(rowBuffer).Dispose();
+
+    rowBuffer["Name"] = "Denver";
+    rowBuffer["Population"] = 727211;
+    citiesTable.CreateRow(rowBuffer).Dispose();
+
+    // etc.
+  }
+});
 ```
 
 As shown in the above example, the ApplyEdits method takes an Action delegate, which encapsulates all the edits that must be performed in a transaction. The transaction is commited only if there are no exceptions thrown during the execution of the Action delegate. If there is any unhandled exception thrown during the execution, all the edits made up to that point are rolled back, and the transaction is aborted.
@@ -1504,6 +1499,35 @@ The following are the differences between how [EditOperation.ExecuteAsync](https
 * ApplyEdits does not support updating the map.
 
 It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. For all editing in an add-in, EditOperation should be used.
+
+#### Editing with Insert Cursors
+
+If a stand-alone CoreHost application is inserting a large number of rows, use the [InsertCursor](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28809.html) class. This is guaranteed to perform at least as good as the technique shown above. Depending on the kind of feature class or table being used, it has the potential to be many times faster. Some examples of tables that do *not* perform faster are annotation and dimensioning feature classes, tables that partipate in composite relationships, and tables with attachments.
+
+```cs
+geodatabase.ApplyEdits(() =>
+{
+  using (InsertCursor insertCursor = citiesTable.CreateInsertCursor())
+  using (RowBuffer rowBuffer = citiesTable.CreateRowBuffer())
+  {
+    rowBuffer["State"] = "Colorado";
+
+    rowBuffer["Name"] = "Fort Collins";
+    rowBuffer["Population"] = 167830;
+    insertCursor.Insert(rowBuffer);
+
+    rowBuffer["Name"] = "Denver";
+    rowBuffer["Population"] = 727211;
+    insertCursor.Insert(rowBuffer);
+
+    // Insert more rows here
+    // A more realistic example would be reading source data from a file
+
+    insertCursor.Flush();
+  }
+});
+```
+
 
 <!-- #### Topologies -->
 <!-- #### Query Classes -->
@@ -1546,6 +1570,12 @@ Instead, an explicit reference to the table should be acquired each time and dis
   }
 ```
 
+Although the `Row` and `Feature` classes have a `Handle` property, these values can not be used for equivalency checks.  This is because different `Row` objects referring to the same underlying database row can be created using different `RowCursor` objects, and a recycling `RowCursor` object will use the same `Row` to refer to multiple underlying database rows.
+
+
+### Using Geodatabase objects with Geoprocessing
+
+There are times when you will wish to use the [Geoprocessing API](ProConcepts-Geoprocessing) with geodatabase objects.  For example, if you wish to perform a DDL (data definition language) operation with a datastore or dataset, you will need to use Geoprocessing. The [`Datastore.GetPath()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17393.html) and [`Dataset.GetPath()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28462.html) routines can be used to provide a path to these objects.
 
 ### Known issues
 

@@ -23,6 +23,7 @@
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProSnippets: DAML](ProSnippets-DAML)
 * [ProConcepts: Framework](ProConcepts-Framework)
+* [ProConcepts: Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
@@ -60,8 +61,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -117,6 +118,8 @@
 
 * [ProSnippets: Geometry](ProSnippets-Geometry)
 * [ProConcepts: Geometry](ProConcepts-Geometry)
+* [ProConcepts: Multipatches](ProConcepts-Multipatches)
+* [ProGuide: Building Multipatches](ProGuide-Building-Multipatches)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Relational Operations**
 
@@ -155,6 +158,10 @@
 * [ProConcepts: Dimensions](ProConcepts-Dimensions)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Graphics**
+* [ProSnippets: Graphics Layers](ProSnippets-GraphicsLayers)
+* [ProConcepts: Graphics Layers](ProConcepts-GraphicsLayers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Scene**
 * [ProSnippets: Scene Layers](ProSnippets-SceneLayers)
@@ -216,7 +223,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -229,7 +236,7 @@
 
 ### Reference
 
-* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)

@@ -2,6 +2,10 @@
 
 ### ProSnippets: Renderer
 
+## ChartRenderers<br>
+* [Pie chart renderer for a feature layer](ProSnippets-Renderer#pie-chart-renderer-for-a-feature-layer)<br>
+* [Bar Chart Value renderer for a feature layer](ProSnippets-Renderer#bar-chart-value-renderer-for-a-feature-layer)<br>
+* [Stacked bar chart renderer for a feature layer](ProSnippets-Renderer#stacked-bar-chart-renderer-for-a-feature-layer)<br>
 ## ClassBreakRenderers<br>
 * [Class Breaks renderer with graduated colors.](ProSnippets-Renderer#class-breaks-renderer-with-graduated-colors)<br>
 * [Class Breaks renderer with graduated colors and outline](ProSnippets-Renderer#class-breaks-renderer-with-graduated-colors-and-outline)<br>

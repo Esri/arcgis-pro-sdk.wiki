@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Map-Authoring  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -244,7 +244,7 @@ internal static Task<CIMLineSymbol> CreateLineDashTwoMarkers2Async()
  Create a mesh symbol that can be applied to a multi-patch feature layer.
  
  A mesh symbol is a CIMMeshSymbol object.  Define an array of CIMSymbolLayers which contains a CIMMaterialSymbol layer with the specified properties such as Color, etc.
- Assign this array of CIMSymbolLayers to the CIMMeshSybol.
+ Assign this array of CIMSymbolLayers to the CIMMeshSymbol.
  ![MeshSymbolOrange](https://Esri.github.io/arcgis-pro-sdk/images/Symbology/mesh-material-orange.png)
  
 ```cs

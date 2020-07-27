@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -18,8 +18,11 @@ Visual Studio: 2017, 2019
 
  * [Immutable geometries](#immutable-geometries)
  * [Building geometries](#building-geometries)
+    * [Builder classes](#builder-classes)
+    * [Second generation builder classes](#second-generation-builder-classes)
     * [Building a polygon from points](#building-a-polygon-from-points)
     * [Changing segments in a geometry](#changing-segments-in-a-geometry)
+    * [Multipatches](#multipatches)
  * [Representing geometries as JSON objects](#representing-geometries-with-curves-as-json-objects)
  * [GeometryEngine.Instance](#geometryengineinstance)
 	* [Performing spatial operations](#performing-spatial-operations)
@@ -33,27 +36,250 @@ Visual Studio: 2017, 2019
  
 
 ## Immutable geometries
-Geometries are immutable. This means they are read-only. Once instantiated, their content cannot be changed. Geometries have builder classes that are flexible and represent a geometry that is being constructed or edited. 
-They are ideal for editing workflows, and there is a builder class for each type of geometry as well as spatial references.
+Geometries are immutable. This means they are read only. Once instantiated, their content cannot be changed. 
 
-Why are geometries immutable? The vast majority of geometries in the system are actually static and unchanging—they are features in a geodatabase or a non-editable layer, 
-or returned from a query, geocode, network trace, or geoprocessing tool. Using immutable geometries reflects reality in most cases and helps make behaviors more predictable. 
-Immutable geometries do not change (even by accident). Because geometries cannot change, there is no need for event handlers/listeners to deal with 
-changing geometries in cases where different parts of the system have a reference to essentially the same geometry. 
-Another advantage of immutable geometry objects is their inherent thread safety. Immutable objects are simpler to understand and avoid potential concurrency issues in the multithreaded environment of ArcGIS Pro.
+Why are geometries immutable? The vast majority of geometries in the system are actually static and unchanging—they are features in a geodatabase or a non-editable layer, or returned from a query, geocode, network trace, or geoprocessing tool. Using immutable geometries reflects reality in most cases and helps make behaviors more predictable. 
+Immutable geometries do not change (even by accident). Because geometries cannot change, there is no need for event handlers/listeners to deal with changing geometries in cases where different parts of the system have a reference to essentially the same geometry. Another advantage of immutable geometry objects is their inherent thread safety. Immutable objects are simpler to understand and avoid potential concurrency issues in the multithreaded environment of ArcGIS Pro.
 
 ## Building geometries
 
-If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining
-a geometry in a step-by-step workflow, you can use the geometry builder classes to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
+### Builder classes
+Since geometries are immutable; meaning that you cannot change the instance of a geometry or any of its properties once it's created; the API provides builder classes for each geometry type (including spatial references). The builder classes are flexible and represent a geometry that is being constructed or edited.  They also provides a consistent way of creating and modifying geometries. 
 
-In this topic, you'll learn how to create `Polygon` and `Polyline` geometries from scratch using `Coordinate` and `MapPoint` geometries. You'll learn how to access the segments of a polygon and how to change
-its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine.Instance` to form a new polygon.
+When building geometries, there are typically two scenarios.  You know the entire state of the geometry up front (e.g. you have the x, y and z coordinates of the point you want to create, or you have the set of polylines to create a polygon) or you have a workflow that requires defining the geometry in a step-by-step process (e.g. you want to build a multi-part polygon). If you know the entire state of the geometry up front, you can use static convenience methods on the builder classes to generate an instance of a geometry. In the case where your workflow requires defining the geometry in a step-by-step workflow, you must create an instance of the appropriate geometry builder class and use that to modify the geometry properties before creating an immutable geometry instance via its `ToGeometry()` method.
+
+Convenience methods can run on any thread, builder classes need to run on the MCT thread. 
+
+Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8402.html) and the [MapPointBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8424.html).  Here are some examples of using both the convenience methods and the MapPointBuilder class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
+
+```c#
+  // create a point with x,y 
+  MapPoint pt1 = MapPointBuilder.CreateMapPoint(1.0, 2.0);
+  // pt1.HasZ = false
+  // pt1.HasM = false
+  // pt1.HasID = false
+
+  // create a point with x,y,z
+  MapPoint pt2 = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0);
+  // pt2.HasZ = true
+  // pt2.HasM = false
+  // pt2.HasID = false
+
+  // create a point with x,y,z,m
+  MapPoint pt3 = MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 4.0);
+  // pt3.HasZ = true
+  // pt3.HasM = true
+  // pt3.HasID = false
+
+  MapPoint pt4 = null;
+  MapPoint pt5 = null;
+  MapPoint pt6 = null;
+
+  // Builder constructors need to run on the MCT.
+  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    // create a point with x,y
+    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0))
+    {
+      // properties on the builder are derived from the parameters
+      // mb.HasZ = false
+      // mb.HasM = false
+      // mb.HasID = false
+
+      pt4 = mb.ToGeometry();
+
+      // properties on the MapPoint are as per the builder properties
+      // pt4.HasZ = false
+      // pt4.HasM = false
+      // pt4.HasID = false
+    }
+    // create a point with x,y,z
+    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0))
+    {
+      // properties on the builder are derived from the parameters
+      // mb.HasZ = true
+      // mb.HasM = false
+      // mb.HasID = false
+
+      pt5 = mb.ToGeometry();
+
+      // properties on the MapPoint are as per the builder properties
+      // pt5.HasZ = true
+      // pt5.HasM = false
+      // pt5.HasID = false
+    }
+    // create a point with x,y,z,m
+    using (MapPointBuilder mb = new MapPointBuilder(1.0, 2.0, 3.0, 4.0))
+    {
+      // properties on the builder are derived from the parameters
+      // mb.HasZ = true
+      // mb.HasM = true
+      // mb.HasID = false
+
+      pt6 = mb.ToGeometry();
+
+      // properties on the MapPoint are as per the builder properties
+      // pt6.HasZ = true
+      // pt6.HasM = true
+      // pt6.HasID = false
+    }
+  });
+
+  // create a point from another point 
+  MapPoint pt7 = MapPointBuilder.CreateMapPoint(pt6);
+  // properties on the MapPoint are derived from the parameters
+  // pt7.HasZ = true
+  // pt7.HasM = true
+  // pt7.HasID = false
+
+  // Builder constructors need to run on the MCT.
+  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    // create a point from another point
+    using (MapPointBuilder mb = new MapPointBuilder(pt2))
+    {
+      // properties on the builder are derived from the parameters
+      // mb.HasZ = true
+      // mb.HasM = false
+      // mb.HasID = false
+
+      pt8 = mb.ToGeometry();
+
+      // properties on the MapPoint are as per the builder properties
+      // pt8.HasZ = true
+      // pt8.HasM = false
+      // pt8.HasID = false
+    }
+  });
+```
+
+What if we want to create a copy of a MapPoint but ensure the Z value is 10?  Clearly the convenience methods cannot be used - they always produce an immutable geometry which cannot be altered. This is where the power of the geometry builder classes lie. They give you the ability to manipulate and set properties for the geometry before it is created.  Here is a snippet showing how a cloned MapPoint with a Z value of 10 is created. 
+
+```c#
+  MapPoint ptWithZ = null;
+
+  // Builder constructors need to run on the MCT.
+  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+    // create a point from another point
+    using (MapPointBuilder mb = new MapPointBuilder(pt))
+    {
+      // initially HasZ, HasM, HasID properties on the builder are derived according to the 
+      // HasZ, HasM, HasID values of the 'pt' parameter
+
+      // we want a point with Z value of 10
+
+      // explicitly set the HasZ attribute on the builder
+      mb.HasZ = true;
+      // set the Z value
+      mb.Z = 10;
+      // return the geometry
+      ptWithZ = mb.ToGeometry();
+
+     // ptWithZ.Z = 10
+     // ptWithZ.HasZ = true
+     // ptWithZ.HasM = (inherited from pt)
+     // ptWithZ.HasID = (inherited from pt)
+    }
+  });
+```
+
+Note that just setting the Z value on the MapPointBuilder does not automatically set the HasZ attribute, it has to be set explicitly in order to ensure the resulting point will have HasZ true. (Assume we don't know the value of pt.HasZ.)
+
+
+Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8660.html) and the [PolylineBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8669.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilder class, otherwise create an instance of the PolylineBuilder class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
+
+As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods.  For builder classes other than the MapPointBuilder, the attributes are derived **ONLY** when the parameter is of the same geometry type as the builder, otherwise they default to false.  Lets review a few examples of creating polylines.
+
+
+```cs
+  List<MapPoint> list3D = new List<MapPoint>();
+  list3D.Add(MapPointBuilder.CreateMapPoint(1.0, 1.0, 1.0, 2.0));
+  list3D.Add(MapPointBuilder.CreateMapPoint(1.0, 2.0, 3.0, 6.0));
+  list3D.Add(MapPointBuilder.CreateMapPoint(2.0, 2.0, 1.0, 2.0));
+  list3D.Add(MapPointBuilder.CreateMapPoint(2.0, 1.0, 1.0, 2.0));
+
+  Polyline p = PolylineBuilder.CreatePolyline(list3D);
+  // attributes are defined from the parameters 
+  // (list of MapPoints with HasZ = true, HasM = true)
+  // p.HasZ = true
+  // p.HasM = true
+  // p.HasID = false
+
+  Polyline pWithZM = null;
+
+  // Builder constructors need to run on the MCT
+  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+      PolylineBuilder pb = new PolylineBuilder(list3D);
+      // because the parameters are NOT the same geometry type as the builder
+      // pb.HasZ, pb.HasM, pb.HasID default to false
+
+      p = pb.ToGeometry();
+      // p.HasZ = false
+      // p.HasM = false
+
+      // if we want a polyline to have HasZ, HasM we need to set 
+      // the attribute on the builder explicitly
+      pb.HasZ = true;
+      pb.HasM = true;
+
+      pWithZM = pb.ToGeometry();
+      // now the resulting polyline HasZ, HasM are true
+      // pWithZM.HasZ = true
+      // pWithZM.HasM = true
+  });
+
+  Polyline pClone = PolylineBuilder.CreatePolyline(pWithZM);
+  // attributes are defined from the parameters
+  // pClone.HasZ = true
+  // pClone.HasM = true
+  // pClone.HasID = false
+
+  // Builder constructors need to run on the MCT
+  ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
+  {
+      PolylineBuilder pb = new PolylineBuilder(pWithZM);
+      // because the parameter matches the geometry type of the builder
+      // the attribute values are derived from the parameter
+
+      // pb.HasZ = true
+      // pb.HasM = true
+      // pb.HasID = false
+
+      Polyline p2 = pb.ToGeometry();
+      // p2.HasZ = true
+      // p2.HasM = true
+      // p2.HasID = false
+  });
+```
+
+The process of determining when attributes awareness is derived is important. Here is a summary of the rules:
+
+* If using the empty builder constructor (eg var pb = new PolylineBuilder()) you must set the HasZ, HasM, HasID properties before ToGeometry is called in order for the returned geometry to have the appropriate attributes. 
+* If using a builder constructor that takes parameters that is NOT the same geometry type (eg var bp = new PolylineBuilder(points)) you must set the HasZ, HasM, HasID properties before ToGeometry is called in order for the returned geometry to have the appropriate attributes.
+* If using a builder constructor that takes parameters that IS the same geometry type (eg var bp = new PolylineBuilder(polyline)) the geometry returned inherits the HasZ, HasM, HasID attributes of the input geometry unless you change them explicitly on the builder.
+* If using a convenience method (eg var p = PolylineBuilder.CreatePolyline(points)) the geometry returned has the HasZ, HasM and HasID attributes of the input geometries.
+
+
+Builder classes exist for all the other geometry types - [PolygonBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8627.html), [EnvelopeBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8107.html), [MultipointBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8555.html), [MultipatchBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8527.html) and [GeometryBagBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19579.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
+
+There are also additional builder classes for [EllipticArcs](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8009.html), [CubicBeziers](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7959.html) and 
+[LineSegments](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8375.html). 
+
+There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8808.html) for building SpatialReference objects. 
+
+### Second generation builder classes
+Starting at ArcGIS Pro 2.5, a new generation of builder classes started to be introduced. These remove the requirement for the builder to be created on the MCT, meaning the second generation builders can be run on any thread. 
+
+Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6. Builders following this pattern for the remaining geometry types will be added in subsequent releases. 
+
 
 ### Building a polygon from points
 
-Remember that geometries are immutable, meaning that you cannot change the instance of a geometry or any of its properties once it's created. To provide a consistent way of creating and 
-modifying geometries, the API provides builder classes for each type of geometry. Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilder` is the obvious choice.
+In this topic, you'll learn how to create `Polygon` and `Polyline` geometries from scratch using `Coordinate` and `MapPoint` geometries. You'll learn how to access the segments of a polygon and how to change its content using the builder classes. Finally, you'll apply some spatial operations using the `GeometryEngine.Instance` to form a new polygon.
+
+Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilder` is the obvious choice.
 
 The polygon you're going to build is a rectangle:
 
@@ -266,6 +492,9 @@ A multipart polygon with m-values. The first part contains three line segments, 
 
 ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
 
+### Multipatches
+See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics about working for multipatch geometries. 
+ 
 ## GeometryEngine.Instance
 
 Use `GeometryEngine.Instance` for performing geometric operations. The methods of this interface allow the user to discover relations between two geometries (for example, `Touches`, `Within`, `Contains`, and so on) as well as to 

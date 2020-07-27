@@ -1,12 +1,12 @@
 This ProConcepts will go cover content in Pro, its usage, and relevant API functionality.
 
  ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020  
-ArcGIS Pro:    2.5  
+Date:          7/7/2020  
+ArcGIS Pro:    2.6  
 Visual Studio: 2017, 2019
  ```
 
@@ -130,7 +130,7 @@ Execute a query to retrieve all web maps visible to the user, within his or her 
  //assume signed on user is a member of an organization...
  //get the organization id
  var portalInfo = await portal.GetPortalInfoAsync();
- var orgid = orgid = portalInfo.OrganizationId;
+ var orgid = portalInfo.OrganizationId;
 
  var query = PortalQueryParameters.CreateForItemsOfType(PortalItemType.WebMap);
  query.Limit = 100;
@@ -139,7 +139,7 @@ Execute a query to retrieve all web maps visible to the user, within his or her 
  PortalQueryResultSet<PortalItem> results = await portal.SearchForContentAsync(query);
  
  //create a map (in Pro) from the first item
- var result = results.First();
+ var result = results.Results.First();
  QueuedTask.Run(() => {
     if (MapFactory.Instance.CanCreateMapFrom(result))
         MapFactory.Instance.CreateMapFromItem(result);
@@ -833,4 +833,4 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 	
 ![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
-An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.
+An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.

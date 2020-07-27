@@ -112,7 +112,7 @@
 
 * [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
 * [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
-* [Construct Multipatch via Xml, Esri Shape](ProSnippets-Geometry#construct-multipatch-via-xml-esri-shape)<br>
+* [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
 * [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
 * [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
 * [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
@@ -189,6 +189,9 @@
 * [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
 * [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
 * [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
+* [Insert M value at the given distance - InsertMAtDistance](ProSnippets-Geometry#insert-m-value-at-the-given-distance---insertmatdistance)<br>
+* [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-Geometry#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
+* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-Geometry#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
 * [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
 * [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>

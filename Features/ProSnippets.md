@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
+Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -156,6 +156,11 @@ The following ProSnippets are available:
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
+#### [Enable Editing](ProSnippets-Editing#enable-editing)
+
+* [Enable Editing](ProSnippets-Editing#enable-editing)<br>
+* [Disable Editing](ProSnippets-Editing#disable-editing)<br>
+
 #### [Row Events](ProSnippets-Editing#row-events)
 
 * [Stop a delete](ProSnippets-Editing#stop-a-delete)<br>
@@ -174,6 +179,19 @@ The following ProSnippets are available:
 
 * [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
 * [Read and Write blob fields with a row cursor in a callback](ProSnippets-Editing#read-and-write-blob-fields-with-a-row-cursor-in-a-callback)<br>
+
+#### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
+
+* [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
+
+#### [Snapping](ProSnippets-Editing#snapping)
+
+* [Configure Snapping (Turn Snapping on or off)](ProSnippets-Editing#configure-snapping-turn-snapping-on-or-off)<br>
+* [Configure Snapping (Application SnapModes)](ProSnippets-Editing#configure-snapping-application-snapmodes)<br>
+* [Configure Snapping (Layer Snappability)](ProSnippets-Editing#configure-snapping-layer-snappability)<br>
+* [Configure Snapping (LayerSnapModes)](ProSnippets-Editing#configure-snapping-layersnapmodes)<br>
+* [Configure Snapping (Combined Example)](ProSnippets-Editing#configure-snapping-combined-example)<br>
+* [Snap Options](ProSnippets-Editing#snap-options)<br>
 
 #### [Undo / Redo](ProSnippets-Editing#undo--redo)
 
@@ -212,12 +230,14 @@ The following ProSnippets are available:
 * [Obtaining Geodatabase from Project Item](ProSnippets-Geodatabase#obtaining-geodatabase-from-project-item)<br>
 * [Getting Database Connection Properties from a Connection File](ProSnippets-Geodatabase#getting-database-connection-properties-from-a-connection-file)<br>
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-Geodatabase#obtaining-geodatabase-from-featurelayer)<br>
+* [Executing SQL Statements](ProSnippets-Geodatabase#executing-sql-statements)<br>
 
 #### [Definitions](ProSnippets-Geodatabase#definitions)
 
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
 * [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
+* [Getting a Table Definition from a Layer](ProSnippets-Geodatabase#getting-a-table-definition-from-a-layer)<br>
 
 #### [Datasets](ProSnippets-Geodatabase#datasets)
 
@@ -268,6 +288,7 @@ The following ProSnippets are available:
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
 * [Creating a Relationship](ProSnippets-Geodatabase#creating-a-relationship)<br>
 * [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship)<br>
+* [Using an Insert Cursor](ProSnippets-Geodatabase#using-an-insert-cursor)<br>
 
 #### [Versioning](ProSnippets-Geodatabase#versioning)
 
@@ -388,7 +409,7 @@ The following ProSnippets are available:
 
 * [Construct Multipatch via Extrusion of Polygon or Polyline](ProSnippets-Geometry#construct-multipatch-via-extrusion-of-polygon-or-polyline)<br>
 * [Multipatch Properties](ProSnippets-Geometry#multipatch-properties)<br>
-* [Construct Multipatch via Xml, Esri Shape](ProSnippets-Geometry#construct-multipatch-via-xml-esri-shape)<br>
+* [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
 * [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
 * [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
 * [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
@@ -465,6 +486,9 @@ The following ProSnippets are available:
 * [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
 * [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
 * [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
+* [Insert M value at the given distance - InsertMAtDistance](ProSnippets-Geometry#insert-m-value-at-the-given-distance---insertmatdistance)<br>
+* [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-Geometry#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
+* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-Geometry#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
 * [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
 * [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
 * [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>
@@ -547,6 +571,44 @@ The following ProSnippets are available:
 * [Stop a featureclass created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-featureclass-created-with-gp-from-automatically-adding-to-the-map)<br>
 * [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
 * [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
+ 
+### GraphicsLayers Snippets
+* [Create GraphicsLayer](ProSnippets-GraphicsLayers#create-graphicslayer)<br>
+* [Accessing GraphicsLayer](ProSnippets-GraphicsLayers#accessing-graphicslayer)<br>
+* [Copy Graphic elements](ProSnippets-GraphicsLayers#copy-graphic-elements)<br>
+* [Remove Graphic elements](ProSnippets-GraphicsLayers#remove-graphic-elements)<br>
+
+#### [Create Graphic Elements](ProSnippets-GraphicsLayers#create-graphic-elements)
+
+* [Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#graphic-element-using-cimgraphic)<br>
+* [Graphic Element using CIMSymbol](ProSnippets-GraphicsLayers#graphic-element-using-cimsymbol)<br>
+* [Text Graphic Element](ProSnippets-GraphicsLayers#text-graphic-element)<br>
+
+#### [Graphic Elements Selection](ProSnippets-GraphicsLayers#graphic-elements-selection)
+
+* [Select Graphic Elements](ProSnippets-GraphicsLayers#select-graphic-elements)<br>
+* [Find Graphic elements](ProSnippets-GraphicsLayers#find-graphic-elements)<br>
+* [Spatial selection of elements in all Graphics Layers](ProSnippets-GraphicsLayers#spatial-selection-of-elements-in-all-graphics-layers)<br>
+* [Spatial selection of elements in one graphics layer](ProSnippets-GraphicsLayers#spatial-selection-of-elements-in-one-graphics-layer)<br>
+* [Select Text Graphic Elements](ProSnippets-GraphicsLayers#select-text-graphic-elements)<br>
+* [Un-Select Graphic elements](ProSnippets-GraphicsLayers#un-select-graphic-elements)<br>
+
+#### [Graphic Element Events](ProSnippets-GraphicsLayers#graphic-element-events)
+
+* [Subscribe to ElementSelectionChangedEvent](ProSnippets-GraphicsLayers#subscribe-to-elementselectionchangedevent)<br>
+
+#### [Grouping and Ordering Graphic Elements](ProSnippets-GraphicsLayers#grouping-and-ordering-graphic-elements)
+
+* [Group Graphic Elements](ProSnippets-GraphicsLayers#group-graphic-elements)<br>
+* [Un-Group Graphic Elements](ProSnippets-GraphicsLayers#un-group-graphic-elements)<br>
+* [Parent of GroupElement](ProSnippets-GraphicsLayers#parent-of-groupelement)<br>
+* [Ordering: Send backward and Bring forward](ProSnippets-GraphicsLayers#ordering-send-backward-and-bring-forward)<br>
+* [Get Z-Order](ProSnippets-GraphicsLayers#get-z-order)<br>
+
+#### [Modifying Graphic Elements](ProSnippets-GraphicsLayers#modifying-graphic-elements)
+
+* [Move Graphic Elements](ProSnippets-GraphicsLayers#move-graphic-elements)<br>
+* [Modify symbology of a Graphic Element](ProSnippets-GraphicsLayers#modify-symbology-of-a-graphic-element)<br>
  
 ### Layouts Snippets
 
@@ -658,6 +720,10 @@ The following ProSnippets are available:
 * [Change the Map name](ProSnippets-MapAuthoring#change-the-map-name)<br>
 * [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
 * [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
+* [Get Basemaps](ProSnippets-MapAuthoring#get-basemaps)<br>
+* [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
+* [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
+* [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
 
 #### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
@@ -774,6 +840,7 @@ The following ProSnippets are available:
 * [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
 * [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
 * [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
+* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
 * [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
 * [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
 * [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>
@@ -833,6 +900,7 @@ The following ProSnippets are available:
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
 * [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
+* [Calculate Selection tolerance in map units](ProSnippets-MapExploration#calculate-selection-tolerance-in-map-units)<br>
 * [MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)<br>
 
 #### [Layers](ProSnippets-MapExploration#layers)
@@ -960,6 +1028,7 @@ The following ProSnippets are available:
 * [Duplicate parcels](ProSnippets-ParcelFabric#duplicate-parcels)<br>
 * [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
+* [Check if a layer has a parcel fabric source](ProSnippets-ParcelFabric#check-if-a-layer-has-a-parcel-fabric-source)<br>
  
 ### Raster Snippets
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>

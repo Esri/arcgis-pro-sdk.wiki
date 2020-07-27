@@ -4,12 +4,12 @@ The mapping functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.
 * ArcGIS.Desktop.Extensions.dll
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -462,10 +462,10 @@ The following code snippet illustrates how to create a graphic using a geometry 
 	    _graphic.Dispose(); //Removes the graphic
 ```
 
-[Sample: OverlayExamples](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/OverlayExamples)  
+[Sample: OverlayExamples](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/OverlayExamples)  
 [ProSnippet: Graphic Overlay](ProSnippets-MapExploration#graphic-overlay)  
-[ProSnippet: Graphic Overlay with CIMPictureGraphic](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)   
-[ProSnippet: Add overlay graphic with text](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#add-overlay-graphic-with-text)
+[ProSnippet: Graphic Overlay with CIMPictureGraphic](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#graphic-overlay-with-cimpicturegraphic)   
+[ProSnippet: Add overlay graphic with text](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapExploration#add-overlay-graphic-with-text)
 
 ## MapView Overlay Control
 WPF User Controls can also be added "on top of" the mapview or scene using a `MapViewOverlayControl` wrapper passed as the parameter to `mapView.AddOverlayControl(...)`.   
@@ -523,5 +523,5 @@ Refer to [MapView.AddOverlayControl](https://pro.arcgis.com/en/pro-app/sdk/api-r
 
 The MapViewOverlayControl should be held in a member variable if access is required later, or to send to [RemoveOverlayControl](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17214.html) when it is no longer needed (and should be removed from the overlay). If RemoveOverlayControl is not called, the overlay control is removed automatically when the mapview is closed.
 
-[Sample: ScribbleControl_ArcGISPro](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ScribbleControl_ArcGISPro)
+[Sample: ScribbleControl_ArcGISPro](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ScribbleControl_ArcGISPro)
 [ProSnippet: MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)  

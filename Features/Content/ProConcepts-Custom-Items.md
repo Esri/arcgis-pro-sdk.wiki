@@ -1,12 +1,12 @@
 In Pro, all content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;.  To learn more about *items* in Pro consult [ProConcepts: Project Items](ProConcepts-Content-and-Items).  In this ProConcepts we cover how to 'customize' ArcGIS Pro's Catalog to include "custom items" and "custom _project_ items". 
 
  ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020  
-ArcGIS Pro:    2.5  
+Date:          7/7/2020  
+ArcGIS Pro:    2.6  
 Visual Studio: 2017, 2019
  ```
 ********
@@ -35,7 +35,7 @@ In the Pro Catalog panes, all content is an "_Item_". Content that is browsed on
 
 Custom items, however, are **not** a mechanism for extending or overriding _existing_ item types already recognized by Pro (not all of which are shown in catalog or browse). If Pro already has an Item implementation for a particular file type then attempting to replace it or override it with a custom item will be ignored. The complete list of content types already supported by Pro can be found in the [supported data types and items](https://pro.arcgis.com/en/pro-app/help/projects/supported-data-types-and-items.htm) document in the Pro help. None of these data types can be implemented with a custom item.
 
-In the screenshot below, a custom item has been defined for a file content type of ".quake" and as a result, "quake content" is shown in the catalog pane whenever a ".quake" file is browsed on disk &#40;".quake" is a made-up xml file format used in the [ProjectCustomItemEarthQuake](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) sample to illustrate use of custom items&#41;
+In the screenshot below, a custom item has been defined for a file content type of ".quake" and as a result, "quake content" is shown in the catalog pane whenever a ".quake" file is browsed on disk &#40;".quake" is a made-up xml file format used in the [ProjectCustomItemEarthQuake](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake) sample to illustrate use of custom items&#41;
 
 ![Sample Custom Item](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts-Custom-Items/customitem-sample.png "Sample screen shot of a custom item implementation")
 
@@ -75,7 +75,7 @@ Any *Custom Item* implementation also requires an entry in config.daml, specific
 * File extensions specified in the config.daml are case sensitive, hence only files with file extensions that are matched using a case sensitive compare will work.
 * File extension already in use by ArcGIS Pro (including portal, on-line, geodatabases, toolboxes, etc) cannot be overridden/extended with a custom item.  This includes text files, xml files, folders, database connection files, layer files, task files, mxds, sxds, etc.  Custom items defined on content types in use by ArcGIS Pro will be ignored.
 
-*Custom items can also be containers. Containers can contain content that is part of, or "a record in", a "parent" file as is the case with the [quake sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake). Container items are responsible for retrieval of their child items from the "contents" of their file. Retrieval of child _as items_ is triggered by a `Fetch` on the parent item. Within `Fetch`, the parent item reads its content and provides the requisite "child" custom items to be shown in Pro.
+*Custom items can also be containers. Containers can contain content that is part of, or "a record in", a "parent" file as is the case with the [quake sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Content/ProjectCustomItemEarthQuake). Container items are responsible for retrieval of their child items from the "contents" of their file. Retrieval of child _as items_ is triggered by a `Fetch` on the parent item. Within `Fetch`, the parent item reads its content and provides the requisite "child" custom items to be shown in Pro.
 
 Note: You can use a Windows *link* file (.xlnk) as a custom item container. This is a convenient way of grouping together a collection of files within a "container" that can be displayed in Pro. As the link file "is a" file, Pro defers to the custom item (assuming there is one) to read the link file contents via a `Fetch`. The [ProDataReader Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/ProDataReader) illustrates use of a link file.
 

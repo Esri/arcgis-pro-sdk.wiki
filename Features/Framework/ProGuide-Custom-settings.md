@@ -1,10 +1,10 @@
 ```project
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 
@@ -458,12 +458,14 @@ Set the `group` attribute of the page element to `group="Application"`
 
 The settings defined in the the ApplicationSettings and ApplicationSettingsViewModel will be configured in the add-in project's Settings.settings file. The .NET Framework allows you to store Application settings dynamically via a user.config file in the current user's "AppData" location &#40;[Managing Application Settings (.NET)](https://docs.microsoft.com/en-us/visualstudio/ide/managing-application-settings-dotnet)&#41;
 
-Any Application settings user.config file stored in the AppData location for ArcGISPro.exe will be read, at startup, by Application .NET property settings classes. For Pro, this location would be similar to `C:\Users\[UserName]\AppData\Local\ESRI\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. Your add-in's Settings.Settings class would be initialized when the Add-in is initialized.
+Any Application settings user.config file stored in the AppData location for ArcGISPro.exe will be read, at startup, by Application .NET property settings classes. For Pro, this location would be similar to `C:\Users\[UserName]\AppData\Roaming\ESRI\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. Your add-in's Settings.Settings class would be initialized when the Add-in is initialized.
 
 * Add a new item to the project of type "Settings". 
 * Enter the new custom application settings defined in the ApplicationSettings and ApplicationSettingViewModel into the Settings files as follows:
 
  ![Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/Settings.png "Application Settings")
+* Note: ArcGIS Pro 2.6 and higher stores all settings in the user.config file located in the "**Roaming**" folder in AppData. In previous versions, user.config file was located in the "_Local_" folder in the AppData.  In order to use the Roaming folder to store your custom application settings, make sure the "Roaming" attribute of your settings is set to **true** (the "Scope" remains as 'User'):
+ ![Roaming](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
 
 Visual studio will automatically generate a `Settings` class for you, with those properties, that derives from `System.Configuration.ApplicationSettingsBase`.
 
@@ -546,6 +548,22 @@ Custom application settings can be persisted across multiple versions of Pro. Th
 * When you upgrade to a newer version of ArcGIS Pro, the values of the two application settings - IsOtherExpanded and GeneralSetting will be persisted to the newer version.
 
 To see a sample with a complete workflow download the [BackStage_PropertyPage sample](../../arcgis-pro-sdk-community-samples/tree/master/Framework/BackStage_PropertyPage) from the [arcgis-pro-sdk-community-samples repo](../../arcgis-pro-sdk-community-samples).
+
+### Update existing add-ins to store custom application settings in the Roaming profile
+
+With the ArcGIS Pro 2.6 release, custom application settings are now supported for the "Roaming" profile. Specifically, this means a user's user.config file will now be stored and used from the "Roaming" folder in AppData. The exact location would be similar to `C:\Users\[UserName]\AppData\Roaming\ESRI\ArcGISPro.exe_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\[Version]`. In previous versions, the user.config file was always located in the "Local" folder in AppData.
+
+**Migrating Add-ins to use the Roaming profile**  
+
+If you have existing add-ins that were authored with versions of Pro older than 2.6 that use custom application settings, and you want to move those settings from the Local to the Roaming profile, please use the following procedure (note: for existing add-ins that continue to use the 'Local' profile, the application will _continue_ to read and honor your custom properties (from Local) as normal. Migrating to Roaming is **not** required):
+
+* In your add-in or configuration project, change the Roaming property attribute of the custom setting to be **True**.
+ ![Roaming](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomSettings/RoamingProfile.png "Roaming Settings")
+* Install Pro 2.6 (or newer version). All the properties in the Local\User.config will migrate to Roaming\user.config _the first time you launch Pro_.
+* **Note:** If Pro 2.6 (or newer version) has already been launched _before_ the change in the add-in was made:
+    * Delete HKEY_CURRENT_USER\Software\ESRI\ArcGISPro\Settings\UserConfigMovedToRoaming key or set its value to 0.
+    * Delete or rename the user.config in the Roaming folder. Launch Pro 2.6 or the newer version _again_. The registry key change will trigger Pro to migrate the settings from the Local\user.config to the Roaming\user.config.
+
 
 ### In conclusion  
 

@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -71,6 +71,24 @@ QueuedTask.Run(() =>
     {
         MapView.Active.Map.SetSelection(null);
     }
+});
+```
+  
+### Calculate Selection tolerance in map units
+```cs
+//Selection tolerance for the map in pixels
+var selectionTolerance = SelectionEnvironment.SelectionTolerance;
+QueuedTask.Run(() => {
+  //Get the map center
+  var mapExtent = MapView.Active.Map.GetDefaultExtent();
+  var mapPoint = mapExtent.Center;
+  //Map center as screen point
+  var screenPoint = MapView.Active.MapToScreen(mapPoint);
+  //Add selection tolerance pixels to get a "radius".
+  var radiusScreenPoint = new System.Windows.Point((screenPoint.X + selectionTolerance), screenPoint.Y);
+  var radiusMapPoint = MapView.Active.ScreenToMap(radiusScreenPoint);
+  //Calculate the selection tolerance distance in map uints.
+  var searchRadius = GeometryEngine.Instance.Distance(mapPoint, radiusMapPoint);
 });
 ```
   
@@ -239,7 +257,7 @@ public void ShowCustomPopup()
 public void ShowPopupWithWindowDef(MapMember mapMember, long objectID)
 {
     if (MapView.Active == null) return;
-    // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
     var topLeftCornerPoint = new System.Windows.Point(200, 200);
     var popupDef = new PopupDefinition()
     {
@@ -265,7 +283,7 @@ public void ShowCustomPopupWithWindowDef()
         new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
         new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
     };
-    // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
     var topLeftCornerPoint = new System.Windows.Point(200, 200);
     var popupDef = new PopupDefinition()
     {

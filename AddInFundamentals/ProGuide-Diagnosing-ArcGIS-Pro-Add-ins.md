@@ -1,10 +1,10 @@
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          1/10/2020  
-ArcGIS Pro:    2.5  
+Date:          7/7/2020  
+ArcGIS Pro:    2.6  
 Visual Studio: 2017, 2019  
 ```
 
@@ -233,3 +233,9 @@ The .NET Framework version selected in the New Project dialog does not meet the 
 ArcGIS Pro SDK requires .NET Framework 4.8.0 or higher.  In the New Project dialog in Visual Studio, select .NET Framework 4.8.0 in the combo box. You will now be able to see the ArcGIS Pro Add-in project types.
 
 ![NETfwkReqCorrect.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkReqCorrect.png ".NET Framework version")
+
+If .NET Framework 4.8.0 is not available and you are using Visual Studio 2017, you have to download and install the ".NET Framework 4.8 Developer Pack".  If .NET Framework 4.8.0 is not available and you are using Visual Studio 2019, you can use the Visual Studio Installer, choose to "modify Installation Details", check the ".NET Framework 4.8 development tools" checkbox, and then click "Modify" as shown here:  
+
+![NETfwkInstall.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/NETfwkInstall.png ".NET Framework installation")
+
+Please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information

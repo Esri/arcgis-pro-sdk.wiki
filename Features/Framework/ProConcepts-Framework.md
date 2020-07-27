@@ -3,12 +3,12 @@ ArcGIS Pro is a highly configurable and extensible application. All software mod
 Add-ins are authored using .NET along with Esri’s Desktop Application Markup Language (DAML). The DAML (an XML language created by Esri) describes the customizations; the .NET classes provide the custom behavior. The ArcGIS Pro software development kit (SDK) includes an Add-In Wizard that integrates with Microsoft Visual Studio to simplify development.  
 
  ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020  
-ArcGIS Pro:    2.5
+Date:          7/7/2020  
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
  ```
 
@@ -103,9 +103,10 @@ Visual Studio: 2017, 2019
     * [Tasks and the Task Asynchronous Pattern](#tasks-and-the-task-asynchronous-pattern)
     * [Using Run](#using-run)
     * [Using QueuedTask](#using-queuedtask)
+    * [Using BackgroundTask](#using-backgroundtask)
     * [Locking Guidelines](#locking-guidelines)
-    * [Progress and cancelation](#progress-and-cancelation)
-    * [Example Method Implementation Using Cancelation](#example-method-implementation-using-cancelation)
+    * [Progress and cancellation](#progress-and-cancellation)
+    * [Example Method Implementation Using Cancellation](#example-method-implementation-using-cancellation)
     * [Using the Integrated Progress Dialog within Asynchronous Methods](#using-the-integrated-progress-dialog-within-asynchronous-methods)
     * [Common Complications](#common-complications)
     * [Further Reading](#further-reading)
@@ -157,14 +158,14 @@ Plugin Datasource was a pattern first released in ArcObjects to allow 3rd partie
 
 The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources). The Pro SDK, since 2.3, provides a project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
 
-![PluginTemplate.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginTemplate.png)
+![plugin-template-vs2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
 
 
 Custom plugin data sources are implemented **entirely in .NET**. They have a .esriPlugin extension and are deployed to the same well-known folder location as "regular" Pro add-ins with one exception. Whereas Pro addins are copied to a versionless "ArcGISPro" folder, the default plugin deployment folder _is_ versioned (ArcGISPro2.3, ArcGISPro2.4, or ArcGISPro2.5 in this case). However, plugins still have the same loading characteristics as regular addins - such as previous versions will be loaded by later versions of Pro, Pro assembly references are automatically forwarded, latest version of a plugin wins, etc. The versioned default deployment folder is an idiosyncrasy of the way plugins are loaded in Pro.
 
 ![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
-Plugins are actually loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
+Plugins are actually loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 As custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, they can be used as the data source to layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer.
 
@@ -2037,7 +2038,7 @@ ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/sdk/api-refere
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Wpf.dll
 
-Set Copy Local = **false** on the assembly references. Note: The current version of CEF used by Pro is **75.1.141**.
+Set Copy Local = **false** on the assembly references. Note: You can find the current version of CEF used by Pro under [Third party assemblies](https://github.com/Esri/arcgis-pro-sdk#third-party-assemblies) Pro Requirement section.
 
  * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml where needed (eg on a dockpane):
 
@@ -2966,10 +2967,10 @@ Threads in the managed thread pool are also incompatible with most COM component
 
 **Application integration**
 
-When Tasks are dispatched using QuededTask.Run, they are automatically integrated with various features within the application as follows:
+When Tasks are dispatched using QueuedTask.Run, they are automatically integrated with various features within the application as follows:
 
 
-* The extended Progress/Cancelation framework where progress, including the programmable progress dialog, is displayed and hidden automatically and where cancellation state is properly communicated between relevant parts of the application.  
+* The extended Progress/Cancellation framework where progress, including the programmable progress dialog, is displayed and hidden automatically and where cancellation state is properly communicated between relevant parts of the application.  
 
 * The application busy state system where UI elements such as buttons and tools are automatically enabled and disabled when Tasks are running. Task execution can also be coordinated with critical phases such as view creation and application shutdown.
 
@@ -2977,11 +2978,52 @@ When Tasks are dispatched using QuededTask.Run, they are automatically integrate
 
 **Blocking the Gui Thread**
 
-Care should be taken when writing the code that will be passed to the `QueuedTask.Run` within the lambda. Once inside the lambda, any code that triggers a popup or prompt (such as a `MessageBox`) or other UI window (e.g. a modal dialog) that _requires an acknowledgement_ from the user should be avoided. Displaying any such UI from within the `QueuedTask.Run` will block the QueuedTask (and all other operations queued on the QueuedTask) from proceeding. The only UI that should be shown from within a `QueuedTask.Run` is either Progress or Cancelable Progress. Both of these run asynchronously without blocking the QueuedTask. Refer to the [Progress and cancelation](#progress-and-cancelation) section below.
+Care should be taken when writing the code that will be passed to the `QueuedTask.Run` within the lambda. Once inside the lambda, any code that triggers a popup or prompt (such as a `MessageBox`) or other UI window (e.g. a modal dialog) that _requires an acknowledgement_ from the user should be avoided. Displaying any such UI from within the `QueuedTask.Run` will block the QueuedTask (and all other operations queued on the QueuedTask) from proceeding. The only UI that should be shown from within a `QueuedTask.Run` is either Progress or Cancelable Progress. Both of these run asynchronously without blocking the QueuedTask. Refer to the [Progress and cancellation](#progress-and-cancellation) section below.
 
 **Acceptable cases for using Task.Run**
 
 There are cases where the use of Task.Run is acceptable—such as when executing independent background operations consisting entirely of managed code—so long as the particular managed components in use do not have thread affinity. The developer takes full responsibility for handling cancellation, displaying progress, enabling/disabling the UI appropriately, coordinating operations, and handling logical conflicts.   
+
+### Using BackgroundTask
+
+Introduced at 2.6 is the `ArcGIS.Core.Threading.Tasks.BackgroundTask`. BackgroundTask, similar to the QueuedTask, can be used to schedule and dispatch tasks that are compatible for use with Pro's underlying COM components. However, unlike the QueuedTask, the BackgroundTask does not manage concurrency by ordering, or "sequencing", the underlying tasks. Instead, BackgroundTask gives add-in developers access to Pro's background thread pool (as opposed to the QueuedTask "managed" CIM Thread Pool) and is appropriate for non-modal operations that _must meet_ the following criteria:
+
+ * The operation should not rely on continual access to application or CIM state; though it can for instance, read CIM state at the beginning via a "GetDefinition()" call on the relevant model object. CIM state should be written, however, on a _QueuedTask_.
+
+ * The operation should *not* alter any application or CIM state while running (eg adding or modifying project, map, or layout content) and should not enforce a modal user experience; For example, it should not show a modal progress dialog or disable the entire user interface.
+
+ * The operation does not require any input from the user once it is running.
+
+Operations running within the context of a `BackgroundTask.Run` cannot make any assumptions concerning what the user may do while the background operation is running (in other words, unlike with a QueuedTask, an operation cannot assume a _static application state_). The application busy state system does *not* disable UI elements such as buttons and tools when a BackgroundTask operation is running (unlike when a QueuedTask operation is running and UI elements _are_ disabled). This means users are free to unload the current project, delete data, or make alterations to any aspect of application or CIM state. Operations running via a Background Task, therefore, must be robust enough to handle such cases. The operation should also be able to react to state changes that can logically cancel the running background task.
+
+**TaskPriority**  
+
+The shared background thread pool is divided into a normal and high priority part. The normal priority pool is intended for most operations and is appropriate for moderate to long running operations. The high priority pool is strictly reserved for short duration operations which are computational in nature and do not involve I/O operations. If you are unable to reliably determine if a particular request will be short or long running, assume long and use the normal priority pool. 
+
+Task priority can be specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` parameter passed as the first argument to BackgroundTask.Run(). The default, if no TaskPriority is specified, is to use the normal priority pool. If an operation has thread affinity concerns and needs to run on a consistent background thread then `TaskPriority.single` can be used. Use of TaskPriority.single has a similar semantic to a `QueuedTask.Run` in that only one "single" operation can run on the background thread pool at any given time effectively queueing the background task operations.
+
+```cs
+  Task t = BackgroundTask.Run(()=>
+  {
+    //Default is to run on the background normal priority pool
+  });
+
+  Task t2 = BackgroundTask.Run(ArcGIS.Core.Threading.Tasks.TaskPriority.high, ()=>
+  {
+    //Short duration operation being run on the background high priority pool
+  });
+
+  Task t3 = BackgroundTask.Run(ArcGIS.Core.Threading.Tasks.TaskPriority.single, ()=>
+  {
+    //Operation with thread affinity requirements being run sequentially on the 
+    //background pool
+  });
+  
+```
+
+BackgroundTask.Run can optionally use a [ArcGIS.Core.Threading.Tasks.BackgroundProgressor](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28937.html). The BackgroundProgressor differs from the ArcGIS.Desktop.Framework.Threading.Task.Progressor and derived classes in that BackgroundProgressor does **not** support a progress dialog.
+
+Background operations should _never_ put the application into a modal state and so progress dialogs are not allowed. BackgroundProgressors cannot be created directly and instead are obtained from the associated source object, [BackgroundProgressorSource](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28948.html).
 
 ### Locking Guidelines
 
@@ -2998,10 +3040,10 @@ Here are a few basic recommendations for using locks safely.  This is not a defi
 
 Also be careful with what you do in `ObservableCollection<T>::CollectionChanged` events published from collections with an established binding lock (via `BindingOperations.EnableCollectionSynchronization(collection,_lock)` for instance). These events will actually be fired from _within_ the lock (refer to recommendation 2).  
 
-## Progress and cancelation
+## Progress and cancellation
 Asynchronous methods may sometimes accept a Progressor argument, an object that is used by the caller to configure the progress dialog box and cancellation settings, and to coordinate communication between the caller and callee. Asynchronous methods that are not cancelable take a Progressor class, while cancelable methods take a CancelableProgressor class.  
 
-Progressor objects follow the pattern established by Microsoft’s CancelationToken and cannot be created directly; instead, the developer must create a ProgressorSource or CancelableProgressorSource.  
+Progressor objects follow the pattern established by Microsoft’s CancellationToken and cannot be created directly; instead, the developer must create a ProgressorSource or CancelableProgressorSource.  
 
 The “source” objects allow you to configure how the progressor will handle progress without exposing these settings to external code, which might access the progressor. The ProgressorSource object exposes the following constructors: 
 
@@ -3026,7 +3068,7 @@ CancelableProgressors require an additional argument that specifies what the can
              bool delayedShow = false);
 ```
 
-### Example Method Implementation Using Cancelation  
+### Example Method Implementation Using Cancellation  
 
 The specialized CancelableProgressor exposes a CancellationToken property that can be used to communicate cancellation. Within the method’s implementation, code running in loops should check the IsCancellationRequested property and exit the method by throwing an OperationCanceledException (which acknowledges the request for cancellation) as demonstrated below:    
 

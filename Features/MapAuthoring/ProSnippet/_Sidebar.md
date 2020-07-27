@@ -14,6 +14,10 @@
 * [Change the Map name](ProSnippets-MapAuthoring#change-the-map-name)<br>
 * [Renames the caption of the pane](ProSnippets-MapAuthoring#renames-the-caption-of-the-pane)<br>
 * [Convert Map to Local Scene](ProSnippets-MapAuthoring#convert-map-to-local-scene)<br>
+* [Get Basemaps](ProSnippets-MapAuthoring#get-basemaps)<br>
+* [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
+* [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
+* [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
 
 #### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
@@ -130,6 +134,7 @@
 * [Construct a point symbol of a specific color, size and shape](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-of-a-specific-color-size-and-shape)<br>
 * [Construct a point symbol from a marker](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-marker)<br>
 * [Construct a point symbol from a file on disk](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-file-on-disk)<br>
+* [Construct a point symbol from a in memory graphic](ProSnippets-MapAuthoring#how-to-construct-a-point-symbol-from-a-in-memory-graphic)<br>
 * [Construct a polygon symbol of specific color and fill style](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-and-fill-style)<br>
 * [Construct a polygon symbol of specific color, fill style and outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-of-specific-color-fill-style-and-outline)<br>
 * [Construct a polygon symbol without an outline](ProSnippets-MapAuthoring#how-to-construct-a-polygon-symbol-without-an-outline)<br>

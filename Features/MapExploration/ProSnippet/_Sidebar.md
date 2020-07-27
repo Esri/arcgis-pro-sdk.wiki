@@ -9,6 +9,7 @@
 * [Test if the view is 3D](ProSnippets-MapExploration#test-if-the-view-is-3d)<br>
 * [Rotate the map view](ProSnippets-MapExploration#rotate-the-map-view)<br>
 * [Clear all selection in an Active map](ProSnippets-MapExploration#clear-all-selection-in-an-active-map)<br>
+* [Calculate Selection tolerance in map units](ProSnippets-MapExploration#calculate-selection-tolerance-in-map-units)<br>
 * [MapView Overlay Control](ProSnippets-MapExploration#mapview-overlay-control)<br>
 
 #### [Layers](ProSnippets-MapExploration#layers)

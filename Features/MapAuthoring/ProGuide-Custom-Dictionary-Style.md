@@ -1,12 +1,12 @@
 This guide is a reference for how to make your own custom dictionary style (which will work in both ArcGIS Pro _and_ Runtime).
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/20/2020
-ArcGIS Pro:    2.5
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 
@@ -45,7 +45,7 @@ These are links to the completed styles (for download) that are made in this gui
 ### Downloads
 
  * Download and install the [DB Browser for SQLite](https://sqlitebrowser.org/). This is **required**.
- * Upgrade ArcGIS Pro to **version 2.5** (only if you want to use primitive overrides)
+ * Upgrade ArcGIS Pro to **version 2.5** or better (only if you want to use primitive overrides)
  * Download a copy of the Runtime custom dictionary style sample: [Restaurants.stylx](https://arcgisruntime.maps.arcgis.com/home/item.html?id=751138a2e0844e06853522d54103222a)
 
 ### Resources

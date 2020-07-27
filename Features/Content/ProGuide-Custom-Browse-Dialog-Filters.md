@@ -1,6 +1,6 @@
 
 Code snippets listed in this guide are also used by the following sample code:
-[OpenItemDialogBrowseFilter sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/OpenItemDialogBrowseFilter)
+[OpenItemDialogBrowseFilter sample code](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Content/OpenItemDialogBrowseFilter)
 
   
 ```
@@ -14,7 +14,7 @@ Visual Studio:         2017, 2019
 .NET Target Framework: 4.8  
 ```
 
-This guide demonstrates how to create a custom browse dialog filter which is used with an OpenItemDialog and SaveItemDialog. These filters allow browsing to specific file types. See the [ProConcepts: Project Items, Browse Dialog Filters topic](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information.
+This guide demonstrates how to create a custom browse dialog filter which is used with an OpenItemDialog and SaveItemDialog. These filters allow browsing to specific file types. See the [ProConcepts: Project Items, Browse Dialog Filters topic](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information.
 
 This topic demonstrates how to make the following browse dialog filters:
 
@@ -29,7 +29,7 @@ This topic demonstrates how to make the following browse dialog filters:
 ### Prerequisites
 
 * Download and install the sample data required for this guide as instructed in ArcGIS Pro SDK Community Samples Releases.
-* Create a new ArcGIS Pro Module Add-in, and name the project CustomBrowseDialogFilters. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
+* Create a new ArcGIS Pro Module Add-in, and name the project CustomBrowseDialogFilters. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to get started.
 
 #### Browse filter to view polygon feature classes in a file geodatabase
 
@@ -238,7 +238,7 @@ In an OpenItemDialog, you can add multiple filters to the filter dropdown list. 
 #### Browse filter to view a custom item
 
 This filter will allow you to view a custom item.<br/>
-**Note:** Custom items are a special type of item that allows 3rd parties to add (or "include") their proprietary file types into Pro and to define the custom behavior, context menu items, etc. for "that" particular content type.  In this example, "customItem" is a type that registered with Pro. [ProConcepts: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)
+**Note:** Custom items are a special type of item that allows 3rd parties to add (or "include") their proprietary file types into Pro and to define the custom behavior, context menu items, etc. for "that" particular content type.  In this example, "customItem" is a type that registered with Pro. [ProConcepts: Custom Items](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)
 
 
 ![Custom Item](https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsFilters/CustomItem.png)

@@ -11,12 +11,14 @@
 * [Obtaining Geodatabase from Project Item](ProSnippets-Geodatabase#obtaining-geodatabase-from-project-item)<br>
 * [Getting Database Connection Properties from a Connection File](ProSnippets-Geodatabase#getting-database-connection-properties-from-a-connection-file)<br>
 * [Obtaining Geodatabase from FeatureLayer](ProSnippets-Geodatabase#obtaining-geodatabase-from-featurelayer)<br>
+* [Executing SQL Statements](ProSnippets-Geodatabase#executing-sql-statements)<br>
 
 #### [Definitions](ProSnippets-Geodatabase#definitions)
 
 * [Obtaining Definition from Geodatabase](ProSnippets-Geodatabase#obtaining-definition-from-geodatabase)<br>
 * [Obtaining List of Defintions from Geodatabase](ProSnippets-Geodatabase#obtaining-list-of-defintions-from-geodatabase)<br>
 * [Obtaining Related Definitions from Geodatabase](ProSnippets-Geodatabase#obtaining-related-definitions-from-geodatabase)<br>
+* [Getting a Table Definition from a Layer](ProSnippets-Geodatabase#getting-a-table-definition-from-a-layer)<br>
 
 #### [Datasets](ProSnippets-Geodatabase#datasets)
 
@@ -67,6 +69,7 @@
 * [Getting Rows related by RelationshipClass](ProSnippets-Geodatabase#getting-rows-related-by-relationshipclass)<br>
 * [Creating a Relationship](ProSnippets-Geodatabase#creating-a-relationship)<br>
 * [Deleting a Relationship](ProSnippets-Geodatabase#deleting-a-relationship)<br>
+* [Using an Insert Cursor](ProSnippets-Geodatabase#using-an-insert-cursor)<br>
 
 #### [Versioning](ProSnippets-Geodatabase#versioning)
 

@@ -1,12 +1,12 @@
 The utility network is a comprehensive framework of functionality in ArcGIS for modeling utility systems such as electric, gas, water, storm water, wastewater, and telecommunications. This topic provides an introduction to the utility network API. It details the classes and methods that query and edit the utility network. The utility network API is commonly used in conjunction with the geodatabase and editing.
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/14/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019  
 ```  
   
@@ -172,7 +172,8 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
 }
 ```
 
-In addition to user-editable feature classes, utility networks also contain several other tables that are available to users. These include the dirty areas table, the errors table, and the subnetworks table. These tables are available to the application developer using the `GetSystemTable()` method on the `UtilityNetwork` class.
+In addition to user-editable feature classes, utility networks also contain several other tables that are available to users. Some examples of these are the dirty areas table, the errors table, and the subnetworks table.
+The [`IsSystemTableSupported()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28852.html) method on the `UtilityNetwork` class can be used to determine if the desired system table exists (these tables can vary depending on the version of the utility network schema).  These tables are then available by using the [`GetSystemTable()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20072.html) method.
     
     
 ## Definition and schema
@@ -257,6 +258,10 @@ When tiers are created using the Add Tier geoprocessing tool, several collection
 | Property | Description |
 | ----------- | --------- |
 | ValidDevices | The device asset types that can be included within subnetworks in this tier |
+| ValidEdgeObjects | The edge object asset types that can be included within subnetworks in this tier |
+| ValidJunctionObjects | The junction object asset types that can be included within subnetworks in this tier |
+| ValidJunctionObjectSubnetworkControllers | The junction object asset types that can serve as subnetwork controllers within this tier |
+| ValidJunctions | The junction asset types that can be included within subnetworks in this tier |
 | ValidLines | The line asset types that can be included within subnetworks in this tier  |
 | ValidSubnetworkControllers | The asset types that can serve as subnetwork controllers within this tier |
 | ValidSubnetworkLines | The asset types that are used to build features in the `SubnetLine` feature class when updating the subnetwork |
@@ -267,6 +272,8 @@ Other subnetwork properties and methods on the `Tier` class are as follows:
 | -----------|:---------|
 | DomainNetwork | Returns the DomainNetwork that contains this tier. |
 | GetDiagramTemplateNames() | Returns the names of the subnetwork diagram templates for this tier.|
+| GetEditModeForSubnetwork | Whether events are fired when updating subnetworks for this tier for a particular version type. Events control whether attribute rules fire. |
+| HasUpdateSubnetworkPolicy | Whether containers and structures are updated when updating subnetworks.|
 | IsDisjointSubnetworkSupported | A disjoint subnetwork contains at least one subnetwork controller that cannot be traversed from its other subnetwork controllers. If this property is false, and the subnetwork is disjointed, calling `Subnetwork.Update()` will result in an error. |
 | TopologyType | The type of subnetworks that are supported. Valid values are `Radial`, and `Mesh`. |
 | TraceConfiguration | The [trace configuration](#trace-configuration) that was set by the Set Subnetwork Definition geoprocessing tool. |
@@ -287,7 +294,7 @@ Utility networks are created from different sources of information. The most obv
 
 Network source objects can be obtained with the `GetNetworkSource()` and `GetNetworkSources()` methods on the UtilityNetworkDefinition class, as well as from the `NetworkSources` property on the DomainNetwork class. `GetNetworkSource()` is used to return a single NetworkSource by name, while `GetNetworkSources()` returns a list of all the network sources on the UtilityNetworkDefinition or DomainNetwork.
 
-The `UsageType` property describes how the table is used in the network. Possible values are `Device`, `Junction`, `Line`, `Assembly`, `SubnetLine`, `StructureJunction`, `StructureLine`, `StructureBoundary`, `SystemJunction`, and `Association`.  
+The `UsageType` property describes how the table is used in the network. Possible values are `Device`, `Junction`, `Line`, `Assembly`, `SubnetLine`, `StructureJunction`, `StructureLine`, `StructureBoundary`, `SystemJunction`, `Association`, `JunctionObject`, `EdgeObject`, `StructureJunctionObject`, and `StructureEdgeObject`.
 
 Finally, the `GetAssetGroup` and `GetAssetGroups` methods return the asset groups for this particular network source. `GetAssetGroup` returns a single asset group by name, while `GetAssetGroups` returns a list of asset groups.
 
@@ -447,7 +454,7 @@ Elements are created using the `CreateElement()` factory methods on the `Utility
 
 If an Element object represents an edge and is being used as input for a trace, the `PercentAlongEdge` property can be used to specify the exact starting point along the edge (0.5 represents a starting point 50% along the edge, starting at the *to* junction).
 
-The `ObjectID` property is only set if the `Element` is created from a `Row` or is returned from a trace.  Otherwise the property returns -1.
+The `ObjectID` property is only set if the `Element` is created from a `Row` or is returned from a trace.  Otherwise the property returns -1. Likewise, calling the `CreateElement` overrides that do not specify a terminal will create an `Element` object without a terminal (no default is set).
 
 ### Fetching a row from an element
 
@@ -513,21 +520,28 @@ Notably, fine-grained access to the topology network is not provided. For instan
 Callers may be able to determine what rows are directly connected, attached, or contained to or from an input row. This method may have applicability for some special case workflows and tools. It is not intended to be used repeatedly to traverse through a network and will perform poorly if used in this way.
 
 ## Associations
+
 The `UtilityNetwork` class contains methods that query and edit associations. For editing, the `UtilityNetwork` class provides methods to create and delete associations. These methods should be wrapped in a transaction like other [low-level editing methods.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#editing-datastores)
 
-| Association Type | Creation | Deletion |
-| -----------|---------|---------  |
-| Connectivity | `AddConnectivityAssociation()` | `DeleteConnectivityAssociation()`  |
-| Containment | `AddContainmentAssociation()` | `DeleteContainmentAssociation()`  |
-| Structural Attachment | `AddStructuralAttachmentAssociation()` | `DeleteStructuralAttachmentAssociation()` |
+Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17474.html) object as a parameter.
 
-In the case of `AddContainmentAssociation()`, a method overload allows the content to be specified as visible outside of container mode.
+ ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
+ 
+ The meaning of the `FromElement` and `ToElement` properties is described in the table below.
+ 
+ | Association Type | FromElement semantics | ToElement semantics |
+ | ------------------------|---------------------------------|-------------------------------|
+ | Containment | Represents the container | Represents the content |
+ | Structural Attachment | Represents the structure | Represents the attached item |
+ | Non-spatial Connectivity | Represents the junction or non-spatial junction object | Represents the non-spatial edge object |
+ 
+ The `IsContainmentVisible` property is only used with containment associations, and the the `PercentAlong` property is only used with junction-edge object midspan connectivity associations.
 
 > Although ideal for [stand-alone applications](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost), using these low-level methods are not recommended in an ArcGIS Pro Add-in. The map is not refreshed by these methods, and the undo/redo stack is not modified. See the [Editor integration](#editor-integration) section for higher-level editing methods designed to integrate with the Pro editor.
 
 The `GetAssociations()` method on the `UtilityNetwork` class allows associations to be returned, given a particular element.
 
-If you wish to retrieve a set of geometries that represent the associations within a given map extent, the `GetAssociationFeatures()` method on the `UtilityNetwork` class can be used.
+If you wish to retrieve a set of geometries that represent the associations within a given map extent, the `GetAssociationFeatures()` method on the `UtilityNetwork` class can be used. This routine only returns geometries from connectivity associations and structural attachment associations.
 
 #### Querying associations vs. querying topology
 Associations are only one of the building blocks that are used to build network topology. Consequently, associations do not form an accurate or complete view of the topology on their own. For instance, features that are connected by geometric coincidence are not returned by association queries. In addition, association queries can return associations that have not yet been validated and are therefore not yet included in the topological index. Conversely, an association query will not return deleted records that still exist in the topological index. However, querying associations is the correct mechanism to use when building an editing tool, as they show the current edited state of the database.
@@ -736,11 +750,19 @@ Custom tracers are created by deriving from the `Tracer` abstract class.
 
 ### Trace arguments
 
-The `TraceArgument` class consolidates trace parameters. Different tracers, including custom tracers, may subclass `TraceArgument`. The base `TraceArgument` class contains properties for starting locations, barriers, result types, and a trace configuration.
+The `TraceArgument` class consolidates trace parameters. Different tracers, including custom tracers, may subclass `TraceArgument`. The base `TraceArgument` class contains properties for starting locations, barriers, filter barriers, result types, and a trace configuration.
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceargument-class-diagram.png "TraceArgument class diagram")
 
-Starting locations are [Elements](#element-class) that specify the starting point of a trace, and barriers (also Elements) prevent a trace from continuing. The [trace configuration](#trace-configuration) is explained later in this topic.
+Starting locations are [Elements](#element-class) that specify the starting point of a trace, while barriers and filter barriers (both also Elements) prevent a trace from continuing. 
+
+Barriers work by preventing traversability, which is done during the initial phase of a trace.  With subnetwork-based traces, they can prevent traversability to the subnetwork controller.  One use case for a barrier from the electric distribution domain would be placing a barrier on a switch to indicate that the switch is open.  This would prevent electricity from reaching areas downstream of that switch.  
+
+Filter barriers are evaluated in a later pass of the tracing algorithm, and can be used to restrict the returned result set without impacting the ability to find the subnetwork controller from a starting point.  One use case for a filter barrier from the gas distribution domain would be using a filter barrier to simulate the location of a squeeze-off when executing a valve isolation trace.  The user could place a filter barrier at the proposed location of the squeeze-off and then verify its impact.
+
+In the absence of barrier and filter barrier elements, users would have switch to a version, edit features, and then validate network topology in order to perform this kind of what-if analysis.
+
+The [trace configuration](#trace-configuration) is explained later in this topic.
 
 The `ResultTypes` property allows you to specify one or more result formats to return. Currently implemented values are `Element`, which returns a set of [elements](#element-class), and `FunctionValue`, which returns a set of function calculation results.
 
@@ -1043,6 +1065,7 @@ The current release supports the following two subclasses of `Result`:
 
 * `ElementResult` contains a list of Element objects that meet the tracing criteria.
 * `FunctionOutputResult` contains a list of FunctionOutput objects. One `FunctionObject` is returned for each [function](#functions) assigned to `TraceConfiguration.Functions`. The `FunctionOutput` class is a set of function-value pairs.
+* `AggegatedGeometryResult` contains a list of geometries.  The `Line` property contains the union of all of the linear features included in the result set.  Likewise, the `Point` property contains the union of all of the point features, and the `Polygon` property contains the union of all of the polygonal features included in the result set.  Returning geometries requires ArcGIS Enterprise 10.8.1 or later.
 
 This code shows how to get the result of the function that was created earlier in this topic to sum the Load attribute.
 
@@ -1580,9 +1603,9 @@ This section includes information about how to edit utility networks in ArcGIS P
 #### Editing associations with EditOperation
 The `EditOperation` class has been extended with methods to create and delete associations. New overloads to `EditOperation.Create()` and `EditOperation.Delete()` take association description objects. These objects describe a connectivity, containment, or structure attachment association to create or delete.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-description-class-hierarchy.png "Association Description classes")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-description-class-diagram.png "Association Description class")
 
-As shown in the class diagrams above, association description objects are created with RowHandle objects. The `RowHandle` class describes a row that is involved in the creation or deletion of an association. Row handles can be created using the following inputs:
+As shown in the class diagram above, association description objects are created with RowHandle objects. The `RowHandle` class describes a row that is involved in the creation or deletion of an association. Row handles can be created using the following inputs:
 
 * UtilityNetwork and Element
 * MapMember and GlobalID
@@ -1595,6 +1618,7 @@ As shown in the class diagrams above, association description objects are create
 Creating an association description with `RowHandle` requires the global IDs of both features. Creating a RowHandle with only an ObjectID could cause an additional query to fetch this GlobalID. Therefore, using the other constructors is preferred.
 
 The following code snippet demonstrates how to build a structural attachment association between a pole and a transformer bank:
+
 ```C#
 // Create edit operation
 
@@ -1603,20 +1627,31 @@ editOperation.Name = "Create structural attachment association";
 
 // Create a RowHandle for the pole
 
-Element poleElement = utilityNetwork.CreateElement(poleAssetType, poleGuid);
+Element poleElement = utilityNetwork.CreateElement(poleAssetType, poleGlobalID);
 RowHandle poleRowHandle = new RowHandle(poleElement, utilityNetwork);
 
 // Create a RowHandle for the transformer bank
 
-Element transformerBankElement = utilityNetwork.CreateElement(transformerBankAssetType, transformerBankGuid);
+Element transformerBankElement = utilityNetwork.CreateElement(transformerBankAssetType, transformerBankGlobalID);
 RowHandle transformerBankRowHandle = new RowHandle(transformerBankElement, utilityNetwork);
 
 // Attach the transformer bank to the pole
 
-StructuralAttachmentAssociationDescription structuralAttachmentAssociationDescription = new StructuralAttachmentAssociationDescription(poleRowHandle, transformerBankRowHandle);
+AssociationDescription structuralAttachmentAssociationDescription = new AssociationDescription(AssociationType.Attachment, poleRowHandle, transformerBankRowHandle);
 editOperation.Create(structuralAttachmentAssociationDescription);
 editOperation.Execute();
 ```
+
+There are many different constructors for the `AssociationDescription` class.  The following table shows which constructors can be used with each association type.
+
+| Association Type                                                                         | Constructors                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Containment                                                                              | `AssociationDescription(AssociationType, RowHandle, RowHandle, isContainmentVisible: bool)`<br>`AssociationDescription(AssociationType, RowHandle, RowHandle)`<br>  Sets containment to be invisible                                                                                                                                                                                                                                                                  |
+| Structural Attachment                                                                    |`AssociationDescription(AssociationType, RowHandle, RowHandle)`                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Junction-Junction                                                                        |`AssociationDescription(AssociationType, RowHandle, RowHandle)`<br>`AssociationDescription(AssociationType, RowHandle, terminalID1: long, RowHandle)`<br>  The first junction uses terminals<br>`AssociationDescription(AssociationType, RowHandle, RowHandle, terminalID2: long)`<br>  The second junction uses terminals<br>`AssociationDescription(AssociationType, RowHandle, terminalID1: long, RowHandle, terminalID2: long)`<br>  Both junctions use terminals |
+| Junction-Edge Object Connectivity From Side<br>Junction-Edge Object Connectivity To Side |`AssociationDescription(AssociationType, RowHandle, RowHandle)`<br>`AssociationDescription(AssociationType, RowHandle, terminalID1: long, RowHandle)`<br>  The first junction uses terminals. Junction-edge object connectivity associations always specify the junction first                                                                                                                                                                                        |
+| Junction-Edge Object Connectivity Midspan                                                | `AssociationDescription(AssociationType, RowHandle, RowHandle, percentAlong: double)`<br>  Midspan junction-edge object connectivity associations do not support terminals. The percentAlong value should be between 0.0 and 1.0 (exclusive)                                                                                                                                                                                                                          |
+
 
 #### Creating features and associations in the same edit operation
 
@@ -1641,7 +1676,7 @@ RowToken poleToken = editOperation.CreateEx(poleLayer, poleAttributes);
 RowHandle poleHandle = new RowHandle(poleToken);
 RowHandle transformerBankHandle = new RowHandle(transformerBankToken);
 
-StructuralAttachmentAssociationDescription poleAttachment = new StructuralAttachmentAssociationDescription(poleHandle, transformerBankHandle);
+AssociationDescription poleAttachment = new AssociationDescription(AssociationType.Attachment, poleHandle, transformerBankHandle);
 
 editOperation.Create(poleAttachment);
 

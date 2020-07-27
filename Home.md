@@ -1,4 +1,4 @@
-## ArcGIS Pro 2.5 SDK for .NET
+## ArcGIS Pro 2.6 SDK for .NET
 Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based on the add-in and configurations extensibility pattern. Leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to write integrated 2D/3D add-ins using Pro’s new APIs.
 
 ********
@@ -15,8 +15,9 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
   * [Core](#core)
   * [Extensions](#extensions)
   * [Extensions with no public API](#extensions-with-no-public-api)
+  * [ArcGIS Pro Extensions Nuget](#arcgis-pro-extensions-nuget)
 * [Release notes](#release-notes) 
-  * [ArcGIS Pro 2.5 SDK for .NET](#arcgis-pro-25-sdk-for-net-1)
+  * [ArcGIS Pro 2.6 SDK for .NET](#arcgis-pro-26-sdk-for-net-1)
      * [What's New](#whats-new)
 * [Previous versions](#previous-versions)
 * [Resources](#resources)
@@ -25,17 +26,17 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
 The requirements for the machine on which you develop your ArcGIS Pro add-ins are listed here. 
 
 **.NET Framework 4.8:**<br/>
-*  With the release of ArcGIS Pro 2.5, the minimum .NET target has been changed from 4.6.1 to 4.8. What does this mean for you and your add-ins?
-      * Existing add-ins, already deployed, will work at 2.5 with no change to their forward compatibility.
-      * New add-ins created at 2.5 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
-      * Existing add-ins which are recompiled at 2.5 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.5.
+*  As with the release of ArcGIS Pro 2.6, the minimum .NET target is now 4.8. What does this mean for you and your add-ins?
+      * Existing add-ins, already deployed, will work at 2.6 with no change to their forward compatibility.
+      * New add-ins created at 2.6 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
+      * Existing add-ins which are recompiled at 2.6 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.6.
 
-Please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information
+To migrate add-ins previously developed with 4.6.1 to 4.8, please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information
 
 
 #### ArcGIS Pro
 
-* ArcGIS Pro 2.5
+* ArcGIS Pro 2.6
 
 #### Supported platforms
 
@@ -53,10 +54,10 @@ Please consult technical support article [How To: Convert a version 2.0 to 2.4 A
 
 #### Third party assemblies
 _**Newtonsoft Json**_
-* At 2.5 ArcGIS Pro is using version 12.0.1 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
+* At 2.6 ArcGIS Pro is using version 12.0.1 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 
 _**CefSharp**_
-* At 2.5 ArcGIS is using version 75.1.141 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
+* At 2.6 ArcGIS is using version 81.3.100 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
 
 Please consult technical support article [How To: Fix compiler error(s) using CefSharp and the ArcGIS Pro SDK ChromiumWebBrowser Control in an add-in](https://support.esri.com/en/Technical-Article/000022628) for more information
 
@@ -209,12 +210,19 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.BusinessAnalyst.dll
 * ArcGIS.Desktop.Charts.dll
 * ArcGIS.Desktop.DataSourcesRaster.dll
+* ArcGIS.Desktop.Defense.dll
 * ArcGIS.Desktop.DefenseMapping.dll
 * ArcGIS.Desktop.Editing.PushPull.dll
 * ArcGIS.Desktop.FullMotionVideo.dll
 * ArcGIS.Desktop.GAWizard.dll
+* ArcGIS.Desktop.GeoProcessing.SAModels.dll
 * ArcGIS.Desktop.Geostatistics.dll
+* ArcGIS.Desktop.Indoors.dll
+* ArcGIS.Desktop.Intelligence.dll
+* ArcGIS.Desktop.Intelligence.Configuration.dll
+* ArcGIS.Desktop.KnowledgeGraph.dll
 * ArcGIS.Desktop.LocationReferencing.dll
+* ArcGIS.Desktop.Maritime.dll
 * ArcGIS.Desktop.Metadata.dll
 * ArcGIS.Desktop.NetworkAnalysis.Facility.dll
 * ArcGIS.Desktop.NetworkAnalysis.NetworkDiagrams.dll
@@ -225,35 +233,50 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 
 Note: Static string resource properties and image resources included within the public API assemblies are for Esri internal use only. They are not intended for use in third-party add-ins. 
 
+### ArcGIS Pro Extensions Nuget
+
+The ArcGIS Pro Extensions NuGet contains all the Pro API assemblies needed to compile your Add-ins and Configurations and offers an alternate way to reference the ArcGIS Pro assemblies in your add-in and configuration over traditional file based references. 
+
+The ArcGIS Pro Extensions NuGet will only work with:
+
+* Visual Studio 2017 update 8 or higher (Professional, Enterprise, and Community Editions)
+* NuGet Package Management format setting in Visual Studio must be PackageReference.
+* As of Pro 2.5, .Net Target Framework must be set to 4.8. This is important if you are adding the Nuget to a pre 2.5 add-in project.
+
+[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+
 ## Release notes 
 
-### ArcGIS Pro 2.5 SDK for .NET
+### ArcGIS Pro 2.6 SDK for .NET
 
-These release notes describe details of the ArcGIS Pro 2.5 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
+These release notes describe details of the ArcGIS Pro 2.6 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
 
 #### What's new
 
-The following functionality is available at the ArcGIS Pro 2.5 SDK for .NET release:
+The following functionality is available at the ArcGIS Pro 2.6 SDK for .NET release:
 
 #### 1. API Enhancements  
 
-**Geometry API:**<br/>
-* Support for writing multipatch features, with the ability to update geometry, and apply materials and textures.
-
-**Content API**<br/>
-* New custom search and browse filters.
- 
 **Map Authoring API:**<br/>
-* Layer rendering enhancements.
+* Support for inserting and managing graphic and text elements, including element selection, grouping, alignment, distribution and ordering.
+
+**Editing API**<br/>
+* Enhancements to edit events and snapping to allow snapping to be set by layer.
+
+**Parcel Fabric API Pre-Release:**<br/>
+* Additional updates for this Internal Pre-release API, including testing layer participation in the fabric and creating and clearing parcel records.
+
+**Custom Settings:**<br/>
+* Developers can now store custom application settings for add-ins in the Roaming profile.
 
 **Other API Enhancements:**<br/>
-* New classes and methods available in the Editing, Geodatabase, Mapping, and Raster APIs.
+* New classes and methods available in the Editing, Geodatabase, Framework, Geometry, and Mapping APIs.
 
 **.NET Framework 4.8:**<br/>
-*  With the release of ArcGIS Pro 2.5, the minimum .NET target has been changed from 4.6.1 to 4.8. What does this mean for you and your add-ins?
-      * Existing add-ins, already deployed, will work at 2.5 with no change to their forward compatibility.
-      * New add-ins created at 2.5 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
-      * Existing add-ins which are recompiled at 2.5 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.5..
+*  As with the release of ArcGIS Pro 2.5, the minimum .NET target is now 4.8. What does this mean for you and your add-ins?
+      * Existing add-ins, already deployed, will work at 2.6 with no change to their forward compatibility.
+      * New add-ins created at 2.6 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
+      * Existing add-ins which are recompiled at 2.6 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.6.
 
 Please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information
 
@@ -267,19 +290,18 @@ There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get u
 Updates to the SDK Resources include, but are not limited to:
 
 * [ProConcepts: Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
-* [ProGuide: Custom Dictionary Style](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Dictionary-Style)
-* [ProConcepts: Content and Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
-* [ProConcepts: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Custom-Items)
-* [ProGuide: Custom Items](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items)
-* [ProGuide: Custom Browse Dialog Filters](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Browse-Dialog-Filters)
-* [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
-* [ProSnippets: Browse Dialog Filters](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Browse-Dialog-Filters)
-* [ArcGIS Pro TypeID Reference](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-TypeID-Reference)
+* [ProConcepts: Distributing Add-Ins Online](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Distributing-Add-Ins-Online)
+* [ProConcepts: Asynchronous Programming in ArcGIS Pro](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
+* [ProSnippets: GraphicsLayers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-GraphicsLayers)
+* [ProConcepts GraphicsLayers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-GraphicsLayers)
+* [ProConcepts: Editing](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Editing)
+* [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
 * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
-* The API Changes section of the [What’s New for Developers 2.5](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page. 
+* The API Changes section of the [What’s New for Developers 2.6](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page. 
 
 ## Previous versions
 
+* [ArcGIS Pro 2.5 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.5.0.22081)
 * [ArcGIS Pro 2.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.4.0.19948)
 * [ArcGIS Pro 2.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.3.0.15769)
 * [ArcGIS Pro 2.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.2.0.12813)
@@ -298,7 +320,7 @@ Updates to the SDK Resources include, but are not limited to:
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.5.0.22081)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.6.0.24783)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>

@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  1/16/2020  
-ArcGIS Pro:            2.5  
+Date:                  7/9/2020  
+ArcGIS Pro:            2.6  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -23,11 +23,11 @@ Visual Studio:         2017, 2019
 
 ```xml
 <DockPaneSets>
- <insertDockPaneSet id="esri_DockPaneReset_bookmarks" caption="Reset pane for Bookmarks">
-  <DockPaneID refID="esri_mapping_showBookmarksWindow"/>
-  <DockPaneID refID="esri_core_contentsDockPane"/>
- </insertDockPaneSet>
- </DockPaneSets>
+  <insertDockPaneSet id="esri_DockPaneReset_bookmarks" caption="Reset pane for Bookmarks">
+    <DockPaneID refID="esri_mapping_showBookmarksWindow" />
+    <DockPaneID refID="esri_core_contentsDockPane" />
+  </insertDockPaneSet>
+</DockPaneSets>
 ```
   
 ### Button: Removing a core button from the ribbon

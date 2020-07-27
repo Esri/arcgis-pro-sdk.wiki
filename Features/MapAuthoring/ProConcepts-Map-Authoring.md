@@ -6,12 +6,12 @@ The Mapping functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.
 
 
 ```
-Language:      C# and Visual Basic
+Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -31,6 +31,8 @@ Visual Studio: 2017, 2019
  * [Colorizers](#colorizers)
  * [Layer Files and Layer Packages](#layer-files-and-layer-packages)
  * [Querying features or rows using IDisplayTable](#querying-features-or-rows-using-idisplaytable)
+ * [Display Filters](#display-filters)
+    * [Modifying Display Filters](#modifying-display-filters)
  * [Replacing data sources](#replacing-data-sources)
  * [Styles](#styles)
     * [Upgrading styles](#upgrading-styles)
@@ -250,7 +252,7 @@ CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
 
-There are more examples of Renderers in the [Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
+There are more examples of Renderers in the [Map Authoring](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.
@@ -465,6 +467,102 @@ int i = 0;
 while (rows.MoveNext()) i++;
 ```
 
+## Display Filters
+Display filters are scale-dependent queries that specify which features of a layer are drawn at which scale ranges on a map. Display filters are ideal for use with dense feature datasets that have a large number of features being drawn at small scales. This can make it difficult to visually interpret the data and makes the layer slow to draw.  Display filters differ from definition queries in the following two main ways:
+
+  * Display filters affect the display of features only. Non-visible features that are excluded from the display by a display filter are still accessible by the layer for queries and selection. Filtered records will also still show up in the attribute table view. Definition queries, on the other hand, filter features _entirely from the layer_.
+  * Display filters are scale dependent and are mutually exclusive. Scale ranges for display filters cannot overlap. Definition queries, meanwhile, can include or exclude the same sets of overlapping features depending on the nature of the underlying definition query filter.
+
+Note: Some general information about Display Filters can be found here: [ArcGIS Pro Use Display Filters](https://pro.arcgis.com/en/pro-app/help/mapping/layer-properties/display-filters.htm)
+
+### Modifying Display Filters  
+
+You can create and apply Display Filters to a feature layer using `CIMDisplayFilter`, part of the feature layer CIM (Cartographic Information Model) definition. Create a `CIMDisplayFilter` for each scale range that will be filtered. Set the`MinScale` and `MaxScale` properties of the CIMDisplayFilter to specify the scale range of the filter and provide a `WhereClause` to do the actual filtering (of features). Display filter scale ranges should not overlap.
+
+In the following code snippet, a display filter is configured with an array of `CIMDisplayFilters` specifying different flow rates to show at different, consecutive, scale ranges for a hydrology dataset. The display filters are controlling the feature density at different scales without impacting the symbology or the underlying features:
+
+```cs
+     //Create a list of Display Filters
+     var arrayDisplayFilters = new List<CIMDisplayFilter>()
+     {
+          new CIMDisplayFilter{ Name = "StreamOrder > 6", 
+                  WhereClause = "StreamOrder > 6", MinScale= 0, MaxScale=50000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 5", 
+                  WhereClause = "StreamOrder > 5", MinScale= 50000000, MaxScale=20000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 4", 
+                  WhereClause = "StreamOrder > 4", MinScale= 20000000, MaxScale=5000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 3", 
+                  WhereClause = "StreamOrder > 3", MinScale= 5000000, MaxScale=1000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 2", 
+                  WhereClause = "StreamOrder > 2", MinScale= 1000000, MaxScale=100000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 1", 
+                  WhereClause = "StreamOrder > 1", MinScale= 100000, MaxScale=24000},
+     };
+```
+
+The display filters are applied via the layer CIM Definition `CIMFeatureLayer.DisplayFilters`* collection property. To use the display filter, the layer's `CIMFeatureLayer.EnableDisplayFilters` property, also on the CIM definition, must be set to **true**. Changes to the CIM are applied with a `featureLayer.SetDefinition(...);` call. A complete example is shown below:
+
+
+```cs
+  //Get the Hydrology layer from the TOC
+  var hydrologyLyr = MapView.Active.Map.FindLayers("Hydrology").First() as FeatureLayer;
+  await QueuedTask.Run(() => {
+
+     //Get the CIM Definition
+     var cimDefn = hydrologyLyr.GetDefinition() as CIMFeatureLayer;
+
+     //Create a list of Display Filters
+     var arrayDisplayFilters = new List<CIMDisplayFilter>()
+     {
+          new CIMDisplayFilter{ Name = "StreamOrder > 6", 
+                  WhereClause = "StreamOrder > 6", MinScale= 0, MaxScale=50000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 5", 
+                  WhereClause = "StreamOrder > 5", MinScale= 50000000, MaxScale=20000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 4", 
+                  WhereClause = "StreamOrder > 4", MinScale= 20000000, MaxScale=5000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 3", 
+                  WhereClause = "StreamOrder > 3", MinScale= 5000000, MaxScale=1000000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 2", 
+                  WhereClause = "StreamOrder > 2", MinScale= 1000000, MaxScale=100000},
+          new CIMDisplayFilter{ Name = "StreamOrder > 1", 
+                  WhereClause = "StreamOrder > 1", MinScale= 100000, MaxScale=24000},
+     };
+
+     //apply the display filter collection to the CIM definition
+     cimDefn.DisplayFilters = arrayDisplayFilters.ToArray();
+     //make sure display filters are enabled
+     cimDefn.EnableDisplayFilters = true;
+
+     //apply the change to the CIM - note "filtered" features still show up in the attribute
+     //table view and are available for query and selection...
+     hydrologyLyr.SetDefinition(cimDefn);
+
+  });
+```
+
+>&#42; CIMFeatureLayer.DisplayFilters can be null when EnableDisplayFilters is false.
+
+
+To remove display filters, delete the relevant CIMDisplayFilter(s) from the layer DisplayFilters collection. To turn display filters "off", set the EnableDisplayFilters property to **false**. Any changes to the CIM must always be applied via a `SetDefinition(...)` call.
+
+
+The below screenshots show the same USA hydrology dataset, from the snippet above, being drawn at different scale ranges and symbolized by flow volume with no display filter. Notice that the feature density obscures any meaningful information on the map at small scales:
+
+![DetailedHydrology](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
+
+With the display filters applied, more and more features are progressively displayed as the map scale changes (and is "zoomed in"). At the smallest scales, only the rivers with the largest flow rates are displayed ("StreamOrder > 6"):
+  
+![MajorRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
+
+At larger scales, the query of the relevant display filter (for "that" scale range) allows smaller flow-rate rivers to be draw, progressively adding to the map detail as the map is "zoomed in" ("StreamOrder > 4"):
+
+![SmallerRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
+
+Finally, at the largest scales, the display filters allow all features to draw, regardless of their flow rate attribution:  
+
+![allRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
+
+A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
 ## Replacing data sources
 There are numerous reasons why data sources need to be repaired or redirected to different locations. The idea of making these changes manually in every affected map document can be overwhelming. Methods are available with Map, Layer, and StandaloneTable classes to make these changes programmatically. You have control of updating data sources for individual map members, or you can update those that have a common workspace all at once.

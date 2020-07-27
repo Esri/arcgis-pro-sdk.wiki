@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          1/10/2020
-ArcGIS Pro:    2.5
+Date:          7/7/2020
+ArcGIS Pro:    2.6
 Visual Studio: 2017, 2019
 ```
 
@@ -65,6 +65,7 @@ The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element in your Ad
 - The ArcGIS Pro SDK documentation includes a list of all out-of-box DAML Ids in the [ArcGIS Pro DAML ID Reference](../wiki/ArcGIS-Pro-DAML-ID-Reference)
 - Use the ArcGIS "Pro Generate DAML Ids" utility [ArcGIS Pro SDK for .NET utilities](../wiki#arcgis-pro-sdk-for-net-utilities)
 - Use the "[Show command IDs on ScreenTips](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm#ESRI_SECTION1_DBA13BD852CF4974849CC1B5AB85FF7F)" option in the "[Customize the ribbon options](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm)" dialog within ArcGIS Pro to view the Ids on the tooltip of each command.  
+- New at Pro 2.6, you can search for DAML ids along with caption in the Customize the ribbon options page in ArcGIS Pro.
 With the proper DAML Id, for the example below is using "esri_mapping_bookmarksNavigateGallery" which brings up the Bookmarks Navigation dialog, simply add command buttons to your add-in by using the refID attribute in the button tag and reference the DAML Id.
 
 In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navigation" command follow these steps:

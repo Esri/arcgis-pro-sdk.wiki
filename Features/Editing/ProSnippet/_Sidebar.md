@@ -31,6 +31,11 @@
 * [Edit Operation add attachment via RowToken](ProSnippets-Editing#edit-operation-add-attachment-via-rowtoken)<br>
 * [SetOnUndone, SetOnRedone, SetOnComitted](ProSnippets-Editing#setonundone-setonredone-setoncomitted)<br>
 
+#### [Enable Editing](ProSnippets-Editing#enable-editing)
+
+* [Enable Editing](ProSnippets-Editing#enable-editing)<br>
+* [Disable Editing](ProSnippets-Editing#disable-editing)<br>
+
 #### [Row Events](ProSnippets-Editing#row-events)
 
 * [Stop a delete](ProSnippets-Editing#stop-a-delete)<br>
@@ -49,6 +54,19 @@
 
 * [Read and Write blob fields with the attribute inspector](ProSnippets-Editing#read-and-write-blob-fields-with-the-attribute-inspector)<br>
 * [Read and Write blob fields with a row cursor in a callback](ProSnippets-Editing#read-and-write-blob-fields-with-a-row-cursor-in-a-callback)<br>
+
+#### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
+
+* [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
+
+#### [Snapping](ProSnippets-Editing#snapping)
+
+* [Configure Snapping (Turn Snapping on or off)](ProSnippets-Editing#configure-snapping-turn-snapping-on-or-off)<br>
+* [Configure Snapping (Application SnapModes)](ProSnippets-Editing#configure-snapping-application-snapmodes)<br>
+* [Configure Snapping (Layer Snappability)](ProSnippets-Editing#configure-snapping-layer-snappability)<br>
+* [Configure Snapping (LayerSnapModes)](ProSnippets-Editing#configure-snapping-layersnapmodes)<br>
+* [Configure Snapping (Combined Example)](ProSnippets-Editing#configure-snapping-combined-example)<br>
+* [Snap Options](ProSnippets-Editing#snap-options)<br>
 
 #### [Undo / Redo](ProSnippets-Editing#undo--redo)
 

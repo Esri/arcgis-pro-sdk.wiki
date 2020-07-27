@@ -13,4 +13,5 @@
 * [Duplicate parcels](ProSnippets-ParcelFabric#duplicate-parcels)<br>
 * [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
+* [Check if a layer has a parcel fabric source](ProSnippets-ParcelFabric#check-if-a-layer-has-a-parcel-fabric-source)<br>
 
