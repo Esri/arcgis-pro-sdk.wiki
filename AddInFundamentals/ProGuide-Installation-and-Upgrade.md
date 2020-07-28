@@ -73,6 +73,12 @@ If you do not have the **Automatically update extensions** option checked in Vis
 1. Verify that the new ArcGIS Pro SDK for .NET templates and utilities are updated in Visual Studio by checking the version of the packages on the **Extensions and Updates** (_Visual Studio 2017_) or the **Manage Extensions** (_Visual Studio 2019_) dialog box in Visual Studio.  
     ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
 
+**Note:** There is a known issue with using auto updates in the Visual Studio 2019 **Community Edition**.  [Visual Studio 2019 Automatic Update not working](https://developercommunity.visualstudio.com/content/problem/848202/visual-studio-2019-automatic-update-not-working.html)
+
+If you encounter this issue you can:
+* [Uninstall ArcGIS Pro SDK](#uninstall-arcgis-pro-sdk-for-net) using the Manage Extensions dialog.
+* [Install ArcGIS Pro SDK](#install-arcgis-pro-sdk-for-net) from the Visual Studio marketplace.
+
 ## Uninstall ArcGIS Pro SDK for .NET
 
 1. Start Visual Studio.  
