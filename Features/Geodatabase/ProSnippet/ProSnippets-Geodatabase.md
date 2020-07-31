@@ -1057,6 +1057,59 @@ public async Task QueryTableJoinWithVersionedData()
     }
   });
 }
+```
+  
+### Checking a field value for null
+```cs
+var val = row[field.Name];
+if (val is DBNull || val == null)
+{
+  // field value is null
+}
+else
+{
+  // field value is not null
+}
+```
+  
+### Get domain string from a field
+```cs
+public string GetDomainStringFromField(Row row, Field field)
+{
+  // Get the table and table definition from the Row
+  using (Table table = row.GetTable())
+  using (TableDefinition tableDefinition = table.GetDefinition())
+  {
+    // Get name of subtype field
+    string subtypeFieldName = tableDefinition.GetSubtypeField();
+
+    // Get subtype, if any
+    Subtype subtype = null;
+
+    if (subtypeFieldName.Length != 0)
+    {
+      // Get value of subtype field for this row
+      var varSubtypeCode = row[subtypeFieldName];
+      long subtypeCode = (long)varSubtypeCode ;
+
+      // Get subtype for this row
+      subtype = tableDefinition.GetSubtypes().First(x => x.GetCode() == subtypeCode);
+    }
+
+    // Get the coded value domain for this field
+    CodedValueDomain domain = field.GetDomain(subtype) as CodedValueDomain;
+
+    // Return the text string for this field
+    if (domain != null)
+    {
+      return domain.GetName(row[field.Name]);
+    }
+    else
+    {
+      return row[field.Name].ToString();
+    }
+  }
+}
 
 ```
   
@@ -1345,6 +1398,11 @@ public async Task ModifyingAFeature()
     MessageBox.Show(message);
 }
 
+```
+  
+### Writing a value into a Guid column
+```cs
+row[field.Name] = "{" + guid.ToString() + "}";
 ```
   
 ### Deleting a Row/Feature
