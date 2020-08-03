@@ -22,7 +22,7 @@ var gl_param = new GraphicsLayerCreationParams { Name = "Graphics Layer" };
 QueuedTask.Run(() =>
 {
   //By default will be added to the top of the TOC
-  var grahicsLayer = LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map);
+  var graphicsLayer = LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map);
 
   //Add to the bottom of the TOC
   LayerFactory.Instance.CreateLayer<ArcGIS.Desktop.Mapping.GraphicsLayer>(gl_param, map,
@@ -39,8 +39,8 @@ QueuedTask.Run(() =>
 ### Accessing GraphicsLayer
 ```cs
 //get the first graphics layer in the map's collection of graphics layers
-var grahicsLayer = map.GetLayersAsFlattenedList().OfType<ArcGIS.Desktop.Mapping.GraphicsLayer>().FirstOrDefault();
-if (grahicsLayer != null)
+var graphicsLayer = map.GetLayersAsFlattenedList().OfType<ArcGIS.Desktop.Mapping.GraphicsLayer>().FirstOrDefault();
+if (graphicsLayer != null)
 {
   //TODO...use the graphics layer      
 }
