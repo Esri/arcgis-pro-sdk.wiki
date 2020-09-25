@@ -119,7 +119,7 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
 
 ### Configuration Element
 
-There can only be on Configuration element per DAML. The Configuration element has three optional attributes: _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_
+There can only be one Configuration element per DAML. The Configuration element has three optional attributes: _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_
 
 **blockCustomizeDialog**
 Default value: false
