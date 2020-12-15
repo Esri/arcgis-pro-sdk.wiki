@@ -2,6 +2,9 @@
 
 ### ProSnippets: Content
 
+
+#### [Project](ProSnippets-Content#project)
+
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
 * [Create new project using Pro's default settings](ProSnippets-Content#create-new-project-using-pros-default-settings)<br>
@@ -12,11 +15,14 @@
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
 * [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
+* [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close project](ProSnippets-Content#close-project)<br>
-* [Adds item to the current project](ProSnippets-Content#adds-item-to-the-current-project)<br>
 * [Add a new map to a project](ProSnippets-Content#how-to-add-a-new-map-to-a-project)<br>
-* [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
+
+#### [Project Items](ProSnippets-Content#project-items)
+
+* [Adds item to the current project](ProSnippets-Content#adds-item-to-the-current-project)<br>
 * [Get all the project items](ProSnippets-Content#get-all-the-project-items)<br>
 * [Gets all the "MapProjectItems"](ProSnippets-Content#gets-all-the-mapprojectitems)<br>
 * [Gets a specific "MapProjectItem"](ProSnippets-Content#gets-a-specific-mapprojectitem)<br>
@@ -41,6 +47,9 @@
 * [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+
+#### [Metadata](ProSnippets-Content#metadata)
+
 * [Item: Get its IMetadata interface](ProSnippets-Content#item-get-its-imetadata-interface)<br>
 * [Item: Get an item's metadata: GetXML](ProSnippets-Content#item-get-an-items-metadata-getxml)<br>
 * [Item: Set the metadata of an item: SetXML](ProSnippets-Content#item-set-the-metadata-of-an-item-setxml)<br>
@@ -55,4 +64,15 @@
 * [Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-html-savemetadataashtml)<br>
 * [Item: Save the metadata of the current item using customized XSLT: SaveMetadataAsUsingCustomXSLT](ProSnippets-Content#item-save-the-metadata-of-the-current-item-using-customized-xslt-savemetadataasusingcustomxslt)<br>
 * [Item: Upgrade the metadata of the current item: UpgradeMetadata](ProSnippets-Content#item-upgrade-the-metadata-of-the-current-item-upgrademetadata)<br>
+
+#### [Project Units](ProSnippets-Content#project-units)
+
+* [Get The Full List of All Available Unit Formats](ProSnippets-Content#get-the-full-list-of-all-available-unit-formats)<br>
+* [Get The List of Unit Formats for the Current Project](ProSnippets-Content#get-the-list-of-unit-formats-for-the-current-project)<br>
+* [Get A Specific List of Unit Formats for the Current Project](ProSnippets-Content#get-a-specific-list-of-unit-formats-for-the-current-project)<br>
+* [Get The List of Default Formats for the Current Project](ProSnippets-Content#get-the-list-of-default-formats-for-the-current-project)<br>
+* [Get A Specific Default Unit Format for the Current Project](ProSnippets-Content#get-a-specific-default-unit-format-for-the-current-project)<br>
+* [Set a Specific List of Unit Formats for the Current Project](ProSnippets-Content#set-a-specific-list-of-unit-formats-for-the-current-project)<br>
+* [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
+* [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
 

@@ -1,11 +1,11 @@
 
 ```
 Language:              C#  
-Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
+Subject:               Framework, Content, CoreHost, Editing, Geodatabase, Geodatabase, Geometry, Geometry, Geoprocessing, GraphicsLayers, Layouts, Layouts, MapAuthoring, MapAuthoring, MapAuthoring, MapAuthoring, MapExploration, Sharing, UtilityNetwork, ParcelFabric, Raster, SceneLayers, StreamLayers, Tasks, WorkflowManager  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -69,6 +69,9 @@ The following ProSnippets are available:
 * [Defining controls in DAML with Pro Styles](ProSnippets-Framework#defining-controls-in-daml-with-pro-styles)<br>
  
 ### Content Snippets
+
+#### [Project](ProSnippets-Content#project)
+
 * [New project](ProSnippets-Content#new-project)<br>
 * [New project with specified name](ProSnippets-Content#new-project-with-specified-name)<br>
 * [Create new project using Pro's default settings](ProSnippets-Content#create-new-project-using-pros-default-settings)<br>
@@ -79,11 +82,14 @@ The following ProSnippets are available:
 * [Get location of current project](ProSnippets-Content#get-location-of-current-project)<br>
 * [Get the project's default gdb path](ProSnippets-Content#get-the-projects-default-gdb-path)<br>
 * [Save project](ProSnippets-Content#save-project)<br>
+* [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
 * [SaveAs project](ProSnippets-Content#saveas-project)<br>
 * [Close project](ProSnippets-Content#close-project)<br>
-* [Adds item to the current project](ProSnippets-Content#adds-item-to-the-current-project)<br>
 * [Add a new map to a project](ProSnippets-Content#how-to-add-a-new-map-to-a-project)<br>
-* [Check if project needs to be saved](ProSnippets-Content#check-if-project-needs-to-be-saved)<br>
+
+#### [Project Items](ProSnippets-Content#project-items)
+
+* [Adds item to the current project](ProSnippets-Content#adds-item-to-the-current-project)<br>
 * [Get all the project items](ProSnippets-Content#get-all-the-project-items)<br>
 * [Gets all the "MapProjectItems"](ProSnippets-Content#gets-all-the-mapprojectitems)<br>
 * [Gets a specific "MapProjectItem"](ProSnippets-Content#gets-a-specific-mapprojectitem)<br>
@@ -108,6 +114,9 @@ The following ProSnippets are available:
 * [Select project containers (for use with SelectItemAsync)](ProSnippets-Content#select-project-containers-for-use-with-selectitemasync)<br>
 * [ProjectItem: Get an Item or Find an Item](ProSnippets-Content#projectitem-get-an-item-or-find-an-item)<br>
 * [Select an item in the Catalog pane](ProSnippets-Content#select-an-item-in-the-catalog-pane)<br>
+
+#### [Metadata](ProSnippets-Content#metadata)
+
 * [Item: Get its IMetadata interface](ProSnippets-Content#item-get-its-imetadata-interface)<br>
 * [Item: Get an item's metadata: GetXML](ProSnippets-Content#item-get-an-items-metadata-getxml)<br>
 * [Item: Set the metadata of an item: SetXML](ProSnippets-Content#item-set-the-metadata-of-an-item-setxml)<br>
@@ -122,6 +131,17 @@ The following ProSnippets are available:
 * [Item: Save the metadata of the current item as HTML: SaveMetadataAsHTML](ProSnippets-Content#item-save-the-metadata-of-the-current-item-as-html-savemetadataashtml)<br>
 * [Item: Save the metadata of the current item using customized XSLT: SaveMetadataAsUsingCustomXSLT](ProSnippets-Content#item-save-the-metadata-of-the-current-item-using-customized-xslt-savemetadataasusingcustomxslt)<br>
 * [Item: Upgrade the metadata of the current item: UpgradeMetadata](ProSnippets-Content#item-upgrade-the-metadata-of-the-current-item-upgrademetadata)<br>
+
+#### [Project Units](ProSnippets-Content#project-units)
+
+* [Get The Full List of All Available Unit Formats](ProSnippets-Content#get-the-full-list-of-all-available-unit-formats)<br>
+* [Get The List of Unit Formats for the Current Project](ProSnippets-Content#get-the-list-of-unit-formats-for-the-current-project)<br>
+* [Get A Specific List of Unit Formats for the Current Project](ProSnippets-Content#get-a-specific-list-of-unit-formats-for-the-current-project)<br>
+* [Get The List of Default Formats for the Current Project](ProSnippets-Content#get-the-list-of-default-formats-for-the-current-project)<br>
+* [Get A Specific Default Unit Format for the Current Project](ProSnippets-Content#get-a-specific-default-unit-format-for-the-current-project)<br>
+* [Set a Specific List of Unit Formats for the Current Project](ProSnippets-Content#set-a-specific-list-of-unit-formats-for-the-current-project)<br>
+* [Set the Defaults for the Project Unit Formats](ProSnippets-Content#set-the-defaults-for-the-project-unit-formats)<br>
+* [Update Unit Formats for the Project](ProSnippets-Content#update-unit-formats-for-the-project)<br>
  
 ### CoreHost Snippets
 * [Initializing Core Host](ProSnippets-CoreHost#initializing-core-host)<br>
@@ -146,6 +166,7 @@ The following ProSnippets are available:
 * [Move features](ProSnippets-Editing#move-features)<br>
 * [Move feature to a specific coordinate](ProSnippets-Editing#move-feature-to-a-specific-coordinate)<br>
 * [Edit Operation Planarize Features](ProSnippets-Editing#edit-operation-planarize-features)<br>
+* [Edit Operation ParallelOffset](ProSnippets-Editing#edit-operation-paralleloffset)<br>
 * [Edit Operation Reshape Features](ProSnippets-Editing#edit-operation-reshape-features)<br>
 * [Edit Operation Rotate Features](ProSnippets-Editing#edit-operation-rotate-features)<br>
 * [Edit Operation Scale Features](ProSnippets-Editing#edit-operation-scale-features)<br>
@@ -183,6 +204,10 @@ The following ProSnippets are available:
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
+* [Listen to the sketch modified event](ProSnippets-Editing#listen-to-the-sketch-modified-event)<br>
+* [Listen to the before sketch completed event and modify the sketch](ProSnippets-Editing#listen-to-the-before-sketch-completed-event-and-modify-the-sketch)<br>
+* [Listen to the sketch completed event](ProSnippets-Editing#listen-to-the-sketch-completed-event)<br>
+* [Custom construction tool that fires sketch events](ProSnippets-Editing#custom-construction-tool-that-fires-sketch-events)<br>
 
 #### [Snapping](ProSnippets-Editing#snapping)
 
@@ -263,6 +288,8 @@ The following ProSnippets are available:
 * [Evaluating a QueryDef on a single table](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-single-table)<br>
 * [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
 * [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
+* [Evaluating a QueryDef on a INNER join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-inner-join)<br>
+* [Evaluating a QueryDef on a nested (INNER & OUTER) join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-nested-inner--outer-join)<br>
 * [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
@@ -270,7 +297,10 @@ The following ProSnippets are available:
 * [Create QueryDescription from a query for an SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-an-sqlite-database-table)<br>
 * [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
 * [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
+* [Joining two tables from different geodatabases](ProSnippets-Geodatabase#joining-two-tables-from-different-geodatabases)<br>
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
+* [Checking a field value for null](ProSnippets-Geodatabase#checking-a-field-value-for-null)<br>
+* [Get domain string from a field](ProSnippets-Geodatabase#get-domain-string-from-a-field)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 
@@ -278,6 +308,7 @@ The following ProSnippets are available:
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
+* [Writing a value into a Guid column](ProSnippets-Geodatabase#writing-a-value-into-a-guid-column)<br>
 * [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
 * [Obtaining a memory stream to modify or create Attachment data](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
@@ -297,6 +328,25 @@ The following ProSnippets are available:
 * [Working with Versions](ProSnippets-Geodatabase#working-with-versions)<br>
 * [Working with the Default Version](ProSnippets-Geodatabase#working-with-the-default-version)<br>
 * [Creating a Version](ProSnippets-Geodatabase#creating-a-version)<br>
+* [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
+
+#### [DDL](ProSnippets-Geodatabase#ddl)
+
+* [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
+* [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
+* [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>
+* [Deleting a Feature Class](ProSnippets-Geodatabase#deleting-a-feature-class)<br>
+* [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
+* [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
+ 
+#### Geodatabase-etTopology Snippets
+* [OpenTopologyAndProcessDefinition](ProSnippets-etTopology#opentopologyandprocessdefinition)<br>
+* [GetTopologyRules](ProSnippets-etTopology#gettopologyrules)<br>
+* [ValidateTopology](ProSnippets-etTopology#validatetopology)<br>
+* [GetTopologyErrors](ProSnippets-etTopology#gettopologyerrors)<br>
+* [MarkAndUnmarkAsErrors](ProSnippets-etTopology#markandunmarkaserrors)<br>
+* [ExploreTopologyGraph](ProSnippets-etTopology#exploretopologygraph)<br>
+* [FindClosestElement](ProSnippets-etTopology#findclosestelement)<br>
  
 ### Geometry Snippets
 
@@ -355,6 +405,8 @@ The following ProSnippets are available:
 * [Enumerate the parts of a Polygon](ProSnippets-Geometry#enumerate-the-parts-of-a-polygon)<br>
 * [Get the segments of a Polygon](ProSnippets-Geometry#get-the-segments-of-a-polygon)<br>
 * [Build a donut polygon](ProSnippets-Geometry#build-a-donut-polygon)<br>
+* [Create an N-sided regular polygon](ProSnippets-Geometry#create-an-n-sided-regular-polygon)<br>
+* [Get the exterior rings of a polygon - polygon.GetExteriorRing](ProSnippets-Geometry#get-the-exterior-rings-of-a-polygon---polygongetexteriorring)<br>
 
 #### [Envelope](ProSnippets-Geometry#envelope)
 
@@ -412,6 +464,7 @@ The following ProSnippets are available:
 * [Construct Multipatch](ProSnippets-Geometry#construct-multipatch)<br>
 * [Construct Multipatch via MultipatchBuilderEx](ProSnippets-Geometry#construct-multipatch-via-multipatchbuilderex)<br>
 * [Construct Multipatch from another Multipatch](ProSnippets-Geometry#construct-multipatch-from-another-multipatch)<br>
+* [Construct Multipoint from a 3D model file](ProSnippets-Geometry#construct-multipoint-from-a-3d-model-file)<br>
 * [Create BasicMaterial](ProSnippets-Geometry#create-basicmaterial)<br>
 * [Create BasicMaterial with JPEG texture](ProSnippets-Geometry#create-basicmaterial-with-jpeg-texture)<br>
 * [Create BasicMaterial with Uncompressed texture](ProSnippets-Geometry#create-basicmaterial-with-uncompressed-texture)<br>
@@ -424,7 +477,6 @@ The following ProSnippets are available:
 
 * [Get the individual parts of a multipart feature](ProSnippets-Geometry#get-the-individual-parts-of-a-multipart-feature)<br>
 * [Get the outermost rings of a polygon](ProSnippets-Geometry#get-the-outermost-rings-of-a-polygon)<br>
-* [Determine if a polygon ring is an outer ring or an inner ring](ProSnippets-Geometry#determine-if-a-polygon-ring-is-an-outer-ring-or-an-inner-ring)<br>
 
 #### [Retrieve Geometry from Geodatabase](ProSnippets-Geometry#retrieve-geometry-from-geodatabase)
 
@@ -437,97 +489,6 @@ The following ProSnippets are available:
 * [Import and Export Geometries to EsriShape](ProSnippets-Geometry#import-and-export-geometries-to-esrishape)<br>
 * [Import and Export Geometries to JSON](ProSnippets-Geometry#import-and-export-geometries-to-json)<br>
 * [Import and Export Geometries to XML](ProSnippets-Geometry#import-and-export-geometries-to-xml)<br>
-
-#### [GeometryEngine functions](ProSnippets-Geometry#geometryengine-functions)
-
-* [Accelerate Geometries](ProSnippets-Geometry#accelerate-geometries)<br>
-* [Determine area of a polygon](ProSnippets-Geometry#determine-area-of-a-polygon)<br>
-* [Determine the boundary of a multi-part Polygon](ProSnippets-Geometry#determine-the-boundary-of-a-multi-part-polygon)<br>
-* [Buffer a MapPoint](ProSnippets-Geometry#buffer-a-mappoint)<br>
-* [Buffer a Circular Arc](ProSnippets-Geometry#buffer-a-circular-arc)<br>
-* [Buffer multiple MapPoints](ProSnippets-Geometry#buffer-multiple-mappoints)<br>
-* [Buffer many different Geometry Types](ProSnippets-Geometry#buffer-many-different-geometry-types)<br>
-* [Interpolate Z values on a polyline](ProSnippets-Geometry#interpolate-z-values-on-a-polyline)<br>
-* [Interpolate M values on a polygon](ProSnippets-Geometry#interpolate-m-values-on-a-polygon)<br>
-* [Center an envelope around X,Y](ProSnippets-Geometry#center-an-envelope-around-xy)<br>
-* [Find the centroid of geometries](ProSnippets-Geometry#find-the-centroid-of-geometries)<br>
-* [Clip a Polyline](ProSnippets-Geometry#clip-a-polyline)<br>
-* [Clip a Polyline by a Polygon](ProSnippets-Geometry#clip-a-polyline-by-a-polygon)<br>
-* [Polygon contains MapPoints, Polylines, Polygons](ProSnippets-Geometry#polygon-contains-mappoints-polylines-polygons)<br>
-* [Determine convex hull](ProSnippets-Geometry#determine-convex-hull)<br>
-* [Determine if two geometries cross](ProSnippets-Geometry#determine-if-two-geometries-cross)<br>
-* [Cut a geometry with a polyline](ProSnippets-Geometry#cut-a-geometry-with-a-polyline)<br>
-* [Densify by Length](ProSnippets-Geometry#densify-by-length)<br>
-* [Difference between two Polygons](ProSnippets-Geometry#difference-between-two-polygons)<br>
-* [Determine if two Geometries are disjoint](ProSnippets-Geometry#determine-if-two-geometries-are-disjoint)<br>
-* [Determine distance between two Geometries](ProSnippets-Geometry#determine-distance-between-two-geometries)<br>
-* [Determine 3D distance between two Geometries](ProSnippets-Geometry#determine-3d-distance-between-two-geometries)<br>
-* [Expand envelopes](ProSnippets-Geometry#expand-envelopes)<br>
-* [Extend a polyline](ProSnippets-Geometry#extend-a-polyline)<br>
-* [Calculate the Geodesic Area of a polygon](ProSnippets-Geometry#calculate-the-geodesic-area-of-a-polygon)<br>
-* [Create a buffer polygon at the specified geodesic distance](ProSnippets-Geometry#create-a-buffer-polygon-at-the-specified-geodesic-distance)<br>
-* [Determine geodesic distance between two Geometries](ProSnippets-Geometry#determine-geodesic-distance-between-two-geometries)<br>
-* [GeodesicEllipse](ProSnippets-Geometry#geodesicellipse)<br>
-* [GeodesicSector](ProSnippets-Geometry#geodesicsector)<br>
-* [GeodeticDensifyByDeviation - polyline](ProSnippets-Geometry#geodeticdensifybydeviation---polyline)<br>
-* [GeodeticDensifyByLength - polygon](ProSnippets-Geometry#geodeticdensifybylength---polygon)<br>
-* [Perform Geodetic Move on a set of MapPoints](ProSnippets-Geometry#perform-geodetic-move-on-a-set-of-mappoints)<br>
-* [Retrieve coordinate systems](ProSnippets-Geometry#retrieve-coordinate-systems)<br>
-* [Retrieve system geographic transformations](ProSnippets-Geometry#retrieve-system-geographic-transformations)<br>
-* [Get Sub-curve of a polyline or polygon](ProSnippets-Geometry#get-sub-curve-of-a-polyline-or-polygon)<br>
-* [GraphicBuffer](ProSnippets-Geometry#graphicbuffer)<br>
-* [GraphicBuffer Many](ProSnippets-Geometry#graphicbuffer-many)<br>
-* [Intersection between two Polylines](ProSnippets-Geometry#intersection-between-two-polylines)<br>
-* [Intersection between two Polygons](ProSnippets-Geometry#intersection-between-two-polygons)<br>
-* [Determine label point for a Polygon](ProSnippets-Geometry#determine-label-point-for-a-polygon)<br>
-* [Get the minimum and maximum M values - GetMinMaxM](ProSnippets-Geometry#get-the-minimum-and-maximum-m-values---getminmaxm)<br>
-* [Determine whether Ms are monotonic and whether ascending or descending - GetMMonotonic](ProSnippets-Geometry#determine-whether-ms-are-monotonic-and-whether-ascending-or-descending---getmmonotonic)<br>
-* [Get a multipoint corresponding to the locations where the specified M values occur along the geometry - GetPointsAtM](ProSnippets-Geometry#get-a-multipoint-corresponding-to-the-locations-where-the-specified-m-values-occur-along-the-geometry---getpointsatm)<br>
-* [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-Geometry#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
-* [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-Geometry#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
-* [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-Geometry#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
-* [Insert M value at the given distance - InsertMAtDistance](ProSnippets-Geometry#insert-m-value-at-the-given-distance---insertmatdistance)<br>
-* [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-Geometry#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
-* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-Geometry#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
-* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-Geometry#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
-* [Move a MapPoint](ProSnippets-Geometry#move-a-mappoint)<br>
-* [Move a z-aware MapPoint](ProSnippets-Geometry#move-a-z-aware-mappoint)<br>
-* [Move a Polyline](ProSnippets-Geometry#move-a-polyline)<br>
-* [MovePointAlongLine](ProSnippets-Geometry#movepointalongline)<br>
-* [Separate components of a geometry into single component geometries](ProSnippets-Geometry#separate-components-of-a-geometry-into-single-component-geometries)<br>
-* [Nearest Point versus Nearest Vertex](ProSnippets-Geometry#nearest-point-versus-nearest-vertex)<br>
-* [Determine Nearest Point in 3D](ProSnippets-Geometry#determine-nearest-point-in-3d)<br>
-* [Calculate a geometry offset from the source](ProSnippets-Geometry#calculate-a-geometry-offset-from-the-source)<br>
-* [Determine if geometries overlap](ProSnippets-Geometry#determine-if-geometries-overlap)<br>
-* [Project from WGS84 to WebMercator](ProSnippets-Geometry#project-from-wgs84-to-webmercator)<br>
-* [Project from WGS84](ProSnippets-Geometry#project-from-wgs84)<br>
-* [QueryNormal](ProSnippets-Geometry#querynormal)<br>
-* [QueryPoint](ProSnippets-Geometry#querypoint)<br>
-* [QueryPointAndDistance](ProSnippets-Geometry#querypointanddistance)<br>
-* [QueryTangent](ProSnippets-Geometry#querytangent)<br>
-* [Reflect a polygon about a line](ProSnippets-Geometry#reflect-a-polygon-about-a-line)<br>
-* [Determine relationship between two geometries](ProSnippets-Geometry#determine-relationship-between-two-geometries)<br>
-* [Replace NaN Zs in a polygon](ProSnippets-Geometry#replace-nan-zs-in-a-polygon)<br>
-* [Reverse the order of points in a Polygon](ProSnippets-Geometry#reverse-the-order-of-points-in-a-polygon)<br>
-* [Rotate a MapPoint](ProSnippets-Geometry#rotate-a-mappoint)<br>
-* [Rotate a Polyline](ProSnippets-Geometry#rotate-a-polyline)<br>
-* [Scale a geometry](ProSnippets-Geometry#scale-a-geometry)<br>
-* [Set all Zs in a polyline](ProSnippets-Geometry#set-all-zs-in-a-polyline)<br>
-* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-Geometry#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
-* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-Geometry#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
-* [SideBuffer](ProSnippets-Geometry#sidebuffer)<br>
-* [SideBuffer Many](ProSnippets-Geometry#sidebuffer-many)<br>
-* [Simplify a polygon](ProSnippets-Geometry#simplify-a-polygon)<br>
-* [Simplify a polyline with intersections, overlaps](ProSnippets-Geometry#simplify-a-polyline-with-intersections-overlaps)<br>
-* [Split multipart at point](ProSnippets-Geometry#split-multipart-at-point)<br>
-* [Polygon touches another Polygon](ProSnippets-Geometry#polygon-touches-another-polygon)<br>
-* [Transform2D](ProSnippets-Geometry#transform2d)<br>
-* [Transform3D](ProSnippets-Geometry#transform3d)<br>
-* [Union two MapPoints - creates a Multipoint](ProSnippets-Geometry#union-two-mappoints---creates-a-multipoint)<br>
-* [Union two Polygons](ProSnippets-Geometry#union-two-polygons)<br>
-* [Union many Polylines](ProSnippets-Geometry#union-many-polylines)<br>
-* [Union many Polygons](ProSnippets-Geometry#union-many-polygons)<br>
-* [MapPoints, Polylines, Polygons within Polygon](ProSnippets-Geometry#mappoints-polylines-polygons-within-polygon)<br>
 
 #### [Transformations](ProSnippets-Geometry#transformations)
 
@@ -563,14 +524,112 @@ The following ProSnippets are available:
 * [AreaUnit - How many Square meters in various units](ProSnippets-Geometry#areaunit---how-many-square-meters-in-various-units)<br>
 * [AreaUnit - Create an AreaUnit](ProSnippets-Geometry#areaunit---create-an-areaunit)<br>
  
+#### Geometry-GeometryEngine Snippets
+
+#### [GeometryEngine functions](ProSnippets-GeometryEngine#geometryengine-functions)
+
+* [Accelerate Geometries](ProSnippets-GeometryEngine#accelerate-geometries)<br>
+* [Determine area of a polygon](ProSnippets-GeometryEngine#determine-area-of-a-polygon)<br>
+* [Determine the boundary of a multi-part Polygon](ProSnippets-GeometryEngine#determine-the-boundary-of-a-multi-part-polygon)<br>
+* [Buffer a MapPoint](ProSnippets-GeometryEngine#buffer-a-mappoint)<br>
+* [Buffer a Circular Arc](ProSnippets-GeometryEngine#buffer-a-circular-arc)<br>
+* [Buffer multiple MapPoints](ProSnippets-GeometryEngine#buffer-multiple-mappoints)<br>
+* [Buffer many different Geometry Types](ProSnippets-GeometryEngine#buffer-many-different-geometry-types)<br>
+* [Interpolate Z values on a polyline](ProSnippets-GeometryEngine#interpolate-z-values-on-a-polyline)<br>
+* [Interpolate M values on a polygon](ProSnippets-GeometryEngine#interpolate-m-values-on-a-polygon)<br>
+* [Center an envelope around X,Y](ProSnippets-GeometryEngine#center-an-envelope-around-xy)<br>
+* [Find the centroid of geometries](ProSnippets-GeometryEngine#find-the-centroid-of-geometries)<br>
+* [Clip a Polyline](ProSnippets-GeometryEngine#clip-a-polyline)<br>
+* [Clip a Polyline by a Polygon](ProSnippets-GeometryEngine#clip-a-polyline-by-a-polygon)<br>
+* [Construct a Point at a distance and angle from an existing Point](ProSnippets-GeometryEngine#construct-a-point-at-a-distance-and-angle-from-an-existing-point)<br>
+* [Construct a Polygon from a set of Polylines](ProSnippets-GeometryEngine#construct-a-polygon-from-a-set-of-polylines)<br>
+* [Polygon contains MapPoints, Polylines, Polygons](ProSnippets-GeometryEngine#polygon-contains-mappoints-polylines-polygons)<br>
+* [Determine convex hull](ProSnippets-GeometryEngine#determine-convex-hull)<br>
+* [Determine if two geometries cross](ProSnippets-GeometryEngine#determine-if-two-geometries-cross)<br>
+* [Cut a geometry with a polyline](ProSnippets-GeometryEngine#cut-a-geometry-with-a-polyline)<br>
+* [Densify by Length](ProSnippets-GeometryEngine#densify-by-length)<br>
+* [Difference between two Polygons](ProSnippets-GeometryEngine#difference-between-two-polygons)<br>
+* [Determine if two Geometries are disjoint](ProSnippets-GeometryEngine#determine-if-two-geometries-are-disjoint)<br>
+* [Determine distance between two Geometries](ProSnippets-GeometryEngine#determine-distance-between-two-geometries)<br>
+* [Determine 3D distance between two Geometries](ProSnippets-GeometryEngine#determine-3d-distance-between-two-geometries)<br>
+* [Expand envelopes](ProSnippets-GeometryEngine#expand-envelopes)<br>
+* [Extend a polyline](ProSnippets-GeometryEngine#extend-a-polyline)<br>
+* [Calculate the Geodesic Area of a polygon](ProSnippets-GeometryEngine#calculate-the-geodesic-area-of-a-polygon)<br>
+* [Create a buffer polygon at the specified geodesic distance](ProSnippets-GeometryEngine#create-a-buffer-polygon-at-the-specified-geodesic-distance)<br>
+* [Determine geodesic distance between two Geometries](ProSnippets-GeometryEngine#determine-geodesic-distance-between-two-geometries)<br>
+* [GeodesicEllipse](ProSnippets-GeometryEngine#geodesicellipse)<br>
+* [GeodesicSector](ProSnippets-GeometryEngine#geodesicsector)<br>
+* [GeodeticDensifyByDeviation - polyline](ProSnippets-GeometryEngine#geodeticdensifybydeviation---polyline)<br>
+* [GeodeticDensifyByLength - polygon](ProSnippets-GeometryEngine#geodeticdensifybylength---polygon)<br>
+* [Perform Geodetic Move on a set of MapPoints](ProSnippets-GeometryEngine#perform-geodetic-move-on-a-set-of-mappoints)<br>
+* [Retrieve coordinate systems](ProSnippets-GeometryEngine#retrieve-coordinate-systems)<br>
+* [Retrieve system geographic transformations](ProSnippets-GeometryEngine#retrieve-system-geographic-transformations)<br>
+* [Get Sub-curve of a polyline or polygon](ProSnippets-GeometryEngine#get-sub-curve-of-a-polyline-or-polygon)<br>
+* [GraphicBuffer](ProSnippets-GeometryEngine#graphicbuffer)<br>
+* [GraphicBuffer Many](ProSnippets-GeometryEngine#graphicbuffer-many)<br>
+* [Intersection between two Polylines](ProSnippets-GeometryEngine#intersection-between-two-polylines)<br>
+* [Intersection between two Polygons](ProSnippets-GeometryEngine#intersection-between-two-polygons)<br>
+* [Determine label point for a Polygon](ProSnippets-GeometryEngine#determine-label-point-for-a-polygon)<br>
+* [Get the minimum and maximum M values - GetMinMaxM](ProSnippets-GeometryEngine#get-the-minimum-and-maximum-m-values---getminmaxm)<br>
+* [Determine whether Ms are monotonic and whether ascending or descending - GetMMonotonic](ProSnippets-GeometryEngine#determine-whether-ms-are-monotonic-and-whether-ascending-or-descending---getmmonotonic)<br>
+* [Get a multipoint corresponding to the locations where the specified M values occur along the geometry - GetPointsAtM](ProSnippets-GeometryEngine#get-a-multipoint-corresponding-to-the-locations-where-the-specified-m-values-occur-along-the-geometry---getpointsatm)<br>
+* [Get a polyline corresponding to the subcurves between specified M values - GetSubCurveBetweenMs](ProSnippets-GeometryEngine#get-a-polyline-corresponding-to-the-subcurves-between-specified-m-values---getsubcurvebetweenms)<br>
+* [Get line segments corresponding to the normal at the locations where the specified M values occur along the geometry - GetNormalsAtM](ProSnippets-GeometryEngine#get-line-segments-corresponding-to-the-normal-at-the-locations-where-the-specified-m-values-occur-along-the-geometry---getnormalsatm)<br>
+* [Set M values to the cumulative length from the start of the multipart - SetMsAsDistance](ProSnippets-GeometryEngine#set-m-values-to-the-cumulative-length-from-the-start-of-the-multipart---setmsasdistance)<br>
+* [Insert M value at the given distance - InsertMAtDistance](ProSnippets-GeometryEngine#insert-m-value-at-the-given-distance---insertmatdistance)<br>
+* [Calibrate M values using M values from input points - CalibrateByMs](ProSnippets-GeometryEngine#calibrate-m-values-using-m-values-from-input-points---calibratebyms)<br>
+* [Generates M values by linear interpolation over a range of points - InterpolateMsBetween](ProSnippets-GeometryEngine#generates-m-values-by-linear-interpolation-over-a-range-of-points---interpolatemsbetween)<br>
+* [Set Ms at the beginning and end of the geometry and interpolate M values between the two values - SetAndInterpolateMsBetween](ProSnippets-GeometryEngine#set-ms-at-the-beginning-and-end-of-the-geometry-and-interpolate-m-values-between-the-two-values---setandinterpolatemsbetween)<br>
+* [Move a MapPoint](ProSnippets-GeometryEngine#move-a-mappoint)<br>
+* [Move a z-aware MapPoint](ProSnippets-GeometryEngine#move-a-z-aware-mappoint)<br>
+* [Move a Polyline](ProSnippets-GeometryEngine#move-a-polyline)<br>
+* [MovePointAlongLine](ProSnippets-GeometryEngine#movepointalongline)<br>
+* [Separate components of a geometry into single component geometries](ProSnippets-GeometryEngine#separate-components-of-a-geometry-into-single-component-geometries)<br>
+* [Nearest Point versus Nearest Vertex](ProSnippets-GeometryEngine#nearest-point-versus-nearest-vertex)<br>
+* [Determine Nearest Point in 3D](ProSnippets-GeometryEngine#determine-nearest-point-in-3d)<br>
+* [Calculate a geometry offset from the source](ProSnippets-GeometryEngine#calculate-a-geometry-offset-from-the-source)<br>
+* [Determine if geometries overlap](ProSnippets-GeometryEngine#determine-if-geometries-overlap)<br>
+* [Project from WGS84 to WebMercator](ProSnippets-GeometryEngine#project-from-wgs84-to-webmercator)<br>
+* [Project from WGS84](ProSnippets-GeometryEngine#project-from-wgs84)<br>
+* [QueryNormal](ProSnippets-GeometryEngine#querynormal)<br>
+* [QueryPoint](ProSnippets-GeometryEngine#querypoint)<br>
+* [QueryPointAndDistance](ProSnippets-GeometryEngine#querypointanddistance)<br>
+* [QueryTangent](ProSnippets-GeometryEngine#querytangent)<br>
+* [Reflect a polygon about a line](ProSnippets-GeometryEngine#reflect-a-polygon-about-a-line)<br>
+* [Determine relationship between two geometries](ProSnippets-GeometryEngine#determine-relationship-between-two-geometries)<br>
+* [Replace NaN Zs in a polygon](ProSnippets-GeometryEngine#replace-nan-zs-in-a-polygon)<br>
+* [Reverse the order of points in a Polygon](ProSnippets-GeometryEngine#reverse-the-order-of-points-in-a-polygon)<br>
+* [Rotate a MapPoint](ProSnippets-GeometryEngine#rotate-a-mappoint)<br>
+* [Rotate a Polyline](ProSnippets-GeometryEngine#rotate-a-polyline)<br>
+* [Scale a geometry](ProSnippets-GeometryEngine#scale-a-geometry)<br>
+* [Set all Zs in a polyline](ProSnippets-GeometryEngine#set-all-zs-in-a-polyline)<br>
+* [Calculate area of geometry on surface of Earth's ellipsoid - ShapePreservingArea](ProSnippets-GeometryEngine#calculate-area-of-geometry-on-surface-of-earths-ellipsoid---shapepreservingarea)<br>
+* [Calculate length of geometry on surface of Earth's ellipsoid - ShapePreservingLength](ProSnippets-GeometryEngine#calculate-length-of-geometry-on-surface-of-earths-ellipsoid---shapepreservinglength)<br>
+* [SideBuffer](ProSnippets-GeometryEngine#sidebuffer)<br>
+* [SideBuffer Many](ProSnippets-GeometryEngine#sidebuffer-many)<br>
+* [Simplify a polygon](ProSnippets-GeometryEngine#simplify-a-polygon)<br>
+* [Simplify a polyline with intersections, overlaps](ProSnippets-GeometryEngine#simplify-a-polyline-with-intersections-overlaps)<br>
+* [Slice a Polygon into equal parts](ProSnippets-GeometryEngine#slice-a-polygon-into-equal-parts)<br>
+* [Split multipart at point](ProSnippets-GeometryEngine#split-multipart-at-point)<br>
+* [Polygon touches another Polygon](ProSnippets-GeometryEngine#polygon-touches-another-polygon)<br>
+* [Transform2D](ProSnippets-GeometryEngine#transform2d)<br>
+* [Transform3D](ProSnippets-GeometryEngine#transform3d)<br>
+* [Union two MapPoints - creates a Multipoint](ProSnippets-GeometryEngine#union-two-mappoints---creates-a-multipoint)<br>
+* [Union two Polygons](ProSnippets-GeometryEngine#union-two-polygons)<br>
+* [Union many Polylines](ProSnippets-GeometryEngine#union-many-polylines)<br>
+* [Union many Polygons](ProSnippets-GeometryEngine#union-many-polygons)<br>
+* [MapPoints, Polylines, Polygons within Polygon](ProSnippets-GeometryEngine#mappoints-polylines-polygons-within-polygon)<br>
+ 
 ### Geoprocessing Snippets
 * [Execute a Model tool](ProSnippets-Geoprocessing#how-to-execute-a-model-tool)<br>
 * [Set Geoprocessing extent environment](ProSnippets-Geoprocessing#set-geoprocessing-extent-environment)<br>
 * [Open a script tool dialog in Geoprocessing pane](ProSnippets-Geoprocessing#open-a-script-tool-dialog-in-geoprocessing-pane)<br>
 * [Get Geoprocessing project items](ProSnippets-Geoprocessing#get-geoprocessing-project-items)<br>
 * [Stop a featureclass created with GP from automatically adding to the map](ProSnippets-Geoprocessing#stop-a-featureclass-created-with-gp-from-automatically-adding-to-the-map)<br>
+* [GPExecuteToolFlags.AddToHistory will add the execution messages to Hisotry](ProSnippets-Geoprocessing#gpexecutetoolflagsaddtohistory-will-add-the-execution-messages-to-hisotry)<br>
 * [Multi Ring Buffer](ProSnippets-Geoprocessing#multi-ring-buffer)<br>
 * [Non-blocking execution of a Geoprocessing tool](ProSnippets-Geoprocessing#non-blocking-execution-of-a-geoprocessing-tool)<br>
+* [Pass parameter with multiple or complex input values](ProSnippets-Geoprocessing#how-to-pass-parameter-with-multiple-or-complex-input-values)<br>
  
 ### GraphicsLayers Snippets
 * [Create GraphicsLayer](ProSnippets-GraphicsLayers#create-graphicslayer)<br>
@@ -583,6 +642,7 @@ The following ProSnippets are available:
 * [Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#graphic-element-using-cimgraphic)<br>
 * [Graphic Element using CIMSymbol](ProSnippets-GraphicsLayers#graphic-element-using-cimsymbol)<br>
 * [Text Graphic Element](ProSnippets-GraphicsLayers#text-graphic-element)<br>
+* [Bulk Graphics creation](ProSnippets-GraphicsLayers#bulk-graphics-creation)<br>
 
 #### [Graphic Elements Selection](ProSnippets-GraphicsLayers#graphic-elements-selection)
 
@@ -626,6 +686,10 @@ The following ProSnippets are available:
 
 #### [Create Layout Elements](ProSnippets-Layouts#create-layout-elements)
 
+* [Create Element using the CIMElement](ProSnippets-Layouts#create-element-using-the-cimelement)<br>
+* [Create Graphic Element using CIMGraphic](ProSnippets-Layouts#create-graphic-element-using-cimgraphic)<br>
+* [Create Graphic Element using CIMSymbol](ProSnippets-Layouts#create-graphic-element-using-cimsymbol)<br>
+* [Bulk Element creation](ProSnippets-Layouts#bulk-element-creation)<br>
 * [Create point graphic with symbology](ProSnippets-Layouts#create-point-graphic-with-symbology)<br>
 * [Create line graphic with symbology](ProSnippets-Layouts#create-line-graphic-with-symbology)<br>
 * [Create rectangle graphic with simple symbology](ProSnippets-Layouts#create-rectangle-graphic-with-simple-symbology)<br>
@@ -645,12 +709,28 @@ The following ProSnippets are available:
 #### [Layout Elements & Selection](ProSnippets-Layouts#layout-elements--selection)
 
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
+* [Find layout elements](ProSnippets-Layouts#find-layout-elements)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>
 * [Get element selection count](ProSnippets-Layouts#get-element-selection-count)<br>
 * [Set element selection](ProSnippets-Layouts#set-element-selection)<br>
-* [Clear the layout selection](ProSnippets-Layouts#clear-the-layout-selection)<br>
+* [UnSelect elements on the Layout](ProSnippets-Layouts#unselect-elements-on-the-layout)<br>
+* [UnSelect elements on the LayoutView](ProSnippets-Layouts#unselect-elements-on-the-layoutview)<br>
+* [Clear the selection in a layout view](ProSnippets-Layouts#clear-the-selection-in-a-layout-view)<br>
+* [Clear the selection in a layout](ProSnippets-Layouts#clear-the-selection-in-a-layout)<br>
+* [Copy Layout Elements](ProSnippets-Layouts#copy-layout-elements)<br>
+* [Delete Layout Elements](ProSnippets-Layouts#delete-layout-elements)<br>
 * [Delete an element or elements on a layout](ProSnippets-Layouts#delete-an-element-or-elements-on-a-layout)<br>
+* [Zoom to elements](ProSnippets-Layouts#zoom-to-elements)<br>
 * [Set halo property of north arrow](ProSnippets-Layouts#set-halo-property-of-north-arrow)<br>
+
+#### [Grouping and Ordering Graphic Elements](ProSnippets-Layouts#grouping-and-ordering-graphic-elements)
+
+* [Group Graphic Elements](ProSnippets-Layouts#group-graphic-elements)<br>
+* [Un-Group Graphic Elements](ProSnippets-Layouts#un-group-graphic-elements)<br>
+* [Parent of GroupElement](ProSnippets-Layouts#parent-of-groupelement)<br>
+* [Children in a Group Element](ProSnippets-Layouts#children-in-a-group-element)<br>
+* [Ordering: Send backward and Bring forward](ProSnippets-Layouts#ordering-send-backward-and-bring-forward)<br>
+* [Get Z-Order](ProSnippets-Layouts#get-z-order)<br>
 
 #### [Update Layout Elements](ProSnippets-Layouts#update-layout-elements)
 
@@ -661,6 +741,10 @@ The following ProSnippets are available:
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
 
+#### [Layout Metadata](ProSnippets-Layouts#layout-metadata)
+
+* [Layout Metadata](ProSnippets-Layouts#layout-metadata)<br>
+
 #### [Layout MapFrame](ProSnippets-Layouts#layout-mapframe)
 
 * [Change the map associated with a map frame](ProSnippets-Layouts#change-the-map-associated-with-a-map-frame)<br>
@@ -668,6 +752,8 @@ The following ProSnippets are available:
 * [Zoom map frame to extent of a single layer](ProSnippets-Layouts#zoom-map-frame-to-extent-of-a-single-layer)<br>
 * [Change map frame extent to selected features in multiple layers](ProSnippets-Layouts#change-map-frame-extent-to-selected-features-in-multiple-layers)<br>
 * [Change map frame extent to single feature with 15 percent buffer](ProSnippets-Layouts#change-map-frame-extent-to-single-feature-with-15-percent-buffer)<br>
+* [Translates a point in page coordinates to a point in map coordinates.](ProSnippets-Layouts#translates-a-point-in-page-coordinates-to-a-point-in-map-coordinates)<br>
+* [Translates a point in map coordinates to a point in page coordinates](ProSnippets-Layouts#translates-a-point-in-map-coordinates-to-a-point-in-page-coordinates)<br>
 
 #### [Layout MapSeries](ProSnippets-Layouts#layout-mapseries)
 
@@ -706,6 +792,20 @@ The following ProSnippets are available:
 
 * [Get a report template](ProSnippets-Reports#get-a-report-template)<br>
 * [Get a report styling](ProSnippets-Reports#get-a-report-styling)<br>
+
+#### [Element Factory](ProSnippets-Reports#element-factory)
+
+* [Find the active report view](ProSnippets-Reports#find-the-active-report-view)<br>
+* [Refresh the report view](ProSnippets-Reports#refresh-the-report-view)<br>
+* [Select all elements](ProSnippets-Reports#select-all-elements)<br>
+* [Zoom to selected elements](ProSnippets-Reports#zoom-to-selected-elements)<br>
+* [Clear element selection](ProSnippets-Reports#clear-element-selection)<br>
+* [Zoom to whole page](ProSnippets-Reports#zoom-to-whole-page)<br>
+* [Select elements](ProSnippets-Reports#select-elements)<br>
+* [Get selected elements](ProSnippets-Reports#get-selected-elements)<br>
+* [Refresh report view](ProSnippets-Reports#refresh-report-view)<br>
+* [Zoom to](ProSnippets-Reports#zoom-to)<br>
+* [Zoom to page width](ProSnippets-Reports#zoom-to-page-width)<br>
  
 ### MapAuthoring Snippets
 
@@ -724,6 +824,14 @@ The following ProSnippets are available:
 * [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
 * [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
 * [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
+* [Get the Current Map Location Unit](ProSnippets-MapAuthoring#get-the-current-map-location-unit)<br>
+* [Get the Available List of Map Location Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-location-units)<br>
+* [Format a Location Using the Current Map Location Unit](ProSnippets-MapAuthoring#format-a-location-using-the-current-map-location-unit)<br>
+* [Set the Location Unit for the Current Map](ProSnippets-MapAuthoring#set-the-location-unit-for-the-current-map)<br>
+* [Get the Current Map Elevation Unit](ProSnippets-MapAuthoring#get-the-current-map-elevation-unit)<br>
+* [Get the Available List of Map Elevation Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-elevation-units)<br>
+* [Format an Elevation Using the Current Map Elevation Unit](ProSnippets-MapAuthoring#format-an-elevation-using-the-current-map-elevation-unit)<br>
+* [Set the Elevation Unit for the Current Map](ProSnippets-MapAuthoring#set-the-elevation-unit-for-the-current-map)<br>
 
 #### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
@@ -733,6 +841,7 @@ The following ProSnippets are available:
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Add MapNotes to the active map](ProSnippets-MapAuthoring#add-mapnotes-to-the-active-map)<br>
 * [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
 * [Create a new SubTypeGroupLayer](ProSnippets-MapAuthoring#create-a-new-subtypegrouplayer)<br>
 * [Create layer from a lyrx file](ProSnippets-MapAuthoring#create-layer-from-a-lyrx-file)<br>
@@ -748,6 +857,7 @@ The following ProSnippets are available:
 * [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
+* [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
 * [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
@@ -756,6 +866,7 @@ The following ProSnippets are available:
 * [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
 * [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
+* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
@@ -766,6 +877,11 @@ The following ProSnippets are available:
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Create and apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-and-apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+
+#### [Metadata](ProSnippets-MapAuthoring#metadata)
+
+* [Get and Set Map Metadata](ProSnippets-MapAuthoring#get-and-set-map-metadata)<br>
+* [Layer Metadata](ProSnippets-MapAuthoring#layer-metadata)<br>
 
 #### [Renderers](ProSnippets-MapAuthoring#renderers)
 
@@ -820,6 +936,28 @@ The following ProSnippets are available:
 * [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+
+#### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
+
+* [Connect to a Device Location Source](ProSnippets-MapAuthoring#connect-to-a-device-location-source)<br>
+* [Get the Current Device Location Source](ProSnippets-MapAuthoring#get-the-current-device-location-source)<br>
+* [Close the Current Device Location Source](ProSnippets-MapAuthoring#close-the-current-device-location-source)<br>
+* [Get Current Device Location Source and Properties](ProSnippets-MapAuthoring#get-current-device-location-source-and-properties)<br>
+* [Update Properties on the Current Device Location Source](ProSnippets-MapAuthoring#update-properties-on-the-current-device-location-source)<br>
+
+#### [Map Device Location Options](ProSnippets-MapAuthoring#map-device-location-options)
+
+* [Enable/Disable Current Device Location Source For the Map](ProSnippets-MapAuthoring#enabledisable-current-device-location-source-for-the-map)<br>
+* [Get Current Map Device Location Options](ProSnippets-MapAuthoring#get-current-map-device-location-options)<br>
+* [Check if The Current Device Location Is Enabled On The Map](ProSnippets-MapAuthoring#check-if-the-current-device-location-is-enabled-on-the-map)<br>
+* [Set Current Map Device Location Options](ProSnippets-MapAuthoring#set-current-map-device-location-options)<br>
+* [Zoom/Pan The Map To The Most Recent Location](ProSnippets-MapAuthoring#zoompan-the-map-to-the-most-recent-location)<br>
+* [Add the Most Recent Location To A Graphics Layer](ProSnippets-MapAuthoring#add-the-most-recent-location-to-a-graphics-layer)<br>
+* [Subscribe to Location Snapshot event](ProSnippets-MapAuthoring#subscribe-to-location-snapshot-event)<br>
+
+#### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
+
+* [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
 
 #### [Style Management](ProSnippets-MapAuthoring#style-management)
 
@@ -876,7 +1014,10 @@ The following ProSnippets are available:
 * [Create Annotation Construction Tool](ProSnippets-Annotation#create-annotation-construction-tool)<br>
 * [Update Annotation Text via attribute. Caveat: The TEXTSTRING Anno attribute must exist](ProSnippets-Annotation#update-annotation-text-via-attribute-caveat-the-textstring-anno-attribute-must-exist)<br>
 * [Rotate or Move the Annotation](ProSnippets-Annotation#rotate-or-move-the-annotation)<br>
+* [Get the Annotation Text Graphic](ProSnippets-Annotation#get-the-annotation-text-graphic)<br>
 * [Change Annotation Text Graphic](ProSnippets-Annotation#change-annotation-text-graphic)<br>
+* [Get the Outline Geometry for an Annotation](ProSnippets-Annotation#get-the-outline-geometry-for-an-annotation)<br>
+* [Get the Mask Geometry for an Annotation](ProSnippets-Annotation#get-the-mask-geometry-for-an-annotation)<br>
  
 #### MapAuthoring-Labeling Snippets
 * [Get the active map's labeling engine - Maplex or Standard labeling engine](ProSnippets-Labeling#get-the-active-maps-labeling-engine---maplex-or-standard-labeling-engine)<br>
@@ -891,6 +1032,84 @@ The following ProSnippets are available:
 * [Modify label Rotation (Point geometry)](ProSnippets-Labeling#modify-label-rotation-point-geometry)<br>
 * [Spread labels across Polygon geometry](ProSnippets-Labeling#spread-labels-across-polygon-geometry)<br>
 * [Modify label's Leader Line Anchor point properties (Polygon geometry)](ProSnippets-Labeling#modify-labels-leader-line-anchor-point-properties-polygon-geometry)<br>
+ 
+#### MapAuthoring-VoxelLayers Snippets
+
+#### [Create Voxel Layer](ProSnippets-VoxelLayers#create-voxel-layer)
+
+* [Check Licensing Level for Advanced](ProSnippets-VoxelLayers#check-licensing-level-for-advanced)<br>
+* [Check if a Voxel Layer can be created](ProSnippets-VoxelLayers#check-if-a-voxel-layer-can-be-created)<br>
+* [Create Voxel Layer](ProSnippets-VoxelLayers#create-voxel-layer)<br>
+
+#### [Voxel Layer settings and properties](ProSnippets-VoxelLayers#voxel-layer-settings-and-properties)
+
+* [Get a Voxel Layer from the TOC](ProSnippets-VoxelLayers#get-a-voxel-layer-from-the-toc)<br>
+* [Manipulate the Voxel Layer TOC Group](ProSnippets-VoxelLayers#manipulate-the-voxel-layer-toc-group)<br>
+* [Get/Set Selected Voxel Assets from the TOC](ProSnippets-VoxelLayers#getset-selected-voxel-assets-from-the-toc)<br>
+* [Change the Voxel Visualization](ProSnippets-VoxelLayers#change-the-voxel-visualization)<br>
+* [Lighting Properties, Offset, Vertical Exaggeration](ProSnippets-VoxelLayers#lighting-properties-offset-vertical-exaggeration)<br>
+* [Get the Voxel Volume Dimensions](ProSnippets-VoxelLayers#get-the-voxel-volume-dimensions)<br>
+
+#### [Events](ProSnippets-VoxelLayers#events)
+
+* [Subscribe for Changes to a Voxel Layer](ProSnippets-VoxelLayers#subscribe-for-changes-to-a-voxel-layer)<br>
+
+#### [Variable Profiles + Renderer](ProSnippets-VoxelLayers#variable-profiles--renderer)
+
+* [Get the Selected Variable Profile](ProSnippets-VoxelLayers#get-the-selected-variable-profile)<br>
+* [Change the Selected Variable Profile](ProSnippets-VoxelLayers#change-the-selected-variable-profile)<br>
+* [Get the Variable Profiles](ProSnippets-VoxelLayers#get-the-variable-profiles)<br>
+* [Get the Variable Renderer](ProSnippets-VoxelLayers#get-the-variable-renderer)<br>
+* [Access Stats and Color Range for a Stretch Renderer](ProSnippets-VoxelLayers#access-stats-and-color-range-for-a-stretch-renderer)<br>
+* [Change Stretch Renderer Color Range](ProSnippets-VoxelLayers#change-stretch-renderer-color-range)<br>
+* [Change The Visibility on a CIMVoxelColorUniqueValue class](ProSnippets-VoxelLayers#change-the-visibility-on-a-cimvoxelcoloruniquevalue-class)<br>
+
+#### [IsoSurfaces](ProSnippets-VoxelLayers#isosurfaces)
+
+* [Check the MaxNumberofIsoSurfaces for a Variable](ProSnippets-VoxelLayers#check-the-maxnumberofisosurfaces-for-a-variable)<br>
+* [Check a Variable's Datatype](ProSnippets-VoxelLayers#check-a-variables-datatype)<br>
+* [Check CanCreateIsoSurface](ProSnippets-VoxelLayers#check-cancreateisosurface)<br>
+* [Create Isosurface](ProSnippets-VoxelLayers#create-isosurface)<br>
+* [Change Value and Color on an Isosurface](ProSnippets-VoxelLayers#how-to-change-value-and-color-on-an-isosurface)<br>
+* [Change Isourface Color Back to Default](ProSnippets-VoxelLayers#change-isourface-color-back-to-default)<br>
+* [Delete Isosurface(s)](ProSnippets-VoxelLayers#delete-isosurfaces)<br>
+
+#### [Slices](ProSnippets-VoxelLayers#slices)
+
+* [Get the Collection of Slices](ProSnippets-VoxelLayers#get-the-collection-of-slices)<br>
+* [Get a Slice(s)](ProSnippets-VoxelLayers#get-a-slices)<br>
+* [Get Selected Slice in TOC](ProSnippets-VoxelLayers#get-selected-slice-in-toc)<br>
+* [Get Voxel Layer for the Selected Slice in TOC](ProSnippets-VoxelLayers#get-voxel-layer-for-the-selected-slice-in-toc)<br>
+* [Create a Slice](ProSnippets-VoxelLayers#create-a-slice)<br>
+* [Change Tilt on a Slice](ProSnippets-VoxelLayers#change-tilt-on-a-slice)<br>
+* [Delete Slice](ProSnippets-VoxelLayers#delete-slice)<br>
+
+#### [Sections](ProSnippets-VoxelLayers#sections)
+
+* [Get a Section](ProSnippets-VoxelLayers#get-a-section)<br>
+* [Get the Current Collection of Sections](ProSnippets-VoxelLayers#get-the-current-collection-of-sections)<br>
+* [Get the Selected Section in TOC](ProSnippets-VoxelLayers#get-the-selected-section-in-toc)<br>
+* [Get Voxel Layer for the Selected Section in TOC](ProSnippets-VoxelLayers#get-voxel-layer-for-the-selected-section-in-toc)<br>
+* [Create a Section at the Voxel MidPoint](ProSnippets-VoxelLayers#create-a-section-at-the-voxel-midpoint)<br>
+* [Create a Horizontal Section](ProSnippets-VoxelLayers#create-a-horizontal-section)<br>
+* [Create Sections in a Circle Pattern](ProSnippets-VoxelLayers#create-sections-in-a-circle-pattern)<br>
+* [Create Sections that Bisect the Voxel](ProSnippets-VoxelLayers#create-sections-that-bisect-the-voxel)<br>
+* [Create Sections Diagonally across the Voxel](ProSnippets-VoxelLayers#create-sections-diagonally-across-the-voxel)<br>
+* [Update Section Orientation and Tilt](ProSnippets-VoxelLayers#update-section-orientation-and-tilt)<br>
+* [Update Section Visibility](ProSnippets-VoxelLayers#update-section-visibility)<br>
+* [Delete Sections](ProSnippets-VoxelLayers#delete-sections)<br>
+
+#### [Locked Sections](ProSnippets-VoxelLayers#locked-sections)
+
+* [Get the Current Collection of Locked Sections](ProSnippets-VoxelLayers#get-the-current-collection-of-locked-sections)<br>
+* [Get a Locked Section](ProSnippets-VoxelLayers#get-a-locked-section)<br>
+* [Get Selected Locked Section in TOC](ProSnippets-VoxelLayers#get-selected-locked-section-in-toc)<br>
+* [Get Voxel Layer for the Selected Locked Section in TOC](ProSnippets-VoxelLayers#get-voxel-layer-for-the-selected-locked-section-in-toc)<br>
+* [Set the Variable Profile Active for Selected Locked Section](ProSnippets-VoxelLayers#set-the-variable-profile-active-for-selected-locked-section)<br>
+* [Lock a Section/"Create" a Locked Section](ProSnippets-VoxelLayers#lock-a-sectioncreate-a-locked-section)<br>
+* [Update Locked Section Visibility](ProSnippets-VoxelLayers#update-locked-section-visibility)<br>
+* [Unlock a Locked Section](ProSnippets-VoxelLayers#unlock-a-locked-section)<br>
+* [Delete a Locked Section](ProSnippets-VoxelLayers#delete-a-locked-section)<br>
  
 ### MapExploration Snippets
 
@@ -1027,8 +1246,9 @@ The following ProSnippets are available:
 * [Build parcels](ProSnippets-ParcelFabric#build-parcels)<br>
 * [Duplicate parcels](ProSnippets-ParcelFabric#duplicate-parcels)<br>
 * [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
+* [Shrink parcels to seeds](ProSnippets-ParcelFabric#shrink-parcels-to-seeds)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
-* [Check if a layer has a parcel fabric source](ProSnippets-ParcelFabric#check-if-a-layer-has-a-parcel-fabric-source)<br>
+* [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
  
 ### Raster Snippets
 * [Open raster dataset in a folder.](ProSnippets-Raster#open-raster-dataset-in-a-folder)<br>

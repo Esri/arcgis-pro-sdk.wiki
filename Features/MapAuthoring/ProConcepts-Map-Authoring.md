@@ -10,8 +10,8 @@ Language:      C#
 Subject:       Map Authoring
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -20,7 +20,9 @@ Visual Studio: 2017, 2019
  * [Creating and displaying maps](#creating-and-displaying-maps)
     * [Working with web maps](#working-with-web-maps)
     * [Creating basemaps](#create-basemaps)
+ * [Map metadata](#map-metadata)
  * [Working with MapMembers](#working-with-mapmembers)
+    * [MapMember metadata](#mapmember-metadata)
  * [Working with layers](#working-with-layers)
  * [Working with feature layers](#working-with-feature-layers)
     * [Renderers](#renderers)
@@ -39,9 +41,16 @@ Visual Studio: 2017, 2019
     * [Working with style items](#style-item)
  * [Creating and editing symbols](#creating-and-editing-symbols)
  * [Using symbols with renderers](#using-symbols-with-renderers)
+ * [Device Location API, GNSS/GPS Data](#device-location-api-gnssgps-data)
+    * [Connect to a GNSS device](#connect-to-a-gnss-device)
+    * [Accessing GNSS data](#accessing-gnss-data)
+    * [Create features using GNSS data](#create-features-using-gnss-data)
+    * [Interacting with the map](#interacting-with-the-map)
  * [UI controls](#ui-controls)
     * [Coordinate System Picker](#coordinate-system-picker)
     * [Coordinate System Details](#coordinate-system-details)
+    * [Symbol Searcher Control](#symbol-searcher-control)
+    * [Symbol Picker Control](#symbol-picker-control)
     * [Query Builder](#query-builder)
     * [Geocode](#geocode-control)
 
@@ -94,7 +103,43 @@ Uri uri = new Uri(url);
 Layer lyr = LayerFactory.Instance.CreateLayer(uri, basemap);
 ```
 
-## Working with MapMembers
+## Map Metadata
+
+Map implements the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to its metadata&#42;. Map metadata is saved with the map in the .aprx. Metadata retrieved from the map will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that what the rules associated with the current metadata style are met when editing metadata.
+
+```cs
+
+ //Supports access and update of metadata
+ public interface IMetadataInfo {
+   // Returns true if the metadata can be edited otherwise false
+   bool GetCanEditMetadata();
+  // Returns the xml formatted metadata
+  string GetMetadata();
+ //Set the metadata xml. The requirements of the current style
+ //should be met
+ void SetMetadata(string metadataXml);
+}
+```
+
+In this example, the map metadata is retrieved and "set" without any changes if the map metadata is editable. As a minimum, for map metadata to be editable, the project access permissions must be read/write.
+
+```cs
+ var map = MapView.Active.Map; //Assume null check...
+
+ QueuedTask.Run(() => {
+   //read the map metadata and set it back if the metadata
+   //is editable
+   var map_xml = map.GetMetadata();
+   if (map.GetCanEditMetadata())
+      map.SetMetadata(map_xml);
+ });
+
+```
+
+&#42; Metadata access is also available off the [ArcGIS.Desktop.Mapping.MapProjectItem](ProConcepts-Content-and-Items#item-metadata)
+
+## Working with MapMembers  
+
 `MapMember` is an abstract class and represents items contained within a map. It contains common methods and properties that are shared by layers and stand-alone tables. The `Layer` and `StandaloneTable` classes inherit from the `MapMember` class. To get a list of available layers and stand-alone tables in a map, use the `Map.Layers` and `Map.StandaloneTables` properties. The result from `Map.Layers` maintains the group layer structure. Should you need to get a list without group layers hierarchy, use `Map.GetLayersAsFlattenedList()` method.
 
 ```
@@ -129,6 +174,65 @@ MapView mapView = MapView.Active;
 IReadOnlyList<Layer> selectedLayers = mapView.GetSelectedLayers();
 IReadOnlyList<StandaloneTable> selectedTables = mapView.GetSelectedStandaloneTables();
 ```
+
+### MapMember metadata
+
+Layers and standalone tables implement the `ArcGIS.Desktop.Core.IMetadataInfo` to provide read and write access to their metadata&#42;. By default, new map layers and tables created by adding a data source to the map reference will utilize the metadata associated with the underlying _data source_. For example, when a new feature layer is added to a map, the feature layer will use the feature class metadata by default. Layer and table metadata can be switched between their own (independent) full metadata and (dependent) data source metadata via the [IMetadataSource](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic30930.html) interface. MapMember metadata being accessed off the source is **read-only** and `mapMember.GetCanEditMetadata()` will return **false**.
+
+MapMember metadata is saved with the map member in the .aprx. Metadata will be in xml format and will be styled according to whatever is the [current metadata style in use](https://pro.arcgis.com/en/pro-app/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that what the rules associated with the current metadata style are met when editing metadata.
+
+```cs
+
+ //Supports access and update of metadata
+ public interface IMetadataInfo {
+   // Returns true if the metadata can be edited otherwise false
+   bool GetCanEditMetadata();
+   // Returns the xml formatted metadata
+   string GetMetadata();
+   //Set the metadata xml. The requirements of the current style
+   //should be met
+   void SetMetadata(string metadataXml);
+ }
+
+ //Indicates if metadata can be retrieved from a source other than itself
+ public interface IMetadataSource {
+   //Gets whether an underlying source is being used for metadata
+   bool GetUseSourceMetadata();
+   // Set to true to use the underlying source object's metadata
+   void SetUseSourceMetadata(bool useSource);
+ }
+```
+
+In this example, layer metadata is set to be independent of its source. 
+
+```cs
+  //var layer = ...;
+  //Must be on the QueuedTask.Run()
+
+  //Is this layer using source metadata?
+  if (layer.GetUseSourceMetadata())
+    //Set the metadata to be independent of the underlying layer source
+    layer.SetUseSourceMetadata(false);
+  
+```
+
+In this example, a layer's metadata is retrieved and "set" without any changes if the layer metadata is editable. As a minimum, for layer (and table) metadata to be editable, `mapMember.GetUseSourceMetadata()` must be false and project access permissions must be read/write.
+
+```cs
+ //var layer = ...;
+
+ QueuedTask.Run(() => {
+   //read the layer metadata and set it back if the metadata
+   //is editable
+   var layer_xml = layer.GetMetadata();
+   if (layer.GetCanEditMetadata())
+      layer.SetMetadata(layer_xml);
+ });
+
+```
+
+&#42; _Sub_layers do **not** support metadata. Check the `layer.SupportsMetadata` property for true|false depending on whether metadata is supported or not. Sublayers include: AnnotationSubLayer, ServiceCompositeSubLayer, ServiceSubLayer, and WMSSubLayer. Attempting to access metadata off a sublayer (where SupportsMetadata is false) will throw a `NotSupportedException`.
+
 
 ## Working with layers
 Layers display geographic information on a map. A layer does not store the actual geographic data; rather, it references the data contained in shapefiles, geodatabases, images, and so on, then defines how to display this geographic data. Most often, a layer references to a single shapefile, table, or a view in the database. Sometimes the source of a layer is a joined table made of two or more tables. Some layers do not refer to geographic data. For example, a `GroupLayer` refers to other layers, and an `AnnotationLayer` stores text or graphic elements.
@@ -181,6 +285,23 @@ var layer = LayerFactory.Instance.CreateLayer<Layer>(createParams, MapView.Activ
 
 Note the use of the Template `<Layer>` in the above `CreateLayer` call. 
 
+Map Notes can be added to the map.  Map Notes are available as a collection of layer template packages. Each of these Map Notes can be addded to the map as an "item" object using the LayerCreationParams.
+
+```cs
+//Gets the collection of layer template packages installed with Pro for use with maps
+var items = MapView.Active.Map.LayerTemplatePackages;     
+//Iterate through the collection of items to add each Map Note to the active map
+foreach (var item in items)
+{
+  //Create a parameter item for the map note
+  var layer_params = new LayerCreationParams(item);
+  layer_params.IsVisible = false;
+  await QueuedTask.Run(() => {
+    //Create a feature layer for the map note
+    var layer = LayerFactory.Instance.CreateLayer<Layer>(layer_params, MapView.Active.Map);
+  });
+}
+```
 
 ## Working with feature layers
 A FeatureLayer is a layer that is based on vector geographic data, which is typically a geodatabase, shapefile feature class, or sublayer off a map or feature service. It allows you to draw and/or edit the underlying features. A `DefinitionQuery` can be used to draw a subset of all features.
@@ -792,12 +913,186 @@ ftrLayer.SetRenderer(currentRenderer);
 
 ```
 
+## Device Location API, GNSS/GPS Data
+
+You can connect a global navigation device, such as a GNSS receiver, to ArcGIS Pro, via the Device Location API, to view your current location in a map or scene. GNSS, or Global Navigation Satellite System, is the standard generic term used for satellite navigation systems that provide autonomous geo-spatial positioning with global coverage. The Device Location API allows you to connect to, and visualize and access data from, a connected GNSS device. 
+
+### Connect to a GNSS Device
+
+To connect a GNSS device to Pro, it must support output in the form of [National Marine Electronics Association](https://links.esri.com/nmea), NMEA, sentences. Add-ins will use the `ArcGIS.Desktop.Core.DeviceLocation.DeviceLocationService.Instance` singleton to open, close, and update connections to GNSS devices. Multiple GNSS devices can be connected to a machine, however, only one device can be set as the currently active, or "open", connection. To open a connection, add-ins must specify a DeviceLocationSource and, optionally, any associated DeviceLocationProperties. Currently, only one device location source is supported: a `SerialPortDeviceLocationSource` source object. As a minimum, the ComPort the device location source is connected to must be specified. If a spatial reference is not specified then WGS84 is assumed. If a baud rate is not specified, 4800 is assumed. The `DeviceLocationProperties` parameter can be used to set the AccuracyThreshold if necessary.
+
+```cs
+
+  var newSrc = new SerialPortDeviceLocationSource();
+  newSrc.ComPort = "Com3";//required
+  newSrc.BaudRate = 4800; //optional
+  newSrc.AntennaHeight = 3;  // meters
+                             //Sr WGS84 will be assumed
+
+  var props = new DeviceLocationProperties();
+  props.AccuracyThreshold = 10;   // meters
+
+  try
+  {
+    // jump to the background thread
+    await QueuedTask.Run(() =>
+    {
+      // open the source
+      DeviceLocationService.Instance.Open(newSrc, props);
+    });
+  }
+  catch (Exception ex)
+  {
+    MessageBox.Show(ex.Message);
+  }
+
+```
+
+Add-ins can call `DeviceLocationService.Instance.IsDeviceConnected()` to determine if a source is currently connected and `DeviceLocationService.Instance.GetSource()` to retrieve its connection parameters.
+
+```cs
+
+  if (DeviceLocationService.Instance.IsDeviceConnected()) {
+    var src = DeviceLocationService.Instance.GetSource();
+    //Get the connection source properties
+    if (src is SerialPortDeviceLocationSource serialPortSrc) {
+          var port = serialPortSrc.ComPort;
+          ... //etc
+
+```
+
+Add-ins can disconnect from the current GNSS device by calling the `DeviceLocationService.Instance.Close()` method.
+
+```cs
+
+  await QueuedTask.Run(() =>
+  {
+    //If no device is connected, close is a no-op
+    DeviceLocationService.Instance.Close();
+  });
+```
+
+### Accessing GNSS data
+
+The current snapshot data can be retrieved via the `DeviceLocationSource.Instance.GetCurrentSnapshot()` method. Snapshots are of type `NMEASnapshot`; a data structure used to represent a feed from a device that conforms to the NMEA spectifications.
+
+In the following snippet, the latest snapshot is being retrieved and added to a graphics layer:
+
+```cs
+
+  // ensure there is a device
+  var source = DeviceLocationService.Instance.GetSource();
+  if (source == null)
+     return
+
+  bool validPoint = await QueuedTask.Run(() =>
+  {
+    // get the last location
+    var snapshot = DeviceLocationService.Instance.GetCurrentSnapshot();
+
+    var pt = snapshot?.GetPositionAsMapPoint();
+    if ((pt == null) || (pt.IsEmpty))
+      return false;
+
+    // create symbol
+    var ptSymbol = SymbolFactory.Instance.ConstructPointSymbol(
+                       CIMColor.CreateRGBColor(125, 125, 0), 10, SimpleMarkerStyle.Triangle);
+
+    // Add it to the graphics layer
+    graphicsLayer.AddElement(pt, ptSymbol);
+    graphicsLayer.ClearSelection();
+    return true;
+  });
+
+```
+
+In addition to the current snapshot, add-ins can subscribe to the `SnapshotChangedEvent` (in ArcGIS.Desktop.Core.DeviceLocation.Events namespace). This event will be raised each time a new snapshot is received (from the open device). 
+
+```c#
+
+  SnapshotChangedEvent.Subscribe(OnSnapshotChanged)
+
+  private void OnSnapshotChanged(SnapshotChangedEventArgs args)
+  {
+    if (args == null)
+      return;
+
+    var snapshot = args.Snapshot as NMEASnapshot;
+    if (snapshot == null)
+      return;
+
+    QueuedTask.Run(() =>
+    {
+      var pt = snapshot.GetPositionAsMapPoint();        
+
+      // examine properties of MMEASnapshot
+      // snapShot.DateTime, snapshot.Altitiude
+      // snapshot.Latitude, snapshot.Longitude
+      // snapshot.VDOP  etc
+
+      //TODO - use returned point
+    });
+  };
+
+```
+
+Note: Use the editing api `EditOperation.Create` to create features with the current device location coordinates.
+
+### Interacting with the map
+
+To start tracking the location updates, or "snapshots", on the active view, the open device location source **must be enabled** (on the current map). Add-ins enable (and disable) the open device location source via `MapDeviceLocationService.Instance` singleton object calling `MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true | false)`. Before enabling the device location source, add-ins should check that there is an active view and map _and_ there is an open device location source or an InvalidOperationException will be thrown.
+
+```cs
+ //Enable the current device location source...
+
+ //There must be an active map or an InvalidOperationException will be thrown
+  if (MapView.Active?.Map == null)
+     return;
+  //There must be an open device location source or an InvalidOperationException will be thrown
+  if (!DeviceLocationService.Instance.IsDeviceConnected())
+     return;
+  //Enable the device
+  QueuedTask.Run(() => MapDeviceLocationService.Instance.SetDeviceLocationEnabled(true));
+```
+
+Once the device location source has been enabled on the current map, [various options](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31192.html) associated with how the snapshots can be tracked can be set on the map via `MapDeviceLocationService.Instance.SetDeviceLocationOptions(options)`. The map will automatically track the incoming location snapshots (once enabled) depending on how the [MapDeviceLocationOptions](https://pro.arcgis.com/en/pro-app/sdk/2.7/api-reference/#topic31192.html) have been configured. The map can also be explicitly panned or zoomed to the most recent snapshot via `MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true | false)` to zoom or pan respectively. 
+Calling either SetDeviceLocationOptions or ZoomOrPanToCurrentLocation with no device location source enabled will throw an InvalidOperationException. 
+
+Configuring the display of the current feed and then zooming to the current snapshot location is shown in the following example:
+
+```cs
+
+  //There must be an active map or an InvalidOperationException will be thrown
+  if (MapView.Active?.Map == null)
+     return;
+  //There must be an open device location source or an InvalidOperationException will be thrown
+  if (!DeviceLocationService.Instance.IsDeviceConnected())
+     return;
+
+  //Get the current options
+  var options = MapDeviceLocationService.Instance.GetDeviceLocationOptions();
+
+  //Configure...
+  options.DeviceLocationVisibility = true; // show the device location
+  options.NavigationMode = MappingDeviceLocationNavigationMode.KeepAtCenter;
+  options.TrackUpNavigation = LocationOptions_TrackUp;
+
+  // update the options
+QueuedTask.Run(() => {
+
+  MapDeviceLocationService.Instance.SetDeviceLocationOptions(options);
+  //zoom to the most recent snapshot location
+  MapDeviceLocationService.Instance.ZoomOrPanToCurrentLocation(true);
+
+});
+
+```
 
 ## UI controls
 
 ### Coordinate System Picker
 
-The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15092.html) object
+The [Coordinate System Picker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15082.html) is a UI component similar to the core Coordinate Picker on the ArcGIS Pro Map property sheet. Use this within an Add-in to allow users to pick a spatial reference.  Configure the control using a [CoordinateSystemControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15092.html) object
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -808,14 +1103,13 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 </Border>
 ```
 
-
 ![coordinatesystempicker](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
 
 A sample using the Coordinate System Picker can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
 ### Coordinate System Details
 
-The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
+The [Coordinate System Details control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic15103.html) displays the properties of a specified spatial reference. It can be used in conjunction with a Coordinate System Picker which provides a UI for choosing a spatial reference or used alone. 
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -829,9 +1123,261 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](../../arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
+### Symbol Searcher Control
+
+The [Symbol Searcher Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31140.html) is used to search for StyleItems (Point/Line/Polygon symbols, colors, text symbols, etc.).  The Symbol Searcher Control can be used in conjunction with the [Symbol Picker Control](#symbol-picker-control) or as a stand alone control.
+
+To add a 'Symbol Searcher Control' to an add-in DockPane you have to add the following snippets to your View (XAML).  Note that the properties: SearchOutputOptions, SearchFilterStyle, and SearchFilterType are all optional.
+
+#### Symbol Searcher/Picker Control
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<StackPanel Grid.Row="1" Orientation="Vertical">
+  <controls:SymbolSearcherControl x:Name="SymbolSearch" 
+    SearchOutputOptions="{Binding SearchOutputOptions}"
+    SearchFilterStyle="{Binding SearchFilterStyle}"
+    SearchFilterType="{Binding SearchFilterType}"
+    SearchPauseAutoSearch="{Binding SearchPauseSearching}" />
+  <controls:SymbolPickerControl x:Name="SymbolPicker" 
+    PickerStyleItems="{Binding Path=SearchResultStyleItems, ElementName=SymbolSearch, Mode=OneWay}"
+    SelectedPickerStyleItem="{Binding SelectedPickerStyleItem, Mode=TwoWay}"
+    ViewingOption="{Binding PickerViewOption, Mode=TwoWay}"
+    GroupingOption="{Binding PickerGroupOption, Mode=TwoWay}"
+    ShowOptionsDropDown="{Binding Path=IsChecked, ElementName=ShowOptionsCheckBox, Mode=OneWay}"
+    HorizontalAlignment="Stretch"/>
+</StackPanel>
+```
+
+and the corresponding properties that are added to your ViewModel code behind class:
+
+```cs
+using ArcGIS.Desktop.Mapping;
+using ArcGIS.Desktop.Mapping.Controls;
+
+protected CTOR_for_ViewModel()
+{
+  SearchPauseSearching = false;
+}
+
+private bool _searchPauseSearching = true; 
+public bool SearchPauseSearching
+{
+  private get
+  {
+    return _searchPauseSearching;
+  }
+  set
+  {
+    SetProperty(ref _searchPauseSearching, value, () => SearchPauseSearching);
+    System.Diagnostics.Debug.WriteLine($@"==== SearchPauseSearching setter: {_searchPauseSearching}");
+  }
+}
+
+private StyleItem _selectedPickerStyleItem;
+public StyleItem SelectedPickerStyleItem
+{
+  get
+  {
+    return _selectedPickerStyleItem;
+  }
+  set
+  {
+    SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
+    MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
+  }
+}
+```
+
+![SymbolSearcherPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
+
+#### Symbol Searcher Standalone Control
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<StackPanel Orientation="Vertical">
+  <controls:SymbolSearcherControl x:Name="SymbolSearch"
+				    HorizontalAlignment="Stretch"
+            VerticalAlignment="Top"/>
+  <ListBox x:Name="SymbolPicker"
+		  ItemsSource="{Binding Path=SearchResultStyleItems, ElementName=SymbolSearch, Mode=OneWay}"
+      SelectedItem="{Binding SelectedPickerStyleItem}"
+      DisplayMemberPath="Name"
+		  HorizontalAlignment="Stretch"
+      VerticalAlignment="Top" MaxHeight="450"/>
+</StackPanel>
+```
+
+and the corresponding properties that are added to your ViewModel code behind class:
+
+```cs
+using ArcGIS.Desktop.Mapping;
+using ArcGIS.Desktop.Mapping.Controls;
+
+protected CTOR_for_ViewModel()
+{
+  SearchPauseSearching = false;
+}
+
+private StyleItem _selectedPickerStyleItem;
+public StyleItem SelectedPickerStyleItem
+{
+  get
+  {
+    return _selectedPickerStyleItem;
+  }
+  set
+  {
+    SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
+    MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
+  }
+}
+```
+
+![SymbolSearcherStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
+
+Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
+
+### Symbol Picker Control
+
+The [Symbol Picker Control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
+
+![SymbolPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
+
+See the SymbolPickerControl used in conjunction with the SymbolSearcherControl here: [Symbol Searcher/Picker Control](#symbol-searcherpicker-control).
+
+#### Symbol Picker Standalone Control
+
+```xml
+xmlns:controls="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
+
+<controls:SymbolPickerControl x:Name="SymbolPicker"
+		PickerStyleItems="{Binding Path=PickerStyleItems, Mode=OneWay}"
+    SelectedPickerStyleItem="{Binding SelectedPickerStyleItem}"
+		ViewingOption="{Binding ViewingOption}"
+		GroupingOption="{Binding GroupingOption}"
+		ShowOptionsDropDown="{Binding ShowOptionsDropDown, Mode=OneWay}"
+    />
+```
+
+and the corresponding properties that are added to your ViewModel code behind class:
+
+```cs
+protected override Task InitializeAsync()
+{
+	return QueuedTask.Run(() =>
+	{
+		//Search for symbols in the selected style
+		StyleProjectItem si = Project.Current.GetItems<StyleProjectItem>().FirstOrDefault();
+		if (si != null)
+		{
+			var lstStyleItems = si.SearchSymbols(StyleItemType.PointSymbol, string.Empty).Select((s) => s as StyleItem);
+			RunOnUIThread(() =>
+			{
+				_pickerStyleItems = new ObservableCollection<StyleItem>();
+				_pickerStyleItems.AddRange(lstStyleItems);
+				NotifyPropertyChanged(() => PickerStyleItems);
+			});
+		}
+	});
+}
+
+private ObservableCollection<StyleItem> _pickerStyleItems;
+public ObservableCollection<StyleItem> PickerStyleItems
+{
+	get { return _pickerStyleItems; }
+	set
+	{
+		SetProperty(ref _pickerStyleItems, value, () => PickerStyleItems);
+	}
+}
+
+private StyleItem _selectedPickerStyleItem;
+public StyleItem SelectedPickerStyleItem
+{
+	get { return _selectedPickerStyleItem; }
+	set
+	{
+		SetProperty(ref _selectedPickerStyleItem, value, () => SelectedPickerStyleItem);
+		MessageBox.Show($@"SelectedPickerStyleItem: {_selectedPickerStyleItem?.Name}");
+	}
+}
+
+private PickerViewOption _viewingOption;
+public PickerViewOption ViewingOption
+{
+	get { return _viewingOption; }
+	set
+	{
+		SetProperty(ref _viewingOption, value, () => ViewingOption);
+	}
+}
+
+private PickerGroupOption _groupingOption;
+public PickerGroupOption GroupingOption
+{
+	get { return _groupingOption; }
+	set
+	{
+		SetProperty(ref _groupingOption, value, () => GroupingOption);
+	}
+}
+
+private bool _showOptionsDropDown;
+public bool ShowOptionsDropDown
+{
+	get { return _showOptionsDropDown; }
+	set
+	{
+		SetProperty(ref _showOptionsDropDown, value, () => ShowOptionsDropDown);
+	}
+}
+
+#region Helpers
+
+/// <summary>
+/// Utility function to enable an action to run on the UI thread (if not already)
+/// </summary>
+/// <param name="action">the action to execute</param>
+/// <returns></returns>
+internal static Task RunOnUIThread(Action action)
+{
+	if (OnUIThread)
+	{
+		action();
+		return Task.FromResult(0);
+	}
+	else
+		return Task.Factory.StartNew(action, System.Threading.CancellationToken.None, TaskCreationOptions.None, QueuedTask.UIScheduler);
+}
+
+/// <summary>
+/// Determines if the application is currently on the UI thread
+/// </summary>
+private static bool OnUIThread
+{
+	get
+	{
+		if (FrameworkApplication.TestMode)
+			return QueuedTask.OnWorker;
+		else
+			return System.Windows.Application.Current.Dispatcher.CheckAccess();
+	}
+}
+
+#endregion Helpers
+
+```
+
+![SymbolPickerStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
+
+Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](../../arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
+
 ### Query Builder
 
-The [Query Builder control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18808.html) object.
+The [Query Builder control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18793.html) provides a UI for building a query expression against a layer or table.  Configure the query builder with the layer or table and optional expression using a [QueryBuilderControlProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18808.html) object.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"
@@ -847,7 +1393,7 @@ A sample using the Query Builder control can be found at [QueryBuilderControl](.
 
 ### Geocode control
 
-The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
+The [Geocode Locator control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic18784.html) provides a UI for geocoding.  It looks and acts the same as the Locate dockpane.  It allows you to add, remove, reorder, enable and disable locators.  It also provides functionality to search and display geocode results.
 
 ```xml
 xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Desktop.Mapping"

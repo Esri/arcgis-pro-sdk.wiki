@@ -5,8 +5,8 @@ This document is an overview of approaches, best practices, and implementation c
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          7/7/2020 
-    ArcGIS Pro:    2.6  
+    Date:          11/24/2020 
+    ArcGIS Pro:    2.7  
     Visual Studio: 2017, 2019
 ```
 
@@ -74,7 +74,7 @@ There are three customization patterns for Pro add-ins:
 
 * Solution Configurations (.proConfigX file) – which provide the capabilities of traditional add-ins, plus additional start-up capabilities for custom branding, UI and user experience.
 
-* Plugin Data Sources (.esriPlugin) - a specialized add-in pattern which allows developers to wrap custom (unsupported) data sources to allow them to be used in Pro. Consult [ProConcepts Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) and [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasource) for more information.
+* Plugin Data Sources (.esriPlugin) - a specialized add-in pattern which allows developers to wrap custom (unsupported) data sources to allow them to be used in Pro. Consult [ProConcepts Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) and [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) for more information.
 
 The development of traditional add-ins are discussed in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) document, which introduces foundational concepts for new developers.
 
@@ -124,9 +124,9 @@ The two main approaches for implementing licensing on your add-ins and solution 
 
 If you would like to create an add-in licensing procedure specifically for ArcGIS Pro, the following options are available:  
 
-* Add-in:  Use the [IExtensionConfig](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10297.html) interface
+* Add-in:  Use the [IExtensionConfig](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10297.html) interface
      * Resources:  [ProGuide: License Your Add-In](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
-* Solution Configuration:  Use the [OnValidateLicense](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic14872.html) method of the [ConfigurationManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10384.html) class
+* Solution Configuration:  Use the [OnValidateLicense](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14872.html) method of the [ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) class
 
 If you plan to package and deploy your ArcMap customization with your ArcGIS Pro add-in, and you have already developed a licensing approach for your ArcMap customization, it may be possible to incorporate and leverage this licensing approach for the enabling of your new Pro add-in.
 
@@ -182,9 +182,9 @@ To help you get familiar with the new Pro UI elements and terminology, there is 
 
 * [**ArcGIS Pro Resources**](http://www.esri.com/en/arcgis/products/arcgis-pro/resources/arcgis-pro-resources) – Leverage quick-start tutorials and migration guides 
 
-* [**Migrating to ArcGIS Pro**](http://www.esri.com/en/arcgis/products/arcgis-pro/migrate) – Find migration information and videos
+* [**Migrating to ArcGIS Pro**](https://www.esri.com/training/catalog/5c75849a80f09e4bb8561394/arcgis-pro-migration-guide/) – Find migration information and videos
 
-* [**ArcGIS Pro Documentation**](http://pro.arcgis.com/en/pro-app/) – Get access to all the documentation
+* [**ArcGIS Pro Documentation**](https://pro.arcgis.com/en/pro-app/help/main/welcome-to-the-arcgis-pro-app-help.htm) – Get access to all the documentation
 
 * [**ArcGIS Pro Terminology Guide**](https://www.esri.com/training/catalog/5949c0c3debdf6699b595553/arcgis-pro-terminology-guide/) – Learn Pro terminology
 
@@ -205,7 +205,7 @@ When migrating customizations from ArcObjects, your ArcObjects code will need to
 
  * Leverage the Pro Concepts, Pro Guides, and Pro Snippets for step-by-step "how to's" as well as code snippets of many common tasks.  Tip: Start with the "Framework" topic found on the margin of the SDK wiki page and work your way through these ProConcepts documents first.
  
- * Use the [GeoNet ArcGIS Pro SDK Group](https://geonet.esri.com/groups/arcgis-pro-sdk) for both questions on SDK functionality and best practices as well as requests for new feature functions. 
+ * Use the [GeoNet ArcGIS Pro SDK Group](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) for both questions on SDK functionality and best practices as well as requests for new feature functions. 
 
 The following is a list of the main Pro SDK learning resources:
 
@@ -219,11 +219,11 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**FAQ**](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ) – Be sure to review the “Migration from 10x” section.
 
-* [**GeoNet ArcGIS Pro SDK Group**](https://geonet.esri.com/groups/arcgis-pro-sdk) – This is the Pro SDK developer community space on GeoNet.  Search for answers to your questions from earlier posts, and post your own questions here. 
+* [**GeoNet ArcGIS Pro SDK Group**](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk) – This is the Pro SDK developer community space on GeoNet.  Search for answers to your questions from earlier posts, and post your own questions here. 
 
-* [**API Reference**](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic1.html) – The complete ArcGIS Pro API reference.
+* [**API Reference**](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1.html) – The complete ArcGIS Pro API reference.
 
-* [**Videos**](https://www.youtube.com/results?search_query=arcgis+pro+sdk) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel.
+* [**Videos**](https://www.youtube.com/playlist?list=PLN5okgNxFYJoxDAoJCctC2QHZJlluUfQN) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel.
 
 * [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – Instructor-led training is available in the 3-day Esri course "Extending ArcGIS Pro with Add-Ins".
 
@@ -235,11 +235,11 @@ If you’re in need of an ArcGIS Pro trial to get started, you can register for 
 
 ### User Feedback
 
-An important opportunity for providing your feedback is after you have conducted a significant prototyping effort with the Pro SDK.  Like many of our SDKs, the ArcGIS Pro Team is growing the Pro SDK based upon your input on needs and requirements. Please send your feedback in a post via the [ArcGIS Pro SDK Group on GeoNet](https://geonet.esri.com/groups/arcgis-pro-sdk).  You can also contact your Esri account manager to share your feedback.
+An important opportunity for providing your feedback is after you have conducted a significant prototyping effort with the Pro SDK.  Like many of our SDKs, the ArcGIS Pro Team is growing the Pro SDK based upon your input on needs and requirements. Please send your feedback in a post via the [ArcGIS Pro SDK Group on GeoNet](https://community.esri.com/t5/arcgis-pro-sdk/ct-p/arcgis-pro-sdk).  You can also contact your Esri account manager to share your feedback.
 
 ### The ArcGIS Marketplace
 
-A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://marketplace.arcgis.com/index.html?start=1&view=grid&sortOrder=desc&sortField=uploaded&type=addin), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
+A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
 
 
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -58,6 +58,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_geoprocessing_Add_Toolset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolset32.png"></span></td><td>Name: Toolset<br/>ID: esri_geoprocessing_Add_Toolset</td></tr>
 <tr><td></td><td>Name: Add To Favorites<br/>ID: esri_geoprocessing_addToFavorities</td></tr>
 <tr><td></td><td>Name: Add To Analysis Gallery<br/>ID: esri_geoprocessing_addToGallery</td></tr>
+<tr><td><span title="esri_geoprocessing_addToHistoryFavorities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td><td>Name: Add To History Favorites<br/>ID: esri_geoprocessing_addToHistoryFavorities</td></tr>
 <tr><td></td><td>Name: Add To Model<br/>ID: esri_geoprocessing_addToModelBuilder</td></tr>
 <tr><td><span title="esri_geoprocessing_addToolboxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolBoxAdd32.png"></span></td><td>Name: Add Toolbox<br/>ID: esri_geoprocessing_addToolboxButton</td></tr>
 <tr><td></td><td>Name: Batch<br/>ID: esri_geoprocessing_BatchTool</td></tr>
@@ -99,11 +100,12 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td></td><td>Name: Pause Schedule<br/>ID: esri_geoprocessing_PauseSchedule</td></tr>
 <tr><td></td><td>Name: Clear<br/>ID: esri_geoprocessing_ProjectItem_Tool_clear</td></tr>
 <tr><td><span title="esri_geoprocessing_ProjectItem_Toolbox_remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>Name: Remove<br/>ID: esri_geoprocessing_ProjectItem_Toolbox_remove<br/>Condition: esri_projectItem_DefaultToolboxSelectedCondition</td></tr>
-<tr><td><span title="esri_geoprocessing_pythonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Python Window<br/>ID: esri_geoprocessing_pythonButton</td></tr>
+<tr><td><span title="esri_geoprocessing_pythonButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Python window<br/>ID: esri_geoprocessing_pythonButton</td></tr>
 <tr><td><span title="esri_geoprocessing_rasterSelectByAttributeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByAttributes32.png"></span></td><td>Name: By Attributes<br/>ID: esri_geoprocessing_rasterSelectByAttributeButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_geoprocessing_removeErrorsFromToolHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove Items With Errors<br/>ID: esri_geoprocessing_removeErrorsFromToolHistory</td></tr>
 <tr><td><span title="esri_geoprocessing_removeFromFavorities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_geoprocessing_removeFromFavorities</td></tr>
 <tr><td><span title="esri_geoprocessing_removeFromGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_geoprocessing_removeFromGallery</td></tr>
+<tr><td><span title="esri_geoprocessing_removefromHistoryFavorities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove16.png"></span></td><td>Name: Remove From History Favorites<br/>ID: esri_geoprocessing_removefromHistoryFavorities</td></tr>
 <tr><td><span title="esri_geoprocessing_removeToolHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_geoprocessing_removeToolHistory</td></tr>
 <tr><td></td><td>Name: Run Now<br/>ID: esri_geoprocessing_runNow</td></tr>
 <tr><td></td><td>Name: Run<br/>ID: esri_geoprocessing_runToolFromHistory</td></tr>
@@ -115,7 +117,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_geoprocessing_selectByAttributeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByAttributes32.png"></span></td><td>Name: Select By Attributes<br/>ID: esri_geoprocessing_selectByAttributeButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_geoprocessing_selectByAttributeTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByAttributes32.png"></span></td><td>Name: Select By Attributes<br/>ID: esri_geoprocessing_selectByAttributeTableButton</td></tr>
 <tr><td><span title="esri_geoprocessing_selectByLocationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectByLocation32.png"></span></td><td>Name: Select By Location<br/>ID: esri_geoprocessing_selectByLocationButton<br/>Condition: esri_mapping_mapPane</td></tr>
-<tr><td><span title="esri_geoprocessing_sendToPythonWindow"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow16.png"></span></td><td>Name: Send To Python Window<br/>ID: esri_geoprocessing_sendToPythonWindow</td></tr>
+<tr><td><span title="esri_geoprocessing_sendToPythonWindow"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow16.png"></span></td><td>Name: Send To Python window<br/>ID: esri_geoprocessing_sendToPythonWindow</td></tr>
 <tr><td><span title="esri_geoprocessing_serviceInformation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Text_File16.png"></span></td><td>Name: Service Information<br/>ID: esri_geoprocessing_serviceInformation</td></tr>
 <tr><td></td><td>Name: View Details<br/>ID: esri_geoprocessing_showResult</td></tr>
 <tr><td></td><td>Name: History<br/>ID: esri_geoprocessing_showToolHistory</td></tr>
@@ -197,6 +199,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_modelbuilder_IterateFieldsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Fields<br/>ID: esri_modelbuilder_IterateFieldsButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_iterateFieldValuesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Field Value<br/>ID: esri_modelbuilder_iterateFieldValuesButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_iterateFilesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Files<br/>ID: esri_modelbuilder_iterateFilesButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_iterateLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Layers<br/>ID: esri_modelbuilder_iterateLayersButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_iterateMultivalueButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Multivalue<br/>ID: esri_modelbuilder_iterateMultivalueButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_iterateRastersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Rasters<br/>ID: esri_modelbuilder_iterateRastersButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_iterateRowSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderIterator32.png"></span></td><td>Name: Iterate Row Selection<br/>ID: esri_modelbuilder_iterateRowSelectionButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
@@ -236,7 +239,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td><span title="esri_modelbuilder_selectAllGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll16.png"></span></td><td>Name: Select All<br/>ID: esri_modelbuilder_selectAllGroupButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderSelect16.png"></span></td><td>Name: Select<br/>ID: esri_modelbuilder_selectButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_selectDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddModelOnlyTools32.png"></span></td><td>Name: Select Data<br/>ID: esri_modelbuilder_selectDataButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
-<tr><td><span title="esri_modelbuilder_SentModelToPythonWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Send To Python Window<br/>ID: esri_modelbuilder_SentModelToPythonWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
+<tr><td><span title="esri_modelbuilder_SentModelToPythonWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingPythonWindowShow32.png"></span></td><td>Name: Send To Python window<br/>ID: esri_modelbuilder_SentModelToPythonWindowButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td></td><td>Name: Spline<br/>ID: esri_modelbuilder_splineLinkTypeButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_stopButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderAddStop32.png"></span></td><td>Name: Stop<br/>ID: esri_modelbuilder_stopButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td><span title="esri_modelbuilder_ungroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderUngroup32.png"></span></td><td>Name: UnGroup<br/>ID: esri_modelbuilder_ungroupButton<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
@@ -339,7 +342,6 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>ID: esri_geoprocessing_anyDataEngineeringPane</td></tr>
 <tr><td>ID: esri_geoprocessing_anyGPPane</td></tr>
 <tr><td>ID: esri_geoprocessing_anyMBPane</td></tr>
 <tr><td>ID: esri_geoprocessing_container</td></tr>
@@ -375,7 +377,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 
 <tr><td><span title="esri_geoprocessing_analysis2"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td><td>Name: Workflows<br/>ID: esri_geoprocessing_analysis2</td></tr>
 <tr><td><span title="esri_geoprocessing_analysisTools"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingResultsFolder16.png"></span></td><td>Name: Geoprocessing<br/>ID: esri_geoprocessing_analysisTools</td></tr>
-<tr><td><span title="esri_geoprocessing_bimToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td><td>Name: Tools<br/>ID: esri_geoprocessing_bimToolsGroup</td></tr>
+<tr><td><span title="esri_geoprocessing_bimToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td><td>Name: Tools<br/>ID: esri_geoprocessing_bimToolsGroup<br/>Condition: esri_mapping_onlyBimCategoryLayerSelectedCondition</td></tr>
 <tr><td><span title="esri_geoprocessing_cadToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td><td>Name: Tools<br/>ID: esri_geoprocessing_cadToolsGroup</td></tr>
 <tr><td></td><td>Name: Create<br/>ID: esri_geoprocessing_container_CreateGroup</td></tr>
 <tr><td></td><td>Name: Project<br/>ID: esri_geoprocessing_container_ProjectGroup</td></tr>
@@ -424,6 +426,7 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td></td><td>Name: Gallery Item<br/>ID: esri_geoprocessing_GalleryItemMenu</td></tr>
 <tr><td></td><td>Name: History<br/>ID: esri_geoprocessing_historyContainerMenu</td></tr>
 <tr><td></td><td>Name: History<br/>ID: esri_geoprocessing_historyItemMenu</td></tr>
+<tr><td></td><td>Name: History<br/>ID: esri_geoprocessing_historyItemMenuUnPin</td></tr>
 <tr><td></td><td>Name: Schedule<br/>ID: esri_geoprocessing_historyPausedScheduleMenu</td></tr>
 <tr><td></td><td>Name: Schedule Log Item<br/>ID: esri_geoprocessing_historyScheduleLogMenu</td></tr>
 <tr><td></td><td>Name: Schedule<br/>ID: esri_geoprocessing_historyScheduleMenu</td></tr>
@@ -541,6 +544,9 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <tr><td>ID: esri_gp_BasicSubGroup</td></tr>
 <tr><td>ID: esri_gp_container_ProjectSubGroup</td></tr>
 <tr><td>ID: esri_gp_ToolsSubGroup</td></tr>
+<tr><td>ID: esri_gp_WorkflowSubGroup_1</td></tr>
+<tr><td>ID: esri_gp_WorkflowSubGroup_2</td></tr>
+<tr><td>ID: esri_gp_WorkflowSubGroup_3</td></tr>
 </table>
 
 <h2><a id="tabgroups">tabGroups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -556,11 +562,8 @@ Click this link to view [ADGeoProcessing.daml](../blob/master/DAML/ADGeoProcessi
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: Geoprocessing<br/>ID: esri_geoprocessing_GPContainer<br/>Condition: esri_geoprocessing_container</td></tr>
-<tr><td>Name: Analysis<br/>ID: esri_geoprocessing_MBAnalysisTab<br/>Condition: esri_geoprocessing_anyGPPane</td></tr>
 <tr><td>Name: Diagram<br/>ID: esri_geoprocessing_MBDiagramTab1<br/>Condition: esri_geoprocessing_modelBuilderPane</td></tr>
 <tr><td>Name: ModelBuilder<br/>ID: esri_geoprocessing_MBHomeTab<br/>Condition: esri_geoprocessing_anyMBPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_geoprocessing_MBInsertTab<br/>Condition: esri_geoprocessing_anyGPPane</td></tr>
-<tr><td>Name: View<br/>ID: esri_geoprocessing_MBViewTab<br/>Condition: esri_geoprocessing_anyGPPane</td></tr>
 <tr><td>Name: Notebook<br/>ID: esri_geoprocessing_ProNBTab<br/>Condition: esri_geoprocessing_proNotebookPane</td></tr>
 </table>
 

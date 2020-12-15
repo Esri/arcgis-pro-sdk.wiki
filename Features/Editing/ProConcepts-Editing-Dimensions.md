@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Dimensions
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -66,7 +66,7 @@ If you find over time, that the styles created do not contain the properties you
 
 ## Accessing Dimensions
 
-By default, dimension feature classes are created with a predefined set of system fields. These fields are guaranteed to exist in the physical schema and cannot be deleted by the user.  Because of this, it is possible to use the [Inspector](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9684.html) object to access or modify dimension features as you would with standard geodatabase features.  
+By default, dimension feature classes are created with a predefined set of system fields. These fields are guaranteed to exist in the physical schema and cannot be deleted by the user.  Because of this, it is possible to use the [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9684.html) object to access or modify dimension features as you would with standard geodatabase features.  
 
 ### Creating Dimension Features
 
@@ -201,7 +201,7 @@ Similar to editing of other geometry types, you can load multiple dimension feat
 
 ### Creating Dimension Templates
 
-The Inspector class is also the recommended pattern for creating dimension templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  
+The Inspector class is also the recommended pattern for creating dimension templates. Rather than dealing directly with the CIM as in previous releases, the [CreateTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20558.html) method facilitates template creation with a populated Inspector object.  You can also easily assign the template name, description, tags, default tool and tool filter with the same call.  
 
 ```cs
    // must be executed on the MCT - wrap in a QueuedTask.Run

@@ -8,13 +8,14 @@
 * [Requirements](Home#requirements)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
-* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
-* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
-* [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
+* [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
 * [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
+* [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
+* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
+* [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 
 --------------------------
 
@@ -53,6 +54,7 @@
 * [ProGuide: Checkboxes](ProGuide-Checkboxes)
 * [ProGuide: Edit Boxes](ProGuide-Edit-Boxes)
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
+* [ProGuide: Context Menus](ProGuide-Context-Menus)
 * [ProGuide: Palettes and Split Buttons](ProGuide-Palettes-and-Split-Buttons)
 * [ProGuide: Galleries](ProGuide-Galleries)
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
@@ -108,15 +110,20 @@
 ### Geodatabase
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
+* [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**DDL**<img src="https://Esri.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
+* [ProConcepts: DDL](ProConcepts-DDL)
 
 --------------------------
 
 ### Geometry
 
 * [ProSnippets: Geometry](ProSnippets-Geometry)
+* [ProSnippets: Geometry Engine](ProSnippets-GeometryEngine)
 * [ProConcepts: Geometry](ProConcepts-Geometry)
 * [ProConcepts: Multipatches](ProConcepts-Multipatches)
 * [ProGuide: Building Multipatches](ProGuide-Building-Multipatches)
@@ -141,7 +148,8 @@
 * [ProConcepts: Layouts](ProConcepts-Layouts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Reports**
-* [ProSnippets: Reports](ProSnippets-Reports)
+* [ProSnippets: Reports](ProSnippets-Report)
+* [ProConcepts: Reports](ProConcepts-Reports)
 
 --------------------------
 
@@ -171,6 +179,10 @@
 * [ProSnippets: Stream Layers](ProSnippets-StreamLayers)
 * [ProConcepts: Stream Layers](ProConcepts-Stream-Layers)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**Voxel**
+* [ProSnippets: Voxel Layers](ProSnippets-VoxelLayers)
+* [ProConcepts: Voxel Layers](ProConcepts-Voxel-Layers)
+
 
 --------------------------
 
@@ -193,7 +205,7 @@
 
 --------------------------
 
-### Parcel Fabric <img src="https://Esri.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
+### Parcel Fabric
 * [ProSnippets: Parcel Fabric](ProSnippets-ParcelFabric)
 * [ProConcepts: Parcel Fabric](ProConcepts-Parcel-Fabric)
 
@@ -241,6 +253,7 @@
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
+* [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 * [FAQ](FAQ)
 * [Dev Summit Tech Sessions](tech-sessions)

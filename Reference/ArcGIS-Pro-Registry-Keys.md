@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -21,6 +21,11 @@ These are administrator settings. They are located at `HKLM\Software\ESRI\ArcGIS
 #### AdminAddInLock  
 
 REG_DWORD. When set to 0x01 (True), a user cannot change the Administrator **BlockAddIns** security level (via the Add-In Manager or the HKCU BlockAddIns Key). False is the default if no registry key is set.
+
+#### AdminSettingsPath
+String (REG_SZ). Set the value data to the path of the network share or local folder that contains the deployed Pro.settingsConfig file. For example above,  \\\dataserver1\ProSettings.
+
+[Configure user machines to use Pro.settingsConfig](https://pro.arcgis.com/en/pro-app/latest/get-started/application-setting-management.htm#GUID-55E1EC8E-354A-46C7-98A3-B6DAF848AA78)
 
 #### BlockAddIns
 
@@ -69,7 +74,7 @@ blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is remo
 
 DWORD.  Set it to 1 to block major version software updates only.
 
-Refer to [Get ArcGIS Pro software updates](https://prodev.arcgis.com/en/pro-app/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
+Refer to [Get ArcGIS Pro software updates](https://pro.arcgis.com/en/pro-app/latest/get-started/arcgis-pro-installation-administration.htm#ESRI_SECTION1_CDFD8AFE2B4B4E5A912CB49E26A9B672)
 
 #### CheckForUpdatesAtStartup  
 

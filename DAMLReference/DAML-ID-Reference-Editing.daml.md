@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -51,10 +51,17 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <table class="tg table table-bordered table-striped">
 
 <tr><td><span title="esri_editing_AbsoluteXYZContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZAbsoluteContructor32.png"></span></td><td>Name: Absolute X,Y,Z...<br/>ID: esri_editing_AbsoluteXYZContextMenuItem</td></tr>
+<tr><td></td><td>Name: Add Device Location<br/>ID: esri_editing_AddDeviceLocationCommand</td></tr>
 <tr><td></td><td>Name: Add to Favorites<br/>ID: esri_editing_addFavoriteCommand</td></tr>
+<tr><td><span title="esri_editing_AlignBottomCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignBottom32.png"></span></td><td>Name: Align Bottom<br/>ID: esri_editing_AlignBottomCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_AlignCenterCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignCenter32.png"></span></td><td>Name: Align Center<br/>ID: esri_editing_AlignCenterCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_AlignEdgeCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignEdge32.png"></span></td><td>Name: Align Edge<br/>ID: esri_editing_AlignEdgeCommand<br/>Condition: esri_editing_TopologyCondition</td></tr>
 <tr><td><span title="esri_editing_AlignFeaturesCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignToShape32.png"></span></td><td>Name: Align Features<br/>ID: esri_editing_AlignFeaturesCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_AlignLeftCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignLeft32.png"></span></td><td>Name: Align Left<br/>ID: esri_editing_AlignLeftCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_AlignMiddleCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignMiddle32.png"></span></td><td>Name: Align Middle<br/>ID: esri_editing_AlignMiddleCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Align Parcels<br/>ID: esri_editing_AlignParcels<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_AlignRightCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignRight32.png"></span></td><td>Name: Align Right<br/>ID: esri_editing_AlignRightCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_AlignTopCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignTop32.png"></span></td><td>Name: Align Top<br/>ID: esri_editing_AlignTopCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_AllCapsText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td><td>Name: All Caps<br/>ID: esri_editing_AllCapsText<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_AngleCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericButtonNull32.png"></span></td><td>Name: Angle...<br/>ID: esri_editing_AngleCommand</td></tr>
 <tr><td></td><td>Name: Add Leader<br/>ID: esri_editing_annotationAddLeaderButton</td></tr>
@@ -74,6 +81,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Toggle Side<br/>ID: esri_editing_annotationToggleSide</td></tr>
 <tr><td></td><td>Name: Unstack<br/>ID: esri_editing_annotationUnstackButton</td></tr>
 <tr><td><span title="esri_editing_ArcConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingArcConstructor32.png"></span></td><td>Name: Arc Segment<br/>ID: esri_editing_ArcConstructor<br/>Condition: esri_editing_LineSketch_condition</td></tr>
+<tr><td></td><td>Name: Array<br/>ID: esri_editing_ArrayCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_Attributes_AddNewToAssociationContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRelationshipSelect32.png"></span></td><td>Name: Add New To Container<br/>ID: esri_editing_Attributes_AddNewToAssociationContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_AddNewToRelationshipContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRelationshipSelect32.png"></span></td><td>Name: Add New To Relationship<br/>ID: esri_editing_Attributes_AddNewToRelationshipContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_AddSelectedToRelationshipContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectRelatedRecords32.png"></span></td><td>Name: Add Selected To Relationship<br/>ID: esri_editing_Attributes_AddSelectedToRelationshipContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_AddToMapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>Name: Add To Map<br/>ID: esri_editing_Attributes_AddToMapContextMenuItem</td></tr>
@@ -84,6 +93,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_Attributes_FlashSelectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td><td>Name: Flash<br/>ID: esri_editing_Attributes_FlashSelectionContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_LayerPropertiesContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Layer Properties<br/>ID: esri_editing_Attributes_LayerPropertiesContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingNewTemplateFromFeature32.png"></span></td><td>Name: New Template From Feature<br/>ID: esri_editing_Attributes_NewTemplateFromFeatureContextMenuItem</td></tr>
+<tr><td><span title="esri_editing_Attributes_NewTemplateFromRecordContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingNewTemplateFromFeature32.png"></span></td><td>Name: New Template From Record<br/>ID: esri_editing_Attributes_NewTemplateFromRecordContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_OnlySelectThisContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectUnselect32.png"></span></td><td>Name: Only Select This<br/>ID: esri_editing_Attributes_OnlySelectThisContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_OpenPinnedPopupSelectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td><td>Name: Open New Pinned Pop-up<br/>ID: esri_editing_Attributes_OpenPinnedPopupSelectionContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_Attributes_OpenPopupSelectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HTMLPopUpTool32.png"></span></td><td>Name: Open Pop-up<br/>ID: esri_editing_Attributes_OpenPopupSelectionContextMenuItem</td></tr>
@@ -112,6 +122,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Start Adding Vertices<br/>ID: esri_editing_beginInsertMode</td></tr>
 <tr><td><span title="esri_editing_BezierConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBezierCurveConstructor32.png"></span></td><td>Name: Bezier Curve Segment<br/>ID: esri_editing_BezierConstructor<br/>Condition: esri_editing_LineSketch_condition</td></tr>
 <tr><td><span title="esri_editing_BufferFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBuffer32.png"></span></td><td>Name: Buffer<br/>ID: esri_editing_BufferFeatures<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Calibrate Route<br/>ID: esri_editing_calibrateRoute<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Change Parcel Type<br/>ID: esri_editing_changeParcelType<br/>Condition: esri_editing_parcelPolygonsSelectedCondition</td></tr>
 <tr><td></td><td>Name: To Bezier Curve<br/>ID: esri_editing_changesegment_ToBezierCurveCommand</td></tr>
 <tr><td></td><td>Name: To Circular Arc<br/>ID: esri_editing_changesegment_ToCircularArcCommand</td></tr>
@@ -121,6 +132,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_clearSlice"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete Slice<br/>ID: esri_editing_clearSlice</td></tr>
 <tr><td><span title="esri_editing_ClipCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingClipFeatures32.png"></span></td><td>Name: Clip<br/>ID: esri_editing_ClipCommand<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_ConstantElevationModeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingConstantZ32.png"></span></td><td>Name: Constant<br/>ID: esri_editing_ConstantElevationModeButton<br/>Condition: esri_mapping_mapPane</td></tr>
+<tr><td></td><td>Name: Construct Geodetic<br/>ID: esri_editing_ConstructGeodeticCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ConstructPointsAlongLineCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingConstructPoints32.png"></span></td><td>Name: Create Points Along Line<br/>ID: esri_editing_ConstructPointsAlongLineCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Construct Polygons<br/>ID: esri_editing_ConstructPolygons<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_ContinueFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditLine32.png"></span></td><td>Name: Continue Feature<br/>ID: esri_editing_ContinueFeature<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -133,7 +145,9 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Cul-de-sac<br/>ID: esri_editing_culDeSac<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Customize...<br/>ID: esri_editing_CustomizeGalleryButton<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Customize...<br/>ID: esri_editing_CustomizeParcelGalleryButton<br/>Condition: esri_editing_MapCondition</td></tr>
+<tr><td></td><td>Name: Customize...<br/>ID: esri_editing_CustomizeParcelQualityGalleryButton<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_CycleThroughFindText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td><td>Name: Cycle through<br/>ID: esri_editing_CycleThroughFindText<br/>Condition: esri_editing_MapCondition</td></tr>
+<tr><td></td><td>Name: Define Line Portion<br/>ID: esri_editing_defineLinePortion<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_DeflectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDeflectionConstructor32.png"></span></td><td>Name: Deflection...<br/>ID: esri_editing_DeflectionContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_DeleteAllTemplates"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete all templates<br/>ID: esri_editing_DeleteAllTemplates</td></tr>
 <tr><td></td><td>Name: Delete Parcels<br/>ID: esri_editing_deleteParcels<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -147,11 +161,16 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Direction Direction<br/>ID: esri_editing_DirectionDirectionConstructor<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_DirectionDistanceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDirectionDistanceConstructor32.png"></span></td><td>Name: Direction Distance<br/>ID: esri_editing_DirectionDistanceConstructor<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_DirectionDistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceDirectionConstructor32.png"></span></td><td>Name: Direction/Distance...<br/>ID: esri_editing_DirectionDistanceContextMenuItem</td></tr>
+<tr><td></td><td>Name: Direction/Size...<br/>ID: esri_editing_DirectionSizeContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_DiscardEditsBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDiscardEdits32.png"></span></td><td>Name: Discard<br/>ID: esri_editing_DiscardEditsBtn<br/>Condition: esri_editing_CanDiscardCondition</td></tr>
 <tr><td><span title="esri_editing_DistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceConstructor32.png"></span></td><td>Name: Distance...<br/>ID: esri_editing_DistanceContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_DistanceDistanceCommitSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td><td>Name: Commit Solution<br/>ID: esri_editing_DistanceDistanceCommitSolution</td></tr>
 <tr><td><span title="esri_editing_DistanceDistanceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceDistanceConstructor32.png"></span></td><td>Name: Distance Distance<br/>ID: esri_editing_DistanceDistanceConstructor<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_DistanceDistanceSwitchSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td><td>Name: Switch Solution<br/>ID: esri_editing_DistanceDistanceSwitchSolution</td></tr>
+<tr><td><span title="esri_editing_DistributeHorizontalCentersCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDistributeHorizontally32.png"></span></td><td>Name: Distribute Horizontal Centers<br/>ID: esri_editing_DistributeHorizontalCentersCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Distribute Horizontally<br/>ID: esri_editing_DistributeHorizontallyCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_DistributeVerticalCentersCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDistributeVertically32.png"></span></td><td>Name: Distribute Vertical Centers<br/>ID: esri_editing_DistributeVerticalCentersCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Distribute Vertically<br/>ID: esri_editing_DistributeVerticallyCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Divide<br/>ID: esri_editing_DivideCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Duplicate Parcels<br/>ID: esri_editing_duplicateParcels<br/>Condition: esri_editing_activeRecordAndParcelPolygonsSelectedCondition</td></tr>
 <tr><td><span title="esri_editing_DuplicateVerticalCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDuplicateVertical32.png"></span></td><td>Name: Duplicate Vertical<br/>ID: esri_editing_DuplicateVerticalCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -221,16 +240,29 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_HideSnappingCache"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Hide Vertices<br/>ID: esri_editing_HideSnappingCache</td></tr>
 <tr><td><span title="esri_editing_HideSnappingCacheOrVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Hide Vertices<br/>ID: esri_editing_HideSnappingCacheOrVertices</td></tr>
 <tr><td><span title="esri_editing_HideVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Hide Vertices<br/>ID: esri_editing_HideVertices</td></tr>
+<tr><td></td><td>Name: Horizontal / Grid Aligned<br/>ID: esri_editing_HorizontalContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_ImportTraverse"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td><td>Name: Import ArcMap Traverse File<br/>ID: esri_editing_ImportTraverse</td></tr>
+<tr><td></td><td>Name: Distance...<br/>ID: esri_editing_InsertVertexAtFeatureDistance</td></tr>
+<tr><td></td><td>Name: End<br/>ID: esri_editing_InsertVertexAtFeatureEnd</td></tr>
+<tr><td></td><td>Name: Measure...<br/>ID: esri_editing_InsertVertexAtFeatureMeasure</td></tr>
+<tr><td></td><td>Name: M Max<br/>ID: esri_editing_InsertVertexAtFeatureMMax</td></tr>
+<tr><td></td><td>Name: M Min<br/>ID: esri_editing_InsertVertexAtFeatureMMin</td></tr>
+<tr><td></td><td>Name: Part End<br/>ID: esri_editing_InsertVertexAtFeaturePartEnd</td></tr>
+<tr><td></td><td>Name: Part Start<br/>ID: esri_editing_InsertVertexAtFeaturePartStart</td></tr>
+<tr><td></td><td>Name: Start<br/>ID: esri_editing_InsertVertexAtFeatureStart</td></tr>
 <tr><td><span title="esri_editing_InsertVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td><td>Name: Add Vertex<br/>ID: esri_editing_InsertVertexContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_IntersectionConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingIntersectionConstructor32.png"></span></td><td>Name: Intersection<br/>ID: esri_editing_IntersectionConstructor<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Large Icons<br/>ID: esri_editing_largeView</td></tr>
+<tr><td></td><td>Name: Apply<br/>ID: esri_editing_LeastSquaresAdjustmentApplyButton<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Consistency Check<br/>ID: esri_editing_LeastSquaresAdjustmentConsistencyCheckButton<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Weighted<br/>ID: esri_editing_LeastSquaresAdjustmentWeightedButton<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_LineConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineTool32.png"></span></td><td>Name: Line<br/>ID: esri_editing_LineConstructor<br/>Condition: esri_editing_LineSketch_condition</td></tr>
 <tr><td><span title="esri_editing_LineIntersection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineIntersectionTool32.png"></span></td><td>Name: Line Intersection<br/>ID: esri_editing_LineIntersection<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_LineIntersectionCommitSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td><td>Name: Switch Solution<br/>ID: esri_editing_LineIntersectionCommitSolution</td></tr>
 <tr><td><span title="esri_editing_LineIntersectionCycleSolution"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingXYZDeltaContructor32.png"></span></td><td>Name: Switch Solution<br/>ID: esri_editing_LineIntersectionCycleSolution</td></tr>
 <tr><td></td><td>Name: List<br/>ID: esri_editing_listView</td></tr>
 <tr><td><span title="esri_editing_MakeOnlyEditableLayerCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OnlyEditableLayer32.png"></span></td><td>Name: Make this the only editable layer<br/>ID: esri_editing_MakeOnlyEditableLayerCommand<br/>Condition: esri_mapping_singleEditingEligibleLayerSelectedCondition</td></tr>
+<tr><td></td><td>Name: Make Route<br/>ID: esri_editing_makeRoute<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Set Active Record<br/>ID: esri_editing_manage_records_ActivateRecord</td></tr>
 <tr><td></td><td>Name: Assign Selection To Record<br/>ID: esri_editing_manage_records_AssignFeaturesToRecord<br/>Condition: esri_editing_parcelFabricFeaturesSelectedCondition</td></tr>
 <tr><td><span title="esri_editing_manage_records_DeleteRecords"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete Records<br/>ID: esri_editing_manage_records_DeleteRecords<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -240,7 +272,9 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Select Features In Records<br/>ID: esri_editing_manage_records_SelectFeaturesInRecords</td></tr>
 <tr><td><span title="esri_editing_manage_records_SelectRecords"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td><td>Name: Select Records<br/>ID: esri_editing_manage_records_SelectRecords</td></tr>
 <tr><td></td><td>Name: Zoom To Records<br/>ID: esri_editing_manage_records_ZoomToRecords</td></tr>
+<tr><td><span title="esri_editing_MergeCollinearParcelBoundariesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingtopologymergetolargest32.png"></span></td><td>Name: Merge Boundaries<br/>ID: esri_editing_MergeCollinearParcelBoundariesButton<br/>Condition: esri_editing_parcelLinesOrConnectionsSelectedCondition</td></tr>
 <tr><td><span title="esri_editing_MergeFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFeatureMerge32.png"></span></td><td>Name: Merge<br/>ID: esri_editing_MergeFeatures<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Merge Points<br/>ID: esri_editing_MergeParcelPoints<br/>Condition: esri_editing_parcelToolsVisibleCondition</td></tr>
 <tr><td></td><td>Name: Midpoint<br/>ID: esri_editing_MidpointConstructor<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_MirrorDistanceContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDistanceConstructor32.png"></span></td><td>Name: Distance...<br/>ID: esri_editing_MirrorDistanceContextMenuItem</td></tr>
 <tr><td></td><td>Name: Mirror<br/>ID: esri_editing_MirrorFeaturesCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -251,6 +285,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_MpModelSelectorProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties_B_32.png"></span></td><td>Name: Properties<br/>ID: esri_editing_MpModelSelectorProperties</td></tr>
 <tr><td></td><td>Name: Offset<br/>ID: esri_editing_OffsetCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Set Editing Options<br/>ID: esri_editing_openEditingOptionsButton</td></tr>
+<tr><td></td><td>Name: Set Versioning Options<br/>ID: esri_editing_openEditingOptionsVersioningButton</td></tr>
 <tr><td></td><td>Name: Set Editor Settings<br/>ID: esri_editing_openEditingSettingsButton</td></tr>
 <tr><td></td><td>Name: Field Mapping...<br/>ID: esri_editing_openFieldMappingSettingsButton</td></tr>
 <tr><td><span title="esri_editing_PanToFeatureButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionPanToSelected32.png"></span></td><td>Name: Pan to Feature<br/>ID: esri_editing_PanToFeatureButton</td></tr>
@@ -288,11 +323,18 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Matched Addresses with Score below 80<br/>ID: esri_editing_rematchQueryScoreBelow80<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Unmatched Addresses<br/>ID: esri_editing_rematchQueryUnmatched<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Remove from Favorites<br/>ID: esri_editing_removeFavoriteCommand</td></tr>
+<tr><td><span title="esri_editing_ReplaceCirclePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>Name: Replace Circle<br/>ID: esri_editing_ReplaceCirclePolygon<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplaceEllipsePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td><td>Name: Replace Ellipse<br/>ID: esri_editing_ReplaceEllipsePolygon<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplaceFreehandLine"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td><td>Name: Replace Freehand<br/>ID: esri_editing_ReplaceFreehandLine<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplaceFreehandPolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td><td>Name: Replace Freehand<br/>ID: esri_editing_ReplaceFreehandPolygon<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ReplaceGeometry"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td><td>Name: Replace Geometry<br/>ID: esri_editing_ReplaceGeometry<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_replaceGeometryCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td><td>Name: Replace Geometry<br/>ID: esri_editing_replaceGeometryCurrentFeature<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplaceLine"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td><td>Name: Replace Line<br/>ID: esri_editing_ReplaceLine<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ReplaceMultiPatchContextCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceMultiPatch32.png"></span></td><td>Name: Replace Multipatch<br/>ID: esri_editing_ReplaceMultiPatchContextCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ReplacePoint"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td><td>Name: Replace Point<br/>ID: esri_editing_ReplacePoint<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ReplacePointAtLineEndPoints"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointAtEndofLine32.png"></span></td><td>Name: Replace Point At End of Line<br/>ID: esri_editing_ReplacePointAtLineEndPoints<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplacePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReplaceGeometry32.png"></span></td><td>Name: Replace Polygon<br/>ID: esri_editing_ReplacePolygon<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_ReplaceRectanglePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td><td>Name: Replace Rectangle<br/>ID: esri_editing_ReplaceRectanglePolygon<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Replace Sketch...<br/>ID: esri_editing_ReplaceSketchContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_ReshapeCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReshapeFeatureTool32.png"></span></td><td>Name: Reshape<br/>ID: esri_editing_ReshapeCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_reshapeCurrentFeature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingReshapeFeatureTool32.png"></span></td><td>Name: Reshape<br/>ID: esri_editing_reshapeCurrentFeature<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -313,9 +355,11 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_SegmentDeflectionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSegmentDeflectionConstructor32.png"></span></td><td>Name: Segment Deflection...<br/>ID: esri_editing_SegmentDeflectionContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_SelectAllText"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchFinish32.png"></span></td><td>Name: Select all<br/>ID: esri_editing_SelectAllText<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Select Features<br/>ID: esri_editing_SelectFeaturesInActiveRecord<br/>Condition: esri_editing_activeParcelRecordCondition</td></tr>
+<tr><td></td><td>Name: Parcel Features<br/>ID: esri_editing_selectParcelFeaturesButton<br/>Condition: esri_editing_parcelPolygonsSelectedCondition</td></tr>
 <tr><td></td><td>Name: Sequential Numbering<br/>ID: esri_editing_SeqNum<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Set Current<br/>ID: esri_editing_SetParcelsAsCurrent<br/>Condition: esri_editing_parcelPolygonOrLinesSelectedCondition</td></tr>
 <tr><td></td><td>Name: Set Historic<br/>ID: esri_editing_SetParcelsAsHistoric<br/>Condition: esri_editing_activeRecordAndParcelPolygonsOrLinesSelectedCondition</td></tr>
+<tr><td><span title="esri_editing_SetReferencePointCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Editing_Background_Grid_Set_OriginRotation32.png"></span></td><td>Name: Set Reference<br/>ID: esri_editing_SetReferencePointCommand<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ShowAttributes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AttributesWindow32.png"></span></td><td>Name: Attributes<br/>ID: esri_editing_ShowAttributes<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td><span title="esri_editing_ShowCreateFeaturesBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td><td>Name: Create<br/>ID: esri_editing_ShowCreateFeaturesBtn<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ShowCreateFeaturesFilteredByTOCBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td><td>Name: Create<br/>ID: esri_editing_ShowCreateFeaturesFilteredByTOCBtn<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -333,6 +377,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_ShowTopologyErrorInspectorBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorInspector32.png"></span></td><td>Name: Error Inspector<br/>ID: esri_editing_ShowTopologyErrorInspectorBtn</td></tr>
 <tr><td><span title="esri_editing_ShowVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Show Vertices<br/>ID: esri_editing_ShowVertices<br/>Condition: esri_editing_showVertices_condition</td></tr>
 <tr><td></td><td>Name: Shrink To Seeds<br/>ID: esri_editing_shrinkParcelsToSeeds<br/>Condition: esri_editing_parcelPolygonsSelectedCondition</td></tr>
+<tr><td></td><td>Name: Simplify By Straight Lines And Circular Arcs<br/>ID: esri_editing_SimplifyBySLACAButton<br/>Condition: esri_editing_parcelToolsVisibleCondition</td></tr>
 <tr><td><span title="esri_editing_SketchCircleLine"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>Name: Circle Tool<br/>ID: esri_editing_SketchCircleLine<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td></td><td>Name: Circle Tool<br/>ID: esri_editing_SketchCircleMultipatch<br/>Condition: esri_editing_3DMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchCirclePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>Name: Circle Tool<br/>ID: esri_editing_SketchCirclePolygon<br/>Condition: esri_editing_MapCondition</td></tr>
@@ -355,11 +400,12 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Split Into COGO Lines<br/>ID: esri_editing_splitIntoCOGOLines<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SplitOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td><td>Name: Split Options<br/>ID: esri_editing_SplitOptions</td></tr>
 <tr><td><span title="esri_editing_SquareAndFinishCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchSquareAndFinish32.png"></span></td><td>Name: Square and Finish<br/>ID: esri_editing_SquareAndFinishCommand</td></tr>
+<tr><td></td><td>Name: Square<br/>ID: esri_editing_SquareContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_standaloneTable_openSelectedTablePaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpenSelected32.png"></span></td><td>Name: Attribute Table Showing Selection<br/>ID: esri_editing_standaloneTable_openSelectedTablePaneButton</td></tr>
-<tr><td><span title="esri_editing_StartEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStartEditing32.png"></span></td><td>Name: Enable editing<br/>ID: esri_editing_StartEditingBtn</td></tr>
+<tr><td><span title="esri_editing_StartEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStartEditing32.png"></span></td><td>Name: Enable editing<br/>ID: esri_editing_StartEditingBtn<br/>Condition: esri_editing_CanEnableEditingCondition</td></tr>
 <tr><td></td><td>Name: Start Grabbing Height From View<br/>ID: esri_editing_StartGrabbingCurrentZ</td></tr>
 <tr><td></td><td>Name: Start Quick Selection mode<br/>ID: esri_editing_StartQuickSelection</td></tr>
-<tr><td><span title="esri_editing_StopEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStopEditing32.png"></span></td><td>Name: Disable editing<br/>ID: esri_editing_StopEditingBtn</td></tr>
+<tr><td><span title="esri_editing_StopEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStopEditing32.png"></span></td><td>Name: Disable editing<br/>ID: esri_editing_StopEditingBtn<br/>Condition: esri_editing_CanEnableEditingCondition</td></tr>
 <tr><td></td><td>Name: Stop Grabbing Height From View<br/>ID: esri_editing_StopGrabbingCurrentZ</td></tr>
 <tr><td></td><td>Name: Stop Quick Selection mode<br/>ID: esri_editing_StopQuickSelection</td></tr>
 <tr><td></td><td>Name: Stop showing the constant elevation plane<br/>ID: esri_editing_StopShowingConstantZPlane</td></tr>
@@ -393,6 +439,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_tableCalculateGeometryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CalculateGeometry32.png"></span></td><td>Name: Calculate Geometry<br/>ID: esri_editing_tableCalculateGeometryButton</td></tr>
 <tr><td><span title="esri_editing_tableClearSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableClearSelection16.png"></span></td><td>Name: Clear<br/>ID: esri_editing_tableClearSelectionButton</td></tr>
 <tr><td><span title="esri_editing_tableCopyCellButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td><td>Name: Copy<br/>ID: esri_editing_tableCopyCellButton</td></tr>
+<tr><td></td><td>Name: Deactivate Tool<br/>ID: esri_editing_tableDeactivateTool</td></tr>
 <tr><td><span title="esri_editing_tableDeleteFieldButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDeleteField32.png"></span></td><td>Name: Delete<br/>ID: esri_editing_tableDeleteFieldButton<br/>Condition: esri_editing_tables_canDeleteFieldCondition</td></tr>
 <tr><td><span title="esri_editing_tableDeleteRow"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Delete Row<br/>ID: esri_editing_tableDeleteRow</td></tr>
 <tr><td><span title="esri_editing_tableDeleteSelected"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDeleteSelection32.png"></span></td><td>Name: Delete<br/>ID: esri_editing_tableDeleteSelected</td></tr>
@@ -447,30 +494,31 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_toggle_moveHandleVisibility"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td><td>Name: Move Slice<br/>ID: esri_editing_toggle_moveHandleVisibility</td></tr>
 <tr><td><span title="esri_editing_toggle_rotateHandleVisibility"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRotateTool32.png"></span></td><td>Name: Rotate Slice<br/>ID: esri_editing_toggle_rotateHandleVisibility</td></tr>
 <tr><td></td><td>Name: Switch Gallery Size<br/>ID: esri_editing_ToggleEditFeaturesGallerySize<br/>Condition: esri_editing_MapCondition</td></tr>
-<tr><td><span title="esri_editing_ToggleEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStartEditing32.png"></span></td><td>Name: Edit<br/>ID: esri_editing_ToggleEditingBtn<br/>Condition: esri_editing_EditingRequiresStartCondition</td></tr>
+<tr><td><span title="esri_editing_ToggleEditingBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingStartEditing32.png"></span></td><td>Name: Edit<br/>ID: esri_editing_ToggleEditingBtn<br/>Condition: esri_editing_EditingRequiresStartAndCanStartCondition</td></tr>
 <tr><td></td><td>Name: Mode<br/>ID: esri_editing_ToggleElevationModeButton<br/>Condition: esri_mapping_mapPane</td></tr>
 <tr><td></td><td>Name: Switch Gallery Size<br/>ID: esri_editing_ToggleParcelGallerySize<br/>Condition: esri_editing_MapCondition</td></tr>
+<tr><td></td><td>Name: Switch Gallery Size<br/>ID: esri_editing_ToggleParcelQualityGallerySize<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_ToggleShowSnappingCache"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Show Snapping Cache<br/>ID: esri_editing_ToggleShowSnappingCache<br/>Condition: esri_editing_showVertices_condition</td></tr>
 <tr><td><span title="esri_editing_ToggleShowSnappingCacheOrVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Show Snapping Cache Or Vertices<br/>ID: esri_editing_ToggleShowSnappingCacheOrVertices<br/>Condition: esri_editing_showVertices_condition</td></tr>
 <tr><td><span title="esri_editing_ToggleShowVertices"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Show Vertices<br/>ID: esri_editing_ToggleShowVertices<br/>Condition: esri_editing_showVertices_condition</td></tr>
 <tr><td></td><td>Name: Streaming<br/>ID: esri_editing_ToggleStreaming<br/>Condition: esri_editing_streamConstructor_condition</td></tr>
 <tr><td></td><td>Name: Assign To Active Record<br/>ID: esri_editing_topology_fix_AssignToActiveRecordContextMenuItem<br/>Condition: esri_editing_activeParcelRecordCondition</td></tr>
-<tr><td></td><td>Name: Build<br/>ID: esri_editing_topology_fix_BuildContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_CreateContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td><td>Name: Create Feature<br/>ID: esri_editing_topology_fix_CreateContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_DeleteContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Delete Feature<br/>ID: esri_editing_topology_fix_DeleteContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_ExplodeContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td><td>Name: Explode<br/>ID: esri_editing_topology_fix_ExplodeContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_ExtendContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyExtend32.png"></span></td><td>Name: Extend<br/>ID: esri_editing_topology_fix_ExtendContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_MarkAsErrorContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ClearException32.png"></span></td><td>Name: Clear Exception<br/>ID: esri_editing_topology_fix_MarkAsErrorContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_MarkAsExceptionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorException32.png"></span></td><td>Name: Mark as Exception<br/>ID: esri_editing_topology_fix_MarkAsExceptionContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_MergeContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFeatureMerge32.png"></span></td><td>Name: Merge<br/>ID: esri_editing_topology_fix_MergeContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_MergeToLargestContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingtopologymergetolargest32.png"></span></td><td>Name: Merge to Largest<br/>ID: esri_editing_topology_fix_MergeToLargestContextMenuItem</td></tr>
-<tr><td></td><td>Name: No Fix Available<br/>ID: esri_editing_topology_fix_NoFixContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_RemoveOverlapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td><td>Name: Remove Overlap<br/>ID: esri_editing_topology_fix_RemoveOverlapContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_RemoveSegmentContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td><td>Name: Remove Segment<br/>ID: esri_editing_topology_fix_RemoveSegmentContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_SimplifyContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingtopologysimplify32.png"></span></td><td>Name: Simplify<br/>ID: esri_editing_topology_fix_SimplifyContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_SnapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingToleranceTool32.png"></span></td><td>Name: Snap<br/>ID: esri_editing_topology_fix_SnapContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_SplitContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitLineTool32.png"></span></td><td>Name: Split<br/>ID: esri_editing_topology_fix_SplitContextMenuItem</td></tr>
-<tr><td><span title="esri_editing_topology_fix_TrimContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyTrim32.png"></span></td><td>Name: Trim<br/>ID: esri_editing_topology_fix_TrimContextMenuItem</td></tr>
+<tr><td></td><td>Name: Build<br/>ID: esri_editing_topology_fix_BuildContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_CreateContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow32.png"></span></td><td>Name: Create Feature<br/>ID: esri_editing_topology_fix_CreateContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_DeleteContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack32.png"></span></td><td>Name: Delete Feature<br/>ID: esri_editing_topology_fix_DeleteContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_ExplodeContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td><td>Name: Explode<br/>ID: esri_editing_topology_fix_ExplodeContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_ExtendContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyExtend32.png"></span></td><td>Name: Extend<br/>ID: esri_editing_topology_fix_ExtendContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_MarkAsErrorContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ClearException32.png"></span></td><td>Name: Clear Exception<br/>ID: esri_editing_topology_fix_MarkAsErrorContextMenuItem<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_MarkAsExceptionContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ErrorException32.png"></span></td><td>Name: Mark as Exception<br/>ID: esri_editing_topology_fix_MarkAsExceptionContextMenuItem<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_MergeContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFeatureMerge32.png"></span></td><td>Name: Merge<br/>ID: esri_editing_topology_fix_MergeContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_MergeToLargestContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingtopologymergetolargest32.png"></span></td><td>Name: Merge to Largest<br/>ID: esri_editing_topology_fix_MergeToLargestContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td></td><td>Name: No Fix Available<br/>ID: esri_editing_topology_fix_NoFixContextMenuItem<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_RemoveOverlapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td><td>Name: Remove Overlap<br/>ID: esri_editing_topology_fix_RemoveOverlapContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_RemoveSegmentContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologySubtract32.png"></span></td><td>Name: Remove Segment<br/>ID: esri_editing_topology_fix_RemoveSegmentContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_SimplifyContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/editingtopologysimplify32.png"></span></td><td>Name: Simplify<br/>ID: esri_editing_topology_fix_SimplifyContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_SnapContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingToleranceTool32.png"></span></td><td>Name: Snap<br/>ID: esri_editing_topology_fix_SnapContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_SplitContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSplitLineTool32.png"></span></td><td>Name: Split<br/>ID: esri_editing_topology_fix_SplitContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_topology_fix_TrimContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTopologyTrim32.png"></span></td><td>Name: Trim<br/>ID: esri_editing_topology_fix_TrimContextMenuItem<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
 <tr><td></td><td>Name: Rule Description...<br/>ID: esri_editing_topology_fixTool_ShowRuleButton</td></tr>
 <tr><td><span title="esri_editing_TraceConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTraceTool32.png"></span></td><td>Name: Trace<br/>ID: esri_editing_TraceConstructor<br/>Condition: esri_editing_traceConstructor_condition</td></tr>
 <tr><td><span title="esri_editing_TracingOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td><td>Name: Trace Options...<br/>ID: esri_editing_TracingOptions</td></tr>
@@ -485,8 +533,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_traverseInsertCourseBefore"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ClassBreakInsertAbove32.png"></span></td><td>Name: Insert Before<br/>ID: esri_editing_traverseInsertCourseBefore</td></tr>
 <tr><td><span title="esri_editing_TraverseOptions"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions32.png"></span></td><td>Name: Options...<br/>ID: esri_editing_TraverseOptions</td></tr>
 <tr><td><span title="esri_editing_traversePanToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td><td>Name: Pan To<br/>ID: esri_editing_traversePanToButton</td></tr>
-<tr><td><span title="esri_editing_traverseSetClosingLocationAfter"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TraverseSetClosingAfter32.png"></span></td><td>Name: Set closing location after this course<br/>ID: esri_editing_traverseSetClosingLocationAfter</td></tr>
-<tr><td><span title="esri_editing_traverseSetClosingLocationBefore"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TraverseSetClosingBefore32.png"></span></td><td>Name: Set closing location before this course<br/>ID: esri_editing_traverseSetClosingLocationBefore</td></tr>
+<tr><td><span title="esri_editing_traverseSetClosingLocationAfter"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TraverseSetClosingAfter32.png"></span></td><td>Name: Set closing location after this course<br/>ID: esri_editing_traverseSetClosingLocationAfter<br/>Condition: esri_editing_traverseCanSetClosingCondition</td></tr>
+<tr><td><span title="esri_editing_traverseSetClosingLocationBefore"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TraverseSetClosingBefore32.png"></span></td><td>Name: Set closing location before this course<br/>ID: esri_editing_traverseSetClosingLocationBefore<br/>Condition: esri_editing_traverseCanSetClosingCondition</td></tr>
 <tr><td><span title="esri_editing_traverseZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>Name: Zoom To<br/>ID: esri_editing_traverseZoomToButton</td></tr>
 <tr><td></td><td>Name: Trim After<br/>ID: esri_editing_TrimAfterVertexContextMenuItem</td></tr>
 <tr><td></td><td>Name: Trim Before<br/>ID: esri_editing_TrimBeforeVertexContextMenuItem</td></tr>
@@ -499,10 +547,16 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Disconnect<br/>ID: esri_editing_UtilityDisconnect<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_ValidateTopology"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateAll32.png"></span></td><td>Name: Validate All<br/>ID: esri_editing_ValidateTopology<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
 <tr><td><span title="esri_editing_ValidateTopologyExtent"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ValidateExtent32.png"></span></td><td>Name: Validate Extent<br/>ID: esri_editing_ValidateTopologyExtent<br/>Condition: esri_editing_TopologyGDBCondition</td></tr>
+<tr><td><span title="esri_editing_VertexEditAdd"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAddVertex32.png"></span></td><td>Name: Add<br/>ID: esri_editing_VertexEditAdd</td></tr>
+<tr><td></td><td>Name: Select By Circle<br/>ID: esri_editing_VertexEditCircle</td></tr>
+<tr><td><span title="esri_editing_VertexEditDelete"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDeleteVertex32.png"></span></td><td>Name: Delete<br/>ID: esri_editing_VertexEditDelete</td></tr>
+<tr><td><span title="esri_editing_VertexEditNormal"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSelectVertexLassoTool32.png"></span></td><td>Name: Select By Lasso<br/>ID: esri_editing_VertexEditNormal</td></tr>
+<tr><td></td><td>Name: Select By Rectangle<br/>ID: esri_editing_VertexEditRectangle</td></tr>
 <tr><td><span title="esri_editing_VerticalContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingZDirectionConstuctor32.png"></span></td><td>Name: Vertical<br/>ID: esri_editing_VerticalContextMenuItem</td></tr>
 <tr><td><span title="esri_editing_WidthContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingWidth32.png"></span></td><td>Name: Width...<br/>ID: esri_editing_WidthContextMenuItem</td></tr>
 <tr><td></td><td>Name: Zoom To Active Record<br/>ID: esri_editing_zoomToActiveRecord<br/>Condition: esri_editing_activeParcelRecordCondition</td></tr>
 <tr><td><span title="esri_editing_ZoomToFeatureButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected32.png"></span></td><td>Name: Zoom to Feature<br/>ID: esri_editing_ZoomToFeatureButton</td></tr>
+<tr><td><span title="esri_editing_zoomToSelectedTopologyElementsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>Name: Zoom To Edge<br/>ID: esri_editing_zoomToSelectedTopologyElementsButton</td></tr>
 <tr><td><span title="esri_editor_ConflictManagerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionConflictsWindow32.png"></span></td><td>Name: Conflict Manager<br/>ID: esri_editor_ConflictManagerButton<br/>Condition: esri_editing_reconcileHasConflicts</td></tr>
 <tr><td><span title="esri_editor_PostVersionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionPost-32.png"></span></td><td>Name: Post<br/>ID: esri_editor_PostVersionButton<br/>Condition: esri_mapping_TOCSelectionValidForPost_condition</td></tr>
 <tr><td><span title="esri_editor_reconcileVersionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionReconcile32.png"></span></td><td>Name: Reconcile<br/>ID: esri_editor_reconcileVersionButton<br/>Condition: esri_mapping_TOCSelectionValidForReconcile_condition</td></tr>
@@ -557,13 +611,18 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_AlignEdgeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignEdge32.png"></span></td><td>Name: Align Edge<br/>ID: esri_editing_AlignEdgeTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_AlignFeaturesTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingAlignToShape32.png"></span></td><td>Name: Align Features<br/>ID: esri_editing_AlignFeaturesTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Show<br/>ID: esri_editing_AlignParcelShowBuffer<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Array<br/>ID: esri_editing_ArrayTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Transfer Attributes<br/>ID: esri_editing_AttributeTransferTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_BufferFeaturesTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBuffer32.png"></span></td><td>Name: Buffer<br/>ID: esri_editing_BufferFeaturesTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Calibrate Route<br/>ID: esri_editing_calibrateRouteTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ClipTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingClipFeatures32.png"></span></td><td>Name: Clip<br/>ID: esri_editing_ClipTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Construct Geodetic<br/>ID: esri_editing_ConstructGeodeticTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Construct Polygons<br/>ID: esri_editing_ConstructPolygonsTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_CopyParallelTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCopyParallel32.png"></span></td><td>Name: Copy Parallel<br/>ID: esri_editing_CopyParallelTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_CreateAndCutFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateSplitLineTool32.png"></span></td><td>Name: Split<br/>ID: esri_editing_CreateAndCutFeatures<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Cul-de-sac<br/>ID: esri_editing_culDeSacTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Define Line Portion<br/>ID: esri_editing_defineLinePortionTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
+<tr><td></td><td>Name: Delete Links And Anchor Points<br/>ID: esri_editing_DeleteLinksAndAnchorPointsTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Divide<br/>ID: esri_editing_DivideTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_DuplicateVerticalTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingDuplicateVertical32.png"></span></td><td>Name: Duplicate Vertical<br/>ID: esri_editing_DuplicateVerticalTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_ElevationPicker"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGetZFromView32.png"></span></td><td>Name: Get Z From View<br/>ID: esri_editing_ElevationPicker<br/>Condition: esri_editing_ElevationPickerEnabled</td></tr>
@@ -572,7 +631,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_FilletTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingFilletTool32.png"></span></td><td>Name: Fillet<br/>ID: esri_editing_FilletTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td></td><td>Name: Free Aligned<br/>ID: esri_editing_FreeAlignedDimensionTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Free Linear<br/>ID: esri_editing_FreeLinearDimensionTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
-<tr><td><span title="esri_editing_GeneralizeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGeneralize32.png"></span></td><td>Name: Right Angle<br/>ID: esri_editing_GeneralizeTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
+<tr><td><span title="esri_editing_GeneralizeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingGeneralize32.png"></span></td><td>Name: Generalize<br/>ID: esri_editing_GeneralizeTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
 <tr><td><span title="esri_editing_GetPointTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td><td>Name: Get Point Tool<br/>ID: esri_editing_GetPointTool<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_GridSetOrigin"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingMoveTool32.png"></span></td><td>Name: Set Origin<br/>ID: esri_editing_GridSetOrigin<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_GridSetOriginAndRotation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Editing_Background_Grid_Set_OriginRotation32.png"></span></td><td>Name: Set Origin and Rotation<br/>ID: esri_editing_GridSetOriginAndRotation<br/>Condition: esri_editing_MapCondition</td></tr>
@@ -583,6 +642,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_InteractiveExplodeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingExplode32.png"></span></td><td>Name: Explode<br/>ID: esri_editing_InteractiveExplodeTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Linear<br/>ID: esri_editing_LinearDimensionTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_LineIntersectionTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingLineIntersectionTool32.png"></span></td><td>Name: Line Intersection<br/>ID: esri_editing_LineIntersectionTool<br/>Condition: esri_editing_2DMapCondition</td></tr>
+<tr><td></td><td>Name: Make Route<br/>ID: esri_editing_makeRouteTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Measure Angle<br/>ID: esri_editing_measureAngleTool<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
 <tr><td></td><td>Name: Measure Direction Distance<br/>ID: esri_editing_measureDirectionDistanceTool<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
 <tr><td></td><td>Name: Measure Offset<br/>ID: esri_editing_measureOffsetTool<br/>Condition: esri_mapping_mapViewingMode2DCondition</td></tr>
@@ -608,6 +668,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_SketchCircleLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>Name: Circle Tool<br/>ID: esri_editing_SketchCircleLineTool<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchCirclePolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>Name: Circle Polygon Tool<br/>ID: esri_editing_SketchCirclePolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Curved Annotation Tool<br/>ID: esri_editing_SketchCurvedAnnoTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Dimension Edge<br/>ID: esri_editing_SketchDimensionEdgeTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchEllipseLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td><td>Name: Ellipse Tool<br/>ID: esri_editing_SketchEllipseLineTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchEllipsePolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td><td>Name: Ellipse Polygon Tool<br/>ID: esri_editing_SketchEllipsePolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Follow Feature Annotation Tool<br/>ID: esri_editing_SketchFollowFeatureAnnoTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -630,11 +691,14 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Parcel Seed Tool<br/>ID: esri_editing_SketchParcelSeedTool<br/>Condition: esri_editing_activeParcelRecordCondition</td></tr>
 <tr><td><span title="esri_editing_SketchPointAtLineEndPointsTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointAtEndofLine32.png"></span></td><td>Name: Point At End of Line Tool<br/>ID: esri_editing_SketchPointAtLineEndPointsTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchPointTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPointTool32.png"></span></td><td>Name: Point Tool<br/>ID: esri_editing_SketchPointTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Point with Rotation Tool<br/>ID: esri_editing_SketchPointWithRotationTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Three Point Circle Polygon Tool<br/>ID: esri_editing_SketchPolygonThreePointCircleTool<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingPolygonTool32.png"></span></td><td>Name: Polygon Tool<br/>ID: esri_editing_SketchPolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchRadialLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSpiderTool32.png"></span></td><td>Name: Radial Line Tool<br/>ID: esri_editing_SketchRadialLineTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchRectangleLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td><td>Name: Rectangle Tool<br/>ID: esri_editing_SketchRectangleLineTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchRectanglePolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementRectangle32.png"></span></td><td>Name: Rectangle Polygon Tool<br/>ID: esri_editing_SketchRectanglePolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Regular Polygon Tool<br/>ID: esri_editing_SketchRegularPolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
+<tr><td></td><td>Name: Regular Polygon Tool<br/>ID: esri_editing_SketchRegularPolylineTool<br/>Condition: esri_editing_MapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchRightLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRightAngleConstructor32.png"></span></td><td>Name: Right Angle Line Tool<br/>ID: esri_editing_SketchRightLineTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td><span title="esri_editing_SketchRightPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingRightAngleConstructor32.png"></span></td><td>Name: Right Angle Polygon Tool<br/>ID: esri_editing_SketchRightPolygonTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
 <tr><td></td><td>Name: Simple Aligned<br/>ID: esri_editing_SketchSimpleAlignedDimensionTool<br/>Condition: esri_editing_EditingMapCondition</td></tr>
@@ -690,6 +754,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>ID: esri_editing_attributesPane_LayersTabCondition</td></tr>
 <tr><td>ID: esri_editing_attributesPane_SelectionTabCondition</td></tr>
 <tr><td>ID: esri_editing_CanDiscardCondition</td></tr>
+<tr><td>ID: esri_editing_CanEnableEditingCondition</td></tr>
 <tr><td>ID: esri_editing_CanSaveCondition</td></tr>
 <tr><td>ID: esri_editing_ConstantZEnabledCondition</td></tr>
 <tr><td>ID: esri_editing_currentlyExplicitlyEditingCondition</td></tr>
@@ -699,6 +764,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>ID: esri_editing_EditingDoesntRequireStartCondition</td></tr>
 <tr><td>ID: esri_editing_EditingMapCondition</td></tr>
 <tr><td>ID: esri_editing_EditingPossibleCondition</td></tr>
+<tr><td>ID: esri_editing_EditingRequiresStartAndCanStartCondition</td></tr>
 <tr><td>ID: esri_editing_EditingRequiresStartCondition</td></tr>
 <tr><td>ID: esri_editing_FalseCondition</td></tr>
 <tr><td>ID: esri_editing_HasEditsCondition</td></tr>
@@ -708,6 +774,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>ID: esri_editing_MapCondition</td></tr>
 <tr><td>ID: esri_editing_parcel_activeRecordAndCopyToFeaturesSelectedCondition</td></tr>
 <tr><td>ID: esri_editing_parcelFabricFeaturesSelectedCondition</td></tr>
+<tr><td>ID: esri_editing_parcelLinesOrConnectionsSelectedCondition</td></tr>
 <tr><td>ID: esri_editing_parcelPolygonOrLinesSelectedCondition</td></tr>
 <tr><td>ID: esri_editing_parcelPolygonsSelectedCondition</td></tr>
 <tr><td>ID: esri_editing_parcelToolsVisibleCondition</td></tr>
@@ -749,6 +816,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>ID: esri_editing_TopologyGDBCondition</td></tr>
 <tr><td>ID: esri_editing_TopologyMapCondition</td></tr>
 <tr><td>ID: esri_editing_traceConstructor_condition</td></tr>
+<tr><td>ID: esri_editing_traverseCanSetClosingCondition</td></tr>
 <tr><td>ID: esri_license_hasStandardLicenseCondition</td></tr>
 <tr><td>ID: esri_mapping_FeatureLayerRematchAddressesCondition</td></tr>
 <tr><td>ID: esri_mapping_TOCSelectionValidForPost_condition</td></tr>
@@ -777,6 +845,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 
 <tr><td><span title="esri_EditFeaturesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td><td>Name: Editor tool gallery<br/>ID: esri_EditFeaturesGallery</td></tr>
 <tr><td><span title="esri_ParcelGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td><td>Name: Parcel tool gallery<br/>ID: esri_ParcelGallery<br/>Condition: esri_editing_EditingCondition</td></tr>
+<tr><td><span title="esri_ParcelQualityGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow32.png"></span></td><td>Name: Parcel tool gallery<br/>ID: esri_ParcelQualityGallery<br/>Condition: esri_editing_EditingCondition</td></tr>
 </table>
 
 <h2><a id="groups">groups</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -791,10 +860,13 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td><span title="esri_editing_ManageEditSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td><td>Name: Manage Edits<br/>ID: esri_editing_ManageEditSession<br/>Condition: esri_editing_EditingRequiresStartCondition</td></tr>
 <tr><td></td><td>Name: Alignment<br/>ID: esri_editing_parcelAlignment</td></tr>
 <tr><td><span title="esri_editing_parcelConstructionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td><td>Name: Construct<br/>ID: esri_editing_parcelConstructionGroup</td></tr>
+<tr><td></td><td>Name: Evaluation<br/>ID: esri_editing_parcelEvaluationGroup</td></tr>
 <tr><td><span title="esri_editing_parcelGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow16.png"></span></td><td>Name: Tools<br/>ID: esri_editing_parcelGallery</td></tr>
+<tr><td></td><td>Name: Least Squares<br/>ID: esri_editing_parcelLeastSquaresGroup</td></tr>
 <tr><td></td><td>Name: Manage Edits<br/>ID: esri_editing_parcelManageEditsGroup</td></tr>
+<tr><td><span title="esri_editing_parcelQualityGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingToolBarShow16.png"></span></td><td>Name: Tools<br/>ID: esri_editing_parcelQualityGallery</td></tr>
 <tr><td></td><td>Name: Records<br/>ID: esri_editing_parcelRecordGroup</td></tr>
-<tr><td><span title="esri_editing_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td><td>Name: Selection<br/>ID: esri_editing_selectionGroup</td></tr>
+<tr><td><span title="esri_editing_parcelSelectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td><td>Name: Selection<br/>ID: esri_editing_parcelSelectionGroup</td></tr>
 <tr><td><span title="esri_editing_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td><td>Name: Selection<br/>ID: esri_editing_selectionGroup</td></tr>
 <tr><td><span title="esri_editing_Snapping"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowListBySnapping16.png"></span></td><td>Name: Snapping<br/>ID: esri_editing_Snapping</td></tr>
 <tr><td><span title="esri_editing_tableExportGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportTable16.png"></span></td><td>Name: Export<br/>ID: esri_editing_tableExportGroup</td></tr>
@@ -835,7 +907,9 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: All Tools<br/>ID: esri_editing_AllToolsGroupOrder</td></tr>
 <tr><td></td><td>Name: Curvature<br/>ID: esri_editing_annotationCurvatureMenu</td></tr>
 <tr><td></td><td>Name: Annotation Edit tool Context Menu<br/>ID: esri_editing_AnnotationEditContextMenu</td></tr>
+<tr><td></td><td>Name: Arrange<br/>ID: esri_editing_ArrangeContextMenu</td></tr>
 <tr><td></td><td>Name: Associations<br/>ID: esri_editing_Attributes_AssociationContextMenu</td></tr>
+<tr><td></td><td>Name: Associations<br/>ID: esri_editing_Attributes_AssociationsNonSpatialContextMenu</td></tr>
 <tr><td></td><td>ID: esri_editing_Attributes_DeleteAssociationSubMenu</td></tr>
 <tr><td></td><td>Name: Feature<br/>ID: esri_editing_Attributes_FeatureContextMenu</td></tr>
 <tr><td></td><td>Name: Layer<br/>ID: esri_editing_Attributes_LayerContextMenu</td></tr>
@@ -862,6 +936,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Circle Sketch Context Menu<br/>ID: esri_editing_CircleToolContextMenu</td></tr>
 <tr><td></td><td>Name: Data<br/>ID: esri_editing_data</td></tr>
 <tr><td></td><td>Name: Data<br/>ID: esri_editing_data_subtypeGroupLayer</td></tr>
+<tr><td></td><td>Name: Define Line Portion Context Menu<br/>ID: esri_editing_defineLinePortionContextMenu</td></tr>
 <tr><td></td><td>Name: Dimension Edit tool Context Menu<br/>ID: esri_editing_DimensionEditContextMenu</td></tr>
 <tr><td></td><td>Name: Dimension Sketch Context Menu<br/>ID: esri_editing_DimensionSketchContextMenu</td></tr>
 <tr><td></td><td>Name: Direction-Direction Constructor Context Menu<br/>ID: esri_editing_DirectionDirectionContextMenu</td></tr>
@@ -896,7 +971,9 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Point Sketch Context Menu for AnnotationTemplate<br/>ID: esri_editing_PointSketchContextMenuAnnotation</td></tr>
 <tr><td></td><td>Name: Point Sketch Context Menu for AnnotationTemplate<br/>ID: esri_editing_PointSketchContextMenuAnnotationOptions</td></tr>
 <tr><td></td><td>Name: Point Sketch Context Menu for Fillet<br/>ID: esri_editing_PointSketchContextMenuFillet</td></tr>
+<tr><td></td><td>Name: Point with Rotation Context Menu<br/>ID: esri_editing_PointWithRotationContextMenu</td></tr>
 <tr><td></td><td>Name: Rectangle/Ellipse Sketch Context Menu<br/>ID: esri_editing_RectangleToolContextMenu</td></tr>
+<tr><td></td><td>Name: Regular Polygon Sketch Context Menu<br/>ID: esri_editing_RegularPolygonContextMenu</td></tr>
 <tr><td></td><td>Name: RematchAddress<br/>ID: esri_editing_rematchAddressContextMenu</td></tr>
 <tr><td></td><td>Name: Predefined Queries<br/>ID: esri_editing_rematchQueriesMenu</td></tr>
 <tr><td></td><td>Name: M Value<br/>ID: esri_editing_routeEditContextMenu</td></tr>
@@ -928,7 +1005,10 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Parcel<br/>ID: esri_editing_toolGroupParcel</td></tr>
 <tr><td></td><td>Name: Favorites<br/>ID: esri_editing_toolGroupParcelFavorites2d</td></tr>
 <tr><td></td><td>Name: Favorites<br/>ID: esri_editing_toolGroupParcelFavorites3d</td></tr>
+<tr><td></td><td>Name: Favorites<br/>ID: esri_editing_toolGroupParcelQualityFavorites2d</td></tr>
+<tr><td></td><td>Name: Favorites<br/>ID: esri_editing_toolGroupParcelQualityFavorites3d</td></tr>
 <tr><td></td><td>Name: Reshape<br/>ID: esri_editing_toolGroupReshape</td></tr>
+<tr><td></td><td>Name: Route<br/>ID: esri_editing_toolGroupRoute</td></tr>
 <tr><td></td><td>Name: Validate<br/>ID: esri_editing_toolGroupValidate</td></tr>
 <tr><td></td><td>Name: Fix Tool<br/>ID: esri_editing_topology_FixToolContextMenu</td></tr>
 <tr><td></td><td>Name: Editing GDB Topology Error Parcel Must Have Non-empty Record ID<br/>ID: esri_editing_topology_PRTNonEmptyPolygonRecordIdContextMenu</td></tr>
@@ -968,6 +1048,7 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td></td><td>Name: Editing GDB Topology Error Point Must Be Covered By Line<br/>ID: esri_editing_topology_RulePointCoveredByLineContextMenu</td></tr>
 <tr><td></td><td>Name: Editing GDB Topology Error Point Must Be Disjoint<br/>ID: esri_editing_topology_RulePointDisjointContextMenu</td></tr>
 <tr><td></td><td>Name: Editing GDB Topology Error Must Be Properly Inside<br/>ID: esri_editing_topology_RulePointProperlyInsideAreaContextMenu</td></tr>
+<tr><td></td><td>Name: Topology Tool Context menu<br/>ID: esri_editing_TopologyToolContextMenu</td></tr>
 <tr><td></td><td>Name: Line/Polygon Tracing Sketch Context Menu<br/>ID: esri_editing_TracingSketchContextMenu</td></tr>
 <tr><td></td><td>Name: Traverse<br/>ID: esri_editing_traverseMenu</td></tr>
 <tr><td></td><td>Name: Traverse Operations<br/>ID: esri_editing_traverseRowContextMenu</td></tr>
@@ -978,8 +1059,10 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td>ID: esri_editing_Attributes_AnnotationToolbar</td></tr>
 <tr><td>ID: esri_editing_Attributes_Toolbar</td></tr>
 <tr><td>ID: esri_editing_CreatePointsToolbar</td></tr>
+<tr><td>ID: esri_editing_DefineLinePortionSketchToolbar</td></tr>
 <tr><td>ID: esri_editing_DimensionEditToolbar</td></tr>
 <tr><td>ID: esri_editing_FollowFeatureTextEditToolbar</td></tr>
 <tr><td>ID: esri_editing_GeometryInspector_Annotation_Toolbar</td></tr>
@@ -1001,6 +1084,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>ID: esri_editing_PolygonCircleToolbar</td></tr>
 <tr><td>ID: esri_editing_PresetPreviewToolbar</td></tr>
 <tr><td>ID: esri_editing_Raster_Attributes_Toolbar</td></tr>
+<tr><td>ID: esri_editing_RectangleToolbar</td></tr>
+<tr><td>ID: esri_editing_RegularPolygonToolbar</td></tr>
 <tr><td>ID: esri_editing_SegmentSketchContextToolbar</td></tr>
 <tr><td>ID: esri_editing_SegmentSketchFinishClearContextToolbar</td></tr>
 <tr><td>ID: esri_editing_SketchToolbar</td></tr>
@@ -1030,7 +1115,9 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <tr><td>Name: Select Vertices<br/>ID: esri_editing_EditVerticesNormalMenu</td></tr>
 <tr><td>Name: Line Palette<br/>ID: esri_editing_LinePalette</td></tr>
 <tr><td>Name: Point Palette<br/>ID: esri_editing_PointPalette</td></tr>
+<tr><td>ID: esri_editing_ReplacePolygonPalette</td></tr>
 <tr><td>Name: Tracing Constructors<br/>ID: esri_editing_TraceConstructorPalette</td></tr>
+<tr><td>Name: Select Vertices<br/>ID: esri_editing_VertexEditModeMenu</td></tr>
 </table>
 
 <h3><a id="toolpalette">toolPalette</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
@@ -1039,6 +1126,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 
 <tr><td>Name: Sketch<br/>ID: esri_editing_offsetLineToolPalette</td></tr>
 <tr><td>Name: Build<br/>ID: esri_editing_parcelBuildPalette</td></tr>
+<tr><td>Name: Select<br/>ID: esri_editing_selectToolPalette</td></tr>
+<tr><td>Name: Validate Topology<br/>ID: esri_editing_ValidateSplitPallete<br/>Condition: esri_editing_MapCondition</td></tr>
 </table>
 
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -1097,7 +1186,8 @@ Click this link to view [Editing.daml](../blob/master/DAML/Editing.daml.xml).
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: Edit<br/>ID: esri_editing_EditingTab<br/>Condition: esri_editing_EditingCondition</td></tr>
-<tr><td>Name: Records<br/>ID: esri_editing_parcelTab<br/>Condition: esri_editing_HasParcelFabricCondition</td></tr>
+<tr><td>Name: Quality<br/>ID: esri_editing_parcelQualityTab<br/>Condition: esri_editing_HasParcelFabricCondition</td></tr>
+<tr><td>Name: Records<br/>ID: esri_editing_parcelRecordsTab<br/>Condition: esri_editing_HasParcelFabricCondition</td></tr>
 </table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

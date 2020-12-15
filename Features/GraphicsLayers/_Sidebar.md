@@ -12,6 +12,7 @@
 * [Graphic Element using CIMGraphic](ProSnippets-GraphicsLayers#graphic-element-using-cimgraphic)<br>
 * [Graphic Element using CIMSymbol](ProSnippets-GraphicsLayers#graphic-element-using-cimsymbol)<br>
 * [Text Graphic Element](ProSnippets-GraphicsLayers#text-graphic-element)<br>
+* [Bulk Graphics creation](ProSnippets-GraphicsLayers#bulk-graphics-creation)<br>
 
 #### [Graphic Elements Selection](ProSnippets-GraphicsLayers#graphic-elements-selection)
 

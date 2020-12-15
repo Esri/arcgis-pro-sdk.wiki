@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Annotation  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -140,6 +140,25 @@ using (var annoFeature = rowCursor.Current as ArcGIS.Core.Data.Mapping.Annotatio
 
 ```
   
+### Get the Annotation Text Graphic
+```cs
+await QueuedTask.Run(() =>
+{
+    var rc = annoLayer.GetTable().Search();
+    rc.MoveNext();
+    var af = rc.Current as AnnotationFeature;
+    var graphic = af.GetGraphic();
+    var textGraphic = graphic as CIMTextGraphic;
+
+    //Note: 
+    //var outline_geom = af.GetGraphicOutline(); 
+    //gets the anno text outline geometry...
+    af.Dispose();
+    rc.Dispose();
+});
+
+```
+  
 ### Change Annotation Text Graphic
 ```cs
 await QueuedTask.Run(() =>
@@ -186,6 +205,57 @@ if (rowCursor.MoveNext())
     op.Execute();
 });
 
+```
+  
+### Get the Outline Geometry for an Annotation
+```cs
+var annoLayer = MapView.Active.Map.GetLayersAsFlattenedList()
+                               .OfType<AnnotationLayer>().FirstOrDefault();
+if (annoLayer == null)
+    return;
+
+QueuedTask.Run(() =>
+{
+    //get the first annotation feature...
+    //...assuming at least one feature gets selected
+    var rc = annoLayer.GetFeatureClass().Search();
+    rc.MoveNext();
+    var af = rc.Current as AnnotationFeature;
+    var outline_geom = af.GetGraphicOutline();
+    //TODO - use the outline...
+
+    //Note: 
+    //var graphic = annoFeature.GetGraphic(); 
+    //gets the CIMTextGraphic...
+
+    af.Dispose();
+    rc.Dispose();
+});
+```
+  
+### Get the Mask Geometry for an Annotation
+```cs
+var annoLayer = MapView.Active.Map.GetLayersAsFlattenedList()
+                         .OfType<AnnotationLayer>().FirstOrDefault();
+if (annoLayer == null)
+    return;
+var mv = MapView.Active;
+
+QueuedTask.Run(() =>
+{
+    //get the first annotation feature...
+    //...assuming at least one feature gets selected
+    var rc = annoLayer.GetFeatureClass().Search();
+    rc.MoveNext();
+    var oid = rc.Current.GetObjectID();
+
+    //Use DrawingOutlineType.BoundingEnvelope to retrieve a generalized
+    //mask geometry or "Box". The mask will be in the same SpatRef as the map.
+    //The mask will be constructed using the anno class reference scale
+    var mask_geom = annoLayer.QueryDrawingOutline(oid, mv, DrawingOutlineType.Exact);
+
+    rc.Dispose();
+});
 ```
   
 

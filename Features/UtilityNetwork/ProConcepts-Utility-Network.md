@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          7/14/2020
-ArcGIS Pro:    2.6
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019  
 ```  
   
@@ -80,7 +80,7 @@ Visual Studio: 2017, 2019
 * The utility network API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating domain networks, adding and deleting rules, and so on, need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the utility network API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 * In standard usage, access to a utility network takes place via services or with file geodatabases.  The utility network API is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
 
@@ -173,7 +173,7 @@ public static UtilityNetwork GetUtilityNetworkFromTable(Table table)
 ```
 
 In addition to user-editable feature classes, utility networks also contain several other tables that are available to users. Some examples of these are the dirty areas table, the errors table, and the subnetworks table.
-The [`IsSystemTableSupported()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28852.html) method on the `UtilityNetwork` class can be used to determine if the desired system table exists (these tables can vary depending on the version of the utility network schema).  These tables are then available by using the [`GetSystemTable()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20072.html) method.
+The [`IsSystemTableSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28852.html) method on the `UtilityNetwork` class can be used to determine if the desired system table exists (these tables can vary depending on the version of the utility network schema).  These tables are then available by using the [`GetSystemTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20072.html) method.
     
     
 ## Definition and schema
@@ -523,7 +523,7 @@ Callers may be able to determine what rows are directly connected, attached, or 
 
 The `UtilityNetwork` class contains methods that query and edit associations. For editing, the `UtilityNetwork` class provides methods to create and delete associations. These methods should be wrapped in a transaction like other [low-level editing methods.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#editing-datastores)
 
-Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic17474.html) object as a parameter.
+Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17474.html) object as a parameter.
 
  ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
  
@@ -842,7 +842,7 @@ If the visited row meets the criteria of the comparison, traversal is stopped. I
 
 There are two basic comparisons as follows:  
 
-* The `NetworkAttributeComparison` class is based on comparison with a [network attribute](#network-attributes). This network attribute can be compared to a specific value or a second network attribute.  
+* The `NetworkAttributeComparison` class is based on comparison with a [network attribute](#network-attributes). This network attribute can be compared to a specific non-null value or a second network attribute.  
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networkattributecomparison-class-diagram.png "NetworkAttributeComparison class diagram")
 
@@ -1016,7 +1016,7 @@ Output filtering is defined through two properties on `TraceConfiguration`: `Out
 traceConfiguration.OutputCondition = new CategoryComparison(CategoryOperator.IsEqual, "Service Point");
 ```
 
-If either type of output filter is satisfied, the row is included in the result set. If both properties are null, no additional filtering takes place.
+If both types of output filters are provided, both filters must be satisfied for the row to be included in the result set. If both properties are null, no additional filtering takes place.
 
 #### Propagators
 

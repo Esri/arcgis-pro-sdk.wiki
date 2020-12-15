@@ -12,6 +12,7 @@
 * [Build parcels](ProSnippets-ParcelFabric#build-parcels)<br>
 * [Duplicate parcels](ProSnippets-ParcelFabric#duplicate-parcels)<br>
 * [Set parcels historic](ProSnippets-ParcelFabric#set-parcels-historic)<br>
+* [Shrink parcels to seeds](ProSnippets-ParcelFabric#shrink-parcels-to-seeds)<br>
 * [Change parcel type](ProSnippets-ParcelFabric#change-parcel-type)<br>
-* [Check if a layer has a parcel fabric source](ProSnippets-ParcelFabric#check-if-a-layer-has-a-parcel-fabric-source)<br>
+* [Get parcel type name from feature layer](ProSnippets-ParcelFabric#get-parcel-type-name-from-feature-layer)<br>
 

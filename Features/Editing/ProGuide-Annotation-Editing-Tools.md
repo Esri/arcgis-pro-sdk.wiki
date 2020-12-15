@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -25,7 +25,7 @@ The accompanying [ProGuide Annotation Construction Tools](ProGuide-Annotation-Co
 
 **Step 1**
 
-This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text and is maintained by the application software. Instead, it is the baseline geometry of the annotation text that is modified by developers.  Access this baseline geometry and other text formatting properties using the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20389.html) class from an Inspector object.  
+This map tool demonstrates how to modify the baseline geometry of an annotation feature.  Remember that the shape of an annotation feature is always a polygon; the bounding box of the annotation text and is maintained by the application software. Instead, it is the baseline geometry of the annotation text that is modified by developers.  Access this baseline geometry and other text formatting properties using the [AnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20389.html) class from an Inspector object.  
 
 Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item AnnoModifyGeometry. Modify the Config.daml file tool item as follows:
 * Change the caption to "Modify Geometry"
@@ -44,7 +44,7 @@ Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, a
 
 Open the AnnoModifyGeometry.cs file and review the code. The constructor sets up the map tool to sketch a rectangle on the map. There are also two methods stubbed out by default;  **OnToolActivateAsync** and **OnSketchCompleteAsync**.  We will be modifying the **OnSketchCompleteAsync** method to retrieve the annotation features that intersect the sketch geometry, obtain their baseline geometry, rotate the geometry 90 degrees and modify the features with the rotated geometry.  
 
-First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
+First, retrieve the annotation features intersecting the sketch using the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11956.html) method. Refine the features returned to be only features from annotation layers using the [AnnotationLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11366.html) class. Iterate through the remaining features. The following code accomplishes this. 
 
 
 ```cs
@@ -77,7 +77,7 @@ First, retrieve the annotation features intersecting the sketch using the [MapVi
 
 **Step 3**
 
-Now the results have been restricted to annotation layers, the individual annotation feature can be loaded into an [Inspector](https://pro.arcgis.com/en/pro-app/sdk/api-reference/index.html#topic9684.html) object and the annotation properties retrieved using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20519.html) method. Use the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
+Now the results have been restricted to annotation layers, the individual annotation feature can be loaded into an [Inspector](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/index.html#topic9684.html) object and the annotation properties retrieved using the [Inspector.GetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20519.html) method. Use the Shape property to retrieve the CIMTextGraphic geometry.  Review the following code which achieves this. Copy it to the interior of the `for loop`.
 
 ```cs
         // load the inspector with the feature
@@ -92,7 +92,7 @@ Now the results have been restricted to annotation layers, the individual annota
 
 **Step 4**
 
-If the geometry retrieved is a polyline, rotate it 90 degrees around it's centroid using the [GeometryEngine.Instance.Centroid](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15515.html) and [GeometryEngine.Instance.Rotate](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15587.html) methods.
+If the geometry retrieved is a polyline, rotate it 90 degrees around it's centroid using the [GeometryEngine.Instance.Centroid](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15515.html) and [GeometryEngine.Instance.Rotate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15587.html) methods.
 
 ```cs
         // if cimTextGraphic geometry is not a polyline, ignore
@@ -108,7 +108,7 @@ If the geometry retrieved is a polyline, rotate it 90 degrees around it's centro
 
 **Step 5**
 
-Next assign the rotated geometry back to the annotation properties, set the updated properties back on the Inspector object using [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html), create the edit operation and call the Modify method.  
+Next assign the rotated geometry back to the annotation properties, set the updated properties back on the Inspector object using [Inspector.SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html), create the edit operation and call the Modify method.  
 
 ```cs
 
@@ -337,7 +337,7 @@ First create the edit operation. Then load all the features into an Inspector an
 
 **Step 9**
 
-Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
+Once the AnnotationProperties are retrieved, we can update the required attributes. In this scenario change the text to "Hello World" and the symbol color to Red.  We will also alter the horizontal alignment. Use the [SetAnnotationProperties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20520.html) method on the Inspector object to set the updated attributes. This will cause all the features loaded into the Inspector to be updated with the same attribute values. 
 Finally pass the Inspector to the EditOperation.Modify method.  
 
 ```cs

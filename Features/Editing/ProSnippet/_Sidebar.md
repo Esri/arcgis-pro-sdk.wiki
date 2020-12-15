@@ -21,6 +21,7 @@
 * [Move features](ProSnippets-Editing#move-features)<br>
 * [Move feature to a specific coordinate](ProSnippets-Editing#move-feature-to-a-specific-coordinate)<br>
 * [Edit Operation Planarize Features](ProSnippets-Editing#edit-operation-planarize-features)<br>
+* [Edit Operation ParallelOffset](ProSnippets-Editing#edit-operation-paralleloffset)<br>
 * [Edit Operation Reshape Features](ProSnippets-Editing#edit-operation-reshape-features)<br>
 * [Edit Operation Rotate Features](ProSnippets-Editing#edit-operation-rotate-features)<br>
 * [Edit Operation Scale Features](ProSnippets-Editing#edit-operation-scale-features)<br>
@@ -58,6 +59,10 @@
 #### [Working with the Sketch](ProSnippets-Editing#working-with-the-sketch)
 
 * [Toggle sketch selection mode](ProSnippets-Editing#toggle-sketch-selection-mode)<br>
+* [Listen to the sketch modified event](ProSnippets-Editing#listen-to-the-sketch-modified-event)<br>
+* [Listen to the before sketch completed event and modify the sketch](ProSnippets-Editing#listen-to-the-before-sketch-completed-event-and-modify-the-sketch)<br>
+* [Listen to the sketch completed event](ProSnippets-Editing#listen-to-the-sketch-completed-event)<br>
+* [Custom construction tool that fires sketch events](ProSnippets-Editing#custom-construction-tool-that-fires-sketch-events)<br>
 
 #### [Snapping](ProSnippets-Editing#snapping)
 

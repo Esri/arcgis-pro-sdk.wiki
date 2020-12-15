@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -84,7 +84,8 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td><span title="esri_workflow_jobRefresh"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td><td>Name: Refresh<br/>ID: esri_workflow_jobRefresh</td></tr>
 <tr><td><span title="esri_workflow_manageAttachments"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td><td>Name: Manage Attachments<br/>ID: esri_workflow_manageAttachments</td></tr>
 <tr><td><span title="esri_workflow_openJobPropertiesDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Job32.png"></span></td><td>Name: Job Properties<br/>ID: esri_workflow_openJobPropertiesDockPaneButton<br/>Condition: esri_workflow_workflowPane</td></tr>
-<tr><td><span title="esri_workflow_openWorkerDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowPane32.png"></span></td><td>Name: Workflow Pane<br/>ID: esri_workflow_openWorkerDockPaneButton<br/>Condition: esri_workflow_workflowConnectionExistsState</td></tr>
+<tr><td><span title="esri_workflow_openWorkerDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowPane32.png"></span></td><td>Name: Workflow Pane (Classic)<br/>ID: esri_workflow_openWorkerDockPaneButton<br/>Condition: esri_workflow_workflowConnectionExistsState</td></tr>
+<tr><td></td><td>Name: Reopen<br/>ID: esri_workflow_reopenJobButton<br/>Condition: esri_workflow_ReopenJobEnabledCondition</td></tr>
 <tr><td><span title="esri_workflow_subscribeToNotificationsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmailUser32.png"></span></td><td>Name: Subscribe<br/>ID: esri_workflow_subscribeToNotificationsButton<br/>Condition: esri_workflow_unimplementedCondition</td></tr>
 <tr><td><span title="esri_workflow_takeJobOfflineButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline32.png"></span></td><td>Name: Take Offline<br/>ID: esri_workflow_takeJobOfflineButton</td></tr>
 <tr><td><span title="esri_workflow_takeJobsOfflineButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline32.png"></span></td><td>Name: Take Offline<br/>ID: esri_workflow_takeJobsOfflineButton<br/>Condition: esri_workflow_onlineCondition</td></tr>
@@ -93,13 +94,13 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td><span title="esri_workflow_workflowConnectionContextMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnectionAdd32.png"></span></td><td>Name: Add Workflow (Classic) Connection<br/>ID: esri_workflow_workflowConnectionContextMenuButton<br/>Condition: esri_workflow_canAddWorkflowConnectionCondition</td></tr>
 <tr><td><span title="esri_workflow_workflowConnectionContextMenuDataWorkspaceLoginButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnection16.png"></span></td><td>Name: Update Data Workspace Login<br/>ID: esri_workflow_workflowConnectionContextMenuDataWorkspaceLoginButton<br/>Condition: esri_workflow_workflowIndividualDataWorkspaceCondition</td></tr>
 <tr><td><span title="esri_workflow_workflowConnectionContextMenuOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnection16.png"></span></td><td>Name: Open Workflow Connection<br/>ID: esri_workflow_workflowConnectionContextMenuOpenButton</td></tr>
+<tr><td></td><td>Name: Workflow Administrator<br/>ID: esri_workflow_workflowConnectionContextMenuOpenInAdminButton<br/>Condition: esri_workflow_workflowConnectionOpenAdminCondition</td></tr>
 <tr><td><span title="esri_workflow_workflowConnectionContextMenuRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove<br/>ID: esri_workflow_workflowConnectionContextMenuRemoveButton<br/>Condition: esri_worklflow_jobNotExecutingCondition</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionOnlineButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnectionAdd32.png"></span></td><td>Name: Add Workflow Server Connection<br/>ID: esri_workflow_workflowConnectionOnlineButton<br/>Condition: esri_workflow_canAddOnlineWorkflowConnectionCondition</td></tr>
 <tr><td><span title="esri_workflow_workflowDiagramContextMenuCheckButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark16.png"></span></td><td>Name: Mark Step Complete<br/>ID: esri_workflow_workflowDiagramContextMenuCheckButton</td></tr>
 <tr><td><span title="esri_workflow_workflowDiagramContextMenuOpenStepHelp"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HelpSystemBlue16.png"></span></td><td>Name: Open Step Help<br/>ID: esri_workflow_workflowDiagramContextMenuOpenStepHelp</td></tr>
 <tr><td><span title="esri_workflow_workflowDiagramContextMenuRunButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun16.png"></span></td><td>Name: Execute Step<br/>ID: esri_workflow_workflowDiagramContextMenuRunButton</td></tr>
 <tr><td></td><td>Name: Set as Current Step<br/>ID: esri_workflow_workflowDiagramContextMenuSetCurrentButton</td></tr>
-<tr><td><span title="esri_workflow_workflowView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkFlowConnection32.png"></span></td><td>Name: Workflow View<br/>ID: esri_workflow_workflowView<br/>Condition: esri_workflow_isNotServerConnection</td></tr>
+<tr><td><span title="esri_workflow_workflowView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkFlowConnection32.png"></span></td><td>Name: Workflow View (Classic)<br/>ID: esri_workflow_workflowView<br/>Condition: esri_workflow_isNotServerConnection</td></tr>
 </table>
 
 <h3><a id="combobox">comboBox</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
@@ -146,7 +147,6 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: The user can assign the job to themself<br/>ID: esri_workflow_assignJobToSelfCondition</td></tr>
-<tr><td>Name: A Workflow (Classic) Connection can be opened<br/>ID: esri_workflow_canAddOnlineWorkflowConnectionCondition</td></tr>
 <tr><td>Name: A Task item can be added to the Workflow (Classic) Repository<br/>ID: esri_workflow_canAddTaskFileCondition</td></tr>
 <tr><td>Name: A Workflow (Classic) Connection can be added<br/>ID: esri_workflow_canAddWorkflowConnectionCondition</td></tr>
 <tr><td>ID: esri_workflow_CloseJobEnabledCondition</td></tr>
@@ -160,6 +160,7 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td>Name: Pro is connected to server<br/>ID: esri_workflow_isNotServerConnection</td></tr>
 <tr><td>Name: In a map pane<br/>ID: esri_workflow_mapPaneCondition</td></tr>
 <tr><td>Name: Connected to an online workflow repository<br/>ID: esri_workflow_onlineCondition</td></tr>
+<tr><td>ID: esri_workflow_ReopenJobEnabledCondition</td></tr>
 <tr><td>Name: Connected to an online workflow repository and user can take jobs offline<br/>ID: esri_workflow_takeOfflineCondition</td></tr>
 <tr><td>Name: Unimplemented functionality that should always be disabled<br/>ID: esri_workflow_unimplementedCondition</td></tr>
 <tr><td>Name: A Workflow user can update job properties<br/>ID: esri_workflow_updateJobPropertiesCondition</td></tr>
@@ -169,11 +170,13 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td>Name: A Worflow job can be closed<br/>ID: esri_workflow_workflowCloseJobUserPrivilegeCondition</td></tr>
 <tr><td>Name: A Workflow (Classic) Connection exists<br/>ID: esri_workflow_workflowConnectionExistsState</td></tr>
 <tr><td>Name: A Workflow (Classic) Connection is online and the user is an administrator<br/>ID: esri_workflow_workflowConnectionOnlineAndAdminUserCondition</td></tr>
+<tr><td>Name: The user is able to open the Pro Admin<br/>ID: esri_workflow_workflowConnectionOpenAdminCondition</td></tr>
 <tr><td>Name: A Worflow job can be created<br/>ID: esri_workflow_workflowCreateJobUserPrivilegeCondition</td></tr>
 <tr><td>Name: A Worflow job map can be deleted<br/>ID: esri_workflow_workflowDeleteMXDUserPrivilegeCondition</td></tr>
 <tr><td>Name: A Worflow job can be exported<br/>ID: esri_workflow_workflowExportJobsUserPrivilegeCondition</td></tr>
 <tr><td>Name: Configuration has an individual data workspace<br/>ID: esri_workflow_workflowIndividualDataWorkspaceCondition</td></tr>
 <tr><td>Name: A Workflow user can update the LOI<br/>ID: esri_workflow_workflowManageAOICondition</td></tr>
+<tr><td>Name: A Worflow job can be reopened<br/>ID: esri_workflow_workflowReopenJobUserPrivilegeCondition</td></tr>
 <tr><td>Name: A job is executing<br/>ID: esri_worklflow_jobNotExecutingCondition</td></tr>
 </table>
 
@@ -205,7 +208,6 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <tr><td><span title="esri_workflow_defineAOICloseGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericApply16.png"></span></td><td>Name: Close<br/>ID: esri_workflow_defineAOICloseGroup</td></tr>
 <tr><td><span title="esri_workflow_defineAOIDrawGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td><td>Name: Draw LOI<br/>ID: esri_workflow_defineAOIDrawGroup</td></tr>
 <tr><td></td><td>Name: Define Job Location<br/>ID: esri_workflow_defineJobLocation</td></tr>
-<tr><td></td><td>Name: Windows<br/>ID: esri_workflow_dockWindows</td></tr>
 <tr><td></td><td>Name: Export<br/>ID: esri_workflow_exportGroup</td></tr>
 <tr><td><span title="esri_workflow_job_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td><td>Name: Selection<br/>ID: esri_workflow_job_selectionGroup</td></tr>
 <tr><td><span title="esri_workflow_jobAssignGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UserArrow16.png"></span></td><td>Name: Assign<br/>ID: esri_workflow_jobAssignGroup</td></tr>
@@ -250,7 +252,6 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: Delete<br/>ID: esri_workflow_deleteJobsPalette</td></tr>
-<tr><td>Name: Workflow Manager<br/>ID: esri_workflow_workflowViewPalette</td></tr>
 </table>
 
 <h2><a id="panes">panes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -278,16 +279,10 @@ Click this link to view [ADWorkflow.daml](../blob/master/DAML/ADWorkflow.daml.xm
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>Name: Analysis<br/>ID: esri_workflow_analysisTab<br/>Condition: esri_workflow_workflowPane</td></tr>
 <tr><td>Name: Define LOI<br/>ID: esri_workflow_defineAOITab<br/>Condition: esri_workflow_defineAOICondition</td></tr>
 <tr><td>Name: Workflow<br/>ID: esri_workflow_homeTab<br/>Condition: esri_workflow_workflowPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_workflow_insertTab<br/>Condition: esri_workflow_workflowPane</td></tr>
-<tr><td>Name: Analysis<br/>ID: esri_workflow_jobAnalysisTab<br/>Condition: esri_workflow_jobView</td></tr>
 <tr><td>Name: Job<br/>ID: esri_workflow_jobHomeTab<br/>Condition: esri_workflow_jobView</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_workflow_jobInsertTab<br/>Condition: esri_workflow_jobView</td></tr>
-<tr><td>Name: View<br/>ID: esri_workflow_jobViewTab<br/>Condition: esri_workflow_jobView</td></tr>
 <tr><td>Name: Workflow<br/>ID: esri_workflow_mapPaneTab<br/>Condition: esri_workflow_mapPaneCondition</td></tr>
-<tr><td>Name: View<br/>ID: esri_workflow_viewTab<br/>Condition: esri_workflow_workflowPane</td></tr>
 </table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

@@ -25,15 +25,15 @@ No. Anything with an Internal name component in a namespace (that is, a subpath 
 
 #### Where can I find the ArcGIS Pro API Reference?
 
-It is found at [https://pro.arcgis.com/en/pro-app/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/sdk/api-reference/).
+It is found at [https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/).
 
 #### Where can I find a complete list of the latest API changes?
 
-Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
+Please consult the [What's New for Developers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page, API Changes section for the current release.
 
 #### Which Pro assemblies are supported for the Pro SDK?
 
-Consult [https://pro.arcgis.com/en/pro-app/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/sdk/api-reference/) for the complete list.
+Consult [https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/) for the complete list.
 
 Any assembly with publicly scoped code that is not in this list is not supported.
 
@@ -281,7 +281,7 @@ Please refer to the [ProConcepts Migrating to ArcGIS Pro](ProConcepts-Migrating-
 
 #### Is the ArcGIS Pro SDK a replacement for ArcGIS Engine?
 
-No. The ArcGIS Engine Developer Kit will continue to be provided as part of the Desktop .NET SDK.
+No. The ArcGIS Engine Developer Kit is available as part of the Desktop .NET SDK through the 10.8.x releases (it is not available at 10.9)
 
 #### Does my Arcobjects code work in ArcGIS Pro?
 

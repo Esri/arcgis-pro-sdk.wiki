@@ -3,13 +3,13 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 #### ArcGIS Pro Extensions Nuget
 
-Beginning with ArcGIS Pro 2.4, a new ArcGIS Pro Extensions NuGet is available on the Nuget Gallery. [Esri.ArcGISPro.Extensions](https://www.nuget.org/packages/Esri.ArcGISPro.Extensions). The Pro Nuget contains all the Pro API assemblies needed to compile your Add-ins and Configurations. Use of file-based references will work in your Add-ins without change and we will continue to use file-based references as the default behavior of the Pro SDK templates when creating new Add-ins. 
+Beginning with ArcGIS Pro 2.4, an ArcGIS Pro Extensions NuGet is available on the Nuget Gallery. [Esri.ArcGISPro.Extensions](https://www.nuget.org/packages/Esri.ArcGISPro.Extensions). The Pro Nuget contains all the Pro API assemblies needed to compile your Add-ins and Configurations. Use of file-based references will work in your Add-ins without change and we will continue to use file-based references as the default behavior of the Pro SDK templates when creating new Add-ins. 
 
 ##### In this topic
 

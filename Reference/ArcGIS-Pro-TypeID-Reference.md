@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 <table class="tg table table-bordered table-striped">
@@ -20,6 +20,7 @@ Visual Studio: 2017, 2019
 <tr><td>bigdata_fc_polygon</td><td>File, BDC, FeatureClass, Polygon, AddToMap</td></tr>
 <tr><td>bigdata_fc_polyline</td><td>File, BDC, FeatureClass, Line, AddToMap</td></tr>
 <tr><td>bigdata_table</td><td>File, BDC, Table, AddToMap</td></tr>
+<tr><td>bimCloud_connection</td><td>File, BIM, Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>bimfile_dataset</td><td>Dataset, File, BIM, Container</td></tr>
 <tr><td>bimfile_featureclass_multipatch</td><td>FeatureClass, File, Multipatch, BIM</td></tr>
 <tr><td>bimfile_featureclass_point</td><td>FeatureClass, File, Point, BIM</td></tr>
@@ -58,7 +59,7 @@ Visual Studio: 2017, 2019
 <tr><td>database_sqlite</td><td>Database, Sqlite, Workspace, DontBrowseFiles, Container</td></tr>
 <tr><td>dataset_egdb</td><td>Dataset, EGDB, Workspace, Container</td></tr>
 <tr><td>dataset_fgdb</td><td>Dataset, FGDB, Workspace, Container</td></tr>
-<tr><td>dataset_mgdb</td><td>Dataset, MGDB, Container</td></tr>
+<tr><td>dataset_mgdb</td><td>Dataset, MGDB, Workspace, Container</td></tr>
 <tr><td>egdb_cadastral</td><td>EGDB, AddToMap, Container</td></tr>
 <tr><td>egdb_diagram_dataset</td><td>EGDB, Diagram, Dataset, DontBrowseFiles</td></tr>
 <tr><td>egdb_facility_network</td><td>EGDB, Network, AddToMap, DontBrowseFiles, Container</td></tr>
@@ -256,6 +257,8 @@ Visual Studio: 2017, 2019
 <tr><td>portal_item</td><td>Portal</td></tr>
 <tr><td>portal_kml</td><td>Portal, KML</td></tr>
 <tr><td>portal_kmz</td><td>Portal, KML</td></tr>
+<tr><td>portal_knowledge_graph</td><td>AddToMap, Container</td></tr>
+<tr><td>portal_knowledge_graph_folder</td><td>AddToMap, Container</td></tr>
 <tr><td>portal_livingatlas</td><td>Portal</td></tr>
 <tr><td>portal_lpk</td><td>Portal, Layer, Package, AddToMap</td></tr>
 <tr><td>portal_lpk_schema</td><td>Portal, Layer, Package</td></tr>
@@ -288,10 +291,12 @@ Visual Studio: 2017, 2019
 <tr><td>portal_sublayer_feature_hosted_multipatch</td><td>Portal, Layer, Multipatch, FeatureClass, Hosted, AddToMap</td></tr>
 <tr><td>portal_sublayer_feature_hosted_point</td><td>Portal, Layer, Point, FeatureClass, Hosted, AddToMap</td></tr>
 <tr><td>portal_sublayer_feature_hosted_polygon</td><td>Portal, Layer, Polygon, FeatureClass, Hosted, AddToMap</td></tr>
+<tr><td>portal_sublayer_feature_hosted_trace_network</td><td>Portal, Layer, Network, Hosted, FeatureClass</td></tr>
 <tr><td>portal_sublayer_feature_line</td><td>Portal, Layer, Line, FeatureClass, AddToMap</td></tr>
 <tr><td>portal_sublayer_feature_multipatch</td><td>Portal, Layer, Multipatch, FeatureClass, AddToMap</td></tr>
 <tr><td>portal_sublayer_feature_point</td><td>Portal, Layer, Point, FeatureClass, AddToMap</td></tr>
 <tr><td>portal_sublayer_feature_polygon</td><td>Portal, Layer, Polygon, FeatureClass, AddToMap</td></tr>
+<tr><td>portal_sublayer_feature_trace_network</td><td>Portal, Layer, Network, FeatureClass</td></tr>
 <tr><td>portal_sublayer_group_map</td><td>Portal, Map, Layer, Container</td></tr>
 <tr><td>portal_sublayer_group_map_hosted</td><td>Portal, Map, Layer, Container</td></tr>
 <tr><td>portal_sublayer_group_parceldataset</td><td>Portal, Layer, AddToMap, Container</td></tr>

@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020  
-ArcGIS Pro:    2.6 
+Date:          11/24/2020  
+ArcGIS Pro:    2.7 
 Visual Studio: 2017, 2019
  ```
 
@@ -131,7 +131,7 @@ Deprecated types and members were deleted at 2.0. Use of a deprecated type or me
 
 ### Other API Changes
 
-At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html).
+At 2.0, there were a number of other API changes that did not fall into the above categories. These are changes to type names, members, and or method parameters. A complete listing of all API changes can be found in the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html).
 
 ## Changes
 
@@ -342,7 +342,7 @@ Please consult {[ProSnippets Migrating to 2.0](ProSnippets-Migrating-to-2.0) for
 
 * Code that used a type or member marked as deprecated must now switch to the replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted.
 
-* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15120.html) for a complete list of the API changes.
+* Code is using a type or member that has been changed at 2.0. Consult the [What's New for Developer's at 2.0](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) for a complete list of the API changes.
 
 <br/>
 <br/>

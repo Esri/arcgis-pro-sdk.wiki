@@ -17,6 +17,10 @@
 
 #### [Create Layout Elements](ProSnippets-Layouts#create-layout-elements)
 
+* [Create Element using the CIMElement](ProSnippets-Layouts#create-element-using-the-cimelement)<br>
+* [Create Graphic Element using CIMGraphic](ProSnippets-Layouts#create-graphic-element-using-cimgraphic)<br>
+* [Create Graphic Element using CIMSymbol](ProSnippets-Layouts#create-graphic-element-using-cimsymbol)<br>
+* [Bulk Element creation](ProSnippets-Layouts#bulk-element-creation)<br>
 * [Create point graphic with symbology](ProSnippets-Layouts#create-point-graphic-with-symbology)<br>
 * [Create line graphic with symbology](ProSnippets-Layouts#create-line-graphic-with-symbology)<br>
 * [Create rectangle graphic with simple symbology](ProSnippets-Layouts#create-rectangle-graphic-with-simple-symbology)<br>
@@ -36,12 +40,28 @@
 #### [Layout Elements & Selection](ProSnippets-Layouts#layout-elements--selection)
 
 * [Find an element on a layout](ProSnippets-Layouts#find-an-element-on-a-layout)<br>
+* [Find layout elements](ProSnippets-Layouts#find-layout-elements)<br>
 * [Update element properties](ProSnippets-Layouts#update-element-properties)<br>
 * [Get element selection count](ProSnippets-Layouts#get-element-selection-count)<br>
 * [Set element selection](ProSnippets-Layouts#set-element-selection)<br>
-* [Clear the layout selection](ProSnippets-Layouts#clear-the-layout-selection)<br>
+* [UnSelect elements on the Layout](ProSnippets-Layouts#unselect-elements-on-the-layout)<br>
+* [UnSelect elements on the LayoutView](ProSnippets-Layouts#unselect-elements-on-the-layoutview)<br>
+* [Clear the selection in a layout view](ProSnippets-Layouts#clear-the-selection-in-a-layout-view)<br>
+* [Clear the selection in a layout](ProSnippets-Layouts#clear-the-selection-in-a-layout)<br>
+* [Copy Layout Elements](ProSnippets-Layouts#copy-layout-elements)<br>
+* [Delete Layout Elements](ProSnippets-Layouts#delete-layout-elements)<br>
 * [Delete an element or elements on a layout](ProSnippets-Layouts#delete-an-element-or-elements-on-a-layout)<br>
+* [Zoom to elements](ProSnippets-Layouts#zoom-to-elements)<br>
 * [Set halo property of north arrow](ProSnippets-Layouts#set-halo-property-of-north-arrow)<br>
+
+#### [Grouping and Ordering Graphic Elements](ProSnippets-Layouts#grouping-and-ordering-graphic-elements)
+
+* [Group Graphic Elements](ProSnippets-Layouts#group-graphic-elements)<br>
+* [Un-Group Graphic Elements](ProSnippets-Layouts#un-group-graphic-elements)<br>
+* [Parent of GroupElement](ProSnippets-Layouts#parent-of-groupelement)<br>
+* [Children in a Group Element](ProSnippets-Layouts#children-in-a-group-element)<br>
+* [Ordering: Send backward and Bring forward](ProSnippets-Layouts#ordering-send-backward-and-bring-forward)<br>
+* [Get Z-Order](ProSnippets-Layouts#get-z-order)<br>
 
 #### [Update Layout Elements](ProSnippets-Layouts#update-layout-elements)
 
@@ -52,6 +72,10 @@
 * [Update an elements transparency](ProSnippets-Layouts#update-an-elements-transparency)<br>
 * [Clone an element](ProSnippets-Layouts#clone-an-element)<br>
 
+#### [Layout Metadata](ProSnippets-Layouts#layout-metadata)
+
+* [Layout Metadata](ProSnippets-Layouts#layout-metadata)<br>
+
 #### [Layout MapFrame](ProSnippets-Layouts#layout-mapframe)
 
 * [Change the map associated with a map frame](ProSnippets-Layouts#change-the-map-associated-with-a-map-frame)<br>
@@ -59,6 +83,8 @@
 * [Zoom map frame to extent of a single layer](ProSnippets-Layouts#zoom-map-frame-to-extent-of-a-single-layer)<br>
 * [Change map frame extent to selected features in multiple layers](ProSnippets-Layouts#change-map-frame-extent-to-selected-features-in-multiple-layers)<br>
 * [Change map frame extent to single feature with 15 percent buffer](ProSnippets-Layouts#change-map-frame-extent-to-single-feature-with-15-percent-buffer)<br>
+* [Translates a point in page coordinates to a point in map coordinates.](ProSnippets-Layouts#translates-a-point-in-page-coordinates-to-a-point-in-map-coordinates)<br>
+* [Translates a point in map coordinates to a point in page coordinates](ProSnippets-Layouts#translates-a-point-in-map-coordinates-to-a-point-in-page-coordinates)<br>
 
 #### [Layout MapSeries](ProSnippets-Layouts#layout-mapseries)
 

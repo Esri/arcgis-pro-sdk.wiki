@@ -44,6 +44,8 @@
 * [Evaluating a QueryDef on a single table](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-single-table)<br>
 * [Evaluating a QueryDef on a Join using WHERE Clause](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-join-using-where-clause)<br>
 * [Evaluating a QueryDef on a OUTER JOIN](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-outer-join)<br>
+* [Evaluating a QueryDef on a INNER join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-inner-join)<br>
+* [Evaluating a QueryDef on a nested (INNER & OUTER) join](ProSnippets-Geodatabase#evaluating-a-querydef-on-a-nested-inner--outer-join)<br>
 * [Create Default QueryDescription for a Database table and obtain the ArcGIS.Core.Data.Table for the QueryDescription](ProSnippets-Geodatabase#create-default-querydescription-for-a-database-table-and-obtain-the-arcgiscoredatatable-for-the-querydescription)<br>
 * [Create QueryDescription from a custom query for a Database table](ProSnippets-Geodatabase#create-querydescription-from-a-custom-query-for-a-database-table)<br>
 * [Create QueryDescription from a join query where there is no non-nullable unique id column](ProSnippets-Geodatabase#create-querydescription-from-a-join-query-where-there-is-no-non-nullable-unique-id-column)<br>
@@ -51,7 +53,10 @@
 * [Create QueryDescription from a query for an SQLite Database table](ProSnippets-Geodatabase#create-querydescription-from-a-query-for-an-sqlite-database-table)<br>
 * [Using SQLSyntax to form platform agnostic queries](ProSnippets-Geodatabase#using-sqlsyntax-to-form-platform-agnostic-queries)<br>
 * [Joining a file geodatabase feature class to an Oracle database query layer feature class with a virtual relationship class](ProSnippets-Geodatabase#joining-a-file-geodatabase-feature-class-to-an-oracle-database-query-layer-feature-class-with-a-virtual-relationship-class)<br>
+* [Joining two tables from different geodatabases](ProSnippets-Geodatabase#joining-two-tables-from-different-geodatabases)<br>
 * [Creating a QueryTable using a query which joins two versioned tables in a geodatabase](ProSnippets-Geodatabase#creating-a-querytable-using-a-query-which-joins-two-versioned-tables-in-a-geodatabase)<br>
+* [Checking a field value for null](ProSnippets-Geodatabase#checking-a-field-value-for-null)<br>
+* [Get domain string from a field](ProSnippets-Geodatabase#get-domain-string-from-a-field)<br>
 
 #### [Editing](ProSnippets-Geodatabase#editing)
 
@@ -59,6 +64,7 @@
 * [Creating a Feature](ProSnippets-Geodatabase#creating-a-feature)<br>
 * [Modifying a Row](ProSnippets-Geodatabase#modifying-a-row)<br>
 * [Modifying a Feature](ProSnippets-Geodatabase#modifying-a-feature)<br>
+* [Writing a value into a Guid column](ProSnippets-Geodatabase#writing-a-value-into-a-guid-column)<br>
 * [Deleting a Row/Feature](ProSnippets-Geodatabase#deleting-a-rowfeature)<br>
 * [Obtaining a memory stream to modify or create Attachment data](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data)<br>
 * [Adding Attachments](ProSnippets-Geodatabase#adding-attachments)<br>
@@ -78,4 +84,14 @@
 * [Working with Versions](ProSnippets-Geodatabase#working-with-versions)<br>
 * [Working with the Default Version](ProSnippets-Geodatabase#working-with-the-default-version)<br>
 * [Creating a Version](ProSnippets-Geodatabase#creating-a-version)<br>
+* [Partial Posting](ProSnippets-Geodatabase#partial-posting)<br>
+
+#### [DDL](ProSnippets-Geodatabase#ddl)
+
+* [Creating a Table](ProSnippets-Geodatabase#creating-a-table)<br>
+* [Creating a feature class](ProSnippets-Geodatabase#creating-a-feature-class)<br>
+* [Deleting a Table](ProSnippets-Geodatabase#deleting-a-table)<br>
+* [Deleting a Feature Class](ProSnippets-Geodatabase#deleting-a-feature-class)<br>
+* [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
+* [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
 

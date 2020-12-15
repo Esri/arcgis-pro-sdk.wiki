@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -25,10 +25,12 @@ Visual Studio: 2017, 2019
     * [Multipatches](#multipatches)
  * [Representing geometries as JSON objects](#representing-geometries-with-curves-as-json-objects)
  * [GeometryEngine.Instance](#geometryengineinstance)
-	* [Performing spatial operations](#performing-spatial-operations)
-        * [Performing relational operations](#performing-relational-operations)
-        * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
- * [Acceleration to improve performance of relational operations](#acceleration-to-improve-performance-of-relational-operations)
+    * [Performing spatial operations](#performing-spatial-operations)
+    * [Performing relational operations](#performing-relational-operations)
+      * [Predefined relational operations](#predefined-relational-operations)
+      * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)
+      * [Acceleration to improve performance of relational operations](#acceleration-to-improve-performance-of-relational-operations)
+    * [SimplifyAsFeature and IsSimpleAsFeature](#simplifyasfeature-and-issimpleasfeature)
  * [Datum transformation](#datum-transformation)
     * [Geographic transformation](#geographic-transformation)
     * [Vertical transformation](#vertical-transformation)
@@ -50,7 +52,7 @@ When building geometries, there are typically two scenarios.  You know the entir
 
 Convenience methods can run on any thread, builder classes need to run on the MCT thread. 
 
-Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8402.html) and the [MapPointBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8424.html).  Here are some examples of using both the convenience methods and the MapPointBuilder class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
+Let's start by examining the simplest of geometries; the [MapPoint](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8402.html) and the [MapPointBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8424.html).  Here are some examples of using both the convenience methods and the MapPointBuilder class. Note the values of the `HasZ`, `HasM` and `HasID` properties of the resulting MapPoint which are derived according to the function parameters.
 
 ```c#
   // create a point with x,y 
@@ -187,7 +189,7 @@ What if we want to create a copy of a MapPoint but ensure the Z value is 10?  Cl
 Note that just setting the Z value on the MapPointBuilder does not automatically set the HasZ attribute, it has to be set explicitly in order to ensure the resulting point will have HasZ true. (Assume we don't know the value of pt.HasZ.)
 
 
-Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8660.html) and the [PolylineBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8669.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilder class, otherwise create an instance of the PolylineBuilder class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
+Next, lets look at the [Polyline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8660.html) and the [PolylineBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8669.html) classes. As with the MapPoint, if you know the entire geometry up front you have the option of using one of the many `CreatePolyline` convenience methods on the PolylineBuilder class, otherwise create an instance of the PolylineBuilder class, manipulate properties and then use the `ToGeometry()` method to obtain the polyline.  
 
 As we saw earlier, the `HasZ`, `HasM`, `HasID` attributes are derived from the parameters when using the convenience methods.  For builder classes other than the MapPointBuilder, the attributes are derived **ONLY** when the parameter is of the same geometry type as the builder, otherwise they default to false.  Lets review a few examples of creating polylines.
 
@@ -262,17 +264,17 @@ The process of determining when attributes awareness is derived is important. He
 * If using a convenience method (eg var p = PolylineBuilder.CreatePolyline(points)) the geometry returned has the HasZ, HasM and HasID attributes of the input geometries.
 
 
-Builder classes exist for all the other geometry types - [PolygonBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8627.html), [EnvelopeBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8107.html), [MultipointBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8555.html), [MultipatchBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8527.html) and [GeometryBagBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic19579.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
+Builder classes exist for all the other geometry types - [PolygonBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8627.html), [EnvelopeBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8107.html), [MultipointBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8555.html), [MultipatchBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8527.html) and [GeometryBagBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19579.html). Each of these builder classes have numerous overloads on their constructors along with multiple convenience methods to facilitate geometry creation. 
 
-There are also additional builder classes for [EllipticArcs](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8009.html), [CubicBeziers](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic7959.html) and 
-[LineSegments](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8375.html). 
+There are also additional builder classes for [EllipticArcs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8009.html), [CubicBeziers](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7959.html) and 
+[LineSegments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8375.html). 
 
-There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic8808.html) for building SpatialReference objects. 
+There is also a [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic8808.html) for building SpatialReference objects. 
 
 ### Second generation builder classes
 Starting at ArcGIS Pro 2.5, a new generation of builder classes started to be introduced. These remove the requirement for the builder to be created on the MCT, meaning the second generation builders can be run on any thread. 
 
-Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6. Builders following this pattern for the remaining geometry types will be added in subsequent releases. 
+Currently the following classes follow this pattern [MapPointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27336.html), [MultipatchBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27372.html). The [MultipointBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28899.html) class is available at ArcGIS Pro 2.6 and the [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic30172.html) class is available at ArcGIS Pro 2.7.  Builders following this pattern for the remaining geometry types will be added in subsequent releases. 
 
 
 ### Building a polygon from points
@@ -659,7 +661,7 @@ The predefined relational operations in GeometryEngine.Instance are
 ![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
 
 
-### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
+#### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
 
 At 1.2, GeometryEngine.Instance has a new method called Relate, which allows you to create custom relational operations using a Dimensionally Extended Nine-Intersection Model, DE-9IM, formatted string. Note that at this time, the GeometryEngine.Instance.Relate method does not support geometries with curves, so you must first densify the geometry if it contains curve segments. 
 
@@ -704,7 +706,7 @@ where relateString is a string representation of a pattern matrix.
 If the spatial relationship between the two geometries corresponds to the values as represented in the string, the Relate method returns true. Otherwise, the Relate method returns false.
 
 In the following examples, the blue geometry is Geometry A, and the red geometry is Geometry B.
-#### Example 1: Does Geometry A contain Geometry B?
+##### Example 1: Does Geometry A contain Geometry B?
 Recall that Geometry A contains Geometry B if:
 * Geometry B is a subset of Geometry A, and 
 * Their interiors have at least one point in common 
@@ -718,7 +720,7 @@ Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\*\*\*\*FF\*”. 
-#### Example 2: Does Geometry A completely contain Geometry B?
+##### Example 2: Does Geometry A completely contain Geometry B?
 The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
  	 
 
@@ -738,14 +740,14 @@ Now there is the extra requirement that Geometry A completely contains Geometry 
  **Pattern matrix for Completely Contains relationship**
 
 The string that you pass to the GeometryEngine.Instance.Relate method is now “T\*\*FF\*FF\*”.
-#### Example 3: Does Geometry A touch Geometry B?
+##### Example 3: Does Geometry A touch Geometry B?
 Recall that two geometries, A and B, touch if the intersection of their interiors is empty, but the intersection of A and B is not empty. The first requirement is that the intersection of their interiors, I(A)∩I(B), is empty. Given the first requirement, what does it mean to say that the intersection of A and B is not empty? It means that one of the following must be true:
 * Boundary of A intersect interior of B is not empty
 * Interior of A intersect boundary of B is not empty
 * Boundary of A intersect boundary of B is not empty
 
 
-##### Case 1: Boundary of A intersect interior of B is not empty
+###### Case 1: Boundary of A intersect interior of B is not empty
 
 The DE-9IM matrix for this case is:
 
@@ -776,7 +778,7 @@ What geometry types does this case apply to? The boundary of A is not empty, so 
 
  
 
-##### Case 2: Interior of A intersect boundary of B is not empty
+###### Case 2: Interior of A intersect boundary of B is not empty
 
 
 
@@ -791,7 +793,7 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*
 
 Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygon, then A is a point or multipoint. If B is a polyline, then A is a point, multipoint, or a polyline. 
 
-##### Case 3: Boundary of A intersect boundary of B is not empty
+###### Case 3: Boundary of A intersect boundary of B is not empty
 
 The DE-9IM matrix for this case is:
                                 
@@ -810,7 +812,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
 
 The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*” or “F\*\*\*T\*\*\*\*”. Which string you use depends on the geometry types. For example, to find out if Point A touches Polygon B, you pass the string “FT\*\*\*\*\*\*\*” to the GeometryEngine.Instance.Relate method. 
 
-#### Example 4: Polygon A touches Polygon B at points only
+##### Example 4: Polygon A touches Polygon B at points only
 
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
@@ -827,7 +829,7 @@ The DE-9IM matrix for this example is:
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*1\*\*\*\*”.
 
-#### Example 5: Polyline A is disjoint from Multipoint B
+##### Example 5: Polyline A is disjoint from Multipoint B
 
 In this example, you want to know if Geometry A and Geometry B are disjoint but only if A is a polyline and B is a multipoint. 
  
@@ -857,21 +859,21 @@ The completed DE-9IM matrix is:
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
 
-### Acceleration to improve performance of relational operations
-#### What is acceleration?
+#### Acceleration to improve performance of relational operations
+##### What is acceleration?
 Acceleration is the process of constructing data structures used during relational operations, such as a spatial index, and pinning them in memory to be reused. This process can have performance benefits when performing relational operations.
 
-#### When should you use acceleration?
+##### When should you use acceleration?
 Acceleration is only applicable to the relational operations, i.e. Contains, Crosses, Disjoint, Disjoint3D, Equals, Intersects, Relate, Touches, Within (there is no harm in passing an accelerated geometry to any other operation, the acceleration structures are ignored).
 
 If you are performing relational operations on the same geometry several times by comparing it to different geometries, you may want to accelerate the geometry. Accelerating a geometry can be time consuming, so if you are going to use the geometry in a relational operation only once or twice, then don't accelerate it. The time to accelerate versus the performance gain also depends on the number of vertices in the geometry. If the geometry has a fairly large number of vertices, say more than 10,000, then you can see a performance gain from acceleration even if you are using it only ten times. If the geometry has a small number of vertices, say less than 200, you may not see a performance gain from acceleration unless you are using it more than 100 or 200 times. 
 
-#### How do you accelerate a geometry?
-To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
+##### How do you accelerate a geometry?
+To accelerate a geometry, call [GeometryEngine.Instance.AccelerateForRelationalOperations](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic20281.html). A copy of the original geometry is returned with the proper data structures already created.
 
 You can accelerate more than one geometry, but the relational operation will benefit only if the **first argument passed to the function is the accelerated geometry**. 
 
-#### Example
+##### Example
 Suppose you have a polygon and a list of points, and you want to see which points intersect the polygon. If there are more than just a few points in the list, then this is a situation where acceleration will be a benefit to the performance of the operation. 
 ```c#
 //acquire the polygon
@@ -896,6 +898,58 @@ for (int i = 0; i < numPoints; i++)
     intersectedPoints.Add(i);
 }
 ```
+
+### SimplifyAsFeature and IsSimpleAsFeature
+
+The output of the `GeometryEngine.Instance.SimplifyAsFeature` method is a “simple” geometry. Similarly, the method `GeometryEngine.Instance.IsSimpleAsFeature` determines if the input geometry is “simple”. 
+
+#### What is a simple geometry?
+
+A simple geometry is one that is topologically correct so that it can be stored in a geodatabase. Furthermore, some operations may have undefined behavior if the input geometry is not simple.
+
+* An empty geometry is simple.
+* A non-empty geometry must have finite x- and y-coordinates to be simple. 
+* Assuming all x- and y-coordinates are finite:
+  * A `MapPoint` is simple.
+  * A multipoint with no duplicate points is simple. 
+  * A polyline with no degenerate segments is simple. Given a segment in a polyline, if the HasZ property of a polyline is false or the segment is a curve, then it is degenerate if its 2D-length is less than or equal to 2 *  xy-resolution of the spatial reference. If the HasZ property of a polyline is true and the segment is a line segment, then it is degenerate if its 2D-length is less than or equal to 2 * xy-resolution and its 3D-length is less than or equal to the  z-tolerance of the spatial reference. 
+For a quick reference, think of a degenerate segment this way:
+    * Not 3D and 2D-length <= 2 * xy-resolution
+    * Is 3D, is line and 2D-length <= 2 * xy-resolution and 3D-length <= z-tolerance
+    * Is 3D, not a line and 2D-length <= 2 * xy-resolution
+  * A polygon is simple if it has the following properties:
+    * Exterior rings are clockwise and interior rings (holes) are counterclockwise. The order of the rings doesn’t matter.
+    * If a ring touches another ring, it does so at a finite number of points.
+    * If a ring is self-tangent, it does so at a finite number of points, and there are vertices at those points.
+    * All segments have length > the xy-tolerance of the spatial reference. 
+    * Vertices are either exactly coincident or further than the xy-tolerance from each other. 
+    * Each ring has at least three non-equal vertices.
+    * No empty rings.
+
+#### Examples
+Let's look at some examples of non-simple vs. simple polygons. The green circles are the vertices of the polygon, and the lavender colored area represents the interior of the polygon.
+
+##### Non-simple polygons
+
+| ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
+|:-:|:-:|:-:|:-:|:-:|
+| Self-intersection | Self-intersection | Dangling segment  | Dangling segment  | Overlapping rings  |
+
+##### Simple polygons
+
+| ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
+|:-:|:-:|:-:|:-:|:-:|
+| No self-intersection | Self-intersection at vertex | No dangling segment  | No dangling segment  | No overlapping rings  |
+
+#### Rendering polygons in ArcGIS Pro
+
+ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule determines the interior of a polygon for drawing purposes only. How it works is you draw a ray from a point on the polygon in any direction towards infinity. Then you count the number of paths of the polygon that the ray crosses. If this number is odd, then the point is on the interior of the polygon. If this number is even, then the point is on the exterior of the polygon. Why is this important? It means that the orientation of the rings in a polygon doesn't matter when drawing the polygon, and overlapping rings will be drawn as a hole.
+
+##### Example
+| ![Part 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
+|:-:|:-:|:-:|:-:|
+| Odd => interior ring | Even => exterior ring | Odd => interior ring | Rendered polygon in ArcGIS Pro|
+
 ## Datum transformation
 ### Geographic transformation
 

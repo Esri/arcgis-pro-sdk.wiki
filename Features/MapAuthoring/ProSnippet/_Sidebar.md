@@ -18,6 +18,14 @@
 * [Clip Map to the provided clip polygon](ProSnippets-MapAuthoring#clip-map-to-the-provided-clip-polygon)<br>
 * [Clear the current map clip geometry](ProSnippets-MapAuthoring#clear-the-current-map-clip-geometry)<br>
 * [Get the map clipping geometry](ProSnippets-MapAuthoring#get-the-map-clipping-geometry)<br>
+* [Get the Current Map Location Unit](ProSnippets-MapAuthoring#get-the-current-map-location-unit)<br>
+* [Get the Available List of Map Location Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-location-units)<br>
+* [Format a Location Using the Current Map Location Unit](ProSnippets-MapAuthoring#format-a-location-using-the-current-map-location-unit)<br>
+* [Set the Location Unit for the Current Map](ProSnippets-MapAuthoring#set-the-location-unit-for-the-current-map)<br>
+* [Get the Current Map Elevation Unit](ProSnippets-MapAuthoring#get-the-current-map-elevation-unit)<br>
+* [Get the Available List of Map Elevation Units](ProSnippets-MapAuthoring#get-the-available-list-of-map-elevation-units)<br>
+* [Format an Elevation Using the Current Map Elevation Unit](ProSnippets-MapAuthoring#format-an-elevation-using-the-current-map-elevation-unit)<br>
+* [Set the Elevation Unit for the Current Map](ProSnippets-MapAuthoring#set-the-elevation-unit-for-the-current-map)<br>
 
 #### [Create Layer](ProSnippets-MapAuthoring#create-layer)
 
@@ -27,6 +35,7 @@
 * [Create FeatureLayer and set to not display in Map.](ProSnippets-MapAuthoring#create-featurelayer-and-set-to-not-display-in-map)<br>
 * [Create FeatureLayer with a Renderer](ProSnippets-MapAuthoring#create-featurelayer-with-a-renderer)<br>
 * [Create FeatureLayer with a Query Definition](ProSnippets-MapAuthoring#create-featurelayer-with-a-query-definition)<br>
+* [Add MapNotes to the active map](ProSnippets-MapAuthoring#add-mapnotes-to-the-active-map)<br>
 * [Apply Symbology from a Layer in the TOC](ProSnippets-MapAuthoring#apply-symbology-from-a-layer-in-the-toc)<br>
 * [Create a new SubTypeGroupLayer](ProSnippets-MapAuthoring#create-a-new-subtypegrouplayer)<br>
 * [Create layer from a lyrx file](ProSnippets-MapAuthoring#create-layer-from-a-lyrx-file)<br>
@@ -42,6 +51,7 @@
 * [Find a layer using partial name search](ProSnippets-MapAuthoring#find-a-layer-using-partial-name-search)<br>
 * [Move a layer in the 2D group to the 3D Group in a Local Scene](ProSnippets-MapAuthoring#move-a-layer-in-the-2d-group-to-the-3d-group-in-a-local-scene)<br>
 * [Reset the URL of a feature service layer](ProSnippets-MapAuthoring#reset-the-url-of-a-feature-service-layer)<br>
+* [Change the underlying data source of a feature layer - same workspace type](ProSnippets-MapAuthoring#change-the-underlying-data-source-of-a-feature-layer---same-workspace-type)<br>
 * [Change Geodatabase Version of layers off a specified version in a map](ProSnippets-MapAuthoring#change-geodatabase-version-of-layers-off-a-specified-version-in-a-map)<br>
 * [Querying a feature layer](ProSnippets-MapAuthoring#querying-a-feature-layer)<br>
 * [Update a map's basemap layer](ProSnippets-MapAuthoring#update-a-maps-basemap-layer)<br>
@@ -50,6 +60,7 @@
 * [Count the features selected in a map](ProSnippets-MapAuthoring#count-the-features-selected-in-a-map)<br>
 * [Get a list of layers filtered by layer type from a map](ProSnippets-MapAuthoring#get-a-list-of-layers-filtered-by-layer-type-from-a-map)<br>
 * [Find a standalone table](ProSnippets-MapAuthoring#find-a-standalone-table)<br>
+* [Retrieve the values of selected cell in the attribute table](ProSnippets-MapAuthoring#retrieve-the-values-of-selected-cell-in-the-attribute-table)<br>
 * [Get the attribute rotation field of a layer](ProSnippets-MapAuthoring#get-the-attribute-rotation-field-of-a-layer)<br>
 * [Enable labeling on a layer](ProSnippets-MapAuthoring#enable-labeling-on-a-layer)<br>
 * [Access the display field for a layer](ProSnippets-MapAuthoring#access-the-display-field-for-a-layer)<br>
@@ -60,6 +71,11 @@
 * [Removes all layers that are unchecked](ProSnippets-MapAuthoring#removes-all-layers-that-are-unchecked)<br>
 * [Remove empty groups](ProSnippets-MapAuthoring#remove-empty-groups)<br>
 * [Create and apply Abbreviation Dictionary in the Map Definition to a layer](ProSnippets-MapAuthoring#create-and-apply-abbreviation-dictionary-in-the-map-definition-to-a-layer)<br>
+
+#### [Metadata](ProSnippets-MapAuthoring#metadata)
+
+* [Get and Set Map Metadata](ProSnippets-MapAuthoring#get-and-set-map-metadata)<br>
+* [Layer Metadata](ProSnippets-MapAuthoring#layer-metadata)<br>
 
 #### [Renderers](ProSnippets-MapAuthoring#renderers)
 
@@ -114,6 +130,28 @@
 * [Create an image service layer with a new colorizer definition](ProSnippets-MapAuthoring#create-an-image-service-layer-with-a-new-colorizer-definition)<br>
 * [Update the sort order (mosaic method) on an image service layer](ProSnippets-MapAuthoring#update-the-sort-order-mosaic-method-on-an-image-service-layer)<br>
 * [Update the resolve overlap (mosaic operator) on an image service layer](ProSnippets-MapAuthoring#update-the-resolve-overlap-mosaic-operator-on-an-image-service-layer)<br>
+
+#### [Device Location API, GPS/GNSS Devices](ProSnippets-MapAuthoring#device-location-api-gpsgnss-devices)
+
+* [Connect to a Device Location Source](ProSnippets-MapAuthoring#connect-to-a-device-location-source)<br>
+* [Get the Current Device Location Source](ProSnippets-MapAuthoring#get-the-current-device-location-source)<br>
+* [Close the Current Device Location Source](ProSnippets-MapAuthoring#close-the-current-device-location-source)<br>
+* [Get Current Device Location Source and Properties](ProSnippets-MapAuthoring#get-current-device-location-source-and-properties)<br>
+* [Update Properties on the Current Device Location Source](ProSnippets-MapAuthoring#update-properties-on-the-current-device-location-source)<br>
+
+#### [Map Device Location Options](ProSnippets-MapAuthoring#map-device-location-options)
+
+* [Enable/Disable Current Device Location Source For the Map](ProSnippets-MapAuthoring#enabledisable-current-device-location-source-for-the-map)<br>
+* [Get Current Map Device Location Options](ProSnippets-MapAuthoring#get-current-map-device-location-options)<br>
+* [Check if The Current Device Location Is Enabled On The Map](ProSnippets-MapAuthoring#check-if-the-current-device-location-is-enabled-on-the-map)<br>
+* [Set Current Map Device Location Options](ProSnippets-MapAuthoring#set-current-map-device-location-options)<br>
+* [Zoom/Pan The Map To The Most Recent Location](ProSnippets-MapAuthoring#zoompan-the-map-to-the-most-recent-location)<br>
+* [Add the Most Recent Location To A Graphics Layer](ProSnippets-MapAuthoring#add-the-most-recent-location-to-a-graphics-layer)<br>
+* [Subscribe to Location Snapshot event](ProSnippets-MapAuthoring#subscribe-to-location-snapshot-event)<br>
+
+#### [Feature Masking](ProSnippets-MapAuthoring#feature-masking)
+
+* [Get the Mask Geometry for a Feature](ProSnippets-MapAuthoring#get-the-mask-geometry-for-a-feature)<br>
 
 #### [Style Management](ProSnippets-MapAuthoring#style-management)
 

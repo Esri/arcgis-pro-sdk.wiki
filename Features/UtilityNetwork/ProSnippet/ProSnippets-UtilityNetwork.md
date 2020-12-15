@@ -4,8 +4,8 @@ Language:              C#
 Subject:               UtilityNetwork  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -143,7 +143,7 @@ RowHandle transformerBankRowHandle = new RowHandle(transformerBankElement, utili
 
 // Attach the transformer bank to the pole
 
-StructuralAttachmentAssociationDescription structuralAttachmentAssociationDescription = new StructuralAttachmentAssociationDescription(poleRowHandle, transformerBankRowHandle);
+AssociationDescription structuralAttachmentAssociationDescription = new AssociationDescription(AssociationType.Attachment, poleRowHandle, transformerBankRowHandle);
 editOperation.Create(structuralAttachmentAssociationDescription);
 editOperation.Execute();
 
@@ -165,7 +165,7 @@ RowToken poleToken = editOperation.CreateEx(poleLayer, poleAttributes);
 RowHandle poleHandle = new RowHandle(poleToken);
 RowHandle transformerBankHandle = new RowHandle(transformerBankToken);
 
-StructuralAttachmentAssociationDescription poleAttachment = new StructuralAttachmentAssociationDescription(poleHandle, transformerBankHandle);
+AssociationDescription poleAttachment = new AssociationDescription(AssociationType.Attachment, poleHandle, transformerBankHandle);
 
 editOperation.Create(poleAttachment);
 

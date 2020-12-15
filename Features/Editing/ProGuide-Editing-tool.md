@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -254,4 +254,5 @@ private Task<bool> ReportNumberOfRowsChanged(EditCompletedEventArgs editArgs)
 }
 ```
 
+For additional information on edit sketch tools consult [ProConcepts Editing, sketch tools](ProConcepts-Editing#sketch-tools).
 

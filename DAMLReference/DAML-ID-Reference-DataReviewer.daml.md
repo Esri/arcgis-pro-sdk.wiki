@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -209,11 +209,8 @@ Click this link to view [DataReviewer.daml](../blob/master/DAML/DataReviewer.dam
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>Name: Analysis<br/>ID: esri_dataReviewer_analysisTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_dataReviewer_insertTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td></tr>
 <tr><td>Name: Manage Quality<br/>ID: esri_dataReviewer_ManageQualityTab<br/>Condition: esri_dataReviewer_ManageQualityCondition</td></tr>
 <tr><td>Name: Reviewer Rules<br/>ID: esri_dataReviewer_validationTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td></tr>
-<tr><td>Name: View<br/>ID: esri_dataReviewer_viewTab<br/>Condition: esri_dataReviewer_reviewerRulesPane</td></tr>
 </table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

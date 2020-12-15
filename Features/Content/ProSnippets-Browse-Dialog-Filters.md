@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 The code snippet below creates a "BrowseProjectFilter" that can be used in Open and Save item dialogs.  "esri_browseDialogFilters_2dVector_files" is the ID of an existing ArcGIS Pro filter and "2D Vector Files(EMF, SVG)" is its caption. Use the available ArcGIS Pro filter IDs and captions listed in the table below to create your own "Browse Project Filters".
@@ -64,7 +64,6 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>ID: esri_browseDialogFilters_composite_rasters</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_rasters_imageServices</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_reportSources</td></tr>
-<tr><td>ID: esri_browseDialogFilters_composite_reportSourcesMap</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_sdcx</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_serverConnections</td></tr>
 <tr><td>ID: esri_browseDialogFilters_composite_sgprofile</td></tr>
@@ -101,6 +100,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Point Feature Classes and Data Store Items (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_DataStoreCatalogServices_point</td></tr>
 <tr><td>Name: Polygon Feature Classes and Data Store Items (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_DataStoreCatalogServices_polygon</td></tr>
 <tr><td>Name: Dimension Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_dimension</td></tr>
+<tr><td>Name: Point Feature Classes (local)<br/>ID: esri_browseDialogFilters_featureClasses_gps_logging_point</td></tr>
 <tr><td>Name: Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_layerProperties_all</td></tr>
 <tr><td>Name: Line Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_layerProperties_line</td></tr>
 <tr><td>Name: Multipatch Feature Classes (All Types)<br/>ID: esri_browseDialogFilters_featureClasses_layerProperties_multipatch</td></tr>
@@ -154,6 +154,9 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Database Connection Files<br/>ID: esri_browseDialogFilters_geodatabases_egdb_file_project</td></tr>
 <tr><td>Name: File Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_file</td></tr>
 <tr><td>Name: File Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_file_add_new</td></tr>
+<tr><td>Name: Mobile Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_mobile</td></tr>
+<tr><td>Name: Mobile Geodatabases<br/>ID: esri_browseDialogFilters_geodatabases_mobile_add_new</td></tr>
+<tr><td>Name: GeoPackage and SQLite Databases<br/>ID: esri_browseDialogFilters_geodatabases_sqlite</td></tr>
 <tr><td>Name: GeoJSON File (GeoJSON)<br/>ID: esri_browseDialogFilters_geojson_file</td></tr>
 <tr><td>Name: Tables<br/>ID: esri_browseDialogFilters_glft_tables</td></tr>
 <tr><td>Name: All Types<br/>ID: esri_browseDialogFilters_gp_all</td></tr>
@@ -262,6 +265,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Spatial Analysis GeoDatasets (All Types)<br/>ID: esri_browseDialogFilters_rasters_GPSAGeoData_Sqlite</td></tr>
 <tr><td>Name: Rasters And Image Services<br/>ID: esri_browseDialogFilters_rasters_imageServices</td></tr>
 <tr><td>Name: Report Files (RPTX)<br/>ID: esri_browseDialogFilters_reports_rptx</td></tr>
+<tr><td>Name: Tables and Attribute Tables (All Types)<br/>ID: esri_browseDialogFilters_reportSourcesMap</td></tr>
 <tr><td>Name: BIM File Workspaces<br/>ID: esri_browseDialogFilters_revit_workspace</td></tr>
 <tr><td>Name: Random Forest Classification (RFM)<br/>ID: esri_browseDialogFilters_rfm_files</td></tr>
 <tr><td>Name: Raster Functions<br/>ID: esri_browseDialogFilters_RFT</td></tr>
@@ -317,6 +321,7 @@ var openItemDialog = new OpenItemDialog { BrowseFilter = bpf };
 <tr><td>Name: Scene Layer Package (SLPK)<br/>ID: esri_browseDialogFilters_slpkFiles</td></tr>
 <tr><td>Name: Scene Package (SPK)<br/>ID: esri_browseDialogFilters_spkFiles</td></tr>
 <tr><td>Name: Spatial Datasets (All Types)<br/>ID: esri_browseDialogFilters_spRefImportDatasets</td></tr>
+<tr><td>Name: SQlite Databases<br/>ID: esri_browseDialogFilters_sqlite</td></tr>
 <tr><td>Name: Styles (STYLX)<br/>ID: esri_browseDialogFilters_styleFiles</td></tr>
 <tr><td>Name: Styles (STYLE)<br/>ID: esri_browseDialogFilters_styleFilesLegacy</td></tr>
 <tr><td>Name: Styles (STYLX)<br/>ID: esri_browseDialogFilters_styleFilesNew</td></tr>

@@ -1,12 +1,12 @@
-In Pro, all content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;.  To learn more about *items* in Pro consult [ProConcepts: Project Items](ProConcepts-Content-and-Items).  In this ProConcepts we cover how to 'customize' ArcGIS Pro's Catalog to include "custom items" and "custom _project_ items". 
+In Pro, all content is represented as Items &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9110.html)&#41;.  To learn more about *items* in Pro consult [ProConcepts: Project Items](ProConcepts-Content-and-Items).  In this ProConcepts we cover how to 'customize' ArcGIS Pro's Catalog to include "custom items" and "custom _project_ items". 
 
  ```
 Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020  
-ArcGIS Pro:    2.6  
+Date:          11/24/2020  
+ArcGIS Pro:    2.7  
 Visual Studio: 2017, 2019
  ```
 ********
@@ -64,7 +64,7 @@ It may also be beneficial to disable Pro indexing on your development machine (i
 
 ## Custom Items
 
-Any implementation of a *Custom Item* concrete class has to derive from *CustomItemBase* &#40;[Item topic 25989](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic25989.html)&#41; which in turn derives from the *Item* base class &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;.
+Any implementation of a *Custom Item* concrete class has to derive from *CustomItemBase* &#40;[Item topic 25989](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic25989.html)&#41; which in turn derives from the *Item* base class &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9110.html)&#41;.
 
 Any *Custom Item* implementation also requires an entry in config.daml, specifically it requires a registration entry under the *esri_customItems* category.  To register a *Custom Item* class a new component needs to be added to the *esri_customItems* category.  This newly added component defines the file extension which triggers a *Custom Item* and also provides the name of the *CustomItem* code-behind class that is handling the processing of this *Custom Item*.
 
@@ -92,7 +92,7 @@ The newly added component specifies:
    * The associated file extension (optional). Files with this extension will be associated with your custom item.
    * Any keywords relevant for search.
    * An associated context menu (optional)
-   * A `<filterFlag>` child element that allows you to define default behavior for the custom item. The values of the `<type>` child element can be any one of the values of the [BrowseProjectFilter.FilterFlag Enumeration](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic27529.html)  For example, if you use the `AddToMap` flag, the custom item will be displayed in Pro's Add To Map browse dialog.
+   * A `<filterFlag>` child element that allows you to define default behavior for the custom item. The values of the `<type>` child element can be any one of the values of the [BrowseProjectFilter.FilterFlag Enumeration](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic27529.html)  For example, if you use the `AddToMap` flag, the custom item will be displayed in Pro's Add To Map browse dialog.
 
 
 Note: The Pro SDK custom item template will add the required daml with default values and category component registration automatically for you.
@@ -324,7 +324,7 @@ An item that overrides `CanRename` to return true also "picks up" built-in <F2> 
 
 ### Implementation
 
-Any implementation of a *Custom Project Item* concrete class has to derive from *CustomProjectItemBase* &#40;[Item topic 26007](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26007.html)&#41; which in turn derives from `CustomItemBase` (described previously) and, ultimately, from the *Item* base class itself &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic9110.html)&#41;.
+Any implementation of a *Custom Project Item* concrete class has to derive from *CustomProjectItemBase* &#40;[Item topic 26007](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26007.html)&#41; which in turn derives from `CustomItemBase` (described previously) and, ultimately, from the *Item* base class itself &#40;[Item topic 9110](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9110.html)&#41;.
 
 *Custom Project Item*s must also be registered within the `esri_customItems` category (same as "regular" custom items) in the config.daml. Custom project items have an additional attribute on their daml component - "containerType" - which must be set to the content "type" attribute of the project item container with which the custom project item is associated. Custom project items must be associated with a container. When you run the custom project item template from the Pro SDK it will create a custom project item and an associated custom project item container for you.  
 Containers derive from `CustomProjectItemContainer<T>` where "T" must be the custom project item "type" the container contains. The container class must be registered in the "esri_core_projectContainers" category within the config.daml. All *Custom project item containers* have an associated "container type" which is an arbitrary unique string used to identify the container within the project container collection (and will be referenced by the custom project item "containerType" daml attribute).  

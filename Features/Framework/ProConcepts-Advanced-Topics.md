@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          7/7/2020 
-ArcGIS Pro:    2.6  
+Date:          11/24/2020 
+ArcGIS Pro:    2.7  
 Visual Studio: 2017, 2019 
 ```
 
@@ -277,7 +277,7 @@ The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGIS
 
 Obfuscation helps to protect the intellectual property contained in .NET Framework applications. Obfuscation tools rearrange code blocks to complicate decompiling. They also might encrypt strings that contain sensitive data. ArcGIS Pro add-ins and configurations can be obfuscated using any 3rd party obfuscating tools. However there are certain guidelines to follow while obfuscating the add-ins and configurations so that you do not encounter run-time issues.
 
-All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes as well as all Plugin template classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
+All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10280.html) should not be obfuscated. This includes the Module, ConfigurationManager, Button, Dockpane classes as well as all Plugin template classes in your add-in. `UserControls` in your add-in that serves as the `View` in the Framework's MVVM should also not be obfuscated.  This includes the XAML user controls and the code behind class for UI elements such as Dockpane, Pane, Property Sheet, etc in the add-in.  
 
 ## Display End user license agreement, EULA, with Addin installation  
 

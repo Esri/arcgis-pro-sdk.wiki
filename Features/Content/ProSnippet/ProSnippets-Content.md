@@ -4,13 +4,16 @@ Language:              C#
 Subject:               Content  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
+
+
+## Project
 
 ### New project
 ```cs
@@ -104,6 +107,12 @@ await Project.Current.SaveAsync();
 
 ```
   
+### Check if project needs to be saved
+```cs
+//The project's dirty state indicates changes made to the project have not yet been saved. 
+bool isProjectDirty = Project.Current.IsDirty;
+```
+  
 ### SaveAs project
 ```cs
 //Saves a copy of the current project file (*.aprx) to the specified location with the specified file name, 
@@ -117,6 +126,20 @@ await Project.Current.SaveAsAsync(@"C:\Data\MyProject1\MyNewProject1.aprx");
 //A project is only closed when another project is opened, a new one is created, or the application is shutdown.
 ```
   
+### How to add a new map to a project
+```cs
+await QueuedTask.Run(() =>
+{
+  //Note: see also MapFactory in ArcGIS.Desktop.Mapping
+  var map = MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans);
+  ProApp.Panes.CreateMapPaneAsync(map);
+});
+
+```
+  
+
+## Project Items
+
 ### Adds item to the current project
 ```cs
 //Adding a folder connection
@@ -137,23 +160,6 @@ var newlyAddedGDB = await QueuedTask.Run(() => {
   return Project.Current.AddItem(item) ? item as GDBProjectItem : null;
 });
 
-```
-  
-### How to add a new map to a project
-```cs
-await QueuedTask.Run(() =>
-{
-  //Note: see also MapFactory in ArcGIS.Desktop.Mapping
-  var map = MapFactory.Instance.CreateMap("New Map", MapType.Map, MapViewingMode.Map, Basemap.Oceans);
-  ProApp.Panes.CreateMapPaneAsync(map);
-});
-
-```
-  
-### Check if project needs to be saved
-```cs
-//The project's dirty state indicates changes made to the project have not yet been saved. 
-bool isProjectDirty = Project.Current.IsDirty;
 ```
   
 ### Get all the project items
@@ -414,6 +420,9 @@ projectWindow.SelectItemAsync(mapItem, true, false, null);
 
 ```
   
+
+## Metadata
+
 ### Item: Get its IMetadata interface
 ```cs
 Item gdbItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\regionFive.gdb");
@@ -518,6 +527,157 @@ await QueuedTask.Run(() => metadataItemToSaveAsUsingCustomXSLT.SaveMetadataAsUsi
 ```cs
 var fgdcItem = ItemFactory.Instance.Create(@"C:\projectAlpha\GDBs\testData.gdb");
 await QueuedTask.Run(() => fgdcItem.UpgradeMetadata(MDUpgradeOption.esriUpgradeFgdcCsdgm));
+```
+  
+
+## Project Units
+
+### Get The Full List of All Available Unit Formats
+```cs
+//Must be on the QueuedTask.Run()
+
+var unit_formats = Enum.GetValues(typeof(UnitFormatType))
+                      .OfType<UnitFormatType>().ToList();
+System.Diagnostics.Debug.WriteLine("All available units\r\n");
+
+foreach (var unit_format in unit_formats)
+      {
+  var units = DisplayUnitFormats.Instance.GetPredefinedProjectUnitFormats(unit_format);
+  System.Diagnostics.Debug.WriteLine(unit_format.ToString());
+
+  foreach (var display_unit_format in units)
+          {
+    var line = $"{display_unit_format.DisplayName}, {display_unit_format.UnitCode}";
+    System.Diagnostics.Debug.WriteLine(line);
+  }
+  System.Diagnostics.Debug.WriteLine("");
+}
+```
+  
+### Get The List of Unit Formats for the Current Project
+```cs
+//Must be on the QueuedTask.Run()
+
+var unit_formats = Enum.GetValues(typeof(UnitFormatType))
+                      .OfType<UnitFormatType>().ToList();
+System.Diagnostics.Debug.WriteLine("Project units\r\n");
+
+foreach (var unit_format in unit_formats)
+{
+  var units = DisplayUnitFormats.Instance.GetProjectUnitFormats(unit_format);
+  System.Diagnostics.Debug.WriteLine(unit_format.ToString());
+
+  foreach (var display_unit_format in units)
+  {
+    var line = $"{display_unit_format.DisplayName}, {display_unit_format.UnitCode}";
+    System.Diagnostics.Debug.WriteLine(line);
+  }
+  System.Diagnostics.Debug.WriteLine("");
+}
+```
+  
+### Get A Specific List of Unit Formats for the Current Project
+```cs
+//Must be on the QueuedTask.Run()
+
+//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+//UnitFormatType.Direction, UnitFormatType.Location, UnitFormatType.Page
+//UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
+var units = DisplayUnitFormats.Instance.GetProjectUnitFormats(UnitFormatType.Distance);
+
+```
+  
+### Get The List of Default Formats for the Current Project
+```cs
+//Must be on the QueuedTask.Run()
+
+var unit_formats = Enum.GetValues(typeof(UnitFormatType))
+                      .OfType<UnitFormatType>().ToList();
+      System.Diagnostics.Debug.WriteLine("Default project units\r\n");
+
+      foreach (var unit_format in unit_formats)
+      {
+          var default_unit = DisplayUnitFormats.Instance.GetDefaultProjectUnitFormat(unit_format);
+          var line = $"{unit_format.ToString()}: {default_unit.DisplayName}, {default_unit.UnitCode}";
+          System.Diagnostics.Debug.WriteLine(line);
+      }
+      System.Diagnostics.Debug.WriteLine("");
+
+```
+  
+### Get A Specific Default Unit Format for the Current Project
+```cs
+//Must be on the QueuedTask.Run()
+
+//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+//UnitFormatType.Direction, UnitFormatType.Location, UnitFormatType.Page
+//UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
+var default_unit = DisplayUnitFormats.Instance.GetDefaultProjectUnitFormat(
+                                                     UnitFormatType.Distance);
+
+```
+  
+### Set a Specific List of Unit Formats for the Current Project
+```cs
+//Must be on the QueuedTask.Run()
+
+//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+//UnitFormatType.Direction, UnitFormatType.Location
+
+//Get the full list of all available location units
+var all_units = DisplayUnitFormats.Instance.GetPredefinedProjectUnitFormats(
+                                                      UnitFormatType.Location);
+//keep units with an even factory code
+var list_units = all_units.Where(du => du.UnitCode % 2 == 0).ToList();
+
+//set them as the new location unit collection. A new default is not being specified...
+DisplayUnitFormats.Instance.SetProjectUnitFormats(list_units);
+
+//set them as the new location unit collection along with a new default
+DisplayUnitFormats.Instance.SetProjectUnitFormats(
+                                        list_units, list_units.First());
+
+//Note: UnitFormatType.Page, UnitFormatType.Symbol2D, UnitFormatType.Symbol3D
+//cannot be set.
+```
+  
+### Set the Defaults for the Project Unit Formats
+```cs
+//Must be on the QueuedTask.Run()
+
+var unit_formats = Enum.GetValues(typeof(UnitFormatType)).OfType<UnitFormatType>().ToList();
+foreach (var unit_type in unit_formats)
+{
+  var current_default = DisplayUnitFormats.Instance.GetDefaultProjectUnitFormat(unit_type);
+  //Arbitrarily pick the last unit in each unit format list
+  var replacement = DisplayUnitFormats.Instance.GetProjectUnitFormats(unit_type).Last();
+  DisplayUnitFormats.Instance.SetDefaultProjectUnitFormat(replacement);
+
+  var line = $"{current_default.DisplayName}, {current_default.UnitName}, {current_default.UnitCode}";
+  var line2 = $"{replacement.DisplayName}, {replacement.UnitName}, {replacement.UnitCode}";
+
+  System.Diagnostics.Debug.WriteLine($"Format: {unit_type.ToString()}");
+  System.Diagnostics.Debug.WriteLine($" Current default: {line}");
+  System.Diagnostics.Debug.WriteLine($" Replacement default: {line2}");
+}
+
+```
+  
+### Update Unit Formats for the Project
+```cs
+//UnitFormatType.Angular, UnitFormatType.Area, UnitFormatType.Distance, 
+//UnitFormatType.Direction, UnitFormatType.Location
+var angle_units = DisplayUnitFormats.Instance.GetProjectUnitFormats(UnitFormatType.Angular);
+
+      //Edit the display name of each unit - append the abbreviation
+      foreach (var unit in angle_units)
+      {
+          unit.DisplayName = $"{unit.DisplayName} ({unit.Abbreviation})";
+      }
+      //apply the changes to the units and set the default to be the first entry
+      DisplayUnitFormats.Instance.SetProjectUnitFormats(angle_units, angle_units.First());
+
+      //The project must be saved to persist the changes...
 ```
   
 

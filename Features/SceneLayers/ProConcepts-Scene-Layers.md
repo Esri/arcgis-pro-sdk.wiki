@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Scene Layers
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -66,7 +66,7 @@ Currently, within the public API, there are **six** available scene layer model 
 
 ### ISceneLayerInfo
 
-Given the broad and diverse nature of the IS3 specification and its support for a variety of heterogeneous 3D data types, the Pro scene layer model objects derive from a variety of different base classes in the API. However, they are all _layers_ even though their individual characteristics and capabilities vary greatly depending on the underlying I3S layer type upon which they are based. Given the heterogeneous nature of scene layers and the single inheritance hierarchy model of .NET, the Pro API uses an _interface_ `ISceneLayerInfo` &#40;[ISceneLayerInfo](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic26343.html)&#41; rather than a common base class to identify the methods and properties common across all scene layer model types.
+Given the broad and diverse nature of the IS3 specification and its support for a variety of heterogeneous 3D data types, the Pro scene layer model objects derive from a variety of different base classes in the API. However, they are all _layers_ even though their individual characteristics and capabilities vary greatly depending on the underlying I3S layer type upon which they are based. Given the heterogeneous nature of scene layers and the single inheritance hierarchy model of .NET, the Pro API uses an _interface_ `ISceneLayerInfo` &#40;[ISceneLayerInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic26343.html)&#41; rather than a common base class to identify the methods and properties common across all scene layer model types.
 
 ![ISceneLayerInfo.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/ISceneLayerInfo.png)
 
@@ -250,7 +250,8 @@ Notice the two sublayers "Overview" and "Full Model" contained within the Buildi
 
 #### Filters
 
-Building scene layers allow you to isolate different aspects of its discipline layers through the concept of _filters_. A filter queries the underlying information to filter out all but the specified characteristics of the interior design (eg particular floors, rooms, etc structures across all category layers). Using filters allows different aspects of a building's composition, properties, or location of structures to be displayed in a Pro scene view. A BuildingSceneLayer can have many filters defined but only one filter is active and can be accessed via `BuildingSceneLayer.GetActiveFilter()`. Each filter consists of up to two filter definition _blocks_. A block can either be a _solid_ filter block or a wire frame filter block. The type of filter block dictates whether the features selected will be drawn as "solids" or as wire frames. The filter block type can be accessed via the `FilterBlockDefinition.FilterBlockMode` property which returns an enum of type `Object3DRenderingMode.None` for solid or `Object3DRenderingMode.Wireframe` for mesh. The active filter can be set by constructing a filter definition with the desired blocks, adding it to the collection of filters for the given `BuildingSceneLayer` and applying it via `BuildingSceneLayer.SetActiveFilter(filterID)`. This is illustrated in the following example:
+Building scene layers allow you to isolate different aspects of its category layers through the concept of filters. A filter queries the underlying information to filter out all but the specified characteristics of the interior design (e.g. particular floors, rooms, etc structures across all category layers). Filter queries can use any field as filter type that is defined for all category layers.
+Using filters allows different aspects of a building's composition, properties, or location of structures to be displayed in a Pro scene view. A BuildingSceneLayer can have many filters defined but only one filter is active and can be accessed via `BuildingSceneLayer.GetActiveFilter()`. Each filter consists of up to two filter definition blocks. A block can either be a solid filter block or a wire frame filter block. The type of filter block dictates whether the features selected will be drawn as "solids" or as wire frames. The filter block type can be accessed via the `FilterBlockDefinition.FilterBlockMode` property which returns an enum of type `Object3DRenderingMode.None` for solid or `Object3DRenderingMode.Wireframe` for mesh. The active filter can be set by constructing a filter definition with the desired blocks, adding it to the collection of filters for the given `BuildingSceneLayer` and applying it via `BuildingSceneLayer.SetActiveFilter(filterID)`. This is illustrated in the following example:
 
 ```cs
 //Retrieve the available floors and categories from the filter
@@ -337,7 +338,7 @@ The given collection of filters for a `BuildingSceneLayer` can be accessed and m
 
 ### FeatureSceneLayer
 
-FeatureSceneLayers currently support the I3S Point and 3D Object layer types. Point scene layers must be based off point data whereas 3D Object scene layers must be based off multipatch geometries. Point and 3D Object scene layers can only be added to to the 3D category of a scene. The derived property [FeatureScenelayer.ShapeType](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic12188.html) can be tested to determine whether a FeatureSceneLayer type contains 3D points - `esriGeometryType.esriGeometryPoint` or 3D objects (multipatch) `esriGeometryType.esriGeometryMultiPatch`.
+FeatureSceneLayers currently support the I3S Point and 3D Object layer types. Point scene layers must be based off point data whereas 3D Object scene layers must be based off multipatch geometries. Point and 3D Object scene layers can only be added to to the 3D category of a scene. The derived property [FeatureScenelayer.ShapeType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12188.html) can be tested to determine whether a FeatureSceneLayer type contains 3D points - `esriGeometryType.esriGeometryPoint` or 3D objects (multipatch) `esriGeometryType.esriGeometryMultiPatch`.
 
 #### 3D Point FeatureSceneLayer
 

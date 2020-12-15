@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6  
+Date:          11/24/2020
+ArcGIS Pro:    2.7  
 Visual Studio: 2017, 2019
  ```
 
@@ -151,7 +151,7 @@ The ConfigurationManger element has a single required attribute _className_.
 **className**
 Default value: none
 
-Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10384.html) contract class.
+Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) contract class.
 
 ```xml
   <Configuration>

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -53,6 +53,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td><td>Name: Add To Favorites<br/>ID: esri_addFavoriteButton<br/>Condition: esri_projectItem_isValidAndOpenProjectCondition</td></tr>
 <tr><td><span title="esri_addProjectItemToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td><td>Name: Add To New Projects<br/>ID: esri_addProjectItemToNewProjectsButton<br/>Condition: esri_projectItem_isValidAndOpenProjectCondition</td></tr>
 <tr><td><span title="esri_core_addToProject"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add To Project<br/>ID: esri_core_addToProject</td></tr>
+<tr><td></td><td>Name: Device Location Options<br/>ID: esri_core_deviceLocation_openBackstageOptionsButton</td></tr>
 <tr><td><span title="esri_core_editCopyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td><td>Name: Copy<br/>ID: esri_core_editCopyButton</td></tr>
 <tr><td></td><td>Name: Copy Path<br/>ID: esri_core_editCopyPaths</td></tr>
 <tr><td><span title="esri_core_editCutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCut32.png"></span></td><td>Name: Cut<br/>ID: esri_core_editCutButton</td></tr>
@@ -115,6 +116,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td><span title="esri_core_CommandSearchControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: CommandSearch<br/>ID: esri_core_CommandSearchControl</td></tr>
 <tr><td><span title="esri_core_notificationControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: test<br/>ID: esri_core_notificationControl</td></tr>
 <tr><td><span title="esri_core_redoHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditRedo_B_16.png"></span></td><td>Name: Redo<br/>ID: esri_core_redoHistory</td></tr>
 <tr><td><span title="esri_core_signOnControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>Name: Not Signed In<br/>ID: esri_core_signOnControl</td></tr>
@@ -153,6 +155,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td>ID: esri_browseFilters</td></tr>
 <tr><td>ID: esri_browsePlaces</td></tr>
 <tr><td>ID: esri_cef_customSchemes</td></tr>
+<tr><td>ID: esri_commandSearchCategory</td></tr>
 <tr><td>ID: esri_core_dataTemplates</td></tr>
 <tr><td>ID: esri_core_itemCategories</td></tr>
 <tr><td>ID: esri_core_multiSelectRecognizer</td></tr>
@@ -184,6 +187,9 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td>ID: esri_core_projectItem_resourcesPane</td></tr>
 <tr><td>Name: Search tab<br/>ID: esri_core_search</td></tr>
 <tr><td>ID: esri_core_search_orgOnlyCondition</td></tr>
+<tr><td>ID: esri_core_showInsertTab</td></tr>
+<tr><td>ID: esri_core_showViewTab</td></tr>
+<tr><td>ID: esri_show_analysisTab</td></tr>
 </table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -210,7 +216,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 <tr><td></td><td>Name: Navigate<br/>ID: esri_core_previewNavigateGroup</td></tr>
 <tr><td></td><td>Name: Preview<br/>ID: esri_core_previewPreviewGroup</td></tr>
 <tr><td><span title="esri_core_projectData"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td><td>Name: Project<br/>ID: esri_core_projectData</td></tr>
-<tr><td><span title="esri_core_projectViewOptionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td><td>Name: Options<br/>ID: esri_core_projectViewOptionsGroup</td></tr>
+<tr><td><span title="esri_core_projectViewOptionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptions16.png"></span></td><td>Name: Options<br/>ID: esri_core_projectViewOptionsGroup<br/>Condition: esri_core_projectItem_resourcesPane</td></tr>
 <tr><td><span title="esri_core_update"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Update<br/>ID: esri_core_update</td></tr>
 </table>
 
@@ -220,6 +226,7 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 
 <tr><td>Name: General<br/>ID: esri_core_ApplicationOptionsPropertyPage</td></tr>
 <tr><td>Name: Language<br/>ID: esri_core_LanguagePropertyPage</td></tr>
+<tr><td>Name: Device Location<br/>ID: esri_core_locationSourcesPage</td></tr>
 <tr><td>Name: Current Settings<br/>ID: esri_core_ProjectOptionsPropertyPage</td></tr>
 <tr><td>Name: Proofing<br/>ID: esri_core_Proofing</td></tr>
 <tr><td>Name: User Interface<br/>ID: esri_core_userInterfacePropertyPage</td></tr>
@@ -305,11 +312,11 @@ Click this link to view [ADCore.daml](../blob/master/DAML/ADCore.daml.xml).
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>Name: Analysis<br/>ID: esri_core_analysisTab<br/>Condition: esri_core_projectItem_resourcesPane</td></tr>
+<tr><td>Name: Analysis<br/>ID: esri_core_analysisTab</td></tr>
 <tr><td>Name: Catalog<br/>ID: esri_core_homeTab<br/>Condition: esri_core_resourcesPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_core_insertTab<br/>Condition: esri_core_projectItem_resourcesPane</td></tr>
+<tr><td>Name: Insert<br/>ID: esri_core_insertTab</td></tr>
 <tr><td>Name: Preview<br/>ID: esri_core_previewTab<br/>Condition: esri_core_previewActiveCondition</td></tr>
-<tr><td>Name: View<br/>ID: esri_core_viewTab<br/>Condition: esri_core_projectItem_resourcesPane</td></tr>
+<tr><td>Name: View<br/>ID: esri_core_viewTab</td></tr>
 </table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

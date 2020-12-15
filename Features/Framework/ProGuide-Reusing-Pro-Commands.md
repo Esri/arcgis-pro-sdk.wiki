@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -40,8 +40,8 @@ public interface ICommand
 Any implementation of ICommand interface requires two methods: CanExecute and Execute.  CanExecute determines whether the command can be executed or not by returning true or false. If it returns false the caller (i.e. a button on the UI) disables the functionality on the UI.  Execute runs the command's logic.  CanExecuteChanged is invoked when changes occur that can change whether or not the command can be executed, hence ICommand is also suited to support the Model-View-ViewModel (MVVM) programming pattern used by the Pro Framework.
 
 #### Using RelayCommand as an Implementation of ICommand
-The ArcGIS Pro Framework provides the [RelayCommand class](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10252.html) to easily implement a Command’s “Execute” and “CanExecute” functionality.
-The framework's RelayCommand implementation is different from other common RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its [CanExecute function](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10265.html) will automatically be called several times a second. If you do not need this behavior, set supportsOnUpdate parameter to false in the appropriate constructor. If you do use this behavior, make sure you [Disconnect](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic10266.html) the command from the pump when your dialog closes.
+The ArcGIS Pro Framework provides the [RelayCommand class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10252.html) to easily implement a Command’s “Execute” and “CanExecute” functionality.
+The framework's RelayCommand implementation is different from other common RelayCommand implementations in that by default it will add the command to the Pro application's main message pump meaning its [CanExecute function](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10265.html) will automatically be called several times a second. If you do not need this behavior, set supportsOnUpdate parameter to false in the appropriate constructor. If you do use this behavior, make sure you [Disconnect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10266.html) the command from the pump when your dialog closes.
 RelayCommands automatically disable whenever the primary worker thread is busy. To override this behavior set disableWhenBusy parameter to false in the appropriate constructor.
 Note, RelayCommands in the message pump are automatically disabled once the Pro application begins to shut down.  Here is a simple code snippet showing how to use RelayCommand.  
 ```cs
@@ -65,7 +65,7 @@ The ArcGIS Pro SDK allows you to use any ArcGIS Pro framework element in your Ad
 - The ArcGIS Pro SDK documentation includes a list of all out-of-box DAML Ids in the [ArcGIS Pro DAML ID Reference](../wiki/ArcGIS-Pro-DAML-ID-Reference)
 - Use the ArcGIS "Pro Generate DAML Ids" utility [ArcGIS Pro SDK for .NET utilities](../wiki#arcgis-pro-sdk-for-net-utilities)
 - Use the "[Show command IDs on ScreenTips](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm#ESRI_SECTION1_DBA13BD852CF4974849CC1B5AB85FF7F)" option in the "[Customize the ribbon options](http://pro.arcgis.com/en/pro-app/get-started/customize-the-ribbon.htm)" dialog within ArcGIS Pro to view the Ids on the tooltip of each command.  
-- New at Pro 2.6, you can search for DAML ids along with caption in the Customize the ribbon options page in ArcGIS Pro.
+- Since Pro 2.6, you can search for DAML ids along with caption in the Customize the ribbon options page in ArcGIS Pro.
 With the proper DAML Id, for the example below is using "esri_mapping_bookmarksNavigateGallery" which brings up the Bookmarks Navigation dialog, simply add command buttons to your add-in by using the refID attribute in the button tag and reference the DAML Id.
 
 In order to create a new tab on the Pro ribbon that contains the "Bookmarks Navigation" command follow these steps:

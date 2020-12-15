@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -143,6 +143,9 @@ StringBuilder sb = new StringBuilder();
 
 foreach(var info in addin_infos)
 {
+  if (info == null)
+    break;//no addins probed
+
   sb.AppendLine($"Addin: {info.Name}");
   sb.AppendLine($"Description {info.Description}");
   sb.AppendLine($"ImagePath {info.ImagePath}");

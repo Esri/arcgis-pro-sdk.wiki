@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/7/2020
-ArcGIS Pro:    2.6
+Date:          11/24/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 **Prerequisite:** Before you can build your first add-in, you have to install ArcGIS Pro and the corresponding version of the ArcGIS Pro SDK on your development machine. For details on how to install the ArcGIS Pro SDK you can follow the installation instructions in this ProGuide: [Install ArcGIS Pro SDK for .NET](ProGuide-Installation-and-Upgrade#install-arcgis-pro-sdk-for-net).  
@@ -38,8 +38,8 @@ Visual Studio creates a new Visual C# or Visual Basic project for you. For the p
 
 The Config.daml file opens (by default) in Visual Studio. The Module1.cs file contains your add-in module code. The code will be similar to this:
 
-```csharp
-internalclassModule1 : Module {
+```cs
+internal class Module1 : Module {
 
     private static Module1 _this = null;
 
@@ -47,7 +47,7 @@ internalclassModule1 : Module {
     /// Retrieve the singleton instance to this module here
     /// </summary>
 
-    publicstaticModule1 Current {
+    public static Module1 Current {
       get 
 	  {
         return _this ?? (_this = (Module1)FrameworkApplication.FindModule("ProAppModule_Module"));

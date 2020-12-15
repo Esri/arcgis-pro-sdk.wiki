@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          7/7/2020  
-ArcGIS Pro:    2.6  
+Date:          11/24/2020  
+ArcGIS Pro:    2.7  
 Visual Studio: 2017, 2019  
 ```
 
@@ -13,6 +13,7 @@ In this guide, you'll find solutions to the following issues sometimes encounter
 
 * [Add-in not loaded by ArcGIS Pro after building it in Visual Studio](#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio)
 * [ArcGIS.Core.CalledOnWrongThreadException exception occurs](#arcgiscorecalledonwrongthreadexception-exception-occurs)
+* [ArcGIS Pro cannot load your Add-in](#arcgis-pro-cannot-load-your-add-in)
 * [Image does not load on a Button control](#image-does-not-load-on-a-button-control)
 * [Assembly name mismatch causes Visual Studio to display a compile warning](#assembly-name-mismatch-causes-visual-studio-to-display-a-compile-warning)
 * [Namespace mismatch causes controls to not work or disappear](#namespace-mismatch-causes-controls-to-not-work-or-disappear)
@@ -97,6 +98,18 @@ The method in your add-in that is throwing this error is a synchronous method.  
 
 ![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
+#### ArcGIS Pro cannot load your Add-in  
+
+###### Issue 
+* Your add-in has been successfully installed on a client machine
+* Your add-in worked fine on a previous release
+* Your add-in is no longer being loaded by Pro, even after you have deleted the assembly cache folder for the add-in.
+
+###### Cause   
+Copy Local on at least one of your ArcGIS Pro assembly references is set to **true**.
+
+###### Solution  
+Check the properties of all your ArcGIS Pro assembly references in your add-in project. Ensure the Copy Local setting is set to **false**. By default, whenever a .NET assembly reference is added to your project, the default Visual Studio behavior is to set "Copy Local" to true (You cannot change this default behavior in Visual Studio). Whenever you manually add an ArcGIS Pro assembly reference to your add-in project make sure to set Copy Local to **false**. This is detailed in [ProConcepts Advanced Topics, ArcGIS Pro Assembly references in your project](ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project)
 
 #### Image does not load on a Button control
 
@@ -202,7 +215,7 @@ Note: The Pro SDK project templates ensure that Pro API references automatically
 #### Error in Visual Studio Designer while working with ArcGIS Pro controls
 
 ###### Issue
-For certain controls ([Coordinate System picker](https://pro.arcgis.com/en/pro-app/sdk/api-reference/#topic15082.html)) you will get the following error in the Visual Studio designer: "Cannot create an instance of CoordinateSystemsControl".
+For certain controls ([Coordinate System picker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15082.html)) you will get the following error in the Visual Studio designer: "Cannot create an instance of CoordinateSystemsControl".
 
 ![controls-design-dependencies.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/controls-design-dependencies.png "Error in designer")
 

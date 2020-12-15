@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  7/9/2020  
-ArcGIS Pro:            2.6  
+Date:                  12/11/2020  
+ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -184,6 +184,110 @@ var reportTemplate = reportTemplates.Where(r => r.Name == reportTemplateName).Fi
 //Warm Tones
 var reportStyles = await ReportStylingManager.GetStylingsAsync();
 var reportStyle = reportStyles.Where(s => s == reportStyleName).First();
+```
+  
+
+## Element Factory
+
+### Find the active report view
+```cs
+Report report = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault().GetReport();
+var reportPane = FrameworkApplication.Panes.FindReportPanes(report).Last();
+if (reportPane == null)
+  return;
+
+ReportView reportView = reportPane.ReportView;
+```
+  
+### Refresh the report view
+```cs
+if (reportView == null)
+  return;
+
+QueuedTask.Run(() =>
+{
+  reportView.Refresh();
+});
+
+
+```
+  
+### Select all elements
+```cs
+var pageFooterSection = report.Elements.Where(elm => elm is ReportPageFooter).FirstOrDefault() as ReportPageFooter;
+
+pageFooterSection.SelectAllElements();
+```
+  
+### Zoom to selected elements
+```cs
+//Process on worker thread
+ QueuedTask.Run(() =>
+{
+  reportView.ZoomToSelectedElements();
+});
+```
+  
+### Clear element selection
+```cs
+reportView.ClearElementSelection();
+```
+  
+### Zoom to whole page
+```cs
+//Process on worker thread
+QueuedTask.Run(() =>
+{
+  reportView.ZoomToWholePage();
+});
+```
+  
+### Select elements
+```cs
+// Select text elements from the report footer
+var reportFooterSection = report.Elements.Where(elm => elm is ReportFooter).FirstOrDefault() as ReportFooter;
+var elements = reportFooterSection.GetElementsAsFlattenedList();
+
+reportFooterSection.SelectElements(elements);
+```
+  
+### Get selected elements
+```cs
+IReadOnlyList<Element> selectedElements = reportFooterSection.GetSelectedElements();
+```
+  
+### Refresh report view
+```cs
+//Process on worker thread
+QueuedTask.Run(() =>
+{
+  reportView.Refresh();
+});
+```
+  
+### Zoom to
+```cs
+var detailsSection = report.Elements.Where(elm => elm is ReportDetails).FirstOrDefault() as ReportDetails;
+var bounds = detailsSection.GetBounds();
+
+Coordinate2D ll = new Coordinate2D(bounds.XMin, bounds.YMin);
+Coordinate2D ur = new Coordinate2D(bounds.XMax, bounds.YMax);
+Envelope env = EnvelopeBuilder.CreateEnvelope(ll, ur);
+
+//Process on worker thread
+QueuedTask.Run(() =>
+{
+  reportView.ZoomTo(env);
+});
+```
+  
+### Zoom to page width
+```cs
+//Process on worker thread
+QueuedTask.Run(() =>
+{
+  reportView.ZoomToPageWidth();
+});
 ```
   
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -75,6 +75,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_clearSketchButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchDiscard32.png"></span></td><td>Name: Cancel<br/>ID: esri_layouts_clearSketchButton</td></tr>
 <tr><td><span title="esri_layouts_colorSelectorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ColorSelector32.png"></span></td><td>Name: More Colors...<br/>ID: esri_layouts_colorSelectorButton</td></tr>
 <tr><td><span title="esri_layouts_continueVerticesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditLine32.png"></span></td><td>Name: Continue<br/>ID: esri_layouts_continueVerticesButton<br/>Condition: esri_layouts_elementsSourceCondition</td></tr>
+<tr><td></td><td>Name: Convert To Features<br/>ID: esri_layouts_ConvertToFeaturesButton</td></tr>
 <tr><td><span title="esri_layouts_ConvertToGraphicsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutConvertToGraphics16.png"></span></td><td>Name: Convert To Graphics<br/>ID: esri_layouts_ConvertToGraphicsButton</td></tr>
 <tr><td><span title="esri_layouts_createNewSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodNew16.png"></span></td><td>Name: Create New Selection<br/>ID: esri_layouts_createNewSelectionButton<br/>Condition: esri_layouts_layoutPane</td></tr>
 <tr><td><span title="esri_layouts_createThumbnail"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate32.png"></span></td><td>Name: Create Thumbnail<br/>ID: esri_layouts_createThumbnail</td></tr>
@@ -226,13 +227,21 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_ungroupSelectedElementsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementUnGroup16.png"></span></td><td>Name: Ungroup<br/>ID: esri_layouts_ungroupSelectedElementsButton</td></tr>
 <tr><td></td><td>Name: Union<br/>ID: esri_layouts_unionShapes</td></tr>
 <tr><td><span title="esri_mapping_mapContextMenu_ExportMap"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td><td>Name: Export To File...<br/>ID: esri_mapping_mapContextMenu_ExportMap</td></tr>
-<tr><td></td><td>Name: Group<br/>ID: esri_reports_addGroupButton</td></tr>
+<tr><td></td><td>Name: Group<br/>ID: esri_reports_addGroupButton<br/>Condition: esri_reports_canAddGroupCondition</td></tr>
 <tr><td></td><td>Name: Related Report<br/>ID: esri_reports_addRelatedReportButton<br/>Condition: esri_reports_addRelatedReportCondition</td></tr>
 <tr><td></td><td>Name: New Related Report<br/>ID: esri_reports_addRelatedReportContextMenuButton<br/>Condition: esri_reports_addRelatedReportCondition</td></tr>
+<tr><td><span title="esri_reports_addReportLayoutPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layout32.png"></span></td><td>Name: Layout<br/>ID: esri_reports_addReportLayoutPageButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td></td><td>Name: Add Page Above<br/>ID: esri_reports_addReportSupplementalPageAboveButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td></td><td>Name: Add Page Below<br/>ID: esri_reports_addReportSupplementalPageBelowButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td></td><td>Name: Supplemental Page<br/>ID: esri_reports_addReportSupplementalPageButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_clearSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutClearSelected32.png"></span></td><td>Name: Clear Selection<br/>ID: esri_reports_clearSelectionButton<br/>Condition: esri_layouts_selectedElementsCondition</td></tr>
 <tr><td></td><td>Name: Custom page size...<br/>ID: esri_reports_customPageSizeButton</td></tr>
 <tr><td></td><td>Name: Select page from printer...<br/>ID: esri_reports_customPageSizeFromPrinter</td></tr>
+<tr><td></td><td>Name: Open and Edit Layout<br/>ID: esri_reports_editReportLayoutPageButton<br/>Condition: esri_reports_supplementalPageSectionActiveCondition</td></tr>
 <tr><td><span title="esri_reports_importReportFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericImport32.png"></span></td><td>Name: Import<br/>ID: esri_reports_importReportFile</td></tr>
+<tr><td><span title="esri_reports_layoutPage_LayoutProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_layoutPage_LayoutProperties<br/>Condition: esri_reports_supplementalPageSectionActiveCondition</td></tr>
+<tr><td><span title="esri_reports_moveReportSectionElementDownButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueDownArrowLongTail32.png"></span></td><td>Name: Move Section Down<br/>ID: esri_reports_moveReportSectionElementDownButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td><span title="esri_reports_moveReportSectionElementUpButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueUpArrowLongTail32.png"></span></td><td>Name: Move Section Up<br/>ID: esri_reports_moveReportSectionElementUpButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_navigateContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool32.png"></span></td><td>Name: Navigate<br/>ID: esri_reports_navigateContext<br/>Condition: esri_layouts_condition</td></tr>
 <tr><td></td><td>Name: New Report<br/>ID: esri_reports_newLayerReport</td></tr>
 <tr><td><span title="esri_reports_pageZoomFullButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutZoomWholePage16.png"></span></td><td>Name: Zoom to Page<br/>ID: esri_reports_pageZoomFullButton<br/>Condition: esri_layouts_condition</td></tr>
@@ -243,9 +252,12 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_reports_projectItem_ReportProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_projectItem_ReportProperties</td></tr>
 <tr><td><span title="esri_reports_removeGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove group<br/>ID: esri_reports_removeGroupButton</td></tr>
 <tr><td><span title="esri_reports_removeRelatedReportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Remove Related Report<br/>ID: esri_reports_removeRelatedReportButton</td></tr>
+<tr><td><span title="esri_reports_removeReportSupplementalPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove Page<br/>ID: esri_reports_removeReportSupplementalPageButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td></td><td>Name: Replace Page<br/>ID: esri_reports_replaceReportLayoutPageButton<br/>Condition: esri_reports_supplementalPageSectionActiveCondition</td></tr>
 <tr><td><span title="esri_reports_reportPageSetupPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportPageSetupPropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_reportPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportPropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_reportRelatePropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportRelatePropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td><span title="esri_reports_reportSectionPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Properties<br/>ID: esri_reports_reportSectionPropertiesButton<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_selectAllButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectAll32.png"></span></td><td>Name: Select All<br/>ID: esri_reports_selectAllButton<br/>Condition: esri_reports_reportSectionActiveCondition</td></tr>
 <tr><td><span title="esri_reports_showElementDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>Name: Properties<br/>ID: esri_reports_showElementDockPaneButton</td></tr>
 <tr><td><span title="esri_reports_zoomToActiveSection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementsZoomToSelected16.png"></span></td><td>Name: Zoom To Section<br/>ID: esri_reports_zoomToActiveSection<br/>Condition: esri_reports_reportSectionActiveCondition</td></tr>
@@ -255,13 +267,13 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td>Name: Fitting Strategy<br/>ID: esri_layouts_fittingStrategyComboBox</td></tr>
 <tr><td>Name: Label Position<br/>ID: esri_layouts_labelPosition</td></tr>
 <tr><td>Name: Frequency<br/>ID: esri_layouts_marksFrequencyComboBox</td></tr>
 <tr><td>Name: Position<br/>ID: esri_layouts_marksPositionComboBox</td></tr>
 <tr><td>Name: Type<br/>ID: esri_layouts_northTypeComboBox</td></tr>
 <tr><td>Name: Frequency<br/>ID: esri_layouts_numbersFrequencyComboBox</td></tr>
 <tr><td>Name: Position<br/>ID: esri_layouts_numbersPositionComboBox</td></tr>
-<tr><td>Name: Resize Behavior<br/>ID: esri_layouts_resizeBehaviorComboBox</td></tr>
 <tr><td>Name: Element Part<br/>ID: esri_layouts_subElementComboBox</td></tr>
 <tr><td>Name: Size<br/>ID: esri_layouts_symbolSizeComboBox</td></tr>
 <tr><td>Name: Width<br/>ID: esri_layouts_symbolWidthComboBox</td></tr>
@@ -280,6 +292,8 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>Name: Guides<br/>ID: esri_layouts_showHideGuidesCheck</td></tr>
 <tr><td>Name: Margins<br/>ID: esri_layouts_showHideMarginsCheck</td></tr>
 <tr><td>Name: Rulers<br/>ID: esri_layouts_showHideRulersCheck</td></tr>
+<tr><td>Name: Keep In Single Column<br/>ID: esri_layouts_toggleLegendItemKeepTogether</td></tr>
+<tr><td>Name: New Column<br/>ID: esri_layouts_toggleLegendItemNewColumn</td></tr>
 </table>
 
 <h3><a id="customcontrol">customControl</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
@@ -297,6 +311,8 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>Name: Size & Position<br/>ID: esri_layouts_sizeAndPositionControl<br/>Condition: esri_layouts_selectedElementsNotPartsCondition</td></tr>
 <tr><td>Name: Color<br/>ID: esri_layouts_textColorGallery</td></tr>
 <tr><td>Name: Font<br/>ID: esri_layouts_textSymbolFontControl</td></tr>
+<tr><td>Name: Horizontal Alignment<br/>ID: esri_layouts_textSymbolHorizontalAlignmentControl</td></tr>
+<tr><td>Name: Font Settings<br/>ID: esri_layouts_textSymbolVariableFontSettings</td></tr>
 <tr><td>Name: Design Color<br/>ID: esri_reports_colorControl</td></tr>
 <tr><td>Name: Design Exclusion<br/>ID: esri_reports_exclusionControl</td></tr>
 <tr><td>Name: Design General<br/>ID: esri_reports_generalControl</td></tr>
@@ -327,8 +343,8 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 
 <table class="tg table table-bordered table-striped">
 
-<tr><td>Name: Divisions<br/>ID: esri_layouts_numDivisionsSpinner</td></tr>
-<tr><td>Name: Subdivisions<br/>ID: esri_layouts_numSubDivisionsSpinner</td></tr>
+<tr><td>Name:     Divisions<br/>ID: esri_layouts_numDivisionsSpinner</td></tr>
+<tr><td>Name:     Subdivisions<br/>ID: esri_layouts_numSubDivisionsSpinner</td></tr>
 </table>
 
 <h3><a id="tool">tool</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h3>
@@ -422,6 +438,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>ID: esri_LayoutContainer</td></tr>
 <tr><td>ID: esri_layouts_backgroundGroupCondition</td></tr>
 <tr><td>ID: esri_layouts_borderGroupCondition</td></tr>
+<tr><td>ID: esri_layouts_compositeDesignCondition</td></tr>
 <tr><td>Name: All layout states<br/>ID: esri_layouts_condition</td></tr>
 <tr><td>ID: esri_layouts_elementsSourceCondition</td></tr>
 <tr><td>ID: esri_layouts_elementsTargetCondition</td></tr>
@@ -452,16 +469,21 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>ID: esri_reports_canAddElementCondition</td></tr>
 <tr><td>ID: esri_reports_canAddFieldElementCondition</td></tr>
 <tr><td>ID: esri_reports_canAddFieldStatisticElementCondition</td></tr>
+<tr><td>ID: esri_reports_canAddGroupCondition</td></tr>
+<tr><td>ID: esri_reports_compositeFromatCondition</td></tr>
 <tr><td>ID: esri_reports_detailsFormatCondition</td></tr>
 <tr><td>ID: esri_reports_detailsSectionActiveCondition</td></tr>
 <tr><td>ID: esri_reports_groupFooterFormatCondition</td></tr>
 <tr><td>ID: esri_reports_groupHeaderFormatCondition</td></tr>
 <tr><td>ID: esri_reports_pageFooterFormatCondition</td></tr>
+<tr><td>ID: esri_reports_pageFooterHeaderFormatCondition</td></tr>
 <tr><td>ID: esri_reports_pageHeaderFormatCondition</td></tr>
 <tr><td>ID: esri_reports_reportFooterFormatCondition</td></tr>
 <tr><td>ID: esri_reports_reportHeaderFormatCondition</td></tr>
 <tr><td>ID: esri_reports_reportSectionActiveCondition</td></tr>
 <tr><td>ID: esri_reports_reportSourceConnectedCondition</td></tr>
+<tr><td>ID: esri_reports_showGeneralGroupFormatCondition</td></tr>
+<tr><td>ID: esri_reports_supplementalPageSectionActiveCondition</td></tr>
 </table>
 
 <h2><a id="dockpanes">dockPanes</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -485,7 +507,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td></td><td>Name: Elevation Guide Bar<br/>ID: esri_layouts_elevationGuideBarStyleGallery</td></tr>
 <tr><td></td><td>Name: Elevation Guide Bar<br/>ID: esri_layouts_elevationGuideBarStyleGalleryInLine</td></tr>
 <tr><td><span title="esri_layouts_gallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNew32.png"></span></td><td>Name: New Layout<br/>ID: esri_layouts_gallery<br/>Condition: esri_mapping_openProjectCondition</td></tr>
-<tr><td></td><td>Name: Insert graphic element.<br/>ID: esri_layouts_insertElementGallery</td></tr>
+<tr><td><span title="esri_layouts_insertElementGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementPolygonText32.png"></span></td><td>Name: Insert graphic element.<br/>ID: esri_layouts_insertElementGallery</td></tr>
 <tr><td></td><td>Name: Symbol<br/>ID: esri_layouts_lineStyleGallery</td></tr>
 <tr><td></td><td>Name: Line<br/>ID: esri_layouts_lineStyleGalleryInLine</td></tr>
 <tr><td><span title="esri_layouts_mapFrameSourceGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFocusDataFrame16.png"></span></td><td>Name: Source<br/>ID: esri_layouts_mapFrameSourceGallery</td></tr>
@@ -514,7 +536,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td></td><td>Name: Symbol<br/>ID: esri_layouts_textStyleGallery</td></tr>
 <tr><td></td><td>Name: Text<br/>ID: esri_layouts_textStyleGalleryInLine</td></tr>
 <tr><td></td><td>Name: North Arrow<br/>ID: esri_layouts_topoNorthArrowStyleGalleryInLine</td></tr>
-<tr><td><span title="esri_reports_dynamicTextGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td><td>Name: Dynamic Text<br/>ID: esri_reports_dynamicTextGallery<br/>Condition: esri_reports_reportSectionActiveCondition</td></tr>
+<tr><td><span title="esri_reports_dynamicTextGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDynamicText32.png"></span></td><td>Name: Dynamic Text<br/>ID: esri_reports_dynamicTextGallery<br/>Condition: esri_reports_canAddElementCondition</td></tr>
 <tr><td><span title="esri_reports_newChartGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Generic_Chart32.png"></span></td><td>Name: Chart Frame<br/>ID: esri_reports_newChartGallery<br/>Condition: esri_reports_canAddChartElementCondition</td></tr>
 <tr><td><span title="esri_reports_pageOrientationGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutOrientation32.png"></span></td><td>Name: Orientation<br/>ID: esri_reports_pageOrientationGallery</td></tr>
 <tr><td><span title="esri_reports_pageSizeGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSize16.png"></span></td><td>Name: Size<br/>ID: esri_reports_pageSizeGallery</td></tr>
@@ -531,17 +553,17 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_clipboardGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Clipboard<br/>ID: esri_layouts_clipboardGroup</td></tr>
 <tr><td><span title="esri_layouts_editGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMarkBlueCircleOn32.png"></span></td><td>Name: Edit<br/>ID: esri_layouts_editGraphicGroup<br/>Condition: esri_layouts_selectedElementsNotPartsCondition</td></tr>
 <tr><td><span title="esri_layouts_elevationGuideBarFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_elevationGuideBarFormatGroup<br/>Condition: esri_layouts_elevationGuideBarCondition</td></tr>
-<tr><td><span title="esri_layouts_insertGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td><td>Name: Graphics and Text<br/>ID: esri_layouts_insertGraphicGroup</td></tr>
-<tr><td></td><td>Name: Map Frames<br/>ID: esri_layouts_insertMapFrameGroup</td></tr>
-<tr><td><span title="esri_layouts_insertMapSurroundGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow16.png"></span></td><td>Name: Map Surrounds<br/>ID: esri_layouts_insertMapSurroundGroup</td></tr>
+<tr><td><span title="esri_layouts_insertGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td><td>Name: Graphics and Text<br/>ID: esri_layouts_insertGraphicGroup<br/>Condition: esri_layouts_layoutPane</td></tr>
+<tr><td><span title="esri_layouts_insertMapFrameGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrameNew16.png"></span></td><td>Name: Map Frames<br/>ID: esri_layouts_insertMapFrameGroup<br/>Condition: esri_layouts_layoutPane</td></tr>
+<tr><td><span title="esri_layouts_insertMapSurroundGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NorthArrow16.png"></span></td><td>Name: Map Surrounds<br/>ID: esri_layouts_insertMapSurroundGroup<br/>Condition: esri_layouts_layoutPane</td></tr>
 <tr><td><span title="esri_layouts_insertTextGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td><td>Name: Text<br/>ID: esri_layouts_insertTextGroup</td></tr>
 <tr><td><span title="esri_layouts_lineFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_lineFormatGroup<br/>Condition: esri_layouts_lineGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_mapActivatedPageNavigateGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td><td>Name: Navigate<br/>ID: esri_layouts_mapActivatedPageNavigateGroup</td></tr>
 <tr><td><span title="esri_layouts_mapArrangeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlign32.png"></span></td><td>Name: Arrange<br/>ID: esri_layouts_mapArrangeGroup</td></tr>
 <tr><td><span title="esri_layouts_mapFrameGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Map16.png"></span></td><td>Name: Map<br/>ID: esri_layouts_mapFrameGroup</td></tr>
-<tr><td><span title="esri_layouts_mapSurroundMapFrameGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td><td>Name: Map Frame<br/>ID: esri_layouts_mapSurroundMapFrameGroup</td></tr>
+<tr><td><span title="esri_layouts_mapSurroundMapFrameGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapFrame32.png"></span></td><td>Name: Map Frame<br/>ID: esri_layouts_mapSurroundMapFrameGroup<br/>Condition: esri_layouts_compositeDesignCondition</td></tr>
 <tr><td><span title="esri_layouts_meterReferenceFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_meterReferenceFormatGroup<br/>Condition: esri_layouts_meterReferenceCondition</td></tr>
-<tr><td></td><td>Name: Angle<br/>ID: esri_layouts_northArrowAngleGroup</td></tr>
+<tr><td></td><td>Name: Angle<br/>ID: esri_layouts_northArrowAngleGroup<br/>Condition: esri_layouts_northArrowDesignCondition</td></tr>
 <tr><td><span title="esri_layouts_northArrowFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_northArrowFormatGroup<br/>Condition: esri_layouts_northArrowCondition</td></tr>
 <tr><td></td><td>Name: Overprint<br/>ID: esri_layouts_overprintGroup</td></tr>
 <tr><td><span title="esri_layouts_pageDesignGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td><td>Name: Page Setup<br/>ID: esri_layouts_pageDesignGroup</td></tr>
@@ -550,31 +572,29 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td><span title="esri_layouts_pointFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_pointFormatGroup<br/>Condition: esri_layouts_pointGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_polygonFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_polygonFormatGroup<br/>Condition: esri_layouts_polygonGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_reviewGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMarkBlueCircleOn32.png"></span></td><td>Name: Review<br/>ID: esri_layouts_reviewGroup</td></tr>
-<tr><td><span title="esri_layouts_scaleBarDivisionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarDivisions16.png"></span></td><td>Name: Divisions<br/>ID: esri_layouts_scaleBarDivisionsGroup</td></tr>
+<tr><td><span title="esri_layouts_scaleBarDivisionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarDivisions16.png"></span></td><td>Name: Divisions<br/>ID: esri_layouts_scaleBarDivisionsGroup<br/>Condition: esri_layouts_scaleBarDesignCondition</td></tr>
 <tr><td><span title="esri_layouts_scaleBarFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_scaleBarFormatGroup<br/>Condition: esri_layouts_scaleBarCondition</td></tr>
-<tr><td><span title="esri_layouts_scaleBarMarksGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarMarks16.png"></span></td><td>Name: Marks<br/>ID: esri_layouts_scaleBarMarksGroup</td></tr>
-<tr><td><span title="esri_layouts_scaleBarNumbersGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarNumbers16.png"></span></td><td>Name: Numbers<br/>ID: esri_layouts_scaleBarNumbersGroup</td></tr>
-<tr><td><span title="esri_layouts_scaleBarUnitsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarUnits16.png"></span></td><td>Name: Units<br/>ID: esri_layouts_scaleBarUnitsGroup</td></tr>
+<tr><td><span title="esri_layouts_scaleBarUnitsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ScaleBarUnits16.png"></span></td><td>Name: Units<br/>ID: esri_layouts_scaleBarUnitsGroup<br/>Condition: esri_layouts_scaleBarDesignCondition</td></tr>
 <tr><td><span title="esri_layouts_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool16.png"></span></td><td>Name: Elements<br/>ID: esri_layouts_selectionGroup</td></tr>
 <tr><td><span title="esri_layouts_shadowFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolSymbolTab16.png"></span></td><td>Name: Drop Shadow<br/>ID: esri_layouts_shadowFormatGroup<br/>Condition: esri_layouts_shadowGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_sizeAndPositionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementSize16.png"></span></td><td>Name: Size & Position<br/>ID: esri_layouts_sizeAndPositionGroup<br/>Condition: esri_layouts_selectedElementsNotPartsCondition</td></tr>
 <tr><td><span title="esri_layouts_slopeGuideFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_slopeGuideFormatGroup<br/>Condition: esri_layouts_slopeGuideCondition</td></tr>
 <tr><td><span title="esri_layouts_subElementGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CurrentSelectionGroup16.png"></span></td><td>Name: Current Selection<br/>ID: esri_layouts_subElementGroup<br/>Condition: esri_layouts_subElementGroupCondition</td></tr>
 <tr><td><span title="esri_layouts_textFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolGroup16.png"></span></td><td>Name: Text Symbol<br/>ID: esri_layouts_textFormatGroup</td></tr>
-<tr><td><span title="esri_layouts_thumbnailGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate16.png"></span></td><td>Name: Thumbnail<br/>ID: esri_layouts_thumbnailGroup</td></tr>
+<tr><td><span title="esri_layouts_thumbnailGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ItemThumbnailCreate16.png"></span></td><td>Name: Thumbnail<br/>ID: esri_layouts_thumbnailGroup<br/>Condition: esri_layouts_layoutPane</td></tr>
 <tr><td><span title="esri_layouts_topoNorthArrowFormatGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SymbolGroup16.png"></span></td><td>Name: Symbol<br/>ID: esri_layouts_topoNorthArrowFormatGroup<br/>Condition: esri_layouts_topoNorthArrowCondition</td></tr>
 <tr><td></td><td>Name: Project<br/>ID: esri_project_layout</td></tr>
 <tr><td></td><td>Name: Project<br/>ID: esri_project_report</td></tr>
 <tr><td><span title="esri_reports_colorGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency16.png"></span></td><td>Name: Appearance<br/>ID: esri_reports_colorGroup<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td></td><td>Name: Exclusion<br/>ID: esri_reports_exclusionGroup<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td></td><td>Name: General<br/>ID: esri_reports_generalGroup<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td></td><td>Name: Exclusion<br/>ID: esri_reports_exclusionGroup<br/>Condition: esri_reports_pageFooterHeaderFormatCondition</td></tr>
+<tr><td></td><td>Name: General<br/>ID: esri_reports_generalGroup<br/>Condition: esri_reports_showGeneralGroupFormatCondition</td></tr>
 <tr><td><span title="esri_reports_insertDataGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView16.png"></span></td><td>Name: Data<br/>ID: esri_reports_insertDataGroup<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td><span title="esri_reports_insertGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td><td>Name: Graphics<br/>ID: esri_reports_insertGraphicGroup</td></tr>
-<tr><td><span title="esri_reports_insertTextGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td><td>Name: Text<br/>ID: esri_reports_insertTextGroup</td></tr>
+<tr><td><span title="esri_reports_insertGraphicGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Picture16.png"></span></td><td>Name: Graphics<br/>ID: esri_reports_insertGraphicGroup<br/>Condition: esri_reports_reportPane</td></tr>
+<tr><td><span title="esri_reports_insertTextGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementText16.png"></span></td><td>Name: Text<br/>ID: esri_reports_insertTextGroup<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_pageDesignGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait16.png"></span></td><td>Name: Page Setup<br/>ID: esri_reports_pageDesignGroup</td></tr>
 <tr><td><span title="esri_reports_pageNavigateGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutNavigateTool16.png"></span></td><td>Name: Navigate<br/>ID: esri_reports_pageNavigateGroup</td></tr>
 <tr><td><span title="esri_reports_pageShowGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Rulers16.png"></span></td><td>Name: Show<br/>ID: esri_reports_pageShowGroup</td></tr>
-<tr><td></td><td>Name: Report<br/>ID: esri_reports_reportGroup</td></tr>
+<tr><td></td><td>Name: Report<br/>ID: esri_reports_reportGroup<br/>Condition: esri_reports_reportPane</td></tr>
 <tr><td><span title="esri_reports_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutSelectTool16.png"></span></td><td>Name: Elements<br/>ID: esri_reports_selectionGroup</td></tr>
 <tr><td></td><td>Name: Size<br/>ID: esri_reports_sizeGroup<br/>Condition: esri_reports_reportPane</td></tr>
 </table>
@@ -594,6 +614,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>Name: Metadata<br/>ID: esri_reports_reportDescriptionPropertyPage</td></tr>
 <tr><td>Name: General<br/>ID: esri_reports_reportGeneralPage</td></tr>
 <tr><td>Name: General<br/>ID: esri_reports_reportGeneralPage</td></tr>
+<tr><td>Name: General<br/>ID: esri_reports_reportGeneralPage</td></tr>
 <tr><td>Name: Grouping and Sorting<br/>ID: esri_reports_reportGroupSortPage</td></tr>
 <tr><td>Name: Grouping and Sorting<br/>ID: esri_reports_reportGroupSortPage</td></tr>
 <tr><td>Name: Page Setup<br/>ID: esri_reports_reportPageSetupPage</td></tr>
@@ -609,7 +630,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td></td><td>Name: Layout Menu<br/>ID: esri_layouts_categoryContextMenu</td></tr>
 <tr><td></td><td>Name: Change Segment<br/>ID: esri_layouts_ChangeSegmentMenu</td></tr>
 <tr><td></td><td>Name: Chart Frame Menu<br/>ID: esri_layouts_chartContextMenu</td></tr>
-<tr><td></td><td>Name: Distribute<br/>ID: esri_layouts_distributeMenu<br/>Condition: esri_layouts_selectedElementsNotPartsCondition</td></tr>
+<tr><td><span title="esri_layouts_distributeMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementDistributeHorizontally32.png"></span></td><td>Name: Distribute<br/>ID: esri_layouts_distributeMenu<br/>Condition: esri_layouts_selectedElementsNotPartsCondition</td></tr>
 <tr><td></td><td>Name: Element Menu<br/>ID: esri_layouts_elementContextMenu</td></tr>
 <tr><td></td><td>Name: Element Menu<br/>ID: esri_layouts_elementPostCommonMenu</td></tr>
 <tr><td></td><td>Name: Extent Indicator Menu<br/>ID: esri_layouts_extentIndicatorContextMenu</td></tr>
@@ -650,6 +671,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td></td><td>ID: esri_reports_reportGroupFooterContextMenu</td></tr>
 <tr><td></td><td>ID: esri_reports_reportGroupHeaderContextMenu</td></tr>
 <tr><td></td><td>ID: esri_reports_reportHeaderContextMenu</td></tr>
+<tr><td></td><td>Name: Layout Page Menu<br/>ID: esri_reports_reportLayoutPageContextMenu</td></tr>
 <tr><td></td><td>ID: esri_reports_reportPageFooterContextMenu</td></tr>
 <tr><td></td><td>ID: esri_reports_reportPageHeaderContextMenu</td></tr>
 <tr><td></td><td>Name: Related Reports Menu<br/>ID: esri_reports_reportRelateSectionContextMenu</td></tr>
@@ -706,6 +728,7 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <tr><td>Name: Map Frame Properties<br/>ID: esri_layouts_MapFrameMultiPropertySheet</td></tr>
 <tr><td>Name: Map Frame Properties<br/>ID: esri_layouts_mapFramePropertySheet</td></tr>
 <tr><td>Name: Layout Properties<br/>ID: esri_layouts_propertySheet</td></tr>
+<tr><td>Name: Report Document Properties<br/>ID: esri_reports_docPropertySheet</td></tr>
 <tr><td>Name: Report Properties<br/>ID: esri_reports_propertySheet</td></tr>
 <tr><td>Name: Report Relate Properties<br/>ID: esri_reports_relatePropertySheet</td></tr>
 </table>
@@ -749,27 +772,13 @@ Click this link to view [ArcGISLayout.daml](../blob/master/DAML/ArcGISLayout.dam
 <table class="tg table table-bordered table-striped">
 
 <tr><td>Name: Layout<br/>ID: esri_layouts_ActivateMapTab<br/>Condition: esri_layouts_mapActivatedCondition</td></tr>
-<tr><td>Name: Analysis<br/>ID: esri_layouts_analysisTab<br/>Condition: esri_layouts_layoutPane</td></tr>
+<tr><td>Name: Design<br/>ID: esri_layouts_compositeDesignTab<br/>Condition: esri_layouts_compositeDesignCondition</td></tr>
 <tr><td>Name: Format<br/>ID: esri_layouts_FormatTab<br/>Condition: esri_layouts_selectedElementOrPartsNotMapGraphicsCondition</td></tr>
 <tr><td>Name: Layout<br/>ID: esri_layouts_homeTab<br/>Condition: esri_layouts_layoutPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_layouts_insertTab<br/>Condition: esri_layouts_layoutPane</td></tr>
 <tr><td>Name: Layout<br/>ID: esri_layouts_LayoutContainer<br/>Condition: esri_LayoutContainer</td></tr>
-<tr><td>Name: Design<br/>ID: esri_layouts_multiMapSurroundDesignTab<br/>Condition: esri_layouts_multiMapSurroundDesignCondition</td></tr>
-<tr><td>Name: Design<br/>ID: esri_layouts_northArrowDesignTab<br/>Condition: esri_layouts_northArrowDesignCondition</td></tr>
-<tr><td>Name: Design<br/>ID: esri_layouts_scaleBarDesignTab<br/>Condition: esri_layouts_scaleBarDesignCondition</td></tr>
-<tr><td>Name: View<br/>ID: esri_layouts_viewTab<br/>Condition: esri_layouts_layoutPane</td></tr>
-<tr><td>Name: Analysis<br/>ID: esri_reports_analysisTab<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_detailsFormatTab<br/>Condition: esri_reports_detailsFormatCondition</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_groupFooterFormatTab<br/>Condition: esri_reports_groupFooterFormatCondition</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_groupHeaderFormatTab<br/>Condition: esri_reports_groupHeaderFormatCondition</td></tr>
+<tr><td>Name: Format<br/>ID: esri_reports_compisiteFormatTab<br/>Condition: esri_reports_compositeFromatCondition</td></tr>
 <tr><td>Name: Report<br/>ID: esri_reports_homeTab<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td>Name: Insert<br/>ID: esri_reports_insertTab<br/>Condition: esri_reports_reportPane</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_pageFooterFormatTab<br/>Condition: esri_reports_pageFooterFormatCondition</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_pageHeaderFormatTab<br/>Condition: esri_reports_pageHeaderFormatCondition</td></tr>
 <tr><td>Name: Report<br/>ID: esri_reports_ReportContainer<br/>Condition: esri_ReportContainer</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_reportFooterFormatTab<br/>Condition: esri_reports_reportFooterFormatCondition</td></tr>
-<tr><td>Name: Format<br/>ID: esri_reports_reportHeaderFormatTab<br/>Condition: esri_reports_reportHeaderFormatCondition</td></tr>
-<tr><td>Name: View<br/>ID: esri_reports_viewTab<br/>Condition: esri_reports_reportPane</td></tr>
 </table>
 
 <h2><a id="toolbars">toolbars</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

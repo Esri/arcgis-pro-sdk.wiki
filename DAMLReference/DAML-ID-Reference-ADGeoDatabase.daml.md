@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          7/9/2020
-ArcGIS Pro:    2.6
+Date:          12/11/2020
+ArcGIS Pro:    2.7
 Visual Studio: 2017, 2019
 ```
 
@@ -61,6 +61,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td><span title="esri_bimCloudItemSaveToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>Name: Download to Project Folder<br/>ID: esri_bimCloudItemSaveToProjectButton</td></tr>
 <tr><td></td><td>Name: Sign In<br/>ID: esri_bimCloudSignInButton</td></tr>
 <tr><td></td><td>Name: Sign Out<br/>ID: esri_bimCloudSignOutButton</td></tr>
+<tr><td></td><td>Name: Upgrade to Latest Version<br/>ID: esri_bimFileUpgradeMenuButton</td></tr>
 <tr><td><span title="esri_catalog_CreateSceneLayerPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SceneLayerPackage32.png"></span></td><td>Name: Scene Layer Package<br/>ID: esri_catalog_CreateSceneLayerPackageButton</td></tr>
 <tr><td></td><td>Name: Compact<br/>ID: esri_CompactFileGdbButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
 <tr><td></td><td>Name: Compress<br/>ID: esri_CompressFileGdbButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
@@ -76,9 +77,13 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Disable Editor Tracking<br/>ID: esri_DisableEditorTrackingButton<br/>Condition: esri_projectItem_SelectedItemIsEditorTrackingEnabledCondition</td></tr>
 <tr><td><span title="esri_DomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView16.png"></span></td><td>Name: Domains<br/>ID: esri_DomainsViewButton<br/>Condition: esri_projectItem_openDomainsCondition</td></tr>
 <tr><td><span title="esri_EGDBRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Delete<br/>ID: esri_EGDBRemoveButton<br/>Condition: esri_projectItem_DefaultGDBSelectedCondition</td></tr>
+<tr><td></td><td>Name: Table(s) To dBASE...<br/>ID: esri_EGDBTablesExportTodBASEButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Table(s) To Geodatabase...<br/>ID: esri_EGDBTablesExportToGeodatabaseButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Table(s) To Geodatabase...<br/>ID: esri_EGDBTablesExportToGeodatabaseButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
 <tr><td></td><td>Name: Enable Archiving<br/>ID: esri_EnableArchivingButton<br/>Condition: esri_projectItem_SelectedItemIsNotArchiveEnabledCondition</td></tr>
 <tr><td></td><td>Name: Enable Attachments<br/>ID: esri_EnableAttachmentsButton<br/>Condition: esri_projectItem_SelectedItemAttachmentsCondition</td></tr>
 <tr><td></td><td>Name: Enable Editor Tracking<br/>ID: esri_EnableEditorTrackingButton<br/>Condition: esri_projectItem_SelectedItemIsNotEditorTrackingEnabledCondition</td></tr>
+<tr><td><span title="esri_EnableGeodatabaseButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseProperties16.png"></span></td><td>Name: Enable Enterprise Geodatabase<br/>ID: esri_EnableGeodatabaseButton<br/>Condition: esri_projectItem_databaseConnectionAndStandardLicenseCondition</td></tr>
 <tr><td></td><td>Name: Add To New Projects<br/>ID: esri_favoriteItemAddToNewProjectsButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_favoriteItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add To Project<br/>ID: esri_favoriteItemAddToProjectButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td></td><td>Name: Add To New Projects<br/>ID: esri_favoriteItemRemoveFromNewProjectButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -95,47 +100,48 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td><span title="esri_GDBCreateAddressLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>Name: Locator<br/>ID: esri_GDBCreateAddressLocatorButton<br/>Condition: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBCreateCompositeAddressLocatorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>Name: Composite Locator<br/>ID: esri_GDBCreateCompositeAddressLocatorButton<br/>Condition: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBCreateDatabaseViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassEmpty16.png"></span></td><td>Name: View<br/>ID: esri_GDBCreateDatabaseViewButton<br/>Condition: esri_license_HasStandardLicenseCondition</td></tr>
-<tr><td><span title="esri_GDBCreateFeatureClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassPolygon16.png"></span></td><td>Name: Feature Class<br/>ID: esri_GDBCreateFeatureClassButton</td></tr>
-<tr><td><span title="esri_GDBCreateFeatureDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureDataset16.png"></span></td><td>Name: Feature Dataset<br/>ID: esri_GDBCreateFeatureDatasetButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
+<tr><td><span title="esri_GDBCreateFeatureClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureClassPolygon16.png"></span></td><td>Name: Feature Class<br/>ID: esri_GDBCreateFeatureClassButton<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
+<tr><td><span title="esri_GDBCreateFeatureDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseFeatureDataset16.png"></span></td><td>Name: Feature Dataset<br/>ID: esri_GDBCreateFeatureDatasetButton<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardNotGDBConnectionLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBCreateMosaicDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseMosaicDataset16.png"></span></td><td>Name: Mosaic Dataset<br/>ID: esri_GDBCreateMosaicDatasetButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
 <tr><td><span title="esri_GDBCreateNetworkDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNetworkDataset32.png"></span></td><td>Name: Network Dataset<br/>ID: esri_GDBCreateNetworkDatasetButton<br/>Condition: esri_project_isNetworkLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBCreateNewFileGeodatabaseButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: File Geodatabase<br/>ID: esri_GDBCreateNewFileGeodatabaseButton</td></tr>
 <tr><td><span title="esri_GDBCreateNewGeoPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: GeoPackage<br/>ID: esri_GDBCreateNewGeoPackageButton</td></tr>
 <tr><td></td><td>Name: LAS Dataset<br/>ID: esri_GDBCreateNewLasDatasetButton<br/>Condition: esri_project_canCreateAnalyst3DDatasetWithValidLicenseCondition</td></tr>
+<tr><td><span title="esri_GDBCreateNewMobileGeodatabaseButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: Mobile Geodatabase<br/>ID: esri_GDBCreateNewMobileGeodatabaseButton</td></tr>
 <tr><td></td><td>Name: New Notebook<br/>ID: esri_GDBCreateNewPythonNotebookButton</td></tr>
 <tr><td></td><td>Name: Notebook<br/>ID: esri_GDBCreateNewPythonNotebookButtonInFolder</td></tr>
 <tr><td><span title="esri_GDBCreateNewPythonToolboxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxPythonNew16.png"></span></td><td>Name: Python Toolbox<br/>ID: esri_GDBCreateNewPythonToolboxButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_GDBCreateNewPythonToolboxButtonInFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxPythonNew16.png"></span></td><td>Name: Python Toolbox<br/>ID: esri_GDBCreateNewPythonToolboxButtonInFolder</td></tr>
-<tr><td><span title="esri_GDBCreateNewToolboxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td><td>Name: Toolbox<br/>ID: esri_GDBCreateNewToolboxButton<br/>Condition: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
-<tr><td><span title="esri_GDBCreateNewToolboxButtonInFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td><td>Name: Toolbox<br/>ID: esri_GDBCreateNewToolboxButtonInFolder<br/>Condition: esri_projectItem_isValidCondition</td></tr>
-<tr><td></td><td>Name: Parcel Fabric<br/>ID: esri_GDBCreateParcelFabricButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
-<tr><td><span title="esri_GDBCreateRasterDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRasterGrid16.png"></span></td><td>Name: Raster Dataset<br/>ID: esri_GDBCreateRasterDatasetButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
+<tr><td><span title="esri_GDBCreateNewToolboxButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td><td>Name: Toolbox<br/>ID: esri_GDBCreateNewToolboxButton<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
+<tr><td><span title="esri_GDBCreateNewToolboxButtonInFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolboxNew32.png"></span></td><td>Name: Toolbox<br/>ID: esri_GDBCreateNewToolboxButtonInFolder<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseOrInFolderGDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Parcel Fabric<br/>ID: esri_GDBCreateParcelFabricButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
+<tr><td><span title="esri_GDBCreateRasterDatasetButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRasterGrid16.png"></span></td><td>Name: Raster Dataset<br/>ID: esri_GDBCreateRasterDatasetButton<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardNotGDBConnectionLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBCreateRelationshipClassButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseRelationship16.png"></span></td><td>Name: Relationship Class<br/>ID: esri_GDBCreateRelationshipClassButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
-<tr><td><span title="esri_GDBCreateTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseTable16.png"></span></td><td>Name: Table<br/>ID: esri_GDBCreateTableButton</td></tr>
-<tr><td><span title="esri_GDBCreateTopologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseTopology16.png"></span></td><td>Name: Topology<br/>ID: esri_GDBCreateTopologyButton</td></tr>
+<tr><td><span title="esri_GDBCreateTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseTable16.png"></span></td><td>Name: Table<br/>ID: esri_GDBCreateTableButton<br/>Condition: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
+<tr><td><span title="esri_GDBCreateTopologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseTopology16.png"></span></td><td>Name: Topology<br/>ID: esri_GDBCreateTopologyButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
 <tr><td><span title="esri_GDBDatabaseConnectionPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Connection Properties<br/>ID: esri_GDBDatabaseConnectionPropertiesButton</td></tr>
 <tr><td><span title="esri_GDBDeleteDiagramTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>Name: Delete Diagram Template<br/>ID: esri_GDBDeleteDiagramTemplate</td></tr>
 <tr><td></td><td>Name: Disable Parcel Topology<br/>ID: esri_GDBDisableParcelTopologyButton<br/>Condition: esri_projectItem_SelectedItemIsParcelTopologyEnabledCondition</td></tr>
 <tr><td></td><td>Name: Enable Parcel Topology<br/>ID: esri_GDBEnableParcelTopologyButton<br/>Condition: esri_projectItem_SelectedItemIsParcelTopologyDisabledCondition</td></tr>
 <tr><td></td><td>Name: Load Data<br/>ID: esri_GDBFeatureClassAndTableLoadDataButton</td></tr>
-<tr><td></td><td>Name: Feature Class(es) To CAD...<br/>ID: esri_GDBFeatureClassesExportToCADButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
+<tr><td></td><td>Name: Feature Class(es) To CAD...<br/>ID: esri_GDBFeatureClassesExportToCADButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
 <tr><td></td><td>Name: Feature Class(es) To Geodatabase...<br/>ID: esri_GDBFeatureClassesExportToGeodatabaseButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
 <tr><td></td><td>Name: Feature Class(es) To Shapefile(s)...<br/>ID: esri_GDBFeatureClassesExportToShapefileButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
-<tr><td></td><td>Name: Feature Class(es) To XML Workspace Document...<br/>ID: esri_GDBFeatureClassesExportToXMLWorkspaceDocumentsButton</td></tr>
-<tr><td></td><td>Name: Feature Class To Feature Class...<br/>ID: esri_GDBFeatureClassExportToFeatureClassButton</td></tr>
-<tr><td></td><td>Name: Feature Class To Shapefile...<br/>ID: esri_GDBFeatureClassExportToShapefileButton</td></tr>
+<tr><td></td><td>Name: Feature Class(es) To XML Workspace Document...<br/>ID: esri_GDBFeatureClassesExportToXMLWorkspaceDocumentsButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
+<tr><td></td><td>Name: Feature Class To Feature Class...<br/>ID: esri_GDBFeatureClassExportToFeatureClassButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
+<tr><td></td><td>Name: Feature Class To Shapefile...<br/>ID: esri_GDBFeatureClassExportToShapefileButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
 <tr><td><span title="esri_GDBGeoDatabaseConnectionPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseProperties16.png"></span></td><td>Name: Geodatabase Connection Properties<br/>ID: esri_GDBGeoDatabaseConnectionPropertiesButton<br/>Condition: esri_projectItem_geoDatabaseConnectionCondition</td></tr>
-<tr><td></td><td>Name: Geodatabase To XML Workspace Document...<br/>ID: esri_GDBGeodatabaseExportToXMLWorkspaceDocumentsButton<br/>Condition: esri_projectItem_geoDatabaseCondition</td></tr>
-<tr><td></td><td>Name: Feature Class<br/>ID: esri_GDBImportFeatureClassButton</td></tr>
-<tr><td></td><td>Name: Feature Class(es)<br/>ID: esri_GDBImportFeatureClassesButton</td></tr>
-<tr><td></td><td>Name: Table<br/>ID: esri_GDBImportTableButton</td></tr>
-<tr><td></td><td>Name: Table(s)<br/>ID: esri_GDBImportTablesButton</td></tr>
-<tr><td></td><td>Name: XML Workspace Document<br/>ID: esri_GDBImportXMLWorkspaceDocumentsButton</td></tr>
+<tr><td></td><td>Name: Geodatabase To XML Workspace Document...<br/>ID: esri_GDBGeodatabaseExportToXMLWorkspaceDocumentsButton<br/>Condition: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
+<tr><td></td><td>Name: Feature Class<br/>ID: esri_GDBImportFeatureClassButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Feature Class(es)<br/>ID: esri_GDBImportFeatureClassesButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Table<br/>ID: esri_GDBImportTableButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: Table(s)<br/>ID: esri_GDBImportTablesButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
+<tr><td></td><td>Name: XML Workspace Document<br/>ID: esri_GDBImportXMLWorkspaceDocumentsButton<br/>Condition: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
 <tr><td><span title="esri_GDBMakeDefaultButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_32.png"></span></td><td>Name: Make Default<br/>ID: esri_GDBMakeDefaultButton<br/>Condition: esri_projectItem_geoDatabaseMakeDefaultCondition</td></tr>
 <tr><td><span title="esri_GDBNewDiagramTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add Diagram Template<br/>ID: esri_GDBNewDiagramTemplate</td></tr>
-<tr><td><span title="esri_GDBPasteSpecialToDatabase"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToDatabase<br/>Condition: esri_project_canPasteToDatabaseCondition</td></tr>
-<tr><td><span title="esri_GDBPasteSpecialToFeatureDataset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToFeatureDataset<br/>Condition: esri_project_canPasteToFeatureDatasetCondition</td></tr>
-<tr><td><span title="esri_GDBPasteSpecialToWorkspace"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToWorkspace<br/>Condition: esri_project_canPasteToDatabaseCondition</td></tr>
+<tr><td><span title="esri_GDBPasteSpecialToDatabase"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToDatabase</td></tr>
+<tr><td><span title="esri_GDBPasteSpecialToFeatureDataset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToFeatureDataset</td></tr>
+<tr><td><span title="esri_GDBPasteSpecialToWorkspace"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste Special<br/>ID: esri_GDBPasteSpecialToWorkspace</td></tr>
 <tr><td><span title="esri_GDBPasteToDatabase"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste<br/>ID: esri_GDBPasteToDatabase</td></tr>
 <tr><td><span title="esri_GDBPasteToFeatureDataset"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste<br/>ID: esri_GDBPasteToFeatureDataset</td></tr>
 <tr><td><span title="esri_GDBPasteToFolder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>Name: Paste<br/>ID: esri_GDBPasteToFolder</td></tr>
@@ -143,14 +149,14 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Raster To XML Workspace Document...<br/>ID: esri_GDBRasterDatasetExportToXMLWorkspaceDocumentsButton</td></tr>
 <tr><td><span title="esri_GDBRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteBlack16.png"></span></td><td>Name: Remove<br/>ID: esri_GDBRemoveButton<br/>Condition: esri_projectItem_DefaultGDBIsNotSelectedCondition</td></tr>
 <tr><td><span title="esri_GDBRemoveParcelTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>Name: Remove Parcel Type<br/>ID: esri_GDBRemoveParcelTypeButton<br/>Condition: esri_license_HasStandardLicenseCondition</td></tr>
-<tr><td></td><td>Name: Shapefile(s) To CAD...<br/>ID: esri_GDBShapeExportToCADButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
+<tr><td></td><td>Name: Shapefile(s) To CAD...<br/>ID: esri_GDBShapeExportToCADButton</td></tr>
 <tr><td><span title="esri_GDBShapeFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShapefileEmpty32.png"></span></td><td>Name: Shapefile<br/>ID: esri_GDBShapeFileButton</td></tr>
 <tr><td></td><td>Name: Table To dBASE...<br/>ID: esri_GDBTableExportTodBASEButton</td></tr>
 <tr><td></td><td>Name: Table To Ellipse Feature Class...<br/>ID: esri_GDBTableExportToEllipseFeatureClassButton</td></tr>
 <tr><td></td><td>Name: Table To Line Feature Class...<br/>ID: esri_GDBTableExportToLineFeatureClassButton</td></tr>
 <tr><td></td><td>Name: Table To Point Feature Class...<br/>ID: esri_GDBTableExportToPointFeatureClassButton</td></tr>
 <tr><td></td><td>Name: Table To Table...<br/>ID: esri_GDBTableExportToTableButton</td></tr>
-<tr><td></td><td>Name: Table To XML Workspace Document...<br/>ID: esri_GDBTableExportToXMLWorkspaceDocumentsButton<br/>Condition: esri_projectItem_SelectedTableIsRegisteredWithGDB</td></tr>
+<tr><td></td><td>Name: Table To XML Workspace Document...<br/>ID: esri_GDBTableExportToXMLWorkspaceDocumentsButton<br/>Condition: esri_projectItem_StandardLicenseAndTableRegisteredCondition</td></tr>
 <tr><td></td><td>Name: Table(s) To dBASE...<br/>ID: esri_GDBTablesExportTodBASEButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
 <tr><td></td><td>Name: Table(s) To Geodatabase...<br/>ID: esri_GDBTablesExportToGeodatabaseButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
 <tr><td></td><td>Name: Table(s) To Geodatabase...<br/>ID: esri_GDBTablesExportToGeodatabaseButton<br/>Condition: esri_projectItem_isValidCondition</td></tr>
@@ -167,6 +173,9 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td><span title="esri_geodatabase_newGeoDatabaseButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New File Geodatabase<br/>ID: esri_geodatabase_newGeoDatabaseButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_geodatabase_newGeoDatabaseButton_contextMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New File Geodatabase<br/>ID: esri_geodatabase_newGeoDatabaseButton_contextMenu<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_geodatabase_newGeoDatabaseToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New File Geodatabase<br/>ID: esri_geodatabase_newGeoDatabaseToFavoritesButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td><span title="esri_geodatabase_newGeoPackageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New GeoPackage<br/>ID: esri_geodatabase_newGeoPackageButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td><span title="esri_geodatabase_newMobileGeoDatabaseButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New Mobile Geodatabase<br/>ID: esri_geodatabase_newMobileGeoDatabaseButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td><span title="esri_geodatabase_newMobileGeoDatabaseButton_contextMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New Mobile Geodatabase<br/>ID: esri_geodatabase_newMobileGeoDatabaseButton_contextMenu<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_geodatabase_newOLEDBConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionNew32.png"></span></td><td>Name: New OLE DB Connection<br/>ID: esri_geodatabase_newOLEDBConnectionButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_geodatabase_newOLEDBConnectionToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionNew32.png"></span></td><td>Name: New OLE DB Connection<br/>ID: esri_geodatabase_newOLEDBConnectionToFavoritesButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_geodatabase_newStyleToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/StylxFileNew32.png"></span></td><td>Name: New Style<br/>ID: esri_geodatabase_newStyleToFavoritesButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -194,6 +203,8 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Locator Properties<br/>ID: esri_mapping_LocatorEagleProperties</td></tr>
 <tr><td></td><td>Name: Locator Properties<br/>ID: esri_mapping_locatorFileLocatorProperties</td></tr>
 <tr><td></td><td>Name: Locator Properties<br/>ID: esri_mapping_LocatorProperties</td></tr>
+<tr><td></td><td>Name: New OGC API Server<br/>ID: esri_mapping_OGCAPIConnectionButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td></td><td>Name: New OGC API Server<br/>ID: esri_mapping_OGCAPIConnectionToFavoritesButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td></td><td>Name: Locator Properties<br/>ID: esri_mapping_portalLocatorProperties<br/>Condition: esri_geodatabase_dummyConditionWhichIsAlwaysFalse</td></tr>
 <tr><td></td><td>Name: Locator Properties<br/>ID: esri_mapping_serverLocatorProperties<br/>Condition: esri_geodatabase_dummyConditionWhichIsAlwaysFalse</td></tr>
 <tr><td><span title="esri_mapping_WCSConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerWCSNew32.png"></span></td><td>Name: New WCS Server<br/>ID: esri_mapping_WCSConnectionButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -209,7 +220,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Open Notebook<br/>ID: esri_notebookOpenButton</td></tr>
 <tr><td><span title="esri_OLEDBDatabaseConnectionPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>Name: Connection Properties<br/>ID: esri_OLEDBDatabaseConnectionPropertiesButton</td></tr>
 <tr><td><span title="esri_packageItemUnpackOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add And Open<br/>ID: esri_packageItemUnpackOpenButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
-<tr><td></td><td>Name: Privileges...<br/>ID: esri_PrivilegesButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td></td><td>Name: Privileges...<br/>ID: esri_PrivilegesButton<br/>Condition: esri_projectItem_StandardLicenseAndTableRegisteredCondition</td></tr>
 <tr><td><span title="esri_projectAddParcelType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add Parcel Type<br/>ID: esri_projectAddParcelType<br/>Condition: esri_mapping_openProjectState</td></tr>
 <tr><td><span title="esri_projectItemAddAGSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td><td>Name: New ArcGIS Server Connection<br/>ID: esri_projectItemAddAGSConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_projectItemAddAGSConnectionToFavorites"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerArcGISNew16.png"></span></td><td>Name: New ArcGIS Server Connection<br/>ID: esri_projectItemAddAGSConnectionToFavorites<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -219,6 +230,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Add Statistical Data Collection<br/>ID: esri_projectItemAddExistingStatisticalDataCollection<br/>Condition: esri_license_hasBusinessAnalystLicenseAndOpenMapProjectCondition</td></tr>
 <tr><td></td><td>Name: New Cloud Storage Connection<br/>ID: esri_projectItemAddNewACSConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td></td><td>Name: New BIM Cloud Connection<br/>ID: esri_projectItemAddNewBIMConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td></td><td>Name: New OGC API Server Connection<br/>ID: esri_projectItemAddOGCAPIConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_projectItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add To Project<br/>ID: esri_projectItemAddToProjectButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_projectItemAddWCSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerWCSNew16.png"></span></td><td>Name: New WCS Server Connection<br/>ID: esri_projectItemAddWCSConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td><span title="esri_projectItemAddWFSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerWFSNew16.png"></span></td><td>Name: New WFS Server Connection<br/>ID: esri_projectItemAddWFSConnection<br/>Condition: esri_mapping_openProjectCondition</td></tr>
@@ -237,6 +249,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Register As Versioned...<br/>ID: esri_RegisterAsVersionedButton<br/>Condition: esri_projectItem_SelectedItemIsNotVersionedCondition</td></tr>
 <tr><td></td><td>Name: Register with Geodatabase<br/>ID: esri_RegisterWithGdbButton<br/>Condition: esri_projectItem_isNotRegisteredWithGDBCondition</td></tr>
 <tr><td><span title="esri_removeFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove16.png"></span></td><td>Name: Remove<br/>ID: esri_removeFavoriteButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
+<tr><td><span title="esri_RenameItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td><td>Name: Rename<br/>ID: esri_RenameItem<br/>Condition: esri_button_RenameCondition</td></tr>
 <tr><td></td><td>Name: Manage Replicas<br/>ID: esri_ReplicasViewButton<br/>Condition: esri_projectItem_openWorkspaceReplicaCondition</td></tr>
 <tr><td><span title="esri_reportItemRPTXImportOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>Name: Add And Open<br/>ID: esri_reportItemRPTXImportOpenButton<br/>Condition: esri_mapping_openProjectCondition</td></tr>
 <tr><td></td><td>Name: LRS Hierarchy<br/>ID: esri_showLRSHierarchyButton</td></tr>
@@ -290,12 +303,14 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 
 <table class="tg table table-bordered table-striped">
 
+<tr><td>ID: esri_button_RenameCondition</td></tr>
 <tr><td>ID: esri_Databases</td></tr>
 <tr><td>ID: esri_favoriteItem_isAddedToNewProjectsCondition</td></tr>
 <tr><td>ID: esri_Folders</td></tr>
 <tr><td>ID: esri_geodatabase_dummyConditionWhichIsAlwaysFalse</td></tr>
 <tr><td>Name: License level is standard or higher and the item is not a non-GDB<br/>ID: esri_license_HasStandardLicenseAndNotNonGDBItemCondition</td></tr>
 <tr><td>Name: License level is standard or higher<br/>ID: esri_license_HasStandardLicenseCondition</td></tr>
+<tr><td>ID: esri_parcel_SelectedSupportParcelTopologyRulesCondition</td></tr>
 <tr><td>ID: esri_project_canCreateAnalyst3DDatasetWithValidLicenseCondition</td></tr>
 <tr><td>ID: esri_project_canPasteFileGDBCondition</td></tr>
 <tr><td>ID: esri_project_canPasteToDatabaseCondition</td></tr>
@@ -308,6 +323,9 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td>ID: esri_project_rasterSelectedCondition</td></tr>
 <tr><td>Name: Coming soon<br/>ID: esri_project_setButtonCondition</td></tr>
 <tr><td>ID: esri_projectItem_canAddGlobalIDCondition</td></tr>
+<tr><td>ID: esri_projectItem_databaseConnectionAndStandardLicenseCondition</td></tr>
+<tr><td>ID: esri_projectItem_databaseConnectionCondition</td></tr>
+<tr><td>ID: esri_projectItem_DatabaseViewSelectedCondition</td></tr>
 <tr><td>ID: esri_projectItem_DefaultFolderSelectedCondition</td></tr>
 <tr><td>ID: esri_projectItem_DefaultGDBIsNotSelectedCondition</td></tr>
 <tr><td>ID: esri_projectItem_DefaultGDBSelectedCondition</td></tr>
@@ -320,6 +338,9 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td>Name: Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br/>ID: esri_projectItem_IsLocalGDBorDBorEnterpriseGDBorDBWithStandardLicenseCondition</td></tr>
 <tr><td>Name: Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br/>ID: esri_projectItem_IsLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
 <tr><td>ID: esri_projectItem_isNotRegisteredWithGDBCondition</td></tr>
+<tr><td>Name: Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br/>ID: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardLicenseCondition</td></tr>
+<tr><td>Name: Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br/>ID: esri_projectItem_IsOnlyLocalGDBorEnterpriseGDBWithStandardNotGDBConnectionLicenseCondition</td></tr>
+<tr><td>Name: Project item is a local geodatabase or, if the license level is standard or higher, an enterprise geodatabase<br/>ID: esri_projectItem_IsOnlyLocalGDBorEnterpriseOrInFolderGDBWithStandardLicenseCondition</td></tr>
 <tr><td>ID: esri_projectItem_isValidAndOpenProjectCondition</td></tr>
 <tr><td>Name: Project item is valid<br/>ID: esri_projectItem_isValidCondition</td></tr>
 <tr><td>ID: esri_projectItem_managedMosaicDatasetCondition</td></tr>
@@ -333,6 +354,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td>ID: esri_projectItem_openWorkspaceDomainsCondition</td></tr>
 <tr><td>ID: esri_projectItem_openWorkspaceReplicaCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedDoesNotAllowEditorTrackingCondition</td></tr>
+<tr><td>ID: esri_projectItem_SelectedIsAttributedRelationshipCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedItemAttachmentsCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedItemIsArchiveEnabledCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedItemIsCompressedCondition</td></tr>
@@ -346,6 +368,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td>ID: esri_projectItem_SelectedItemIsParcelTopologyDisabledCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedItemIsParcelTopologyEnabledCondition</td></tr>
 <tr><td>ID: esri_projectItem_SelectedItemIsVersionedCondition</td></tr>
+<tr><td>ID: esri_projectItem_StandardLicenseAndTableRegisteredCondition</td></tr>
 <tr><td>ID: esri_replica_SelectedIsNotCheckoutCondition</td></tr>
 </table>
 
@@ -374,7 +397,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Create<br/>ID: esri_database_Create_Group</td></tr>
 <tr><td></td><td>Name: Project<br/>ID: esri_database_New</td></tr>
 <tr><td></td><td>Name: Replica<br/>ID: esri_database_Replica_Group</td></tr>
-<tr><td><span title="esri_project_layerTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema16.png"></span></td><td>Name: Layer Templates<br/>ID: esri_project_layerTemplate</td></tr>
+<tr><td><span title="esri_project_layerTemplate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_LPK_File_Schema16.png"></span></td><td>Name: Layer Templates<br/>ID: esri_project_layerTemplate<br/>Condition: esri_mapping_mapOrDesignViewOrAviationOrDRPanes</td></tr>
 </table>
 
 <h2><a id="insertsheet">insertSheet</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
@@ -383,6 +406,9 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 
 <tr><td>Name: General<br/>ID: esri_catalog_agsConnection_general_propertyPage</td></tr>
 <tr><td>Name: General<br/>ID: esri_catalog_databasePropertiesPropertyPage</td></tr>
+<tr><td>Name: Definition<br/>ID: esri_catalog_featureClassDefinitionPropertyPage<br/>Condition: esri_projectItem_DatabaseViewSelectedCondition</td></tr>
+<tr><td>Name: Definition<br/>ID: esri_catalog_featureClassDefinitionPropertyPage<br/>Condition: esri_projectItem_DatabaseViewSelectedCondition</td></tr>
+<tr><td>Name: Definition<br/>ID: esri_catalog_featureClassDefinitionPropertyPage<br/>Condition: esri_projectItem_DatabaseViewSelectedCondition</td></tr>
 <tr><td>Name: Editor Tracking<br/>ID: esri_catalog_featureClassEditorTrackingPropertyPage<br/>Condition: esri_projectItem_SelectedTableIsRegisteredWithGDB</td></tr>
 <tr><td>Name: Editor Tracking<br/>ID: esri_catalog_featureClassEditorTrackingPropertyPage<br/>Condition: esri_projectItem_SelectedDoesNotAllowEditorTrackingCondition</td></tr>
 <tr><td>Name: Indexes<br/>ID: esri_catalog_featureClassIndexPropertyPage</td></tr>
@@ -401,7 +427,8 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td>Name: General<br/>ID: esri_catalog_ogcConnection_general_propertyPage</td></tr>
 <tr><td>Name: General<br/>ID: esri_catalog_parcelDatasetGeneralPropertyPage</td></tr>
 <tr><td>Name: Feature Class<br/>ID: esri_catalog_parcelFeatureClassesPropertyPage</td></tr>
-<tr><td>Name: Parcel Rules<br/>ID: esri_catalog_parcelRulesPropertyPage</td></tr>
+<tr><td>Name: Parcel Rules<br/>ID: esri_catalog_parcelRulesPropertyPage<br/>Condition: esri_parcel_SelectedSupportParcelTopologyRulesCondition</td></tr>
+<tr><td>Name: Editor Tracking<br/>ID: esri_catalog_relationshipClassEditorTrackingPropertyPage<br/>Condition: esri_projectItem_SelectedIsAttributedRelationshipCondition</td></tr>
 <tr><td>Name: General<br/>ID: esri_catalog_relationshipClassGeneralPropertyPage</td></tr>
 <tr><td>Name: Rules<br/>ID: esri_catalog_relationshipClassRulesPropertyPage</td></tr>
 <tr><td>Name: Advanced<br/>ID: esri_catalog_ReplicaAdvancedPropertyPage<br/>Condition: esri_replica_SelectedIsNotCheckoutCondition</td></tr>
@@ -461,7 +488,10 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Geodatabase Network Dataset<br/>ID: egdbItemNetworkDatasetTypeMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Relationship<br/>ID: egdbItemRelationshipTypeMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Table<br/>ID: egdbItemTableTypeMenu</td></tr>
-<tr><td></td><td>Name: Enterprise Geodatabase Connection<br/>ID: EGDBProjectItemMenu</td></tr>
+<tr><td></td><td>Name: Geodatabase Trace Network Dataset<br/>ID: egdbItemTraceNetworkTypeMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection<br/>ID: EGDBProjectItemDatabaseMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection<br/>ID: EGDBProjectItemDefaultMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection<br/>ID: EGDBProjectItemGeoDatabaseMenu</td></tr>
 <tr><td></td><td>Name: Export<br/>ID: EGDBProjectItemMenuExportMenu</td></tr>
 <tr><td></td><td>Name: Export<br/>ID: EGDBRasterDatasetExportItemMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Feature Class<br/>ID: egdbTerrainItemFeatureClassTypeMenu</td></tr>
@@ -473,6 +503,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td><span title="esri_geodatabase_insertMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseAdd32.png"></span></td><td>Name: Connections<br/>ID: esri_geodatabase_insertMenu</td></tr>
 <tr><td></td><td>Name: Item<br/>ID: esri_geodatabase_ProjectMultiselectContextMenu</td></tr>
 <tr><td></td><td>Name: Portal Tool<br/>ID: esri_geoprocessing_subToolMenu</td></tr>
+<tr><td></td><td>Name: Industry Foundation Classes Item<br/>ID: esri_ifcItemMenu</td></tr>
 <tr><td><span title="esri_insertToFavoritesMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd32.png"></span></td><td>Name: Add Item<br/>ID: esri_insertToFavoritesMenu</td></tr>
 <tr><td></td><td>Name: Manage<br/>ID: esri_manageParcelFabricItemMenu</td></tr>
 <tr><td></td><td>Name: Excel Sheet<br/>ID: excelItemTableTypeMenu</td></tr>
@@ -516,10 +547,14 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: GDB Parcel Fabric<br/>ID: gdbItemParcelDatasetItemMenu</td></tr>
 <tr><td></td><td>Name: GDB Parcel Fabric<br/>ID: gdbItemParcelFabricItemMenu</td></tr>
 <tr><td></td><td>Name: GDB Raster<br/>ID: gdbItemRasterItemMenu</td></tr>
-<tr><td></td><td>Name: Enterprise Geodatabase Connection File<br/>ID: gdbItemSdeConnectionFileTypeMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection File<br/>ID: gdbItemSdeConnectionFileDatabaseTypeMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection File<br/>ID: gdbItemSdeConnectionFileGeoDatabaseTypeMenu</td></tr>
+<tr><td></td><td>Name: Enterprise Geodatabase Connection File<br/>ID: gdbItemSdeConnectionFileTypeDefaultMenu</td></tr>
 <tr><td></td><td>Name: SQLite Database<br/>ID: gdbItemSqliteTypeMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Table<br/>ID: gdbItemTopologyTypeMenu</td></tr>
 <tr><td></td><td>Name: File Geodatabase Connection<br/>ID: GDBProjectItemMenu</td></tr>
+<tr><td><span title="GDBProjectNewItemDatabaseMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td><td>Name: New<br/>ID: GDBProjectNewItemDatabaseMenu</td></tr>
+<tr><td><span title="GDBProjectNewItemFileGDBMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td><td>Name: New<br/>ID: GDBProjectNewItemFileGDBMenu</td></tr>
 <tr><td><span title="GDBProjectNewItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td><td>Name: New<br/>ID: GDBProjectNewItemMenu</td></tr>
 <tr><td></td><td>Name: Import<br/>ID: GDBWorkspaceImportItemMenu</td></tr>
 <tr><td></td><td>Name: Export<br/>ID: GeneralItemTableTypeExportItemMenu</td></tr>
@@ -537,7 +572,7 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Locator Package Item<br/>ID: locatorPackageItemMenu</td></tr>
 <tr><td></td><td>Name: Composite Locator Item<br/>ID: LocatorsConnectionCompositeItemMenu</td></tr>
 <tr><td></td><td>Name: Locators Container<br/>ID: locatorsConnectionContainerMenu</td></tr>
-<tr><td></td><td>Name: Eagle Locator Item<br/>ID: LocatorsConnectionEagleItemMenu</td></tr>
+<tr><td></td><td>Name: Locator Item<br/>ID: LocatorsConnectionEagleItemMenu</td></tr>
 <tr><td></td><td>Name: Locator Item<br/>ID: LocatorsConnectionItemMenu</td></tr>
 <tr><td></td><td>Name: Portal Locator Item<br/>ID: LocatorsConnectionPortalItemLocatorMenu</td></tr>
 <tr><td></td><td>Name: Locator Item<br/>ID: LocatorsConnectionPortalItemMenu</td></tr>
@@ -546,17 +581,25 @@ Click this link to view [ADGeoDatabase.daml](../blob/master/DAML/ADGeoDatabase.d
 <tr><td></td><td>Name: Manage<br/>ID: manageFGDBItemMenu</td></tr>
 <tr><td></td><td>Name: Manage<br/>ID: manageFGDBMenu</td></tr>
 <tr><td></td><td>Name: Manage<br/>ID: ManageGDBItemMenu</td></tr>
+<tr><td></td><td>Name: Manage<br/>ID: manageGDBRelationshipClassMenu</td></tr>
+<tr><td></td><td>Name: Manage<br/>ID: manageMGDBItemMenu</td></tr>
 <tr><td></td><td>Name: ArcGIS for Desktop Documents<br/>ID: mapItemMxdTypeMenu</td></tr>
 <tr><td></td><td>Name: Package<br/>ID: mapPackageItemMenu</td></tr>
 <tr><td></td><td>Name: ArcGIS Pro Map File<br/>ID: mapxItemMAPXTypeMenu</td></tr>
+<tr><td></td><td>Name: Geodatabase Feature Class<br/>ID: mgdbAnnotationFeatureClassTypeMenu</td></tr>
+<tr><td></td><td>Name: New<br/>ID: MGDBFeatureDatasetNewItemMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Feature Class<br/>ID: mgdbItemFeatureClassTypeMenu</td></tr>
 <tr><td></td><td>Name: Geodatabase Feature Dataset<br/>ID: mgdbItemFeatureDatasetTypeMenu</td></tr>
 <tr><td></td><td>Name: Mobile Geodatabase Relationship Class<br/>ID: mgdbItemRelationshipClassTypeMenu</td></tr>
+<tr><td></td><td>Name: Mobile Geodatabase Table<br/>ID: mgdbItemTableTypeMenu</td></tr>
 <tr><td></td><td>Name: Mobile Geodatabase Connection<br/>ID: MGDBProjectItemMenu</td></tr>
+<tr><td><span title="MGDBProjectNewItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td><td>Name: New<br/>ID: MGDBProjectNewItemMenu</td></tr>
 <tr><td><span title="NewDatabaseConnectionItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionNew32.png"></span></td><td>Name: New Database Connection<br/>ID: NewDatabaseConnectionItemMenu</td></tr>
+<tr><td><span title="NewGeodatabaseItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseNew32.png"></span></td><td>Name: New Geodatabase<br/>ID: NewGeodatabaseItemMenu</td></tr>
 <tr><td></td><td>Name: Project Notebook Container<br/>ID: NotebookContainerMenu</td></tr>
 <tr><td></td><td>Name: Notebook<br/>ID: notebookItemMenu</td></tr>
 <tr><td></td><td>Name: Notebook<br/>ID: notebookProjectItemMenu</td></tr>
+<tr><td></td><td>Name: OGC API Server Connection File<br/>ID: ogcapiServerConnectionFileTypeMenu</td></tr>
 <tr><td></td><td>Name: OLE Database Table<br/>ID: oledbItemTableTypeMenu</td></tr>
 <tr><td></td><td>Name: OLE Database Geodatabase Connection<br/>ID: OLEDBProjectItemMenu</td></tr>
 <tr><td></td><td>Name: Generic<br/>ID: onlineGenericItemMenu</td></tr>
