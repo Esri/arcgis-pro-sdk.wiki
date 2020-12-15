@@ -21,7 +21,7 @@ Visual Studio: 2017, 2019
 * [Creating Tables and Feature Classes](#creating-tables-and-feature-classes)<br>
 * [Deleting Tables and Feature Classes](#deleting-tables-and-feature-classes)<br>
 * [Creating and Deleting File Geodatabases](#creating-and-deleting-file-geodatabases)<br>
-* [Object Model Diagram](#object-model-diagram)<br>
+* [Additional Information](#additional-information)<br>
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -98,7 +98,7 @@ This pre-release version allows the creation of tables and feature classes in fi
 
 To create a table, the first step is to create a series of `FieldDescription` objects.  
 
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
 
@@ -118,7 +118,7 @@ Note the use of the `CodedValueDomainDescription` object in the last example abo
 
 After creating the desired set of `FieldDescription` objects, the next step is to create a `TableDescription` object representing the definition of the table itself.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 The `TableDescription` is passed to `SchemaBuilder.Create` and then `SchemaBuilder.Build` is used to actually create the table.
 
@@ -142,7 +142,7 @@ bool success = schemaBuilder.Build();
 
 Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a `ShapeDescription` object to represent the defintion of the shape field.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 `ShapeDescription` objects can be created from a set of properties or by using the `FeatureClassDefinition` of an existing feature class.
 
@@ -200,6 +200,6 @@ A full set of examples showing the use of these DDL routines can be found on [th
 
 The following object model diagrams describe the classes available in this pre-release.
 
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "Schema Builder Class")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "Schema Builder Class")
  
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description Class Hierarchy")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description Class Hierarchy")
