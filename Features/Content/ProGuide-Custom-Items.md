@@ -273,7 +273,7 @@ After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and dri
 **Step 6**  
 *Add support for browsing for custom project items*  
 
-In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
+In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
 
 In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeFilterDialog*.  QuakeFilterDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files.
 

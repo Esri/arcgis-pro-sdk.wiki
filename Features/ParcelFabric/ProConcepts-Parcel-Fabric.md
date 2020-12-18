@@ -894,7 +894,7 @@ await QueuedTask.Run( () =>
 });
 ```
 # Using a parcel edit token
-When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
+When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
 
 The two patterns of using the function are:
 1. `var peToken = editOper.BuildParcelsByRecord(myParcelFabricLayer, guid, parcelLayers);`
