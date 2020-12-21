@@ -4,7 +4,7 @@ Language:              C#
 Subject:               Reports  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
+Date:                  12/2/2020  
 ArcGIS Pro:            2.7  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
@@ -27,7 +27,70 @@ foreach (var reportItem in projectReports)
 ### Get a specific report
 ```cs
 ReportProjectItem reportProjItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(item => item.Name.Equals(reportName));
-return reportProjItem?.GetReport();
+Report report =  reportProjItem?.GetReport();
+```
+  
+### Open a Report project item in a new view
+```cs
+//Open a report project item in a new view.
+//A report project item may exist but it may not be open in a view. 
+
+//Reference a report project item by name
+ReportProjectItem reportPrjItem = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault(item => item.Name.Equals("MyReport"));
+
+//Get the report associated with the layout project item
+Report reportToOpen = await QueuedTask.Run(() => reportPrjItem.GetReport());
+
+//Create the new pane
+IReportPane iNewReporttPane = await ProApp.Panes.CreateReportPaneAsync(reportToOpen); //GUI thread
+```
+  
+### Activate an already open report view
+```cs
+Report report = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault().GetReport();
+var reportPane = FrameworkApplication.Panes.FindReportPanes(report).Last();
+if (reportPane == null)
+  return;
+//Activate the pane
+(reportPane as ArcGIS.Desktop.Framework.Contracts.Pane).Activate();
+         //Get the "ReportView" associated with the Report Pane.
+ReportView reportView = reportPane.ReportView;
+```
+  
+### Reference the active layout view
+```cs
+//Confirm if the current, active view is a report view.  If it is, do something.
+ReportView activeReportView = ReportView.Active;
+if (activeReportView != null)
+{
+  // do something
+}
+```
+  
+### Refresh the report view
+```cs
+if (reportView == null)
+      return;
+QueuedTask.Run(() => reportView.Refresh());
+```
+  
+### Zoom to whole page
+```cs
+QueuedTask.Run(() => reportView.ZoomToWholePage());
+```
+  
+### Zoom to specific location on Report view
+```cs
+var detailsSection = report.Elements.Where(elm => elm is ReportDetails).FirstOrDefault() as ReportDetails;
+var bounds = detailsSection.GetBounds();
+//Process on worker thread
+QueuedTask.Run(() => reportView.ZoomTo(bounds));
+```
+  
+### Zoom to page width
+```cs
+//Process on worker thread
+QueuedTask.Run(() => reportView.ZoomToPageWidth());     
 ```
   
 
@@ -187,45 +250,51 @@ var reportStyle = reportStyles.Where(s => s == reportStyleName).First();
 ```
   
 
-## Element Factory
+## Report Elements
 
-### Find the active report view
+### Get various Report sections
 ```cs
-Report report = Project.Current.GetItems<ReportProjectItem>().FirstOrDefault().GetReport();
-var reportPane = FrameworkApplication.Panes.FindReportPanes(report).Last();
-if (reportPane == null)
-  return;
+//Get the "ReportSectionElement"
+//ReportSectionElement contains the ReportHeader, ReportPageHeader, ReportDetails. ReportPageFooter, ReportFooter sections.
+var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
 
-ReportView reportView = reportPane.ReportView;
+//Get the ReportHeader
+var reportHeader = mainReportSection?.Elements.OfType<ReportHeader>().FirstOrDefault();
+
+//Get the ReportHeader
+var reportPageHeader = mainReportSection?.Elements.OfType<ReportPageHeader>().FirstOrDefault();
+
+//Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
+
+//Get the ReportPageFooter
+var reportPageFooter = mainReportSection?.Elements.OfType<ReportPageFooter>().FirstOrDefault();
+
+//Get the ReportFooter
+var reportFooter = mainReportSection?.Elements.OfType<ReportFooter>().FirstOrDefault();
 ```
   
-### Refresh the report view
+### Select the fields in a report
 ```cs
-if (reportView == null)
-  return;
-
-QueuedTask.Run(() =>
-{
-  reportView.Refresh();
-});
-
-
+//ReportDetailsSection contains the "Fields"
+var elements = reportDetailsSection.GetElementsAsFlattenedList();
+reportDetailsSection.SelectElements(elements);
 ```
   
-### Select all elements
+### Select elements in the Report Page Footer
 ```cs
 var pageFooterSection = report.Elements.Where(elm => elm is ReportPageFooter).FirstOrDefault() as ReportPageFooter;
-
 pageFooterSection.SelectAllElements();
+```
+  
+### Get selected Fields
+```cs
+IReadOnlyList<Element> selectedElements = reportDetailsSection.GetSelectedElements();
 ```
   
 ### Zoom to selected elements
 ```cs
-//Process on worker thread
- QueuedTask.Run(() =>
-{
-  reportView.ZoomToSelectedElements();
-});
+QueuedTask.Run(() => reportView.ZoomToSelectedElements());
 ```
   
 ### Clear element selection
@@ -233,61 +302,49 @@ pageFooterSection.SelectAllElements();
 reportView.ClearElementSelection();
 ```
   
-### Zoom to whole page
+### Create a new field in the report
 ```cs
-//Process on worker thread
-QueuedTask.Run(() =>
+//This is the gap between two fields.
+double fieldIncrement = 0.9388875113593206276389;
+//On the QueuedTask
+//New field to add.
+var newReportField = new CIMReportField
 {
-  reportView.ZoomToWholePage();
-});
-```
-  
-### Select elements
-```cs
-// Select text elements from the report footer
-var reportFooterSection = report.Elements.Where(elm => elm is ReportFooter).FirstOrDefault() as ReportFooter;
-var elements = reportFooterSection.GetElementsAsFlattenedList();
+  Name = "POP1990",
+  FieldOrder = 2,
+};
+//Get the "ReportSectionElement"                
+var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+if (mainReportSection == null) return;
 
-reportFooterSection.SelectElements(elements);
-```
-  
-### Get selected elements
-```cs
-IReadOnlyList<Element> selectedElements = reportFooterSection.GetSelectedElements();
-```
-  
-### Refresh report view
-```cs
-//Process on worker thread
-QueuedTask.Run(() =>
-{
-  reportView.Refresh();
-});
-```
-  
-### Zoom to
-```cs
-var detailsSection = report.Elements.Where(elm => elm is ReportDetails).FirstOrDefault() as ReportDetails;
-var bounds = detailsSection.GetBounds();
+//Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
+if (reportDetailsSection == null) return;
 
-Coordinate2D ll = new Coordinate2D(bounds.XMin, bounds.YMin);
-Coordinate2D ur = new Coordinate2D(bounds.XMax, bounds.YMax);
-Envelope env = EnvelopeBuilder.CreateEnvelope(ll, ur);
+//Within ReportDetails find the envelope that encloses a field.
+//We get the first CIMParagraphTextGraphic in the collection so that we can add the new field next to it.                    
+var lastFieldGraphic = reportDetailsSection.Elements.FirstOrDefault((r) =>
+{
+  var gr = r as GraphicElement;
+  if (gr == null) return false;
+  return (gr.GetGraphic() is CIMParagraphTextGraphic ? true : false);
+});
+//Get the Envelope of the last field
+var graphicBounds = lastFieldGraphic.GetBounds();
 
-//Process on worker thread
-QueuedTask.Run(() =>
-{
-  reportView.ZoomTo(env);
-});
-```
-  
-### Zoom to page width
-```cs
-//Process on worker thread
-QueuedTask.Run(() =>
-{
-  reportView.ZoomToPageWidth();
-});
+//Min and Max values of the envelope
+var xMinOfFieldEnvelope = graphicBounds.XMin;
+var yMinOfFieldEnvelope = graphicBounds.YMin;
+
+var xMaxOfFieldEnvelope = graphicBounds.XMax;
+var YMaxOfFieldEnvelope = graphicBounds.YMax;
+//create the new Envelope to be offset from the existing field
+MapPoint newMinPoint = MapPointBuilder.CreateMapPoint(xMinOfFieldEnvelope + fieldIncrement, yMinOfFieldEnvelope);
+MapPoint newMaxPoint = MapPointBuilder.CreateMapPoint(xMaxOfFieldEnvelope + fieldIncrement, YMaxOfFieldEnvelope);
+Envelope newFieldEnvelope = EnvelopeBuilder.CreateEnvelope(newMinPoint, newMaxPoint);
+
+//Create field
+GraphicElement fieldGraphic = ReportElementFactory.Instance.CreateFieldValueTextElement(reportDetailsSection, newFieldEnvelope, newReportField);
 ```
   
 
