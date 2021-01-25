@@ -356,7 +356,7 @@ To add summary statistics for a field to an _existing_ report, use [ReportElemen
   Statistic = FieldStatisticsFlag.Maximum
 };
 //Get the ReportFooter
-var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
 var reportFooter = mainReportSection1?.Elements.OfType<ReportFooter>().FirstOrDefault();
 //Create field statistics
 var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFooter, 
@@ -399,10 +399,11 @@ Summary statistics for a report are added to either the ReportFooter or the Repo
 
 
 ```C#
- //Get the "ReportSectionElement"
- //ReportSectionElement contains the ReportHeader, ReportPageHeader, ReportDetails,
+ //Get the "ReportSection"
+ //ReportSection
+ contains the ReportHeader, ReportPageHeader, ReportDetails,
  //ReportPageFooter, ReportFooter sections.
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
 
  //Get the ReportHeader
  var reportHeader = mainReportSection?.Elements.OfType<ReportHeader>().FirstOrDefault();
@@ -410,7 +411,7 @@ Summary statistics for a report are added to either the ReportFooter or the Repo
  //Get the ReportHeader
  var reportPageHeader = mainReportSection?.Elements.OfType<ReportPageHeader>().FirstOrDefault();
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
 
  //Get the ReportPageFooter
@@ -444,11 +445,11 @@ Elements are created via the [ReportElementFactory](https://pro.arcgis.com/en/pr
 	  Name = "POP1990",
 	};
  //Create a field element in the ReportDetails section
- //Get the "ReportSectionElement"					
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ //Get the "ReportSection"					
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
  if (mainReportSection == null) return;
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection Element. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
  if (reportDetailsSection == null) return;
 
@@ -477,11 +478,11 @@ When either getting or setting the selection, a collection of one or more elemen
  var report = ReportView.Active.Report;
 
  // Find a field graphic in the ReportDetails section and zoom to it.
- //Get the "ReportSectionElement"					
- var mainReportSection = report.Elements.OfType<ReportSectionElement>().FirstOrDefault();
+ //Get the "ReportSection"					
+ var mainReportSection = report.Elements.OfType<ReportSection>().FirstOrDefault();
  if (mainReportSection == null) return;
 
- //Get the "ReportDetails" within the ReportSectionElement. ReportDetails is where "fields" are.
+ //Get the "ReportDetails" within the ReportSection. ReportDetails is where "fields" are.
  var reportDetailsSection = mainReportSection?.Elements.OfType<ReportDetails>().FirstOrDefault();
  if (reportDetailsSection == null) return;
    
