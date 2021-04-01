@@ -2,6 +2,21 @@
 
 This document provides links to downloadable material covering any **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Spring or Berlin.  
 
+#### 2021 Palm Springs
+
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Approaches_for_Pro_Extensibility.zip) 
+* [CIM Symbology](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/CIMSymbology.zip)
+* [Introduction to the Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Introduction_to_the_Parcel_Fabric_API.zip)
+* [New Chart Renderers](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/NewChartRenderers.zip)
+* [PlugIn DataSource Deep Dive](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/PlugInDataSourceDeepDive.zip)
+* [Practical Dockpane](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/PracticalDockpane.zip)
+* [QueuedTask](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/QueuedTask.zip)
+* [Utilizing GPS Devices in the API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Utilizing_GPS_Devices_in_the_API.zip) 
+* [VoxelLayer API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/VoxelLayerAPI.zip)
+* [Whats New In Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Whats_New_In_Editing.zip)
+* [Whats New In Sketch (Map) Tools for Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Whats_New_In_Sketch_Map_Tools_for_Editing.zip)
+* [Working With Graphics Layers And Reports](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/WorkingWithGraphicsLayersAndReports.zip)
+
 #### 2020 Palm Springs
 
 * [Beginning Pro Customization showing Pro Extensibility Patterns of the SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2020/PalmSprings/Beginning_Pro_Customization.zip) 
