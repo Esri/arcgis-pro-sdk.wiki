@@ -10,7 +10,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [New Chart Renderers](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/NewChartRenderers.zip)
 * [PlugIn DataSource Deep Dive](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/PlugInDataSourceDeepDive.zip)
 * [Practical Dockpane](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/PracticalDockpane.zip)
-* [QueuedTask](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/QueuedTask.zip)
+* [Synchronous And Asynchronous Custom Method Design](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/QueuedTask.zip)
 * [Utilizing GPS Devices in the API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Utilizing_GPS_Devices_in_the_API.zip) 
 * [VoxelLayer API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/VoxelLayerAPI.zip)
 * [Whats New In Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Whats_New_In_Editing.zip)
