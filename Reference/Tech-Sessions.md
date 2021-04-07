@@ -16,6 +16,7 @@ This document provides links to downloadable material covering any **ArcGIS Pro 
 * [Whats New In Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Whats_New_In_Editing.zip)
 * [Whats New In Sketch (Map) Tools for Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/Whats_New_In_Sketch_Map_Tools_for_Editing.zip)
 * [Working With Graphics Layers And Reports](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/WorkingWithGLayersAndReports.zip)
+* [Regression Testing ArcGIS Pro Addins](https://Esri.github.io/arcgis-pro-sdk/techsessions/2021/PalmSprings/RegressionTestingArcGISProAdd-In.zip)
 
 #### 2020 Palm Springs
 
