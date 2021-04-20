@@ -39,7 +39,6 @@
 * [GeodesicSector](ProSnippets-GeometryEngine#geodesicsector)<br>
 * [GeodeticDensifyByDeviation - polyline](ProSnippets-GeometryEngine#geodeticdensifybydeviation---polyline)<br>
 * [GeodeticDensifyByLength - polygon](ProSnippets-GeometryEngine#geodeticdensifybylength---polygon)<br>
-* [Calculate geodetic distance, azimuth between two points](ProSnippets-GeometryEngine#calculate-geodetic-distance-azimuth-between-two-points)<br>
 * [Perform Geodetic Move on a set of MapPoints](ProSnippets-GeometryEngine#perform-geodetic-move-on-a-set-of-mappoints)<br>
 * [Retrieve coordinate systems](ProSnippets-GeometryEngine#retrieve-coordinate-systems)<br>
 * [Retrieve system geographic transformations](ProSnippets-GeometryEngine#retrieve-system-geographic-transformations)<br>
