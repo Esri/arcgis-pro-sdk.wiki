@@ -1151,32 +1151,6 @@ densifiedPoly = GeometryEngine.Instance.GeodeticDensifyByLength(polygon, maxSegm
 
 ```
   
-### Calculate geodetic distance, azimuth between two points
-```cs
-SpatialReference sr = SpatialReferences.WGS84;
-
-MapPoint p1 = MapPointBuilder.CreateMapPoint(111, 55, sr);
-MapPoint p2 = MapPointBuilder.CreateMapPoint(95.5845, 64.2285, sr);
-
-double distance, az12, az21;
-
-distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p1, p2, GeodeticCurveType.Geodesic, out az12, out az21);
-// distance - 1339728.0303777338
-// az12 - 326.235780421405
-// az21 - 132.87425637913955
-
-distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p1, p2, GeodeticCurveType.Loxodrome, out az12, out az21);
-// distance - 1342745.9687172563
-// az12 - 319.966400332104
-// az21- 139.96640033210397
-
-distance = GeometryEngine.Instance.GeodeticDistanceAndAzimuth(p1, p2, GeodeticCurveType.GreatElliptic, out az12, out az21);
-// distance - 1339728.038837946
-// az12 - 326.22479262335418
-// az21 - 132.88558894347742
-
-```
-  
 ### Perform Geodetic Move on a set of MapPoints
 ```cs
 SpatialReference sr = SpatialReferences.WebMercator;
