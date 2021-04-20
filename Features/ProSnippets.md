@@ -339,14 +339,14 @@ The following ProSnippets are available:
 * [Creating a File Geodatabase](ProSnippets-Geodatabase#creating-a-file-geodatabase)<br>
 * [Deleting a File Geodatabase](ProSnippets-Geodatabase#deleting-a-file-geodatabase)<br>
  
-#### Geodatabase-etTopology Snippets
-* [OpenTopologyAndProcessDefinition](ProSnippets-etTopology#opentopologyandprocessdefinition)<br>
-* [GetTopologyRules](ProSnippets-etTopology#gettopologyrules)<br>
-* [ValidateTopology](ProSnippets-etTopology#validatetopology)<br>
-* [GetTopologyErrors](ProSnippets-etTopology#gettopologyerrors)<br>
-* [MarkAndUnmarkAsErrors](ProSnippets-etTopology#markandunmarkaserrors)<br>
-* [ExploreTopologyGraph](ProSnippets-etTopology#exploretopologygraph)<br>
-* [FindClosestElement](ProSnippets-etTopology#findclosestelement)<br>
+#### Geodatabase-Topology Snippets
+* [OpenTopologyAndProcessDefinition](ProSnippets-Topology#opentopologyandprocessdefinition)<br>
+* [GetTopologyRules](ProSnippets-Topology#gettopologyrules)<br>
+* [ValidateTopology](ProSnippets-Topology#validatetopology)<br>
+* [GetTopologyErrors](ProSnippets-Topology#gettopologyerrors)<br>
+* [MarkAndUnmarkAsErrors](ProSnippets-Topology#markandunmarkaserrors)<br>
+* [ExploreTopologyGraph](ProSnippets-Topology#exploretopologygraph)<br>
+* [FindClosestElement](ProSnippets-Topology#findclosestelement)<br>
  
 ### Geometry Snippets
 
