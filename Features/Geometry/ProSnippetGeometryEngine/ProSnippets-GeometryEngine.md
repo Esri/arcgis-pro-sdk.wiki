@@ -4,8 +4,8 @@ Language:              C#
 Subject:               GeometryEngine  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  3/26/2021  
-ArcGIS Pro:            2.8  
+Date:                  12/11/2020   
+ArcGIS Pro:            2.7 
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
