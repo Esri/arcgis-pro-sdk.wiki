@@ -1239,4 +1239,4 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 	
 ![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
-An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.
+An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Custom-Items), step 6.

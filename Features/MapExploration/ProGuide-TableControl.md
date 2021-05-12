@@ -13,7 +13,7 @@ This ProGuide demonstrates how to use the TableControl to display content from a
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project TableControl. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 

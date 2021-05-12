@@ -149,7 +149,7 @@ Most of the classes in the geodatabase API reside in the `ArcGIS.Core.Data` name
 
 These steps allow these extension methods to appear as if they were regular methods on geodatabase classes.  
 
-These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
+These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
 
 ### Geodatabase Items
 
@@ -1485,7 +1485,7 @@ When called on a feature service, the `EvaluateInEditOperation()` method makes a
 
 The [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`InvocationTarget`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic19961.html) enum, which has two values: `SynchronousService` and `AsynchronousService`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
 
-> If writing a [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 #### Attribute Rule Errors
 
@@ -1495,7 +1495,7 @@ The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/
 
 The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
 
-> If writing a [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 ## Editing datastores
 

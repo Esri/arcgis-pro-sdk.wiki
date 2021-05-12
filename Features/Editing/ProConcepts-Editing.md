@@ -60,7 +60,7 @@ Visual Studio: 2017, 2019
   
 ## Editing in ArcGIS Pro ##
 
-The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
+The editing assembly is the entry point for performing all edits in ArcGIS Pro. It provides coarse grained classes for making edits to layers in the map in addition to directly editing feature classes through the Geodatabase API. When developing editing customizations, you can incorporate concepts and functionality from other assemblies, notably [Geometry](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry) and [Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
 ## Editing Controls
 
@@ -96,7 +96,7 @@ public CustomEditTool() {
 ```
 
 
-For more information on MapTools, see the [MapTool](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
+For more information on MapTools, see the [MapTool](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Exploration#maptool) section in the Map Exploration ProConcepts. The editing section in the community samples contains many examples of sketch tools.
 
 Sketch tools can also make use of the various [sketch events](#sketch-events) within their workflows.
 
@@ -402,7 +402,7 @@ In the third example, a dictionary is being used to set preliminary values for a
    }
 ```
 
-Refer to the [ProSnippets Editing](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
+Refer to the [ProSnippets Editing](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Editing) for other examples of using EditOperation.
 
 ### Chaining Edit Operations ###
 
@@ -1048,7 +1048,7 @@ Note: In ArcGIS Pro **2.5** non-versioned feature services support an edit sessi
 
 ### EditOperationType ###
 
-Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying `ArcGIS.Core.Data.GeodatabaseType`, [topic 6821](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6821.html), and `ArcGIS.Core.Data.RegistrationType`, [topic 6822](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). Consult the [DatasetCompatibility](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Editing/DatasetCompatibility) sample for an example implementation.
+Typically, in most editing scenarios, the application developer already knows upfront the schemas and characteristics of his/her TOC content (that the given application is editing). However, if the EditOperationType does need to be discovered at runtime, it can be determined by analyzing the underlying `ArcGIS.Core.Data.GeodatabaseType`, [topic 6821](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6821.html), and `ArcGIS.Core.Data.RegistrationType`, [topic 6822](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic6822.html) of the layer or standalone table's dataset (when dealing with branch versioned data, differentiating between the default and a named version is also required). Consult the [DatasetCompatibility](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Editing/DatasetCompatibility) sample for an example implementation.
 
 Use the following tables to reference the participating EditOperationType for a given dataset and its characteristics with respect to Cancel Edit, Undo/Redo, Save/Discard:
 

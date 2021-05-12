@@ -555,7 +555,7 @@ CIMRenderer gcRenderer = aFeatureLayer.CreateRenderer(gcDef);
 aFeatureLayer.SetRenderer(gcRenderer);
 ```
 
-There are more examples of Renderers in the [Map Authoring](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
+There are more examples of Renderers in the [Map Authoring](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-MapAuthoring#renderers) snippets  
 
 ### Labeling
 The labeling properties of a layer are stored in the `LabelClasses` collection available on `FeatureLayer`. To update or read properties on an existing `LabelClass`, get the LabelClass you want from the collection. The `LabelClass` provides access to commonly updated label class properties. Full label placement properties can be accessed for the label engine the map is currently using by calling `GetMaplexLabelPlacementProperties()` or `GetStandardLabelPlacementProperties()`, which return `CIMMaplexLabelPlacementProperties` and `CIMStandardLabelPlacementProperties`, respectively. To update these properties, call `SetMaplexLabelPlacementProperties()` or `SetStandardLabelPlacementProperties()` depending on the label engine being used. Call `GetLabelEngine` on the `Map` to determine which label engine is currently being used.  Map level labeling properties can be accessed via the `Map` method `GetGeneralPlacementProperties()` and updated via `SetGeneralPlacementProperties()`.
@@ -865,7 +865,7 @@ Finally, at the largest scales, the display filters allow all features to draw, 
 
 ![allRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
 
-A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
+A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
 ## Replacing data sources
 There are numerous reasons why data sources need to be repaired or redirected to different locations. The idea of making these changes manually in every affected map document can be overwhelming. Methods are available with Map, Layer, and StandaloneTable classes to make these changes programmatically. You have control of updating data sources for individual map members, or you can update those that have a common workspace all at once.

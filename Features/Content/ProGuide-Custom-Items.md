@@ -13,7 +13,7 @@ This guide demonstrates how to create a *Custom Project Item* which is used to '
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project *ProItemEarthQuake*. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Once the Solution is open in Visual Studio right click on the project, select *Add New Item*, drill down to the *ArcGIS Pro Add-ins*, select *ArcGIS Pro Custom Project Item*, and name the item *QuakeProjectItem*.  
 
@@ -273,7 +273,7 @@ After the project has been loaded, open the ArcGIS Pro Catalog Dockpane, and dri
 **Step 6**  
 *Add support for browsing for custom project items*  
 
-In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
+In this step we will be creating a `BrowseProjectFilter` to configure the *OpenItemDialog* to browse to ".quake" custom project items, expand it, and list the child quake event custom items. Refer to [Browse dialog filters](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#browse-dialog-filters) for more information on creating and configuring item filters.
 
 In the Visual Studio solution explorer, right click on the project node and add an ArcGIS Pro Button item. In the add item dialog, name this button class file as *QuakeFilterDialog*.  QuakeFilterDialog.cs file will be created.   This button will display Pro's OpenItemDialog and allow you to filter for the ".quake" files.
 

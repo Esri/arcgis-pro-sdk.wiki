@@ -138,14 +138,14 @@ Additionally, you can access these DAML IDs within Visual Studio in your add-in 
 
 #### Are there samples for the SDK?
 
-Yes. The samples are found in the [https://github.com/arcgis/arcgis-pro-sdk-community-samples](https://github.com/arcgis/arcgis-pro-sdk-community-samples) repo.
+Yes. The samples are found in the [https://github.com/esri/arcgis-pro-sdk-community-samples](https://github.com/esri/arcgis-pro-sdk-community-samples) repo.
 
 #### Where can I find the samples for a previous release of the SDK?
 
-The samples per release can be accessed here: [https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases](https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases)
+The samples per release can be accessed here: [https://github.com/esri/arcgis-pro-sdk-community-samples/releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases)
 
 #### Where can I find the wiki documentation for a previous release of the SDK?
-Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/arcgis/arcgis-pro-sdk/wiki](https://github.com/ArcGIS/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
+Older versions of the ArcGIS Pro SDK documentation is available from version 1.4 onward. When you clone the [https://github.com/esri/arcgis-pro-sdk/wiki](https://github.com/esri/arcgis-pro-sdk/wiki) repo, the `master` branch contains the documentation for the latest ArcGIS Pro SDK. In addition to the master branch, the older versions of the documentation can be obtained by switching to the v1.4.0.xxxx, v2.0.0.xxxx, v2.1.0.xxxx, etc branches.
 
 <!-- let's keep this text for when we go to ArcGIS Pro 3.x -->
 <!--
@@ -187,7 +187,7 @@ In Visual Studio enable/disable auto-updates per extension in Tools -> Extension
 
 #### How do I revert back to an older version of ArcGIS Pro SDK?
 
-Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/arcgis/arcgis-pro-sdk/releases
+Previous releases of ArcGIS Pro SDK for .NET are archived here: https://github.com/esri/arcgis-pro-sdk/releases
 
 #### Why do I get a message "This extension is already installed to all applicable products" when I double-click the proapp-sdk-templates.vsix?
 

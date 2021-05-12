@@ -19,7 +19,7 @@ The accompanying [ProGuide Annotation Construction Tools](ProGuide-Annotation-Co
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [ArcGIS Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
 * If you previously completed the [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) open the AnnoTools project in Visual Studio.  Otherwise create a new ArcGIS Pro Module Add-in, and name the project AnnoTools. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 
 

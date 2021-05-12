@@ -643,4 +643,4 @@ Supplemental pages are also by-ref. Any updates made to the underlying layouts w
 ## A complete working example
 
 A complete working example of creating a report from a data source and then modifying it to include new attribute fields is provided in this sample:
-[CreateReport](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)
+[CreateReport](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Layouts/CreateReport)

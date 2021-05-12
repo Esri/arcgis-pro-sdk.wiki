@@ -9,7 +9,7 @@ Visual Studio: 2017, 2019
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express custom relational operations.
-In this example, you're expressing a relationship in which a polyline geometry needs to completely cross a polygon in order to test ```true```. You'll create a pattern matrix string as described in the [ProConcept](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im) to express this relationship. Imagine polygon geometries in the following configuration:
+In this example, you're expressing a relationship in which a polyline geometry needs to completely cross a polygon in order to test ```true```. You'll create a pattern matrix string as described in the [ProConcept](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im) to express this relationship. Imagine polygon geometries in the following configuration:
 
 ![ProGuide: Geometry - Custom Spatial Relationship](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_custom.png "Determine which polygon is crossed completely by the polyline.")
 

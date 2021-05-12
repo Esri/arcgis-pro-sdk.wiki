@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[Renderer sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
+[Renderer sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/Renderer)
 
   
 ```

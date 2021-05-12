@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[TextSymbols sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TextSymbols)
+[TextSymbols sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TextSymbols)
 
   
 ```

@@ -13,7 +13,7 @@ This guide demonstrates how to create a simple map tool for feature selection. S
 
 **Prerequisites**
 
-* Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/arcgis/arcgis-pro-sdk-community-samples/releases).  
+* Download and install the sample data required for this guide as instructed in [Arcgis Pro SDK Community Samples Releases](https://github.com/esri/arcgis-pro-sdk-community-samples/releases).  
 * Create a new ArcGIS Pro Module Add-in, and name the project MapToolSelect. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item MapToolSelect.  
 ![1MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool.png "Add MapTool Item") 

@@ -138,4 +138,4 @@ ArcGISPro.exe "C:\Documents\Project1.aprx"
 
 ### Custom command line arguments  
 
-Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)
+Custom arguments or switches must be placed before the project file name argument (and after any `/config:Configuration` parameter). To access your custom command line arguments in your add-in, refer to [ProSnippets Framework get-command-line-arguments](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Framework#get-command-line-arguments)

@@ -58,7 +58,7 @@ All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` nam
 
 ## General Usage
 
-As with most of the geodatabase API, the classes and methods detailed here are intended to be called on the Main CIM Thread (MCT) as described in [ProConcepts-Geodatabase](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
+As with most of the geodatabase API, the classes and methods detailed here are intended to be called on the Main CIM Thread (MCT) as described in [ProConcepts-Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
 The DDL routines follow a common pattern.  A `Description` class is used to specify the schema object to be created or deleted.  For example, a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) describes a table.  One of the properties of a table description is a list of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects to specify the fields.
 

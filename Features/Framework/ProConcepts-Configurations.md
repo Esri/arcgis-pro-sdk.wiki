@@ -507,7 +507,7 @@ Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 #### OnExecuteCommand
 This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed.
 
-Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
+Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
 
 ### Subscribing to Application Events
 

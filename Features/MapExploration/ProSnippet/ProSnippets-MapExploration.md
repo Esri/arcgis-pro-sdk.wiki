@@ -257,7 +257,7 @@ public void ShowCustomPopup()
 public void ShowPopupWithWindowDef(MapMember mapMember, long objectID)
 {
     if (MapView.Active == null) return;
-    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+    // Sample code: https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
     var topLeftCornerPoint = new System.Windows.Point(200, 200);
     var popupDef = new PopupDefinition()
     {
@@ -283,7 +283,7 @@ public void ShowCustomPopupWithWindowDef()
         new PopupContent("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
         new PopupContent(new Uri("http://www.esri.com/"), "Custom tooltip from Uri")
     };
-    // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+    // Sample code: https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
     var topLeftCornerPoint = new System.Windows.Point(200, 200);
     var popupDef = new PopupDefinition()
     {

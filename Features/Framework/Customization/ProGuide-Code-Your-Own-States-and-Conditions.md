@@ -51,7 +51,7 @@ Define the condition in the DAML. Remember that conditions live outside the modu
 ...
 ```
 
-More complex conditions can be constructed that apply boolean operators such as "and", "not", "or" to its underlying states. To see examples, examine the Pro daml files and search for `conditions`. For example [ADCore.daml.xml](https://github.com/arcgis/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml)
+More complex conditions can be constructed that apply boolean operators such as "and", "not", "or" to its underlying states. To see examples, examine the Pro daml files and search for `conditions`. For example [ADCore.daml.xml](https://github.com/esri/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml)
 
 
 **Step 2**: Create a method to toggle the state

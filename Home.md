@@ -76,7 +76,7 @@ _**Newtonsoft Json**_
 * At 2.8 ArcGIS Pro is using version 12.0.1 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 
 _**CefSharp**_
-* At 2.8 ArcGIS is using version 89.0.170.0 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
+* At 2.8 ArcGIS is using version 89.0.170.0 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
 
 Please consult technical support article [How To: Fix compiler error(s) using CefSharp and the ArcGIS Pro SDK ChromiumWebBrowser Control in an add-in](https://support.esri.com/en/Technical-Article/000022628) for more information
 
@@ -147,18 +147,18 @@ Note: For the following item templates a further description may be useful:
 
 ##### Drop Handler
 The ArcGIS Pro Framework supports drag and drop via two virtual functions: [OnDragOver](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10438.html) and [OnDrop](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10439.html). Use the Drop Handler template to add basic implementations of these methods to your add-in to help get you started with drag and drop support for your custom panes and dockpanes.  
-[Excel Drop Handler sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
+[Excel Drop Handler sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
 ##### Embeddable Control
 Use the Embeddable Control template to add a pop-up or similar UI to your custom map tools. When a map tool is activated, its associated embeddable control (if it has one) is displayed on-top-of the active map view. When the map tool is de-activated, the embeddable control is hidden.
-[ProGuide: Using Embeddable Controls](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
-[Basic Map Tool sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
-[Map Tool with OverlayControl Sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)
+[ProGuide: Using Embeddable Controls](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
+[Basic Map Tool sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
+[Map Tool with OverlayControl Sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)
 
 ##### Map Pane Impersonation
 If you want your custom pane to "use" the map TOC content control (and not a custom content control) then you must "impersonate" the map pane. Run this template to generate the necessary code to implement a custom pane with map pane impersonation.  
-[ProGuide: Map Pane Impersonation](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
-[ImpersonateMapPane Sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)
+[ProGuide: Map Pane Impersonation](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
+[ImpersonateMapPane Sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)
 
 #### ArcGIS Pro SDK for .NET utilities 
 Package: proapp-sdk-utilities.vsix  
@@ -174,11 +174,11 @@ Pro Generate DAML Ids utility| Converts all of the ArcGIS Pro Desktop Applicatio
 
 ## Getting started
 
-See [ProGuide: Build your first add-in](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
+See [ProGuide: Build your first add-in](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
 
 ## ProSnippets
 
-ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets).
+ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets).
 
 ## ArcGIS Pro API
 
@@ -265,7 +265,7 @@ The ArcGIS Pro Extensions NuGet will only work with:
 * NuGet Package Management format setting in Visual Studio must be PackageReference.
 * As of Pro 2.5, .Net Target Framework must be set to 4.8. This is important if you are adding the Nuget to a pre 2.5 add-in project.
 
-[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 ## Release notes 
 
@@ -315,29 +315,29 @@ There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get u
 
 Updates to the SDK Resources include, but are not limited to:
 
-* [ProConcepts: Framework](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework)
-* [ProConcepts: Project Content and Items](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
-* [ProConcepts: DDL](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-DDL)
-* [ProConcepts: Map Authoring](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
-* [ProConcepts: Reports](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Reports)
-* [ProConcepts: Geometry](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Reports)
-* The [Pro Community Samples](https://github.com/arcgis/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
+* [ProConcepts: Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
+* [ProConcepts: Project Content and Items](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
+* [ProConcepts: DDL](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-DDL)
+* [ProConcepts: Map Authoring](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
+* [ProConcepts: Reports](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* [ProConcepts: Geometry](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* The [Pro Community Samples](https://github.com/esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
 * The API Changes section of the [What’s New for Developers 2.8](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page. 
 
 ## Previous versions
 
-* [ArcGIS Pro 2.7 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.7.0.26828)
-* [ArcGIS Pro 2.6 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.6.0.24783)
-* [ArcGIS Pro 2.5 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.5.0.22081)
-* [ArcGIS Pro 2.4 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.4.0.19948)
-* [ArcGIS Pro 2.3 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.3.0.15769)
-* [ArcGIS Pro 2.2 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.2.0.12813)
-* [ArcGIS Pro 2.1 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.1.0.10257)
-* [ArcGIS Pro 2.0 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.0.0.8933)
-* [ArcGIS Pro 1.4 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.4.0.7198)
-* [ArcGIS Pro 1.3 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.3.0.5861)
-* [ArcGIS Pro 1.2 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.2.0.5023)
-* [ArcGIS Pro 1.1 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.1.0.3318)
+* [ArcGIS Pro 2.7 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.7.0.26828)
+* [ArcGIS Pro 2.6 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.6.0.24783)
+* [ArcGIS Pro 2.5 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.5.0.22081)
+* [ArcGIS Pro 2.4 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.4.0.19948)
+* [ArcGIS Pro 2.3 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.3.0.15769)
+* [ArcGIS Pro 2.2 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.2.0.12813)
+* [ArcGIS Pro 2.1 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.1.0.10257)
+* [ArcGIS Pro 2.0 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.0.0.8933)
+* [ArcGIS Pro 1.4 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/1.4.0.7198)
+* [ArcGIS Pro 1.3 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/1.3.0.5861)
+* [ArcGIS Pro 1.2 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
+* [ArcGIS Pro 1.1 SDK for .NET](https://github.com/esri/arcgis-pro-sdk/releases/tag/1.1.0.3318)
 
 
 ## Resources
@@ -360,7 +360,7 @@ You can use the above Pro SDK Icons as the image for your controls on the Pro Ri
 ```xml
 <button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<ImageNameHere>"/>
 ```
-The icons below are new at ArcGIS Pro 2.8. To use these icons, download the Icons.zip from this link: [ArcGIS Pro SDK Icons](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.8.0.29751)    
+The icons below are new at ArcGIS Pro 2.8. To use these icons, download the Icons.zip from this link: [ArcGIS Pro SDK Icons](https://github.com/esri/arcgis-pro-sdk/releases/tag/2.8.0.29751)    
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png"/>
 </a></p>

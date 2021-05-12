@@ -57,10 +57,10 @@ Visual Studio: 2017, 2019
 # Introduction
 ## Overview
 
-* The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
+* The parcel fabric API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating parcel types or adding and deleting rules need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 * In a multi-user environment a parcel fabric is accessed via services and not client-server. As such the parcel fabric API is designed to support a service-oriented architecture. The parcel fabric also has a single-use model that works directly on a file geodatabase.
 
@@ -117,7 +117,7 @@ To learn more about upgrading an ArcMap parcel fabric to work in ArcGIS Pro see 
 
 # Extension methods
 The fabric's parcel layer has extension methods to get and set the active record. Note that nearly all the methods in the parcel fabric API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods indicate those that need to run on the MCT. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multi-threading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 # Parcel editing concepts
 
@@ -898,7 +898,7 @@ await QueuedTask.Run( () =>
 });
 ```
 # Using a parcel edit token
-When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
+When using the parcel API functions to create or update parcel features, it is often useful to be able to access those features for further action. The `ParcelEditToken` can be used for this purpose. If this action includes edits of the features within the same edit operation then a chained edit operation must be used. For more information about chaining edit operations see the Editing API topic, [Chaining Edit Operations.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#chaining-edit-operations)
 
 The two patterns of using the function are:
 1. `var peToken = editOper.BuildParcelsByRecord(myParcelFabricLayer, guid, parcelLayers);`

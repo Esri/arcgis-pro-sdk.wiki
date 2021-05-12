@@ -167,7 +167,7 @@ Custom plugin data sources are implemented **entirely in .NET**. They have a .es
 
 ![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
-Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
+Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 Custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, so they can be used as a data source for layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer but their source (plugin) data cannot be edited.
 
@@ -175,7 +175,7 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 
 ![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
-Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK Nuget. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
+Within the plugin itself, only the Pro ArcGIS.Core apis can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension apis will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension api dll references should not be added to Plugins to include the Pro SDK Nuget. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` api. Consult the [Simple Point Plugin](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 
 ## Display End user license agreement, EULA, with Addin installation  
 
@@ -656,7 +656,7 @@ First, to register a DAML command (such as a button) within a Pro category use t
 
 At runtime, the editor will scan its construction tool categories (for point, polyline, polygon, etc.) and add instances of the construction tools it finds to the appropriate construction tool palettes on the create features dockpane. This use of categories allows Pro to dynamically configure various of its menus and options depending on which commands it finds registered in which categories.
 
-![Editor construction tool sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_1.png)
+![Editor construction tool sample](https://github.com/esri/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_1.png)
 
 
 A particular category may also allow participants in the category to provide custom data in the form of a `<content .../>` xml subelement. What that custom data is and its format is _category dependent_. Returning to our Editor construction tool example, construction tool commands can provide a `toolOptionsID` via the (category) "content" subelement. The Editor will launch (your) construction tool options view (assuming your provided one) using the provided `toolOptionsID` to lookup the view in its `esri_editing_tool_options` category. The DAML entry in the Config.daml looks similar to this:
@@ -683,7 +683,7 @@ A particular category may also allow participants in the category to provide cus
   ...
 ```
 
-&#40;The complete example can be found in the [Editor Construction Tool With Options sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml)&#41;
+&#40;The complete example can be found in the [Editor Construction Tool With Options sample](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Editing/ConstructionToolWithOptions/Config.daml)&#41;
 
 #### insertComponent  
 While commands use the `categoryRefID` attribute (basically most any DAML element that can be hosted on the ribbon is considered a command but the most common commands are buttons and tools), custom content that needs to register in a category uses an `<insertComponent ...>` element. 
@@ -708,7 +708,7 @@ If the content being registered consists of a "ViewModel-View" pair as is the ca
 
 When the buffered line tool is activated on the create features dockpane its `esri_editing_tool_options` embeddable control is activated by the editor allowing users to type in a specific buffer distance:
 
-![Editor construction tool sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_2.png)
+![Editor construction tool sample](https://github.com/esri/arcgis-pro-sdk-community-samples/raw/master/Editing/ConstructionToolWithOptions/Screenshots/ConstructionToolOptions_2.png)
 
 #### Custom Categories
 Developers can make their own categories in DAML and can register their own components within them. First the custom category is declared in the DAML. The category is **purely declarative** — it has **no active portion (code behind)**. The following DAML fragment shows an example category declaration for a category called "ProjectContainers":  
@@ -783,8 +783,8 @@ Test each returned component element for the presence of your contract (whether 
 ```
 
 Two fully worked examples of custom categories are available in the Pro SDK Samples:
- * [Configure Gallery](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigureGallery)
- * [Custom Categories](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomCategories)
+ * [Configure Gallery](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigureGallery)
+ * [Custom Categories](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomCategories)
 **Configure Gallery** shows implementation of a custom category to configure (the loading of) buttons and tools into a gallery on Pro's ribbon. **Custom Categories** shows implementation of a custom category to configure a Pro Window.
 
 ## Daml Elements  
@@ -2062,7 +2062,7 @@ To exclude commands from appearing in the Command Search results, use the daml a
 </button> 
 ```
 
-Refer to the [Pro Guide Command Search](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) for more information on Command Search.
+Refer to the [Pro Guide Command Search](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide:-Command-Search) for more information on Command Search.
 
 ### Suggested Commands
 When focus is initially shifted to within the Command Search control by clicking or tabbing into it, recently used commands and a composite list of suggested commands are visible. The suggested items listed will vary depending on the currently active tab. 
@@ -2117,7 +2117,7 @@ ArcGIS Pro [ChromiumWebBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Core.dll
    * &lt;ArcGIS Pro Install Folder&gt;\bin\cef\CefSharp.Wpf.dll
 
-Set Copy Local = **false** on the assembly references. Note: You can find the current version of CEF used by Pro under [Third party assemblies](https://github.com/arcgis/arcgis-pro-sdk#third-party-assemblies) Pro Requirement section.
+Set Copy Local = **false** on the assembly references. Note: You can find the current version of CEF used by Pro under [Third party assemblies](https://github.com/esri/arcgis-pro-sdk#third-party-assemblies) Pro Requirement section.
 
  * Add a reference to the Pro ChromiumWebBrowser control in your add-in UI xaml where needed (eg on a dockpane):
 
@@ -2179,7 +2179,7 @@ If your control constructor `InitializeComponent();` call throws a *System.Windo
 
 The ChromiumWebBrowser control supports use of custom schemes (via your own custom protocol resource handlers). There is a tutorial online explaining what a custom scheme is in this blog post [serve content in CEF without http server](https://bbonczek.github.io/jekyll/update/2018/04/24/serve-content-in-cef-without-http-server.html) and, in an older tutorial, [theChrisKent - Use Embedded Resources in CefSharp](https://thechriskent.com/2014/05/12/use-embedded-resources-in-cefsharp/), you will find a slightly more in depth description. Just be advised that the syntax has changed somewhat since that tutorial was written but it still serves as a useful introduction to the topic.
 
-The Pro SDK sample [ChromiumWebBrowserSample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) shows how to implement two custom schemes: one for WPF resources and one for "old-school" Windows embedded resources using the Pro ChromiumWebBrowser control. You must implement a custom [CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm) and register your handler in the `esri_cef_customSchemes` cateogry within your add-in Config.daml. Entries in the `esri_cef_customSchemes` category are scanned by the Pro Framework at startup and the corresponding `[CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) entries are initialized for the underlying Cef framework. To find out more about custom schemes and their corresponding custom protocol resource handlers, you should consult the [CefSharp](https://github.com/cefsharp/CefSharp/wiki) documentation.
+The Pro SDK sample [ChromiumWebBrowserSample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) shows how to implement two custom schemes: one for WPF resources and one for "old-school" Windows embedded resources using the Pro ChromiumWebBrowser control. You must implement a custom [CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm) and register your handler in the `esri_cef_customSchemes` cateogry within your add-in Config.daml. Entries in the `esri_cef_customSchemes` category are scanned by the Pro Framework at startup and the corresponding `[CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) entries are initialized for the underlying Cef framework. To find out more about custom schemes and their corresponding custom protocol resource handlers, you should consult the [CefSharp](https://github.com/cefsharp/CefSharp/wiki) documentation.
 
 An example Config.daml entry showing the registration of a component in the `esri_cef_customSchemes` category:
 ```xml
@@ -2197,7 +2197,7 @@ An example Config.daml entry showing the registration of a component in the `esr
 </categories>
 ```
 
-and in the add-in is the implementation of the resource handler &#41;taken from [ChromiumWebBrowserSample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample)&#42;:
+and in the add-in is the implementation of the resource handler &#41;taken from [ChromiumWebBrowserSample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample)&#42;:
 
 ```cs
  ///<summary>Implementation of the custom resource handler for the "resource"
@@ -2320,9 +2320,9 @@ The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-re
 
 To better support high resolution monitors, ArcGIS Pro uses vector icon images (xaml) to display content on the ribbon as these scale much better than rasters. High resolution monitors will always use xaml icons, when available, whereas low resolution monitors “typically use” xaml icons when scaling is set at 125% or more. Add-in developers can also continue to use png (raster) images as icons in the UI Controls on the ArcGIS Pro ribbon as normal. 
 
-The following steps describe how to use vector xaml icons in your add-ins for the ribbon using a DAML `<button ...>` as the example. The complete example can be found in the [XAML-Icons sample.](https://github.com/arcgis/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
+The following steps describe how to use vector xaml icons in your add-ins for the ribbon using a DAML `<button ...>` as the example. The complete example can be found in the [XAML-Icons sample.](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml) 
 
-1.	Create your icons as vector based xaml icons – Example: EvilGenius16.xaml and EvilGenius32.xaml in the [XAML-Icons sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml). These are the icons you want to use on your custom button on ArcGIS Pro’s ribbon.  You will need 2 versions of the xaml icons to support ArcGIS Pro dark and light themes. 
+1.	Create your icons as vector based xaml icons – Example: EvilGenius16.xaml and EvilGenius32.xaml in the [XAML-Icons sample](https://github.com/esri/arcgis-pro-sdk-community-samples/blob/master/Framework/XAML-Icons/Config.daml). These are the icons you want to use on your custom button on ArcGIS Pro’s ribbon.  You will need 2 versions of the xaml icons to support ArcGIS Pro dark and light themes. 
 2.	Add your dark theme xaml icons to the DarkImages folder. Add your light theme xaml icons to the Images folder (An Add-In or Configuration project in Visual Studio contains both an Images and a DarkImages folder.)  You should add regular pngs as well to support lower resolution scenarios.
 3.	Set the Build Action property of these xaml files to be “AddInContent”.
 4.	In your project’s Config.daml, locate the button element.  Change the button element’s smallImage and largeImage attributes from the default set by the SDK template to your `Images\<YourVectorImage><16 or 32>.xaml` (note: reference your xaml icons in the _**Images**_ folder not the DarkImages folder - also note the use of a backslash `\` for the path separator).
@@ -2687,9 +2687,9 @@ In this example, a custom DropHandler is registered in the config.daml for excel
   </dropHandlers>
 ```
 
-The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
+The full implementation of a custom handler for excel data can be found in the Pro SDK samples: [ExcelDropHandler](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
-Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/arcgis/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
+Note: The Pro SDK provides an item template [ArcGIS Pro Drop Handler](https://github.com/esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-templates) that will automatically generate the Config.daml entry and stubs out the associated DropHandlerBase implementation.
 
 ### Drag support
 
@@ -2754,7 +2754,7 @@ and in the code behind:
 
 ```
 
-The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
+The complete sample of DragAndDrop shown above can be accessed here: [DragAndDrop](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DragAndDrop)
 
 Note: You can optionally change the drag adorner, which is a transparent image that shows a preview of the data being dragged, by setting the attached property *DragAdornerTemplate*.
 
