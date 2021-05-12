@@ -9,8 +9,8 @@ Language:      C#
 Subject:       Annotation
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -404,7 +404,7 @@ Properties exist on the CIMTextGraphic to allow you to alter the text, symbol co
 
 ```
 
-Note: Consider downloading the [CIM Viewer](https://github.com/esri/arcgis-pro-sdk-cim-viewer) to interactively analyze and study annotation CIMTextGraphics.
+Note: Consider downloading the [CIM Viewer](https://github.com/arcgis/arcgis-pro-sdk-cim-viewer) to interactively analyze and study annotation CIMTextGraphics.
 -->
 
 The [ProGuide Annotation Construction Tools](ProGuide-Annotation-Construction-Tools) and [ProGuide Annotation Editing Tools](ProGuide-Annotation-Editing-Tools) give examples of building construction and editing tools using concepts discussed above. Refer to [ProConcepts Annotation](ProConcepts-Annotation) for general reference information on Annotation.

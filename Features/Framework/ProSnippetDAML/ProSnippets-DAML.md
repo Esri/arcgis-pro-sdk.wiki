@@ -1,6 +1,6 @@
 
 All ProSnippets listed here are also used by the following sample code:
-[DAML sample code](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/DAML)
+[DAML sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/DAML)
 
   
 ```
@@ -8,8 +8,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -206,8 +206,8 @@ Note: "updateModule" tag should be within the "modules" tag
 <updateModule refID="esri_mapping">
   <groups>
     <updateGroup refID="esri_mapping_layerGroup">
-      <insertSubgroup refID="esri_mapping_enableAnimation_subGroup"/>
-      <deleteSubgroup refID="esri_mapping_firstLayerSubGroup"/>
+      <insertSubgroup refID="esri_mapping_enableAnimation_subGroup" />
+      <deleteSubgroup refID="esri_mapping_firstLayerSubGroup" />
     </updateGroup>
   </groups>
 </updateModule>
@@ -221,13 +221,13 @@ Note: "updateModule" tag should be within the "modules" tag
 
 ```xml
 <updateModule refID="esri_mapping">
- <subgroups>
-   <updateSubgroup refID="esri_mapping_firstLayerSubGroup">        
-     <deleteGallery refID="esri_mapping_basemapGallery"/>
-     <insertButtonPalette refID="esri_mapping_firstLayerSubGroup"/>
-   </updateSubgroup>                
- </subgroups>
-  </updateModule>
+  <subgroups>
+    <updateSubgroup refID="esri_mapping_firstLayerSubGroup">
+      <deleteGallery refID="esri_mapping_basemapGallery" />
+      <insertButtonPalette refID="esri_mapping_firstLayerSubGroup" />
+    </updateSubgroup>
+  </subgroups>
+</updateModule>
 ```
   
 ### Backstage tab: Delete Pro's tabs and insert your own tab

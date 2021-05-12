@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -14,7 +14,7 @@ An ArcGIS Pro Managed Configuration is an advanced customization pattern for the
  1. Using Managed Configurations for Organizational Branding
  1. Using Configurations to Customize the User Interface and Functionality  
 
-Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) for more detailed information.
+Please refer to the [ProConcepts: Configurations](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Configurations) for more detailed information.
 
 #### In this ProGuide
 
@@ -82,7 +82,7 @@ Your startup page is **automatically** closed when an ArcGIS Pro project file is
 
 To see a variety of startup page implementations please refer to following community sample:  
 
-[ConfigWithStartWizard community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
+[ConfigWithStartWizard community sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
 
 *The Open project and New project backstage tabs should also be replaced to ensure a consistent user experience. These are separate views from the start up page. Delete the existing backstage tabs via standard DAML (i.e. `<deleteTab .... />`) and add _custom_ Open and New Project tabs to your Configuration using the "ArcGIS Pro Backstage Tab" template.
 
@@ -124,7 +124,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowAboutPage` override metho
 
 We will use the MyConfiguration solution we created in the previous steps for Organizational Branding. A reference implementation is also provided with the following community sample:
  
- [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
+ [ConfigWithMap community sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
 
 ### Step 1: Customizing the UI of MyConfiguration
 
@@ -244,6 +244,6 @@ Save your changes and Build the project. Run the application from Visual Studio.
 
 ![ProGuide: Configuration Manager - Customized Pro UI and functionality](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/UIStep3.png "Configuration Manager - Customized Pro UI and functionality")  
 
-We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
+We have now changed the ArcGIS Pro user interface and functionality using a Managed Configuration.  You can download the complete sample from [ConfigWithMap community sample code](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap)
  
 

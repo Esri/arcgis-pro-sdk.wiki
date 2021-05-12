@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  12/11/2020  
-ArcGIS Pro:            2.7  
+Date:                  5/5/2021  
+ArcGIS Pro:            2.8  
 Visual Studio:         2017, 2019  
 .NET Target Framework: 4.8  
 ```
@@ -504,6 +504,28 @@ protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
     });
 }
 
+```
+  
+### Suggested command options in CommandSearch when a tab is activated.
+```cs
+//In the module class..
+public override string[] GetSuggestedCMDIDs(string activeTabID)
+{
+  //Return the static list of daml ids you want to be the (suggested) 
+  //defaults relevant to the given tab. It can be none, some, or all of the
+  //commands associated with the activeTabID.
+  //In this example, there are two tabs. This example arbitrarily
+  //identifies just one command on each tab to be a default to show in the
+  //command search list (when _that_ particular tab is active)
+  switch (activeTabID)
+  {
+    case "CommandSearch_Example_Tab1":
+      return new string[] { "CommandSearch_Example_Button2" };
+    case "CommandSearch_Example_Tab2":
+      return new string[] { "CommandSearch_Example_Button4" };
+  }
+  return new string[] { "" };
+}
 ```
   
 

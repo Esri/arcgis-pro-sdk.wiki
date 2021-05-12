@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -99,7 +99,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Add-in folders have been added: `C:\Data\AddinFolder1` and `C:\Data\AddinFolder2`
 
-<div><span title="Add-in Folders Registry Key"><img src="https://github.com/esri/arcgis-pro-sdk/blob/gh-pages/images/Reference/AddInFoldersRegKey.png"></span></div>
+<div><span title="Add-in Folders Registry Key"><img src="https://github.com/arcgis/arcgis-pro-sdk/blob/gh-pages/images/Reference/AddInFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>

@@ -1,4 +1,4 @@
-## ArcGIS Pro 2.7 SDK for .NET
+## ArcGIS Pro 2.8 SDK for .NET
 Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based on the add-in and configurations extensibility pattern. Leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to write integrated 2D/3D add-ins using Pro’s new APIs.
 
 ********
@@ -17,7 +17,7 @@ Extend ArcGIS Pro with ArcGIS Pro SDK for .NET. ArcGIS Pro SDK for .NET is based
   * [Extensions with no public API](#extensions-with-no-public-api)
   * [ArcGIS Pro Extensions Nuget](#arcgis-pro-extensions-nuget)
 * [Release notes](#release-notes) 
-  * [ArcGIS Pro 2.7 SDK for .NET](#arcgis-pro-27-sdk-for-net-1)
+  * [ArcGIS Pro 2.8 SDK for .NET](#arcgis-pro-28-sdk-for-net-1)
      * [What's New](#whats-new)
 * [Previous versions](#previous-versions)
 * [Resources](#resources)
@@ -27,16 +27,35 @@ The requirements for the machine on which you develop your ArcGIS Pro add-ins ar
 
 **.NET Framework 4.8:**<br/>
 *  Since ArcGIS Pro 2.5, the minimum .NET target has been 4.8. What does this mean for you and your add-ins?
-      * Existing add-ins, already deployed, will work at 2.7 with no change to their forward compatibility.
-      * New add-ins created at 2.7 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
-      * Existing add-ins which are recompiled at 2.7 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.7.
+      * Existing add-ins, already deployed, will work at 2.8 with no change to their forward compatibility.
+      * New add-ins created at 2.8 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
+      * Existing add-ins which are recompiled at 2.8 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.8.
 
 To migrate add-ins previously developed with 4.6.1 to 4.8, please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information
 
+**Notes**<br/>
+
+* Starting at ArcGIS Pro 2.8, when recompiling add-ins made with previous versions, it is recommended that you change the Platform Target in Visual Studio from "Any CPU" to "x64". Starting at ArcGIS Pro 2.8, a number of the ArcGIS Pro extensions are now being built x64 to accommodate the latest CEF upgrade. This means that if you continue to compile previous add-ins with "Any CPU"  you will receive compilation warnings similar to:<br/>
+
+    _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
+  
+  ![warnings-platform.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
+
+  These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
+
+   Refer to the links below on how to change the build configuration to use x64 platform.
+    * How to: Configure projects to target platforms: 
+        * [Visual Studio 2019](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2019)  
+        * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
+
+* Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
+    ![XAMLDesignerIssue](https://Esri.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
+This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
+Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
 
 #### ArcGIS Pro
 
-* ArcGIS Pro 2.7
+* ArcGIS Pro 2.8
 
 #### Supported platforms
 
@@ -54,10 +73,10 @@ To migrate add-ins previously developed with 4.6.1 to 4.8, please consult techni
 
 #### Third party assemblies
 _**Newtonsoft Json**_
-* At 2.7 ArcGIS Pro is using version 12.0.1 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
+* At 2.8 ArcGIS Pro is using version 12.0.1 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 
 _**CefSharp**_
-* At 2.7 ArcGIS is using version 81.3.100 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
+* At 2.8 ArcGIS is using version 89.0.170.0 of CefSharp. Pro includes the CefSharp.dll, CefSharp.Core.dll and CefSharp.Wpf.dll in the "C:\Program Files\ArcGIS\Pro\bin\cef" installation location.  To use the CefSharp ChromiumWebBrowser control, consult [ChromiumWebBrowser](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework#chromiumwebbrowser) 
 
 Please consult technical support article [How To: Fix compiler error(s) using CefSharp and the ArcGIS Pro SDK ChromiumWebBrowser Control in an add-in](https://support.esri.com/en/Technical-Article/000022628) for more information
 
@@ -128,18 +147,18 @@ Note: For the following item templates a further description may be useful:
 
 ##### Drop Handler
 The ArcGIS Pro Framework supports drag and drop via two virtual functions: [OnDragOver](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10438.html) and [OnDrop](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10439.html). Use the Drop Handler template to add basic implementations of these methods to your add-in to help get you started with drag and drop support for your custom panes and dockpanes.  
-[Excel Drop Handler sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
+[Excel Drop Handler sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Content/ExcelDropHandler)
 
 ##### Embeddable Control
 Use the Embeddable Control template to add a pop-up or similar UI to your custom map tools. When a map tool is activated, its associated embeddable control (if it has one) is displayed on-top-of the active map view. When the map tool is de-activated, the embeddable control is hidden.
-[ProGuide: Using Embeddable Controls](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
-[Basic Map Tool sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
-[Map Tool with OverlayControl Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)
+[ProGuide: Using Embeddable Controls](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Using-Embeddable-Controls)  
+[Basic Map Tool sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/BasicMapTool)  
+[Map Tool with OverlayControl Sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/MapToolWithOverlayControl)
 
 ##### Map Pane Impersonation
 If you want your custom pane to "use" the map TOC content control (and not a custom content control) then you must "impersonate" the map pane. Run this template to generate the necessary code to implement a custom pane with map pane impersonation.  
-[ProGuide: Map Pane Impersonation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
-[ImpersonateMapPane Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)
+[ProGuide: Map Pane Impersonation](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Map-Pane-Impersonation)  
+[ImpersonateMapPane Sample](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/ImpersonateMapPane)
 
 #### ArcGIS Pro SDK for .NET utilities 
 Package: proapp-sdk-utilities.vsix  
@@ -155,11 +174,11 @@ Pro Generate DAML Ids utility| Converts all of the ArcGIS Pro Desktop Applicatio
 
 ## Getting started
 
-See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
+See [ProGuide: Build your first add-in](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) for step-by-step instructions on creating a basic button that appears on the ArcGIS Pro ribbon.
 
 ## ProSnippets
 
-ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets).
+ProSnippets are ready-made snippets of code you can quickly insert into your ArcGIS Pro add-in. [List of available ProSnippets](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets).
 
 ## ArcGIS Pro API
 
@@ -209,12 +228,14 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.Aviation.dll
 * ArcGIS.Desktop.BusinessAnalyst.dll
 * ArcGIS.Desktop.Charts.dll
+* ArcGIS.Desktop.DataEngineering.dll
 * ArcGIS.Desktop.DataSourcesRaster.dll
 * ArcGIS.Desktop.Defense.dll
 * ArcGIS.Desktop.DefenseMapping.dll
 * ArcGIS.Desktop.Editing.PushPull.dll
 * ArcGIS.Desktop.FullMotionVideo.dll
 * ArcGIS.Desktop.GAWizard.dll
+* ArcGIS.Desktop.GeoProcessing.BDC.dll
 * ArcGIS.Desktop.GeoProcessing.SAModels.dll
 * ArcGIS.Desktop.Geostatistics.dll
 * ArcGIS.Desktop.Indoors.dll
@@ -244,56 +265,48 @@ The ArcGIS Pro Extensions NuGet will only work with:
 * NuGet Package Management format setting in Visual Studio must be PackageReference.
 * As of Pro 2.5, .Net Target Framework must be set to 4.8. This is important if you are adding the Nuget to a pre 2.5 add-in project.
 
-[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 ## Release notes 
 
-### ArcGIS Pro 2.7 SDK for .NET
+### ArcGIS Pro 2.8 SDK for .NET
 
-These release notes describe details of the ArcGIS Pro 2.7 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
+These release notes describe details of the ArcGIS Pro 2.8 SDK for .NET release. Here you will find information about available functionality as well as known issues and limitations.
 
 #### What's new
 
-The following functionality is available at the ArcGIS Pro 2.7 SDK for .NET release:
+The following functionality is available at the ArcGIS Pro 2.8 SDK for .NET release:
 
 #### 1. API Enhancements  
 
-**Editing**<br/>
-* New sketch events are available:  sketch modified, vertex events, and undo/redo.
+**Content**<br/>
+* New support for favorites, and downloading and managing offline maps.
 
 **Geodatabase**<br/>
-* New Topology API and a DDL pre-release API are available.  
-
-**Layout**<br/>
-* Various enhancements including view-page transformations and bulk element creation.
-
-**GraphicsLayer**<br/>
-* Bulk element creation
-
-**Map Authoring:**<br/>
-* New Device location API for GPS/GNSS data collection. Symbol Picker and Searcher user controls.
-
-**Map Exploration:**<br/>
-* New Reports API enhancements for report editing and management.
-
-**Parcel Fabric:**<br/>
-* Now in full release at 2.7, developers can build record-driven workflows. 
-
-**3D Layers :**<br/>
-* New Voxel layer API to create and manage voxel layer slices, sections, isosurfaces, voxel layer lighting and rendering.
+* New DDL API for geodatabase schema creation.  
 
 **Geometry:**<br/>
-* Geometry engine enhancements.
+* Enhancements for polygon and polyline geometry builders.
+
+**Layout**<br/>
+* Added support for multipoint graphics.
+
+**Map Exploration:**<br/>
+* Enhancements to the Reports API, including report events.  Performance improvements for the TableControl.
 
 **.NET Framework 4.8:**<br/>
 *  As with the release of ArcGIS Pro 2.5, the minimum .NET target is now 4.8. What does this mean for you and your add-ins?
-      * Existing add-ins, already deployed, will work at 2.7 with no change to their forward compatibility.
-      * New add-ins created at 2.7 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
-      * Existing add-ins which are recompiled at 2.7 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.7.
+      * Existing add-ins, already deployed, will work at 2.8 with no change to their forward compatibility.
+      * New add-ins created at 2.8 will require the minimum target framework set to 4.8 or they will not compile (this is the default setting in the Pro SDK).
+      * Existing add-ins which are recompiled at 2.8 (e.g. because a code change was made) will also require the minimum target framework set to 4.8 or they will not compile. Note: As always, if an existing add-in is changed for any reason, the desktopVersion attribute in its Config.daml file should be changed to reflect the version of Pro it was last compiled against, in this case, now 2.8.    
+
+**Notes**<br/>
+ * Starting at ArcGIS Pro 2.8, when recompiling add-ins made with previous versions, it is recommended that you change the Platform Target in Visual Studio from "Any CPU" to "x64". Starting at ArcGIS Pro 2.8, a number of the ArcGIS Pro extensions are now being built x64 to accommodate the latest CEF upgrade. Please refer to the [requirements section above](#requirements) for more details.
+ * Starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them.  Please refer to the [requirements section above](#requirements) for more details.
 
 Please consult technical support article [How To: Convert a version 2.0 to 2.4 ArcGIS Pro SDK add-in solution to Pro 2.5 and later versions](https://support.esri.com/en/Technical-Article/000022645) for more information
 
-For a detailed list of changes to the ArcGIS Pro API refer to the [What's new for developers at 2.5
+For a detailed list of changes to the ArcGIS Pro API refer to the [What's new for developers at 2.8
 ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) topic in the [ArcGIS Pro  API Reference Guide](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1.html).
 
 #### 3. SDK Resources
@@ -302,30 +315,29 @@ There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get u
 
 Updates to the SDK Resources include, but are not limited to:
 
-* [ProConcepts: Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
-* [ProConcepts: Distributing Add-Ins Online](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Distributing-Add-Ins-Online)
-* [ProConcepts: Asynchronous Programming in ArcGIS Pro](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
-* [ProSnippets: GraphicsLayers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-GraphicsLayers)
-* [ProConcepts GraphicsLayers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-GraphicsLayers)
-* [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
-* [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
-* [ProConcepts: Reports](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)
-* The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
-* The API Changes section of the [What’s New for Developers 2.7](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page. 
+* [ProConcepts: Framework](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework)
+* [ProConcepts: Project Content and Items](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items)
+* [ProConcepts: DDL](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-DDL)
+* [ProConcepts: Map Authoring](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
+* [ProConcepts: Reports](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* [ProConcepts: Geometry](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* The [Pro Community Samples](https://github.com/arcgis/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProSnippets) have new samples and snippets.
+* The API Changes section of the [What’s New for Developers 2.8](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15120.html) page. 
 
 ## Previous versions
 
-* [ArcGIS Pro 2.6 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.6.0.24783)
-* [ArcGIS Pro 2.5 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.5.0.22081)
-* [ArcGIS Pro 2.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.4.0.19948)
-* [ArcGIS Pro 2.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.3.0.15769)
-* [ArcGIS Pro 2.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.2.0.12813)
-* [ArcGIS Pro 2.1 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.1.0.10257)
-* [ArcGIS Pro 2.0 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.0.0.8933)
-* [ArcGIS Pro 1.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.4.0.7198)
-* [ArcGIS Pro 1.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.3.0.5861)
-* [ArcGIS Pro 1.2 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.2.0.5023)
-* [ArcGIS Pro 1.1 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/1.1.0.3318)
+* [ArcGIS Pro 2.7 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.7.0.26828)
+* [ArcGIS Pro 2.6 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.6.0.24783)
+* [ArcGIS Pro 2.5 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.5.0.22081)
+* [ArcGIS Pro 2.4 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.4.0.19948)
+* [ArcGIS Pro 2.3 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.3.0.15769)
+* [ArcGIS Pro 2.2 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.2.0.12813)
+* [ArcGIS Pro 2.1 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.1.0.10257)
+* [ArcGIS Pro 2.0 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.0.0.8933)
+* [ArcGIS Pro 1.4 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.4.0.7198)
+* [ArcGIS Pro 1.3 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.3.0.5861)
+* [ArcGIS Pro 1.2 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.2.0.5023)
+* [ArcGIS Pro 1.1 SDK for .NET](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/1.1.0.3318)
 
 
 ## Resources
@@ -335,7 +347,7 @@ Updates to the SDK Resources include, but are not limited to:
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.7.0.26828)
+* [ArcGIS Pro SDK icons](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.8.0.29751)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>
@@ -343,9 +355,13 @@ Updates to the SDK Resources include, but are not limited to:
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-second.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-second.png"/>
 </a></p>
-
-You can use the Pro SDK Icons as the image for your controls on the Pro Ribbon. Code snippet below provides the pack URI to be used in your add-in's config.daml.
+You can use the above Pro SDK Icons as the image for your controls on the Pro Ribbon. Code snippet below provides the pack URI to be used in your add-in's config.daml.
 
 ```xml
 <button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<ImageNameHere>"/>
 ```
+The icons below are new at ArcGIS Pro 2.8. To use these icons, download the Icons.zip from this link: [ArcGIS Pro SDK Icons](https://github.com/arcgis/arcgis-pro-sdk/releases/tag/2.8.0.29751)    
+<p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png" target="_blank">
+  <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png"/>
+</a></p>
+

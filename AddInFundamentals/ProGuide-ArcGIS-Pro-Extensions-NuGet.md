@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 #### ArcGIS Pro Extensions Nuget
@@ -25,7 +25,7 @@ Beginning with ArcGIS Pro 2.4, an ArcGIS Pro Extensions NuGet is available on th
 
 ### Introduction  
 
-NuGet packages are gaining in popularity within the .NET Developer community as a way to package and deploy libraries and to resolve assembly dependencies. The ArcGIS Pro Extensions NuGet contains all the Pro API assemblies needed to compile your Add-ins and Configurations and offers an alternate way to reference the ArcGIS Pro assemblies in your add-in and configuration over traditional file based references. To use the Nuget, simply delete out the existing Pro API assembly references and replace them with a reference to the Pro Nuget (per the installation instructions below). The guide will step you through the process of switching out the existing file based references with the Nuget as well as minimum requirements to use the Nuget and some additional benefits of using it as well.
+The ArcGIS Pro Extensions NuGet contains all the Pro API assemblies needed to compile your Add-ins and Configurations and offers an alternate way to reference the ArcGIS Pro assemblies in your add-in and configuration over traditional file based references. To use the Nuget, simply delete out the existing Pro API assembly references and replace them with a reference to the Pro Nuget (per the installation instructions below). The guide will step you through the process of switching out the existing file based references with the Nuget as well as minimum requirements to use the Nuget and some additional benefits of using it as well.
 
 ### Requirements  
 
@@ -38,7 +38,7 @@ The default NuGet Package Management format in Visual Studio needs to be `Packag
 
 ![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 
-This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the Nuget assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the Nuget assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default Nuget behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
+This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the Nuget assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the Nuget assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default Nuget behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
 
 ### Install instructions
 The following provides detailed instructions for installing the ArcGIS Pro Extensions NuGet with your Add-In or Configuration project.
@@ -68,7 +68,7 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 #### Signing Add-ins on a Build Server
 
 If you sign your add-in or configuration during the compilation process on your build server, you will also need `ArcGISSignAddIn.exe`. This executable is part of the standard ArcGIS Pro installation and is not included with the Nuget. To sign an add-in on a build server configuration, copy ArcGISSignAddIn.exe, and its two dependencies: DADFLib.dll and zlibwapi.dll, to your build server (the folder location is irrelevant just make sure they are copied together). Note: If you do not want to reference `ArcGISSignAddIn.exe` with a fully qualified path make sure whichever folder you copy it and its dependencies to gets added to the server's  `Path` environment variable.  
-Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/Esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. Unzip to a folder location of your choice and (optionally) add the location to the server's `Path` environment variable.
+Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/arcgis/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/arcgis/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. Unzip to a folder location of your choice and (optionally) add the location to the server's `Path` environment variable.
 
 ### Using the the ArcGIS Pro Extensions NuGet
 
@@ -110,9 +110,10 @@ If you have an add-in or configuration project that was created with an older ve
 1. Delete the references to the Esri.* Pro assemblies and install the ArcGIS Pro Extensions NuGet using the [Installation Instructions](#install-instructions).
 1. Build your project.
 
-Note: to maintain consistent Add-in desktop versioning you should change the `desktopVersion` in your add-in Config.daml to **2.4**. Consult [ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) for details.
+Note: to maintain consistent Add-in desktop versioning you should change the `desktopVersion` in your add-in Config.daml to **2.4**. Consult [ProConcepts Advanced Topics &quot;Add-in-versioning&quot;](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#add-in-versioning) for details.
 
-&#42;To use the Pro 2.5 Nuget or better you must also change your add-in project .Net Target Framework to **4.8**.
+* To use the Pro 2.5 Nuget or better you must also change your add-in project .Net Target Framework to **4.8**.
+* It is recommended to target the x64 platform when compiling add-ins with ArcGIS Pro 2.8.
 
 
 

@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7  
+Date:          3/29/2021
+ArcGIS Pro:    2.8  
 Visual Studio: 2017, 2019
  ```
 
@@ -138,7 +138,7 @@ When set to true, the `blockPerfMeter` attribute blocks users from being able to
 **CheckForUpdatesAtStartup**
 Default value: true
 
-When set to false, the `checkForUpdatesAtStartup` attribute prevents ArcGIS Pro from checking for updates when the application starts.
+When set to false, the `checkForUpdatesAtStartup` attribute unchecks the "Check for updates at startup" check box in the ArcGIS Pro backstage About tab.
 
 ### Configuration Child Elements
 
@@ -507,7 +507,7 @@ Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 #### OnExecuteCommand
 This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed.
 
-Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
+Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/arcgis/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
 
 ### Subscribing to Application Events
 

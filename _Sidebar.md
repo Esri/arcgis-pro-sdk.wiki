@@ -31,6 +31,7 @@
 * [ProGuide: Reusing ArcGIS Pro Commands](ProGuide-Reusing-Pro-Commands)
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
+* [ProGuide: Command Search](ProGuide-Command-Search)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
@@ -72,7 +73,7 @@
 
 * [ProSnippets: Content](ProSnippets-content)
 * [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters)
-* [ProConcepts: Project Items](ProConcepts-Content-and-Items)
+* [ProConcepts: Project Content and Items](ProConcepts-Content-and-Items)
 * [ProConcepts: Custom Items](ProConcepts-Custom-Items)
 * [ProGuide: Custom Items](ProGuide-Custom-Items)
 * [ProGuide: Custom browse dialog filters](ProGuide-Custom-Browse-Dialog-Filters)
@@ -112,11 +113,10 @@
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
+* [ProConcepts: DDL](ProConcepts-DDL)
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
-
-&nbsp;&nbsp;&nbsp;&nbsp;**DDL**<img src="https://Esri.github.io/arcgis-pro-sdk/images/prerelease.png" width="40%">
-* [ProConcepts: DDL](ProConcepts-DDL)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -166,6 +166,9 @@
 * [ProConcepts: Dimensions](ProConcepts-Dimensions)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**CIM**
+* [CIM Resources](CIM-Resources)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Graphics**
 * [ProSnippets: Graphics Layers](ProSnippets-GraphicsLayers)
@@ -248,7 +251,7 @@
 
 ### Reference
 
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)

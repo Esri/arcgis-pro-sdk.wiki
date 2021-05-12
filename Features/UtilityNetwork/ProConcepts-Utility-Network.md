@@ -6,7 +6,7 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          7/14/2020
-ArcGIS Pro:    2.7
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019  
 ```  
   
@@ -77,10 +77,10 @@ Visual Studio: 2017, 2019
 ## Introduction
 ### Overview
 
-* The utility network API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating domain networks, adding and deleting rules, and so on, need to use the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
+* The utility network API is a Data Manipulation Language (DML)-only API. This means that all schema creation and modification operations such as creating domain networks, adding and deleting rules, and so on, need to use the [geoprocessing API](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
 
 * Almost all of the methods in the utility network API should be called on the Main CIM Thread (MCT).
-The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
+The API reference documentation on the methods that need to run on the MCT are specified as such. These method calls should be wrapped inside the QueuedTask.Run call. Failure to do so will result in [ConstructedOnWrongThreadException](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic12.html) being thrown. See [Working with multithreading in ArcGIS Pro](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Framework#working-with-multithreading-in-arcgis-pro) to learn more.
 
 * In standard usage, access to a utility network takes place via services or with file geodatabases.  The utility network API is designed accordingly. Implications of this architecture are described throughout this topic as appropriate.
 
@@ -88,11 +88,11 @@ The API reference documentation on the methods that need to run on the MCT are s
 
 ### Resource Management
 
-Like the [geodatabase API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is often a services-based system, many of these resources actually exist on the server. 
+Like the [geodatabase API](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase), many objects in the managed utility network API use unmanaged resources (i.e. resources not managed by garbage collection) that must be explicitly released by the application. Unmanaged resources include file locks and database connections, among others. Since the utility network is often a services-based system, many of these resources actually exist on the server. 
 
 The preferred pattern to manage these underlying unmanaged resources is by calling Dispose once you are done using them. Dispose frees up the unmanaged resources, releasing any underlying file locks or active database connections (You can also use a “using” construct that will call Dispose for you - there are many examples of “using” in the Pro snippets and samples). 
 
-More information on these patterns, along with special cases that you should consider, can be found in the [resource management section of the geodatabase ProConcepts doc](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#resource-management).
+More information on these patterns, along with special cases that you should consider, can be found in the [resource management section of the geodatabase ProConcepts doc](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#resource-management).
 
 ### Namespaces and Extension Methods
 
@@ -105,7 +105,7 @@ There are some cases where the objects in `ArcGIS.Core.Data` need to integrate w
 
 These steps allow these extension methods to appear as if they were regular methods on utility network classes.  
 
-These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
+These extension methods are intended for use in ArcGIS Pro Add-ins, and cannot be used with [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) applications.
 
 ### Synchronous and Asynchronous Services
 
@@ -197,7 +197,7 @@ The `UtilityNetworkDefinition` class provides metadata information about the uti
 
 ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/utilitynetworkdefinition-class-diagram.png "UtilityNetworkDefinition class diagram")
 
-The `UtilityNetworkDefinition` class follows the same access pattern used by other [definition classes](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#definitions) in the geodatabase API.
+The `UtilityNetworkDefinition` class follows the same access pattern used by other [definition classes](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#definitions) in the geodatabase API.
 
 As with other definition classes, there are two options for accessing UtilityNetworkDefinition:
 
@@ -215,6 +215,9 @@ UtilityNetworkDefinition definition = utilityNetwork.GetDefinition();
 
 Most of the methods on this class are described in the sections that follow. Additional methods are detailed below:
 
+* `GetAssetGroupField()` returns the field name that stores the asset group of a row.
+* `GetAssetTypeField()` returns the field name that stores the asset type of a row.
+* `GetAssociationStatusField()` returns the field name of the association status field.
 * `GetAvailableCategories()` returns a list of the categories that have been set on the utility network using the Add Category geoprocessing tool. Categories are strings that serve as tags to identify asset types in a data model-independent fashion.
 * `GetSchemaVersion()` returns a string representation of the version of the utility network schema.
 * `GetServiceTerritoryEnvelope()` returns the extent of the utility network (that is, the extent of the service territory polygon, plus 10 percent).
@@ -275,6 +278,7 @@ Other subnetwork properties and methods on the `Tier` class are as follows:
 | GetEditModeForSubnetwork | Whether events are fired when updating subnetworks for this tier for a particular version type. Events control whether attribute rules fire. |
 | HasUpdateSubnetworkPolicy | Whether containers and structures are updated when updating subnetworks.|
 | IsDisjointSubnetworkSupported | A disjoint subnetwork contains at least one subnetwork controller that cannot be traversed from its other subnetwork controllers. If this property is false, and the subnetwork is disjointed, calling `Subnetwork.Update()` will result in an error. |
+| SubnetworkFieldName | The name of the field that stores the subnetwork name. |
 | TopologyType | The type of subnetworks that are supported. Valid values are `Radial`, and `Mesh`. |
 | TraceConfiguration | The [trace configuration](#trace-configuration) that was set by the Set Subnetwork Definition geoprocessing tool. |
 
@@ -512,7 +516,7 @@ There are a number of different overloads of this method:
 
 See the section [Synchronous and Asynchronous Services](#synchronous-and-asynchronous-services) for more information on the different invocation patterns. If using a file geodatabase, the invocation pattern is ignored.
 
-> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `ValidateNetworkTopology` base method on the `UtilityNetwork` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+> If writing a [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `ValidateNetworkTopology` base method on the `UtilityNetwork` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 Notably, fine-grained access to the topology network is not provided. For instance, you cannot traverse through a network one element at a time. Each operation would result in a query to the service, and performance and scalability would prove unacceptable. Instead, the utility network provides a [powerful tracing framework](#tracing) that removes the need for this kind of traversal.
 
@@ -521,7 +525,7 @@ Callers may be able to determine what rows are directly connected, attached, or 
 
 ## Associations
 
-The `UtilityNetwork` class contains methods that query and edit associations. For editing, the `UtilityNetwork` class provides methods to create and delete associations. These methods should be wrapped in a transaction like other [low-level editing methods.](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#editing-datastores)
+The `UtilityNetwork` class contains methods that query and edit associations. For editing, the `UtilityNetwork` class provides methods to create and delete associations. These methods should be wrapped in a transaction like other [low-level editing methods.](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase#editing-datastores)
 
 Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28850.html) and [`DeleteAssociation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28851.html) methods on the `UtilityNetwork` class.  These methods take an [`Association`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic17474.html) object as a parameter.
 
@@ -537,7 +541,7 @@ Associations are editing by using the [`AddAssociation()`](https://pro.arcgis.co
  
  The `IsContainmentVisible` property is only used with containment associations, and the the `PercentAlong` property is only used with junction-edge object midspan connectivity associations.
 
-> Although ideal for [stand-alone applications](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost), using these low-level methods are not recommended in an ArcGIS Pro Add-in. The map is not refreshed by these methods, and the undo/redo stack is not modified. See the [Editor integration](#editor-integration) section for higher-level editing methods designed to integrate with the Pro editor.
+> Although ideal for [stand-alone applications](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost), using these low-level methods are not recommended in an ArcGIS Pro Add-in. The map is not refreshed by these methods, and the undo/redo stack is not modified. See the [Editor integration](#editor-integration) section for higher-level editing methods designed to integrate with the Pro editor.
 
 The `GetAssociations()` method on the `UtilityNetwork` class allows associations to be returned, given a particular element.
 
@@ -563,7 +567,7 @@ The `SubnetworkManager` class contains a collection of subnetwork management met
 
 As subnetworks are created, edited, and deleted, they transition between a complex series of states. It's worth looking at the life cycle of a subnetwork to see how this works.
 
->The examples in this section show how to use the `EnableControllerInEditOperation` and `DisableControllerInEditOperation`, two [extension methods](#namespaces-and-extension-methods) on the `SubnetworkManager` class. These routines will refresh map views and create operations on the Pro operation stack. If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, the base routines `EnableController` and `DisableController` should be used instead.
+>The examples in this section show how to use the `EnableControllerInEditOperation` and `DisableControllerInEditOperation`, two [extension methods](#namespaces-and-extension-methods) on the `SubnetworkManager` class. These routines will refresh map views and create operations on the Pro operation stack. If writing a [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, the base routines `EnableController` and `DisableController` should be used instead.
 
 
 #### Subnetworks with only one subnetwork controller
@@ -672,7 +676,7 @@ mapView.Redraw(true);
 
 #### Subnetworks and transaction management
 
-The `SubnetworkManager.EnableControllerInEditOperation()` and `SubnetworkManager.DisableControllerInEditOperation()` extension methods perform their own transaction management. Because of this, they cannot be called from within another edit operation. In a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application the base `EnableController()` and `DisableController()` methods also perform their own transaction management. If called inside `Getodatabase.ApplyEdits()` an exception will be thrown.
+The `SubnetworkManager.EnableControllerInEditOperation()` and `SubnetworkManager.DisableControllerInEditOperation()` extension methods perform their own transaction management. Because of this, they cannot be called from within another edit operation. In a [CoreHost](https://github.com/arcgis/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application the base `EnableController()` and `DisableController()` methods also perform their own transaction management. If called inside `Getodatabase.ApplyEdits()` an exception will be thrown.
 
 The `Subnetwork.Update()` method has the same restrictions, and one more. Because the edits produced by this method cannot be undone, it cannot be called from within an edit transaction. All edits must be saved or reverted prior to calling this method.
 
@@ -809,6 +813,7 @@ The following table lists the basic properties in the TraceConfiguration object 
 
 | Property | Description |
 | -----------| ---------|
+| AllowIndeterminateFlow | Determines whether elements inside a loop are returned with subnetwork trace results. The default is true. |
 | IncludeContainers | Includes containers of trace results in the result set. `IncludeContainers` is recursive. If set to true, if a result element is inside a nested container, both containers are returned. The default is false. |
 | IncludeContent | Includes content of trace results in the result set. `IncludeContent` is recursive. If set to true, if a result element contains other elements that are themselves containers, the contents of the nested containers are also returned. The default is false. |
 | IncludeStructures | Includes structures with attachments that are trace results in the result set. The default is false.    |
@@ -1208,7 +1213,7 @@ The network diagrams API provides access to the network diagrams framework. It p
 * Retrieve the utility network network features related to a set of diagram features.
 * Code custom layouts on a network diagram.
 
-The network diagram does not provide functionality to create or configure diagram templates. These tasks can be accomplished using the [geoprocessing API](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
+The network diagram does not provide functionality to create or configure diagram templates. These tasks can be accomplished using the [geoprocessing API](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Geoprocessing).
 
 ### Diagram manager
 
@@ -1594,11 +1599,11 @@ This will cause the button to be enabled if a utility network is present in the 
 
 This old condition has been removed, and we recommend revisiting your code to make sure that it will continue to work with the new contract. If your code continues to use `esri_mapping_utilityNetworkLayerSelectedCondition`, your button will always be enabled with Pro 2.3 and later releases.
 
-For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Buttons).
+For more information on creating a button or other add-in, see the [conceptual documentation](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Buttons).
 
 ### Editor integration
 
-This section includes information about how to edit utility networks in ArcGIS Pro. It is highly recommended that you review the [Editor conceptual documentation](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Editing) before continuing with this section. Rather than being included in a geodatabase namespace, the classes introduced in this section belong to `ArcGIS.Desktop.Editing`.
+This section includes information about how to edit utility networks in ArcGIS Pro. It is highly recommended that you review the [Editor conceptual documentation](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProConcepts-Editing) before continuing with this section. Rather than being included in a geodatabase namespace, the classes introduced in this section belong to `ArcGIS.Desktop.Editing`.
 
 #### Editing associations with EditOperation
 The `EditOperation` class has been extended with methods to create and delete associations. New overloads to `EditOperation.Create()` and `EditOperation.Delete()` take association description objects. These objects describe a connectivity, containment, or structure attachment association to create or delete.

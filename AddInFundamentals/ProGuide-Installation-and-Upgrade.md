@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          11/24/2020
-ArcGIS Pro:    2.7
+Date:          3/29/2021
+ArcGIS Pro:    2.8
 Visual Studio: 2017, 2019
 ```
 
@@ -34,8 +34,8 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
 1. Choose the ArcGIS Pro SDK for .NET package and click the **Download** button. 
 1. ArcGIS Pro SDK for .NET will be scheduled for install when Visual Studio windows are closed. Click **Close** to dismiss the dialog and exit Visual Studio.  
     ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/SDK_Install_1.png "ArcGIS Pro SDK Install")  
-1. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the installation. 
-    ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-2.png "ArcGIS Pro SDK Install")    
+1. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the installation.  
+     ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-2.png "ArcGIS Pro SDK Install")    
 1. To install **ArcGIS Pro SDK for .NET (Utilities)** from the Visual Studio Marketplace, choose the ArcGIS Pro SDK for .NET (Utilities) package in the **Extensions and Update** (_Visual Studio 2017_) or **Manage Extensions** (_Visual Studio 2019_) dialog. Click the **Download** button. Install the ArcGIS Pro SDK for .NET (Utilities) package in the same manner explained above.  
 1. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio.  
     * _Visual Studio 2017:_  You should see an **ArcGIS** folder within the set of New Project templates for Visual C# and Visual Basic. 
@@ -46,7 +46,7 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
     ![ArcGIS_Pro_Addins_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
 Note: After installation, the Manage Extensions (Visual Studio 2019) or Extensions and Update (Visual Studio 2017) dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro SDK for .NET packages.
 
-See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.   
+See [ProGuide: Build your first add-in](https://github.com/arcgis/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.   
 
 ## Upgrade ArcGIS Pro SDK for .NET
 
