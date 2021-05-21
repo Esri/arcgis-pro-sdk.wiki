@@ -1570,7 +1570,7 @@ It should be noted that ApplyEdits is intended for editing outside ArcGIS Pro. F
 
 #### Editing with Insert Cursors
 
-If a stand-alone CoreHost application is inserting a large number of rows, use the [InsertCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28809.html) class. This is guaranteed to perform at least as good as the technique shown above. Depending on the kind of feature class or table being used, it has the potential to be many times faster. Some examples of tables that do *not* perform faster are annotation and dimensioning feature classes, tables that partipate in composite relationships, and tables with attachments.
+If a stand-alone CoreHost application is inserting a large number of rows, use the [InsertCursor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28917.html) class. This is guaranteed to perform at least as good as the technique shown above. Depending on the kind of feature class or table being used, it has the potential to be many times faster. Some examples of tables that do *not* perform faster are annotation and dimensioning feature classes, tables that partipate in composite relationships, and tables with attachments.
 
 ```cs
 geodatabase.ApplyEdits(() =>
