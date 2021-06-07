@@ -39,6 +39,7 @@
 * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
+* [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
 * [ProGuide: Regression Testing](ProGuide-Regression-Testing)
 
@@ -140,7 +141,7 @@
 
 * [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 * [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
-
+* [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
 --------------------------
 
 ### Layouts
