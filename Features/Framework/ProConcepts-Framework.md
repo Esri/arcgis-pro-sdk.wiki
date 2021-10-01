@@ -72,6 +72,7 @@ Visual Studio: 2017, 2019
   * [ChromiumWebBrowser](#chromiumwebbrowser)
     * [Custom Schemes](#custom-schemes)
   * [Circular animation](#circular-animation)
+  * [Info button](#info-button)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
   * [TabIndicator](#tabindicator)
