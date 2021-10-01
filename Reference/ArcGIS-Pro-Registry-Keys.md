@@ -89,7 +89,7 @@ A string value (REG_SZ) whose value is the path to a local directory or share to
 
 #### ConfigurationName
 
-A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified (whether on the command line or in the ArcGISPro.Config.xml.
+A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified.
 
 ### Settings <u>_Keys_</u>
 
