@@ -72,7 +72,6 @@ Visual Studio: 2017, 2019
   * [ChromiumWebBrowser](#chromiumwebbrowser)
     * [Custom Schemes](#custom-schemes)
   * [Circular animation](#circular-animation)
-  * [Info button](#info-button)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
   * [TabIndicator](#tabindicator)
@@ -2236,19 +2235,6 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ```
 
 ![CircularAnimation](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
-
-### Info button
-
-The [Info button control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic74500.html) is a 'more information' button showing a simple tooltip. 
-
-```xml
-xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-<controls:InfoButton Margin="5" Header="Max Scale" 
-                  Description="This is the maximum amount of detail available at that extent for vector tile layers"/>
-
-```
-
-![InfoButton](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
 
 ### Message label
 
