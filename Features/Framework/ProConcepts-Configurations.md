@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          3/29/2021
-ArcGIS Pro:    2.8  
+Date:          9/28/2021
+ArcGIS Pro:    2.9  
 Visual Studio: 2017, 2019
  ```
 
@@ -507,7 +507,7 @@ Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 #### OnExecuteCommand
 This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed.
 
-Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
+Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.
 
 ### Subscribing to Application Events
 

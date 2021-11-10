@@ -5,8 +5,8 @@ This document is an overview of approaches, best practices, and implementation c
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          3/29/2021 
-    ArcGIS Pro:    2.8  
+    Date:          9/28/2021 
+    ArcGIS Pro:    2.9  
     Visual Studio: 2017, 2019
 ```
 
@@ -34,14 +34,12 @@ This document covers common, high-level approaches for migrating traditional des
 
 The ArcGIS Pro SDK is released along with each new release of ArcGIS Pro.  The Pro SDK is based on the add-in extensibility pattern, first introduced with ArcGIS 10.0, and leverages modern Microsoft .NET features and patterns. These customizations known as "add-ins" are packaged within a single, compressed, zip file which can be easily shared and installed.  Add-ins are flexible, and can provide for different levels of customization which tailor ArcGIS Pro for specific users’ needs, such as providing a new set of custom Pro tools for a complex editing workflow, or a custom spatial analysis processing routine.
 
-This document is divided into four sections:
+This document is divided into three sections:
 * **Customization Patterns** – The common patterns for customizing ArcGIS Pro.  This includes approaches and considerations such as when to use an add-in or a solution configuration.
 
 * **Programming Patterns** – The main patterns used when programming with the Pro SDK, such as WPF, MVVM, and asynchronous programming.
 
-* **Learning ArcGIS Pro** – Tips and resources for learning ArcGIS Pro, as having a good understanding of Pro and its new capabilities is essential for your customization work.
-
-* **Learning the ArcGIS Pro SDK** – Tips and resources for learning the Pro SDK, with suggestions on the key concepts to focus on when getting started.
+* **Transitioning to ArcGIS Pro** – Tips and resources for learning ArcGIS Pro and the Pro SDK, with suggestions on getting started.
 
 
 
@@ -68,13 +66,15 @@ Still, when you require new Pro tools which involve interaction with maps, scene
 
 ### Add-in Patterns
 
-There are three customization patterns for Pro add-ins:
+There are four Pro extensibility patterns provided by the SDK:
 
-* Traditional add-ins (.esriAddinX file) – which provide extensive Pro customization capabilities
+* Traditional add-ins (.esriAddinX file) – which provide extensive Pro customization capabilities to build new tools and functionality.
 
-* Solution Configurations (.proConfigX file) – which provide the capabilities of traditional add-ins, plus additional start-up capabilities for custom branding, UI and user experience.
+* Solution Configurations (.proConfigX file) – which provide all the capabilities of traditional add-ins, plus additional customization of the Pro UI and user experience.
 
-* Plugin Data Sources (.esriPlugin) - a specialized add-in pattern which allows developers to wrap custom (unsupported) data sources to allow them to be used in Pro. Consult [ProConcepts Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase) and [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) for more information.
+* Plugin Data Sources (.esriPlugin) – a specialized add-in pattern which allows developers to build custom data source integration with Pro.  See the  [ProConcepts Plugin Datasources](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Plugin-Datasources) and the [ProGuide Plugin Datasource](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Plugin-Datasources) documents for more information.
+
+* CoreHost Applications – another specialized pattern which allows developers to build stand-alone WPF and console apps with a subset of the Pro assemblies, for 64-bit geodatabase and geometry access.  See the [ProConcepts CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) document for information and resources.
 
 The development of traditional add-ins are discussed in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework) document, which introduces foundational concepts for new developers.
 
@@ -88,7 +88,7 @@ Solution Configurations are discussed in detail in the [ProConcepts Configuratio
 
 * _Control over add-ins_ – you can choose how and which add-ins are loaded in Pro
 
-The following screenshot shows an example of a solution configuration, with a streamlined UI and workflow. This is the [ConfigWithMap solution configuration community sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) which is one of many [Pro SDK community samples](https://github.com/esri/arcgis-pro-sdk-community-samples) which are available for developers to build from.
+The following screenshot shows an example of a solution configuration, with a streamlined UI and workflow. This is the [ConfigWithMap solution configuration community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithMap) which is one of many [Pro SDK community samples](https://github.com/esri/arcgis-pro-sdk-community-samples) which are available for developers to build from.
 
 ![Pro Solution Configuration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Migrating-to-ArcGIS-Pro/ArcGIS%20Pro%20SDK%20-%20Solution%20configuration.jpg)
 
@@ -113,7 +113,7 @@ Configurations are intended for developers looking to provide a complete "soluti
 
 Although only one solution configuration can be used per Pro session, the same Pro session can include multiple add-ins.  This can provide more flexible extensibility options within your Pro sessions. Also, as a solution configuration can define the loading order of add-ins, this allows you another level of control over how those add-ins get used and displayed within the Pro UI.  
 
-This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.
+This brings up the topic of how to implement a solution with multiple add-ins, which you may want to do in order to enhance the capabilities of an existing add-in, or perhaps incrementally release functionality across a set of add-ins.  This is described in the [ProConcepts Advanced Topics](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics) document.
 
 ### Implementing Licensing
 
@@ -125,7 +125,7 @@ The two main approaches for implementing licensing on your add-ins and solution 
 If you would like to create an add-in licensing procedure specifically for ArcGIS Pro, the following options are available:  
 
 * Add-in:  Use the [IExtensionConfig](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10297.html) interface
-     * Resources:  [ProGuide: License Your Add-In](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
+     * Resources:  [ProGuide: License Your Add-In](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-License-Your-Add-in), and the [Licensing Community Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/Licensing)
 * Solution Configuration:  Use the [OnValidateLicense](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14872.html) method of the [ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) class
 
 If you plan to package and deploy your ArcMap customization with your ArcGIS Pro add-in, and you have already developed a licensing approach for your ArcMap customization, it may be possible to incorporate and leverage this licensing approach for the enabling of your new Pro add-in.
@@ -147,7 +147,7 @@ MVVM is a popular design pattern for XAML-based development and separates the UI
 
 Desktop Application Markup Language (DAML) is introduced and discussed in depth in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#introduction-to-daml-desktop-application-markup-language) document. DAML is defined in an add-in project's Config.daml file. It is used to declare the buttons, tools, menus, dockpanes, tabs, etc. that your add-in contains and will be used to customize the Pro UI.  Their implementation lives in separate "code-behind" files that are automatically added in to the project by the Pro SDK item templates.
 
-With the Config.daml, you can also develop contextual behavior in the Pro UI using States and Conditions.  These are introduced in their own section in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) document, and there is a walk-through provided in the [ProGuide Code Your Own States and Conditions](https://github.com/esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
+With the Config.daml, you can also develop contextual behavior in the Pro UI using States and Conditions.  These are introduced in their own section in the [ProConcepts Framework](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Framework#declaring-state-and-condition) document, and there is a walk-through provided in the [ProGuide Code Your Own States and Conditions](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Code-Your-Own-States-and-Conditions).
 
 ### Asynchronous Programming
 
@@ -171,7 +171,7 @@ The Pro SDK provides a number of styles, brushes, and colors that you can use in
 
 * [ProGuide – Applying Custom Styles](https://github.com/esri/arcgis-pro-sdk/wiki/proguide-applying-custom-styles) – This ProGuide provides a walk-through of custom styling to support both light and dark themes.
 
-* [Custom Styling community sample](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.
+* [Custom Styling community sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CustomStyling) – This community sample provides a dockpane with a custom Pro user control which has been styled to support both light and dark themes.
 
 
 ## Transitioning to ArcGIS Pro
@@ -215,17 +215,17 @@ The following is a list of the main Pro SDK learning resources:
 
 * [**Pro SDK Tutorials**](https://developers.arcgis.com/documentation/arcgis-add-ins-and-automation/arcgis-pro/#tutorials) - The Pro SDK tutorials offer an easy, walk-through format for getting started building add-ins with code samples.
 
-* [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – Samples are categorized by Pro functional area – Framework, Content, Editing, Geodatabase, Map Exploration and so on. Also, download the [sample dataset](https://github.com/esri/arcgis-pro-sdk-community-samples/releases) for use with the samples. There is a helpful guide on how to begin to use the samples [here](https://github.com/esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples).
+* [**Community Samples**](https://github.com/esri/arcgis-pro-sdk-community-samples) – Samples are categorized by Pro functional area – Framework, Content, Editing, Geodatabase, Map Exploration and so on. Also, download the [sample dataset](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) for use with the samples. There is a helpful guide on how to begin to use the samples [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/wiki/ProConcepts-ArcGIS-Pro-Add-in-Samples).
 
 * [**Pro SDK Snippets**](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets) – This is the full listing of code snippets (in this current github wiki) also by Pro functional area.
 
-* [**FAQ**](https://github.com/esri/arcgis-pro-sdk/wiki/FAQ) – Be sure to review the “Migration from 10x” section.
+* [**FAQ**](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ) – Be sure to review the “Migration from 10x” section.
 
 * [**The ArcGIS Pro SDK Group on the Esri Community**](https://community.esri.com/t5/arcgis-pro-sdk-questions/bd-p/arcgis-pro-sdk-questions) – This is the Pro SDK developer community space on the Esri Community.  Collaborate with the community, post your questions and search by keyword for existing threads from earlier posts which can help guide you to a quick answer.
 
 * [**API Reference**](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic1.html) – The complete ArcGIS Pro API reference.
 
-* [**Videos**](https://www.youtube.com/playlist?list=PLN5okgNxFYJoxDAoJCctC2QHZJlluUfQN) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel.
+* [**Videos**](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos) – The recordings of Pro SDK technical sessions at the Esri Developer Summit and User Conference are all available hosted on YouTube at the Esri Events channel. Links are found in the Pro SDK Group.
 
 * [**Formal Training**](https://www.esri.com/training/catalog/5875286780ac1ffc066b76e3/extending-arcgis-pro-with-add-ins/) – Instructor-led training is available in the 3-day Esri course "Extending ArcGIS Pro with Add-Ins".
 
@@ -241,7 +241,7 @@ An important opportunity for providing your feedback is after you have conducted
 
 ### The ArcGIS Marketplace
 
-A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAddIn), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
+A final note on the [ArcGIS Marketplace](https://marketplace.arcgis.com/) where ArcGIS solutions can be found.  The site now provides listings of [ArcGIS Pro add-ins](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAdd-In), and helpful information on [becoming a provider](http://doc.arcgis.com/en/marketplace/provider/become-a-provider.htm) and creating a listing.  If you are an Esri Partner and are interested in placing your Pro add-in on the ArcGIS Marketplace, contact your Esri partner manager for more information.
 
 
 

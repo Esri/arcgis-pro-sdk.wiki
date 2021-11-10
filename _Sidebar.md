@@ -6,6 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Requirements](Home#requirements)
+* [What's New for Developers at 2.9](#whats-new-for-developers-at-29)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
@@ -66,8 +67,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -100,6 +101,7 @@
 
 * [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
+* [ProConcepts: COGO](ProConcepts-COGO)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
@@ -113,12 +115,22 @@
 ### Geodatabase
 
 * [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
-* [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: DDL](ProConcepts-DDL)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
+
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
 * [ProGuide: Plugin Datasources](ProGuide-Plugin-Datasources)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Topology**
+
+* [ProSnippets: Topology](ProSnippets-Topology)
+* [ProConcepts: Topology](ProConcepts-Topology)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
+
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -142,6 +154,7 @@
 * [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 * [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
+
 --------------------------
 
 ### Layouts
@@ -150,7 +163,7 @@
 * [ProConcepts: Layouts](ProConcepts-Layouts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Reports**
-* [ProSnippets: Reports](ProSnippets-Report)
+* [ProSnippets: Reports](ProSnippets-Reports)
 * [ProConcepts: Reports](ProConcepts-Reports)
 
 --------------------------
@@ -240,7 +253,7 @@
 ### Utility Network
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 --------------------------
 

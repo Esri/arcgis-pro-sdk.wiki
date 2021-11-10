@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:         04/08/2020
-ArcGIS Pro:    2.8
+Date:          09/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -29,6 +29,7 @@ Visual Studio: 2017, 2019
   * [Shapefile](#shapefile)<br>
     * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
     * [Field and index restrictions](#field-and-index-restrictions)
+  * [CAD Files](#cad-files)
 * [Working with feature data](#working-with-feature-data)<br>
   * [Datasets](#datasets)<br>
     * [Table](#table) <br>
@@ -472,6 +473,23 @@ Shapefiles are restricted in the types of fields that can be used relative to a 
 * Raster
 
 Additionally, field names are restricted to 10 characters, and, as previously mentioned, alias and model names are not supported.
+
+### CAD Files
+
+The Pro SDK also supports CAD file workspaces, created from a directory containing CAD files.  CAD datasets are read-only, and are based on a single DXF, DWG or DGN file.  CAD files may be related to ancillary files for spatial references (PRJ) or coordinate transformations (WLD).  
+
+A CAD file workspace can be opened using the [FileSystemDatastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15342.html) constructor, which takes a [FileSystemConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15333.html) whose constructor is specified as [FileSystemDatastoreType.Cad](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15327.html):
+
+```cs
+FileSystemConnectionPath connectionPath = new FileSystemConnectionPath(new Uri("path\\to\\CAD \\directory"), FileSystemDatastoreType.Cad);
+FileSystemDatastore cadDatastore = new FileSystemDatastore(connectionPath);
+```
+
+The [OpenDataset&lt;T&gt;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15345.html) generic method can be used to open a a particular CAD file as a [`CadDataset`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73155.html).  _T_ must be _CadDataset_.  If T is any other types, an InvalidOperationException will be thrown. 
+
+CAD datasets are interpreted by default into POINTS, POLYLINES, POLYGON, MULTIPATCH and ANNOTATION feature classes based on their geometric type.  Feature attributes are assembled from select CAD entity properties into memory as a virtual table.  The source geometry may be included in more than one of the default feature classes. For example, all of the features in the POLYGONS feature class are also represented in the POLYLINES feature class.  In the case of AutoCAD files, the DWG file might contain explicit ArcGIS feature classes that were created with ArcGIS for AutoCAD or from data exported from ArcGIS Desktop.  In this case feature attributes are encoded from the original GIS feature attribute data, or GIS data added from ArcGIS for AutoCAD.
+
+Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic15344.html), which returns a [`CadDatasetDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73165.html) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
 
 ## Working with feature data
 

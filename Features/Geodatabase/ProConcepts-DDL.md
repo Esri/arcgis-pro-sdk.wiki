@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:         10/07/20
-ArcGIS Pro:    2.8
+Date:          09/28/2021
+ArcGIS Pro:    2.9
 Visual Studio: 2017, 2019
 ```
 
@@ -24,8 +24,12 @@ Visual Studio: 2017, 2019
   * [Deleting Tables and Feature Classes](#deleting-tables-and-feature-classes)<br>
 * [Domains](#domains)<br>
 * [Feature Datasets](#feature-datasets)<br>
+* [Annotation](#Annotation)<br> 
+    * [Creating Annotation Feature Classes](#creating-annotation-feature-classes)<br>
+    * [Deleting Annotation Feature Classes](#deleting-annotation-feature-classes)<br>
 * [Geodatabases](#geodatabases)<br>
   * [File Geodatabases](#file-geodatabases)<br>
+  * [Mobile Geodatabases](#mobile-geodatabases)<br>
   * [Memory Geodatabases](#memory-geodatabases)<br>
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
@@ -39,15 +43,16 @@ Visual Studio: 2017, 2019
 
 The ArcGIS Pro SDK provides a limited amount of geodatabase DDL (data definitnion language) functionality.
 
-The following functionality is available on the specified geodatabase types.
+The following functionalities are available on the specified geodatabase types.
 
-| Capability | File Geodatabase | Enterprise Geodatabase | Memory Geodatabase |
-| -----------| ---------| -------- | -------- |
-| Creating, modifying, renaming, and deleting tables | ✔ | ✔ | ✔ |
-| Creating, modifying, renaming, and deleting feature classes | ✔ | ✔ | ✔ |
-| Creating, renaming, and deleting feature datasets; moving feature classes into and out of feature datasets | ✔ | ✔ | |
-| Creating and deleting domains | ✔ | ✔ | ✔ |
-| Creating and deleting geodatabases | ✔ | | ✔ |
+| Capability | File Geodatabase | Mobile Geodatabase | Enterprise Geodatabase | Memory Geodatabase |
+| -----------| -----------------| -------------------| ---------------------- | ------------------ |
+| Creating, modifying, renaming, and deleting tables |✔ | ✔ | ✔ | ✔ |
+| Creating, modifying, renaming, and deleting feature classes | ✔ | ✔ | ✔ | ✔ |
+| Creating, renaming, and deleting feature datasets; moving feature classes into and out of feature datasets | ✔ | ✔ | ✔ | |
+| Creating and deleting domains | ✔ | ✔ | ✔ | ✔ |
+| Creating and deleting annotation feature classes | ✔ | ✔ | ✔ | |
+| Creating and deleting geodatabases | ✔ | ✔ | | ✔ |
 
 No DDL operations are supported on other geodatabase or datastore types.  
 
@@ -109,7 +114,7 @@ Each `Create` method returns a `Token` object.  These tokens are used when you n
 
 The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects.  
 
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
 
@@ -127,7 +132,7 @@ inspectionResultsFieldDescription.AliasName = "Inspection Results";
 
 After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) object representing the definition of the table itself.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html) is used to actually create the table.
 
@@ -153,7 +158,7 @@ Although shown above, an ObjectID field is automatically added if one is not pas
 
 Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40936.html) object to represent the defintion of the shape field.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 `ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html) of an existing feature class.
 
@@ -343,6 +348,173 @@ Existing feature classes can be added and removed from a feature dataset using [
 
 Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html).
 
+## Annotation
+
+### Creating Annotation Feature Classes
+The DDL API also supports the creation of annotation feature classes. Similar to [creating tables and feature classes](#creating-tables-and-feature-classes), creation of the annotation feature class begins with a list of `FieldDescription` objects and a `ShapeDescription` object.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+
+```
+// Create fields
+FieldDescription pipeGlobalID = FieldDescription.CreateGlobalIDField();
+FieldDescription name = FieldDescription.CreateStringField("PipeName", 255);
+
+// Create a list of all field descriptions
+List<FieldDescription> fieldDescriptions = new List<FieldDescription> { pipeGlobalID, name };
+
+// Create a ShapeDescription object
+ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, spatialReference);
+```
+
+After that, create a general placement properties object for the appropriate label engine.
+
+This example shows how a 	[`CIMMaplexGeneralPlacementProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic2956.html) object can be used:
+```
+CIMMaplexGeneralPlacementProperties maplexGeneralPlacementProperties =  new CIMMaplexGeneralPlacementProperties
+  {
+    AllowBorderOverlap = true,
+    PlacementQuality = MaplexQualityType.High,
+    DrawUnplacedLabels = true,
+    InvertedLabelTolerance = 1.0,
+    RotateLabelWithDisplay = true,
+    UnplacedLabelColor = new CIMRGBColor { R = 0, G = 255, B = 0, Alpha = 0.5f } 
+  };
+```
+
+This example shows how a [`CIMStandardGeneralPlacementProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic5305.html) object can be used:
+```
+CIMStandardGeneralPlacementProperties standardGeneralPlacementProperties =  new CIMStandardGeneralPlacementProperties
+  {
+    DrawUnplacedLabels = true,
+    InvertedLabelTolerance = 3.0,
+    RotateLabelWithDisplay = true,
+    UnplacedLabelColor = new CIMRGBColor { R = 255, G = 0, B = 0, Alpha = 0.5f } 
+  };
+```
+
+Next, create a set of annotation label classes that describe how text labels should be created. This example shows creating a label object that uses green Tahoma text:
+
+```
+CIMLabelClass greenLabelClass = new CIMLabelClass
+{
+Name = "Green",
+ExpressionTitle = "Expression-Green",
+ExpressionEngine = LabelExpressionEngine.Arcade,
+Expression = "$feature.OBJECTID",
+ID = 1,
+Priority = 0,
+Visibility = true,
+TextSymbol = new CIMSymbolReference
+{
+  Symbol = new CIMTextSymbol()
+  {
+	Angle = 45,
+	FontType = FontType.Type1,
+	FontFamilyName = "Tahoma",
+	FontEffects = FontEffects.Normal,
+	HaloSize = 2.0,
+
+	Symbol = new CIMPolygonSymbol
+	{
+	  SymbolLayers = new CIMSymbolLayer[]
+	  {
+		new CIMSolidFill
+		{
+		  Color = CIMColor.CreateRGBColor(0, 255, 0)
+		}
+	  },
+	  UseRealWorldSymbolSizes = true
+	}
+  },
+  MaxScale = 0,
+  MinScale = 0,
+  SymbolName = "TextSymbol-Green"
+},
+StandardLabelPlacementProperties = new CIMStandardLabelPlacementProperties
+{
+  AllowOverlappingLabels = true,
+  LineOffset = 1.0
+},
+MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
+{
+  AlignLabelToLineDirection = true,
+  AvoidPolygonHoles = true
+}
+};
+```
+Create additional `CIMLabelClass` objects as needed, and add them to a list ([This snippet](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class) shows a longer example).
+
+```
+// Create a list of CIM label classes
+List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
+```
+
+Finally, create an [`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73181.html) and build the annotation feature class using the same DDL create operation pattern described above:
+
+```
+// Create an annotation feature class description object to describe the annotation feature class to create
+AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription("WaterPipeAnnotation", fieldDescriptions, shapeDescription, maplexGeneralPlacementProperties, labelClasses)
+{
+  IsAutoCreate = true,
+  IsSymbolIDRequired = false,
+  IsUpdatedOnShapeChange = true
+};
+
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Add the creation of the Cities annotation feature class to the list of DDL tasks
+schemaBuilder.Create(annotationFeatureClassDescription);
+
+// Execute the DDL
+schemaBuilder.Build();
+```
+
+To create a feature-linked annotation feature class, the `FeatureClassDescription` of the linked feature class should be passed during `AnnotationFeatureClassDescription` creation.
+
+```
+// Create fields for linked feature class 
+FieldDescription waterPipeGlobalID = FieldDescription.CreateGlobalIDField();
+FieldDescription pipeName = FieldDescription.CreateStringField("PipeName", 255);
+
+// Create a list of water pipe field descriptions
+List<FieldDescription> pipeFieldDescriptions = new List<FieldDescription> { waterPipeGlobalID, pipeName };
+
+// Create a linked feature class description
+FeatureClassDescription linkedFeatureClassDescription = new FeatureClassDescription("WaterPipe", pipeFieldDescriptions,
+new ShapeDescription(GeometryType.Polygon, spatialReference));
+
+// Add the creation of the linked feature class to the list of DDL tasks
+FeatureClassToken linkedFeatureClassToken = schemaBuilder.Create(linkedFeatureClassDescription);
+
+// Create a feature-linked annotation feature class description object 
+AnnotationFeatureClassDescription annotationFeatureClassDescription =new AnnotationFeatureClassDescription(annotationFeatureClassName, 
+fieldDescriptions, shapeDescription,  maplexGeneralPlacementProperties, labelClasses, new FeatureClassDescription(linkedFeatureClassToken))
+{
+  IsAutoCreate = true,
+  IsSymbolIDRequired = false,
+  IsUpdatedOnShapeChange = true
+}; 
+```
+
+### Deleting Annotation Feature Classes
+Like [tables and feature classes](#deleting-tables-and-feature-classes), the annotation feature classes can be deleted using the same DDL delete operation pattern. First, create an `AnnotationFeatureClassDescription` object and then call `SchemaBuilder.Delete`:
+
+```
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Createa an AnnotationFeatureDescription object
+AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClass.GetDefinition());
+
+//Add the deletion of annotation feature class to the list of DDL tasks
+schemaBuilder.Delete(annotationFeatureClassDescription);
+
+// Execute the DDL
+schemaBuilder.Build();
+```
+
 ## Geodatabases
 
 ### File Geodatabases
@@ -350,6 +522,11 @@ Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://
 Creating and deleting file geodatabases follow a slightly different pattern than the other DDL operations.  Static routines on the `SchemaBuilder` class called [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) are used to create and delete file geodatabases. Both routines take a [`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) as an argument.
 
 If a file geodatabase is in use, it cannot be deleted.  All geodatabase objects that refer to the file geodatabase, or datasets or rows within it, must be disposed prior to deletion.
+
+### Mobile Geodatabases
+Creating and deleting mobile geodatabases follow a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72301.html) as an argument.
+
+Like a file geodatabase, a mobile geodatabase cannot be deleted if it is in use. All geodatabase objects that refer to the mobile geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 
 ### Memory Geodatabases
 
