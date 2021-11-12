@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Requirements](Home#requirements)
-* [What's New for Developers at 2.9](#whats-new-for-developers-at-29)
+* [What's New for Developers at 2.9](Home#whats-new-for-developers-at-29)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
 * [Getting started](Home#getting-started) 
 * [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
