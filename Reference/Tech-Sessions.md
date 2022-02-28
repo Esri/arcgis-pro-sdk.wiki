@@ -5,7 +5,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2022 Palm Springs
 
-* [Coming soon](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ComingSoon.jpg) 
+* [Coming soon](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions) 
 
 #### 2021 Palm Springs
 
