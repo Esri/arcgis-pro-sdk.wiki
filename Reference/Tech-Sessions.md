@@ -5,7 +5,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2022 Palm Springs
 
-* [Coming soon](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions) 
+* [Editing - Understanding the SketchTool](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/EditingUnderstandingTheSketchTool.zip) 
 
 #### 2021 Palm Springs
 
