@@ -5,8 +5,11 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2022 Palm Springs
 
-* [Editing Understanding the SketchTool](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/EditingUnderstandingTheSketchTool.zip) 
-* [ProSDK Using Graphic Elements with Maps and Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/ProSDKUsingGraphicElementswithMapsandLayouts.zip) 
+* [Editing Understanding the SketchTool](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/EditingUnderstandingTheSketchTool.zip) 
+* [Using Graphic Elements with Maps and Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ProSDKUsingGraphicElementswithMapsandLayouts.zip) 
+* [COGO API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/COGOAPI.zip) 
+* [Layout](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Layout.zip) 
+* [Approaches for Pro Extensibility](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
 
 #### 2021 Palm Springs
 
