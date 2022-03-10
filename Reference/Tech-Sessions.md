@@ -6,10 +6,14 @@ This document provides links to down-loadable material covering any of the **Arc
 #### 2022 Palm Springs
 
 * [Editing Understanding the SketchTool](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/EditingUnderstandingTheSketchTool.zip) 
-* [Using Graphic Elements with Maps and Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ProSDKUsingGraphicElementswithMapsandLayouts.zip) 
+* [Using Graphic Elements with Maps and Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/UsingGraphicElementswithMapsandLayouts.zip) 
 * [COGO API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/COGOAPI.zip) 
 * [Layout](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Layout.zip) 
 * [Approaches for Pro Extensibility](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
+* [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+* [Improving Your Dockpane and ProWindow Design Patterns](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ImprovingYourDockpaneandProWindowDesignPatterns.zip) 
+* [What's New in the Utility Network and GDB APIs](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
+* [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ParcelFabricAPI.zip) 
 
 #### 2021 Palm Springs
 
