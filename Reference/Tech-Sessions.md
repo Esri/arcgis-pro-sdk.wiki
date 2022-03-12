@@ -11,9 +11,10 @@ This document provides links to down-loadable material covering any of the **Arc
 * [Layout](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Layout.zip) 
 * [Approaches for Pro Extensibility](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
 * [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ParcelFabricAPI.zip) 
-* [Improving Your Dockpane and ProWindow Design Patterns](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ImprovingYourDockpaneandProWindowDesignPatterns.zip) 
+* [Improving Your Dockpane and ProWindow Design Patterns](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ImprovingYourDockpaneandProWindow.zip) 
 * [What's New in the Utility Network and GDB APIs](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
 * [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+* [Demo Theater WebView Browser Control and Webview2](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
 
 #### 2021 Palm Springs
 
