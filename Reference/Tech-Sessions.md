@@ -14,7 +14,12 @@ This document provides links to down-loadable material covering any of the **Arc
 * [Improving Your Dockpane and ProWindow Design Patterns](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ImprovingYourDockpaneandProWindow.zip) 
 * [What's New in the Utility Network and GDB APIs](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
 * [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/ParcelFabricAPI.zip) 
-* [Demo Theater WebView Browser Control and Webview2](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
+##### Demo Theater  
+* [WebView Browser Control and Webview2](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
+##### Plenary Demos  
+* [Module Add-in and Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Plenary/AddIn_Cofigurations.zip) 
+* [Graphic Elements Symbol Picker](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Plenary/GraphicElementSymbolPicker.zip) 
+* [Utility Network Workflow](https://github.com/Esri/arcgis-pro-sdk/wiki/Tech-Sessions/2022/PalmSprings/Plenary/PlenaryUtilityNetworkDemo.zip) 
 
 #### 2021 Palm Springs
 
