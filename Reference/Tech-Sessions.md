@@ -5,21 +5,21 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2022 Palm Springs
 
-* [Editing: Understanding the SketchTool](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/EditingUnderstandingTheSketchTool.zip) 
-* [Using Graphic Elements with Maps and Layouts](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/UsingGraphicElementswithMapsandLayouts.zip) 
-* [COGO API](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/COGOAPI.zip) 
-* [Layout](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/Layout.zip) 
-* [Approaches for Pro Extensibility](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
-* [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
-* [Improving Your Dockpane and ProWindow Design Patterns](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/ImprovingYourDockpaneandProWindow.zip) 
-* [What's New in the Utility Network and GDB APIs](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
-* [Parcel Fabric API](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+* [Editing: Understanding the SketchTool](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/EditingUnderstandingTheSketchTool.zip) 
+* [Using Graphic Elements with Maps and Layouts](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/UsingGraphicElementswithMapsandLayouts.zip) 
+* [COGO API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/COGOAPI.zip) 
+* [Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Layout.zip) 
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ApproachesforProExtensibility.zip) 
+* [Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
+* [Improving Your Dockpane and ProWindow Design Patterns](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ImprovingYourDockpaneandProWindow.zip) 
+* [What's New in the Utility Network and GDB APIs](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/WhatsNewintheUNandGDBAPIs.zip) 
+* [Parcel Fabric API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/ParcelFabricAPI.zip) 
 ##### Demo Theater  
-* [WebView Browser Control and Webview2](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
+* [WebView Browser Control and Webview2](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/WebViewBrowserControlandWebview2.zip) 
 ##### Plenary Demos  
-* [Module Add-in and Managed Configuration](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/Plenary/AddIn_Cofigurations.zip) 
-* [Graphic Elements Symbol Picker](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/Plenary/GraphicElementSymbolPicker.zip) 
-* [Utility Network Workflow](https://github.com/Esri/arcgis-pro-sdk/blob/gh-pages/techsessions/2022/PalmSprings/Plenary/PlenaryUtilityNetworkDemo.zip) 
+* [Module Add-in and Managed Configuration](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/AddIn_Cofigurations.zip) 
+* [Graphic Elements Symbol Picker](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/GraphicElementSymbolPicker.zip) 
+* [Utility Network Workflow](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Plenary/PlenaryUtilityNetworkDemo.zip) 
 
 #### 2021 Palm Springs
 
