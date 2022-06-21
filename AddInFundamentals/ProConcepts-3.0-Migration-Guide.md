@@ -19,6 +19,7 @@ Visual Studio: 2022
   * [Forwards Compatibility](#forwards-compatibility)
   * [Registering addins](#registering-addins)
   * [Add-in and Configuration Does Not Load](#add-in-and-configuration-does-not-load)
+  * [Build Server use of ArcGISSignAddIn.exe](#build-server-use-of-arcgissignaddinexe)
 * [Migrating to Pro 3.0](#migrating-to-pro-30)
   * [Install Pro and the Pro SDK for 3.0](#install-pro-and-the-pro-sdk-for-30)
   * [Step 1 Conversion](#step-1-conversion)
@@ -101,6 +102,12 @@ In many cases you may already have add-ins or configurations installed on your m
 ![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
 
 &#42;Core host applications must be migrated but they are not loaded by, nor registered with, Pro.
+
+### Build Server use of ArcGISSignAddIn.exe
+
+Note: per [ProConcepts Advanced Topics, manual configuration of a build server](ProConcepts-Advanced-Topics#method-2-manual-configuration-of-build-server), configuring a build server to use ArcGISSignAddIn.exe at 2.x (without installing ArcGIS Pro) required that the DADFLib.dll and zlibwap.dlls also be available in the server's Pro bin folder being referenced (for compilation purposes).
+
+At 3.0, to sign the add-in using ArcGISSignAddIn.exe, _now_ copy ArcGISSignAddIn.exe, ArcGISSignAddIn.dll, ArcGISSignAddIn.runtimeconfig.json and DADFLib.dll to your server's Pro bin folder. Refer to the previously mentioned [ProConcepts Advanced Topics](ProConcepts-Advanced-Topics#method-2-manual-configuration-of-build-server) for more information.
 
 ## Migrating to Pro 3.0
 
