@@ -1004,7 +1004,7 @@ This snippet shows the implementation of a GDBItemHelper class that can be used 
       }
       else if (extension == ".shp") {
          var shapePath = System.IO.Path.GetDirectoryName(gdbPath);
-         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(																																 
+         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(
                                                         new Uri(shapePath), 
                                                         FileSystemDatastoreType.Shapefile))) {
            return shape.OpenDataset<FeatureClass>(item.Name);
