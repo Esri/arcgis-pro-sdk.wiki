@@ -11,7 +11,7 @@ Visual Studio: 2022
 
 An ArcGIS Pro Extensions30 NuGet ([Esri.ArcGISPro.Extensions30](https://www.nuget.org/packages/Esri.ArcGISPro.Extensions30)) is available on the NuGet Gallery. The Pro NuGet contains all the Pro API assemblies needed to compile your Add-ins and Configurations. Use of file-based references will work in your Add-ins without change and we will continue to use file-based references as the default behavior of the Pro SDK templates when creating new Add-ins. 
 
-**Note:** At ArcGIS Pro 3.0, the ArcGIS Pro extensions NuGet has been renamed to Esri.ArcGISPro.Extensions30.  If you are migrating an Add-in or Configuration from 2.x to 3.0 using the [Pro Migration tool](https://github.com/Essri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide#migrating-to-pro-30), and if the project includes the 2.x NuGet, the NuGet will be automatically updated to Esri.ArcGISPro.Extensions30.
+**Note:** At ArcGIS Pro 3.0, there is a new ArcGIS Pro extensions NuGet called Esri.ArcGISPro.Extensions30.  If you are migrating an Add-in or Configuration from 2.x to 3.0 using the [Pro Migration tool](ProConcepts-3.0-Migration-Guide#migrating-to-pro-30), and if the project includes the 2.x NuGet, the NuGet reference will be automatically be updated to Esri.ArcGISPro.Extensions30.
 
 ##### In this topic
 
@@ -34,7 +34,7 @@ The ArcGIS Pro Extensions30 NuGet will only work with the NuGet Package Manageme
 
 The NuGet Package Management format in Visual Studio needs to be `PackageReference` in order for the ArcGIS Pro Assemblies in the NuGet to be included correctly as references in your add-in or configuration project (the default is `Packages.config` which is incorrect). Within Visual Studio Select "Tools-&gt;Options-&gt;NuGet Package Manager-&gt;General" and change the Default package management format to `PackageReference`:
 
-![PackageReference](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
+![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 
 This is also covered in Step 4 of the install instructions below. Use of `PackageReference` as the default Package Management format mimics the same semantics for the NuGet assemblies as if `Copy Local=False` were set on the individual assemblies directly. We (you) do **not** want copies of the NuGet assemblies copied into the local add-in Visual Studio project and the Pro assembly cache i.e. `Copy Local=True` semantics which is the default NuGet behavior if the Package Management format is set to `Packages.config`.  Refer to [ArcGIS Pro Assembly references in your project](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Advanced-Topics#arcgis-pro-assembly-references-in-your-project) for more information on Pro API assembly references and Copy Local.
 
@@ -65,7 +65,8 @@ The following provides detailed instructions for installing the ArcGIS Pro Exten
 
 #### Signing Add-ins on a Build Server
 
-If you sign your add-in or configuration during the compilation process on your build server, you will also need `ArcGISSignAddIn.exe`. This executable is part of the standard ArcGIS Pro installation and is not included with the NuGet. To sign an add-in on a build server configuration, copy ArcGISSignAddIn.exe, and its two dependencies: DADFLib.dll and zlibwapi.dll, to your build server (the folder location is irrelevant just make sure they are copied together). Note: If you do not want to reference `ArcGISSignAddIn.exe` with a fully qualified path make sure whichever folder you copy it and its dependencies to gets added to the server's  `Path` environment variable.  
+If you sign your add-in or configuration during the compilation process on your build server, you will also need `ArcGISSignAddIn.exe`. This executable is part of the standard ArcGIS Pro installation and is not included with the NuGet. To sign an add-in on a build server configuration, copy ArcGISSignAddIn.exe, ArcGISSignAddIn.dll, ArcGISSignAddIn.runtimeconfig.json and DADFLib.dll to your build server bin folder (the folder location is irrelevant just make sure they are copied together). Note: If you do not want to reference `ArcGISSignAddIn.exe` with a fully qualified path make sure whichever folder you copy it and its dependencies to gets added to the server's `Path` environment variable.  
+
 Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esri/arcgis-pro-sdk/releases) file from the [ArcGIS Pro SDK Resource download location](https://github.com/Esri/arcgis-pro-sdk/releases).  This zip file contains the files you will need to sign the add-in/configuration on a build server. Unzip to a folder location of your choice and (optionally) add the location to the server's `Path` environment variable.
 
 ### Using the the ArcGIS Pro Extensions30 NuGet
