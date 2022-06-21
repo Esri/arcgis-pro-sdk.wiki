@@ -147,7 +147,7 @@ Assuming "Yes" is selected, the conversion utility performs the relevant convers
 * For plugins, the `language` attribute will have been changed to `CLR:PluginDS`.
 * Build Action "AddinContent" will have been changed to Build Action "Content" &#40;refer to [AddinContent](#addincontent) for more information&#41;
 * Custom Targets are copied over unchanged except for `<Target Name="AfterBuild" ...>`. It will be changed to `<Target Name="SignAddin" ...>`.
-* Pro SDK Nuget references are copied to the new project however it will still be referencing the 2.x Nuget. Use "Manage Nuget Packages" within Visual Studio to update the reference to 3.0.
+* Pro SDK Nuget references are updated to the reference the 3.0 Nuget. Refer to [ProGuide ArcGIS Pro Extensions Nuget](ProGuide-ArcGIS-Pro-Extensions-NuGet) for more information on the 3.0 Pro SDK Nuget.
 * Project xaml resource dictionaries will have been changed from Build Action "Resource" to Build Action "Page"
 * External links will remain as external links
 * 3rd party DLL references are not converted. They must be added back by hand, as needed.&#42;
@@ -220,18 +220,6 @@ If your addin or configuration is using a `<Target Name="AfterBuild" ...>` eleme
 All other `<Target ...>` elements are copied over unchanged. The contents of **all** Target elements, to include the above mentioned `<Target Name="AfterBuild" ...>`, are also copied over unchanged (eg any `<Exec ...>` elements). These may or may not need to be modified by hand depending on the idiosyncracies of the Target content itself relevant to .NET.
 
 For more information on the use of a Target element with MSBuild consult [Target Element - MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/target-element-msbuild?view=vs-2022)
-
-#### Pro SDK Nuget Reference
-
-References to the Pro SDK Nuget are copied over to the new .NET project. However, the reference will still point to the original 2.x reference (which ever version it was previously referencing in the migrated .NET Framework project):
-
-![nuget-reference.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/nuget-reference.png "Pro SDK Nuget Reference")
-
-A line item (in red) will also be added to the migration status report identifying the need to update the reference:
-
-![migrate-report.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/migrate-report.png "Migration Status Report")
-
-Use the Visual Studio Nuget Manager to update the Pro SDK Nuget to the correct reference 3.x reference.
 
 #### Other Custom Content
 
