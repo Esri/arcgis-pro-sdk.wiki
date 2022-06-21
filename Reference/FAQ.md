@@ -289,7 +289,7 @@ A detailed procedure is provided in the [ProConcepts 3.0 Migration-Guide](ProCon
 
 ArcGIS Pro 3.0 was a breaking change release. Some of its types and members were changed and deprecated types and members were deleted. You will need to fix any compiler errors in your code. Please consult the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide) for more details.
 
-#### Because strong names its .NET assemblies do I need to strong name my add-in or configuration?
+#### Because ArcGIS Pro strong names its .NET assemblies do I need to strong name my add-in or configuration?
 
 No. A weak-named assembly can reference other weak-named _or_ strong named assemblies.
 
