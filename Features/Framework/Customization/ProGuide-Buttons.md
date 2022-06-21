@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/11/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 This ProGuide explains the step by step process on how to declare a button. However this is for reference only. **The recommended approach is to run the [button item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -89,7 +89,7 @@ In addition to controlling the enabled state of a button, you can also add a cus
 </controls>
 ```
  
-![Disabled tooltip](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
+![Disabled tooltip](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
 
 ### Set the extended caption for a button
 Many captions are ambiguous and duplicated many times, for example, Format. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
@@ -113,10 +113,10 @@ The ribbon control allows keyboard access to ribbon tabs, groups and items by me
 Using the ALT key you can see the key tips associated with various tabs and buttons. 
 
 Key tips for the application (using ALT)
-![keytips](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
+![keytips](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
 
-Key tips for the View tab (using ALT+V)<br>
-![keytips_ViewTab](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
+Key tips for the Add-Intab (using ALT+Z)<br>
+![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 
 ### Preload a button
@@ -205,14 +205,15 @@ Delete operations can be achieved using the delete prefix. In the example below,
 ```
 
 ### Position a button into a group owned by a different module
-Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module; as this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group. 
+Use the _updateGroup_ and _insertButton_ elements to add a button into a group owned by a different module. As this is an update operation your DAML needs an _updateModule_ element, referencing the appropriate module to which the group belongs. The **placeWith** and **insert** attributes allow you to position your item relative to another within the group.  The insert attribute can have values of "before" or "after".
 
 ```xml
 <modules>
    <updateModule refID="esri_mapping">
       <groups>
          <updateGroup refID="esri_mapping_selectionGroup">
-            <insertButton refID="esri_editing_ShowAttributes" placeWith="esri_mapping_clearSelectionButton" insert="before" size="middle" />
+            <insertButton refID="esri_editing_ShowAttributes" size="middle"
+                                placeWith="esri_mapping_clearSelectionButton" insert="before" />
          </updateGroup>      
       </groups>    
    </updateModule>    
@@ -220,7 +221,7 @@ Use the _updateGroup_ and _insertButton_ elements to add a button into a group o
 ```
 
 ### Access a button at runtime
-All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function.
+All controls can be accessed and updated at runtime using the **FrameworkApplication.GetPlugInWrapper** function and the controls identifier. 
 ```c#
 protected override void OnClick()
 {
@@ -258,6 +259,8 @@ internal class MyCheckedButton : Button
       Caption = "Lock";
       SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
  @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor16.png"));
+      LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor32.png"));
    }
 
    protected override void OnClick()
@@ -267,15 +270,18 @@ internal class MyCheckedButton : Button
       if (IsChecked)
       {
          Caption = "Unlock";
-         Uri uriSource = new Uri(
- "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png");
-         SmallImage = new System.Windows.Media.Imaging.BitmapImage(uriSource);
+         SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png"));
+         LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+ "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor32.png"));
       }
       else
       {
          Caption = "Lock";
          SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
 @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor16.png"));
+         LargeImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
+@"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericUnLockNoColor32.png"));
       }
    }      
 }

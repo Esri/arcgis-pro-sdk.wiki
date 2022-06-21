@@ -4,10 +4,10 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  10/29/2021  
-ArcGIS Pro:            2.9  
-Visual Studio:         2017, 2019  
-.NET Target Framework: 4.8  
+Date:                  6/8/2022  
+ArcGIS Pro:            3.0  
+Visual Studio:         2022  
+.NET Target Framework: .Net 6  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -18,21 +18,21 @@ private SubscriptionToken _eventToken = null;
 // Called when the visibility of the DockPane changes.
 protected override void OnShow(bool isVisible)
 {
-    if (isVisible && _eventToken == null) //Subscribe to event when dockpane is visible
-    {
-        _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
-    }
+  if (isVisible && _eventToken == null) //Subscribe to event when dockpane is visible
+  {
+    _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
+  }
 
-    if (!isVisible && _eventToken != null) //Unsubscribe as the dockpane closes.
-    {
-        MapSelectionChangedEvent.Unsubscribe(_eventToken);
-        _eventToken = null;
-    }
+  if (!isVisible && _eventToken != null) //Unsubscribe as the dockpane closes.
+  {
+    MapSelectionChangedEvent.Unsubscribe(_eventToken);
+    _eventToken = null;
+  }
 }
 //Event handler when the MapSelection event is triggered.
 private void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
 {
-    MessageBox.Show("Selection has changed");
+  MessageBox.Show("Selection has changed");
 }
 ```
   
@@ -80,6 +80,7 @@ else
 // You would use this property to bind to the IsEnabled property of a control (such as a listbox) on a dockpane or pane in order
 // to disable it from user interaction while the application is busy. 
 bool isbusy = FrameworkApplication.IsBusy;
+
 ```
   
 ### Get the Application main window
@@ -101,25 +102,26 @@ FrameworkApplication.Close();
 ### Get ArcGIS Pro version
 ```cs
 //"GetEntryAssembly" should be ArcGISPro.exe 
-string version = System.Reflection.Assembly.GetEntryAssembly().GetName().Version.ToString();
+string version = System.Reflection.Assembly.GetEntryAssembly()
+                                       .GetName().Version.ToString();
 ```
   
 ### Close a specific pane
 ```cs
 string _viewPaneID = "my pane"; //DAML ID of your pane
-//You could have multiple instances (InstanceIDs) of your pane. 
-//So you can iterate through the Panes to get "your" panes only
+                                //You could have multiple instances (InstanceIDs) of your pane. 
+                                //So you can iterate through the Panes to get "your" panes only
 IList<uint> myPaneInstanceIDs = new List<uint>();
 foreach (Pane pane in FrameworkApplication.Panes)
 {
-    if (pane.ContentID == _viewPaneID)   
-    {
-        myPaneInstanceIDs.Add(pane.InstanceID); //InstanceID of your pane, could be multiple, so build the collection                    
-    }
+  if (pane.ContentID == _viewPaneID)
+  {
+    myPaneInstanceIDs.Add(pane.InstanceID); //InstanceID of your pane, could be multiple, so build the collection                    
+  }
 }
 foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
 {
-    FrameworkApplication.Panes.ClosePane(instanceID);
+  FrameworkApplication.Panes.ClosePane(instanceID);
 }
 ```
   
@@ -128,11 +130,11 @@ foreach (var instanceID in myPaneInstanceIDs) //close each of "your" panes.
 var mapPanes = ProApp.Panes.OfType<IMapPane>();
 foreach (Pane pane in mapPanes)
 {
-    if (pane.Caption == "MyMap")
-    {
-        pane.Activate();
-        break;
-    }
+  if (pane.Caption == "MyMap")
+  {
+    pane.Activate();
+    break;
+  }
 }
 ```
   
@@ -141,7 +143,7 @@ foreach (Pane pane in mapPanes)
 var addin_infos = FrameworkApplication.GetAddInInfos();
 StringBuilder sb = new StringBuilder();
 
-foreach(var info in addin_infos)
+foreach (var info in addin_infos)
 {
   if (info == null)
     break;//no addins probed
@@ -246,15 +248,18 @@ FrameworkApplication.OpenBackstage("esri_core_aboutTab");
 //Gets the application's theme
 var theme = FrameworkApplication.ApplicationTheme;
 //ApplicationTheme enumeration
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Dark) {
-    //Dark theme
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Dark)
+{
+  //Dark theme
 }
 
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.HighContrast){
-    //High Contrast
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.HighContrast)
+{
+  //High Contrast
 }
-if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default) {
-    //Light/Default theme
+if (FrameworkApplication.ApplicationTheme == ApplicationTheme.Default)
+{
+  //Light/Default theme
 }
 
 ```
@@ -298,7 +303,7 @@ private ImageSource BuildImage(string imageName)
 private Uri PackUriForResource(string resourceName)
 {
   string asm = System.IO.Path.GetFileNameWithoutExtension(
-      System.Reflection.Assembly.GetExecutingAssembly().CodeBase);
+      System.Reflection.Assembly.GetExecutingAssembly().Location);
   return new Uri(string.Format("pack://application:,,,/{0};component/Images/{1}", asm, resourceName), UriKind.Absolute);
 }
 
@@ -314,18 +319,18 @@ var buttonTooltipHeading = wrapper.TooltipHeading;
 ### Subscribe to Active Tool Changed Event
 ```cs
 private void SubscribeEvent()
-    {
-      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
-    }
-    private void UnSubscribeEvent()
-    {
-      ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
-    }
-    private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
-    {
-      string prevTool = args.PreviousID;
-      string newTool = args.CurrentID;
-    }
+{
+  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Subscribe(OnActiveToolChanged);
+}
+private void UnSubscribeEvent()
+{
+  ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe(OnActiveToolChanged);
+}
+private void OnActiveToolChanged(ArcGIS.Desktop.Framework.Events.ToolEventArgs args)
+{
+  string prevTool = args.PreviousID;
+  string newTool = args.CurrentID;
+}
 ```
   
 ### Progressor - Simple and non-cancelable
@@ -345,33 +350,35 @@ public async Task Progressor_NonCancelable()
 ```cs
 public async Task Progressor_Cancelable()
 {
-  ArcGIS.Desktop.Framework.Threading.Tasks.CancelableProgressorSource cps = 
+  ArcGIS.Desktop.Framework.Threading.Tasks.CancelableProgressorSource cps =
     new ArcGIS.Desktop.Framework.Threading.Tasks.CancelableProgressorSource("Doing my thing - cancelable", "Canceled");
 
   int numSecondsDelay = 5;
   //If you run this in the DEBUGGER you will NOT see the dialog
 
   //simulate doing some work which can be canceled
-  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() => 
+  await ArcGIS.Desktop.Framework.Threading.Tasks.QueuedTask.Run(() =>
   {
-      cps.Progressor.Max = (uint)numSecondsDelay;
-      //check every second
-      while (!cps.Progressor.CancellationToken.IsCancellationRequested) {
-          cps.Progressor.Value += 1;
-          cps.Progressor.Status = "Status " + cps.Progressor.Value;
-          cps.Progressor.Message = "Message " + cps.Progressor.Value;
+    cps.Progressor.Max = (uint)numSecondsDelay;
+    //check every second
+    while (!cps.Progressor.CancellationToken.IsCancellationRequested)
+    {
+      cps.Progressor.Value += 1;
+      cps.Progressor.Status = "Status " + cps.Progressor.Value;
+      cps.Progressor.Message = "Message " + cps.Progressor.Value;
 
-          if (System.Diagnostics.Debugger.IsAttached) {
-              System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress Loop{0}", cps.Progressor.Value));
-          }
-          //are we done?
-          if (cps.Progressor.Value == cps.Progressor.Max) break;
-          //block the CIM for a second
-          Task.Delay(1000).Wait();
-
+      if (System.Diagnostics.Debugger.IsAttached)
+      {
+        System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress Loop{0}", cps.Progressor.Value));
       }
-      System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress: Canceled {0}",
-                                          cps.Progressor.CancellationToken.IsCancellationRequested));
+      //are we done?
+      if (cps.Progressor.Value == cps.Progressor.Max) break;
+      //block the CIM for a second
+      Task.Delay(1000).Wait();
+
+    }
+    System.Diagnostics.Debug.WriteLine(string.Format("RunCancelableProgress: Canceled {0}",
+                                        cps.Progressor.CancellationToken.IsCancellationRequested));
 
   }, cps.Progressor);
 }
@@ -387,44 +394,47 @@ public async Task Progressor_Cancelable()
 //as this would reduce the responsiveness of the application user interface.
 internal class SnippetButton : ArcGIS.Desktop.Framework.Contracts.Button
 {
-    protected override void OnUpdate()
-    {
-        bool enableSate = true; //TODO: Code your enabled state  
-        bool criteria = true;  //TODO: Evaluate criteria for disabledText  
+  protected override void OnUpdate()
+  {
+    bool enableSate = true; //TODO: Code your enabled state  
+    bool criteria = true;  //TODO: Evaluate criteria for disabledText  
 
-        if (enableSate)
-        {
-            this.Enabled = true;  //tool is enabled  
-        }
-        else
-        {
-            this.Enabled = false;  //tool is disabled  
-                                   //customize your disabledText here  
-            if (criteria)
-                this.DisabledTooltip = "Missing criteria 1";
-        }
+    if (enableSate)
+    {
+      this.Enabled = true;  //tool is enabled  
     }
+    else
+    {
+      this.Enabled = false;  //tool is disabled  
+                             //customize your disabledText here  
+      if (criteria)
+        this.DisabledTooltip = "Missing criteria 1";
+    }
+  }
 }
 ```
   
 ### Get an Image Resource from the Current Assembly
 ```cs
-public static void ExampleUsage() {
-    //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
-    var img = ForImage("Dino32.png");
-    //Use the image...
+public static void ExampleUsage()
+{
+  //Image 'Dino32.png' is added as Build Action: Resource, 'Do not copy'
+  var img = ForImage("Dino32.png");
+  //Use the image...
 }
 
-public static BitmapImage ForImage(string imageName) {
-    return new BitmapImage(PackUriForResource(imageName));
+public static BitmapImage ForImage(string imageName)
+{
+  return new BitmapImage(PackUriForResource(imageName));
 }
-public static Uri PackUriForResource(string resourceName, string folderName = "Images") {
-    string asm = System.IO.Path.GetFileNameWithoutExtension(
-        System.Reflection.Assembly.GetExecutingAssembly().CodeBase);
-    string uriString = folderName.Length > 0
-        ? string.Format("pack://application:,,,/{0};component/{1}/{2}", asm, folderName, resourceName)
-        : string.Format("pack://application:,,,/{0};component/{1}", asm, resourceName);
-    return new Uri(uriString, UriKind.Absolute);
+public static Uri PackUriForResource(string resourceName, string folderName = "Images")
+{
+  string asm = System.IO.Path.GetFileNameWithoutExtension(
+      System.Reflection.Assembly.GetExecutingAssembly().Location);
+  string uriString = folderName.Length > 0
+      ? string.Format("pack://application:,,,/{0};component/{1}/{2}", asm, folderName, resourceName)
+      : string.Format("pack://application:,,,/{0};component/{1}", asm, resourceName);
+  return new Uri(uriString, UriKind.Absolute);
 }
 
 ```
@@ -461,47 +471,53 @@ internal class Module1 : Module
       args.Cancel = true;
       return Task.FromResult(0);
     }
-      #region How to determine when a project is opened
-      protected override bool Initialize() //Called when the Module is initialized.
-      {
-          ProjectOpenedEvent.Subscribe(OnProjectOpened); //subscribe to Project opened event
-          return base.Initialize();
-      }
 
-      private void OnProjectOpened(ProjectEventArgs obj) //Project Opened event handler
-      {
-          MessageBox.Show($"{Project.Current} has opened"); //show your message box
-      }
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT.SUBSCRIBE
+    // cref: ARCGIS.DESKTOP.CORE.EVENTS.PROJECTOPENEDEVENT.UNSUBSCRIBE
+    // cref: ARCGIS.DESKTOP.FRAMEWORK.CONTRACTS.MODULE.INITIALIZE
+    // cref: ARCGIS.DESKTOP.FRAMEWORK.CONTRACTS.MODULE.UNINITIALIZE
+    #region How to determine when a project is opened
+    protected override bool Initialize() //Called when the Module is initialized.
+    {
+      ProjectOpenedEvent.Subscribe(OnProjectOpened); //subscribe to Project opened event
+      return base.Initialize();
+    }
 
-      protected override void Uninitialize() //unsubscribe to the project opened event
-      {
-          ProjectOpenedEvent.Unsubscribe(OnProjectOpened); //unsubscribe
-          return;
-      }
+    private void OnProjectOpened(ProjectEventArgs obj) //Project Opened event handler
+    {
+      MessageBox.Show($"{Project.Current} has opened"); //show your message box
+    }
+
+    protected override void Uninitialize() //unsubscribe to the project opened event
+    {
+      ProjectOpenedEvent.Unsubscribe(OnProjectOpened); //unsubscribe
+      return;
+    }
 ```
   
 ### How to position an embeddable control inside a MapView
 ```cs
 public ProSnippetMapTool()
 {
-    //Set the MapTool base class' OverlayControlID to the DAML id of your embeddable control in the constructor
-    this.OverlayControlID = "ProAppModule1_EmbeddableControl1";
+  //Set the MapTool base class' OverlayControlID to the DAML id of your embeddable control in the constructor
+  this.OverlayControlID = "ProAppModule1_EmbeddableControl1";
 }
 
 protected override void OnToolMouseDown(MapViewMouseButtonEventArgs e)
 {
-    if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
-        e.Handled = true;
+  if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
+    e.Handled = true;
 }
 
 protected override Task HandleMouseDownAsync(MapViewMouseButtonEventArgs e)
 {
-    return QueuedTask.Run(() =>
-    {
-        //assign the screen coordinate clicked point to the MapTool base class' OverlayControlLocation property.
-        this.OverlayControlPositionRatio = e.ClientPoint;
+  return QueuedTask.Run(() =>
+  {
+    //assign the screen coordinate clicked point to the MapTool base class' OverlayControlLocation property.
+    this.OverlayControlPositionRatio = e.ClientPoint;
 
-    });
+  });
 }
 
 ```

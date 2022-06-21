@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9  
-Visual Studio: 2017, 2019
+Date:          4/28/2022
+ArcGIS Pro:    3.0  
+Visual Studio: 2022
  ```
 
 **In this topic**
@@ -36,6 +36,7 @@ Visual Studio: 2017, 2019
         * [OnUpdateDatabase](#onupdatedatabase)
         * [Icon](#icon)
         * [OnValidateLicense](#onvalidatelicense)
+        * [TitleBarText](#titlebartext)
         * [OnShowStartPage](#onshowstartpage)
         * [Options Reset](#options-reset)
       * [Ready](#ready-state)
@@ -55,7 +56,7 @@ Only one configuration (i.e. solution) can be run per session of ArcGIS Pro thou
 
 Some of the key things you can do with configurations include:
 *	Make a custom splash screen and a custom start page
-*	Change the application title and icon
+*	Change the application icon, application name, and title bar text
 *	Rearrange or remove infrequently-used controls; insert new controls
 *	Inject logic during startup to check licensing or alter the user interface depending on user roles
 *	Control which add-ins load
@@ -77,7 +78,7 @@ A configuration is a zip archive file with extension .proConfigX and an internal
 
 The ArcGIS Pro SDK Managed Configuration project template generates a configuration project including DAML and configuration manger and module class files. Build the project to generate the configuration archive file (eg ProConfiguration1.proConfigX) and install it to the default well-known folder (`C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`). For the most part, a configuration's DAML is authored using the same set of ArcGIS Pro SDK item templates used for Add-ins (for instance to add a button, map tool, dockpane, etc. to the configuration).
 
-![ManagedConfiguration](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/prj-template2.png "Managed Configuration project template")
+![ManagedConfiguration](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration1.png "Managed Configuration project template")
 
 ## Runtime
 
@@ -91,7 +92,7 @@ A configuration can also be specified in the registry. When the registry is used
 
 Configurations use the same installation pattern as add-ins. Double-click the .proConfigX file to run "RegisterAddin.exe". "RegisterAddin.exe" validates the configuration and copies it to the configurations' well-known folder: `C:\Users\<UserName>\Documents\ArcGIS\AddIns\ArcGISPro\Configurations`. Users are given an opportunity to review the author, description, version, and digital signature information of the configuration before proceeding. If a configuration has the same name as an existing configuration installed to the same folder (default folder or well-known folder), the existing configuration will be overwritten.
 
-![install-configx](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/install-configx.png "Configuration Installation Utility")
+![configuration-install.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-install.png "Configuration Installation Utility")
 
 ## DAML Schema
 
@@ -114,7 +115,8 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
       <AdditionalWellKnownFolder>\\NetworkShare\public\add-ins</AdditionalWellKnownFolder>
     </AddIns>
   </Configuration>
-
+  <modules>
+    <insertModule id="...." ... >
 ```
 
 ### Configuration Element
@@ -126,7 +128,7 @@ Default value: false
 
 When set to true, the `blockCustomizeDialog` attribute removes the “Customize the Ribbon” option from the ArcGIS Pro options property sheet. This blocks all user level customizations made from the ‘Customize the Ribbon’ page in the ‘Options’ property sheet. 
 
-![customize-ribbon.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/customize-ribbon.png "Customize the ribbon options")
+![configuration-options.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-options.png "Customize the ribbon options")
 
 "Customize the Ribbon" will be removed when `blockCustomizeDialog="true"`.
 
@@ -151,7 +153,7 @@ The ConfigurationManger element has a single required attribute _className_.
 **className**
 Default value: none
 
-Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10384.html) contract class.
+Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10384.html) contract class.
 
 ```xml
   <Configuration>
@@ -217,6 +219,9 @@ Failure to follow these constraints **will** crash the Pro application. Correct 
 
     //Gets the new application name
     protected internal virtual string ApplicationName { get; }
+
+    //Gets the title bar text (New at 3.0)
+    protected internal virtual string TitleBarText { get; }
 
     //Gets the new application icon
     protected internal virtual ImageSource Icon { get; }
@@ -300,10 +305,11 @@ The configuration callbacks are listed below in the **exact** order in which the
  1. Initializing Callbacks
     *  OnApplicationInitializing
     *  OnCreateDaml
-    *  ApplicationName
+    *  ApplicationName&#42;
     *  OnUpdateDatabase
     *  Icon
     *  OnValidateLicense
+    *  TitleBarText&#42;
     *  OnShowStartPage  
       --- the application window becomes visible here ---
  1. Ready Callbacks
@@ -314,7 +320,7 @@ The configuration callbacks are listed below in the **exact** order in which the
     * OnCanExecuteCommand (not ordered*)
     * OnExecuteCommand (not ordered*)
 
-&#42;occurs in response to a UI event. May be invoked multiple times per session.
+&#42;occurs in response to a UI event. May be invoked multiple times per session, `TitleBarText` in particular.
 
 The transition between the three application states is demarcated by two callbacks: `OnApplicationInitializing` and `OnApplicationReady`. `OnApplicationInitializing` marks the transition from Pre-initializing to Initializing. `OnApplicationReady` marks the transition from Initializing to Ready.
 
@@ -335,7 +341,7 @@ During Pre-initializing, do **not**:
 #### OnShowSplashScreen
 Override this function to display a custom splash screen on startup. The splash screen should be a borderless WPF window. The ArcGIS Pro SDK Configuration template adds a splash screen window to your Configuration that can be customized. If a null Window is returned Pro’s default splash screen is displayed.
 
-![custom-splash](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/custom-splash.png "Custom splash screen")
+![configuration-splash.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-splash.png "Custom splash screen")
 
 #### RuntimeDamlFile 
 Override this function if you want your configuration’s DAML to come from a different XML file (than the default Config.daml). DAML returned from `RunTimeDamlFile` superseeds any DAML read from the default Config.daml (it is a replace, not a "combine"). If you want to supply DAML content based on logic that requires the Pro API you should use `OnCreateDAML` instead.
@@ -348,7 +354,23 @@ Within Initializing, the configuration typically has two tasks:
 
 Initializing begins with the `OnApplicationInitializing` callback. Initializing is the first time you get access to the Pro API but it is still limited. You can safely call `EsriHttpClient`, `ArcGISPortalManager`, and `ArcGISPortal` in the API but that's about it. You can use the `OnApplicationInitializing` callback as a convenient location to consolidate your code for accessing portal and online. For example, if your configuration needs to access portal content or portal settings, roles, etc. to influence the configuration of the upcoming Pro session.
 
-None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" has not been started yet either so `QueuedTask` should not be used to wrap any portal calls or this will crash the app. As you are not on the UI thread during Initializing, calls to the portal API classes in any of the Initializing callbacks can be made safely without being wrapped in a `QueuedTask.Run`.
+None of the other aspects of Pro are instantiated during Initializing (there are no maps, layers, projects, etc. in existence at this time) and there is still no parent WPF application though it will be created during Initializing and shown immediately after the `OnShowStartPage` callback. The Pro main background thread or "MCT" or `QueuedTask` **must not** be used to wrap any portal calls related to sign in/sign out or this will hang the app. This is indicated in the summary comments for the relevant methods. For example, note the comment for `portal.SignIn()`. 
+
+![configuration-sign-in.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-sign-in.png "Sign in uses the Main Thread")
+
+Notice the instruction to call SignIn on the Main Thread and not the QueuedTask when within the OnApplicationInitializing callback of a configuration. This is the same code snippet as shown in the screen shot. It will cause the OAuth dialog to "pop" if the current user is **_not_** signed in and his/her credentials are not cached.
+
+```cs
+protected override void OnApplicationInitializing(CancelEventArgs cancelEventArgs) {
+  var portal = ArcGISPortalManager.Current.GetActivePortal();
+  if (portal != null)
+  {
+     if (!portal.IsSignedOn())
+        portal.SignIn();
+  }
+}
+
+```
 
 In general, no custom UI should be shown _during_ Pro Initializing as it can hang the app. There are some exceptions, for example: you require a login be made to a resource (database, website, etc.) and failure to login requires your configuration to terminate the app (Similarly, the underlying Pro licensing and portal classes can trigger an OAuth popup during startup whenever authentication is required). You can show your UI during Initializing as long as it does not use Pro WPF resources in the xaml.
 
@@ -387,7 +409,11 @@ This function is the first opportunity the ConfigurationManager has to call into
 Override this function to provide DAML in the form of an XML string at run-time. For example, if you’ve determined previously in `OnApplicationInitializing` that the current user has the role of Editor versus Manager (eg via a query to portal or online), and this role requires different DAML be provided. DAML provided via OnCreateDaml will superseed any DAML previously read from the Configuration (with the exception of the Configuration DAML element itself - that cannot be changed after the fact).
 
 #### ApplicationName
-Override this property to specify the name for the application title bar. Application name can be called more than once.
+Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown. 
+
+![configuration-just-title.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-just-title.png "Just title in title bar")
+
+By default, the title will be the current open project name. Refer to [TitleBarText](#titlebartext) for how to show the ApplicationName on the title bar at 3.0.
 
 #### OnUpdateDatabase
 During startup, all of the DAML files from Pro (bin\Extensions), detected add-ins, and the configuration, are merged into one DAML database (XML). That XML database is passed as the parameter to this function. You can modify the final merged database in `OnUpdateDatabase` before it is processed to define the Pro UI. As an example, the following implementation of `OnUpdateDatabase` deletes all of the tabs from the Pro Ribbon except those of the configuration.
@@ -425,6 +451,39 @@ Override this property to customize the application icon in the application titl
 
 #### OnValidateLicense
 This callback gives the configuration a chance to perform its own license checking at start-up. Return false to signal a licensing problem has occurred. Returning false will terminate the application startup and the application will shut down.
+
+#### TitleBarText
+Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened. 
+
+![configuration-notitle.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-notitle.png "No title on start page")
+
+At 2.x, all three components of the title were shown, namely: Name - Title - Subtitle. However, at **3.0**, by default _only the title is shown_. If there is no application title string or the application title string is null, the default application behavior is to default to just the Name (which, in the case of a configuration, would be `ApplicationName`).
+
+To show all three title components together, Name - Title - Subtitle, same as was shown at 3.0, use the following implementation of TitleBarText:
+
+```cs
+     protected override string ApplicationName
+     {
+       get { return "MyConfiguration"; }
+     }
+ 
+     protected override string TitleBarText
+     {
+       get 
+       {
+         string title = ApplicationName;
+         if (!string.IsNullOrEmpty(FrameworkApplication.Title))
+           title += " - " + FrameworkApplication.Title;
+         if (!string.IsNullOrEmpty(FrameworkApplication.SubTitle))
+           title += " - " + FrameworkApplication.SubTitle;
+         return title; 
+       }
+     }
+```
+
+2.x style title:
+
+![configuration-with-title.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-with-title.png "2.x style title")
 
 #### OnShowStartPage
 The custom startup page (landing page) to show once the application is ready. If a null FrameworkElement is returned Pro’s default startup page is displayed. The startup page can safely reference ArcGIS Pro resources in its xaml.
@@ -477,7 +536,7 @@ protected override List<Tuple<string, bool>> OnCreateQuickAccessToolbar()
 
 The QAT will be as shown:
 
-![QAT](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/QAT4_config.png "QAT")
+![configuration-qat.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-qat.png "QAT")
 
 The application will persist the following `{ApplicationName}Settings.xml` file to be used on subsequent sessions (using the given Configuration Manager):
 
@@ -497,7 +556,7 @@ Resetting the QAT configuration on the (project) Options will reset the QAT to t
 #### OnShowAboutPage
 Return a user control that will add "about" information into the application’s About page. This callback is invoked each time the Pro about page tab is accessed. The ArcGIS Pro SDK Managed Configuration template adds a user control to your Configuration that can be customized to provide your about page information.
 
-![about-page](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/about-page.png "About Page")
+![about-page](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration7.png "About Page")
 
 Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 

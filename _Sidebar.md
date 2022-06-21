@@ -5,18 +5,19 @@
 
 ### Developing with ArcGIS Pro
 
-* [Requirements](Home#requirements)
-* [What's New for Developers at 2.9](Home#whats-new-for-developers-at-29)
+* [Overview of the ArcGIS Pro SDK](Home#overview-of-the-arcgis-pro-sdk)
+* [What's New for Developers at 3.0](Home#whats-new-for-developers-at-30)
 * [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
-* [Getting started](Home#getting-started) 
-* [Pro SDK Videos](https://www.youtube.com/channel/UCSGXXfYjfpg9DI8eEUmW1ag)
-* [ProSnippets](ProSnippets)  
-* [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [Release notes](Home#release-notes)
 * [Resources](Home#resources)
+* [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
+* [ProSnippets](ProSnippets)  
+* [ArcGIS Pro API](Home#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
-* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
-* [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Migration**
+
+* [ProConcepts: 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide)
 
 --------------------------
 
@@ -67,8 +68,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -130,7 +131,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -179,6 +180,7 @@
 * [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
 * [ProConcepts: Annotation](ProConcepts-Annotation)
 * [ProConcepts: Dimensions](ProConcepts-Dimensions)
+* [ProGuide: Tray buttons](ProGuide-Tray-buttons)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
 
@@ -201,7 +203,6 @@
 * [ProSnippets: Voxel Layers](ProSnippets-VoxelLayers)
 * [ProConcepts: Voxel Layers](ProConcepts-Voxel-Layers)
 
-
 --------------------------
 
 ### Map Exploration
@@ -220,6 +221,18 @@
 * [ProGuide: Embeddable Controls](ProGuide-Using-Embeddable-Controls)
 * [ProGuide: Custom Pop-ups](ProGuide-Custom-Pop-ups)
 * [ProGuide: Dynamic Pop-up Menu](ProGuide-Dynamic-Pop-up-Menu)
+
+--------------------------
+
+### Networks
+* [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
+* [ProConcepts: Utility Network](ProConcepts-Utility-Network)
+* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
+
+* [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
+* [Object Model diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -250,13 +263,6 @@
 
 --------------------------
 
-### Utility Network
-* [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
-* [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
-
---------------------------
-
 ### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
@@ -266,12 +272,14 @@
 
 ### Reference
 
-* <a href="http://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
-* <a href="http://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
+* <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
+* <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
+* [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
+* [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [FAQ](FAQ)
 * [Dev Summit Tech Sessions](tech-sessions)

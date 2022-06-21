@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          09/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          05/19/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 
 <!-- Do not remove this sub-title -->
@@ -56,7 +56,7 @@ The following functionalities are available on the specified geodatabase types.
 
 No DDL operations are supported on other geodatabase or datastore types.  
 
-Our intention is to expand these capabilities in subsequent releases. 
+Our intention is to expand these capabilities in subsequent releases. Until then, additional DDL operations must be performed using the [Geoprocessing API](ProConcepts-Geoprocessing).
 
 All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` namespace.
 
@@ -65,7 +65,7 @@ All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` nam
 
 As with most of the geodatabase API, the classes and methods detailed here are intended to be called on the Main CIM Thread (MCT) as described in [ProConcepts-Geodatabase](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase).
 
-The DDL routines follow a common pattern.  A `Description` class is used to specify the schema object to be created or deleted.  For example, a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) describes a table.  One of the properties of a table description is a list of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects to specify the fields.
+The DDL routines follow a common pattern.  A `Description` class is used to specify the schema object to be created or deleted.  For example, a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) describes a table.  One of the properties of a table description is a list of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) objects to specify the fields.
 
 ```
 // Create a FieldDescription for the InspectionDate field
@@ -77,7 +77,9 @@ FieldDescription inspectionDateFieldDescription = new FieldDescription("Inspecti
 
 Generally, Description objects are either hand-created using a set of properties, or are created using an existing schema object.
 
-Schema objects are created and deleted using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40912.html) object, which is constructed with a `Geodatabase`.  Only file, enterprise, and memory geodatabases are supported.
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram")
+
+Schema objects are created and deleted using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) object, which is constructed with a `Geodatabase`.  The file, mobile, enterprise, and memory geodatabases are supported for the schema creation.
 
 ```
 // Create a SchemaBuilder object
@@ -91,7 +93,7 @@ DDL operations for creation are enqueued with the schema builder using a set of 
 schemaBuilder.Create(tableDescription);
 ```
 
-The set of DDL operations is then executed with a call to [`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html).  If the process fails, the [`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40935.html) property can be queried to find out what went wrong.
+The set of DDL operations is then executed with a call to [`Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html).  If the process fails, the [`ErrorMessages`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40935.html) property can be queried to find out what went wrong.
 
 ```
 // Execute the DDL
@@ -104,17 +106,21 @@ In terms of failures, the `Build` operation is not guaranteed to be atomic.  For
 
 The same `SchemaBuilder` object can be used for multiple sets of DDL operations, each executed by a call to `Build`. If `Build` is called multiple times, only messages from the most recent call can be retrieved with the `ErrorMessages` property.
 
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
+
+
+
 ### Tokens
 
-Each `Create` method returns a `Token` object.  These tokens are used when you need to specify dependencies between DDL operations.  For example, the [`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40926.html) routine returns a [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40863.html).  A developer could then create one or more feature classes, using [`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40923.html).  The `FeatureDatasetDescription` would be created from the `FeatureDatasetToken`.  In this way, a single call to `SchemaBuilder.Build` could create two tables and a relationship class between them. See the [Feature Datasets](#feature-datasets) section below for a code example of this scenario.
+Each `Create` method returns a `Token` object.  These tokens are used when you need to specify dependencies between DDL operations.  For example, the [`Create(FeatureDatasetDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40926.html) routine returns a [`FeatureDatasetToken`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40863.html).  A developer could then create one or more feature classes, using [`Create(FeatureDatasetDescription, FeatureClassDescription)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40923.html).  The `FeatureDatasetDescription` would be created from the `FeatureDatasetToken`.  In this way, a single call to `SchemaBuilder.Build` could create two tables and a relationship class between them. See the [Feature Datasets](#feature-datasets) section below for a code example of this scenario.
 
 ## Tables and Feature Classes
 
 ### Creating Tables and Feature Classes
 
-The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40868.html) objects.  
+The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) objects.  
 
- ![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
 
@@ -130,11 +136,11 @@ FieldDescription inspectionResultsFieldDescription = FieldDescription.CreateDoma
 inspectionResultsFieldDescription.AliasName = "Inspection Results";
 ```
 
-After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40950.html) object representing the definition of the table itself.
+After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) object representing the definition of the table itself.
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
-The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40919.html) is used to actually create the table.
+The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) is used to actually create the table.
 
 ```
 // Assemble a list of all of our field descriptions
@@ -156,11 +162,13 @@ bool success = schemaBuilder.Build();
 
 Although shown above, an ObjectID field is automatically added if one is not passed in.
 
-Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40936.html) object to represent the defintion of the shape field.
+Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40936.html) object to represent the defintion of the shape field.
 
-![](http://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
-`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic7018.html) of an existing feature class.
+![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+
+`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
 
 ```
 // Create a ShapeDescription object
@@ -170,7 +178,7 @@ ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Point, spa
 ShapeDescription alternativeShapeDescription = new ShapeDescription(existingFeatureClass.GetDefinition());
 ```
 
-The final step is to create a [`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40833.html) and build the feature class using the same pattern described above.
+The final step is to create a [`FeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40833.html) and build the feature class using the same pattern described above.
 
 ```
 // Create a FeatureClassDescription object to describe the feature class to create
@@ -228,7 +236,7 @@ if (!modifyStatus)
 }
 ```
 
-To rename a table or feature class, create a `Description` object that matches the table you wish to rename.  Then call the [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html) method on the SchemaBuilder class, as shown below:
+To rename a table or feature class, create a `Description` object that matches the table you wish to rename.  Then call the [`Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html) method on the SchemaBuilder class, as shown below:
 
 ```
 // Renaming a table from 'Original_Table' to 'Renamed_Table'
@@ -248,7 +256,7 @@ schemaBuilder.Build();
 
 ### Deleting Tables and Feature Classes
 
-Tables and feature classes can be deleted. To do this, create a  `Description` and pass it to the [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40928.html) method.  `TableDescription` and `FeatureClassDescription` objects can be easily constructed by passing in the defintion of an existing table or feature class.
+Tables and feature classes can be deleted. To do this, create a  `Description` and pass it to the [`SchemaBuilder.Delete`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40928.html) method.  `TableDescription` and `FeatureClassDescription` objects can be easily constructed by passing in the defintion of an existing table or feature class.
 
 ```
 // Create a TableDescription object
@@ -283,7 +291,7 @@ CodedValueDomainToken codedValueDomainToken = schemaBuilder.Create(codedValueDom
 schemaBuilder.Build();
 ```
 
-Likewise, domains can be deleted using `SchemaBuilder.Delete`, passing in a [`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40797.html) or [`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40891.html).  Domains to be deleted cannot be in use by any fields in the geodatabase.
+Likewise, domains can be deleted using `SchemaBuilder.Delete`, passing in a [`CodedValueDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40797.html) or [`RangeDomainDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40891.html).  Domains to be deleted cannot be in use by any fields in the geodatabase.
 
 ## Feature Datasets
 
@@ -344,16 +352,16 @@ if (!buildStatus)
 }
 ```
 
-Existing feature classes can be added and removed from a feature dataset using [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40918.html) and [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40933.html) respectively.
+Existing feature classes can be added and removed from a feature dataset using [`AddFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40918.html) and [`RemoveFeatureClass`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40933.html) respectively.
 
-Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic40934.html).
+Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40934.html).
 
 ## Annotation
 
 ### Creating Annotation Feature Classes
 The DDL API also supports the creation of annotation feature classes. Similar to [creating tables and feature classes](#creating-tables-and-feature-classes), creation of the annotation feature class begins with a list of `FieldDescription` objects and a `ShapeDescription` object.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
 
 ```
 // Create fields
@@ -443,14 +451,14 @@ MaplexLabelPlacementProperties = new CIMMaplexLabelPlacementProperties
 }
 };
 ```
-Create additional `CIMLabelClass` objects as needed, and add them to a list ([This snippet](https://github.com/esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class) shows a longer example).
+Create additional `CIMLabelClass` objects as needed, and add them to a list ([This snippet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#creating-an-annotation-feature-class) shows a longer example).
 
 ```
 // Create a list of CIM label classes
 List<CIMLabelClass> labelClasses = new List<CIMLabelClass> { greenLabelClass, blueLabelClass };
 ```
 
-Finally, create an [`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73181.html) and build the annotation feature class using the same DDL create operation pattern described above:
+Finally, create an [`AnotationFeatureClassDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73181.html) and build the annotation feature class using the same DDL create operation pattern described above:
 
 ```
 // Create an annotation feature class description object to describe the annotation feature class to create
@@ -519,12 +527,12 @@ schemaBuilder.Build();
 
 ### File Geodatabases
 
-Creating and deleting file geodatabases follow a slightly different pattern than the other DDL operations.  Static routines on the `SchemaBuilder` class called [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72611.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72613.html) are used to create and delete file geodatabases. Both routines take a [`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14990.html) as an argument.
+Creating and deleting file geodatabases follow a slightly different pattern than the other DDL operations.  Static routines on the `SchemaBuilder` class called [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72611.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72613.html) are used to create and delete file geodatabases. Both routines take a [`FileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14990.html) as an argument.
 
 If a file geodatabase is in use, it cannot be deleted.  All geodatabase objects that refer to the file geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 
 ### Mobile Geodatabases
-Creating and deleting mobile geodatabases follow a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72301.html) as an argument.
+Creating and deleting mobile geodatabases follow a similar pattern as creating and deleting [file geodatabases](#file-geodatabases).  Static routines on the `SchemaBuilder` class called   [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73433.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73434.html) create and delete mobile geodatabases. Both routines take a [`MobileGeodatabaseConnectionPath`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) as an argument.
 
 Like a file geodatabase, a mobile geodatabase cannot be deleted if it is in use. All geodatabase objects that refer to the mobile geodatabase, or datasets or rows within it, must be disposed prior to deletion.
 
@@ -534,9 +542,9 @@ ArcGIS Pro supports a concept of memory geodatabases.  Memory geodatabases are o
 
 > Geoprocessing supports [two kinds of memory geodatabases](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/the-in-memory-workspace.htm).  The Pro SDK only supports the `memory` variant, not the legacy `in_memory` workspace.
 
-To create a memory geodatabase, first create a [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72541.html) object.  There are two constructors for this class.  The default constructor returns a pointer to the same `memory` geodatabase used by geoprocessing.  The second constructor takes a string.  Passing in “memory” also returns a pointer to the geoprocessing `memory` workspace.  Passing in another value creates a unique memory geodatabase with the specified name.  (The string “in_memory” generates an error, to avoid any possible confusion with the unsupported `in_memory` workspace.)
+To create a memory geodatabase, first create a [`MemoryConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72541.html) object.  There are two constructors for this class.  The default constructor returns a pointer to the same `memory` geodatabase used by geoprocessing.  The second constructor takes a string.  Passing in “memory” also returns a pointer to the geoprocessing `memory` workspace.  Passing in another value creates a unique memory geodatabase with the specified name.  (The string “in_memory” generates an error, to avoid any possible confusion with the unsupported `in_memory` workspace.)
 
-Once the `MemoryConnectionProperties` object is created, static routines on the `SchemaBuilder` class, [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72612.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic72614.html), can be used to create and delete the memory geodatabase.
+Once the `MemoryConnectionProperties` object is created, static routines on the `SchemaBuilder` class, [`CreateGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72612.html) and [`DeleteGeodatabase`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72614.html), can be used to create and delete the memory geodatabase.
 
 After the geodatabase is created, tables and feature classes can be created inside it using the regular DDL routines.
 

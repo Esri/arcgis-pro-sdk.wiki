@@ -7,9 +7,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          6/18/2020  
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          4/29/2022  
+ArcGIS Pro:    3.0
+Visual Studio: 2022
  ```
 
 ********
@@ -45,19 +45,19 @@ Visual Studio: 2017, 2019
 
 ArcGIS Pro is an asynchronous application. ArcGIS Pro leverages asynchronicity for many reasons but, for add-in developers, the primary purpose of the asynchronous API is to allow add-ins to do "work" whilst allowing the Pro UI to remain responsive. "Responsive" , in this context, means allowing the UI to draw content and refresh its UI while processing is going on in the background. Contrast this with the Arcmap experience where the UI "freezes" and can become _non_-responsive during long running operations. The primary purpose of the asynchronous API is not really to provide parallelism or concurrency* to add-in developers. As we will see, use of ArcGIS Pro's primary worker thread, via the API, prevents concurrency by queuing all submitted background operations (whether from add-ins or Pro code) so that they run in sequential order. More on this in the following sections.
 
->&#42;Concurrent background operations can now be supported at **2.6** with [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29050.html)
+>&#42;Support for concurrent background operations was introduced at **2.6** with [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html)
 <br/>
 
 ## Threads in ArcGIS Pro
 
-Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) has been introduced for use by add-in developers called [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29050.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=netframework-4.8) class, they have some important differences described below:
+Generally speaking, add-in developers in Pro only need to contend with two threads: the user interface thread and a specialized worker thread provided by the application accessed via "[QueuedTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10992.html)". At 2.6, however, access to a third background thread (actually a background thread _pool_) was introduced for use by add-in developers called [BackgroundTask](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29050.html). QueuedTask and BackgroundTask both use Microsoft’s .NET Task Parallel Library **_TPL_** and the associated programming pattern known as the Task Asynchronous Pattern **_TAP_**.  Even though QueuedTask and BackgroundTask are modeled after the [System.Threading.Tasks.Task](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=net-6.0) class, they have some important differences described below:
 
  * QueuedTask and BackgroundTask make use of [single-threaded apartments](https://docs.microsoft.com/en-us/windows/win32/com/single-threaded-apartments) which are compatible for use with COM components and components that have thread affinity&#42;.
  * QueuedTask and BackgroundTask execute operations on Pro's managed thread pools, not on the Microsoft _Task_ thread pool.
  * QueuedTask operations are queued and performed in a FIFO sequence to prevent logical conflicts. This ensures the proper ordering of calls, reduces the risk of conflicts, and allows the maintenance of a consistent application state. As separate operations on the QueuedTask do not execute in parallel, it lowers the difficulty of authoring Tasks as compared to using the Microsoft `System.Threading.Tasks.Task` (and, Pro's BackgroundTask).
 
 
->&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic29020.html) of type `TaskPriority.single`.
+>&#42;BackgroundTask is not really intended for use with objects that have thread affinity however, thread affinity can be provided using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29020.html) of type `TaskPriority.single`.
 
 
 ### QueuedTask
@@ -70,7 +70,7 @@ In most all cases, add-in developers will be using the QueuedTask *exclusively* 
 
 ### BackgroundTask
 
-Even though most all GIS operations in ArcGIS Pro will be performed on the QueuedTask, there are a small number of cases where operations may be suitable to be performed non-modally on a background thread (compatible with use of COM components). These operations may be long running and the add-in developer would like to avoid tying up the QueuedTask for their duration as well as leaving the Pro UI enabled. For this reason, at *2.6*, the BackgroundTask has been added to the public API. In general, BackgroundTask is not for use by operations that access application state. It's usage and restrictions are covered in the [Using BackgroundTask](#using-backgroundtask) section. 
+Even though most all GIS operations in ArcGIS Pro will be performed on the QueuedTask, there are a small number of cases where operations may be suitable to be performed non-modally on a background thread (compatible with use of COM components). These operations may be long running and the add-in developer would like to avoid tying up the QueuedTask for their duration as well as leaving the Pro UI enabled. For this reason, at *2.6*, the BackgroundTask was added to the public API. In general, BackgroundTask is not for use by operations that access application state. It's usage and restrictions are covered in the [Using BackgroundTask](#using-backgroundtask) section. 
 
 ### System.Threading.Tasks.Task
 
@@ -87,7 +87,7 @@ Developers who have already tackled some Pro add-in development will probably ha
  * A very large number of synchronous methods that should be called on a Pro worker thread only - mostly the MCT via QueuedTask. This is the majority of API methods. Attempting to call synchronous methods from the UI thread that require a QueuedTask will result in a `CalledOnWrongThreadExcetpion`.
 
 There is also a third and fourth category:  
- * A handful of methods (both asynchronous and synchronous) that must be called on the GUI thread (typically they need to create or refresh Pro UI elements) and synchronous methods that have no thread affinity (eg many Geometry methods and methods that use cached application state or "snapshots" such as `map.GetLayersAsFlattenedList()`). Note: methods with no thread affinity are suitable for use with the BackgroundTask (in addition to the UI and QueuedTask).
+ * A handful of methods (both asynchronous and synchronous) that must be called on the GUI thread (typically they need to create or refresh Pro UI elements) and synchronous methods that have no thread affinity (eg many Geometry methods and other methods that use cached application state or "snapshots" such as `map.GetLayersAsFlattenedList()`). Note: methods with no thread affinity are also suitable for use with the BackgroundTask (in addition to the UI and QueuedTask).
 <br/>
 
 ## Using Asynchronous Methods
@@ -184,7 +184,7 @@ This is illustrated in the example below:
 
 ### Exception Handling
 
-Part of the problem faced by the .NET Task infrastructure is how to propagate an unhandled exception back to the calling thread (typically the UI). To propagate an exception, the Task infrastructure wraps it in an [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=netframework-4.8) class. AggregateExceptions can also be nested if an attached child Task throws an exception that is propagated to its parent Task (which wraps _that_ AggregateException in its own AggregateException and so on) but this is a very unlikely scenario for an add-in given that most add-ins will not be using a "System" Task but the Pro "QueuedTask" which runs all its operations on a single thread.
+Part of the problem faced by the .NET Task infrastructure is how to propagate an unhandled exception back to the calling thread (typically the UI). To propagate an exception, the Task infrastructure wraps it in an [AggregateException](https://docs.microsoft.com/en-us/dotnet/api/system.aggregateexception?view=net-6.0) class. AggregateExceptions can also be nested if an attached child Task throws an exception that is propagated to its parent Task (which wraps _that_ AggregateException in its own AggregateException and so on) but this is a very unlikely scenario for an add-in given that most add-ins will not be using a "System" Task but the Pro "QueuedTask" which runs all its operations on a single thread.
 
 The unhandled exception(s) wrapped in the AggregateException are contained in its **AggregateException.InnerExceptions** property.  AggregateException.InnerExceptions can be enumerated to access the original exception(s) that were thrown. However, unless the caller is _awaiting_ the task that is running (or using Task.Wait which is a blocking wait), the AggregateException from the Task will **not** be propagated to the caller until the Task is garbage collected. This can lead to some seemingly strange behavior where an operation has since completed (eg from a Button click) and a second or two later, the AggregateException is thrown. 
 
@@ -246,15 +246,15 @@ The following code example illustrate some different scenarios and related excep
 
 Use of Progressors and _Cancelable_Progressors are covered in detail within [ProConcepts-Framework, Progress and Cancellation](ProConcepts-Framework#progress-and-cancellation). This section primarily augments that material with a discussion on the use of CancellationTokenSource and CancellationToken.
 
-Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately.
+Note: The default for showing no progress or no cancellation with an asynchronous method that requires a Progressor parameter is to use the built-in static [Progressor.None](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10977.html) (or CancelableProgressor.None). Additionally, display of the progressor is suppressed whenever running in the debugger to prevent the progressor dialog interfering with the Visual Studio debugger UI thread and vice versa. The display of the progressor can be controlled with an overload of the ProgressorSource [constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10989.html) that takes a `delayedShow` parameter. Setting "delayedShow=**true**" delays dialog visibility if the Task completes quickly. Setting "delayedShow=**false**" (default) means there is no delay and the progressor is shown immediately.
 
 **CancellationTokenSource and CancellationToken**  
 
 The .NET TAP API provides a non-visual, built-in cancellation mechanism that uses a [CancellationTokenSource and a CancellationToken](https://docs.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads). The CancellationTokenSource provides the cancellation "trigger" or initiator whereas the CancellationToken provides the listener to allow cancellable methods to 'observe' if, or when, they have been cancelled. The CancellationTokenSource contains its associated CancellationToken within a `CancellationTokenSource.Token` property.
 
-To use a CancellationTokenSource, add-ins either instantiate a CancellationTokenSource directly, usually holding on to it as a class-level instance variable, or instantiate a CancelableProgressorSource which comes with a ready-made CancellationTokenSource property "built-in". The add-in can pass the CancellationTokenSource.Token to any asynchronous method that consumes it* (and that the add-in may wish to cancel). The add-in cancels the source by calling `CancellationTokenSource.Cancel()`. This sets the [CancellationToken.IsCancellationRequested](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.iscancellationrequested?view=netframework-4.8) property **true** allowing listeners (the executing asynchronous operation(s) in this case) to determine whether or not they have been cancelled. 
+To use a CancellationTokenSource, add-ins either instantiate a CancellationTokenSource directly, usually holding on to it as a class-level instance variable, or instantiate a CancelableProgressorSource which comes with a ready-made CancellationTokenSource property "built-in". The add-in can pass the CancellationTokenSource.Token to any asynchronous method that consumes it* (and that the add-in may wish to cancel). The add-in cancels the source by calling `CancellationTokenSource.Cancel()`. This sets the [CancellationToken.IsCancellationRequested](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.iscancellationrequested?view=net-6.0) property **true** allowing listeners (the executing asynchronous operation(s) in this case) to determine whether or not they have been cancelled. 
 
-It is the asynchronous operation's responsibility to periodically check the CancellationToken's cancellation status. Cancelled operations can choose to simply exit or, more commonly, they perform necessary clean-up and throw an [OperationCancelledException](https://docs.microsoft.com/en-us/dotnet/api/system.operationcanceledexception?view=netframework-4.8) which add-ins should be prepared to catch and handle. 
+It is the asynchronous operation's responsibility to periodically check the CancellationToken's cancellation status. Cancelled operations can choose to simply exit or, more commonly, they perform necessary clean-up and throw an [OperationCancelledException](https://docs.microsoft.com/en-us/dotnet/api/system.operationcanceledexception?view=net-6.0) which add-ins should be prepared to catch and handle. 
 
 Add-ins should dispose of the CancellationTokenSource after use, especially if it has been cancelled. Once cancelled, a CancellationTokenSource cannot be "un-cancelled" and re-used. The general pattern looks like this:
 
@@ -318,7 +318,7 @@ Add-ins should dispose of the CancellationTokenSource after use, especially if i
 
 The majority of methods in the Pro API are synchronous and most all of the Pro synchronous methods require that they are run on the special Pro worker thread called the MCT. Synchronous methods that require the Pro worker thread are marked, in Intellisense, and the API reference, with "This method must be called on the MCT. Use QueuedTask.Run".
 
-![call_on_mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
+![call_on_mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct.png) 
 
 This tells the developer that the method must be executed (within an operation) within the context of a QueuedTask.Run. The QueuedTask.Run (and BackgroundTask.Run) returns a task to the caller when it is invoked that can be awaited while it completes. 
 
@@ -328,7 +328,7 @@ The initial mistake add-in developers can make when first working with the Pro A
 
 ### Using QueuedTask
 
-The most common syntax for invoking synchronous methods with a QueuedTask.Run is to use what is known as an "anonymous" function or delegate or "[lambda](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)". A lambda that does not return a value is defined as an ['Action'](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=netframework-4.8) whereas a lambda that does return a value is defined as a ['Func'](https://docs.microsoft.com/en-us/dotnet/api/system.func-2?view=netframework-4.8). QueuedTask.Run (and BackgroundTask.Run) accept both types meaning that add-in developers can choose to return a value from their lambdas to the caller, or not, as needed*. Lambdas can also be parameterized to accept arguments though that is not common. 
+The most common syntax for invoking synchronous methods with a QueuedTask.Run is to use what is known as an "anonymous" function or delegate or "[lambda](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/lambda-expressions)". A lambda that does not return a value is defined as an ['Action'](https://docs.microsoft.com/en-us/dotnet/api/system.action?view=net-6.0) whereas a lambda that does return a value is defined as a ['Func'](https://docs.microsoft.com/en-us/dotnet/api/system.func-2?view=net-6.0). QueuedTask.Run (and BackgroundTask.Run) accept both types meaning that add-in developers can choose to return a value from their lambdas to the caller, or not, as needed*. Lambdas can also be parameterized to accept arguments though that is not common. 
 
 The general syntax for using a lambda with the QueuedTask* is as follows (although not explicitly mentioned, the "general" syntax is pretty much the same for use with a BackgroundTask.Run as well):
 
@@ -388,7 +388,7 @@ internal class SelectFeaturesButton : Button {
 
 When the add-in developer does an initial debug of the code, the developer immediately gets a CalledOnWrongThreadException exception thrown:
 
-![call_on_mct2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png) 
+![call_on_mct2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/call_on_mct2.png) 
 
 
 On examination of the code, we notice that the developer forgot to wrap his or her add-in code in a QueuedTask. Therefore the add-in is (accidentally) attempting to execute all of the Pro API methods on the UI thread which causes the exception to be thrown. MapView.Active.SelectFeatures, the EnvelopeBuilder property setters, and EnvelopeBuilder.ToGeometry method all require the use of the MCT and must be invoked within a QueuedTask.Run. Executing any one of them on the UI thread will throw a CalledOnWrongThreadException. 
@@ -654,7 +654,7 @@ There is nothing particularly unique about this code and it can be incorporated 
 
 We may want to add a thread check to our synchronous function, as it is scoped public, if we will not be the only consumer. It is not **required** for custom methods to perform a thread check as the synchronous API methods will take care of throwing an exception if they are called on the wrong thread _anyway_ - however it can provide a useful self-documenting clue to another add-in developer browsing the code. 
 
-The QueuedTask provides two static properties add-ins can use to check the thread the code is currently executing on: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic14880.html) and [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic11011.html) to determine if we are on the UI or MCT respectively. Either will work for our purposes. If we are not on the MCT we will throw a CalledOnWrongThreadException making the thread affinity requirements of our method clear to other developers. Usually, the thread check goes first:
+The QueuedTask provides two static properties add-ins can use to check the thread the code is currently executing on: [QueuedTask.OnGUI](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14880.html) and [QueuedTask.OnWorker](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11011.html) to determine if we are on the UI or MCT respectively. Either will work for our purposes. If we are not on the MCT we will throw a CalledOnWrongThreadException making the thread affinity requirements of our method clear to other developers. Usually, the thread check goes first:
 
 ```cs
 
@@ -676,7 +676,7 @@ The QueuedTask provides two static properties add-ins can use to check the threa
 
 ### Updating the UI
 
-In certain cases, custom methods need to update UI element content (such as controls showing progress) on the UI. In WPF, UI element content can only be updated from the UI thread*. THerefore, if our custom method is executing on a background thread (such as QueuedTask or BackgroundTask) we must properly invoke the code that does the update on the UI thread. WPF provides a [Dispatcher](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher?view=netframework-4.8) class specifically for this purpose. 
+In certain cases, custom methods need to update UI element content (such as controls showing progress) on the UI. In WPF, UI element content can only be updated from the UI thread*. Therefore, if our custom method is executing on a background thread (such as QueuedTask or BackgroundTask) we must properly invoke the code that does the update on the UI thread. WPF provides a [Dispatcher](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher?view=net-6.0) class specifically for this purpose. 
 
 A Dispatcher can be accessed off any WPF UI element but as most of our add-in code will probably be running in a non-visual class like a view model or add-in Module, it will have no ready access to a WPF UI element instance (to access a Dispatcher). However, the Pro application instance _is_ readily available via `FrameworkApplication.Current` and its Dispatcher can conveniently be used for this purpose:
 
@@ -686,9 +686,9 @@ A Dispatcher can be accessed off any WPF UI element but as most of our add-in co
  ...
 ```
 
-The WPF Dispatcher object provides two primary method for updating UI elements - [Dispatcher.BeginInvoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.begininvoke?view=netframework-4.8) which is asynchronous and [Dispatcher.Invoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.invoke?view=netframework-4.8) which is synchronous (and blocks). `BeginInvoke` schedules the given action for execution on the UI and immediately returns control to the add-in. BeginInvoke should not be awaited (as that will "convert" your synchronous method to an asynchronous one). It is, basically, a fire and forget mechanism. If it is important that the UI be exactly in-sync with the add-in code then use `Invoke`. Invoke blocks the caller until the UI has been updated. In practice the use of Invoke should probably be rare. 
+The WPF Dispatcher object provides two primary method for updating UI elements - [Dispatcher.BeginInvoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.begininvoke?view=net-6.0) which is asynchronous and [Dispatcher.Invoke](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.invoke?view=net-6.0) which is synchronous (and blocks). `BeginInvoke` schedules the given action for execution on the UI and immediately returns control to the add-in. BeginInvoke should not be awaited (as that will "convert" your synchronous method to an asynchronous one). It is, basically, a fire and forget mechanism. If it is important that the UI be exactly in-sync with the add-in code then use `Invoke`. Invoke blocks the caller until the UI has been updated. In practice the use of Invoke should probably be rare. 
 
-If your add-in code that does the UI update can run both on the UI and/or a Pro background thread you can test whether or not an Invoke is required using `Dispatcher.CheckAccess()`. [CheckAccess](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.checkaccess?view=netframework-4.8) checks whether or not the current thread is the same thread that is associated with the Dispatcher (the UI thread in our case). If CheckAccess returns true then invoke is **not** needed (as we are on the UI thread). If it return false then an invoke is needed (as we are **not** on the UI thread).
+If your add-in code that does the UI update can run both on the UI and/or a Pro background thread you can test whether or not an Invoke is required using `Dispatcher.CheckAccess()`. [CheckAccess](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcher.checkaccess?view=net-6.0) checks whether or not the current thread is the same thread that is associated with the Dispatcher (the UI thread in our case). If CheckAccess returns true then invoke is **not** needed (as we are on the UI thread). If it return false then an invoke is needed (as we are **not** on the UI thread).
 
 The completed logic looks like this*:
 
@@ -720,7 +720,7 @@ The completed logic looks like this*:
 
 ```
 
->&#42;For simply communicating "progress" to the user, the [progressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic10970.html) classes provide a pure callback mechanism to update progress at nominal frequencies.
+>&#42;For simply communicating "progress" to the user, the [progressor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10970.html) classes provide a pure callback mechanism to update progress at nominal frequencies.
 
 Notice this example is using BeginInvoke (asynchronous) and is *not* awaiting it. The syntax for using BeginInvoke can be somewhat intimidating. The main issue is that, typically, if we want to use the overload that excepts just the anonymous delegate (i.e. our "() => ... " lambda) we have to provide an explicit cast of the lambda to type "Action" otherwise the code will not compile. The cast looks like this: `(Action)(...lambda goes here...)` which leads to the final syntax of `(Action)(() => UpdateProgress(...))`. 
 
@@ -748,7 +748,7 @@ Add-ins can consolidate the UI update logic into a utility method which has the 
 
 ```
 
->&#42;All WPF UI content derives from [DispatcherObject](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject?view=netframework-4.8). DispatcherObjects can only be accessed from the thread on which they were created - often referred to as the owning thread. In most cases, the owning thread for UI content is the UI thread.
+>&#42;All WPF UI content derives from [DispatcherObject](https://docs.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatcherobject?view=net-6.0). DispatcherObjects can only be accessed from the thread on which they were created - often referred to as the owning thread. In most cases, the owning thread for UI content is the UI thread.
 
 ### Asynchronous Method Alternatives
 
@@ -777,7 +777,7 @@ By writing our custom add-in code as predominantly synchronous methods we can ea
 
 ## Using BackgroundTask
 
-Most all GIS operations in ArcGIS Pro will be performed on the QueuedTask. However, there are a small number of cases where operations may be suitable to be performed non-modally on a background thread (compatible with use of COM components). These operations may be long running and the add-in developer would like to avoid tying up the QueuedTask for their duration as well as leaving the Pro UI enabled. BackgroundTask executes operations on the Pro background thread pool, which prior to *2.6*, has not been made available to the public API.  
+Most all GIS operations in ArcGIS Pro will be performed on the QueuedTask. However, there are a small number of cases where operations may be suitable to be performed non-modally on a background thread (compatible with use of COM components). These operations may be long running and the add-in developer would like to avoid tying up the QueuedTask for their duration as well as leaving the Pro UI enabled. BackgroundTask executes operations on the Pro background thread pool, which prior to *2.6*, was not available to the public API.  
 
 The Pro background thread pool is divided into normal and high priority parts. The normal priority pool is intended for most operations and is appropriate for moderate to long running operations. The high priority pool is strictly reserved for short duration operations which are computational in nature and do not involve I/O operations. If you are unable to reliably determine if a particular request will be short or long, assume long and use the normal priority pool. Background operation priority is specified via a `ArcGIS.Core.Threading.Tasks.TaskPriority` parameter passed as the first argument to BackgroundTask.Run().  
 
@@ -786,9 +786,9 @@ To determine if an operation is suitable for use with the BackgroundTask, as opp
  * The operation does not access or alter any Pro state (i.e. no CIM state so no reading/writing of layers, map, styles, layouts, or other project content). It is safe to _read_ the state at the very beginning of the operation but a background operation cannot assume that the application state will remain static once it has started (as it can when within a QueuedTask).
  * The operation does not require any input from the user once running (though a background task can still convey _progress_ to the user through the UI)
 
-A BackgroundTask is significantly different from a QueuedTask. Whereas QueuedTask queues operations onto a single thread (the MCT) and executes submitted operations in FIFO order, BackgroundTask runs submitted operations **concurrently** using whichever thread is available in the Pro background thread pool. Shared add-in state between concurrently executing background tasks must be protected with the appropriate locks, mutexes, etc, to prevent corruption. During the lifetime of a background operation users are free to unload the current project, change active views, and make alterations to the application. Background operations should be robust enough to handle such cases. Nested BackgroundTasks, if such should occur, are **not** in-lined. Contrast this with QueuedTask where nested QueuedTasks are in-lined (onto a single thread) and execute as if they were synchronous functions. 
+A BackgroundTask is significantly different from a QueuedTask. Whereas QueuedTask queues operations onto a single thread (the MCT) and executes submitted operations in FIFO order, BackgroundTask runs submitted operations **concurrently** using whichever thread is available in the Pro background thread pool. Shared add-in state between concurrently executing background tasks must be protected with the appropriate locks, mutexes, etc., to prevent corruption. During the lifetime of a background operation users are free to unload the current project, change active views, and make alterations to the application. Background operations should be robust enough to handle such cases. Nested BackgroundTasks, if such should occur, are **not** in-lined. Contrast this with QueuedTask where nested QueuedTasks are in-lined (onto a single thread) and execute as if they were synchronous functions. 
 
-Although BackgroundTask is not really intended for use with objects that have thread affinity, thread affinity can be provided by using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic28935.html) of type `TaskPriority.single` when invoking the lambda in BackgroundTask.Run to executes Tasks on a consistent thread:
+Although BackgroundTask is not really intended for use with objects that have thread affinity, thread affinity can be provided by using a [TaskPriority](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28935.html) of type `TaskPriority.single` when invoking the lambda in BackgroundTask.Run to executes Tasks on a consistent thread:
 
 ```cs
 
@@ -843,4 +843,3 @@ var point_symbols = await QueuedTask.Run(() => theStyle.SearchSymbols(StyleItemT
 var preview_images = await GeneratePreviewImagesAsync(point_symbols);
 
 ```
-

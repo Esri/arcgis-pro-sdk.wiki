@@ -4,7 +4,7 @@ Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          03/29/2021
-ArcGIS Pro:    2.9
+ArcGIS Pro:    3.0
 Visual Studio: 2019
 ```
 
@@ -34,7 +34,7 @@ This ProGuide explains the step by step process as was described in the DevSummi
 2. Create a blank Pro project and import the Map.mapx file that is available in the ArcGIS Pro SDK Community Samples Data. Sample data for ArcGIS Pro SDK Community Samples can be downloaded from the [repo releases](https://github.com/Esri/arcgis-pro-sdk-community-samples/releases) page.  If your test project already has a map named "Map" then delete the existing map before importing the attached .mapx file. For the purpose of running tests in this ProGuide it is okay to have broken layers in the map, it is important that the layer names and symbology remain unchanged.
 3. Open the Map-Authoring/GetSymbolSwatch Add-In solution in Visual Studio. Clone the repo or download zip from [Esri/arcgis-pro-sdk-community-samples](https://github.com/Esri/arcgis-pro-sdk-community-samples).
 4. Developers are encouraged to use this ProGuide in conjunction with the DevSummit 2021 (ArcGIS Pro SDK .NET: Regression Testing your ArcGIS Pro Add-in](https://www.youtube.com/watch?v=apxqfcFXYUk&list=PLaPDDLTCmy4btgVu7omfiaw6PhKUzyk0M&index=20) technical session
-5. Download the example code used in the session and referred to in this guide from our [ArcGIS Pro SDK for .NET Technical Sessions](https://github.com/esri/arcgis-pro-sdk/wiki/tech-sessions#2021-palm-springs) page.
+5. Download the example code used in the session and referred to in this guide from our [ArcGIS Pro SDK for .NET Technical Sessions](https://github.com/Esri/arcgis-pro-sdk/wiki/tech-sessions#2021-palm-springs) page.
 5. There are various paths **_hardcoded_** into the example code in this ProGuide. Please change the paths, as needed, to reflect the location of the referenced resources/dlls, etc. on your individual machine.
 
 ## Part 1. Create unit test project
@@ -45,27 +45,27 @@ The first step is to add a unit test project in the Add-In solution. You could a
 
 In Visual Studio right click on GetSymbolSwatch solution, click on "Add" and then "New Project".
 
-![Add new project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/1_CreateANewProject.png)
+![Add new project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/1_CreateANewProject.png)
 
 ### Step 2. Create a unit test project
 
 In "Create a New Project" dialog search for "test framework". From the list of projects that show up select "Unit Test Project (.Net Framework)". Click "Next".
 
-![Create a unit test project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_NewUnitTestProject.png)
+![Create a unit test project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_NewUnitTestProject.png)
 
 In "Configure your new project" dialog edit project name to "GetSymbolSwatchTests". Click "Create".
 
-![Configure unit test project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_ConfigureNewProject.png)
+![Configure unit test project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/2_ConfigureNewProject.png)
 
 ### Step 3. Create a runsettings file
 
 In "Solution Explorer", right click on the "GetSymbolSwatchTests" project, click on "Add", and then "New Item". 
 
-![Add runsettings file](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_AddRunsettingsFile.png)
+![Add runsettings file](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_AddRunsettingsFile.png)
 
 Scroll through the list and select "XML File". Name the file "protests.runsettings" and click "Add".
 
-![Create runsettings file](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_CreateARunsettingsFile.png)
+![Create runsettings file](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_CreateARunsettingsFile.png)
 
 Edit "protests.runsettings" file and replace the existing contents of the file with the settings shown below
 
@@ -111,11 +111,11 @@ Note the Pro installation path referenced in `<Directory path="....." />`. Chang
 ### Step 4. Configure runsettings file
 In Visual Studio click on "Test" menu, click on "Configure Run Settings", and then "Select Solution Wide runsettings File".
 
-![Configure Runsettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_ConfigureRunsettings.png)
+![Configure Runsettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_ConfigureRunsettings.png)
 
 In the "Open Settings File" browse dialog that opens navigate to and select the runsettings file from the previous step. Click Open.
 
-![Post Configure Runsettings](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_PostConfigureRunsettingsFile.png)
+![Post Configure Runsettings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/3_PostConfigureRunsettingsFile.png)
 
 ### Step 5. Add references
 The test project should include all the references that are included in the Add-In project, including the Add-In project itself.
@@ -128,32 +128,32 @@ In "Solution Explorer" expand "GetSymbolSwatchTests" project and right click on 
 
 In the "Reference Manager" dialog expand "Projects" node and select "Solution". Select the option to add "GetSymbolSwatch" project.
 
-![Reference Add-In Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferenceAddInProject.png)
+![Reference Add-In Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferenceAddInProject.png)
 
 In the "Reference Manager" dialog select "Browse" node. Click on the "Browse.." button to navigate and add all the ArcGIS Pro assemblies referenced in the Add-In project. 
 
 Make sure "ArcGISPro.exe" from the "bin" folder is also selected, this isn't referenced in the Add-In project.
 
-![Browse References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_BrowseReferences.png)
+![Browse References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_BrowseReferences.png)
 
 In the "Reference Manager" dialog select "Assemblies" node. Search and select the following assemblies - "PresentationFramework", "System.Core", "System.Xaml", "System", and "WindowsBase".
 
-![Framework References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_FrameworkAssemblies.png)
+![Framework References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_FrameworkAssemblies.png)
 
 Click OK.
 
 Select all Pro assemblies, right click and select Properties.
 
-![Framework References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_SelectProAssemblies.png)
+![Framework References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_SelectProAssemblies.png)
 
 Modify "Copy Local" property and set it to False.
 
-![Modify Pro References](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferencesCopyLocalFalse.png)
+![Modify Pro References](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/4_ReferencesCopyLocalFalse.png)
 
 ### Step 6. Add TestEnvironment class
 Right click on "GetSymbolSwatchTests" project, click on "Add", and then "Class". Name the new class "TestEnvironment.cs". 
 
-![Add TestEnvironment class](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/5_AddNewClass.png)
+![Add TestEnvironment class](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/5_AddNewClass.png)
 
 Replace the contents of the file with the following code snippet.
 ```cs
@@ -262,7 +262,7 @@ namespace GetSymbolSwatchTests
 
 #### Code change for Configurations  
 
-Make the following modification to `TestEnvironment` when testing a [Configuration](ProConcepts-Configurations). Use the [ProApp constructor overload](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9180.html) that takes the _name_ of the configuration as the parameter:
+Make the following modification to `TestEnvironment` when testing a [Configuration](ProConcepts-Configurations). Use the [ProApp constructor overload](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9180.html) that takes the _name_ of the configuration as the parameter:
 
 ```cs
 
@@ -521,4 +521,4 @@ If Test Explorer window isn't already open you can open this window from Visual 
 
 Right click on a test and select the option to "Run".
 
-![Run Tests](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/6_RunTests.png)
+![Run Tests](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Regression_Testing/6_RunTests.png)

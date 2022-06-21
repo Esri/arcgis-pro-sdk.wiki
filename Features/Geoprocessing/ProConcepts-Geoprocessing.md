@@ -7,9 +7,9 @@ Language:      C#
 Subject:       Geoprocessing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          9/28/2021
-ArcGIS Pro:    2.9
-Visual Studio: 2017, 2019
+Date:          5/20/2022
+ArcGIS Pro:    3.0
+Visual Studio: 2022
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 
@@ -175,7 +175,8 @@ protected override async void OnClick()
 
     var progSrc = new CancelableProgressorSource(progDlg);
     string infc = @"D:\data\california\california.gdb\ca_highways";
-    string outfc = System.IO.Path.Combine(ArcGIS.Desktop.Core.Project.Current.DefaultGeodatabasePath, "Clipped_points");
+    string outfc = System.IO.Path.Combine(ArcGIS.Desktop.Core.Project.Current.DefaultGeodatabasePath, 
+                                                                        "Clipped_points");
     var parameters = Geoprocessing.MakeValueArray(infc, outfc);
     await Geoprocessing.ExecuteToolAsync("management.CopyFeatures", parameters,
         null, new CancelableProgressorSource(progDlg).Progressor, GPExecuteToolFlags.Default);
@@ -271,7 +272,8 @@ The test1.py script (in C:\scripts folder) runs a geoprocessing tool and returns
 
 ```csharp
 object myCommand = "python " + @"C:\scripts\test1.py";
-System.Diagnostics.ProcessStartInfo procStartInfo = new System.Diagnostics.ProcessStartInfo("cmd", "/c" + myCommand );
+System.Diagnostics.ProcessStartInfo procStartInfo = 
+               new System.Diagnostics.ProcessStartInfo("cmd", "/c" + myCommand );
 
 procStartInfo.RedirectStandardOutput = true;
 procStartInfo.UseShellExecute = false;
@@ -324,7 +326,7 @@ Geoprocessing options corresponding to a subset of the options on the Pro option
 
 ```
 
-Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/#topic9375.html) parameter.
+Note the use of explicit "Set" methods rather than "Setter" properties. This is because setting the GP option values requires use of the Pro Main CIM Thread, MCT, which is accessed via `QueuedTask.Run(...)`. It should also be noted that changing these option values modifies behavior of _interactive GP tools_ **not** the behavior of `Geoprocessing.ExecuteToolAsync(...)`. To modify the behavior of ExecuteToolAsync, add-in developers should use its [ArcGIS.Desktop.Core.Geoprocessing.GPExecuteToolFlags](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9375.html) parameter.
 
 ```cs
  //Get the current option values
