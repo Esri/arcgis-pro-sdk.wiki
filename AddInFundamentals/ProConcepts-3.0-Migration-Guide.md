@@ -1882,8 +1882,47 @@ At 3.0, the returned LINQ collection has been replaced with a [SelectionSet clas
 
 ```
 
-At 3.0, the MapView methods to interact with `ArcGIS.Desktop.Mapping.ExploratoryAnalysis` now have an "Async" suffix. `mapView.RemoveExploratoryAnalysis()` and `mapView.AddExploratoryAnalysis()` are now `mapView.RemoveExploratoryAnalysisAsync()` and `mapView.AddExploratoryAnalysisAsync()` respectively.
+At 3.0, the SelectElements method on MapView has been changed to match the [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76922.html) definition on `IElementContainer` which returns `void` and not `IReadOnlyList<Element>` as at 2.x. To retrieve the selected elements from executing `mapView.SelectElements(...)`, query either the specified graphics layer or all GraphicsLayers in the TOC, depending on which overload of SelectElements you are/were using:
 
+```cs
+
+//At 2.x
+//Either - select from all graphics layers
+var sel_elems = MapView.Active.SelectElements(
+   sel_geom, SelectionCombinationMethod.New, false);
+// Or - select just from the specified graphics layer
+var gl = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().First();
+var sel_elems = MapView.Active.SelectElements(
+   gl, sel_geom, SelectionCombinationMethod.New, false);
+
+//At 3.0
+MapView.Active.SelectElements(
+   sel_geom, SelectionCombinationMethod.New, false);//returns void
+//or
+var graphicsLayer = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().First();
+MapView.Active.SelectElements(
+   graphicsLayer, sel_geom, SelectionCombinationMethod.New, false);//returns void
+
+//Get the selected elements
+// - if a specific GraphicsLayer was specified then use it
+var sel_elems = graphicsLayer.GetSelectedElements();
+
+//No GraphicsLayer was specified, collect selection from all GraphicsLayers
+var graphicsLayers = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>() ??
+				new List<GraphicsLayer>();
+
+var sel_elems = new List<Element>();
+foreach (var graphicsLayer in graphicsLayers) {
+  sel_elems.AddRange(graphicsLayer.GetSelectedElements());
+}
+
+//can also use map.TargetGraphicsLayer
+var map = MapView.Active.Map;
+var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
+
+```
+
+At 3.0, the MapView methods to interact with `ArcGIS.Desktop.Mapping.ExploratoryAnalysis` now have an "Async" suffix. `mapView.RemoveExploratoryAnalysis()` and `mapView.AddExploratoryAnalysis()` are now `mapView.RemoveExploratoryAnalysisAsync()` and `mapView.AddExploratoryAnalysisAsync()` respectively.
 
 
 At 3.0, there are changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are persisted as `CIMGenericView`, [topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
