@@ -3,7 +3,7 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 
-#### 2020 Palm Springs
+#### 2022 Palm Springs
  * [Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/PalmSprings/Layout.zip)
 
 #### 2021 Palm Springs
