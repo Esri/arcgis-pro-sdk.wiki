@@ -349,7 +349,7 @@ Download options control where content being downloaded from online or staged fo
 
 For example, take the Unpacking settings for "Other Packages and Files". There are three:
 
-![unpack-other-locations.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-locations.png)
+![unpack-other-location.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
 
  * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
  * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
@@ -1004,7 +1004,7 @@ This snippet shows the implementation of a GDBItemHelper class that can be used 
       }
       else if (extension == ".shp") {
          var shapePath = System.IO.Path.GetDirectoryName(gdbPath);
-         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(																																 
+         using (var shape = new FileSystemDatastore(new FileSystemConnectionPath(
                                                         new Uri(shapePath), 
                                                         FileSystemDatastoreType.Shapefile))) {
            return shape.OpenDataset<FeatureClass>(item.Name);

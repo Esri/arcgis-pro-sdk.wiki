@@ -261,9 +261,9 @@ If needed, style the individual properties such as Background/Foreground by usin
 <CheckBox Style="{DynamicResource Esri_CheckboxToggleSwitch}"  Content="Toggle Switch"></CheckBox>
 ```
 
-![CheckboxTrayButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckboxTrayButton.png "checkboxes")
-
 #### Tray buttons toggle check box
+
+![CheckboxTrayButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_StylingUIComponents/CheckboxTrayButton.png "checkboxes")
 
 ```xml
 <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"></CheckBox>

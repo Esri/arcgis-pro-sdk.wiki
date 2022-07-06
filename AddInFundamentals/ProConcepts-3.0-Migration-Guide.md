@@ -19,6 +19,7 @@ Visual Studio: 2022
   * [Forwards Compatibility](#forwards-compatibility)
   * [Registering addins](#registering-addins)
   * [Add-in and Configuration Does Not Load](#add-in-and-configuration-does-not-load)
+  * [Build Server use of ArcGISSignAddIn.exe](#build-server-use-of-arcgissignaddinexe)
 * [Migrating to Pro 3.0](#migrating-to-pro-30)
   * [Install Pro and the Pro SDK for 3.0](#install-pro-and-the-pro-sdk-for-30)
   * [Step 1 Conversion](#step-1-conversion)
@@ -102,6 +103,12 @@ In many cases you may already have add-ins or configurations installed on your m
 
 &#42;Core host applications must be migrated but they are not loaded by, nor registered with, Pro.
 
+### Build Server use of ArcGISSignAddIn.exe
+
+Note: per [ProConcepts Advanced Topics, manual configuration of a build server](ProConcepts-Advanced-Topics#method-2-manual-configuration-of-build-server), configuring a build server to use ArcGISSignAddIn.exe at 2.x (without installing ArcGIS Pro) required that the DADFLib.dll and zlibwap.dlls also be available in the server's Pro bin folder being referenced (for compilation purposes).
+
+At 3.0, to sign the add-in using ArcGISSignAddIn.exe, _now_ copy ArcGISSignAddIn.exe, ArcGISSignAddIn.dll, ArcGISSignAddIn.runtimeconfig.json and DADFLib.dll to your server's Pro bin folder. Refer to the previously mentioned [ProConcepts Advanced Topics](ProConcepts-Advanced-Topics#method-2-manual-configuration-of-build-server) for more information.
+
 ## Migrating to Pro 3.0
 
 Any 2.x Addins, configurations, plugin datasources, and core host application must be migrated to Pro 3.0 before they can be run in (or on) the Pro application. The process of _migration_ is the main subject of this document and generally follows a two-step process:
@@ -140,7 +147,7 @@ Assuming "Yes" is selected, the conversion utility performs the relevant convers
 * For plugins, the `language` attribute will have been changed to `CLR:PluginDS`.
 * Build Action "AddinContent" will have been changed to Build Action "Content" &#40;refer to [AddinContent](#addincontent) for more information&#41;
 * Custom Targets are copied over unchanged except for `<Target Name="AfterBuild" ...>`. It will be changed to `<Target Name="SignAddin" ...>`.
-* Pro SDK Nuget references are copied to the new project however it will still be referencing the 2.x Nuget. Use "Manage Nuget Packages" within Visual Studio to update the reference to 3.0.
+* Pro SDK Nuget references are updated to the reference the 3.0 Nuget. Refer to [ProGuide ArcGIS Pro Extensions Nuget](ProGuide-ArcGIS-Pro-Extensions-NuGet) for more information on the 3.0 Pro SDK Nuget.
 * Project xaml resource dictionaries will have been changed from Build Action "Resource" to Build Action "Page"
 * External links will remain as external links
 * 3rd party DLL references are not converted. They must be added back by hand, as needed.&#42;
@@ -213,18 +220,6 @@ If your addin or configuration is using a `<Target Name="AfterBuild" ...>` eleme
 All other `<Target ...>` elements are copied over unchanged. The contents of **all** Target elements, to include the above mentioned `<Target Name="AfterBuild" ...>`, are also copied over unchanged (eg any `<Exec ...>` elements). These may or may not need to be modified by hand depending on the idiosyncracies of the Target content itself relevant to .NET.
 
 For more information on the use of a Target element with MSBuild consult [Target Element - MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/target-element-msbuild?view=vs-2022)
-
-#### Pro SDK Nuget Reference
-
-References to the Pro SDK Nuget are copied over to the new .NET project. However, the reference will still point to the original 2.x reference (which ever version it was previously referencing in the migrated .NET Framework project):
-
-![nuget-reference.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/nuget-reference.png "Pro SDK Nuget Reference")
-
-A line item (in red) will also be added to the migration status report identifying the need to update the reference:
-
-![migrate-report.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/migrate-report.png "Migration Status Report")
-
-Use the Visual Studio Nuget Manager to update the Pro SDK Nuget to the correct reference 3.x reference.
 
 #### Other Custom Content
 
@@ -1887,8 +1882,47 @@ At 3.0, the returned LINQ collection has been replaced with a [SelectionSet clas
 
 ```
 
-At 3.0, the MapView methods to interact with `ArcGIS.Desktop.Mapping.ExploratoryAnalysis` now have an "Async" suffix. `mapView.RemoveExploratoryAnalysis()` and `mapView.AddExploratoryAnalysis()` are now `mapView.RemoveExploratoryAnalysisAsync()` and `mapView.AddExploratoryAnalysisAsync()` respectively.
+At 3.0, the SelectElements method on MapView has been changed to match the [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76922.html) definition on `IElementContainer` which returns `void` and not `IReadOnlyList<Element>` as at 2.x. To retrieve the selected elements from executing `mapView.SelectElements(...)`, query either the specified graphics layer or all GraphicsLayers in the TOC, depending on which overload of SelectElements you are/were using:
 
+```cs
+
+//At 2.x
+//Either - select from all graphics layers
+var sel_elems = MapView.Active.SelectElements(
+   sel_geom, SelectionCombinationMethod.New, false);
+// Or - select just from the specified graphics layer
+var gl = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().First();
+var sel_elems = MapView.Active.SelectElements(
+   gl, sel_geom, SelectionCombinationMethod.New, false);
+
+//At 3.0
+MapView.Active.SelectElements(
+   sel_geom, SelectionCombinationMethod.New, false);//returns void
+//or
+var graphicsLayer = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>().First();
+MapView.Active.SelectElements(
+   graphicsLayer, sel_geom, SelectionCombinationMethod.New, false);//returns void
+
+//Get the selected elements
+// - if a specific GraphicsLayer was specified then use it
+var sel_elems = graphicsLayer.GetSelectedElements();
+
+//No GraphicsLayer was specified, collect selection from all GraphicsLayers
+var graphicsLayers = mapView.Map.GetLayersAsFlattenedList().OfType<GraphicsLayer>() ??
+				new List<GraphicsLayer>();
+
+var sel_elems = new List<Element>();
+foreach (var graphicsLayer in graphicsLayers) {
+  sel_elems.AddRange(graphicsLayer.GetSelectedElements());
+}
+
+//can also use map.TargetGraphicsLayer
+var map = MapView.Active.Map;
+var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
+
+```
+
+At 3.0, the MapView methods to interact with `ArcGIS.Desktop.Mapping.ExploratoryAnalysis` now have an "Async" suffix. `mapView.RemoveExploratoryAnalysis()` and `mapView.AddExploratoryAnalysis()` are now `mapView.RemoveExploratoryAnalysisAsync()` and `mapView.AddExploratoryAnalysisAsync()` respectively.
 
 
 At 3.0, there are changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are persisted as `CIMGenericView`, [topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
