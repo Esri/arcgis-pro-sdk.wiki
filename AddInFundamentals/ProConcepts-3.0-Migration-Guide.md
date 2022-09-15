@@ -125,13 +125,13 @@ To migrate your addins at 3.0 following the procedure in this document, it is as
 
 Migration to Pro 3.0 begins by converting your Addins from the .NET Framework to .NET 6. It is perfectly acceptable to migrate your addin to .NET 6 **by hand**. In this case, simply use the Pro SDK Templates to create a new addin (or configuration, or plugin, or corehost) project and copy over relevant source files, 3rd party dependencies (updated as needed to support .NET), Nuget references, etc. to re-construct a 3.0 version of your 2.x project. This may be desirable if your addin has particular idiosyncracies or special settings that require manual reconfiguring for .NET. Otherwise, use the "Pro Migrate Project" utility which is the focus of the rest of this particular section.
 
+Note: addin developers should make whatever backups or copies of the pre-converted project as they require before running the conversion utility. Run **Pro Fix References** (from the proapp-sdk-utilities.vsix) to update the assembly paths within your 2.x .csproj/.vbproj _before_ running the migration tool if the addin assembly paths need to be updated (e.g. you copied the 2.x addin from another machine).
+
 To install "Pro Migrate Project", run the "proapp-sdk-migration.vsix" that comes with the Pro SDK at 3.0. This will add the utility to the Visual Studio 2022 project context menu (alongside the other Pro SDK context menu options). 
 
 ![MigrateUtility.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility.png "Migration Utility")
 
 To run the migration utility, open the respective addin, configuration, plugin datasource, or core host application project in Visual Studio **2022**. Next, right-click and run the "Pro Migrate Project" option to convert the addin project (whether addin, configuration, plugin datasource, or core host application) to .NET 6. The conversion utility can be used to convert both C# and VB.Net 2.x addin projects. 
-
-Note: addin developers should make whatever backups or copies of the pre-converted project as they require before running the conversion utility. Run **Pro Fix References** (from the proapp-sdk-utilities.vsix) to update the assembly paths within your 2.x .csproj/.vbproj _before_ running the migration tool if the addin assembly paths need to be updated (e.g. you copied the 2.x addin from another machine).
 
 When the "Pro Migrate Project" conversion utility is run it prompts the user as to whether or not they want to proceed:
 
