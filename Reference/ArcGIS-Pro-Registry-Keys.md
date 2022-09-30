@@ -146,15 +146,30 @@ REG_DWORD. BlockAddIns security level can be set by the user under the following
 
 REG_STRING
 
-ArcGIS Pro user.config setting's file "local" path.
+Specifies the path in Local AppData where the logged-on user's user.config settings file for ArcGIS Pro will be saved & read from. Default is %LOCALAPPDATA%\Esri\ArcGISPro_StrongName_xxxx\3.0.0.0\user.config. 
+
 Example: `C:\Users\user-name\AppData\Local\Esri\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\3.0.0.0\user.config`
 
 #### UserConfigLocationRoaming
 
 REG_STRING
 
-ArcGIS Pro user.config setting's file "roaming" path.
+Specifies the path in Roaming AppData where the logged-on user's user.config settings file for ArcGIS Pro will be saved & read from. Default is %APPDATA%\Esri\ArcGISPro_StrongName_xxxx\3.0.0.0\user.config. 
+
 Example: `C:\Users\user-name\AppData\Roaming\Esri\ArcGISPro_StrongName_yhpsrysqpn4fvmb0spwbakt5o5e50din\3.0.0.0\user.config`
+
+#### UserConfigMovedToRoaming
+
+REG_DWORD
+
+Specifies whether the logged-on user's user.config setting's file will be saved & read from either their Local AppData or Roaming AppData directories. The paths of these directories are specified in the previous two UserConfigLocationLocal or UserConfigLocationRoaming REG_STRING keys. 
+
+<table>
+<tr><td><b>REG_DWORD Value</b></td><td><b>Description</b></td></tr>
+<tr><td>0</td><td>Save & read the user.config settings file from the path specified in 'UserConfigLocationLocal'</td></tr>
+<tr><td>1 (default)</td><td>Save & read the user.config settings file from the path specified in 'UserConfigLocationRoaming'</td></tr>
+</table>
+
 
 ### Settings <u>_Keys_</u>
 
