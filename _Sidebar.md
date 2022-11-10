@@ -173,6 +173,7 @@
 
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
 * [ProSnippets: Annotation](ProSnippets-Annotation)
+* [ProSnippets: Charts](ProSnippets-Charts)
 * [ProSnippets: Labeling](ProSnippets-Labeling)
 * [ProSnippets: Renderers](ProSnippets-Renderer)
 * [ProSnippets: Symbology](ProSnippets-Symbology)
