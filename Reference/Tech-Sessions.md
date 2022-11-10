@@ -5,8 +5,8 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2022 Berlin
 
-* [Improving Your Dockpane and ProWindow Design Patterns](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/Berlin/ImprovingYourDockpaneandProWindow.zip) 
-* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/Berlin/ApproachesforProExtensibility.zip) 
+* [Improving Your Dockpane and ProWindow Design Patterns](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/ImprovingYourDockpaneandProWindow_Berlin.zip) 
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2022/ApproachesforProExtensibility_Berlin.zip) 
 
 #### 2022 Palm Springs
 
