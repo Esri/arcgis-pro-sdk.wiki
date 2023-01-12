@@ -1,18 +1,18 @@
-### [Home](../wiki)
+### [Home](../../arcgis-pro-sdk/wiki)
 
 * [Samples](../../arcgis-pro-sdk-community-samples)
 * [ProSnippets](ProSnippets)  
 
 ### Developing with ArcGIS Pro
 
-* [Overview of the ArcGIS Pro SDK](Home#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.0](Home#whats-new-for-developers-at-30)
-* [Installing ArcGIS Pro SDK for .NET](Home#installing-arcgis-pro-sdk-for-net)
-* [Release notes](Home#release-notes)
-* [Resources](Home#resources)
+* [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
+* [What's New for Developers at 3.0](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-30)
+* [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
+* [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
+* [Resources](../../arcgis-pro-sdk/wiki#resources)
 * [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
 * [ProSnippets](ProSnippets)  
-* [ArcGIS Pro API](Home#arcgis-pro-api) 
+* [ArcGIS Pro API](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
