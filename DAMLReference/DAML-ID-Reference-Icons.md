@@ -10,16 +10,17 @@ Visual Studio: 2022
 
 <h2>Pack URI</h2> 
 
-To reference these image resources in your config.daml or XAML, build the Pack URI using the following syntax: 
+To reference image resources that are part of ArcGIS Pro from your config.daml, you can reference these images using the following syntax: 
 
 ```xml
-<button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<ImageNameHere>"/>
+<button...largeImage="<32PixelImageNameHere>" smallImage="<16PicleImageNameHere>" />
 ```
 
-For example, the Pack URI for FavoriteStar16.png will be 
+For example, the Pack URI for FavoriteStar32 and FavoriteStar16 will be:
 ```xml
-<button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/FavoriteStar16.png"/>
+<button...largeImage="FavoriteStar16" smallImage="FavoriteStar32" />
 ```
+
 <ul>
 <li><a href="#adgeodatabase.daml">ADGeoDatabase.daml</a></li>
 <li><a href="#adcore.daml">ADCore.daml</a></li>
