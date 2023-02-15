@@ -3,6 +3,8 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 
+#### 2023 Palm Springs
+
 #### 2023 Fed UC
 
 * [Introduction to Customizations and Extensibility](https://github.com/ArcGIS/arcgis-pro-sdk/raw/gh-pages/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
