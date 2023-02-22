@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.0](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-30)
+* [What's New for Developers at 3.1](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-31)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
@@ -264,6 +264,12 @@
 
 --------------------------
 
+### Workflow Manager Classic
+
+* [ProSnippets: Workflow Manager Classic](ProSnippets-WorkflowManagerClassic)
+* [ProConcepts: Workflow Manager Classic](ProConcepts-Workflow-Manager-Classic)
+
+--------------------------
 ### Workflow Manager
 
 * [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
@@ -283,4 +289,5 @@
 * [ProConcepts: Distributing Add-Ins Online](ProConcepts-Distributing-Add-Ins-Online)
 * [ProConcepts: Migrating to ArcGIS Pro](ProConcepts-Migrating-to-ArcGIS-Pro)
 * [FAQ](FAQ)
+* [Archived ArcGIS Pro API Reference Guides](Archived-ArcGIS-Pro-API-Reference-Guides)
 * [Dev Summit Tech Sessions](tech-sessions)

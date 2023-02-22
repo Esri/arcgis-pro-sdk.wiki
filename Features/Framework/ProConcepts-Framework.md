@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          4/11/2022  
-ArcGIS Pro:    3.0
+Date:          12/21/2022  
+ArcGIS Pro:    3.1
 Visual Studio: 2022
  ```
 
@@ -69,16 +69,14 @@ Visual Studio: 2022
    * [Suggested commands](#suggested-commands)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
-  * [WebViewBrowser control](#webviewbrowser-control)
-  * [ChromiumWebBrowser](#chromiumwebbrowser)
-    * [ChromiumWebBrowser has been deprecated at 2.9](#chromiumwebbrowser-deprecated-at-29)
-    * [Custom Schemes](#custom-schemes)
+  * [DateTimePicker control](#dateTimePicker-control)
   * [Circular animation](#circular-animation)
   * [Info button](#info-button)
   * [Message label](#message-label)
   * [Search textbox](#search-textbox)
   * [TabIndicator](#tabindicator)
   * [Waiting cursor](#waiting-cursor)
+  * [WebViewBrowser control](#webviewbrowser-control)
 * [XAML Icons](#xaml-icons)
 * [Runtime API](#runtime-api)
   * [Add-in metadata](#add-in-metadata)
@@ -2137,156 +2135,6 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
 
 ![burgercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
-### WebViewBrowser control
-
-ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. WebViewBrowser is also the replacement control for any existing usages of `ChromiumWebBrowser` and the CefSharp browser in general. To use the control:  
- * Add references to the following **ArcGIS Pro** Microsoft WebView2 assemblies (do not use the WebView2 NuGet):
-   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
-   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
-
-Set Copy Local = **false** on the assembly references. Note: Consult the WebView2 manifest in the Pro bin\WebView folder for the current WebView2 fixed version runtime in use by ArcGIS Pro.
-
- * Add a reference to the Pro WebViewBrowser control in your add-in UI xaml where needed (eg on a dockpane):
-
-```xml
- <UserControl x:Class="..."
-   ...
-   xmlns:fwk="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
-   ...>
-   <UserControl.Resources>...</UserControl.Resources>
-   <Grid>
-     <Border BorderBrush="Red" BorderThickness="2,2">
-       <fwk:WebViewBrowser Source="{Binding SourceUri, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-     </Border>
-   </Grid>
- </UserControl>
-```
-and in the code behind (View Model):
-
-```cs
-private const string StartUri = "https://www.esri.com";
-private Uri _sourceUri = new Uri(StartUri);
-/// <summary>
-/// SourceUri is used to interface with the WebViewBrowser control
-/// </summary>
-public Uri SourceUri
-{
-	get { return _sourceUri; }
-	set
-	{
-		SetProperty(ref _sourceUri, value, () => SourceUri);
-		if (_sourceUri.AbsoluteUri != _navInput)
-		{
-			_navInput = _sourceUri.AbsoluteUri;
-			NotifyPropertyChanged(() => NavInput);
-		}
-	}
-}
-
-private string _navInput = "https://www.esri.com";
-/// <summary>
-/// NavInput is used to provide a text input field for navigation in the UI
-/// </summary>
-public string NavInput
-{
-	get { return _navInput; }
-	set
-	{
-		SetProperty(ref _navInput, value, () => NavInput);
-	}
-}
-```
-
-**Note:** User data such as cookies, permissions, and cached resources of the WebViewBrowser Control goes to the user's data folder. Each user data folder is unique to a user and is created automatically by Microsoft's WebView2. The user data folder for WebView2 usually goes to `\{LocalApplicationData}\{ProductName}\WebView`. WebView's user data folder in ArcGIS Pro, therefore, is typically found at `C:\Users\{UserName}\AppData\Local\ESRI\ArcGISPro\WebView` depending on the path of your respective `{LocalApplicationData}` folder.
-
-A sample using the WebViewBrowser Control can be found at [WebViewBrowser Control](../../arcgis-pro-sdk-community-samples/tree/master/Framework/WebViewBrowser).
-
-### ChromiumWebBrowser
-
-#### ChromiumWebBrowser: Deprecated at 2.9
-
-This control has been removed at 3.0.  Please use the [WebViewBrowser control](#webviewbrowser-control) instead.
-
-**Using the CefSharp ChromiumWebBrowser control**
-
-If you use the CefSharp ChromiumWebBrowser control instead of the _Pro_ ChromiumWebBrowser control wrapper, you **_are_** responsible for ensuring that the CEF Framework is initialized. For this purpose, the Pro application provides an [InitializeCef](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27857.html) method.  Call InitializeCef on the UI thread in your add-in before any user control `InitializeComponent()` is executed (that references the CefSharp browser control). Do not use `Cef.Initialize(...)` in your add-in - always use the Pro provided `InitializeCef()` method. Calling InitializeCef correctly initializes the CEF framework with the required settings for use within Pro. If CEF has already been initialized (by a preceding initialize call in another Pro module or add-in), subsequent InitializeCef calls are treated as no-ops.
-
-Within an add-in, you never have to call `Cef.Shutdown()` or Pro equivalent. However, do set your CefSharp web browser control instance `CleanupElement` to the Pro application main window to prevent the CEF Framework being prematurely shutdown when your add-in UI is closed.
-
-```cs
- //This is the constructor of the View (i.e. MyCustomDockpaneView.xaml.cs) _not_ the 
- //view model. This snippet shows how to initialize the CEF Framework "by hand" (required
- //when _not_ using the Pro ChromiumWebBrowser control wrapper)...
- public partial class MyCustomDockpaneView: UserControl {
-
-    public MyCustomDockpaneView() {
-       //Initialize CEF via the Pro FrameworkApplication using InitializeCef
-       //~before~ InitializeComponent. We are on the UI thread.
-       ((FrameworkApplication)FrameworkApplication.Current).InitializeCef();
-
-       InitializeComponent();
-
-       //set the CleanupElement to be the MainWindow
-       //"webBrowser" is just an arbitrary x:Name on the ChromiumWebBrowser xaml element
-       this.webBrowser.CleanupElement = FrameworkApplication.Current.MainWindow;
-     }
-```
-
-**System.Windows.Markup.XamlParseException**  
-
-If your control constructor `InitializeComponent();` call throws a *System.Windows.Markup.XamlParseException* with an Inner Exception `FileNotFoundException: CefSettings BrowserSubprocessPath not found.` check the Copy Local setting on your CefSharp assembly references. Copy Local must be set to **false**.
-
-![CefSharpException](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/cefsharp_exception.png)
-
-#### Custom Schemes
-
-The ChromiumWebBrowser control supports use of custom schemes (via your own custom protocol resource handlers). There is a tutorial online explaining what a custom scheme is in this blog post [serve content in CEF without http server](https://bbonczek.github.io/jekyll/update/2018/04/24/serve-content-in-cef-without-http-server.html) and, in an older tutorial, [theChrisKent - Use Embedded Resources in CefSharp](https://thechriskent.com/2014/05/12/use-embedded-resources-in-cefsharp/), you will find a slightly more in depth description. Just be advised that the syntax has changed somewhat since that tutorial was written but it still serves as a useful introduction to the topic.
-
-The Pro SDK sample [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample) shows how to implement two custom schemes: one for WPF resources and one for "old-school" Windows embedded resources using the Pro ChromiumWebBrowser control. You must implement a custom [CefSharp ResourceHandler](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_ResourceHandler.htm) and register your handler in the `esri_cef_customSchemes` cateogry within your add-in Config.daml. Entries in the `esri_cef_customSchemes` category are scanned by the Pro Framework at startup and the corresponding `[CefCustomScheme](https://cefsharp.github.io/api/51.0.0/html/T_CefSharp_CefCustomScheme.htm) entries are initialized for the underlying Cef framework. To find out more about custom schemes and their corresponding custom protocol resource handlers, you should consult the [CefSharp](https://github.com/cefsharp/CefSharp/wiki) documentation.
-
-An example Config.daml entry showing the registration of a component in the `esri_cef_customSchemes` category:
-```xml
-<categories>
- <updateCategory refID="esri_cef_customSchemes">
-  <-- registration of a custom scheme called "resource" (note the SchemeName="resource")
-      on the <content /> element. Scheme name is a completely arbitrary string and could
-      just as equally have been called foo, frank, orange, etc. rather than "resource"
-       - it is simply _the_ string that will prefix your  "custom" urls much in the same 
-      way as built-in schemes like http, https, ftp, file, etc. already do -->
-   <insertComponent id="ChromiumWebBrowserSample_Custom_ResourceHandler" 
-        className="ChromiumWebBrowserSample.Custom.ImageResourceSchemeHandler">
-	   <content SchemeName="resource" />
-   </insertComponent>
-</categories>
-```
-
-and in the add-in is the implementation of the resource handler &#41;taken from [ChromiumWebBrowserSample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ChromiumWebBrowserSample)&#42;:
-
-```cs
- ///<summary>Implementation of the custom resource handler for the "resource"
- ///custom scheme</summary>
- public class ImageResourceSchemeHandler : CefSharp.ResourceHandler
- {
-   public ImageResourceSchemeHandler() {
-   }
-
-    public override CefReturnValue ProcessRequestAsync(
-            IRequest request, ICallback callback)  {
-	//TODO - Implement ProcessRequestAsync. Consult the Pro SDK Sample
-        //ChromiumWebBrowserSample for implementation details
-     }
- }
-
-```
-
-**Note:** Custom scheme names must follow the [RFC 3986](https://tools.ietf.org/pdf/rfc3986.pdf) with regards to scheme names. Namely (from section 3.1. Scheme):
-```
-Scheme names consist of a sequence of characters beginning with a  letter and 
-followed by any combination of letters, digits, plus ("+"), period ("."), or 
-hyphen ("-"). Although schemes are case-insensitive, the canonical form is lowercase 
-and documents that specify schemes must do so with lowercase letters.
-```
-
 ### Circular animation
 
 The [circular animation control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15043.html) is a simple animation control. It is a ring of circles with different opacity. The animation occurs when we rotate the ring.
@@ -2298,6 +2146,19 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 ```
 
 ![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+
+### DateTimePicker Control
+
+The [DateTimePickerControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14715.html) provides a UI for displaying or choosing a date/time. The Date picker control allows the user to select a date/time by either typing it into a text field or by using a drop-down in the calendar. 
+
+```xml
+xmlns:mapping="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+<mapping:DateTimePickerControl x:Name="DateTimePickerControl" />
+```
+
+This control can also be configured to display the date only, date and time only, and also display a text box with the selected date.  [ShowDate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14728.html), [ShowTime](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14730.html) and [ShowTextBox](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14729.html) are the public properties of the DateTimePickerControl that allow these configurations.
+
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DateTimePickerControl.png">
 
 ### Info button
 
@@ -2392,6 +2253,70 @@ The [waiting cursor control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-re
 
 
 ![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
+
+### WebViewBrowser control
+
+ArcGIS Pro [WebViewBrowser](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74182.html) control is a thin wrapper based on Microsoft's WebView2 control and is provided for use in your add-in UIs. To use the control:  
+ * Add references to the following **ArcGIS Pro** Microsoft WebView2 assemblies (do not use the WebView2 NuGet):
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Core.dll
+   * &lt;ArcGIS Pro Install Folder&gt;\bin\Microsoft.Web.WebView2.Wpf.dll
+
+Set Copy Local = **false** on the assembly references. Note: Consult the WebView2 manifest in the Pro bin\WebView folder for the current WebView2 fixed version runtime in use by ArcGIS Pro.
+
+ * Add a reference to the Pro WebViewBrowser control in your add-in UI xaml where needed (eg on a dockpane):
+
+```xml
+ <UserControl x:Class="..."
+   ...
+   xmlns:fwk="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+   ...>
+   <UserControl.Resources>...</UserControl.Resources>
+   <Grid>
+     <Border BorderBrush="Red" BorderThickness="2,2">
+       <fwk:WebViewBrowser Source="{Binding SourceUri, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+     </Border>
+   </Grid>
+ </UserControl>
+```
+and in the code behind (View Model):
+
+```cs
+private const string StartUri = "https://www.esri.com";
+private Uri _sourceUri = new Uri(StartUri);
+/// <summary>
+/// SourceUri is used to interface with the WebViewBrowser control
+/// </summary>
+public Uri SourceUri
+{
+	get { return _sourceUri; }
+	set
+	{
+		SetProperty(ref _sourceUri, value, () => SourceUri);
+		if (_sourceUri.AbsoluteUri != _navInput)
+		{
+			_navInput = _sourceUri.AbsoluteUri;
+			NotifyPropertyChanged(() => NavInput);
+		}
+	}
+}
+
+private string _navInput = "https://www.esri.com";
+/// <summary>
+/// NavInput is used to provide a text input field for navigation in the UI
+/// </summary>
+public string NavInput
+{
+	get { return _navInput; }
+	set
+	{
+		SetProperty(ref _navInput, value, () => NavInput);
+	}
+}
+```
+
+**Note:** User data such as cookies, permissions, and cached resources of the WebViewBrowser Control goes to the user's data folder. Each user data folder is unique to a user and is created automatically by Microsoft's WebView2. The user data folder for WebView2 usually goes to `\{LocalApplicationData}\{ProductName}\WebView`. WebView's user data folder in ArcGIS Pro, therefore, is typically found at `C:\Users\{UserName}\AppData\Local\ESRI\ArcGISPro\WebView` depending on the path of your respective `{LocalApplicationData}` folder.
+
+A sample using the WebViewBrowser Control can be found at [WebViewBrowser Control](../../arcgis-pro-sdk-community-samples/tree/master/Framework/WebViewBrowser).
 
 ## XAML Icons
 
@@ -2852,11 +2777,26 @@ Notifications can be associated with a title, a caption, and an image.  You also
   Notification toast = new Notification();
   toast.Title = "Attention!";
   toast.Message = "This is an example notification";
-  toast.ImageUrl = 
-   @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/ToastLicensing32.png";
+  toast.ImageSource = Application.Current.Resources["ToastLicensing32"] as ImageSource;
 
   FrameworkApplication.AddNotification(toast);
 ```
+
+With ArcGIS Pro 3.1, more complex content can be rendered within the toast notification area. This would include hyper links, texts with various styles, sizes, and colors applied.
+
+```cs
+  Notification toast = new Notification();
+  toast.Title = "Attention!";
+  toast.Message = "{\\rtf1{\\colortbl ;\\red33\\green181\\blue54;}" +
+                "This is a message\\par{\\b {\\field{\\*\\fldinst{HYPERLINK \"https://www.esri.com/\" }}" +
+                "{\\fldrslt{\\ul\\cf1 Hyperlink\\cf0 }}}}}";
+  toast.ImageSource = Application.Current.Resources["ToastLicensing32"] as ImageSource;           
+  
+  FrameworkApplication.AddNotification(toast);
+
+```
+
+![toast.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
 
 ### Quick Access Toolbar, QAT
 

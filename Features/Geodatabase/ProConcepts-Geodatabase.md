@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          05/19/2022
-ArcGIS Pro:    3.0
+Date:          12/21/2022
+ArcGIS Pro:    3.1
 Visual Studio: 2022
 ```
 
@@ -15,63 +15,63 @@ Visual Studio: 2022
 
 <!-- TO DO: Create a list of relative links for the sub-topics in this section.  For example:-->
 
-* [Architecture](#architecture)<br>
-  * [Resource Management](#resource-management)<br>
-  * [Namespaces and Extension Methods](#namespaces-and-extension-methods)
-  * [Geodatabase Items](#geodatabase-items)
-* [Datastore](#datastore)<br>
-  * [Geodatabase](#mygeodatabase)<br>
-    * [QueryDef](#querydef) <br>
-    * [QueryTable](#querytable) <br>
+* [Architecture](#architecture)</br>
+  * [Resource Management](#resource-management)</br>
+  * [Namespaces and Extension Methods](#namespaces-and-extension-methods) </br>
+  * [Geodatabase Items](#geodatabase-items)</br>
+* [Datastore](#datastore)</br>
+  * [Geodatabase](#mygeodatabase)</br>
+    * [QueryDef](#querydef) </br>
+    * [QueryTable](#querytable) </br>
   * [Database](#database)
     * [Query layers](#query-layers)
-  * [Feature service](#feature-services)<br>
-  * [Shapefile](#shapefile)<br>
-    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)
-    * [Field and index restrictions](#field-and-index-restrictions)
-  * [CAD Files](#cad-files)
-* [Working with feature data](#working-with-feature-data)<br>
-  * [Datasets](#datasets)<br>
-    * [Table](#table) <br>
-    * [Feature class](#feature-class) <br>
-    * [Feature dataset](#feature-dataset) <br>
-    * [Relationship class](#relationship-class) <br>
-    * [Attributed relationship classes](#attributed-relationship-classes) <br>
+  * [Feature service](#feature-services)</br>
+  * [Shapefile](#shapefile)</br>
+    * [ObjectIDs vs FeatureIDs](#objectids-vs-featureids)</br>
+    * [Field and index restrictions](#field-and-index-restrictions)</br>
+  * [CAD Files](#cad-files) </br>
+* [Working with feature data](#working-with-feature-data)</br>
+  * [Datasets](#datasets) </br>
+    * [Table](#table) </br>
+    * [Feature class](#feature-class) </br>
+    * [Feature dataset](#feature-dataset) </br>
+    * [Relationship class](#relationship-class) </br>
+    * [Attributed relationship classes](#attributed-relationship-classes) </br>
     * [Realtime dataset](#realtime-dataset)
-  * [Definitions](#definitions)<br>
-  * [Fields](#fields)<br>
-  * [Domains](#domains)<br>
-  * [Subtypes](#subtypes)<br>
-  * [Querying data](#querying-data)<br>
-    * [QueryFilter](#queryfilter)<br>
-      * [Where clause](#where-clause)<br>
-      * [ObjectID Queries](#objectid-queries)<br>
-      * [Selection](#selection)<br>
-      * [Search](#search)<br>
-      * [Working with rows and features](#working-with-rows-and-features)
-      * [Recycling](#recycling)
-    * [SQL Syntax](#sql-syntax) <br>
-    * [Joins](#joins) <br>
-    * [Sorting Tables](#sorting-tables)<br>
-    * [Calculating Statistics](#calculating-statistics)<br>
-    * [When to use different query constructs](#when-to-use-different-query-constructs) <br>
-  * [Versioning](#versioning) <br>
-  * [Archiving and historical versions](#archiving-and-historical-versions)<br>
-  * [Working with relationship classes](#working-with-relationship-classes) <br>
-  * [Attachments](#attachments) <br>
-    * [Adding attachments](#adding-attachments) <br>
-    * [Accessing attachments](#accessing-attachments) <br>
-    * [Updating attachments](#updating-attachments) <br>
-    * [Deleting attachments](#deleting-attachments) <br>
-  * [Attribute Rules](#attribute-rules) <br>
-* [Editing datastores](#editing-datastores) <br>
-  * [Editing in add-in mode](#editing-in-addin-mode) <br>
-  * [Editing in stand-alone mode](#editing-in-stand-alone-mode) <br>
-* [Miscellaneous Topics](#miscellaneous-topics)
-  * [Executing SQL](#executing-SQL)
-  * [MCT exclusions](#mct-exclusions)
-  * [Unique instancing](#unique-instancing)
-  * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing)
+  * [Definitions](#definitions)</br>
+  * [Fields](#fields)</br>
+  * [Domains](#domains)</br>
+  * [Subtypes](#subtypes)</br>
+  * [Querying data](#querying-data)</br>
+    * [QueryFilter](#queryfilter)</br>
+      * [Where clause](#where-clause)</br>
+      * [ObjectID Queries](#objectid-queries)</br>
+      * [Selection](#selection)</br>
+      * [Search](#search)</br>
+      * [Working with rows and features](#working-with-rows-and-features) </br>
+      * [Recycling](#recycling) </br>
+    * [SQL Syntax](#sql-syntax) </br>
+    * [Joins](#joins) </br>
+    * [Sorting Tables](#sorting-tables)</br>
+    * [Calculating Statistics](#calculating-statistics)</br>
+    * [When to use different query constructs](#when-to-use-different-query-constructs) </br>
+  * [Versioning](#versioning) </br>
+  * [Archiving and historical versions](#archiving-and-historical-versions)</br>
+  * [Working with relationship classes](#working-with-relationship-classes) </br>
+  * [Attachments](#attachments) </br>
+    * [Adding attachments](#adding-attachments) </br>
+    * [Accessing attachments](#accessing-attachments) </br>
+    * [Updating attachments](#updating-attachments) </br>
+    * [Deleting attachments](#deleting-attachments) </br>
+  * [Attribute Rules](#attribute-rules) </br>
+* [Editing datastores](#editing-datastores) </br>
+  * [Editing in add-in mode](#editing-in-add-in-mode) </br>
+  * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
+* [Miscellaneous Topics](#miscellaneous-topics)</br>
+  * [Executing SQL](#executing-SQL) </br>
+  * [MCT exclusions](#mct-exclusions) </br>
+  * [Unique instancing](#unique-instancing) </br>
+  * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing) </br>
 
 <!-- Do not delete the asterisk. It is a line formatting. -->
 
@@ -1520,11 +1520,11 @@ The central class for dealing with attribute rules in the Pro SDK is the [`Attri
 
 There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
 
-Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
+Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
 
 #### Attribute Rule Evaluation
 
-The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26193.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
+The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
 
 | Property  | Description  |
 | ------------- |:-------------|
@@ -1539,7 +1539,7 @@ The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/a
 
 When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
 
-The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19961.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
+The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
 
 > If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 

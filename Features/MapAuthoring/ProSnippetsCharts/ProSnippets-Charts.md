@@ -4,7 +4,7 @@ Language:              C#
 Subject:               Labeling  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  6/8/2022  
+Date:                  12/21/2022  
 ArcGIS Pro:            3.0  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  

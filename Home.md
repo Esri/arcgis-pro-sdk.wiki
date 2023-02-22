@@ -1,6 +1,6 @@
-## ArcGIS Pro 3.0 SDK for .NET
+## ArcGIS Pro 3.1 SDK for .NET
 ```
-ArcGIS Pro Version: 3.0.0.36056
+ArcGIS Pro Version: 3.1.0.41833
 ```
 Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SDK provides four main extensibility patterns:  add-ins, managed configurations, plugin datasources and CoreHost applications.  You can leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to build integrated 2D and 3D add-ins with the ArcGIS Pro APIs.
 
@@ -14,15 +14,13 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
        * [Extensions](#extensions)
        * [Extensions with no public API](#extensions-with-no-public-api)
        * [ArcGIS Pro Extensions Nuget](#arcgis-pro-extensions-nuget)
-* [What's New for Developers at 3.0](#whats-new-for-developers-at-30) 
+* [What's New for Developers at 3.1](#whats-new-for-developers-at-31) 
 * [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net) 
 * [Release notes](#release-notes) 
    * [ArcGIS Pro SDK for .NET components](#arcgis-pro-sdk-for-net-components)
        * [ArcGIS Pro SDK for .NET templates](#arcgis-pro-sdk-for-net-templates)
        * [ArcGIS Pro SDK for .NET utilities](#arcgis-pro-sdk-for-net-utilities)
        * [ArcGIS Pro SDK for .NET Migration](#arcgis-pro-sdk-for-net-migration)
-   * [Recommended minimum version of Visual Studio 2022](#recommended-minimum-version-of-visual-studio-2022)
-   * [CopyLocal issue](#copylocal-issue)
    * [Previous versions](#previous-versions)
 * [Resources](#resources) 
 
@@ -32,17 +30,16 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
 
 #### ArcGIS Pro
 
-* ArcGIS Pro 3.0
+* ArcGIS Pro 3.1
 
 #### Supported platforms
 
 * Windows 11 (Home, Pro, Enterprise)
 * Windows 10 (Home, Pro, Enterprise) (64 bit)
-* Windows 8.1 (Pro, and Enterprise) (64 bit) 
 
 #### Supported .NET
 
-* Microsoft .NET Runtime 6.0.5 or higher. [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
+* Microsoft .NET Runtime 6.0.5 or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
 
 #### Supported IDEs
 
@@ -51,14 +48,14 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
    * Professional Edition  
    * Enterprise Edition  
 
+We recommend installing a minimum version of 17.2 of Visual Studio. This version includes .NET 6.0.5 as part of the Visual Studio 2022 install (.NET SDK 6.0.3). Installing a lesser version of Visual Studio 2022 may require a separate install of the .NET Desktop Runtime 6.0.5 and/or .NET SDK 6.0.3. Consult Microsoft’s [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) site for more information.
+
 #### Third party assemblies
 _**Newtonsoft Json**_  
-* At 3.0, ArcGIS Pro is using version 13.0.1.25517 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
+* At 3.1, ArcGIS Pro is using version 13.0.1.25517 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 
 _**WebView2**_  
 * Add-in developers can use the new WebViewBrowser control based on Microsoft Edge WebView2. Consult the WebView2 manifest in the Pro bin\WebView folder for the current WebView2 fixed version runtime in use by ArcGIS Pro.
-
-**Note:** Cef and use of Cef sharp was deprecated at 2.9. Now, at 3.0, Cef is no longer supported.
 
 [ArcGIS Pro system requirements](https://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-system-requirements.htm) 
 
@@ -98,7 +95,9 @@ ArcGIS.Desktop.Geoprocessing.dll        | Provides access to geoprocessing histo
 ArcGIS.Desktop.Layouts.dll        | Provides functionality for manipulating elements on a layout and exporting to a variety of image formats.
 ArcGIS.Desktop.Mapping.dll        | Provides types to create maps and layers, label features, perform query operations, and visualize them in 2D or 3D. Provides a raster API to create raster layers and customize raster rendering, and an API to manage styles, style items, and symbols.
 ArcGIS.Desktop.TaskAssistant.dll        | Provides the Tasks framework, allowing developers to access, open, close, or export task items.
-ArcGIS.Desktop.Workflow.dll       | Provides functionality to create, configure, and execute Workflow Manager jobs and queries. Provides functionality to retrieve configuration information from the Workflow Manager database.
+ArcGIS.Desktop.Workflow.dll       | Provides functionality to create, configure, and execute Workflow Manager Classic jobs and queries. Provides functionality to retrieve configuration information from the Workflow Manager Classic database.
+ArcGIS.Desktop.Workflow.Client.dll       | Provides functionality to retrieve job id and connection information for Workflow Manager.
+
 
 #### Extensions with no public API
 
@@ -133,7 +132,6 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.Search.dll
 * ArcGIS.Desktop.Sharing.dll
 * ArcGIS.Desktop.TerritoryDesign.dll
-* ArcGIS.Desktop.Workflow.Client.dll
 
 Note: Static string resource properties and image resources included within the public API assemblies are for Esri internal use only. They are not intended for use in third-party add-ins. 
 
@@ -145,56 +143,51 @@ To use the ArcGIS Pro Extensions NuGet, set the NuGet Package Management format 
 
 [ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
-## What's New for Developers at 3.0
+## What's New for Developers at 3.1
 
-#### 1. .NET 6 Support:
-* ArcGIS Pro 3.0 requires .NET 6.0, Microsoft's latest edition of .NET. To develop add-ins for ArcGIS Pro 3.0, .NET Runtime 6.0.5 or higher is required. [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-* For migrating 2.x addins to 3.0., refer to the [ProConcepts 3.0 Migration Guide.](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide)
+#### 1. API enhancements
+At 3.1 you can take advantage of API enhancements for: <br/>
 
-#### 2. SDK
-* ArcGIS Pro 3.0 SDK supports Visual Studio 2022, Microsoft's latest edition of its IDE. To develop add-ins for ArcGIS Pro 3.0, Visual Studio 2022 v17.2 or higher is required.
-* New templates for Map and Layout Tray buttons.
-
-#### 3. API enhancements
-At 3.0 you can take advantage of API enhancements for: <br/>
+**Geodatabase:**  
+* DDL enhancements for Relates, Domains, and Subtypes. 
 
 **Editing:**  
-* EditOperation and MapTopology updates. 
- 
-**Geodatabase:**  
-* Enhancements for versioning workflows. 
- 
-**Layout:**  
-* Graphic element updates, LayoutFactory enhancements.
+* New Extensibility API for Customizing Editor Attributes window.  
+
+**Framework:**  
+* New Start Page Controls for use within Configurations.
 
 **Map Authoring:**  
-* LayerFactory and MapFactory updates, Feature and Display cache enhancements.
+* Improvements to Layout tool and Tray button patterns.
+* Time support on layers and new Time Picker control.
+* Catalog layer creation for storing references to multiple different data types.
 
-**Geometry:**  
-* Spatial Reference improvements for coordinate system properties.
+**Layout:**  
+* Map frame activation API in Layout
 
 A complete list of the API enhancements is provided in the [API Changes section of the API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html).
 
-#### 4. SDK Resources
+#### 2. SDK Resources
 There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get up and running with the new SDK features. Updates to the SDK Resources include, but are not limited to:    
-* [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide)
 * [ProConcepts: Framework](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Framework)
-* [ProConcepts: Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Layouts)
 * [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
 * [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
-* [ProConcepts: Reports](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Reports)
+* [ProConcepts: Layouts](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Layouts)
 * [ProGuide: Tray buttons](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Tray-buttons)
 * [ProConcepts: Geometry](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geometry)
+* [ProSnippets: Charts](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Charts)
 * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets)
 
 ## Installing ArcGIS Pro SDK for .NET
 
-ArcGIS Pro SDK for .NET can be downloaded and installed from within Visual Studio. Note: ArcGIS Pro 3.0 SDK **is not an upgrade**. To install ArcGIS Pro 3.0 SDK, you must use the Extensions > Manage Extensions > Online and search for it from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install: 
+ArcGIS Pro SDK for .NET can be downloaded and installed from within Visual Studio. There will be 2 separate extensions you can install: 
 * ArcGIS Pro SDK for .NET, 
 * ArcGIS Pro SDK for .NET (Utilities) 
-* ArcGIS Pro SDK for .NET (Migration).
 
-Some things to keep in mind: ArcGIS Pro SDK requires Visual Studio 2022. Make sure you search for the ArcGIS Pro SDK inside Visual Studio 2022 or you will find ArcGIS Pro 2.9 SDK. Also ensure you have .NET 6.0.5. There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
+**Notes:**
+Moving to ArcGIS Pro 3.1 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install ,
+1. Consult [Migrating from 2.x](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#migrating-from-2x) if you want to install ArcGIS Pro 3.1 SDK and you are on 2.x, **_not_** 3.0.
+2. If you are migrating a 2.x add-in to 3.1 you can install the migration tool to help automate the conversion process. Refer to the migration guide [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) for more details. ArcGIS Pro SDK for .NET (Migration).
 
 Read the [ProGuide: Installation](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.
 
@@ -208,7 +201,7 @@ The following table summarizes the functionality of each .vsix file included in 
 | ------------- | ------------- |------------- |
 | ArcGIS Pro SDK for .NET | proapp-sdk-templates.vsix | A collection of project and item templates to create ArcGIS Pro add-ins|
 | ArcGIS Pro SDK for .NET (Utilities)  | proapp-sdk-utilities.vsix  | A collection of utilities to help create ArcGIS Pro add-ins|
-| ArcGIS Pro SDK for .NET (Migration)  | proapp-sdk-migration.vsix  | Migrates ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.0 for .NET|
+| ArcGIS Pro SDK for .NET (Migration)  | proapp-sdk-migration.vsix  | Migrates ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.x for .NET|
 
 
 #### ArcGIS Pro SDK for .NET templates 
@@ -276,19 +269,10 @@ Package: proapp-sdk-migration.vsix
 
 ![pro-migration](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/proapp-sdk-migration.png "ArcGIS Pro SDK(Migration)") 
 
-ArcGIS Pro SDK for .NET (Migration) provides support to migrate ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.0 for .NET.
-
-### Recommended minimum version of Visual Studio 2022
-
-We recommend installing a minimum version of 17.2 of Visual Studio. This version includes .NET 6.0.5 as part of the Visual Studio 2022 install (.NET SDK 6.0.3). Installing a lesser version of Visual Studio 2022 may require a separate install of the .NET Desktop Runtime 6.0.5 and/or .NET SDK 6.0.3. Consult Microsoft’s [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) site for more information.
-
-Additionally, with earlier versions of Visual Studio, you may encounter this message when installing the Pro SDK prosdk_utilitiesPackage.vsix for 3.0. Simply click “No” to continue and consider updating your Visual Studio 2022 version.  
-![VisualStudioError.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/VisualStudioError.png "Visual Studio error") 
-
-### CopyLocal issue
-When compiling your addins you may notice that the CopyLocal behavior of the addin (or Configuration or Plugin) is broken. Even though Pro assemblies (or any assembly) have the CopyLocal=No attribute set in the property UI, the assembly is still copied local (and added to the addin archive). To fix this issue, it is recommended that you upgrade your Visual Studio 2022 to 17.2 or better. After upgrading your Visual Studio 2022, “clean” the addin project and ensure that the “obj” folder, within the project, is deleted. Check all Pro assembly reference properties in the .csproj or .vbproj and ensure that CopyLocal is set to No. Rebuild the project.
+ArcGIS Pro SDK for .NET (Migration) provides support to migrate ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.x for .NET. **Note:** When you migrate your add-in, the dekstopVersion attribute in your config.daml will be set to the current version of ArcGIS Pro installed.
 
 ### Previous versions
+* [ArcGIS Pro 3.0 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.0.0.36056)
 * [ArcGIS Pro 2.9 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.9.0.32739)
 * [ArcGIS Pro 2.8 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.8.0.29751)
 * [ArcGIS Pro 2.7 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.7.0.26828)
@@ -313,7 +297,7 @@ When compiling your addins you may notice that the CopyLocal behavior of the add
 * [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
 * [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
 * [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.0.0.36056)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.1.0.41833)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>
@@ -324,12 +308,18 @@ When compiling your addins you may notice that the CopyLocal behavior of the add
 <p align = center><a href="https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png" target="_blank">
   <img align="center" src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png"/>
 </a></p>
-You can use the above Pro SDK Icons as the image for your controls on the Pro Ribbon. Code snippet below provides the pack URI to be used in your add-in's config.daml.
+
+All the above Pro SDK icons are available as XAML resources in ArcGIS.Desktop.Resources.dll. In your addin Config.daml, you can reference the Pro SDK Icons directly from ArcGIS.Desktop.Resources.dll to use as the image for your controls on the Pro Ribbon. The code snippet below provides the syntax to be used in your add-in's config.daml. Note: "BexDog32" can be replaced by any of the image names listed in the Pro SDK icon images above.
 
 ```xml
-<button...largeImage="pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/<ImageNameHere>"/>
+<button...smallImage="BexDog16" largeImage="BexDog32"/>
 ```
-<!--The icons below are new at ArcGIS Pro 2.8. To use these icons, download the Icons.zip from this link: [ArcGIS Pro SDK Icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/2.8.0.29751)    
-<p align = center><a href="https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png" target="_blank">
-  <img align="center" src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-third.png"/>
-</a></p> -->
+
+You can also access these resources as an [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/system.windows.media.imagesource?view=windowsdesktop-7.0) in your WPF code-behind. In the following code snippet, the BexDog32 Pro SDK icon is being accessed as the ImageSource for the return value of an ImageSource property in a view model. Note: "BexDog32" can be replaced by any of the image names listed in the icon image above.
+
+```cs
+  public ImageSource SomeCustomProperty {
+    get {
+       return Application.Current.Resources["BexDog32"] as ImageSource;
+    ...
+```

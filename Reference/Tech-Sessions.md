@@ -7,7 +7,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2023 Fed UC
 
-* [Introduction to Customizations and Extensibility](https://github.com/ArcGIS/arcgis-pro-sdk/raw/gh-pages/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
+* [Introduction to Customizations and Extensibility](https://github.com/Esri/arcgis-pro-sdk/raw/gh-pages/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
 
 #### 2022 Berlin
 
