@@ -11,6 +11,14 @@ This document provides links to down-loadable material covering any of the **Arc
 * [COGO API and Parcel Traverse](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/COGO-API-and-Parcel-Traverse.zip)
 * [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Data-Visualization-Using-Table-Controls.zip)
 * [Intermediate Map Visualization Using Time API and Tray Item Template](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Map-Visualization-Using-Time-API-and-Tray-Item-Template.zip)
+##### Demo Theater  
+* [Topology in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Topology-in-the-ArcGIS-Pro-SDK.zip)
+* [Data Definition Language (DDL) in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Data-Definition-Language-in-the-ArcGIS-Pro-SDK.zip)
+* [How to Run GP Tools from Your Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/How-to-Run-GP-Tools-from-Your-Add-in.zip)
+* [Customize Galleries and Comboboxes with Templates](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customize-Galleries-and-Comboboxes-with-Templates.zip)
+* [Customizing the Editor Attributes Pane](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customizing-the-Editor-Attributes-Pane.zip)
+##### Plenary Demo  
+* [Parcel Frabric Parcel Misclosures](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Plenary/ParcelFrabricMisclosures.zip)
 
 #### 2023 Fed UC
 
