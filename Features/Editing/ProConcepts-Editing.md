@@ -1,7 +1,5 @@
 The editing functionality in ArcGIS Pro is delivered through the ArcGIS.Desktop.Editing assembly. This assembly provides the framework to create and maintain your geographic data.
 
-ArcGIS.Desktop.Editing.dll
-  fer
 ```
 Language:      C#
 Subject:       Editing
@@ -751,7 +749,7 @@ The `EditOperation` class provides a series of [Create](https://pro.arcgis.com/e
 
 At 3.0, the number of Create overloads that return a RowToken was expanded. In addition, an [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic27581.html) method overload was added that takes a RowToken as a parameter. 
 
-Here's a code snippet showing the creation of a feature and adding an attachment using the RowToken paradigm.  This executes as a single undo-able operation on the Undo/Redo stack.  Prio to 3.0, this workflow required the use of a chained EditOperation in order to execute as a single undo-able operation. 
+Here's a code snippet showing the creation of a feature and adding an attachment using the RowToken paradigm.  This executes as a single undo-able operation on the Undo/Redo stack.  Prior to 3.0, this workflow required the use of a chained EditOperation in order to execute as a single undo-able operation. 
 
 ```c#
    //create a feature and add an attachment as one operation.
