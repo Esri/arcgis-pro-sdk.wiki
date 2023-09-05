@@ -499,6 +499,8 @@ If this checkbox is checked, the "Toggle editing on/off" button becomes visible 
 
 ![ToggleEditing](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/start-stop-editing-2.png "Toggle editing on/off")
 
+The "Enable and disable editing from the Edit tab" checkbox in the UI corresponds to the `ApplicationOptions.EditingOptions.EnableEditingFromEditTab` setting within the application options. Toggling the value of `EnableEditingFromEditTab` true and/or false via code is equivalent to toggling the checkbox on|off via the UI. The complete list of available editing options in the api are listed in the [Editing options](#editing-options) section.
+
 Custom editing tools and buttons that want to be enabled and disabled in concert with the Pro editing tools, in response to the editing status of the application, can use either the pre-existing `esri_editing_EditingPossibleCondition` condition or, for (map) tools, they can use the slightly more robust `esri_editing_EditingMapCondition` condition which additionally checks that a 2D map has been activated. If a user disables editing via the UI, Edit Operations in core tools and add-ins will *not* execute and return *false* (see "EditOperation" sub-section below).
 
 #### Enable and Disable Editing via the API ####
