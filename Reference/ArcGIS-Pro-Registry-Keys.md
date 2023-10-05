@@ -64,11 +64,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### BlockMajorUpdateNotifications
 
