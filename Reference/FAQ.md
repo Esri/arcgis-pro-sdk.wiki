@@ -177,7 +177,7 @@ The problem is caused by an incompatibility in the VSIXManifest file for the Arc
 
 It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio. You should see an ArcGIS folder within the set of New Project templates for Visual C# and Visual Basic. Alternatively, you can select Manage Extensions from the Extensions menu in Visual Studio to check if ArcGIS Pro x.x SDK is already installed.
 
-#### Why can't I see the ArcGIS Pro SDK templates in Visual Studio?
+#### Why can't I see the ArcGIS Pro SDK templates in Visual Studio
 
 As of ArcGIS Pro 3.0, ArcGIS Pro SDK requires .NET 6.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 6.0 or higher.
 
@@ -195,7 +195,7 @@ The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022. Please refer to 
 
 #### What is the minimum target .NET?
 
-.NET version 6.0
+Microsoft .NET Runtime 6.0.5 or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). [Download .NET 6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
 
 #### What version of C# is supported?
 
