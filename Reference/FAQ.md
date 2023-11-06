@@ -179,7 +179,7 @@ It is likely that you have already installed ArcGIS Pro x.x SDK (Final). Verify 
 
 #### Why can't I see the ArcGIS Pro SDK templates in Visual Studio
 
-As of ArcGIS Pro 3.0, ArcGIS Pro SDK requires .NET 6.0 or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 6.0 or higher.
+As of ArcGIS Pro 3.0, ArcGIS Pro SDK requires .NET 6 (6.0.5) or higher.  In the New Project dialog in Visual Studio, check the version of .NET listed in the combo box.  The version needs to be .NET 6 (6.0.5) or higher.
 
 Refer to the the topic [ArcGIS Pro SDK Templates not found in Visual Studio](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins#arcgis-pro-sdk-templates-not-found-in-visual-studio) for more information.
 
@@ -199,7 +199,7 @@ Microsoft .NET Runtime 6.0.5 or [better](https://github.com/dotnet/core/blob/mai
 
 #### What version of C# is supported?
 
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (October 2023), the latest version of C# using .NET 6.0, available with Visual Studio 2022, is version 11.0.
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (October 2023), the latest version of C# using .NET 6 (6.0.5), available with Visual Studio 2022, is version 11.0.
 
 ### Diagnosing Issues
 
