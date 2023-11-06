@@ -3,9 +3,8 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 
-#### 2023 Berlin
-
 #### 2023 Palm Springs
+
 * [Customizing Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Customizing-Layout.zip)
 * [Intermediate Editing 1](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Editing-1.zip)
 * [Intermediate Editing 2](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Editing-2.zip)
@@ -13,6 +12,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [COGO API and Parcel Traverse](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/COGO-API-and-Parcel-Traverse.zip)
 * [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Data-Visualization-Using-Table-Controls.zip)
 * [Intermediate Map Visualization Using Time API and Tray Item Template](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Intermediate-Map-Visualization-Using-Time-API-and-Tray-Item-Template.zip)
+* [What's New in the UN and GDB APIs DevSummit](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/DDL.zip)
 ##### Demo Theater  
 * [Topology in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Topology-in-the-ArcGIS-Pro-SDK.zip)
 * [Data Definition Language (DDL) in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Data-Definition-Language-in-the-ArcGIS-Pro-SDK.zip)
@@ -24,7 +24,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2023 Fed UC
 
-* [Introduction to Customizations and Extensibility](https://github.com/Esri/arcgis-pro-sdk/raw/gh-pages/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
+* [Introduction to Customizations and Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/FedUC/Customizations-and-Extensibility_FedUC.zip)
 
 #### 2022 Berlin
 

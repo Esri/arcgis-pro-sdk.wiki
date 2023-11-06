@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -27,7 +27,7 @@ Often you need to include content and resources within your add-in. For example,
 
 In general, follow these guidelines:
 
-* To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending on if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g., a dockpane) content.
+* To use a "stock" image from the ArcGIS Pro UI in your own add-in, depending if you reference an ArcGIS Pro image from config.daml, XAML or code-behind use the [appropriate syntax to link the icon](https://github.com/Esri/arcgis-pro-sdk/wiki/DAML-ID-Reference-Icons). This works equally for either ribbon or WPF (e.g. a dockpane) content.
 * To use a custom image deployed in the addin, use build action **Resource** and its pack uri. Set the module autoLoad attribute to **true**.
 
 Each of these options is described further.
@@ -35,7 +35,7 @@ Each of these options is described further.
 #### Referencing Images From ArcGIS Pro
 
 Starting at 3.1, all ArcGIS Pro icons (images) are also available in XAML format. This is to provide support for 4K+ monitors where PNGs on high resolution monitors may appear (slightly) pixelated whereas vector (xaml) images do not. XAML images are provided for both light and dark Pro themes.
-ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at _startup_, by the Pro application. By default, the Pro SDK item templates (e.g., for buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll
+ArcGIS Pro icons are stored within the `ArcGIS.Desktop.Resources.dll` and are loaded, at _startup_, by the Pro application. By default, the Pro SDK item templates (e.g. for buttons and tools) reference the default add-in images from the ArcGIS.Desktop.Resources.dll
 
 In order to reference any of these ArcGIS Pro images from within a config.daml file, the following image reference syntax has to be used:  
 

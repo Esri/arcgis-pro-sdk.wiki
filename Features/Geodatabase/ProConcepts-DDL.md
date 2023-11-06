@@ -6,7 +6,7 @@ Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
 Date:          1/20/2023
-ArcGIS Pro:    3.1
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 

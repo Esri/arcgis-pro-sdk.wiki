@@ -199,9 +199,36 @@ The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022. Please refer to 
 
 #### What version of C# is supported?
 
-This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (April 2022), the latest version of C# using .NET 6.0, available with Visual Studio 2022, is version 10.0.
+This depends more on what version of Visual Studio you are using and its update level. As of the time of this writing (October 2023), the latest version of C# using .NET 6.0, available with Visual Studio 2022, is version 11.0.
 
 ### Diagnosing Issues
+
+#### Why do I get this compiler error while building an ArcGIS Pro Managed Configuration project?
+
+"Error CS0103 The name 'InitializeComponent' does not exist in the current context."
+
+This can happen if Visual Studio is not including the relevant .xaml, .xaml.cs, and .cs files in the compilation process. Check the .csproj or .vbproj for the following `<None Include=....>` entries (see below) and delete them. The procedure is as follows:
+
+* In Visual Studio solution explorer, right click the project node of your Managed Configuration project. Select "Edit Project File".
+* Look for any "ItemGroup" element that contains any of the Managed Configuration class files and/or user controls as "&lt;None Include=...&gt;" entries. Highlight these entries and delete them. The snippet below shows an example of entries that should be deleted:
+
+   ```xml
+     <ItemGroup>
+        <None Include="Properties\launchSettings.json" />
+        <None Include="Module1.cs" />
+        <None Include="ConfigurationManager1.cs" />
+        <None Include="UI\SplashScreen.xaml" />     
+        <None Include="UI\OnMouseClick.cs" />
+        <None Include="UI\SplashScreen.xaml.cs" />     
+        <None Include="UI\AboutPage.xaml" />     
+        <None Include="UI\AboutPage.xaml.cs" />   
+        <None Include="UI\StartPage.xaml" />   
+        <None Include="UI\StartPage.xaml.cs" />    
+        <None Include="UI\StartPageViewModel.cs" />
+     </ItemGroup>
+   ```
+* Save the Project file.
+* Compile the Managed Configuration project and confirm that there are no errors.
 
 #### Why does my add-in throw a ArcGIS.Core.CalledOnWrongThreadException exception?
 
@@ -261,6 +288,22 @@ When compiling your addins you may notice that the CopyLocal behavior of the add
 ### Migrating to 3.0
 
 _Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
+
+#### After migrating my addins from 2.x to 3.2, my addins will not load in ArcGIS Pro 3.2. Why?
+
+If you are using the [ArcGIS Pro Migration tool](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-migration), to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
+```
+
+To fix this issue, simply remove the duplicate value of the build number in the `desktopVersion` attribute and re-build your addin.  ArcGIS Pro 3.2 will now load your add-in.  The snippet below shows the correct format for the desktopVersion attribute (the duplicate build number has been removed):
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743"
+```
+
+This issue only occurs with the migration tool at 3.2. This issue has not been observed at 3.0 or 3.1.
 
 #### Why did my 2.x add-ins and configurations stop working at ArcGIS Pro 3.0?
 

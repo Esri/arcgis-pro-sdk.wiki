@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          esri, http://www.esri.com  
-Date:                  2/8/2023  
-ArcGIS Pro:            3.1  
+Date:                  10/16/2023  
+ArcGIS Pro:            3.2  
 Visual Studio:         2022  
 .NET Target Framework: .Net 6  
 ```
@@ -135,6 +135,29 @@ foreach (Pane pane in mapPanes)
     pane.Activate();
     break;
   }
+}
+```
+  
+### ProWindow Position on Screen
+```cs
+ProWindow1 _prowindow1 = null;
+{
+  double left = 150; //Window's left edge, in relation to the desktop
+  double top = 150; //Window's top edge, in relation to the desktop
+  //already open?
+  if (_prowindow1 != null)
+    return;
+  _prowindow1 = new ProWindow1(left, top); //create window
+  _prowindow1.Owner = FrameworkApplication.Current.MainWindow;
+  _prowindow1.Closed += (o, e) => { _prowindow1 = null; };
+
+  //MetroWindows remember their last location unless SaveWindowPosition is set to
+  //false.
+  _prowindow1.SaveWindowPosition = false; //set to false to override the last position
+
+  _prowindow1.Show();
+  //uncomment for modal
+  //_prowindow1.ShowDialog();
 }
 ```
   

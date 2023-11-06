@@ -34,6 +34,7 @@
 * [ProGuide: Licensing](ProGuide-License-Your-Add-in)
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
+* [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
@@ -70,6 +71,13 @@
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
 * [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
 * [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+
+-------------------------
+
+### Arcade
+
+* [ProSnippets: Arcade](ProSnippets-Arcade)
+* [ProConcepts: Arcade](ProConcepts-Arcade)
 
 -------------------------
 
@@ -119,6 +127,10 @@
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: DDL](ProConcepts-DDL)
 
+&nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst Data**
+* [ProSnippets: 3D Analyst Data](ProSnippets-3D-Analyst-Data)
+* [ProConcepts: 3D Analyst Data](ProConcepts-3D-Analyst-Data)
+
 &nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
 
 * [ProConcepts: Plugin Datasources](ProConcepts-Plugin-Datasources)
@@ -158,6 +170,12 @@
 
 --------------------------
 
+### Knowledge Graph
+* [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
+* [ProConcepts: Knowledge Graph](ProConcepts-Knowledge-Graph)
+
+--------------------------
+
 ### Layouts
 
 * [ProSnippets: Layouts](ProSnippets-Layouts)
@@ -184,6 +202,10 @@
 * [ProGuide: Tray buttons](ProGuide-Tray-buttons)
 * [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
 * [ProGuide: Geocoding](ProGuide-Geocoding)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst**
+* [ProSnippets: 3D Analyst Layers](ProSnippets-3D-Analyst-Layers)
+* [ProConcepts: 3D Analyst Layers](ProConcepts-3D-Analyst-Layers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**CIM**
 * [CIM Resources](CIM-Resources)

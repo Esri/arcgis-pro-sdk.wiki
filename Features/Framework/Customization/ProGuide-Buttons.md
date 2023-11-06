@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -17,6 +17,7 @@ This ProGuide explains the step by step process on how to declare a button. Howe
 [Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br/>
 [Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br/>
 [Add a key tip to a button](#add-a-key-tip-to-a-button)<br/>
+[Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)<br/>
 [Preload a button](#preload-a-button)<br/>
 [Delegate Commands](#delegate-commands)<br/>
 [Change a button caption](#change-a-button-caption)<br/>
@@ -43,7 +44,7 @@ The button is referenced on a group using the _button_ control with the **refID*
 </groups>
 <controls>
    <button id="ProAppModule_Button1" caption="Button 1" className="MyCustomButton" 
-  largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png">
+  largeImage="GenericButtonBlue32" smallImage="GenericButtonBlue16">
       <tooltip heading="Tooltip Heading">Show a message box with the project URI<disabledText />
       </tooltip>
    </button>
@@ -70,7 +71,7 @@ internal class MyCustomButton : ArcGIS.Desktop.Framework.Contracts.Button
 In most instances, the enabled state of a button relies upon certain conditions within the application. For example, the Add Data button is only enabled when a map pane is opened. Use the **condition** attribute to assign a predefined condition. For more information about defining states and conditions within DAML, see that section. 
 ```xml
 <button id="ProAppModule_Button1" caption="Button 1" className="Button1"
-  largeImage="Images\GenericButtonBlue32.png" smallImage="Images\GenericButtonBlue16.png" condition="esri_mapping_mapPane">
+  largeImage="GenericButtonBlue32" smallImage="GenericButtonBlue16" condition="esri_mapping_mapPane">
    <tooltip heading="Tooltip Heading">Show a message box with the project URI<disabledText />
    </tooltip>
 </button>
@@ -82,7 +83,7 @@ In addition to controlling the enabled state of a button, you can also add a cus
 <controls>
   <!-- add your controls here -->
    <button id="ProAppModule_Button1" caption="Button 1" className="Button1" loadOnClick="true" 
-        smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png">
+        smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32">
           <tooltip heading="Tooltip Heading">Show a message box with the project URI
           <disabledText>Text that is shown when the button is disabled</disabledText></tooltip>
    </button>
@@ -102,7 +103,7 @@ The ribbon control allows keyboard access to ribbon tabs, groups and items by me
 <controls>
   <!-- add your controls here -->
    <button id="ProAppModule_Button1" caption="Button 1" className="Button1" loadOnClick="true" 
-        smallImage="Images\GenericButtonBlue16.png" largeImage="Images\GenericButtonBlue32.png"
+        smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32"
         keyTip="CB">
           <tooltip heading="Tooltip Heading">Show a message box with the project URI
           <disabledText>Text that is shown when the button is disabled</disabledText></tooltip>
@@ -119,6 +120,26 @@ Key tips for the Add-Intab (using ALT+Z)<br>
 ![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 
+### Add a menuKeytip to a button
+The **menuKeytip** attribute may be used to assign underline access keys to allow for single-key execution of a button appearing in either a context menu or ribbon menu.
+
+![image](https://user-images.githubusercontent.com/126819295/232160359-38692020-d29c-4eef-8dbd-400c64ec7cd2.png)
+
+
+To ensure that underline access keys display, in the ArcGIS Pro Options dialog box menu, under Application, click User Interface, and check the "Show keyboard shortcuts in context menus when available" check box.
+
+Valid values for the **menuKeytip** attribute are limited to a single character. It is acceptable to have more than one menu item use the same shortcut letter; in these cases, instead of invoking the menu item, the menu will cycle through the duplicates and the ENTER key is used to invoke the selection. Those with older codebases using the **keytip** attribute to implement menu shortcuts should consider updating to the **menuKeytip** attribute as it was added for cases where **keytip** is not compatible with the menu.
+
+For cases where a button may appear on both the Ribbon and inside of menus, **keytip** and **menuKeytip** attributes can be used together. In this scenario, one can define both attributes in the button element so that when the button appears on the ribbon surface, the **keytip** definition will be used; when it appears in a menu, **menuKeytip** will be used to assign an access key.
+
+```xml
+<controls>
+  <!-- add your controls here -->
+   <button id="ContextMenuShortcut_Button" caption="Custom Button" className="Button1" loadOnClick="true" menuKeytip="M" 
+           smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32" />
+</controls>
+```
+
 ### Preload a button
 The **loadOnClick** attribute determines when the button should be created by the framework. By default, controls appear enabled, but are not actually instantiated until they are clicked. This JIT strategy improves resource utilization and startup time by deferring the instantiation of controls until they are initiated by the end user. The default value of the **loadOnClick** attribute is true. Change this attribute to false to preload the button.
 
@@ -132,7 +153,8 @@ In the sample below we are implementing a DelegateCommand using a static method 
    <tabs>...</tabs>
    <groups>...</groups>
    <controls>
-      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"             largeImage="Images\GenericButtonBlack32.png" smallImage="Images\GenericButtonBlack16.png">
+      <button id="MyAddIn_Module_Button" className="MyAddIn_Module:OnCustomButtonClick" caption="Button1"
+                 largeImage="GenericButtonBlack32" smallImage="GenericButtonBlack16">
     <tooltip>Tooltip text</tooltip>
 </button>
    </controls>

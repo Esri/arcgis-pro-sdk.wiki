@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022  
-ArcGIS Pro:    3.1
+Date:          10/02/2023  
+ArcGIS Pro:    3.2
 Visual Studio: 2022
  ```
 
@@ -42,6 +42,7 @@ Visual Studio: 2022
     * [Gallery](#gallery)
     * [Menu](#menu)
       * [Context menu](#context-menu)
+        * [Context Menu Item Keytip Access](#context-menu-item-keytip-access)
       * [Retrieving Context](#retrieving-context)
     * [Palette (button and tool)](#palette-button-and-tool)
     * [Split button](#split-button)
@@ -59,6 +60,7 @@ Visual Studio: 2022
     * [Tool](#tool)
   * [Dock pane](#dock-pane)
   * [Pane](#pane)
+    * [Pane Captions with Count](#pane-captions-with-count)
   * [Property sheet and page](#property-sheet-and-page)
   * [Tab and group](#tab-and-group)
     * [Tab conditions](#tab-conditions)
@@ -168,7 +170,7 @@ Custom plugin data sources are implemented **entirely in .NET**. They have a .es
 
 ![DefaultAddinFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
-Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
+Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as was with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
 Custom plugin data sources outwardly appear as Geodatabase feature classes and tables in Pro, so they can be used as a data source for layers and stand alone tables in the application. If a project is saved that contains a layer or standalone table sourced from a plugin table, then when that project re-opens, the map or scene will automatically hydrate the underlying plugin table (from the custom plugin data source) same as it would do for any feature class or table from a core Datastore. Feature layers sourced on a plugin table can be drawn, identified, queried, symbolized, etc. same as any (feature) layer but their source (plugin) data cannot be edited.
 
@@ -261,7 +263,7 @@ All DAML elements must fall under the root ArcGIS element. The first child node 
 
 ```xml
   <AddInInfo id="{3329a7d3-9f16-4642-9a70-475b421c77b5}" 
-             version="1.0" desktopVersion="1.1.2829">
+             version="1.0" desktopVersion="3.1">
     <Name>Acme</Name>
     <Description>Acme Extension</Description>
     <Image>Images\AddinDesktop32.png</Image>
@@ -1100,6 +1102,24 @@ In our WPF UI (eg a user control on a dock pane) we bind the view model property
 
 Now, whenever the context menu is requested via the UI (e.g. right click on this element), the context menu defined in our config.daml will be shown. Having the framework create a ContextMenu instead of declaring one inline in XAML, means it can be easily extended with DAML. Consult [FrameworkElement.ContextMenu Property](https://msdn.microsoft.com/en-us/library/system.windows.frameworkelement.contextmenu(v=vs.110).aspx) in the MSDN for more information on ContextMenu.
 
+#### Context Menu Item Keytip Access
+
+A shortcut key can be assigned to an item on context menu through DAML using the "keytip" attribute. It is usually one of the letters of the menu item's caption. When the context menu pops up, the first matching letter of the caption will be underlined. When the key is pressed, the corresponding command will be invoked. Note that collision should be avoided when defining keytips for items on the same context menu.
+
+![KeyTipShortcut.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
+
+```xml
+<menus>
+  <menu id="exampleMenu" caption="SomeMenu" >
+    <button refID="menuItem1"/>
+    <button refID="menuItem2"/>
+    <button refID="menuItem3"/>
+  <menu/>
+</menus>
+
+<button id="menuItem1" caption="Example" className="SomeClass" keytip="E"/>
+```
+
 #### Retrieving Context
 
 Context menus can access context ("what is selected") from the Catalog Pane, Catalog View, and the Contents pane (a.k.a "TOC"). The Contents pane provides context only for maps and scenes. Layout context is not currently supported.
@@ -1308,6 +1328,8 @@ Buttons are implemented by deriving from the Button base class.
     }
   }
 ```
+
+You can also use the `overlayLargeImage` and `overlaySmallImage` DAML attributes to draw a graphic or XAML overtop of the corresponding button images. If the image should flip when running right-to-left, e.g. arrow buttons, set the `flipImageRTL` attribute to true.
 
 ### Check box
 
@@ -1744,12 +1766,24 @@ Panes directly receive mouse and keyboard events; if not handled, the events are
 
 As you’ll see in more detail in the Undo/Redo section, Panes and DockPanes play a critical role in governing application operations.  
 
+### Pane Captions with Count
+In certain cases, it proves helpful for a pane's caption to reflect the count of other panes of the same type that are currently opened (e.g., 1 of 2). For instance, if multiple instances of the same pane is opened, updating the captions to display "1/2" and "2/2", etc allows users to easily identify and differentiate between the open instances. To accomplish this, set the [GroupID](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18517.html) property of the Pane to a unique value. The application keeps track of the number of Panes opened with the same GroupID and this count is presented in the Pane captions; for example, 'MyMap (1/2)' and 'MyMap (2/2)'. Refer to [CustomPaneWithContents Sample](https://github.com/eSRI/arcgis-pro-sdk-community-samples/tree/master/Map-Exploration/CustomPaneWithContents) for a complete implementation that demonstrates this.
+
+```cs
+var customPane = FrameworkApplication.Panes.Create(...);
+customPane.GroupID = "My Custom Pane";
+```
+
+![PaneNumbering.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
+
 
 ## Property sheet and page
 
 Property sheets hold a collection of individual unrelated property pages. Each page contains controls for setting a group of related properties. A property sheet can be shown modal or modeless. 
 
 ![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
+
+By default Property Sheets have their own unique size and position, but by setting the `instanceID` attribute one can group Property Sheets to share the same size and position.
 
 Property sheets are purely declarative; they are defined only in DAML and have no corresponding managed class. Property pages, like panes and dock panes, have both declarative and active components; the active portion of all property pages must derive from the *ArcGIS.Desktop.Framework.Contracts.Page* class. The view class typically derives from the WPF *UserControl*.
 
@@ -1775,7 +1809,7 @@ Pages can also be grouped within a sheet by setting the sheet's *hasGroups* attr
 
 When a property sheet is displayed with either *PropertySheet.Show* or *PropertySheet.ShowDialog*, data can be passed in as one of the arguments, and all of its pages can access the data using their *Page.Data* property. 
 
-The property sheet dialog box includes a title bar and several buttons: OK, Cancel, and Apply. The Apply button is only presented when the sheet is modeless. The OK button remains enabled as long as all pages report that they are valid *(Page.IsValid)*. The Apply button enables once any page in the sheet sets its *Page.IsModified* property to true and all page are valid. Once Apply or OK are clicked, each page that has set its *IsModified* flag to true will have its *CommitAsync* invoked. Similarly, if the Cancel button is clicked, *CancelAsync* is invoked.  
+The property sheet dialog box includes a title bar and several buttons: OK, Cancel, and Apply. The Apply button is only presented when the sheet is modeless. The OK button remains enabled as long as all pages report that they are valid *(Page.IsValid)*. The Apply button enables once any page in the sheet sets its *Page.IsModified* property to true and all page are valid. Once Apply or OK are clicked, each page that has set its *IsModified* flag to true will have its *CommitAsync* invoked. Similarly, if the Cancel button is clicked, *CancelAsync* is invoked.  Property pages can optionally show a “Reset Page” button by overriding their CanReset property to return true. When the page is modified, the Reset Page button will be enabled. Clicking on it invokes their override function `ResetAsync()` which should reset the page to defaults.
 
 Finally, when a property sheet closes, each loaded page will have its *Page.Uninitialize* invoked where it can perform any necessary cleanup.
 

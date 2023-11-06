@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -29,7 +29,7 @@ You do not need administrative access or elevated user permissions to install Ar
 
 ### Visual Studio 2022
 
-Pro SDK for .NET extensions can be integrated into Visual Studio 2022 only. We recommend version 17.2 or higher. ArcGIS Pro 3.1 SDK requires ArcGIS Pro 3.1 and **.NET 6.0.5** or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
+Pro SDK for .NET extensions can be integrated into Visual Studio 2022 only. We recommend version 17.2 or higher. ArcGIS Pro 3.2 SDK requires ArcGIS Pro 3.2 and **.NET 6.0.5** or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
 
 ## Install ArcGIS Pro SDK for .NET
 
@@ -57,13 +57,13 @@ See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/w
 
 ### Migrating from 2.x
 
-Moving to ArcGIS Pro 3.1 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install ArcGIS Pro 3.1 SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for it from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+Moving to ArcGIS Pro 3.2 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install ArcGIS Pro 3.2 SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for it from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
  * ArcGIS Pro SDK for .NET (Migration).
 
-Some things to keep in mind: ArcGIS Pro 3.0 and 3.1 SDKs require Visual Studio 2022. Make sure you search for the ArcGIS Pro SDK inside Visual Studio 2022 or you will find ArcGIS Pro 2.9 SDK. Also ensure you have .NET 6.0.5 installed or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
+Some things to keep in mind: ArcGIS Pro 3.0, 3.1 and 3.2 SDKs require Visual Studio 2022. Make sure you search for the ArcGIS Pro SDK inside Visual Studio 2022 or you will find ArcGIS Pro 2.9 SDK. Also ensure you have .NET 6.0.5 installed or [better](https://github.com/dotnet/core/blob/main/release-notes/6.0/README.md). There will not be an update notification from Visual Studio even if you have a previous version of the SDK installed and "Automatic updates" turned on.
 
 ## Upgrade ArcGIS Pro SDK for .NET
 
@@ -87,7 +87,7 @@ If you do not have the **Automatically update extensions** option checked in Vis
 1. ArcGIS Pro SDK for .NET will be scheduled for update when Visual Studio windows are closed. Click Close to dismiss the dialog and exit Visual Studio.  The VSIX Installer dialog will appear. Click Modify to update ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the update installation.
 1. Choose the ArcGIS Pro SDK for .NET (Utilities) package from **Visual Studio Marketplace**. Click the **Update** button. Update the ArcGIS Pro SDK for .NET (Utilities) package in the same manner.  
 1. Verify that the new ArcGIS Pro SDK for .NET templates and utilities are updated in Visual Studio by checking the version of the packages on the  **Manage Extensions** dialog box in Visual Studio.  
-    ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
+    ![new-version-vsix.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
 
 ## Uninstall ArcGIS Pro SDK for .NET
 

@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -24,8 +24,6 @@ Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis
 ## Using Configurations for Organizational Branding
 
  In order to demonstrate organizational branding we create a new Configuration using the Pro SDK's **Managed Configuration** template.  _Organizational branding_ in the context of Managed Configurations means that I can customize user interface elements like application icons, splash screen, startup screen, and about page to reflect my organization's brand.  This section demonstrates how to customize these UI elements.  
-
-**Note:** The process to create a new project has changed in Visual Studio 2019.  This guide shows the steps to create a new project using Visual Studio 2017.  To create a new project using Visual Studio 2019, refer to this link: [Create new project using Visual Studio 2019](FAQ#how-can-i-create-a-new-arcgis-pro-sdk-visual-studio-project-with-visual-studio-2019)
 
 ### Step 1: Create a new Configuration using the Managed Configurations template
 
@@ -58,7 +56,7 @@ Open "ConfigurationManager1.cs".  Scroll to the `OnShowStartPage` override metho
 ```cs
 	if (_vm == null)
 	{
-		_vm = new StartPageViewModel();
+	  _vm = new StartPageViewModel();
 	}
 	var page = new StartPage();
 	page.DataContext = _vm;//Initialize the datacontext
@@ -70,11 +68,11 @@ Your startup page is **automatically** closed when an ArcGIS Pro project file is
 ```cs
 	if (dlg.ShowDialog() ?? false)
 	{
-		var item = dlg.Items.FirstOrDefault();
-		if (item != null)
-		{
-			Project.OpenAsync(item.Path);//Automatically closes the startup page
-		}
+	  var item = dlg.Items.FirstOrDefault();
+	  if (item != null)
+	  {
+	    Project.OpenAsync(item.Path);//Automatically closes the startup page
+	  }
 	}
 ```  
 
@@ -83,6 +81,8 @@ Your startup page is **automatically** closed when an ArcGIS Pro project file is
 To see a variety of startup page implementations please refer to following community sample:  
 
 [ConfigWithStartWizard community sample code](https://github.com/esri/arcgis-pro-sdk-community-samples/tree/master/Framework/ConfigWithStartWizard) 
+
+A number of UI controls are provided in the API to help you create a custom start page providing a similar look and feel to the standard Pro start page.  See [SignOn control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#sign-on), [Recent Projects control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-projects) and [Recent Templates control](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Content-and-Items#recent-templates) for more information. 
 
 *The Open project and New project backstage tabs should also be replaced to ensure a consistent user experience. These are separate views from the start up page. Delete the existing backstage tabs via standard DAML (i.e. `<deleteTab .... />`) and add _custom_ Open and New Project tabs to your Configuration using the "ArcGIS Pro Backstage Tab" template.
 
@@ -168,19 +168,19 @@ protected override void OnUpdateDatabase(XDocument database) {
    var elements = new HashSet<XElement>();
    foreach (var tabElement in tabElements)
    {
-       // skip root and backstage elements
-       if (tabElement.Parent == null
-           || tabElement.Parent.Name.LocalName.StartsWith("backstage"))
-           continue;
-       var id = tabElement.Attribute("id");
-       //Add your own id prefix here to skip deleting your own tabs
-       if (id == null) continue;
-       elements.Add(tabElement);
+     // skip root and backstage elements
+     if (tabElement.Parent == null
+             || tabElement.Parent.Name.LocalName.StartsWith("backstage"))
+       continue;
+     var id = tabElement.Attribute("id");
+     //Add your own id prefix here to skip deleting your own tabs
+     if (id == null) continue;
+     elements.Add(tabElement);
    }
    // remove the elements
    foreach (var element in elements)
    {
-       element.Remove();
+     element.Remove();
    }
 }
 ```

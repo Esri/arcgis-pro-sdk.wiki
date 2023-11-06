@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -40,6 +40,10 @@ Visual Studio: 2022
     * [Realtime dataset](#realtime-dataset)
   * [Definitions](#definitions)</br>
   * [Fields](#fields)</br>
+    * [64-bit ObjectId and BigInteger](#64-bit-ObjectId-and-bigInteger)</br>
+    * [DateOnly and Timeonly](#dateOnly-and-timeonly)</br>
+    * [TimestampOffset](#timestampOffset)</br>
+    * [Precision and Scale](#precision-and-scale)</br>
   * [Domains](#domains)</br>
   * [Subtypes](#subtypes)</br>
   * [Querying data](#querying-data)</br>
@@ -766,6 +770,90 @@ using (FeatureClass enterpriseFeatureClass = geodatabase.OpenDataset<FeatureClas
 
   IEnumerable<Field> dateFields = fields.Where(field => field.FieldType == FieldType.Date);
 }
+```
+
+#### 64-bit ObjectId and BigInteger
+Starting at 3.2, support was added for 64-bit field types: 64-bit ObjectID (OID) and BigInteger. The 64-bit `OID` and `BigInteger` (64-bit integer) fields allow developers to represent larger integer values.
+
+>These 64-bit field types are based on IEEE 754 specifications; the standard allocates 1 bit for the sign, 11 for the exponent, and 52 for the significand. Therefore, the maximum possible integer value to write in a geodatabase's 64-bit data field is `9007199254740991` or `(2^53)-1`, but they can read values up to `18446744073709552000` or `(2^64)`.
+
+```C#
+// Creating a 64-bit Object ID
+FieldDescription oidFieldDescription_64 = new FieldDescription("ObjectID", FieldType.OID) 
+{
+  Length = 8
+};
+
+// Creating a  64-bit  integer
+FieldDescription bigIntegerFieldDescription = new FieldDescription("BigInt", FieldType.BigInteger);
+
+```
+> The 32-bit ObjectID has a length of 4 bytes, and the 64-bit ObjectID has a length of 8 bytes.
+
+
+#### DateOnly and TimeOnly
+
+The Pro SDK also supports `DateOnly` and `TimeOnly` fields to represent a specific date or time of day, respectively.  
+
+The `DateOnly` field represents a particular date without time. This field is ideal for storing specific dates where we are not interested in the time of the event, such as date of birth.
+
+The `TimeOnly` field represents a time without a date. This field is ideal for storing events where storing a date is irreverent, as it occurs every day.
+
+```C# 
+//Creating fields
+// 9/28/2014 (DateOnly)
+FieldDescription earthquakeDateOnlyFieldDescription = new FieldDescription("Earthquake_DateOnly", FieldType.DateOnly);
+
+// 1:16:42 AM (TimeOnly)
+FieldDescription earthquakeTimeOnlyFieldDescription = new FieldDescription("Earthquake_TimeOnly", FieldType.TimeOnly);
+
+// Creating a row buffer
+rowBuffer["Earthquake_DateOnly"] = new DateOnly(2014, 9, 28);
+rowBuffer["Earthquake_TimeOnly"] = new TimeOnly(1, 16, 42);
+```
+
+> Note: Oracle Enterprise Geodatabases don't support `DateOnly` and `TimeOnly` fields.
+
+#### TimestampOffset 
+The TimeStampOffset field represents a Coordinated Universal Time (UTC) date and time value, with an offset value indicating the difference between the local time and UTC. 
+
+```C#
+// Creating a time stamp offset field
+// 9/28/2014 1:16:42.000 AM -09:00 
+FieldDescription earthquakeTimestampOffsetFieldDescription = new FieldDescription("Earthquake_TimestampOffset_Local", FieldType.TimestampOffset);
+
+// creating a row buffer 
+rowBuffer["Earthquake_TimestampOffset_Local"] = new DateTimeOffset(2014, 9, 28, 1, 16, 42, 0, TimeSpan.FromHours(-9));
+```
+
+Diagram of the date and time data type components.
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
+
+> Note: Postgres Enterprise Geodatabases don't support `TimestampOffset` field.
+
+See [ArcGIS data types](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/arcgis-field-data-types.htm) for a complete list and additional details about each data type that can be applied to a field using the Pro SDK.
+
+### Precision and Scale
+The precision property of a field represents the maximum number of a digits in a number. Scale represents the number of digits to the right of the decimal point in a number. For example, the number 4703338.13 has a scale of 2 and a precision of 9.
+
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
+
+```C#
+ FieldDescription fieldDescription = new FieldDescription("LandArea", FieldType.Double)
+ {
+    Precision = 9,
+    Scale = 2
+ };
+```
+> File and mobile geodatabases do not support precision or scale values. If you provide a value for precision or scale, it will be ignored.
+
+For date fields, precision refers to their capacity to record millisecond values. A standard date field, [FieldType.Date](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6820.html), with precision value of 1 can store time to the millisecond.
+
+```C#
+//Precision applies to the Date field type
+FieldDescription highPrecisionDate = new FieldDescription("EarthQuake_Time", FieldType.Date);
+highPrecisionDate.Precision = 1;
+highPrecisionDate.SetDefaultValue(new DateTime(2023,07,14,14,54,03,105));
 ```
 
 ### Domains
@@ -1508,13 +1596,21 @@ To delete an attachment, you need to get the attachment from the row first, and 
 
 [Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
 
-The Pro SDK provides routines to execute validation rules and batch calculation rules.  The classes for working with attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
+To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
+
+#### Attribute Rule Definitions
+Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
+
+Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
+
+An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
+
+
+The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
 
 ![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
 
 #### The Attribute Rule Manager
-
- To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
 
 The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
 

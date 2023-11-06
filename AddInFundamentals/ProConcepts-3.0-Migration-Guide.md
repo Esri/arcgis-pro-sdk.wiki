@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1
+Date:          10/02/2023
+ArcGIS Pro:    3.2
 Visual Studio: 2022
 ```
 
@@ -181,6 +181,20 @@ The target framework of addin .csproj's and .vbproj's must be changed to .NET 6 
 Addins and configurations created prior to 3.0 will have a `desktopVersion` value in their Config.daml of 2.9 or less. Plugin datasources created prior to 3.0 will have a `version` attribute on the `<Target ...>` element in their Config.xml of 2.9 or less. The conversion utility will change the Config.daml `desktopVersion` and Config.xml `version` (for plugin datasources) to 3.x, otherwise these changes must be made by hand.
 
 Refer to [Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for more information on versioning.
+
+Additionally, if you are using the Pro Migrate Project utility to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
+```
+
+To fix this issue, simply remove the duplicate value of the build number in the `desktopVersion` attribute.  The snippet below shows the correct format for the desktopVersion attribute (the duplicate build number has been removed):
+
+```xml
+<AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743"
+```
+
+Note: this issue has only been observed with the Pro Migrate Project utility at 3.2. This issue has not been observed at 3.0 or 3.1.
 
 #### Config.xml Language Attribute
 
@@ -1282,8 +1296,7 @@ Examples follow:
             new Uri(@"C:\Temp\Data\SDK.gdb\EarthquakeDamage", UriKind.Absolute), map);
 
  //GDB table
- var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(gdb_table, map),
-          container);
+ var table2 = StandaloneTableFactory.Instance.CreateStandaloneTable(gdb_table, map);
  //Item
  var item = ItemFactory.Instance.Create(@"C:\Temp\Data\SDK.gdb\ParcelOwners");
  var table3 = StandaloneTableFactory.Instance.CreateStandaloneTable(item, map);

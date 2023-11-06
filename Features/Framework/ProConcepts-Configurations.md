@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          12/21/2022
-ArcGIS Pro:    3.1  
+Date:          10/02/2023
+ArcGIS Pro:    3.2  
 Visual Studio: 2022
  ```
 
@@ -50,7 +50,7 @@ Visual Studio: 2022
 
 ## Overview
 
-Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are restricted to ArcGIS Pro UI enhancements primarily, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role. 
+Managed Configurations are a higher-level of customization than an Add-in. Whereas the customizations of an Add-in are primarily restricted to ArcGIS Pro UI enhancements, configuration customizations can go much deeper. Configurations can raise the add-in security level and add non-admin specified well-known folders. Configurations can provide more extensive customizations than Add-ins as well as runtime modifications to the DAML - perhaps based on logged on user role. 
 
 Only one configuration (i.e. solution) can be run per session of ArcGIS Pro though multiple configurations can be installed to an individual machine. This is different from add-ins where multiple add-ins can be both installed **_and_** loaded per session.
 
@@ -109,7 +109,8 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
     ...
   </AddInInfo>
 
-  <Configuration blockCustomizeDialog="false" blockPerfMeter="true" checkForUpdatesAtStartup="false">
+  <Configuration blockAddInTab="true" blockCustomizeDialog="false" blockPerfMeter="true" 
+                                   checkForUpdatesAtStartup="false">
     <ConfigurationManager className="ConfigurationManager1"/>
     <AddIns securityLevel="1">
       <AdditionalWellKnownFolder>\\NetworkShare\public\add-ins</AdditionalWellKnownFolder>
@@ -121,7 +122,12 @@ Configurations are declared in Config.daml within a `<Configuration ...></Config
 
 ### Configuration Element
 
-There can only be one Configuration element per DAML. The Configuration element has three optional attributes: _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_
+There can only be one Configuration element per DAML. The Configuration element has four optional attributes: _blockAddInTab_, _blockCustomizeDialog_, _blockPerfMeter_, and _checkForUpdatesAtStartup_
+
+**blockAddInTab**
+Default value: false
+
+When set to true, the `blockAddInTab` attribute hides the _Add-In_ tab in the ribbon. Note: Add-Ins will still load, but the _Add-In_ tab will not be visible.
 
 **blockCustomizeDialog**
 Default value: false
