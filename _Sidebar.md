@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.1](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-31)
+* [What's New for Developers at 3.2](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-32)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
