@@ -3,6 +3,12 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 
+#### 2023 Berlin
+
+* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Approaches%20for%20Pro%20Extensibility.zip)
+* [Editing UI Customizations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Editing%20UI%20Customization.zip)
+* [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Intermediate%20Data%20Visualization%20Using%20Table%20Controls.zip)
+
 #### 2023 Palm Springs
 
 * [Customizing Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Customizing-Layout.zip)
@@ -20,7 +26,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [Customize Galleries and Comboboxes with Templates](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customize-Galleries-and-Comboboxes-with-Templates.zip)
 * [Customizing the Editor Attributes Pane](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Demo/Customizing-the-Editor-Attributes-Pane.zip)
 ##### Plenary Demo  
-* [Parcel Frabric Parcel Misclosures](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Plenary/ParcelFrabricMisclosures.zip)
+* [Parcel Fabric Parcel Misclosures](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Plenary/ParcelFrabricMisclosures.zip)
 
 #### 2023 Fed UC
 
