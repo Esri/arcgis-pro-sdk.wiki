@@ -3,6 +3,32 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
 
+#### 2024 Palm Springs
+
+* [ArcGIS Pro SDK for .NET: Introduction to the Pro SDK]()
+* [ArcGIS Pro SDK for .NET: Introduction to Map and Geodatabase Topology]()
+* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility]()
+* [ArcGIS Pro SDK for .NET: Introduction to the Editing API]()
+* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins 1]()
+* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins 2]()
+* [ArcGIS Pro SDK for .NET: Introduction to the 3D Analyst API]()
+* [ArcGIS Pro SDK for .NET: Introduction to the KnowledgeGraph API]()
+
+##### Demo Theater
+* [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs]()
+* [ArcGIS Pro SDK for .NET: Data Definition Language (DDL) in the ArcGIS Pro SDK]()
+* [ArcGIS Pro SDK for .NET: 3D Analyst and TIN Layer Line of Sight]()
+* [ArcGIS Pro SDK for .NET: An Overview of Catalog Layers in Pro]()
+* [ArcGIS Pro SDK for .NET: Extending Editor Inspector UI with Embeddable Controls]()
+* [ArcGIS Pro SDK for .NET: What's New for the Parcel Editing API]()
+
+##### Plenary Demo 
+
+
+#### 2024 Fed UC
+
+* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility]()
+
 #### 2023 Berlin
 
 * [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Approaches%20for%20Pro%20Extensibility.zip)
