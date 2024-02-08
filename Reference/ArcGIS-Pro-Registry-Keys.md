@@ -184,7 +184,7 @@ Plugin datasource registry keys follow the general pattern of:
 
 Notice the `ArcGISPro<version>` component of the path. `<version>` must be the equal to or less than the current version of ArcGIS Pro installed. For example, if your current version of Pro is 3.0 then the key would be `ArcGISPro3.0`. If your current version of Pro is 3.1 then the key would be `ArcGISPro3.1` and so on.
 
-Pro Plugins are forwards compatible same as Add-ins so 3.0 settings will be read by 3.0, 3.1, 3.2, etc. and so on. The same holds true for registry keys. In other words a `ArcGISPro3.0` registry key will be read by a 3.0 _and_ 3.1, 3.2, etc. So there is no need to add duplicate registry keys under a "ArcGISPro3.1" key for use by ArcGIS Pro 3.1 if an "ArcGISPro3.0" key has already been established. 3.1 will simply use the 3.0 keys. The same will be true with a 3.2, a 3.3 and so on.
+Note: Well-known folders must be **explicitly** set for any given release. Therefore an HKLM and HKCU well-known key must be set _individually_ for a 3.0, 3.1, 3.2 and so on. This is different than the default folder behavior with plugins whereby the addin manager automatically scans all `C:\Users\<username>\Documents\ArcGIS\AddIns\ArcGISPro<version>` folders backwards from the current release for plugins (eg at Pro 3.2, addin manager would automatically scan a `AddIns\ArcGISPro3.2`, `AddIns\ArcGISPro3.1`, and `AddIns\ArcGISPro3.0` folder).
 
 ### HKLM
 
