@@ -27,7 +27,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2024 Fed UC
 
-* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility]()
+* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/FedUC/ArcGISProSDKNET_ApproachesForProExtensibility.zip)
 
 #### 2023 Berlin
 
