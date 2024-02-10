@@ -1,9 +1,11 @@
 
 ## ArcGIS Pro SDK for .NET Technical Sessions 
 
-This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin.  
+This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.  
 
 #### 2024 Palm Springs
+
+##### Technical Sessions
 
 * [ArcGIS Pro SDK for .NET: Introduction to the Pro SDK]()
 * [ArcGIS Pro SDK for .NET: Introduction to Map and Geodatabase Topology]()
@@ -15,6 +17,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [ArcGIS Pro SDK for .NET: Introduction to the KnowledgeGraph API]()
 
 ##### Demo Theater
+
 * [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs]()
 * [ArcGIS Pro SDK for .NET: Data Definition Language (DDL) in the ArcGIS Pro SDK]()
 * [ArcGIS Pro SDK for .NET: 3D Analyst and TIN Layer Line of Sight]()
