@@ -6,24 +6,22 @@ This document provides links to down-loadable material covering any of the **Arc
 #### 2024 Palm Springs
 
 ##### Technical Sessions
+* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/ApproachesforProExtensibility.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/IntrotoProSDK.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the 3D Analyst API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/IntroTo3DAPI.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the Editing API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/IntroToEditingAPI.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to Map and Geodatabase Topology](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/IntroToMapGdbTopology.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the KnowledgeGraph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/IntroToKnowledgeGraph.zip)
+* [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/NewGGDBAndUtilityNetworkAPIs.zip)
+* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins Part 1](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/AsyncProg4Addins1.zip)
+* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins Part 2](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/AsyncProg4Addins2.zip)
 
-* [ArcGIS Pro SDK for .NET: Introduction to the Pro SDK]()
-* [ArcGIS Pro SDK for .NET: Introduction to Map and Geodatabase Topology]()
-* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility]()
-* [ArcGIS Pro SDK for .NET: Introduction to the Editing API]()
-* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins 1]()
-* [ArcGIS Pro SDK for .NET: Asynchronous Programming for Addins 2]()
-* [ArcGIS Pro SDK for .NET: Introduction to the 3D Analyst API]()
-* [ArcGIS Pro SDK for .NET: Introduction to the KnowledgeGraph API]()
-
-##### Demo Theater
-
-* [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs]()
-* [ArcGIS Pro SDK for .NET: Data Definition Language (DDL) in the ArcGIS Pro SDK]()
-* [ArcGIS Pro SDK for .NET: 3D Analyst and TIN Layer Line of Sight]()
+##### Demo Theater  
+* [ArcGIS Pro SDK for .NET: Data Definition Language (DDL) in the ArcGIS Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/DDLInArcGISPro.zip)
+* [ArcGIS Pro SDK for .NET: 3D Analyst and TIN Layer Line of Sight](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/3DAnalystAndTINLayerLineOfSight.zip)
 * [ArcGIS Pro SDK for .NET: An Overview of Catalog Layers in Pro]()
-* [ArcGIS Pro SDK for .NET: Extending Editor Inspector UI with Embeddable Controls]()
-* [ArcGIS Pro SDK for .NET: What's New for the Parcel Editing API]()
+* [ArcGIS Pro SDK for .NET: Extending Editor Inspector UI with Embeddable Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/ExtendingEditorInspectorUI.zip)
+* [ArcGIS Pro SDK for .NET: What’s New for the Parcel Editing API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/WhatsNewForParcelEditingAPI.zip)
 
 ##### Plenary Demo 
 
