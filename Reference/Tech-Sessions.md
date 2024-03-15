@@ -25,6 +25,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 ##### Plenary Demo 
 
+* [Person of Interest Demo](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/POITracking_Plenary.zip)
 
 #### 2024 Fed UC
 
