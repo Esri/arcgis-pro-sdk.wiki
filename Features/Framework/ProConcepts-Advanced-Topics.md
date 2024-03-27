@@ -43,7 +43,7 @@ The recommended approach to build add-ins and configurations on a server is to u
 
 Refer to the [instructions for using the ArcGIS Pro Nuget to build add-ins and configurations on build machines with continuous integration.](ProGuide-ArcGIS-Pro-Extensions-NuGet#install-instructions)
 
-**Note: **In order to build an ArcGIS CoreHost application on a build server, you only need the following 2 ArcGIS Pro assemblies:
+**Note:** In order to build an ArcGIS CoreHost application on a build server, you only need the following 2 ArcGIS Pro assemblies:
 * ArcGIS.Core.dll 
 * ArcGIS.CoreHost.dll
 
