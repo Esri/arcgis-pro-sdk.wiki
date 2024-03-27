@@ -43,6 +43,14 @@ The recommended approach to build add-ins and configurations on a server is to u
 
 Refer to the [instructions for using the ArcGIS Pro Nuget to build add-ins and configurations on build machines with continuous integration.](ProGuide-ArcGIS-Pro-Extensions-NuGet#install-instructions)
 
+Note: In order to build an ArcGIS CoreHost application on a build server, you only need the following 2 ArcGIS Pro assemblies:
+* ArcGIS.Core.dll 
+* ArcGIS.CoreHost.dll
+
+Both these assemblies are found in the found in `C:\Program Files\ArcGIS\Pro\bin` (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`)
+
+We do not provide a NuGet that contains just these two assemblies.  If you prefer to use a NuGet that contains these 2 assemblies for your unattended CoreHost application build, please refer to this Microsoft guide to create your own ArcGIS CoreHost application NuGet: [Quickstart: Create and publish a NuGet package using Visual Studio (Windows only)](https://learn.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio?tabs=netcore-cli)
+
 #### Method 2: Manual configuration of build server
 
 If for some reason, you do not want to use the NuGet,  follow these steps (Substitute your ArcGIS Pro bin folder location for `C:\Program Files\ArcGIS\Pro\bin`): 
