@@ -28,9 +28,9 @@ States and Conditions are declared using DAML elements as follows:
 
 ```xml
 <conditions>
-  <condition name="aSimpleCondition">
-   <state name="someState"/>
-  </condition>
+  <insertCondition id="aSimpleCondition">
+     <state id="someState"/>
+  </insertCondition>
 </conditions>
 ```
 
@@ -38,15 +38,15 @@ States and Conditions are declared using DAML elements as follows:
 
 ```xml
 <conditions>
-  <condition name="aMoreComplexCondition">
+  <insertCondition id="aMoreComplexCondition">
     <and>
-      <state name="someState"/>
+      <state id="someState"/>
         <or>
-          <state name="someOtherState"/>
-          <state name="yetAnotherState"/>
+          <state id="someOtherState"/>
+          <state id="yetAnotherState"/>
         </or>
     </and>
-  </condition>
+  </insertCondition>
 </conditions>
 ```
 
