@@ -3,8 +3,8 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -64,11 +64,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### BlockMajorUpdateNotifications
 
@@ -127,7 +127,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Configuration folders have been added: `C:\Data\ConfigurationFolder1` and `C:\Data\ConfigurationFolder2`
 
-<div><span title="Configuration Folders Registry Key"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
+<div><span title="Configuration Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>

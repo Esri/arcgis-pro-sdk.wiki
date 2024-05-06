@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.2](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-32)
+* [What's New for Developers at 3.3](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-33)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
@@ -18,6 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Migration**
 
 * [ProConcepts: 3.0 Migration Guide](ProConcepts-3.0-Migration-Guide)
+* [ProGuide: .NET 8 Upgrade](ProGuide-NET-8-Upgrade)
 
 --------------------------
 
@@ -40,6 +41,7 @@
 
 * [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
+* [ProGuide: ArcGIS AllSource Project Template](ProGuide-ArcGIS-AllSource-Project-Template)
 * [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
@@ -69,8 +71,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -143,7 +145,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -250,12 +252,12 @@
 ### Networks
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
-* [Object Model diagram](http://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+* [Object Model diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
 --------------------------
 

@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -28,7 +28,7 @@ Each tab is composed of one or more groups, small rectangular regions having a c
 
 The location of a control within the ribbon, including its size and relative placement, is established using the group and tab elements. 
 
-![Sample Group](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
+![Sample Group](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/SampleGroup2.png "Sample Group")
 
 ### Groups
 Groups are declared as lists of controls within a _groups_ container element within the _module_ DAML element :
@@ -72,7 +72,7 @@ Groups may optionally support a “more” button—a small link widget located 
 </group>
 ```
 
-![Group With Popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
+![Group With Popup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/GroupWithPopup2.png)
 
 ### How to modify the contents of a group
 Like controls, existing groups can be modified using DAML files. The following example removes a button from an existing group:
@@ -117,7 +117,7 @@ A subgroup has two attributes: `size` and `verticalAlignment`.  `verticalAlignme
 
 The Layer group on the Map tab is defined using multiple subGroups within the group. 
 
-![subGroups1_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
+![subGroups1_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups1_new.png "Subgroups")
 
 Here is the group definition. 
 ```xml
@@ -141,13 +141,13 @@ and the subGroup definitions.
 You can use the size attribute on the subGroups to manipulate the look and feel of the group. 
 
 Large  
-![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+![subGroups2_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
 
 Medium  
-![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+![subGroups3_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
 
 Small   
-![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
+![subGroups4_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 
 
@@ -174,7 +174,7 @@ To support accessibility, an appropriate **keytip** should be supplied for each 
 ### Tab groups
 Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. In the ribbon displayed below, there is a tab group containing three tabs.   Previously at 2x the tab groups supported a caption and a background color.  
 
-![TabGroup](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)
+![TabGroup](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/TabGroup.png)
 
 Tab groups are declared within a tabGroups collection element and consist of an **ID**.  The Tabs are associated with a tab group using the **tabGroupID** attribute. The DAML below creates the tabs and tab group as displayed above. 
 
@@ -219,7 +219,7 @@ Tab groups are typically used in situations where the user temporarily enters a 
 ### Toolbars
 The ribbon group supports an inner collection and grouping of buttons into a toolbar. Toolbars are purely declarative and support multiple groups. The group definition describes what the toolbar looks like. Use the appropriate control element with a refID to specify the elements you want to appear in the toolbar. The example below shows a toolbar with several comboboxes and buttons.
 
-![Toolbar](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
+![Toolbar](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/Toolbar2.png)
 
 ```xml
 <toolbars>

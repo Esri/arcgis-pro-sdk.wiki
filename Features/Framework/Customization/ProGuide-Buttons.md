@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/02/2023
-ArcGIS Pro:    3.2
+Date:          04/04/2024
+ArcGIS Pro:    3.3
 Visual Studio: 2022
 ```
 
@@ -90,7 +90,7 @@ In addition to controlling the enabled state of a button, you can also add a cus
 </controls>
 ```
  
-![Disabled tooltip](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
+![Disabled tooltip](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/disabled_tool_tooltip2.png)
 
 ### Set the extended caption for a button
 Many captions are ambiguous and duplicated many times, for example, Format. To resolve this, use the **extendedCaption** attribute on controls to provide more details. You do not need to provide an extended caption if there are no name collisions and the meaning of the control is clear based on the regular caption.
@@ -114,10 +114,10 @@ The ribbon control allows keyboard access to ribbon tabs, groups and items by me
 Using the ALT key you can see the key tips associated with various tabs and buttons. 
 
 Key tips for the application (using ALT)
-![keytips](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
+![keytips](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips2.png)
 
 Key tips for the Add-Intab (using ALT+Z)<br>
-![keytips_ViewTab](https://ArcGIS.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
+![keytips_ViewTab](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/keytips_ViewTab2.png)
 
 
 ### Add a menuKeytip to a button

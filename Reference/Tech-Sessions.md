@@ -23,19 +23,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [ArcGIS Pro SDK for .NET: Extending Editor Inspector UI with Embeddable Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/ExtendingEditorInspectorUI.zip)
 * [ArcGIS Pro SDK for .NET: What’s New for the Parcel Editing API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/WhatsNewForParcelEditingAPI.zip)
 
-##### Plenary Demo 
-
-* [Person of Interest Tracking Demo](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/POITracking_Plenary.zip)
-
-#### 2024 Fed UC
-
-* [ArcGIS Pro SDK for .NET: Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/FedUC/ArcGISProSDKNET_ApproachesForProExtensibility.zip)
-
-#### 2023 Berlin
-
-* [Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Approaches%20for%20Pro%20Extensibility.zip)
-* [Editing UI Customizations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Editing%20UI%20Customization.zip)
-* [Intermediate Data Visualization Using Table Controls](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/Intermediate%20Data%20Visualization%20Using%20Table%20Controls.zip)
+##### Plenary Demo  
 
 #### 2023 Palm Springs
 

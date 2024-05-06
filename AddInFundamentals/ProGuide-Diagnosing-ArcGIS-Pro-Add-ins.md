@@ -3,14 +3,17 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          10/02/2023  
-ArcGIS Pro:    3.2  
+Date:          04/04/2024  
+ArcGIS Pro:    3.3  
 Visual Studio: 2022  
 ```
 
 
 In this guide, you'll find solutions to the following issues sometimes encountered when developing with ArcGIS Pro add-ins:
 
+* [3.0 - 3.2 Add-in does not compile in ArcGIS Pro 3.3](#30---32-add-in-does-not-compile-in-arcgis-pro-33)
+* [Compiling in 3.3 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error](#compiling-in-33-gives-me-a-the-specified-runtimeidentifier-win10-x64-is-not-recognized-error)
+* [Changing the NuGet package to 3.3 gives me a "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" error](#changing-the-nuget-package-to-33-gives-me-a-nu1202-package-esriarcgisproextensions30-is-not-compatible-error)
 * [2.x Add-in not loaded by ArcGIS Pro 3.0](#2x-add-in-not-loaded-by-arcgis-pro-30)
 * [2.x Add-in does not compile in ArcGIS Pro 3.0](#2x-add-in-does-not-compile-in-arcgis-pro-30)
 * [Add-in not loaded by ArcGIS Pro after building it in Visual Studio](#add-in-not-loaded-by-arcgis-pro-after-building-it-in-visual-studio)
@@ -25,6 +28,46 @@ In this guide, you'll find solutions to the following issues sometimes encounter
   * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
   * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
+
+#### 3.0 - 3.2 Add-in does not compile in ArcGIS Pro 3.3
+
+If you are seeing errors similar to the following:
+
+```xml
+Error	CS1705
+Assembly 'ArcGIS.Desktop.Framework' with identity 'ArcGIS.Desktop.Framework, Version=13.3.0.0, Culture=neutral, 
+   PublicKeyToken=8fc3cc631e44ad86' uses 'System.Runtime, Version=8.0.0.0, Culture=neutral, 
+   PublicKeyToken=b03f5f7f11d50a3a' which has a higher version than referenced assembly 'System.Runtime' 
+   with identity 'System.Runtime, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'  
+   "YourProjectName here" ...
+```
+
+Change your target framework to .NET 8. At 3.3, ArcGIS Pro has moved to .NET 8.0. Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information
+
+#### Compiling in 3.3 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error 
+
+With .NET 8, you may need to change the value of your .csproj or .vbproj `<RuntimeIdentifier>`. Open your .csproj and ensure the following lines show the correct content. Change as needed:
+
+```xml
+<TargetFramework>net8.0-windows</TargetFramework>
+<!--RuntimeIdentifier>win10-x64</RuntimeIdentifier --><!-- old - note win"10"-x64 -->
+<RuntimeIdentifier>win-x64</RuntimeIdentifier><!-- new - "win10-x64" was changed to "win-x64" -->
+
+```
+
+Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information
+
+#### Changing the NuGet package to 3.3 gives me a "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" error
+
+When changing the NuGet package reference at 3.3, I get the following error:
+
+```xml
+Error	NU1202	Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0 
+(.NETCoreApp,Version=v6.0). Package Esri.ArcGISPro.Extensions30 3.3.0.52579 supports: net8.0-windows7.0 
+(.NETCoreApp,Version=v8.0) AcmeAddin C:\Users\tester\source\AcmeAddin\AcmeAddin.csproj
+```
+
+You need to change your target framework to .NET 8. At 3.3, ArcGIS Pro has moved to .NET 8.0. Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information
 
 #### 2.x Add-in not loaded by ArcGIS Pro 3.0
 
@@ -79,7 +122,7 @@ The add-in you are attempting to load might not be digitally signed.  ArcGIS Pro
 
 To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the start-up page access the backstage by clicking on "About ArcGIS Pro".  Click on the "Add-In Manager" tab.  Click on Options. You can see the different settings that can be used to control the loading of add-ins.  Check to see if you have either one of the first two radio button options checked on.
 
-![addin-manager.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
+![addin-manager.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
 
 >Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).  
 
@@ -88,7 +131,7 @@ To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the
 ###### Issue   
 When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWrongThreadException error.
 
-![called-on-wrong-thread-exception.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
+![called-on-wrong-thread-exception.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 ###### Cause   
 If an API method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework](ProConcepts-Framework).
@@ -105,7 +148,7 @@ The ArcGIS Pro framework provides a custom Task scheduler that should be used wh
 
 The method in your add-in that is throwing this error is a synchronous method.  Synchronous methods should be called on the worker thread only. Methods of this type are annotated within the API reference, and a code tip will appear when hovering over the method. The code tip will say "This method must be called on the MCT. Use QueuedTask.Run."
 
-![mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
+![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
 #### ArcGIS Pro cannot load your Add-in  
 
@@ -129,7 +172,7 @@ Consult [ProGuide Content and Image Resources, Image Content](ProGuide-content-a
 ###### Issue  
 When you compile an add-in project, you get a warning in Visual Studio that says "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
 
-![default-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk//images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
+![default-assembly.png](https://Esri.github.io/arcgis-pro-sdk//images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
 
 ###### Cause   
 The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly using the defaultAssembly attribute. If the assembly does not exist in the add-in package (.esriAddInX file), a warning appears in Visual Studio when the add-in is compiled.
@@ -148,7 +191,7 @@ The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly 
 
 Notice that the `defaultAssembly` and `defaultNamespace` attribute values in the Config.daml do **not** match the corresponding assembly name and default namespace name shown below in the Visual Studio project properties in this example. So either the Config.daml or the Visual Studio values would need to be changed so that they match.
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 #### Namespace mismatch causes controls to not work or disappear
 
@@ -177,7 +220,7 @@ Find the defaultNamespace attribute value listed in your config.daml file.
 
 Access your add-in project's Properties page through its context menu. Make sure that the `defaultNamespace` attribute in the Config.daml matches the Default Namespace in the Visual Studio project properties. Notice that, in this case, the Config.daml `defaultNamespace` is set to `ChangedAssemblyName` whereas the Default Namespace for the project is set to `ProAppModule1`. Therefore, to fix this issue, either the value in the Config.daml or the value in the Visual Studio properties would need to be changed so that they match.
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 If your button class (or any ArcGIS Pro Control) is inside a folder in the add-in project or inside a nested namespace, enter the fully qualified class name for the button's className attribute in the config.daml file. The following example shows a button class in the "ProAppModule1.Ribbon.ActivateButton" namespace:
 
