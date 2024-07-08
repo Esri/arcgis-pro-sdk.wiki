@@ -98,12 +98,6 @@ A string value (REG_SZ) whose value is the path to a local directory or share to
 
 A string value (REG_SZ) whose value is the name of a configuration (i.e. a .proConfigX) that will always be loaded on Pro start-up. `ConfigurationName` overrides any other configuration that has been specified.
 
-#### WebViewEvergreenMode 
-
-REG_DWORD. 
-
-To use the Evergreen WebView2 runtime installed on your machine, set the value of WebViewEvergreenMode to 1.  If Evergreen runtime doesn't exist on the machine, the Fixed Version runtime installed in Pro's installation location will be used as a fallback.
-
 ### Settings <u>_Keys_</u>
 
 #### Add-In Folders  
