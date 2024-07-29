@@ -180,19 +180,19 @@ Note: "updateModule" tag should be within the "modules" tag
 </updateModule>
 ```
   
-### Gallery:Inserts a new button to the Add Data gallery, which can be seen from the Add Data split button. 
+### SplitButton: Inserts a new button to the Add Data split button 
   
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProSnippetsDAML/Add-button-to-Add-Data-Split-Button-Gallery.png" width="40%">
   
 Note: "updateModule" tag should be within the "modules" tag
 
 ```xml
 <updateModule refID="esri_mapping">
-  <galleries>
-    <updateGallery refID="esri_mapping_addDataGallery">
-      <insertButton refID="DAML_Menu_Custom_menus_AddDataButton" />
-    </updateGallery>
-  </galleries>
+    <splitButtons>
+        <updateSplitButton refID="esri_mapping_addDataSplitButton">
+            <insertButton refID="EsriCommunity_MyAddData" />
+        </updateSplitButton>
+    </splitButtons>
 </updateModule>
 ```
   
