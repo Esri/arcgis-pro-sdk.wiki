@@ -6,11 +6,11 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.3](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-33)
+* [What's New for Developers at 3.4](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-34)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
-* [Pro SDK Videos](https://community.esri.com/t5/arcgis-pro-sdk-videos/bd-p/arcgis-pro-sdk-videos)
+* [Pro SDK Videos](https://mediaspace.esri.com/channel/ArcGIS+Pro+SDK+for+.NET/256320933)
 * [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
@@ -116,9 +116,11 @@
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
 * [ProConcepts: Dimension Editing](ProConcepts-Editing-Dimensions)
 * [ProGuide: Editing Tool](ProGuide-Editing-Tool)
+* [ProGuide: Sketch Tool With Halo ](ProGuide-Sketch-Tool-With-Halo)
 * [ProGuide: Construction Tools with Options](ProGuide-Construction-Tools-with-Options)
 * [ProGuide: Annotation Construction Tools](ProGuide-Annotation-Construction-Tools)
 * [ProGuide: Annotation Editing Tools](ProGuide-Annotation-Editing-Tools)
+* [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 * [ProGuide: Templates](ProGuide-Templates)
 
 --------------------------
@@ -142,6 +144,11 @@
 
 * [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Topology](ProConcepts-Topology)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Linear Referencing**
+
+* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
+* [ProConcepts: Linear Referencing](ProConcepts-Linear-Referencing)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
@@ -175,6 +182,7 @@
 ### Knowledge Graph
 * [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
 * [ProConcepts: Knowledge Graph](ProConcepts-Knowledge-Graph)
+* [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 
 --------------------------
 

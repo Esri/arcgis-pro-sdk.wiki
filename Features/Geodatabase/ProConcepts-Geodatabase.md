@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -71,6 +71,7 @@ Visual Studio: 2022
     * [Updating attachments](#updating-attachments) </br>
     * [Deleting attachments](#deleting-attachments) </br>
   * [Attribute Rules](#attribute-rules) </br>
+  * [Contingent Values](#contingent-values) </br>
 * [Editing datastores](#editing-datastores) </br>
   * [Editing in add-in mode](#editing-in-add-in-mode) </br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
@@ -1540,6 +1541,8 @@ When using traditional versioning, you can also specify whether to resolve confl
 
 The owner of a branch version can be changed by calling the [`Version.ChangeOwner`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28840.html) routine.
 
+>When you reconcile, the version you are editing gets updated with changes from the target version. It doesn't merge changes into the target version. After finishing the reconciliation and reviewing [conflicts](#conflicts), you complete the merging process by posting your changes to the target version.
+
 #### Partial posting
 
 Partial posting allows developers to post a subset of changes made in a version. One sample use case is an electric utility that uses a version to design the facilities in a new housing subdivision. At some point in the process, one block of new houses have been completed, while the rest of the subdivision remains unbuilt. Partial posting allows the user to post the completed work, while leaving not yet constructed features in the version to be posted later.  
@@ -1655,6 +1658,123 @@ After getting the attachments from the row or feature, the getters and setters o
 #### Deleting attachments
 
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) or [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments](ProSnippets-Geodatabase#deleting-attachments).
+
+### Contingent Values
+
+[Contingent values](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/introduction-to-contingent-values.htm) are a data design feature that allows the values of one field to depend on the values of another field.
+A field with a domain forces an editor to select from a valid list of values, but with contingent values, you can go a step further to limit the list of values based on other fields. Several fields are linked together in a field group and combinations of contingent values are defined within the field group. When editing, instead of seeing the entire list of domain values, you only see the contingent values.
+Thus, contingent values help enforce data integrity by applying additional constraints to reduce the number of valid  inputs.
+
+Contingent values can be accessed from the [`Contingency`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29226.html) class using the `GetContingentValues()` method, which returns a dictionary of `ContingentValue` by the `FieldGroup` name.
+The `ContingentValue` is a base class that defines a possible value for a field participating in a field group. 
+A contingent value can be one of the following:
+
+* `ContingentCodedValue` &mdash; A value from a coded value domain.
+* `ContingentRangeValue` &mdash; Defines maximum and minimum range domain values.
+* `ContingentAnyValue` &mdash; Indicates that any value in the field's domain is considered valid (as well as `null`).
+* `ContingentNullValue` &mdash; Indicates that a `null` value is valid for the field.
+
+A `FieldGroup` includes the names of the fields that support contingencies and their restrictions.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyOMD.png)  
+
+The `GetContingencies()` method in the `TableDefinition` or `FeatureClassDefinition` class returns a list of `Contingency` applied in the dataset.
+
+```C#
+using (TableDefinition tableDefinition = table.GetDefinition())
+{
+  IReadOnlyList<Contingency> contingencies = tableDefinition.GetContingencies();
+  foreach (Contingency contingency in contingencies)
+  {
+    // Field group 
+    FieldGroup filedGroup = contingency.FieldGroup;
+    string fieldGroupName = filedGroup.Name;
+    IReadOnlyList<string> fieldInFieldGroup = filedGroup.FieldNames;
+    bool isEditRestriction = filedGroup.IsRestrictive;
+
+    int contingencyId = contingency.ID;
+    Subtype subtype = contingency.Subtype;
+    bool isContingencyRetired = contingency.IsRetired;
+
+    // Contingent values 
+    IReadOnlyDictionary<string, ContingentValue> contingentValuesByFieldName = contingency.GetContingentValues();
+    foreach (KeyValuePair<string, ContingentValue> contingentValueKeyValuePair in contingentValuesByFieldName)
+    {
+      string attributeFieldName = contingentValueKeyValuePair.Key;
+
+      // Contingent value type associated with the attribute field
+      ContingentValue contingentValue = contingentValueKeyValuePair.Value;
+
+      switch (contingentValue)
+      {
+        case ContingentCodedValue contingentCodedValue:
+          string codedValueDomainName = contingentCodedValue.Name;
+          object codedValueDomainValue = contingentCodedValue.CodedValue;
+          break;
+        case ContingentRangeValue contingentRangeValue:
+          object rangeDomainMaxValue = contingentRangeValue.Max;
+          object rangeDomainMinValue = contingentRangeValue.Min;
+          break;
+        case ContingentAnyValue contingentAnyValue:
+          // Any value type
+          break;
+        case ContingentNullValue contingentNullValue:
+          // Null value
+          break;
+      }
+    }
+  }
+}
+
+```
+
+Additionally, the [`Table.GetContingentValues`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29275.html) method retrieves a list of potential contingent values for a given `RowBuffer` and attribute field.
+
+```C#
+using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
+{
+  IReadOnlyDictionary<FieldGroup, IReadOnlyList<ContingentValue>> possibleZonings = parcels.GetContingentValues(rowBuffer, "Zone");
+  IEnumerable<FieldGroup> possibleFieldGroups = possibleZonings.Keys;
+  foreach (FieldGroup possibleFieldGroup in possibleFieldGroups)
+  {
+    IReadOnlyList<ContingentValue> possibleZoningValues = possibleZonings[possibleFieldGroup];
+  }
+}
+```
+
+The [`Table.ValidateContingencies`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic29276.html) method validates a row against contingent values and returns the `ContingencyValidationResult`, which provides information about matched (valid) and violated (invalid) contingency constraints.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyValidation.png)  
+
+```C#
+using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
+{
+  // Insert values in a row buffer
+  rowBuffer["Zone"] = "Business";
+  rowBuffer["TaxCode"] = "TaxB";
+
+  // Validate contingency values of the parcels' row 
+  ContingencyValidationResult contingencyValidationResult = parcels.ValidateContingencies(rowBuffer);
+
+  // Valid contingencies
+  IReadOnlyList<Contingency> matchedContingencies = contingencyValidationResult.Matches;
+  if (matchedContingencies.Count > 0)
+  {
+    // Create a row with valid contingency values
+    parcels.CreateRow(rowBuffer);
+  }
+
+  // Invalid contingencies
+  IReadOnlyList<ContingencyViolation> violatedContingencies = contingencyValidationResult.Violations;
+  foreach (ContingencyViolation contingencyViolation in violatedContingencies)
+  {
+    ContingencyViolationType violationType = contingencyViolation.Type;
+    Contingency violatedContingency = contingencyViolation.Contingency;
+  }
+}
+```
+
+> A `Contingency` can be retired. When it retires, it should remain in existing data but not be available for editing.
 
 ### Attribute Rules
 
@@ -1812,9 +1932,26 @@ geodatabase.ApplyEdits(() =>
 });
 ```
 
+#### Editing with Update Cursors
 
-<!-- #### Topologies -->
-<!-- #### Query Classes -->
+The `UpdateCursor` class is designed to update rows fast. It is guaranteed to deliver performance at least as good as making repeated calls to `Table.CreateRow()` and `Row.Store()` methods. In many cases, its performance may be significantly better. 
+
+```C#
+using (UpdateCursor updateCursor = citiesTable.CreateUpdateCursor(queryFilter, false))
+{
+  if (updateCursor.MoveNext())
+  {
+    using (Row row = updateCursor.Current)
+    {
+      int stateIndex = row.FindField("State");
+      row[stateIndex] = "Colorado";
+
+      updateCursor.Update(row);
+    }
+  }
+}
+```
+Update cursors should be used within an edit operation callback when used in an ArcGIS Pro add-in. For stand-alone CoreHost applications, update cursor usage should be enclosed within a call to [`Geodatabase.ApplyEdits`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7093.html).
 
 ## Miscellaneous topics
 

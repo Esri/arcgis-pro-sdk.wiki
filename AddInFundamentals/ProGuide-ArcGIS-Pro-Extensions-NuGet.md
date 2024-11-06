@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 #### ArcGIS Pro Extensions30 NuGet
@@ -30,9 +30,9 @@ ArcGIS Pro Extensions30 NuGet contains the ArcGIS Pro extension assemblies neede
 
 ### Requirements  
 
-The ArcGIS Pro Extensions30 NuGet will only work with the NuGet Package Management format setting in Visual Studio must be `PackageReference`.  
+The ArcGIS Pro Extensions30 NuGet will only work with the `PackageReference` NuGet Package Management format setting in Visual Studio.  
 
-The NuGet Package Management format in Visual Studio needs to be `PackageReference` in order for the ArcGIS Pro Assemblies in the NuGet to be included correctly as references in your add-in or configuration project (the default is `Packages.config` which is incorrect). Within Visual Studio Select "Tools-&gt;Options-&gt;NuGet Package Manager-&gt;General" and change the Default package management format to `PackageReference`:
+The NuGet Package Management format in Visual Studio needs to be `PackageReference` in order for the ArcGIS Pro Assemblies in the NuGet to be included correctly as references in your add-in or configuration project (the default is `Packages.config` which is incorrect). Within Visual Studio Select "Tools-&gt;NuGet Package Manager-&gt;Package Manager Settings" and change the Default package management format to `PackageReference`:
 
 ![PackageReference](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideNuGets/PackageManager.png)
 

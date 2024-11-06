@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, http://www.esri.com  
-Date:          04/04/2024  
-ArcGIS Pro:    3.3  
+Date:          10/06/2024  
+ArcGIS Pro:    3.4  
 Visual Studio: 2022  
 ```
 
@@ -124,7 +124,25 @@ To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the
 
 ![addin-manager.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
 
->Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).  
+>Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).
+
+###### Cause 4
+* Double check that RegisterAddin.exe was able to successfully register your add-in. RegisterAddin.exe registers your addin after each compile/build. It will write the status of the registration (success/failure) to the Visual Studio output window. If you do not see a status message then check the verbosity setting for builds in your Visual Studio "Options". Go to Tools->Options->Projects and Solutions->Build and Run->MSBuild project build output verbosity. Make sure it is set to "Normal" or better.
+
+```
+PackageType: Addin
+1>  Deploying Addin...
+1>  ArcGISFolder Name: C:\ProgramData\EsriProCommon\...
+Execute RegisterAddIn.exe "E:\Data\SDK\TestAddin\bin\Debug\net8.0-windows\TestAddin.esriAddinX" /s...
+1>
+1>Done building project "TestAddin.csproj".
+1>
+1>Build succeeded.
+```
+
+###### Solution 
+
+Examine why RegisterAddin.exe registration failed and correct the issue. It may be that the location of your MyDocuments folder is invalid, especially if you are using a custom path or setting - you can consult [Configuration of the My Documents folder](https://support.microsoft.com/en-us/topic/configuration-of-the-my-documents-folder-dfd9a90d-8f80-18d6-e7cc-f1566fc3b10b) for more information on how Windows configures "My Documents".
 
 #### ArcGIS.Core.CalledOnWrongThreadException exception occurs
 

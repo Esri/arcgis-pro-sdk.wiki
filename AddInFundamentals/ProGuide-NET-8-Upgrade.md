@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -16,7 +16,7 @@ Visual Studio: 2022
 
 ## Overview  
 
-At release 3.3, ArcGIS Pro has moved to **.NET 8**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. 
+At release 3.3, ArcGIS Pro moved to **.NET 8**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. 
 
 1. This is **not** a breaking change.
 1. There are no changes to Pro APIs that require re-compilation

@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024  
-ArcGIS Pro:    3.3
+Date:          10/06/2024  
+ArcGIS Pro:    3.4
 Visual Studio: 2022
  ```
 
@@ -19,6 +19,7 @@ Visual Studio: 2022
 * [Add-in extensibility points](#add-in-extensibility-points)
 * [Configurations](#configurations)
 * [Plugin Datasource](#plugin-datasource)
+* [Local vs Shared Addins](#local-vs-shared-addins)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 * [Introduction to DAML (Desktop Application Markup Language)](#introduction-to-daml-desktop-application-markup-language)
   * [Module Plug-in](#module-plug-in)
@@ -128,7 +129,7 @@ The ArcGIS Pro add-in framework supports a host of extensibility points for add-
 		* Buttons
 		* Split buttons
 		* Button palettes
-		* Tools
+		* Tools (including tray tools and construction tools)
 		* Tool palettes
 		* Toolbars
 		* Galleries
@@ -142,6 +143,7 @@ The ArcGIS Pro add-in framework supports a host of extensibility points for add-
 * Property sheets/pages
 * Backstage tabs
 * Component categories
+* ProWindow (for modal and modeless dialogs)
 
 ## Configurations
 
@@ -179,6 +181,12 @@ Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, 
 ![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 Within the plugin itself, only the Pro ArcGIS.Core APIs can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension APIs will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension API dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` API. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
+
+## Local vs Shared Addins
+
+Any addin loaded from the user's default addin folder: `C:\Users\<username>\Documents\ArcGIS\AddIns\ArcGISPro` will be considered a "local" addin and will appear in the list of "My Add-ins" on the Add-In Manager backstage tab. Conversely, any add-in loaded from a well-known folder will be considered as a "shared add-in" and will appear in the "Shared Add-ins" list&#42; Shared Add-Ins cannot be deleted using the Add-In Manager page. You can delete these add-ins using File Explorer, if you have write permission to do so. Consult [Manage add-ins](https://pro.arcgis.com/en/pro-app/latest/get-started/manage-add-ins.htm) in the Pro help for more information.
+
+&#42;Prior to 3.4, addins loaded from well-known folders would be loaded into the "My Add-Ins" list.
 
 ## Display End user license agreement, EULA, with Addin installation  
 
@@ -1307,6 +1315,20 @@ Many captions are ambiguous and can be duplicated many times; e.g. FORMAT. To re
   </tab>
 ```
 
+#### Simplified Mode
+When the application ribbon is in simplified mode, controls draw using the small size. To add a caption, use the 'showCaptionOnToolbar' attribute as shown below. Checkboxes and in-ribbon galleries automatically show a caption. Several controls, like ComboBoxes and EditBoxes, do not support showing captions in simplified mode.
+
+```xml
+        <group id="SimplifiedMode_Group1" caption="My Group">
+          <splitButton refID="SimplifiedMode_ExploreSplitButton" 
+					   size="large" 
+					   showCaptionOnToolbar="true" />
+        </group>
+```
+
+![simplifiedRibbon.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/simplifiedRibbon.png "Simplified Mode")  
+
+
 ### Button
 
 Buttons are simple controls that respond to an *OnClick* event.
@@ -1684,6 +1706,7 @@ Dock panes are defined in the same fashion as panes. When the framework creates 
     <dockPane id="acme_TOCDockPane" 
               caption="Contents" 
               className="TOCDockPaneViewModel" 
+              smallImage="AttributesWindow16"
               dock="group"  
               dockWith="esri_core_ProjectDockPane">
       <content className="TOCDockPaneView"/>
@@ -1691,7 +1714,7 @@ Dock panes are defined in the same fashion as panes. When the framework creates 
   </dockPanes>
 ```
 
-Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation. 
+Dock panes can be declared so that they are positioned relative to other dock panes using the *dockWith* attribute. In the example above, the dock pane declares that the first time it appears it should be grouped with the esri_coreProjectDockPane dock pane. Note, from here on, every time this dock pane is presented, its location will come from its persisted dock state to support user relocation.  Assign an image to the dockpane with the "smallImage" attribute.
 
 
 All dock panes must derive from the *DockPane* base class which in turn inherits from the *PlugIn* base class. Dock panes are managed by the *DockPaneManager* class available via *FrameworkApplication.Dockpanes*. Dock panes are found rather than created since they are logically singletons. Use *FrameworkApplication.DockPanes*.Find to find and create dock panes.
@@ -2213,7 +2236,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![InfoButton](https://Arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
+![InfoButton](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
 
 ### Message label
 

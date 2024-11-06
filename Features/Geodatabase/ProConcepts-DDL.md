@@ -5,10 +5,15 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
+<!----
+---
+scriban: false
+---
+-->
 
 <!-- Do not remove this sub-title -->
 #### In this topic
@@ -514,7 +519,7 @@ Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://
 
 The DDL API also supports the creation of annotation feature classes. Similar to [creating tables and feature classes](#creating-tables-and-feature-classes), creation of the annotation feature class begins with a list of `FieldDescription` objects and a `ShapeDescription` object.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
 
 ```C#
 // Create fields
@@ -752,7 +757,7 @@ schemaBuilder.Build();
 
 The Pro SDK DDL APIs support the creation of subtypes in a dataset. Subtypes are used as a method to categorize data.  They are a subset of features in a feature class or objects in a table that share the same attributes.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
 
 
 ### Enabling Subtype Support
@@ -837,7 +842,7 @@ schemaBuilder.Build();
 
 Relationship classes create an association between fields or features in the origin and destination classes.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
 
 ### Creating Relationship Classes
 
@@ -986,7 +991,7 @@ schemaBuilder.Build();
 
 The DDL APIs also support creating and removing of both spatial and attribute indexes. The `AttributeIndexDescription` and  `SpatialIndexDescription` classes define attribute and spatial indexes, respectively. The index creation or deletion process follows similar DDL creation and deletion patterns as other DDL operations.
 
-![](https://arcgis.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
 
 ### Creating Attribute Indexes
 

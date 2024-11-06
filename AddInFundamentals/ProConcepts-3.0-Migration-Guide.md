@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/04/2024
-ArcGIS Pro:    3.3
+Date:          10/06/2024
+ArcGIS Pro:    3.4
 Visual Studio: 2022
 ```
 
@@ -271,7 +271,7 @@ With Visual Studio 2019 | 2017 and .NET _Framework_ projects, xaml resources (i.
 
 When migrating from 2x to 3.x, the migration tool will make the xaml resource build action change for you automatically, however, if converting your addins by hand, ensure that your xaml resources are changed to build action "Page". 
 
-![resource-page.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
+![resource-page.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
 
 When adding a new Resource Dictionary at 3.x via the Visual Studio 2022 item template, Visual Studio will automatically set the correct build action for you so new xaml resource references do not have to be changed.
 
@@ -962,7 +962,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title1.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title")
+![app-title1.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title")
 
 ```cs
 //At 3.x, title is set to "", title defaults to FrameworkApplication.Name
@@ -973,7 +973,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title2.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name")
+![app-title2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name")
 
 ```cs
 //At 3.x Subtitle is ignored in the bar
@@ -984,7 +984,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title3.png](https://arcgis.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle")
+![app-title3.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle")
 
 At 3.x, for **Configurations** and `ConfigurationManager` the new title behavior has ramifications for how the [ConfigurationManager.ApplicationName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14873.html) is shown in the title bar. At 2.x, the `ConfigurationManager.ApplicationName` could be used to override the title bar text. However, at 3.x, because the title bar only shows the application _title_ (if a title is defined), the configuration ApplicationName is **_ignored_**. To show the ApplicationName at 3.x, configurations should implement the new [TitleBarText](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77926.html) override.
 
