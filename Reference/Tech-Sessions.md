@@ -31,6 +31,8 @@ This document provides links to down-loadable material covering any of the **Arc
 
 ##### Plenary Demo  
 
+* [Persons of Interest](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/PalmSprings/Demo/POITracking.zip)
+
 #### 2023 Palm Springs
 
 * [Customizing Layout](https://Esri.github.io/arcgis-pro-sdk/techsessions/2023/PalmSprings/Customizing-Layout.zip)
