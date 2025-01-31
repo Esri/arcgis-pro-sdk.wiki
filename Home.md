@@ -14,7 +14,8 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
        * [Extensions](#extensions)
        * [Extensions with no public API](#extensions-with-no-public-api)
        * [ArcGIS Pro Extensions Nuget](#arcgis-pro-extensions-nuget)
-* [What's New for Developers at 3.4](#whats-new-for-developers-at-34) 
+* [What's New for Developers at 3.4](#whats-new-for-developers-at-34)
+  * [ArcGIS Pro 3.3.3 and 3.4.1 Patches](#arcgis-pro-333-and-341-patches)
 * [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net) 
 * [Release notes](#release-notes) 
    * [ArcGIS Pro SDK for .NET components](#arcgis-pro-sdk-for-net-components)
@@ -146,6 +147,14 @@ To use the ArcGIS Pro Extensions NuGet, set the NuGet Package Management format 
 [ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
 ## What's New for Developers at 3.4
+
+#### ArcGIS Pro 3.3.3 and 3.4.1 Patches
+
+**AllSource 1.2 and 1.3 users**:
+For users installing both the ArcGIS Pro and AllSource patches (whether 3.3.3 and 1.2.1 or 3.4.1 and 1.3.1) you may encounter an issue with the RegisterAddin.exe file association for `.esriAddinX` and `.proConfigX` files being broken. Please refer to this KB article for more information: [Restore RegisterAddin.exe file association for ArcGS Pro SDK Addins and Configurations](https://support.esri.com/en-us/knowledge-base/restore-registeraddin-file-association-for-arcgs-pro-sd-000034714)
+
+**ArcGIS Pro Extensions NuGet Users**:
+If you are using ArcGIS Pro Extensions NuGet with ArcGIS Pro 3.3 or 3.4, and you install the ArcGIS Pro 3.3.3 or 3.4.1 patch you may encounter an issue where the addin or configuration is no longer registered to the default well-known folder during compilation. This will affect your ability to debug your addins and configurations. To fix this issue, please upgrade your Esri.ArcGISPro.Extensions30 NuGet to either of Esri.ArcGISPro.Extensions30 3.3.3 or 3.4.1 depending on your ArcGIS Pro release.
 
 #### 1. API enhancements
 At 3.4 you can take advantage of API enhancements for: <br/>
