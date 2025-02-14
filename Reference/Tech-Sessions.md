@@ -3,6 +3,14 @@
 
 This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.  
 
+#### 2025 Palm Springs
+
+##### Technical Sessions
+
+##### Demo Theater 
+
+##### Plenary Demo  
+
 #### 2024 Berlin
 
 ##### Technical Sessions
