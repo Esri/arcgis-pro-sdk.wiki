@@ -9,6 +9,8 @@ This document provides links to down-loadable material covering any of the **Arc
 
 ##### Demo Theater 
 
+* [Visualization Options for Tabular Data in an Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/VisualizationOptionsForTabularDataInAnAdd-in.zip)
+
 ##### Plenary Demo  
 
 #### 2024 Berlin
