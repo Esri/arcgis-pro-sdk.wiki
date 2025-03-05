@@ -7,17 +7,28 @@ This document provides links to down-loadable material covering any of the **Arc
 
 ##### Technical Sessions
 
+* [ArcGIS Pro SDK for .NET: Patterns of Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/PatternsofExtensibility.zip)
+* [ArcGIS Pro SDK for .NET: Enhancing ArcGIS Pro with Custom UI/UX](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/EnhancingArcGISProwithCustomUI-UX.zip)
+* [ArcGIS Pro SDK for .NET: Parcel Fabric Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ParcelFabricEditing.zip)
+* [ArcGIS Pro SDK for .NET: Extend ArcGIS Pro AI Assistant with Skill Functions](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ExtendArcGISProAIAssistantwithSkillFunctions.zip)
+* [ArcGIS Pro SDK for .NET: Beginning Editing with Focus on EditOperation](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/BeginningEditingwithFocusonEditOperation.zip)
+* [ArcGIS Pro SDK for .NET: Exploring the Editing Sketch Tool](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ExploringtheEditingSketchTool.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the Knowledge Graph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/IntroductiontotheKnowledgeGraphAPI.zip)
+* [ArcGIS Pro SDK for .NET: Using GitHub Copilot in ArcGIS Pro code development](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/UsingGitHubCopilotinArcGISProcodedevelopment.zip)
+
 ##### Demo Theater 
 
-* [Visualization Options for Tabular Data in an Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/VisualizationOptionsForTabularDataInAnAdd-in.zip)
+* [ArcGIS Pro SDK for .NET: Visualization Options for Tabular Data in an Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/VisualizationOptionsForTabularDataInAnAdd-in.zip)
+* [ArcGIS Pro SDK for .NET: Using Tray Buttons for Productivity](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/UsingTrayButtonsforProductivity.zip)
+* [ArcGIS Pro SDK for .NET: Building Your First Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/BuildingYourFirstAdd-in.zip)
 
 ##### Plenary Demo  
 
 #### 2024 Berlin
 
 ##### Technical Sessions
-* [ArcGIS Pro SDK for .NET Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/ApproachesForProExtensibility.zip)
-* [Data Visualization Patterns in Pro using the Pro SDK](DataVisualizationPatternsInProUsingTheProSDK.zip)
+* [ArcGIS Pro SDK for .NET: ArcGIS Pro SDK for .NET Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/ApproachesForProExtensibility.zip)
+* [ArcGIS Pro SDK for .NET: Data Visualization Patterns in Pro using the Pro SDK](DataVisualizationPatternsInProUsingTheProSDK.zip)
 
 #### 2024 Palm Springs
 
