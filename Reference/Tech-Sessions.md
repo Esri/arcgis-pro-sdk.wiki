@@ -10,7 +10,7 @@ This document provides links to down-loadable material covering any of the **Arc
 * [ArcGIS Pro SDK for .NET: Patterns of Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/PatternsofExtensibility.zip)
 * [ArcGIS Pro SDK for .NET: Enhancing ArcGIS Pro with Custom UI/UX](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/EnhancingArcGISProwithCustomUI-UX.zip)
 * [ArcGIS Pro SDK for .NET: Parcel Fabric Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ParcelFabricEditing.zip)
-* [ArcGIS Pro SDK for .NET: Extend ArcGIS Pro AI Assistant with Skill Functions](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ExtendArcGISProAIAssistantwithSkillFunctions.zip)
+* [ArcGIS Pro SDK for .NET: Extend ArcGIS Pro AI Assistant with AI Assistant Functions](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ArcGISProSDK_Extend_AI_Assistant_With_AI_Assistant_Functions.zip)
 * [ArcGIS Pro SDK for .NET: Beginning Editing with Focus on EditOperation](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/BeginningEditingwithFocusonEditOperation.zip)
 * [ArcGIS Pro SDK for .NET: Exploring the Editing Sketch Tool](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ExploringtheEditingSketchTool.zip)
 * [ArcGIS Pro SDK for .NET: Introduction to the Knowledge Graph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/IntroductiontotheKnowledgeGraphAPI.zip)
