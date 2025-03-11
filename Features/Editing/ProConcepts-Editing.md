@@ -2492,7 +2492,7 @@ The following are **Important notes** regarding registering guids against a tabl
 * Any number of extension ids can be added to a table or feature class. 
 * Adding an extension id will limit the backward compatibility of the given table/feature class to ArcGIS Pro 3.1.  This means the given table or feature class cannot be used or referenced within ArcGIS Pro 3.0 or earlier.
 * As with all properties that change the minimum client version, removing all activation extension ids will re-compute the minimum required client version. So removing activation extensions potentially allows older clients to open the table (depending on what other Geodatabase functionality is enabled on the table). Refer to [RemoveActivationExtension](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14653.html)
-* Activation extension ids are supported on registered classes in Enterprise, File, Mobile and on ArcObjects Feature Service geodatabases.
+* Activation extension ids are supported on registered classes in Enterprise, File, Mobile and on ArcObjects Feature Service geodatabases. They are currently **not** supported for hosted feature services published to ArcGIS Online and Portal for ArcGIS.
 * Calling AddActivationExtension when the table is being edited will fail.
 * Use the [GetActivationExtensions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14651.html) method to get the readonly list of extension ids (guids) registered with the table or feature class.
 
