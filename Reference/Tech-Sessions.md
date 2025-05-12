@@ -28,7 +28,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 ##### Technical Sessions
 * [ArcGIS Pro SDK for .NET: ArcGIS Pro SDK for .NET Approaches for Pro Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/ApproachesForProExtensibility.zip)
-* [ArcGIS Pro SDK for .NET: Data Visualization Patterns in Pro using the Pro SDK](DataVisualizationPatternsInProUsingTheProSDK.zip)
+* [ArcGIS Pro SDK for .NET: Data Visualization Patterns in Pro using the Pro SDK](https://Esri.github.io/arcgis-pro-sdk/techsessions/2024/Berlin/DataVisualizationPatternsInProUsingTheProSDK.zip)
 
 #### 2024 Palm Springs
 
