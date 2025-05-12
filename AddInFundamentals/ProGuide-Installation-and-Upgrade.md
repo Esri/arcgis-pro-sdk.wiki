@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -62,7 +62,7 @@ Starting at release 3.3, ArcGIS Pro moved to .NET 8, Microsoft's latest version 
 
 ### Migrating from 2.x
 
-If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide)to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade), as necessary, to re-compile on Pro 3.3+ and .NET 8.
+If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade), as necessary, to re-compile on Pro 3.3+ and .NET 8.
 
 ## Upgrade ArcGIS Pro SDK for .NET
 
@@ -82,7 +82,7 @@ If you do not have the **Automatically update extensions** option checked in Vis
 1. ArcGIS Pro SDK for .NET will be scheduled for update when Visual Studio windows are closed. Click Close to dismiss the dialog and exit Visual Studio.  The VSIX Installer dialog will appear. Click Modify to update ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the update installation.
 1. Choose the ArcGIS Pro SDK for .NET (Utilities) package from **Visual Studio Marketplace**. Click the **Update** tab. Update the ArcGIS Pro SDK for .NET (Utilities) package in the same manner.  
 1. Verify that the new ArcGIS Pro SDK for .NET templates and utilities are updated in Visual Studio by checking the version of the packages on the  **Manage Extensions** dialog box in Visual Studio.  
-    ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version")
+   <!-- ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version") -->
 
 ## Uninstall ArcGIS Pro SDK for .NET
 

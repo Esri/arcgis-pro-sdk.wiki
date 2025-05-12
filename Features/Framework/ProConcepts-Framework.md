@@ -7,8 +7,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024  
-ArcGIS Pro:    3.4
+Date:          04/25/2025  
+ArcGIS Pro:    3.5
 Visual Studio: 2022
  ```
 
@@ -20,6 +20,7 @@ Visual Studio: 2022
 * [Configurations](#configurations)
 * [Plugin Datasource](#plugin-datasource)
 * [Local vs Shared Addins](#local-vs-shared-addins)
+* [Loading 3rd Party Assembly References](#loading-3rd-party-assembly-references)
 * [Display End user license agreement, EULA, with Addin installation](#display-end-user-license-agreement-eula-with-addin-installation)
 * [Introduction to DAML (Desktop Application Markup Language)](#introduction-to-daml-desktop-application-markup-language)
   * [Module Plug-in](#module-plug-in)
@@ -70,6 +71,7 @@ Visual Studio: 2022
   * [Tool bar](#toolbar)
 * [Command search](#command-search)
    * [Suggested commands](#suggested-commands)
+* [Command filters](#command-filters)
 * [UI controls](#ui-controls)
   * [Burger button](#burger-button)
   * [DateTimePicker control](#dateTimePicker-control)
@@ -197,6 +199,10 @@ To display an End user license agreement (EULA) when an Add-in or a Configuratio
 <br/>  
 
 Consult the [Pro Concepts Advanced Topics](ProConcepts-Advanced-Topics), Display End user license agreement, EULA, with Addin installation section for further information.
+
+### Loading 3rd Party Assembly References
+
+Please refer to the [ProConcepts Advanced Topics, Loading 3rd Party Assembly References](ProConcepts-Advanced-Topics#loading-3rd-party-assembly-references) for more information.
 
 ## Introduction to DAML (Desktop Application Markup Language)  
 
@@ -1897,6 +1903,18 @@ The group element has an "appearsOnAddInTab" attribute. If this attribute is set
   </group>
 ```
 
+When adding controls to a group, use the size attribute to define the control's sizing behavior. The application will automatically choose the most appropriate size for the control based on the application's width and the value of the size attribute.
+
+* default: large, middle, or small
+* small: always small
+* middle: middle or small (never large, for backward compatibility)
+* large: always large
+* neverSmall: large or middle
+* neverMiddle: large or small
+* neverLarge: middle or small
+
+When a group is being constructed, each incoming control is added to an internal group as long as its size matches the previous control up to a count of three. An incoming control with a different size starts a new internal group.  For example, three consecutive buttons all with size 'default', may appear large (side-by-side) if the application is wide but will collapse into a single tower as the application width shrinks.
+
 Like controls, existing groups can be modified in DAML. The following example inserts a new button into an existing group and removes a button:  
 
 ```xml
@@ -1966,6 +1984,9 @@ To support accessibility, an appropriate keytip should be supplied for each Tab.
 
 ### Subgroups
 Subgroups are optionally declared inside groups. Subgroups provide finer control over ribbon scaling and ensure that the user experience is optimal when the application window is resized. Each subgroup can hold up to 3 controls. A subgroup has two attributes: `size` and `verticalAlignment`
+
+If the automatic grouping of controls discussed above is undesirable, use a 'subgroup' to provide finer control. For example, if you have four buttons in your group, you may want two stacks of two instead of three and one. Each subgroup can hold up to 3 controls. A subgroup has two attributes: `size` and `verticalAlignment`
+
 ```xml
 <subgroups>
     <!-- Can only have 3 items in a subgroup-->
@@ -2177,6 +2198,15 @@ The example below demonstrates a module which provides different lists of sugges
     }
   }
 ```
+
+## Command filters
+
+"Command filters" is a mechanism that allows developers to intercept (or "filter") DAML commands (such as Buttons or Tools) before they are executed and/or disable the command's button on the UI. This is useful when you want to prevent a command from executing based on certain conditions, such as the current state of the application or the user's permissions.
+
+To implement a "Command Filter" you have to create a class that is derived from the abstract ArcGIS Pro API class `ArcGIS.Desktop.Framework.Contracts.CustomizationFilter` and also implements `IDisposable`.
+This new "Command Filter" class can then override two virtual methods: `OnCanExecuteCommand` and `OnExecuteCommand`. The `OnCanExecuteCommand` method is called to define the Command's UI state: return 'true' to enable the Command's UI, return 'false' to disable the Command's UI. The `OnExecuteCommand` method is called when a command is clicked on the UI. If the method returns true, the command is executed and if the method returns false the command is not executed.
+
+**Note:** For your "Command Filter" class to work, the class must be registered with ArcGIS Pro using the `ArcGIS.Desktop.Framework.FrameworkApplication.RegisterCustomizationFilter` method.
 
 ## UI controls
 

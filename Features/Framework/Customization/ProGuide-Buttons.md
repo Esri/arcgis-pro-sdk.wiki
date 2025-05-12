@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -12,23 +12,22 @@ This ProGuide explains the step by step process on how to declare a button. Howe
 
 ##### In this topic
 
-[How to declare a button](#how-to-declare-a-button)<br/>
-[Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)<br/>
-[Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)<br/>
-[Set the extended caption for a button](#set-the-extended-caption-for-a-button)<br/>
-[Add a key tip to a button](#add-a-key-tip-to-a-button)<br/>
-[Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)<br/>
-[Preload a button](#preload-a-button)<br/>
-[Delegate Commands](#delegate-commands)<br/>
-[Change a button caption](#change-a-button-caption)<br/>
-[Change a button condition](#change-a-button-condition)<br/>
-[Remove a button](#remove-a-button)<br/>
-[Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)<br/>
-[Access a button at runtime](#access-a-button-at-runtime)<br/>
-[Execute a button at runtime](#execute-a-button-at-runtime)<br/>
-[Create a checked button](#create-a-checked-button)<br/>
-
-***
+ * [How to declare a button](#how-to-declare-a-button)
+ * [Control the enabled state of a button using a condition](#control-the-enabled-state-of-a-button-using-a-condition)
+ * [Show custom text on a tooltip when the button is disabled](#show-custom-text-on-a-tooltip-when-the-button-is-disabled)
+ * [Set the extended caption for a button](#set-the-extended-caption-for-a-button)
+ * [Add a key tip to a button](#add-a-key-tip-to-a-button)
+ * [Add a menuKeytip to a button](#add-a-menukeytip-to-a-button)
+ * [Preload a button](#preload-a-button)
+ * [Delegate Commands](#delegate-commands)
+ * [Change a button caption](#change-a-button-caption)
+ * [Change a button condition](#change-a-button-condition)
+ * [Remove a button](#remove-a-button)
+ * [Position a button into a group owned by a different module](#position-a-button-into-a-group-owned-by-a-different-module)
+ * [Access a button at runtime](#access-a-button-at-runtime)
+ * [Change the button image at runtime](#change-the-button-image-at-runtime)
+ * [Execute a button at runtime](#execute-a-button-at-runtime)
+ * [Create a checked button](#create-a-checked-button)
 
 ### How to declare a button
 Buttons are the least complex of all controls and are declared in DAML using the _button_ element within the _controls_ container. 
@@ -252,6 +251,27 @@ protected override void OnClick()
    wrapper.Tooltip = "New Tooltip";
 }
 ```
+### Change the button image at runtime
+
+The button image(s) can be changed at runtime via its inherited SmallImage and LargeImage properties off the base `ArcGIS.Desktop.Framework.Contracts.Plugin` class. Simply assign a different image source into either of the image properties to change them. In this example, the large image of a button is being toggled between the Pro SDK `BexDog32` and `MarsCat32` images on each consecutive button click.
+
+```cs
+internal class Button3 : Button
+{
+   static int count = 0;
+   protected override void OnClick()
+   {
+     if (count % 2 == 0)
+       this.LargeImage = new BitmapImage(
+          new Uri(
+            @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/BexDog32.png"));
+     else
+      this.LargeImage = new BitmapImage(
+          new Uri(
+            @"pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/MarsCat32.png"));
+     count++;
+     ...
+```
 
 ### Execute a button at runtime
 ```c#
@@ -291,6 +311,8 @@ internal class MyCheckedButton : Button
 
       if (IsChecked)
       {
+         //Toggle the small and large button images on the ribbon to reflect
+         //the changed state of the button
          Caption = "Unlock";
          SmallImage = new System.Windows.Media.Imaging.BitmapImage(new Uri(
  "pack://application:,,,/ArcGIS.Desktop.Resources;component/Images/GenericLockNoColor16.png"));

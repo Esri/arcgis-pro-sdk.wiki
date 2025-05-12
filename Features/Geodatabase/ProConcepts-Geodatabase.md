@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 
@@ -1450,7 +1450,7 @@ The versions returned are [ArcGIS.Core.Data.Version](https://pro.arcgis.com/en/p
 
 To connect to a version represented by a [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) object obtained from [VersionManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html), you can call the [Connect](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7762.html) method on the [Version](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7757.html) object, which returns the corresponding [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7085.html) object so that datasets in that version of the geodatabase can be obtained.
 
-Another method on the `VersionManager` class, [`GetVersionNames()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) provides a list of version names, rather than the versions themselves.  If the goal is to display a list of applicable versions, this routine is fast and lightweight.  The name can later be used to get the `Version` by calling [`VersionManager.GetVersion(string)`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html).
+The [GetVersionDefinitions()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31711.html) method in the `VersionManager` class returns a list of `VersionDefinition` objects, each containing attributes associated with the version. Similarly, the [GetVersionNames()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic28929.html) method provides a list of version names. If the objective is to display a list of applicable versions, this method is quick and efficient. The name can later be used to get the `Version` by calling [VersionManager.GetVersion(string)](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17122.html).
 
 To create a new version, a [VersionDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17110.html) should be created with the appropriate properties.  This version description is passed to [CreateVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17120.html) on the [VersionManager class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7772.html).  This creates a new version that is a child of Default.  If using traditional (not branch) versioning, an overload allows versions to be created that are children of other versions.
 

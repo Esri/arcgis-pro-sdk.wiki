@@ -6,7 +6,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.4](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-34)
+* [What's New for Developers at 3.5](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-35)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
@@ -24,11 +24,10 @@
 
 ### Framework
 
-* [ProSnippets: Framework](ProSnippets-Framework)
-* [ProSnippets: DAML](ProSnippets-DAML)
 * [ProConcepts: Framework](ProConcepts-Framework)
 * [ProConcepts: Asynchronous Programming in ArcGIS Pro](ProConcepts-Asynchronous-Programming-in-ArcGIS-Pro)
 * [ProConcepts: Advanced topics](ProConcepts-Advanced-Topics)
+* [ProGuide: How to Increment Addin Version Number](ProGuide-How-to-increment-addin-version-number)
 * [ProGuide: Custom settings](ProGuide-Custom-settings)
 * [ProGuide: Command line switches for ArcGISPro.exe](ProGuide-Command-line-switches-for-ArcGISPro.exe)
 * [ProGuide: Reusing ArcGIS Pro Commands](ProGuide-Reusing-Pro-Commands)
@@ -36,13 +35,15 @@
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
 * [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
+* [ProSnippets: Framework](ProSnippets-Framework)
+* [ProSnippets: DAML](ProSnippets-DAML)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Add-ins**
 
+* [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Installation and Upgrade](ProGuide-Installation-and-Upgrade)
 * [ProGuide: Your first add-in](ProGuide-Build-Your-First-Add-in)
 * [ProGuide: ArcGIS AllSource Project Template](ProGuide-ArcGIS-AllSource-Project-Template)
-* [ProConcepts: Localization](ProConcept-Localization)
 * [ProGuide: Content and Image Resources](ProGuide-content-and-image-resources)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
 * [ProGuide: Diagnosing ArcGIS Pro Add-ins](ProGuide-Diagnosing-ArcGIS-Pro-Add-ins)
@@ -67,38 +68,39 @@
 * [ProGuide: Galleries](ProGuide-Galleries)
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
+* [ProGuide: Command Filter](ProGuide-Command-Filter)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](http://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
 ### Arcade
 
-* [ProSnippets: Arcade](ProSnippets-Arcade)
 * [ProConcepts: Arcade](ProConcepts-Arcade)
+* [ProSnippets: Arcade](ProSnippets-Arcade)
 
 -------------------------
 
 ### Content
 
-* [ProSnippets: Content](ProSnippets-content)
-* [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters)
 * [ProConcepts: Project Content and Items](ProConcepts-Content-and-Items)
 * [ProConcepts: Custom Items](ProConcepts-Custom-Items)
 * [ProGuide: Custom Items](ProGuide-Custom-Items)
 * [ProGuide: Custom browse dialog filters](ProGuide-Custom-Browse-Dialog-Filters)
+* [ProSnippets: Content](ProSnippets-content)
+* [ProSnippets: Browse Dialog Filters](ProSnippets-Browse-Dialog-Filters)
 * [ArcGIS Pro TypeID Reference](ArcGIS-Pro-TypeID-Reference)
 
 --------------------------
 
 ### CoreHost
 
-* [ProSnippets: CoreHost](ProSnippets-CoreHost)
 * [ProConcepts: CoreHost](proconcepts-CoreHost)
+* [ProSnippets: CoreHost](ProSnippets-CoreHost)
 
 --------------------------
 
@@ -110,7 +112,6 @@
 
 ### Editing
 
-* [ProSnippets: Editing](ProSnippets-Editing)
 * [ProConcepts: Editing](ProConcepts-Editing)
 * [ProConcepts: COGO](ProConcepts-COGO)
 * [ProConcepts: Annotation Editing](ProConcepts-Editing-Annotation)
@@ -122,18 +123,20 @@
 * [ProGuide: Annotation Editing Tools](ProGuide-Annotation-Editing-Tools)
 * [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
 * [ProGuide: Templates](ProGuide-Templates)
+* [ProSnippets: Editing](ProSnippets-Editing)
 
 --------------------------
 
 ### Geodatabase
 
-* [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 * [ProConcepts: Geodatabase](ProConcepts-Geodatabase)
 * [ProConcepts: DDL](ProConcepts-DDL)
+* [ProSnippets: Geodatabase](ProSnippets-Geodatabase)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst Data**
-* [ProSnippets: 3D Analyst Data](ProSnippets-3D-Analyst-Data)
+
 * [ProConcepts: 3D Analyst Data](ProConcepts-3D-Analyst-Data)
+* [ProSnippets: 3D Analyst Data](ProSnippets-3D-Analyst-Data)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Plugin Datasources**
 
@@ -142,27 +145,27 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Topology**
 
-* [ProSnippets: Topology](ProSnippets-Topology)
 * [ProConcepts: Topology](ProConcepts-Topology)
+* [ProSnippets: Topology](ProSnippets-Topology)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Linear Referencing**
 
-* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
 * [ProConcepts: Linear Referencing](ProConcepts-Linear-Referencing)
+* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
 ### Geometry
 
-* [ProSnippets: Geometry](ProSnippets-Geometry)
-* [ProSnippets: Geometry Engine](ProSnippets-GeometryEngine)
 * [ProConcepts: Geometry](ProConcepts-Geometry)
 * [ProConcepts: Multipatches](ProConcepts-Multipatches)
 * [ProGuide: Building Multipatches](ProGuide-Building-Multipatches)
+* [ProSnippets: Geometry](ProSnippets-Geometry)
+* [ProSnippets: Geometry Engine](ProSnippets-GeometryEngine)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Relational Operations**
 
@@ -173,32 +176,43 @@
 
 ### Geoprocessing
 
-* [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 * [ProConcepts: Geoprocessing](ProConcepts-Geoprocessing)
 * [ProGuide: Embedding Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes)
+* [ProSnippets: Geoprocessing](ProSnippets-Geoprocessing)
 
 --------------------------
 
 ### Knowledge Graph
-* [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
 * [ProConcepts: Knowledge Graph](ProConcepts-Knowledge-Graph)
 * [ProGuide: Knowledge Graph Construction Tools ](ProGuide-Knowledge-Graph-Construction-Tools)
+* [ProSnippets: Knowledge Graph](ProSnippets-KnowledgeGraph)
 
 --------------------------
 
-### Layouts
+### Layout
 
-* [ProSnippets: Layouts](ProSnippets-Layouts)
 * [ProConcepts: Layouts](ProConcepts-Layouts)
+* [ProSnippets: Layouts](ProSnippets-Layouts)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Reports**
-* [ProSnippets: Reports](ProSnippets-Reports)
 * [ProConcepts: Reports](ProConcepts-Reports)
+* [ProSnippets: Reports](ProSnippets-Reports)
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Presentations**
+* [ProConcepts: Presentations](ProConcepts-Presentations)
+* [ProSnippets: Presentations](ProSnippets-Presentations)
 
 --------------------------
 
 ### Map Authoring
 
+* [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
+* [ProConcepts: Annotation](ProConcepts-Annotation)
+* [ProConcepts: Dimensions](ProConcepts-Dimensions)
+* [ProGuide: Tray buttons](ProGuide-Tray-buttons)
+* [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
+* [ProGuide: Geocoding](ProGuide-Geocoding)
 * [ProSnippets: Map Authoring](ProSnippets-MapAuthoring)
 * [ProSnippets: Annotation](ProSnippets-Annotation)
 * [ProSnippets: Charts](ProSnippets-Charts)
@@ -206,45 +220,39 @@
 * [ProSnippets: Renderers](ProSnippets-Renderer)
 * [ProSnippets: Symbology](ProSnippets-Symbology)
 * [ProSnippets: Text Symbols](ProSnippets-TextSymbols)
-* [ProConcepts: Map Authoring](ProConcepts-Map-Authoring)
-* [ProConcepts: Annotation](ProConcepts-Annotation)
-* [ProConcepts: Dimensions](ProConcepts-Dimensions)
-* [ProGuide: Tray buttons](ProGuide-Tray-buttons)
-* [ProGuide: Custom Dictionary Style](ProGuide-Custom-Dictionary-Style)
-* [ProGuide: Geocoding](ProGuide-Geocoding)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**3D Analyst**
-* [ProSnippets: 3D Analyst Layers](ProSnippets-3D-Analyst-Layers)
 * [ProConcepts: 3D Analyst Layers](ProConcepts-3D-Analyst-Layers)
+* [ProSnippets: 3D Analyst Layers](ProSnippets-3D-Analyst-Layers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**CIM**
 * [CIM Resources](CIM-Resources)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Graphics**
-* [ProSnippets: Graphics Layers](ProSnippets-GraphicsLayers)
 * [ProConcepts: Graphics Layers](ProConcepts-GraphicsLayers)
+* [ProSnippets: Graphics Layers](ProSnippets-GraphicsLayers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Scene**
-* [ProSnippets: Scene Layers](ProSnippets-SceneLayers)
 * [ProConcepts: Scene Layers](ProConcepts-Scene-Layers)
+* [ProSnippets: Scene Layers](ProSnippets-SceneLayers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Stream**
-* [ProSnippets: Stream Layers](ProSnippets-StreamLayers)
 * [ProConcepts: Stream Layers](ProConcepts-Stream-Layers)
+* [ProSnippets: Stream Layers](ProSnippets-StreamLayers)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Voxel**
-* [ProSnippets: Voxel Layers](ProSnippets-VoxelLayers)
 * [ProConcepts: Voxel Layers](ProConcepts-Voxel-Layers)
+* [ProSnippets: Voxel Layers](ProSnippets-VoxelLayers)
 
 --------------------------
 
 ### Map Exploration
 
-* [ProSnippets: Map Exploration](ProSnippets-MapExploration)
-* [ProSnippets: Custom Pane with Contents](ProSnippets-CustomPaneWithContents)
 * [ProConcepts: Map Exploration](ProConcepts-Map-Exploration)
 * [ProGuide: Map Pane Impersonation](ProGuide-Map-Pane-Impersonation)
 * [ProGuide: TableControl](ProGuide-TableControl)
+* [ProSnippets: Map Exploration](ProSnippets-MapExploration)
+* [ProSnippets: Custom Pane with Contents](ProSnippets-CustomPaneWithContents)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Map Tools**
 
@@ -258,54 +266,44 @@
 --------------------------
 
 ### Networks
-* [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
-* [Object Model Diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
-* [Object Model diagram](http://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+* [Object Model diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
 --------------------------
 
 ### Parcel Fabric
-* [ProSnippets: Parcel Fabric](ProSnippets-ParcelFabric)
 * [ProConcepts: Parcel Fabric](ProConcepts-Parcel-Fabric)
+* [ProSnippets: Parcel Fabric](ProSnippets-ParcelFabric)
 
 -------------------------
 
 ### Raster
-
-* [ProSnippets: Raster](ProSnippets-Raster)
 * [ProConcepts: Raster](ProConcepts-Raster)
+* [ProSnippets: Raster](ProSnippets-Raster)
 
 --------------------------
 
 ### Sharing
-
-* [ProSnippets: Sharing](ProSnippets-sharing)
 * [ProConcepts: Portal](ProConcepts-Portal)
+* [ProSnippets: Sharing](ProSnippets-sharing)
 
 --------------------------
 
 ### Tasks
-
-* [ProSnippets: Tasks](ProSnippets-Tasks)
 * [ProConcepts: Tasks](ProConcepts-Tasks)
-
---------------------------
-
-### Workflow Manager Classic
-
-* [ProSnippets: Workflow Manager Classic](ProSnippets-WorkflowManagerClassic)
-* [ProConcepts: Workflow Manager Classic](ProConcepts-Workflow-Manager-Classic)
+* [ProSnippets: Tasks](ProSnippets-Tasks)
 
 --------------------------
 ### Workflow Manager
-
-* [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
 * [ProConcepts: Workflow Manager](ProConcepts-Workflow-Manager)
+* [ProSnippets: Workflow Manager](ProSnippets-WorkflowManager)
+* [ProConcepts: Workflow Manager Classic (deprecated)](ProConcepts-Workflow-Manager-Classic)
 
 --------------------------
 

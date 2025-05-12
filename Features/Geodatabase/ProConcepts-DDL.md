@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          10/06/2024
-ArcGIS Pro:    3.4
+Date:          04/25/2025
+ArcGIS Pro:    3.5
 Visual Studio: 2022
 ```
 <!----
@@ -37,6 +37,10 @@ scriban: false
   * [Creating Annotation Feature Classes](#creating-annotation-feature-classes)</br>
   * [Modifying and Renaming Annotation Feature Classes](#modifying-and-renaming-annotation-feature-classes)</br>
   * [Deleting Annotation Feature Classes](#deleting-annotation-feature-classes)</br>
+* [Dimension](#dimension)</br>
+  * [Creating Dimension Feature Classes](#creating-dimension-feature-classes)</br>
+  * [Modifying and Renaming Dimension Annotation Feature Classes](#modifying-and-renaming-dimension-annotation-feature-classes)</br>
+  * [Deleting Dimension Feature Classes](#deleting-dimension-feature-classes)</br>
 * [Subtypes](#subtypes)</br>
   * [Enabling Subtype Support](#enabling-subtype-support)</br>
   * [Modifying Subtypes](#modifying-subtypes)</br>
@@ -75,6 +79,7 @@ The following functionalities are available on the specified geodatabase types.
 | Feature datasets (create, changing contents, rename, delete)| ✔ | ✔ | ✔ | |
 | Domains (create, modify, rename, delete) | ✔ | ✔ | ✔ | ✔ |
 | Annotation feature classes (create, modify, rename, delete) | ✔ | ✔ | ✔ | |
+| Dimension feature classes (create, modify, rename, delete) | ✔ | ✔ | ✔ | ✔ |
 | Subtypes (create, modify, delete) |✔ |✔ |✔ |✔ |
 | Relationship classes (create, modify, rename, delete) |✔ |✔ | ✔| |
 | Indexes (create, delete) |✔ |✔ |✔ | |
@@ -102,7 +107,7 @@ FieldDescription inspectionDateFieldDescription = new FieldDescription("Inspecti
 
 Generally, Description objects are either hand-created using a set of properties, or are created using an existing schema object.
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
 
 Schema modifications are made using a [`SchemaBuilder`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40912.html) object, which is constructed with a `Geodatabase`.  File, mobile, enterprise, and memory geodatabases support schema operations.
 
@@ -131,7 +136,7 @@ In terms of failures, the `Build` operation is not guaranteed to be atomic.  For
 
 The same `SchemaBuilder` object can be used for multiple sets of DDL operations, each executed by a call to `Build`. If `Build` is called multiple times, only messages from the most recent call can be retrieved with the `ErrorMessages` property.
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
 
 ### Tokens
 
@@ -143,7 +148,7 @@ Each `Create` method returns a `Token` object.  These tokens are used when you n
 
 The Pro SDK can be used to create tables and feature classes.  To begin, create a series of [`FieldDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40868.html) objects.  
 
- ![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 Each of these represents the definition of a field to be created on the new table.  You can create a `FieldDescription` from an existing `Field` or by individually setting properties.  Static helper routines are provided for creating common types of fields.  Some examples of creating fields are shown below:
 
@@ -161,7 +166,7 @@ inspectionResultsFieldDescription.AliasName = "Inspection Results";
 
 After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40950.html) object representing the definition of the table itself.
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 The `TableDescription` is passed to [`SchemaBuilder.Create`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40921.html) and then [`SchemaBuilder.Build`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40919.html) is used to actually create the table.
 
@@ -187,9 +192,9 @@ Although shown above, an ObjectID field is automatically added if one is not pas
 
 Creating a feature class follows much of the same principles as creating a table.  One addition is that you must create a [`ShapeDescription`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic40936.html) object to represent the defintion of the shape field.
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 `ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
 
@@ -384,7 +389,7 @@ bool success = schemaBuilder.Build();
 ## Domains
 
 Both coded value and range domains can be created with the DDL APIs in the Pro SDK.
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
 
 ### Creating Domains
 
@@ -452,7 +457,7 @@ schemaBuilder.Build();
 
 Feature datasets can be created and deleted using the same pattern as other DDL operations. 
 
-![](http://ARCGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
 
 ```C#
 // Creating a FeatureDataset named as 'Parcel_Information'
@@ -743,11 +748,251 @@ Like [tables and feature classes](#deleting-tables-and-feature-classes), annotat
 // Create a SchemaBuilder object
 SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
 
-// Createa an AnnotationFeatureDescription object
+// Create an AnnotationFeatureDescription object
 AnnotationFeatureClassDescription annotationFeatureClassDescription = new AnnotationFeatureClassDescription(annotationFeatureClass.GetDefinition());
 
 //Add the deletion of annotation feature class to the list of DDL tasks
 schemaBuilder.Delete(annotationFeatureClassDescription);
+
+// Execute the DDL
+schemaBuilder.Build();
+```
+
+## Dimension
+
+### Creating Dimension Feature Classes
+
+The DDL API also allows for the creation of dimension feature classes. To create a dimension feature class, you start with a list of `FieldDescription` objects and a `ShapeDescription` object, just as you would when creating tables and feature classes.
+
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DimensionFeatureClassDescription.png "DimensionFeatureClassDescription class")
+
+```C#
+// Create attribute fields for the dimension feature class 
+FieldDescription nameFieldDescription = new FieldDescription("Name", FieldType.String);
+FieldDescription distanceFieldDescription = new FieldDescription("DistanceMeasure", FieldType.Double);
+FieldDescription measurementDateFieldDescription = new FieldDescription("MeasurementDate", FieldType.Date);
+
+// Create a list of field descriptions
+List<FieldDescription> fieldDescriptions = new List<FieldDescription> { nameFieldDescription, distanceFieldDescription, measurementDateFieldDescription };
+```
+
+Create polygon shape description.
+```C#
+// Create a ShapeDescription object
+ShapeDescription shapeDescription = new ShapeDescription(GeometryType.Polygon, SpatialReferences.WGS84);
+```
+
+Next, you need to create a list of `CIMDimensionStyle` objects, which define the appearance of the dimensions.
+
+```C#
+CIMColor color = CIMColor.CreateRGBColor(10, 20, 30);
+CIMPointSymbol beginMarkerSymbol = GetMarkerSymbol(color);
+CIMPointSymbol endMarkerSymbol = GetMarkerSymbol(color);
+CIMLineSymbol dimensionLineSymbol = GetLineSymbol(color, 0.5);
+CIMLineSymbol extensionLineSymbol = GetLineSymbol(color, 0.5);
+CIMTextSymbol textSymbol = GetDefaultTextSymbol(10);
+textSymbol.Symbol = GetPolygonSymbol(color, color, 0);
+textSymbol.HorizontalAlignment = HorizontalAlignment.Center;
+
+CIMDimensionStyle cimDimensionStyle = new CIMDimensionStyle()
+{
+	Name = "Style 1",
+ 	ID = 1 ,
+	Align = true,
+	DisplayUnits = null,
+	DisplayPrecision = 0,
+
+	BeginMarkerSymbol = beginMarkerSymbol,
+	EndMarkerSymbol = endMarkerSymbol,
+	MarkerOption = DimensionPartOptions.Both,
+	MarkerFit = DimensionMarkerFit.Text,
+
+	DimensionLineSymbol = dimensionLineSymbol,
+	DimensionLineOption = DimensionPartOptions.Both,
+	DrawLineOnFit = false,
+	ExtendLineOnFit = true,
+
+	BaselineHeight = 0.0,
+	ExtensionLineSymbol = extensionLineSymbol,
+	ExtensionLineOption = DimensionPartOptions.Both,
+	ExtensionLineOvershot = 0.0,
+	ExtensionLineOffset = 0.0,
+
+	Expression = "",
+	ExpressionParserName = "Arcade",
+
+	TextSymbol = textSymbol,
+	TextOption = DimensionTextOption.Only,
+	TextFit = DimensionTextFit.MoveBegin,
+};
+
+List<CIMDimensionStyle> cimDimensionStyles = [cimDimensionStyle];
+
+private CIMFill DefaultFill(CIMColor color)
+{
+  return new CIMSolidFill()
+  {
+	Enable = true,
+	Name = "Fill_" + Guid.NewGuid().ToString(),
+	ColorLocked = false,
+	Color = color
+  };
+}
+
+private CIMStroke DefaultStroke(CIMColor color, double width = 1)
+{
+  return new CIMSolidStroke()
+  {
+	Color = color,
+	Name = "Stroke_" + Guid.NewGuid().ToString(),
+	CapStyle = LineCapStyle.Round,
+	JoinStyle = LineJoinStyle.Round,
+	CloseCaps3D = false,
+	LineStyle3D = Simple3DLineStyle.Strip,
+	MiterLimit = 4,
+	Width = width,
+
+	ColorLocked = false,
+	Enable = true,
+  };
+}
+
+private CIMPolygonSymbol GetPolygonSymbol(CIMColor fillColor, CIMColor outlineColor, double outlineWidth)
+{
+  if ((outlineColor == null) || (outlineWidth <= 0))
+	return new CIMPolygonSymbol() { SymbolLayers = new CIMSymbolLayer[1] { DefaultFill(fillColor) } };
+  return new CIMPolygonSymbol() { SymbolLayers = new CIMSymbolLayer[2] { DefaultStroke(outlineColor, outlineWidth), DefaultFill(fillColor) } };
+}
+
+private CIMLineSymbol GetLineSymbol(CIMColor color, double width)
+{
+  var stroke = DefaultStroke(color, width);
+
+  return new CIMLineSymbol() { SymbolLayers = new CIMSymbolLayer[1] { stroke } };
+}
+
+private Polygon CreateArrowGeometry()
+{
+  double x = 2.39;
+  double y = 1.20;
+  double xMod = 0.3;
+
+  var pt1 = new Coordinate2D() { X = -x + xMod, Y = -y };
+  var pt2 = new Coordinate2D() { X = x + xMod, Y = 0 };
+  var pt3 = new Coordinate2D() { X = -x + xMod, Y = y };
+  var coords = new List<Coordinate2D>() { pt1, pt2, pt3 };
+
+  var polygon = PolygonBuilderEx.CreatePolygon(coords);
+  return polygon;
+}
+
+private CIMPointSymbol GetMarkerSymbol(CIMColor color)
+{
+  CIMMarkerGraphic graphic = new CIMMarkerGraphic()
+  {
+	Geometry = CreateArrowGeometry(),
+	Symbol = new CIMPolygonSymbol()
+	{
+	  SymbolLayers = new CIMSymbolLayer[1]
+	  {
+	new CIMSolidFill()
+	{
+	  Enable = true,
+	  Color = color,
+	}
+	  },
+	  UseRealWorldSymbolSizes = false
+	}
+  };
+
+  CIMSymbolLayer symbolLayer = new CIMVectorMarker()
+  {
+	Enable = true,
+	Size = 12,
+	Frame = new EnvelopeBuilderEx() { XMin = -5, YMin = -3, XMax = 5, YMax = 3 }.ToGeometry() as Envelope,
+	MarkerGraphics = new CIMMarkerGraphic[1] { graphic },
+	ScaleSymbolsProportionally = true,
+	RespectFrame = true
+  };
+
+  return new CIMPointSymbol()
+  {
+	SymbolLayers = new CIMSymbolLayer[1] { symbolLayer },
+	HaloSize = 1,
+	ScaleX = 1,
+	AngleAlignment = AngleAlignment.Map,
+  };
+}
+
+private CIMTextSymbol GetDefaultTextSymbol(double height)
+{
+  return new CIMTextSymbol()
+  {
+	DrawGlyphsAsGeometry = false,
+	DrawSoftHyphen = false,
+	ExtrapolateBaselines = true,
+	FlipAngle = 0.0,
+	IndentAfter = 0.0,
+	IndentBefore = 0.0,
+	IndentFirstLine = 0.0,
+	Kerning = true,
+	LetterSpacing = 0.0,
+	LetterWidth = 100.0,
+	Ligatures = true,
+	LineGap = 0.0,
+	LineGapType = LineGapType.ExtraLeading,
+	Underline = false,
+	Strikethrough = false,
+	OffsetX = 0.0,
+	OffsetY = 0.0,
+	FontFamilyName = "Tahoma",
+	FontStyleName = "Regular",
+	WordSpacing = 100.0,
+	Height = height
+  };
+}
+```
+
+Finally, you will create a `DimensionFeatureClassDescription` and use the same DDL create operation pattern described earlier to build the dimension feature class.
+
+```C#
+DimensionFeatureClassDescription dimensionFeatureClassDescription = new DimensionFeatureClassDescription("LinesInfo", fieldDescriptions,
+shapeDescription, cimDimensionStyles);
+
+DimensionFeatureClassToken dimensionFeatureClassToken = schemaBuilder.Create(dimensionFeatureClassDescription);
+bool status = schemaBuilder.Build();
+IReadOnlyList<string> errors = schemaBuilder.ErrorMessages;
+```
+
+### Modifying and Renaming Dimension Feature Classes
+
+The `SchemaBuilder.Modify` method modifies a dimension feature class following a similar pattern as modifying a feature class.
+
+```C#
+// Update dimension alias name
+DimensionFeatureClassDescription updateAliasDimensionDescription = new DimensionFeatureClassDescription(initialDimensionFeatureClassDefinition) 
+{
+  AliasName = $"DimensionAlias" 
+};
+schemaBuilder.Modify(updateAliasDimensionDescription);
+bool buildStatus = schemaBuilder.Build();
+```
+
+Similarly, the `SchemaBuilder.Rename` method renames a dimension feature class.
+
+### Deleting Dimension Feature Classes
+
+Like tables and feature classes, dimension feature classes can be deleted using the same DDL delete operation pattern. First, create an `DimensionFeatureClassDescription` object and then call `SchemaBuilder.Delete`:
+
+```C#
+// Create a SchemaBuilder object
+SchemaBuilder schemaBuilder = new SchemaBuilder(geodatabase);
+
+// Create a DimensionFeatureClassDescription object
+DimensionFeatureClassDescription dimensionFeatureClassDescription  = new DimensionFeatureClassDescription(dimensionFeatureClass.GetDefinition());
+
+//Add the deletion of the dimension feature class to the list of DDL tasks
+schemaBuilder.Delete(dimensionFeatureClassDescription);
 
 // Execute the DDL
 schemaBuilder.Build();
