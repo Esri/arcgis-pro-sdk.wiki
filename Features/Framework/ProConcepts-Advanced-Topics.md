@@ -271,7 +271,7 @@ At 3.5, addins and configurations **must set a registry key** to be loaded into 
  `HKLM\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD) or 
  `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
 
-**3.6+ Procedure**
+**3.6+ Procedure**  
 At 3.6, and later, the registry key has been removed. Instead, the default behavior of the application has been changed to use an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
 
 ![AddinMgrSidebySide.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide.png)
