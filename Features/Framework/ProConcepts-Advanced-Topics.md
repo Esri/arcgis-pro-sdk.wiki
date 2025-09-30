@@ -272,13 +272,13 @@ At 3.5, addins and configurations **must set a registry key** to be loaded into 
  `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
 
 **3.6+ Procedure**  
-At 3.6, and later, the registry key has been removed. Instead, the default behavior of the application has been changed to use an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
+At 3.6, and later, the registry key has been removed and the default behavior of the application now uses an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
 
 ![AddinMgrSidebySide.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide.png)
 
 The default setting is "on" to prevent version assembly conflicts with addins when loading into the default context which is the most likely scenario.
 
-**XAML Parsing Ignores Independent Contexts**
+**XAML Parsing Ignores Independent Contexts**  
 XAML Parsing, when resolving styles or resources, always uses the default assembly context. This is a known issue with .NET and WPF: [Xaml parser doesn't work with AssemblyLoadContext #1700](https://github.com/dotnet/wpf/issues/1700).
 
 If your addin, for example, defines a ControlTemplate, DataTemplate, or Style that references particular types, WPF will always attempt to resolve those from the first loaded assembly containing those types — usually this is one in the default assembly load context. This can lead to type mismatches and addin/application crashes if the xaml parser/WPF loads a style (template, resource, etc.) from the default context, but your addin loads a control instance from (an assembly in) its custom AssemblyLoadContext. In this scenario, to avoid application crashes, the Side by Side behavior should be turned off.
