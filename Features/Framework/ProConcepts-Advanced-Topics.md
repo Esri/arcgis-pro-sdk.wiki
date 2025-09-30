@@ -261,14 +261,27 @@ The Assembly cache is located at `C:\Users\<user_name>\AppData\Local\ESRI\ArcGIS
 
 #### Side by Side Loading to Resolve Addin Dependencies
 
-Starting at 3.5, addins and configurations will be loaded into their own assembly load context. Each assembly load context can load it's own version of an assembly allowing addins to each load their own version of addin assembly dependencies (to avoid conflicts), something that is not currently possible at 3.4 and earlier. More information on assembly load contexts can be found here: [Microsoft Learn - About System.Runtime.Loader.AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext).
+Starting at 3.5, addins and configurations can be loaded into their own assembly load context. Each assembly load context can load it's own version of an assembly allowing addins to each load their own version of addin assembly dependencies (to avoid conflicts), something that is not currently possible at 3.4 and earlier. More information on assembly load contexts can be found here: [Microsoft Learn - About System.Runtime.Loader.AssemblyLoadContext](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext).
 
+This setting makes sure each add-in runs independently so that it doesn't interfere with others. This helps avoid problems caused by different add-ins using different versions of the same components. It also makes the system more stable—if one add-in has an issue, it’s less likely to affect the rest of the application.
+
+**3.5 Procedure**  
 At 3.5, addins and configurations **must set a registry key** to be loaded into their own context. The default behavior, at 3.5, without the registry key being set or set to 0, will be to continue to use the `AssemblyLoadContext.Default` for addins and their dependencies. To opt-in for the independent AssemblyLoadContext behavior, set either the:
 
  `HKLM\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD) or 
  `HKCU\Software\ESRI\ArcGISPro\Settings\SideBySideAddIns = 1` (DWORD).  
 
-At 3.6, the registry key requirement will be removed and addins and configurations will load into an independent assembly load context as the default behavior.
+**3.6+ Procedure**
+At 3.6, and later, the registry key has been removed. Instead, the default behavior of the application has been changed to use an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://pro.arcgis.com/en/pro-app/latest/get-started/administrator-settings-list.htm). The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
+
+![AddinMgrSidebySide.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide.png)
+
+The default setting is "on" to prevent version assembly conflicts with addins when loading into the default context which is the most likely scenario.
+
+**XAML Parsing Ignores Independent Contexts**
+XAML Parsing, when resolving styles or resources, always uses the default assembly context. This is a known issue with .NET and WPF: [Xaml parser doesn't work with AssemblyLoadContext #1700](https://github.com/dotnet/wpf/issues/1700).
+
+If your addin, for example, defines a ControlTemplate, DataTemplate, or Style that references particular types, WPF will always attempt to resolve those from the first loaded assembly containing those types — usually this is one in the default assembly load context. This can lead to type mismatches and addin/application crashes if the xaml parser/WPF loads a style (template, resource, etc.) from the default context, but your addin loads a control instance from (an assembly in) its custom AssemblyLoadContext. In this scenario, to avoid application crashes, the Side by Side behavior should be turned off.
 
 ### Obfuscation
 
