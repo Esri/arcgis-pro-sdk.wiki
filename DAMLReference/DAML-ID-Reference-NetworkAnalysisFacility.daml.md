@@ -9,7 +9,7 @@ Visual Studio: 2022
 ```
 
 
-Click this link to view [NetworkAnalysisFacility.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/NetworkAnalysisFacility.daml.xml).
+Click this link to view [NetworkAnalysisFacility.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/NetworkAnalysisFacility.daml.xml).
 <ul><li><a href="#controls">controls</a></li>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>

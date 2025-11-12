@@ -9,7 +9,7 @@ Visual Studio: 2022
 ```
 
 
-Click this link to view [ArcGISLayout.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ArcGISLayout.daml.xml).
+Click this link to view [ArcGISLayout.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ArcGISLayout.daml.xml).
 <ul><li><a href="#controls">controls</a></li>
 <ul>
 <li><a href="#button">button</a></li>

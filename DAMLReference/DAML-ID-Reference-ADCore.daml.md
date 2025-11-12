@@ -9,7 +9,7 @@ Visual Studio: 2022
 ```
 
 
-Click this link to view [ADCore.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml).
+Click this link to view [ADCore.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml).
 <ul><li><a href="#controls">controls</a></li>
 <ul>
 <li><a href="#button">button</a></li>

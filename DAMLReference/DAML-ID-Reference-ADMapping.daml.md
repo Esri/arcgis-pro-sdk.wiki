@@ -9,7 +9,7 @@ Visual Studio: 2022
 ```
 
 
-Click this link to view [ADMapping.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADMapping.daml.xml).
+Click this link to view [ADMapping.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADMapping.daml.xml).
 <ul><li><a href="#controls">controls</a></li>
 <ul>
 <li><a href="#button">button</a></li>

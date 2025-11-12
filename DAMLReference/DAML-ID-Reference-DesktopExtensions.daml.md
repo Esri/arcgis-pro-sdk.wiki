@@ -9,7 +9,7 @@ Visual Studio: 2022
 ```
 
 
-Click this link to view [DesktopExtensions.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/DesktopExtensions.daml.xml).
+Click this link to view [DesktopExtensions.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/DesktopExtensions.daml.xml).
 <ul><li><a href="#controls">controls</a></li>
 <li><a href="#categories">categories</a></li>
 <li><a href="#conditions">conditions</a></li>
