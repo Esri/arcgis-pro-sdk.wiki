@@ -197,4 +197,4 @@ Click this link to view [TaskAssistant.daml](https://github.com/Esri/arcgis-pro-
 <p>No toolbars declared.</p>
 
 
-Click this link to view [TaskAssistant.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/TaskAssistant.daml.xml).
+Click this link to view [TaskAssistant.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/TaskAssistant.daml.xml).

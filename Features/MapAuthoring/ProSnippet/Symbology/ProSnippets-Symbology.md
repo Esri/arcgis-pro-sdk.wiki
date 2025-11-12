@@ -549,7 +549,7 @@ CIMStroke lineStroke = SymbolFactory.Instance.ConstructStroke(CIMColor.CreateRGB
 
 
  Constructs a water fill of specific color, waterbody size and wave strength. This fill can be used on polygon feature classes in a Scene view only.
- ![ConstructWaterFill](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/Images/waterAnimation.gif)
+ ![ConstructWaterFill](https://github.com/Esri/arcgis-pro-sdk/blob/master/Images/waterAnimation.gif)
  
 
 ```csharp

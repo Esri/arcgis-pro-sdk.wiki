@@ -878,4 +878,4 @@ Click this link to view [ADGeoDatabase.daml](https://github.com/Esri/arcgis-pro-
 <p>No toolbars declared.</p>
 
 
-Click this link to view [ADGeoDatabase.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADGeoDatabase.daml.xml).
+Click this link to view [ADGeoDatabase.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADGeoDatabase.daml.xml).

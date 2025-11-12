@@ -2763,4 +2763,4 @@ Click this link to view [ADMapping.daml](https://github.com/Esri/arcgis-pro-sdk/
 
 
 
-Click this link to view [ADMapping.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADMapping.daml.xml).
+Click this link to view [ADMapping.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADMapping.daml.xml).

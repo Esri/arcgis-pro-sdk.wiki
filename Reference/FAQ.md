@@ -142,7 +142,7 @@ If you plan to use one of the Pro icons in your add-in, it should be used for a 
 
 [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
-Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
+Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
 
 #### Are there samples for the SDK?
 
@@ -207,7 +207,7 @@ This can occur after you applied the security vulnerability patches for both Arc
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.13 or higher. Please refer to the [Requirements](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2022 v17.13 or higher. Please refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section for details.
 
 #### What is the minimum target .NET?
 
@@ -404,7 +404,7 @@ Generally, yes, as long as the different versions of the assemblies you referenc
 
 "There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
 
-Refer to the [ArcGIS Pro SDK Release notes](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+Refer to the [ArcGIS Pro SDK Release notes](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
 
 #### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
 

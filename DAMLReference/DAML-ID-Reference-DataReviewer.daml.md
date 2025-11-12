@@ -225,4 +225,4 @@ Click this link to view [DataReviewer.daml](https://github.com/Esri/arcgis-pro-s
 <p>No toolbars declared.</p>
 
 
-Click this link to view [DataReviewer.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/DataReviewer.daml.xml).
+Click this link to view [DataReviewer.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/DataReviewer.daml.xml).

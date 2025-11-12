@@ -1203,4 +1203,4 @@ Click this link to view [ArcGISLayout.daml](https://github.com/Esri/arcgis-pro-s
 
 
 
-Click this link to view [ArcGISLayout.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ArcGISLayout.daml.xml).
+Click this link to view [ArcGISLayout.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ArcGISLayout.daml.xml).

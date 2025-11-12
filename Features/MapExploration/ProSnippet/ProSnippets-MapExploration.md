@@ -1343,7 +1343,7 @@ mapView.ShowPopup(mapMember, objectID);
 ### Show a pop-up for a feature using pop-up window properties
 ```csharp
 if (mapView == null) return;
-  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1365,7 +1365,7 @@ if (mapView == null) return;
       new("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
           new(new Uri("https://www.esri.com/"), "Custom tooltip from Uri")
   ];
-  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {

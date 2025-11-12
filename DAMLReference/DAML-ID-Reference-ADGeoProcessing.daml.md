@@ -620,4 +620,4 @@ Click this link to view [ADGeoProcessing.daml](https://github.com/Esri/arcgis-pr
 
 
 
-Click this link to view [ADGeoProcessing.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADGeoProcessing.daml.xml).
+Click this link to view [ADGeoProcessing.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADGeoProcessing.daml.xml).

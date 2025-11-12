@@ -1512,4 +1512,4 @@ Click this link to view [Editing.daml](https://github.com/Esri/arcgis-pro-sdk/bl
 
 
 
-Click this link to view [Editing.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/Editing.daml.xml).
+Click this link to view [Editing.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/Editing.daml.xml).

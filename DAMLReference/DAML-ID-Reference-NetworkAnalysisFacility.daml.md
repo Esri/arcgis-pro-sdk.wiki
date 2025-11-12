@@ -68,4 +68,4 @@ Click this link to view [NetworkAnalysisFacility.daml](https://github.com/Esri/a
 <p>No toolbars declared.</p>
 
 
-Click this link to view [NetworkAnalysisFacility.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/NetworkAnalysisFacility.daml.xml).
+Click this link to view [NetworkAnalysisFacility.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/NetworkAnalysisFacility.daml.xml).

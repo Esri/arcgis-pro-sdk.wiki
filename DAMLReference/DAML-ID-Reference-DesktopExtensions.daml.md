@@ -73,4 +73,4 @@ Click this link to view [DesktopExtensions.daml](https://github.com/Esri/arcgis-
 <p>No toolbars declared.</p>
 
 
-Click this link to view [DesktopExtensions.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/DesktopExtensions.daml.xml).
+Click this link to view [DesktopExtensions.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/DesktopExtensions.daml.xml).

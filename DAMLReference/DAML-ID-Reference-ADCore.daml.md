@@ -396,4 +396,4 @@ Click this link to view [ADCore.daml](https://github.com/Esri/arcgis-pro-sdk/blo
 <p>No toolbars declared.</p>
 
 
-Click this link to view [ADCore.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml).
+Click this link to view [ADCore.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADCore.daml.xml).

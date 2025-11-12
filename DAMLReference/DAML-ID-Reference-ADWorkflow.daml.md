@@ -289,4 +289,4 @@ Click this link to view [ADWorkflow.daml](https://github.com/Esri/arcgis-pro-sdk
 
 
 
-Click this link to view [ADWorkflow.daml](https://github.com/ArcGIS/arcgis-pro-sdk/blob/master/DAML/ADWorkflow.daml.xml).
+Click this link to view [ADWorkflow.daml](https://github.com/Esri/arcgis-pro-sdk/blob/master/DAML/ADWorkflow.daml.xml).

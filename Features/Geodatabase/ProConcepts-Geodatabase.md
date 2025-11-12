@@ -1767,7 +1767,7 @@ Determining whether a table or feature class has attachments enabled can be done
 
 To add an attachment, a new attachment object can be created using the [Attachment constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6835.html). The Name, ContentType, and Data can be obtained and set using the methods on the new attachment. Once all the information has been set, the [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7595.html) method on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) can be called with the newly created [Attachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6830.html) object to add the attachment. An example of adding attachments can be found at [Adding attachments](ProSnippets-Geodatabase#adding-attachments).
 
-To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#adding-attachments).
+To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#adding-attachments).
 
 #### Accessing attachments
 
