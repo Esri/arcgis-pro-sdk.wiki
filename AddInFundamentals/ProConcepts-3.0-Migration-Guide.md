@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -29,7 +29,6 @@ Visual Studio: 2022
       * [Config.xml language Attribute](#configxml-language-attribute)
       * [AddinContent](#addincontent)
       * [Target "AfterBuild"](#target-afterbuild)
-      * [Pro SDK Nuget Reference](#pro-sdk-nuget-reference)
       * [Other Custom Content](#other-custom-content)
       * [XAML Resources Marked As Page](#xaml-resources-marked-as-page)
       * [3rd Party References and Non Esri DLLs](ProConcepts-3.0-Migration-Guide#3rd-party-references-and-non-esri-dlls)
@@ -121,7 +120,7 @@ For the remainder of this document the 4 extensibility patterns of Pro - Addins,
 
 ### Install Pro and the Pro SDK for 3.x
 
-To migrate your addins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK vsixs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+To migrate your addins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK vsixs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
@@ -568,7 +567,7 @@ enum SegmentExtension --> enum SegmentExtensionType
 enum WKBExportFlags --> enum WkbExportFlags  - all value prefixes changed from `WKB` to `Wkb`
 ```
 
-At 3.0, the older generation of geometry and segment builders were removed. Addins constructing geometries and segments using the older builders will need to switch to using the newer "Ex" equivalents. Starting at **2.5+**, the new generation of builders [was introduced](ProConcepts-Geometry#second-generation-builder-classes) into the public API. These "newer" builders have the suffix "Ex" added to their name, so [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72905.html), [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72942.html), [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30173.html), and so on. 
+At 3.0, the older generation of geometry and segment builders were removed. Addins constructing geometries and segments using the older builders will need to switch to using the newer "Ex" equivalents. Starting at **2.5+**, the new generation of builders [was introduced](ProConcepts-Geometry#builder-classes) into the public API. These "newer" builders have the suffix "Ex" added to their name, so [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72905.html), [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72942.html), [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30173.html), and so on. 
 
 The newer geometry and segment builders remove the requirement for the builder to be created on the MCT*, meaning they can be run on _any thread_, not just the QueuedTask*. Builder "Ex"s are not **IDisposable** so 2.x code that scoped the lifetime of an older builder with a `using(....)` statement must remove the "using" when dealing with the newer builders. 2.x Addins already consuming the builder "Ex"s need make _no changes_.
 
@@ -672,7 +671,7 @@ The threading restrictions for`ArcGISPortal` methods have changed:
 
 `ArcGIS.Desktop.Core.ArcGISPortal.GetToken()`, [topic 14677](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14677.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetToken()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 
-Refer to [ArcGIS.Desktop.Mapping.dll](#argisdesktopmappingdll) for changes to `IMappableItem` and `IMappableItemEx` relevant for custom item implementations at 3.0.
+Refer to [ArcGIS.Desktop.Mapping.dll](#arcgisdesktopmappingdll) for changes to `IMappableItem` and `IMappableItemEx` relevant for custom item implementations at 3.0.
 
 Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
 
@@ -760,7 +759,7 @@ if (editOp.Execute()) {
 
 ```
 
-At 2.x, multiple EditOperation class methods consumed, as a parameter, an IEnumerable of MapMembers along with a corresponding list of object ids of the form `IEnumerable<KeyValuePair<MapMember,List<long>>>`. For example: EditOperation.Split, EditOperation.Move, EditOperation.Rotate, EditOperation.Reshape, EditOperation.Scale, and EditOperation.Delete amongst others. This IEnumerable parameter matched the selection output from MapView selection methods such as [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html). Starting at 3.0, MapView selections are supported by a [SelectionSet class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) rather than by a generic .NET collection. Edit operations that previously consumed the generic .NET collection/IEnumerable at 2.x  have been changed to consume the SelectionSet class at 3.0. `SelectionSet` related changes are also discussed in the [ArcGIS.Desktop.Mapping.dll](#argisdesktopmappingdll) section.
+At 2.x, multiple EditOperation class methods consumed, as a parameter, an IEnumerable of MapMembers along with a corresponding list of object ids of the form `IEnumerable<KeyValuePair<MapMember,List<long>>>`. For example: EditOperation.Split, EditOperation.Move, EditOperation.Rotate, EditOperation.Reshape, EditOperation.Scale, and EditOperation.Delete amongst others. This IEnumerable parameter matched the selection output from MapView selection methods such as [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html). Starting at 3.0, MapView selections are supported by a [SelectionSet class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) rather than by a generic .NET collection. Edit operations that previously consumed the generic .NET collection/IEnumerable at 2.x  have been changed to consume the SelectionSet class at 3.0. `SelectionSet` related changes are also discussed in the [ArcGIS.Desktop.Mapping.dll](#arcgisdesktopmappingdll) section.
 
 ```cs
  //At 2.x - construct an enumerable of key value pairs from the mapview selection

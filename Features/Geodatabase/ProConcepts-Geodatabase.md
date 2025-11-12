@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -40,9 +40,9 @@ Visual Studio: 2022
     * [Realtime dataset](#realtime-dataset)
   * [Definitions](#definitions)</br>
   * [Fields](#fields)</br>
-    * [64-bit ObjectId and BigInteger](#64-bit-ObjectId-and-bigInteger)</br>
-    * [DateOnly and Timeonly](#dateOnly-and-timeonly)</br>
-    * [TimestampOffset](#timestampOffset)</br>
+    * [64-bit ObjectId and BigInteger](#64-bit-objectid-and-biginteger)</br>
+    * [DateOnly and Timeonly](#dateonly-and-timeonly)</br>
+    * [TimestampOffset](#timestampoffset)</br>
     * [Precision and Scale](#precision-and-scale)</br>
   * [Domains](#domains)</br>
   * [Subtypes](#subtypes)</br>
@@ -52,9 +52,10 @@ Visual Studio: 2022
       * [ObjectID Queries](#objectid-queries)</br>
       * [Selection](#selection)</br>
       * [Search](#search)</br>
+      * [Pagination](#pagination)</br>
       * [Working with rows and features](#working-with-rows-and-features) </br>
       * [Recycling](#recycling) </br>
-      * [Pagination](#pagination)</br>
+      * [FullText Expression](#fulltext-expression)</br>
     * [SQL Syntax](#sql-syntax) </br>
     * [Joins](#joins) </br>
     * [Sorting Tables](#sorting-tables)</br>
@@ -76,7 +77,7 @@ Visual Studio: 2022
   * [Editing in add-in mode](#editing-in-add-in-mode) </br>
   * [Editing in stand-alone mode](#editing-in-stand-alone-mode) </br>
 * [Miscellaneous Topics](#miscellaneous-topics)</br>
-  * [Executing SQL](#executing-SQL) </br>
+  * [Executing SQL](#executing-sql) </br>
   * [MCT exclusions](#mct-exclusions) </br>
   * [Unique instancing](#unique-instancing) </br>
   * [Using Geodatabase objects with Geoprocessing](#using-geodatabase-objects-with-geoprocessing) </br>
@@ -216,21 +217,25 @@ File geodatabases, mobile geodatabases, enterprise geodatabases and [feature ser
 To open a file geodatabase, an instance of [FileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14990.html) should be passed to the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14999.html) constructor as follows:
 
 ```cs
-Geodatabase fileGeodatabase = new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
+Geodatabase fileGeodatabase = 
+  new Geodatabase(new FileGeodatabaseConnectionPath(new Uri(@"path\to\the\file\geodatabase")));
 ```
 
 To open a mobile geodatabase, an instance of [MobileGeodatabaseConnectionPath](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72301.html) should be passed to the [Geodatabase](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72300.html) constructor as follows:
 
 ```cs
-Geodatabase mobileGeodatabase = new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
+Geodatabase mobileGeodatabase = 
+  new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
 ```
 
 There are two ways to open an enterprise geodatabase, via an [SDE connection file](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6936.html) or a set of [connection properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14997.html):
 
 ```cs
-Geodatabase enterpriseGeodatabaseViaConnectionFile = new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
+Geodatabase enterpriseGeodatabaseViaConnectionFile = 
+   new Geodatabase(new DatabaseConnectionFile(new Uri(@"path\to\the\sde\file")));
 
-DatabaseConnectionProperties connectionProperties = new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
+DatabaseConnectionProperties connectionProperties = 
+   new DatabaseConnectionProperties(EnterpriseDatabaseType.SQLServer)
 {
   AuthenticationMode = AuthenticationMode.DBMS,
   Instance           = "machineName\\instanceName",
@@ -245,6 +250,76 @@ Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(conne
 
 As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19545.html).  This can be useful if you wish to replace the User and Password properties inside a connection file. You cannot open a connection to an enterprise geodatabase with a connection file that is missing user name and password information.
 
+To connect to a Feature Service use a [`ServiceConnectionProperties`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7642.html) along with the feature service url. URLs can include federated and non-federated feature services. Federated services include those published to online as well as to portal. Additionally, federated services can include [hosted](https://enterprise.arcgis.com/en/portal/latest/use/hosted-web-layers.htm) and those that [reference](https://enterprise.arcgis.com/en/portal/11.5/use/publish-to-federated-servers.htm) user-maintained data stores (sometimes called "by ref" services).
+
+```cs
+await QueuedTask.Run(() =>
+{
+   Uri nonFederatedServerURL = new Uri(
+   "https://arcgis.server.example.com:6443/arcgis/rest/services/FeatureServiceName/FeatureServer");
+
+   // Note that for non-federated ArcGIS Server hosted feature services,
+   // the username and password have to be specified always.
+   ServiceConnectionProperties nonFederatedArcGISServer =
+     new ServiceConnectionProperties(nonFederatedServerURL)
+     {
+      User = "serverUser",
+      Password = "serverPassword"
+     };
+
+   using (Geodatabase nonFederatedServerFeatureService =
+      new Geodatabase(nonFederatedArcGISServer))
+   {
+      // Use the feature service geodatabase.
+   }
+
+   //Hosted (or published "by value")
+   Uri federatedServerURL = new Uri(
+      "http://federated.with.portal.example.com/server/rest/services/Hosted/FeatureServiceName/FeatureServer");
+   //Published "by reference"
+   //Uri federatedServerURL = new Uri(
+   //"http://federated.with.portal.example.com/server/rest/services/FeatureServiceName/FeatureServer");
+
+   // Note that for feature services hosted on ArcGIS Server federated with
+   // ArcGIS Portal, the username and password cannot be specified through the API. 
+   // Even if the username and password were specified, they will be disregarded.
+   // Instead the Portal authorization has to be configured by adding the Portal to
+   // ArcGIS Pro with the user with which the connection should be established.
+   // To connect to a Portal from a CoreHost application, use the
+   // ArcGIS.Core.SystemCore.ArcGISSignOn class to authenticate with the Portal.
+
+   ServiceConnectionProperties federatedArcGISServer =
+      new ServiceConnectionProperties(federatedServerURL);
+
+   using (Geodatabase federatedServerFeatureService =
+      new Geodatabase(federatedArcGISServer))
+   {
+      // Use the feature service geodatabase.
+   }
+
+   Uri arcgisOnlineURL = new Uri(
+      "http://services1.arcgis.com/47GG2ga246DGaLwa/arcgis/rest/services/FeatureServiceName/FeatureServer");
+   //or
+   //https://sampleserver6.arcgisonline.com/arcgis/rest/services/LocalGovernment/Recreation/FeatureServer
+   //etc
+
+   // Similar to Federated Feature Services, note that for feature services
+   // hosted on ArcGIS Online, the username and password cannot be specified through
+   // the API. Even if the username and password were specified, they will be
+   // disregarded. Instead the connection will be established based on the ArcGIS
+   // Online user credentials used to login to ArcGIS Pro at startup.
+
+   ServiceConnectionProperties arcGISOnline =
+      new ServiceConnectionProperties(arcgisOnlineURL);
+
+   using (Geodatabase arcGISOnlineFeatureService =
+      new Geodatabase(arcGISOnline))
+   {
+      // Use the feature service geodatabase.
+   }
+});
+
+```
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
 
 #### QueryDef
@@ -1231,6 +1306,53 @@ using (FeatureClass schoolBoundaryFeatureClass = geodatabase.OpenDataset<Feature
 }
 ```
 
+##### FullText Expression
+
+`QueryFilter` provides full-text search capabilities through the `FullTextExpression` abstract class, which queries text data in full-text indexes.
+
+`FullTextSearchTermExpression` lets you search for words, phrases, and word variations in fields included in full-text indexes. Use the `SearchFields` property to specify fields and the `SearchTerm` property to set search terms.
+
+``` C#
+// Search `copper` in the `Pipe Material` field which is included in the full-text index
+FullTextSearchTermExpression copperPipeEx = new FullTextSearchTermExpression()
+{
+  SearchFields = "Pipe Material",
+  SearchTerm = "copper",
+  SearchType = FullTextSearchType.Simple
+};
+```
+
+The `FullTextSqlExpression` enables searches with SQL statements. Specify the SQL statement using the `WhereClause` property.
+
+```C#
+FullTextSqlExpression bigPipeEx = new FullTextSqlExpression()
+{
+  WhereClause = "Dimension > 6"
+};
+```
+
+The `FullTextAndExpression` uses `AND` logic to combine full-text search conditions for the left and right expressions. Conversely, `FullTextOrExpression` uses `OR` logic to connect the left and right expressions.
+
+```C#
+// Search 'steel'  in the `Pipe Material` field
+FullTextSearchTermExpression steelPipeEx = new FullTextSearchTermExpression()
+{
+  SearchFields = "Pipe Material",
+  SearchTerm = "steel",
+  SearchType = FullTextSearchType.Simple
+};
+ 
+ // Copper or steel search expression 
+ FullTextOrExpression copperOrsteelPipeEx = new FullTextOrExpression(copperPipeEx, steelPipeEx);
+
+ // Set full text expression
+ QueryFilter queryfilter = new QueryFilter()
+ {
+   FullTextExpression = copperOrsteelPipeEx
+ };
+```
+
+
 #### SQL Syntax
 
 While crafting queries, creating new fields, or creating new tables that have to be executed against multiple platforms (such as file geodatabases, SQL Server enterprise geodatabases, Oracle enterprise geodatabases, shapefiles, and so on), there are subtle differences to be taken into consideration.
@@ -1645,7 +1767,7 @@ Determining whether a table or feature class has attachments enabled can be done
 
 To add an attachment, a new attachment object can be created using the [Attachment constructor](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6835.html). The Name, ContentType, and Data can be obtained and set using the methods on the new attachment. Once all the information has been set, the [AddAttachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7595.html) method on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) can be called with the newly created [Attachment](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6830.html) object to add the attachment. An example of adding attachments can be found at [Adding attachments](ProSnippets-Geodatabase#adding-attachments).
 
-To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](ProSnippets-Geodatabase#obtaining-a-memory-stream-to-modify-or-create-attachment-data).
+To set the data on the attachment, a memory stream must be created from the file on disk. One way of accomplishing this is described in [Obtaining a MemoryStream from a file](https://github.com/ArcGIS/arcgis-pro-sdk/wiki/ProSnippets-Geodatabase#adding-attachments).
 
 #### Accessing attachments
 
@@ -1658,6 +1780,63 @@ After getting the attachments from the row or feature, the getters and setters o
 #### Deleting attachments
 
 To delete an attachment, you need to get the attachment from the row first, and use [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html) on the [Row](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7590.html) or [Feature](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic6998.html) by passing in a list of attachment IDs to be deleted. The return value is a dictionary of attachment IDs to the exception thrown when the deletion of the corresponding attachment failed. If the dictionary is empty, the requested attachments were deleted successfully. If no arguments are passed to [DeleteAttachments](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7597.html), all the attachments for that row are deleted. For an example of deleting attachments, see [Deleting attachments](ProSnippets-Geodatabase#deleting-attachments).
+
+### Attribute Rules
+
+[Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
+
+To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
+
+#### Attribute Rule Definitions
+Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
+
+Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
+
+An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
+
+
+The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
+
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
+
+#### The Attribute Rule Manager
+
+The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
+
+There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
+
+Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
+
+#### Attribute Rule Evaluation
+
+The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
+
+| Property  | Description  |
+| ------------- |:-------------|
+| AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
+| Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
+| Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
+| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
+
+  The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) object, which is used to determine the number of errors found.
+
+##### Using the Asynchronous Service
+
+When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
+
+The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
+
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
+
+#### Attribute Rule Errors
+
+If attribute rule validation fails, errors are written into a set of error tables.  Likewise, if a problem occurs with running a batch calculation rule, an error is also written to these tables.  There are four error tables that are used, based on the geometry of the source feature class or table.  These error tables are visible in the Pro user interface, and can also be accessed in the Pro SDK with the [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) method on the `AttributeRuleManager`.   Once obtained, these tables can be read and queried like any other geodatabase table.  Each row in these tables represents an error.  
+
+The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) routine takes a row from one of the error tables and uses it to generate an [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) object.  This object provides a more user-friendly view of the table.  One key piece of functionality is that this object can be used to fetch the features that caused the error to be created.  The `OriginClass` property returns the table or feature class name, which can be used to open the table using `Geodatabase.OpenDataset()`.  The `OriginGlobalID` or `OriginObjectID` properties on the `AttributeRuleError` class can be used to fetch the specific row that caused the error.
+
+The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
+
+> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 ### Contingent Values
 
@@ -1776,62 +1955,6 @@ using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
 
 > A `Contingency` can be retired. When it retires, it should remain in existing data but not be available for editing.
 
-### Attribute Rules
-
-[Attribute rules](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/an-overview-of-attribute-rules.htm) enhance the editing experience and improve data integrity for geodatabase datasets. They are user-defined rules that can be used to automatically populate attributes, restrict invalid edits during edit operations, and perform quality assurance checks on existing features. Geodatabases support calculation rules to automatically populate attributes, constraint rules to ensure quality data, and validation rules to review existing features.
-
-To determine whether a geodatabase supports attribute rules, use the [`IsAttributeRuleSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21913.html) method on the `Geodatabase` class.
-
-#### Attribute Rule Definitions
-Attribute rules are created as a property of feature classes or tables in the geodatabase.  As such, the attribute rules for a dataset can be obtained using the [GetAttributeRules](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17622.html) method on a `TableDefinition`. This returns a read only list of [AttributeRuleDefinition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17346.html) objects.  You can choose to obtain all the attribute rules for a dataset, or you can retrieve the attribute rules of a particular rule type (calculation, constraint or validation).   Once you have the attribute rules you can interrogate their properties.  
-
-Attribute rules have a name and description obtained using the [GetName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17428.html) and [GetDescription](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17356.html) methods. Use [GetAttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17354.html) to determine the [AttributeRuleType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html). The details of the rule are defined with the script expression which can be retrieved via [GetScriptExpression](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17435.html) and you can determine which events trigger the rule by examining the [GetTriggeringEvents](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17493.html). Depending upon when the rule was authored it may be useful to determine the minimum Arcade version required to execute or evaluate the rule.  Use [GetMinimumArcadeVersion](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17423.html) to obtain this information.  
-
-An error number, error message and severity can be defined for an attribute rule when it is created.  The [GetErrorNumber](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17375.html), [GetErrorMessage](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17373.html) and [GetSeverity](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17452.html) methods can be used to retrieve these. Status properties regarding evaluation can be retrieved using [GetIsBatch](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17403.html), [GetIsEnabled](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17416.html) or [GetExcludeFromClientEvaluation](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic17390.html). 
-
-
-The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
-
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
-
-#### The Attribute Rule Manager
-
-The central class for dealing with attribute rules in the Pro SDK is the [`AttributeRuleManager`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21900.html) class.  This object can be obtained by calling the [`GetAttributeRuleManager()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21912.html) method on the `Geodatabase` class.  The `IsAttributeRuleSupported()` method described above should be first checked to ensure that the geodatabase supports attribute rules.
-
-There are several different types of attribute rules.  Immediate calculation and constraint rules are supported on multiple geodatabase types, and fire automatically when creating, updating, or deleting rows.
-
-Some types of geodatabases support batch calculation and validation rules.  These rules are executed by calling the [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) [extension method](#namespaces-and-extension-methods) on the `AttributeRuleManager` class.  To determine if a database supports evaluation, the  [`IsEvaluationSupported()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21910.html) method should be called before proceeding.
-
-#### Attribute Rule Evaluation
-
-The [`EvaluateInEditOperation()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76334.html) method is used to execute attribute rules.  The parameters passed in to a call to `EvaluateInEditOperation()` are specified by the [`AttributeRuleEvaluationDescription` class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23321.html).  Supported combinations are enforced through the use of a limited number of constructors.
-
-| Property  | Description  |
-| ------------- |:-------------|
-| AttributeRuleType  | The [`AttributeRuleType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21880.html) parameter can be used to run batch calculation rules, validation rules, or both.
-| Extent |   The extent parameter is used to control which features are evaluated. If missing, the entire extent is evaluated.
-| Selections | A list of one of more selections, specifying the features to evaluate. The default value is an empty list.
-| VersionEvaluationScope | The [`VersionEvaluationScope`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic25670.html) parameter specifies whether to evaluate all of the rows in the version, or only those rows that have been changed within that version.
-
-  The `EvaluateInEditOperation()` method returns an [`AttributeRuleEvaluationResult`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21894.html) object, which is used to determine the number of errors found.
-
-##### Using the Asynchronous Service
-
-When called on a feature service, the `EvaluateInEditOperation()` method makes a call to a REST endpoint, which runs synchronously.  This routine has low processing overhead.  Unfortunately, it is also susceptible to server timeouts if processing takes too long.  To work around this, the Evaluate REST endpoint provides an asynchronous version of this routine. Processing is offloaded from the Validation Server to the Geoprocessing Server. While this does cause a performance hit, the Geoprocessing Server is designed to handle long-running jobs and is not susceptible to timeouts. With this service, ArcGIS Pro will poll the service until the operation completes. Because many evaluation calls run against a large number of features, the asynchronous version is the default.
-
-The [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic23333.html) parameter on `AttributeRuleEvaluationDescription` allows control over which version of the service is called.  This uses the [`ServiceSynchronizationType`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75127.html) enum, which has two values: `Synchronous` and `Asynchronous`. It's important to note that from a C# developer's perspective, this routine is still a *synchronous* C# method, regardless of this parameter. Like other methods in the API, it blocks the current thread until the operation completes.
-
-> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `Evaluate()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
-
-#### Attribute Rule Errors
-
-If attribute rule validation fails, errors are written into a set of error tables.  Likewise, if a problem occurs with running a batch calculation rule, an error is also written to these tables.  There are four error tables that are used, based on the geometry of the source feature class or table.  These error tables are visible in the Pro user interface, and can also be accessed in the Pro SDK with the [`GetErrorTable()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21909.html) method on the `AttributeRuleManager`.   Once obtained, these tables can be read and queried like any other geodatabase table.  Each row in these tables represents an error.  
-
-The [`CreateAttributeRuleError()`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21905.html) routine takes a row from one of the error tables and uses it to generate an [`AttributeRuleError`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21884.html) object.  This object provides a more user-friendly view of the table.  One key piece of functionality is that this object can be used to fetch the features that caused the error to be created.  The `OriginClass` property returns the table or feature class name, which can be used to open the table using `Geodatabase.OpenDataset()`.  The `OriginGlobalID` or `OriginObjectID` properties on the `AttributeRuleError` class can be used to fetch the specific row that caused the error.
-
-The attribute rule error tables are, for the most part, read-only.  New rows can only be created by running `EvaluateInEditOperation()` on features that fail validation.  Rows can only be deleting by fixing the underlying problem that caused the error feature and re-running `EvaluateInEditOperation()`.  The only update that can be made to these tables is to mark an error as an *exception*.  This is used to indicate to the system that the error represents an exceptional case, and shouldn’t be treated as an error.  Errors can be marked as exceptions by setting the `IsException` property on the `AttributeRuleError` class and then passing a list of these to the `UpdateErrorsInEditOperation()` extension method on the `AttributeRuleManager`.
-
-> If writing a [CoreHost](https://github.com/esri/arcgis-pro-sdk/wiki/proconcepts-CoreHost) application, use the `UpdateErrors()` base method on the `AttributeRuleManager` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
 ## Editing datastores
 

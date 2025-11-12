@@ -6,8 +6,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5  
+Date:          10/30/2025
+ArcGIS Pro:    3.6  
 Visual Studio: 2022
  ```
 
@@ -39,7 +39,7 @@ Visual Studio: 2022
         * [TitleBarText](#titlebartext)
         * [OnShowStartPage](#onshowstartpage)
         * [Options Reset](#options-reset)
-      * [Ready](#ready-state)
+      * [Ready](#ready)
         * [OnApplicationReady](#onapplicationready)
         * [OnCreateQuickAccessToolbar](#oncreatequickaccesstoolbar)
         * [OnShowAboutPage](#onshowaboutpage)
@@ -187,9 +187,9 @@ The `securityLevel` attribute can be set with an integer value from 0 to 5 speci
 
 Sets the add-in security level to 1 (signed add-ins only).
 
-#### AddIns Child Elements
+##### AddIns Child Elements
 
-##### AdditionalWellKnownFolder
+###### AdditionalWellKnownFolder
 Default value: none
 
 Provides the full path to a local folder or network share that will be treated as an admin add-in folder. Zero or more `AdditionalWellKnownFolder` child elements may be specified. `AdditionalWellKnownFolders` are probed for add-ins before any other folders (whether specified in the registry or otherwise).
@@ -330,7 +330,7 @@ The configuration callbacks are listed below in the **exact** order in which the
 
 The transition between the three application states is demarcated by two callbacks: `OnApplicationInitializing` and `OnApplicationReady`. `OnApplicationInitializing` marks the transition from Pre-initializing to Initializing. `OnApplicationReady` marks the transition from Initializing to Ready.
 
-### Pre-initializing
+#### Pre-initializing
 
 The only thing you should really do in pre-initializing is provide a splash screen (if you choose to override the default). You are very early in the Pro lifecycle at this stage. The Pro WPF application has not been started yet so making any calls that assume there is a functioning UI thread (eg showing a message box) will crash the application. As none of the Pro extension assemblies have been loaded yet, making any Pro API calls during pre-initialization will crash the application.
 
@@ -344,15 +344,15 @@ During Pre-initializing, do **not**:
  * Make **any** WPF call that depends on a UI thread (eg `Dispatcher.Invoke`)
  * Show any custom UI (eg Message Boxes)
 
-#### OnShowSplashScreen
+##### OnShowSplashScreen
 Override this function to display a custom splash screen on startup. The splash screen should be a borderless WPF window. The ArcGIS Pro SDK Configuration template adds a splash screen window to your Configuration that can be customized. If a null Window is returned Pro’s default splash screen is displayed.
 
 ![configuration-splash.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-splash.png "Custom splash screen")
 
-#### RuntimeDamlFile 
+##### RuntimeDamlFile 
 Override this function if you want your configuration’s DAML to come from a different XML file (than the default Config.daml). DAML returned from `RunTimeDamlFile` superseeds any DAML read from the default Config.daml (it is a replace, not a "combine"). If you want to supply DAML content based on logic that requires the Pro API you should use `OnCreateDAML` instead.
 
-### Initializing
+#### Initializing
 
 Within Initializing, the configuration typically has two tasks:
  * Perform any modifications to the Pro UI based on configuration workflows, permissions, roles, etc.
@@ -406,22 +406,22 @@ Failure to follow these constraints will crash the application.
  &#42;The startup page [[is]] safe to show.<br/>
  &#42;A custom login UI or similar is appropriate as needed. Do not use Pro WPF resources.  
 
-#### OnApplicationInitializing
+##### OnApplicationInitializing
 
 This function is the first opportunity the ConfigurationManager has to call into a few parts of the application the most important of which is the API for Online and Portal communication. This callback is also passed a `CancelEventArgs` and if its Cancel property is set to true the application will immediately shutdown.
 
-#### OnCreateDaml
+##### OnCreateDaml
 
 Override this function to provide DAML in the form of an XML string at run-time. For example, if you’ve determined previously in `OnApplicationInitializing` that the current user has the role of Editor versus Manager (eg via a query to portal or online), and this role requires different DAML be provided. DAML provided via OnCreateDaml will superseed any DAML previously read from the Configuration (with the exception of the Configuration DAML element itself - that cannot be changed after the fact).
 
-#### ApplicationName
+##### ApplicationName
 Override this property to specify the name for the application title bar. Application name can be called more than once. Note: At 3.0, the application defaults to _only showing the title_ if a title string is present. Application name isn't shown. 
 
 ![configuration-just-title.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-just-title.png "Just title in title bar")
 
 By default, the title will be the current open project name. Refer to [TitleBarText](#titlebartext) for how to show the ApplicationName on the title bar at 3.0.
 
-#### OnUpdateDatabase
+##### OnUpdateDatabase
 During startup, all of the DAML files from Pro (bin\Extensions), detected add-ins, and the configuration, are merged into one DAML database (XML). That XML database is passed as the parameter to this function. You can modify the final merged database in `OnUpdateDatabase` before it is processed to define the Pro UI. As an example, the following implementation of `OnUpdateDatabase` deletes all of the tabs from the Pro Ribbon except those of the configuration.
 
 ```c#
@@ -452,13 +452,13 @@ protected override void OnUpdateDatabase(XDocument database) {
 
 Refer to [ProGuide Configurations](ProGuide-Configurations) for a more in-depth example.
 
-#### Icon
+##### Icon
 Override this property to customize the application icon in the application title bar. Icon can be called more than once.
 
-#### OnValidateLicense
+##### OnValidateLicense
 This callback gives the configuration a chance to perform its own license checking at start-up. Return false to signal a licensing problem has occurred. Returning false will terminate the application startup and the application will shut down.
 
-#### TitleBarText
+##### TitleBarText
 Override this property to specify the application title bar text. TitleBarText will be called each time the application title bar text needs updating. Even though TitleBarText is called (for the first time) _before_ the start page is shown, a title isn't actually shown on the application title bar until a project is opened. 
 
 ![configuration-notitle.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-notitle.png "No title on start page")
@@ -491,18 +491,18 @@ To show all three title components together, Name - Title - Subtitle, same as wa
 
 ![configuration-with-title.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_ConfigMgr/configuration-with-title.png "2.x style title")
 
-#### OnShowStartPage
+##### OnShowStartPage
 The custom startup page (landing page) to show once the application is ready. If a null FrameworkElement is returned Pro’s default startup page is displayed. The startup page can safely reference ArcGIS Pro resources in its xaml.
 
 Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 
 Note: Your start page is _requested_ during Initializing and _shown_ in _Ready_.
 
-#### Options Reset  
+##### Options Reset  
 
 Users can customize the appearance of the application via the (project) Options property page accessible from the Pro Backstage (use `<Configuration blockCustomizeDialog="false" ...>` to prevent ribbon customization). If users change the ribbon or Quick Access Toolbar, QAT, or reset customizations on the ribbon or QAT they have previously made (during the session on the options dialog) then the application re-initializes the ribbon and/or QAT resulting in your `OnApplicationInitializing`, `OnCreateDaml` and `OnUpdateDatabase` callbacks being called as well as the application name and icon. This allows your configuration to respond to customization changes made via the application UI once it is already up and running and re-apply any modifications, etc. 
 
-### Ready
+#### Ready
 
 **Application State**  
 When the application is completely initialized and the startup page (whether custom or default) is shown, the application is said to be _ready_. The ready state begins with the `OnApplicationReady` callback. It is now safe to access the entire system.
@@ -511,11 +511,11 @@ During Ready state there are no restrictions.
 
 Note: just because it is safe to call a Pro API aspect does not mean, necessarily, that many properties or classes will not be null. For example, if a project has not been opened yet the `Project.Current` and `MapView.Active` properties will be null even though they can now be safely accessed.
 
-#### OnApplicationReady
+##### OnApplicationReady
 Called after the application has fully initialized. This is called right after the `ArcGIS.Desktop.Framework.Events.ApplicationReadyEvent` and right before the `ArcGIS.Desktop.Framework.Events.ApplicationStartupEvent` are published. Both events represent, for all intents and purposes, the same thing as `OnApplicationReady`.
 
-#### OnCreateQuickAccessToolbar
-Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework/#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run. 
+##### OnCreateQuickAccessToolbar
+Called after the application has closed the start page and is opening the first project of the session. Use the OnCreateQuickAccessToolbar to overwrite the default configuration of the application [Quick Access Toolbar](ProConcepts-Framework#quick-access-toolbar-qat). The purpose of the OnCreateQuickAccessToolbar is to provide _**an initial configuration**_ of the QAT. The configuration of the QAT that your Configuration Manager provides via the callback is persisted to a `C:\Users\username\AppData\Local\ESRI\{ApplicationName}Settings.xml` file by the application after the first time the configuration has been run. 
 
 After the configuration has been run the first time, the Pro application _will use the persisted `{ApplicationName}Settings.xml` file for the QAT configuration for subsequent sessions running under your Configuration Manager (not its OnCreateQuickAccessToolbar callback even though it will still be called). Changes made to the QAT via the options dialog (by users) on the Pro backstage will be saved to _that_ settings file (so they can be re-applied the next time the Pro application is started under your Configuration Manager). 
 
@@ -559,17 +559,17 @@ The application will persist the following `{ApplicationName}Settings.xml` file 
 
 Resetting the QAT configuration on the (project) Options will reset the QAT to the QAT configuration persisted in the `{ApplicationName}Settings.xml` file for the given Configuration Manager.
 
-#### OnShowAboutPage
+##### OnShowAboutPage
 Return a user control that will add "about" information into the application’s About page. This callback is invoked each time the Pro about page tab is accessed. The ArcGIS Pro SDK Managed Configuration template adds a user control to your Configuration that can be customized to provide your about page information.
 
 ![about-page](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-ConfigMgr/Configuration7.png "About Page")
 
 Refer to [ProGuide Configurations](ProGuide-Configurations) for an example.
 
-#### OnCanExecuteCommand
+##### OnCanExecuteCommand
 `OnCanExecuteCommand` and `OnExecuteCommand` callbacks act as a command filter. Command filters can be implemented to prevent execution of relevant commands. The `OnCanExecuteCommand` callback is passed the DAML ID of the command and its parent module each time the user "mouses over" an underlying command button on the Ribbon. `OnCanExecuteCommand` can return false to disable the given command. A false value will override the underlying enabled state of the command. Returning true is the default return value which does **not** modify the underlying enable/disable state of the command. Therefore if the command was enabled, it remains enabled. If the command was disabled then it remains disabled.
 
-#### OnExecuteCommand
+##### OnExecuteCommand
 This callback is passed the DAML ID of the command and its parent module prior to each OnClick event. Return false to prevent execution of the command (OnClick is not executed). Return true to allow execution to proceed.
 
 Note: Add-ins can implement a limited form of the command filter pattern. Consult the [Command Filter](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/CommandFilter) community sample.

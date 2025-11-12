@@ -5,8 +5,8 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 <!----
@@ -39,7 +39,7 @@ scriban: false
   * [Deleting Annotation Feature Classes](#deleting-annotation-feature-classes)</br>
 * [Dimension](#dimension)</br>
   * [Creating Dimension Feature Classes](#creating-dimension-feature-classes)</br>
-  * [Modifying and Renaming Dimension Annotation Feature Classes](#modifying-and-renaming-dimension-annotation-feature-classes)</br>
+  * [Modifying and Renaming Dimension Annotation Feature Classes](#modifying-and-renaming-dimension-feature-classes)</br>
   * [Deleting Dimension Feature Classes](#deleting-dimension-feature-classes)</br>
 * [Subtypes](#subtypes)</br>
   * [Enabling Subtype Support](#enabling-subtype-support)</br>
@@ -90,6 +90,9 @@ No DDL operations are supported on other geodatabase or datastore types.
 This API supports the most-commonly used DDL operations. Additional DDL operations must be performed using the geoprocessing API [Geoprocessing API](ProConcepts-Geoprocessing).
 
 All of the classes described here can be found in the `ArcGIS.Core.Data.DDL` namespace.
+
+> <em><strong>For best results, remove the dataset from the map before making any Data Definition Language (DDL) changes. After you finish the DDL operation, add the dataset back to the map. Do not perform DDL operations on a dataset while it is open in the map.
+</strong></em>
 
 ## General Usage
 
@@ -194,9 +197,9 @@ Creating a feature class follows much of the same principles as creating a table
 
 ![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
-![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class. Set `HasM` and `HasZ` to `true` if you want to use a vertical coordinate system with `Z` values for height or depth, or if you need `M` values (measure) along a line.
 
-`ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7018.html) of an existing feature class.
+![](https://esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 ```C#
 // Create a ShapeDescription object

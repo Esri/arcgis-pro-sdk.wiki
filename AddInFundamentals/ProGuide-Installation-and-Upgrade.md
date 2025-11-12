@@ -3,8 +3,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -20,7 +20,7 @@ This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET.
 * [Distribute ArcGIS Pro SDK for .NET using a private gallery](#distribute-arcgis-pro-sdk-for-net-using-a-private-gallery)
 
 *** 
-## Overview
+### Overview
 ArcGIS Pro SDK for .NET provides the following 3 Visual Studio extensions (.vsix files):  
 * **ArcGIS Pro SDK for .NET:** A collection of project and item templates to create ArcGIS Pro Add-ins.
 * **ArcGIS Pro SDK for .NET (Utilities):**  A collection of utilities to help create ArcGIS Pro Add-ins.
@@ -28,9 +28,9 @@ ArcGIS Pro SDK for .NET provides the following 3 Visual Studio extensions (.vsix
 
 You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. 
 
-### Visual Studio 2022
+#### Visual Studio 2022
 
-Pro SDK for .NET extensions can be integrated into Visual Studio 2022 **v17.8 or higher** only. ArcGIS Pro 3.3 (and higher versions) SDK requires **.NET 8** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
+Pro SDK for .NET extensions can be integrated into Visual Studio 2022 **v17.13 or higher** only. ArcGIS Pro 3.3 (and higher versions) SDK requires **.NET 8** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
 
 ## Install ArcGIS Pro SDK for .NET
 
@@ -58,7 +58,7 @@ See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/w
 
 ### Upgrade to .NET 8.0
 
-Starting at release 3.3, ArcGIS Pro moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.8+ and .NET 6 to .NET 8. Consult the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) for more information.
+Starting at release 3.3, ArcGIS Pro moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.13+ and .NET 6 to .NET 8. Consult the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) for more information.
 
 ### Migrating from 2.x
 

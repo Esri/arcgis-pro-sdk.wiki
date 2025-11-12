@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
-This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](../../arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
+This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
 
 **Prerequisite**
 
@@ -100,7 +100,7 @@ Go back to the `CutTool.cs` file and the `ExecuteCut` method. We'll be using the
     return Task.FromResult(false);
 ```
 
-Since an edit is going to be performed, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](ProConcepts-Editing#performing-edits-with-editoperation) in the ProConcept documentation to learn about its functionality.
+Since an edit is going to be performed, create a new instance of an `EditOperation` to scope the modifies. See [EditOperation](ProConcepts-Editing#edit-operations) in the ProConcept documentation to learn about its functionality.
 
 ```c#
   // create an edit operation

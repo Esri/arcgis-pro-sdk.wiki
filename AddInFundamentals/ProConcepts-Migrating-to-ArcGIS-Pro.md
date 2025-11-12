@@ -5,8 +5,8 @@ This document provides a brief introduction to development with the ArcGIS Pro S
     Subject:       Framework
     Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
     Organization:  Esri, http://www.esri.com
-    Date:          04/25/2025 
-    ArcGIS Pro:    3.5  
+    Date:          10/30/2025 
+    ArcGIS Pro:    3.6  
     Visual Studio: 2022
 ```
 
@@ -14,11 +14,11 @@ This document provides a brief introduction to development with the ArcGIS Pro S
 #### In this topic 
 
  * [Overview](#overview)
- * [Transitioning to ArcGIS Pro](#Transitioning-to-ArcGIS-Pro)
- * [Customization Options](#Customization-Options)
- * [Extensibility Patterns](#Extensibility-Patterns)
- * [Programming Patterns](#Programming-Patterns)
- * [Learning the Pro SDK](#Learning-the-Pro-SDK)
+ * [Transitioning to ArcGIS Pro](#transitioning-to-arcgis-pro)
+ * [Customization Options](#customization-options)
+ * [Extensibility Patterns](#extensibility-patterns)
+ * [Programming Patterns](#programming-patterns)
+ * [Learning the Pro SDK](#learning-the-pro-sdk)
 
 
 ## Overview 

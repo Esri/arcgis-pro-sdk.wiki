@@ -1,17 +1,15 @@
 ### [Home](../../arcgis-pro-sdk/wiki)
 
-* [Samples](../../arcgis-pro-sdk-community-samples)
-* [ProSnippets](ProSnippets)  
+* [Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples)
 
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.5](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-35)
+* [What's New for Developers at 3.6](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-36)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
 * [Pro SDK Videos](https://mediaspace.esri.com/channel/ArcGIS+Pro+SDK+for+.NET/256320933)
-* [ProSnippets](ProSnippets)  
 * [ArcGIS Pro API](../../arcgis-pro-sdk/wiki#arcgis-pro-api) 
 * [ProGuide: ArcGIS Pro Extensions NuGet](ProGuide-ArcGIS-Pro-Extensions-NuGet)
 
@@ -54,6 +52,10 @@
 
 * [ProConcepts: Configurations](ProConcepts-Configurations)
 * [ProGuide: Configurations](ProGuide-Configurations)
+
+&nbsp;&nbsp;&nbsp;&nbsp;**Copilot**
+* [ProConcepts: Develop Add-ins with Copilot](ProConcepts-develop-addins-with-copilot)
+* [ProGuide: Writing an Add-in with Copilot](ProGuide-writing-an-addin-with-copilot)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
 
@@ -151,7 +153,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Linear Referencing**
 
 * [ProConcepts: Linear Referencing](ProConcepts-Linear-Referencing)
-* [ProSnippets: Linear Referencing](ProSnippets-Linear-Referencing)
+* [ProSnippets: Linear Referencing](ProSnippets-LinearReferencing)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
@@ -312,6 +314,7 @@
 * <a href="https://pro.arcgis.com/en/pro-app/sdk/api-reference/" target="_blank">ArcGIS Pro API Reference Guide</a>
 * <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK (pro.arcgis.com)</a>
 * <a href="http://github.com/Esri/arcgis-pro-sdk-community-samples" target="_blank">arcgis-pro-sdk-community-samples</a>
+* <a href="http://github.com/Esri/arcgis-pro-sdk-snippets" target="_blank">arcgis-pro-sdk-snippets</a>
 * [ArcGISPro Registry Keys](ArcGIS-Pro-Registry-Keys)
 * [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference)
 * [ArcGIS Pro Icon Reference](DAML-ID-Reference-Icons)

@@ -4,8 +4,8 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, http://www.esri.com
-Date:          04/25/2025
-ArcGIS Pro:    3.5
+Date:          10/30/2025
+ArcGIS Pro:    3.6
 Visual Studio: 2022
 ```
 
@@ -16,7 +16,7 @@ An ArcGIS Pro Managed Configuration is an advanced customization pattern for the
 
 Please refer to the [ProConcepts: Configurations](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Configurations) for more detailed information.
 
-#### In this ProGuide
+**In this ProGuide**
 
  * [Using Configurations for Organizational Branding](#using-configurations-for-organizational-branding)
  * [Using Configurations to Customize the User Interface and Functionality](#using-configurations-to-customize-the-user-interface-and-functionality)
