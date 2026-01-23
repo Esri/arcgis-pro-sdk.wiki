@@ -14,6 +14,7 @@ This guide has two main sections:
   The steps outlined in this section are prerequisites to using GitHub Copilot and only need to be performed once before developing Add-ins or other ArcGIS Pro extensions.
 * [Using GitHub Copilot to develop an ArcGIS Pro Add-in](#using-github-copilot-to-develop-an-arcgis-pro-add-in)  
   The steps outlined in this section show a sample addin development workflow using GitHub Copilot.
+A finished sample for this ProGuide is available here: [MyCopilotAddin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/MyCopilotAddin)
 
 **Prerequisites**  
 To use GitHub Copilot within Visual Studio, you need to meet the following requirements:
