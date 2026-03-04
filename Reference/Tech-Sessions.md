@@ -1,18 +1,16 @@
 
 ## ArcGIS Pro SDK for .NET Technical Sessions 
 
-This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.  
-
-#### 2026 Palm Springs
+This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.
 
 #### 2026 Palm Springs
 
 * [ArcGIS Pro SDK for .NET: Patterns of Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
 * [ArcGIS Pro SDK for .NET: Design Patterns for Add-ins and Managed Configurations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
-* [ArcGIS Pro SDK for .NET: Introduction to Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
-* [ArcGIS Pro SDK for .NET: Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
-* [ArcGIS Pro SDK for .NET: Getting Started with Copilot-Assisted Development](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
-* [ArcGIS Pro SDK for .NET: Copilot-Supported UI Development with MVVM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
+* [ArcGIS Pro SDK for .NET: Introduction to Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/IntroductionToEditing.zip)
+* [ArcGIS Pro SDK for .NET: Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/IntermediateEditing.zip)
+* [ArcGIS Pro SDK for .NET: Getting Started with Copilot-Assisted Development](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/GettingStartedwithCopilot-AssistedDevelopment.zip)
+* [ArcGIS Pro SDK for .NET: Copilot-Supported UI Development with MVVM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/Copilot-SupportedAdd-inUIDevelopment.zip)
 * [ArcGIS Pro SDK for .NET: Extending the ArcGIS Pro Assistant with Custom Extensions](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
 * [ArcGIS Pro SDK for .NET: Introduction to the Knowledge Graph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/IntroductiontotheKnowledgeGraphAPI.zip)
 * [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
@@ -21,7 +19,7 @@ This document provides links to down-loadable material covering any of the **Arc
 
 * [ArcGIS Pro SDK for .NET: Working with DAML](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
 * [ArcGIS Pro SDK for .NET: Enhancing Data Exploration with Spatial Clauses](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
-* [ArcGIS Pro SDK for .NET: Using ArcGIS Pro Python Tools from your ArcGIS Pro Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
+* [ArcGIS Pro SDK for .NET: Using ArcGIS Pro Python Tools from your ArcGIS Pro Add-in](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/UsingArcGISProPythonToolsfromYourArcGISProAdd-in.zip)
 * [ArcGIS Pro SDK for .NET: Introducing the COGO Traverse API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
 
 #### 2025 Palm Springs
