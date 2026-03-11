@@ -5,14 +5,13 @@ This document provides links to down-loadable material covering any of the **Arc
 
 #### 2026 Palm Springs
 
-* [ArcGIS Pro SDK for .NET: Patterns of Extensibility](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings)
 * [ArcGIS Pro SDK for .NET: Design Patterns for Add-ins and Managed Configurations](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/ArcGISProSDKForDotNet_DesignPatternsForAddinsAndConfigurations.zip)
 * [ArcGIS Pro SDK for .NET: Introduction to Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/IntroductionToEditing.zip)
 * [ArcGIS Pro SDK for .NET: Intermediate Editing](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/IntermediateEditing.zip)
 * [ArcGIS Pro SDK for .NET: Getting Started with Copilot-Assisted Development](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/GettingStartedwithCopilot-AssistedDevelopment.zip)
 * [ArcGIS Pro SDK for .NET: Copilot-Supported UI Development with MVVM](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/Copilot-SupportedAdd-inUIDevelopment.zip)
 * [ArcGIS Pro SDK for .NET: Extending the ArcGIS Pro Assistant with Custom Extensions](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/ArcGISProSDKForNet_ExtendingTheAIAssistant.zip)
-* [ArcGIS Pro SDK for .NET: Introduction to the Knowledge Graph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2025/PalmSprings/ArcGISProSDKForNet_IntroToKnowledgeGraph3.zip)
+* [ArcGIS Pro SDK for .NET: Introduction to the Knowledge Graph API](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/ArcGISProSDKForNet_IntroToKnowledgeGraph3.zip)
 * [ArcGIS Pro SDK for .NET: What's New in the Geodatabase and Utility Network APIs](https://Esri.github.io/arcgis-pro-sdk/techsessions/2026/PalmSprings/ArcGISProSDKfor.NETWhatsNewintheGeodatabaseandUtilityNetworkAPIs.zip)
 
 ##### Demo Theater 
