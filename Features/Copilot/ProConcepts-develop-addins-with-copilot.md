@@ -131,7 +131,7 @@ I am developing ArcGIS Pro Add-ins using the ArcGIS Pro SDK.
 - To open ArcGIS Pro items, use the OpenItemDialog rather than the standard OpenFileDialog.
 - To display a message box, use the ArcGIS.Desktop.Framework.Dialogs.MessageBox class.
 - Use modern .NET and ArcGIS Pro SDK conventions.
-- Use the https://github.com/esri/arcgis-pro-sdk/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
+- Use the https://github.com/Esri/arcgis-pro-sdk/blob/master/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
 - For UI development, use the MVVM (Model-View-ViewModel) programming pattern as recommended by the ArcGIS Pro SDK.
 - When possible, provide concise explanations and relevant links to documentation.
 - If a task involves UI, follow the ArcGIS Pro Add-in UI guidelines.

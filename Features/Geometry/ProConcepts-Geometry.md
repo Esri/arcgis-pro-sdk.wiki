@@ -26,7 +26,7 @@ Visual Studio: 2022
  * [GeometryEngine.Instance](#geometryengineinstance)
     * [Performing spatial operations](#performing-spatial-operations)
     * [Performing relational operations](#performing-relational-operations)
-      * [Dimensionality] (#dimensionality)
+      * [Dimensionality](#dimensionality)
       * [Interiors, boundaries, and exteriors](#interiors-boundaries-and-exteriors)
       * [Predefined relational operations](#predefined-relational-operations)
       * [Relate and the dimensionally extended nine intersection model &#40;DE 9IM&#41;](#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im)

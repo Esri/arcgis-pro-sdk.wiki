@@ -353,11 +353,9 @@ Return true from [IMappableItem.CanAddToMap](https://pro.arcgis.com/en/pro-app/l
   }
 ```
 
-Next, implement the [IMappableItem.OnAddToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26346.html) and [IMappableItemEx.OnAddToMapEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72569.html) methods. Typically you will be reading your custom item's data file, processing the data and then creating layers, group layers or standalone tables pointing to the data.
+Next, implement the [IMappableItem.OnAddToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26346.html) method. Typically you will be reading your custom item's data file, processing the data and then creating layers, group layers or standalone tables pointing to the data.
 
-Note that IMappableItemEx differs from IMappableItem only in the return values of the OnAddToMapEx methods, returning an array of the mapMember Uris that you have added to the map rather than the void return value of the IMappableItem.OnAddToMap methods. 
-
-For all of the application workflows listed above, the OnAddToMap and OnAddToMapEx methods are called on the MCT, meaning you do not need to wrap any code within a QueuedTask.Run. If you add custom entry points, you are responsible for ensuring that your code is on the correct thread.
+For all of the application workflows listed above, the OnAddToMap method is called on the MCT, meaning you do not need to wrap any code within a QueuedTask.Run. If you add custom entry points, you are responsible for ensuring that your code is on the correct thread.
 
 Here's a sample implementation of the IMappableItem.OnAddToMap methods.
 

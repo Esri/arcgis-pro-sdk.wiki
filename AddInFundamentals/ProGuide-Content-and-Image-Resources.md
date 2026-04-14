@@ -292,7 +292,7 @@ Refer to [Extending Geoprocessing Through Python Modules](https://pro.arcgis.com
      a. To generate the arcpy support files, run arcpy.gp.createtoolboxsupportfiles(toolbox_path) in ArcGIS Pro first.  “pycache”and “esri” folder will be generated in the same location of the toolbox. (Since the toolboxes are already under the Toolboxes folder in the project, so the generated folder should be under the Toolbox folder too.)    
 
      b. To have folder structure like below, copy the folders (“arcpy” and “help” folder) inside esri folder, paste them under “Toolboxes” folder. And delete the “pycache” and “esri” folder under toolboxes folder.  
-    <img width="386" height="192" alt="image" src="https://github.com/user-attachments/assets/ad9e07ea-fd58-4989-aec0-6afd96c8a055" />  
+    <img width="386" height="192" alt="image" src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/folder-structure.png" /> 
 
  4. Right-click on the Toolboxes folder, or any of its sub-folders, select Add->Existing Item.
  5. Browse to the toolbox(es) and supporting file content you wish to embed in your add-in within the Toolboxes folder and each respective subfolder if there are any.
