@@ -2,10 +2,10 @@
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/25/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 ArcGIS Pro addin, configurations, and plug-in archive files can be digitally signed to improve security in cases where they are published and shared among users. With digitally signed add-in/configuration/plug-in files, you can confirm the source of the file and verify that the original file contents were not modified after the signature was applied. However, the presence of a digital signature does not signify that the archive is free of program errors.
@@ -31,7 +31,7 @@ Unless otherwise indicated, and to avoid unnecessary repetition, the term "add-i
 * [Installing addins and with digital signatures](#installing-addins-with-digital-signatures)
 * [Applying digital signatures to an addin](#applying-digital-signatures-to-an-addin)
    * [Code signing using certificates stored in a windows certificate store](#code-signing-using-certificates-stored-in-a-windows-certificate-store)
-   * [Code signing using certificates stored in an AWS CloudHSM](#code-signing-using-certificates-stored-in-an-aws-cloudhsm)
+       * [Code signing using certificates stored in an AWS CloudHSM](#code-signing-using-certificates-stored-in-an-aws-cloudhsm)
    * [Code signing using certificates stored in an Azure Key Vault](#code-signing-using-certificates-stored-in-an-azure-key-vault)
    * [Code signing using certificates stored in a Personal Information Exchange (.pfx) File (Deprecated)](#code-signing-using-certificates-stored-in-a-personal-information-exchange-pfx-file-deprecated)
 * [Integrate code signing of addins into your Visual Studio build process](#integrate-code-signing-of-addins-into-your-visual-studio-build-process)
@@ -61,7 +61,7 @@ The Add-In Manager dialog box—accessible from ArcGIS Pro, by clicking  Project
 
 Along with other add-in file information, the digital signature status displays in the area indicated in the following screen capture:
 
-![Add-in-manager](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
+![Add-in-manager](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
 
 The signature status is determined as shown in the following table and applies to all add-ins, configuration, and plug-ins equally:
 
@@ -77,7 +77,7 @@ On the Options tab of the Add-In Manager dialog box, users can view and change o
 * Require addins to be digitally signed by a trusted publisher
 * Load all addins without restrictions (least secure)
 
-![add-in-manager-options.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
+![add-in-manager-options.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
 
 Users without administrator privileges cannot modify these settings in a way that makes 
 the system less secure than the settings an administrator has already established on 
@@ -87,7 +87,7 @@ the machine. Options that are not available to non-administrators are disabled o
 
 Although add-ins can be installed by copying them to an appropriate well-known folder, doing so without first verifying the source and contents of the file is not recommended. Double-clicking an add-in file link (or configuration or plug-in) from within a web browser, an email client, or Windows Explorer automatically opens the Esri ArcGIS Add-in Installation Utility dialog box. 
 
-![Add-Installation Utility](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
+![Add-Installation Utility](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
 
 This dialog box displays pertinent add-in information, such as its name, date, author, version, and description. If the add-in file is digitally signed, signature information also displays in this dialog box. If any of the presented information is unsatisfactory, the installation process can be cancelled by the user and the add-in file will not be installed.
 
@@ -103,9 +103,10 @@ To use this utility to code sign your addins, you must have a standard ITU X.509
 
 * Windows Certificate Stores. Windows stores certificates locally on the computer in a storage location called the certificate store. A certificate store often has numerous certificates, possibly issued from a number of different certification authorities (CAs).
     * Starting on June 1, 2023, a digital certificate issued by a Commercial Certification Authority (such as DigiCert, Thawte, or Geotrust) will be stored on a Hardware Security Module, HSM or cloud HSM, certified as FIPS 140 Level 2, Common Criteria EAL 4+ compliant, or equivalent. Certificates are typically imported into the "[Current user certificate store](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/local-machine-and-current-user-certificate-stores)" from an HSM. 
-* Personal Information Exchange (.pfx) file*.
+* Azure Key Vault.
+* Personal Information Exchange (.pfx) file*. (Not supported)
 
-The following two sections walk through the process of using the ArcGISSignAddIn.exe to code sign your add-in referencing a digital certificate stored in the Windows Certificate Store (to include from an HSM certified as FIPS 140 Level 2) or a Personal Information Exchange (.pfx) file*.
+The following sections walk through the process of using the ArcGISSignAddIn.exe to code sign your add-in referencing a digital certificate stored in the Windows Certificate Store (to include from an HSM certified as FIPS 140 Level 2), in an Azure Key vault or a Personal Information Exchange (.pfx) file*.
 
 &#42;Once the validity of your certificate stored in your pfx expires, you will need to switch to a certificate stored on an HSM certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent.
 
@@ -116,44 +117,21 @@ ArcGISSignAddIn.exe can be used to sign your addin with a code signing certifica
 Starting on June 1, 2023, trusted digital certificates issued by a Commercial Certification Authority (such as DigiCert, Thawte, or Geotrust) will require private keys for standard code signing certificates to be stored on hardware certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. Digital certificates issued by commercial certification authorities on HSMs or cloud HSMs can be imported into your computer's certificate store (the imported certificate will **_not_** contain the private key, that remains on the HSM). For example, if you have a certificate issued by DigiCert, you can use the DigiCert Certificate Utility to import a certificate from the HSM into your windows computer's certificate store. Imported digital certificates from HSMs are typically visible in the **Current User section of your machine's Windows Certificate Sore**. At this point, you will be able to run ArcGISSignAddIn.exe to sign your addin. ArcGISSignAddIn.exe can be run in "UI Mode" or in "Command line Mode" to sign your addins using this certificate (or any other valid certificate in the computer's certificate store).
 
 **Important:**<br/>
-If your digital certificate's key is stored in a cloud based HSM such as AWS or Google Vault, you must ensure that the associated digital certificate is imported into your computer's certificate store. Follow the instructions provided by your cloud vendor to import the certificate into your computer's certificate store and to link the key from the HSM to the certificate. Once the certificate is imported and linked to the key, you can use ArcGISSignAddIn.exe to sign your addin.  
+If your digital certificate's key is stored in a cloud based HSM such as AWS, you must ensure that the associated digital certificate is imported into your computer's certificate store. Follow the instructions provided by your cloud vendor to import the certificate into your computer's certificate store and to link the key from the HSM to the certificate. Once the certificate is imported and linked to the key, you can use ArcGISSignAddIn.exe to sign your addin.  
+<br/>
 If your digital certificate key is stored in an Azure Key Vault, see the instructions below on how to use it.
 
 ### Code signing using certificates stored in an AWS CloudHSM  
 
 Here is an example workflow where the digital certificate's key file is stored on an AWS CloudHSM:
-* Install and configure the AWS CloudHSM client service. To work with a hardware security module (HSM) in your AWS CloudHSM cluster on Windows to sign your addins, you need the AWS CloudHSM client software for Windows. 
-* Import your digital certificate into your local machine or user certificate store. A recommended approach is to use [Microsoft's certutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil) command-line utility to install the certificate. For example, if your certificate is called AcmeInc.crt, here are the commands to use.
-```
-certutil -addstore "My" C:\Certs\AcmeInc.crt  
-```
-* Before you can use AWS CloudHSM keys with third-party tools, such as Esri's ArcGISSignAddIn.exe, you must import the key's metadata into the local certificate store and associate the metadata with a certificate. To import the key's metadata, use the import_key.exe utility which is included in CloudHSM version 3.0 and higher.  
-
-Set the following environment variable with the Crypto User and password:
-```
-n3fips_password=<CU USERNAME>:<CU PASSWORD>
-```
-Import the key from the HSM:
-```
-.\Import_key.exe -from HSM -privateKeyHandle XXXXXX -publicKeyHandle XXXXXX
-```
-Connect the key to your store:
-```
-certutil -repairstore my XXXXXXXX C:\tools\repair.txt
-```
-To verify that your store and key are linked:
-```
-certutil -store ca
-Note: Look for Digicert (if that is your cert provider) and Cavian (Cavium Key Storage Provider (KSP)).
-
-```
-
+* On the Windows signer machine, install the AWS CloudHSM KSP client pieces. The KSP is what lets Windows crypto tools (Ex: Esri's ArcGISSignAddIn.exe) talk to the key stored in CloudHSM. [AWS Document](https://docs.aws.amazon.com/cloudhsm/latest/userguide/ksp-library-install.html)
+* Configure the client so it can reach your AWS CloudHSM cluster. [AWS document](https://docs.aws.amazon.com/cloudhsm/latest/userguide/cluster-connect.html#connect-how-to)
+* Before Esri's ArcGISSignAddIn.exe can use the HSM-backed key, set the credentials for the KSP. AWS recommends Windows Credential Manager over environment variables. [AWS Document](https://docs.aws.amazon.com/cloudhsm/latest/userguide/ksp-library-authentication.html)
+* Import your digital certificate into your local machine or user certificate store. A recommended approach is to use [Microsoft's certutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil) command-line utility to install the certificate. For example, if your certificate is called AcmeInc.crt, here is the command to use.
+    ```
+    certutil -addstore "My" C:\Certs\AcmeInc.crt  
+    ```
 * You are now ready to use ArcGISSignAddIn.exe in UI mode or command-line mode to sign your add-in with the certificate stored in your local machine or user certificate store.
-In the code snippet below, and .esriAddInX file is being signed by a certificate issued to "Acme, In". The "Issued To" value passed in to the /n command line is the substring "Acme".
-
-```
-"C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" <FullPath-To-EsriAddinX>\AcmeAddin.esriAddinX /n:"Acme"
-```
 
 **ArcGISSignAddIn.exe: UI Mode** <br/>
 Double click the ArcGISSignAddIn.exe from the bin folder of your ArcGIS Pro installation location. This launches the wizard that will guide you through the process of code signing your add-in.
@@ -182,7 +160,7 @@ Use the ArcGISSignAddIn.exe `/n` command line parameter. Pass in the "Issued To"
 
 In the example below, the Issued To value of the certificate to be used for signing is "Environmental Systems Research Institute, Inc" in the Windows Certificate Store.
 
-![IssuedTo.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/IssuedToValue.png)
+![IssuedTo.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/IssuedToValue.png)
 
 In the code snippet below, the Issued To value passed in to the /n command line is the substring "Acme" .
 
@@ -196,51 +174,49 @@ Same as when using ArcGISSignAddin.exe interactively, via its UI, you may be pro
 
 Starting with ArcGIS Pro 3.6, the ArcGISSignAddin.exe tool supports signing addins from the command-line with a certificate stored in an Azure Vault.
 
+Note: As mentioned before ArcGIS Pro's Add-in Manager will authenticate the validity of an add-in's digital signature. Starting at ArcGIS Pro 3.6, the Add-In Manager can validate add-ins that have been signed with a certificate stored in the Azure Key Vault. ArcGIS Pro 3.5 or lower will not validate any add-ins that are signed with a certificate stored in the Azure Key Vault.
+
 #### Setting up an Azure Key Vault ####
 Here are example instructions on how to set up an Azure Key Vault to be used as certificate store for signing addins.
-Log into `https://portal.azure.com` as a user that has enough rights to create resources and services (likely an Azure administrator).  
-
-Create a new resource of type Microsoft Key Vault:
-- Use the appropriate Azure subscription if you have access to more than one.
-- Use an existing resource group or create a new one (we called it *CodeSigning*)
-- In the instance details section, provide:
-  - a key vault name (We used *CodeSigning*)
-  - a region that's relevant to you (being on the West coast, we used *West US*)
-  - a pricing tier - **Premium** is required for HSM backed keys
-
-Choose the recovery options relevant to your use case or required by your organization.
-
-On the *Next* step (Access Configuration), keep the RBAC selection to follow what this example uses.  
-On the *Next* step (Networking), you can tighten the security of your key vault by restricting what networks can access it (Note that we haven't used such functionality)  
-
-You can then review and create the key vault - it usually takes a minute or less.  
-Your result should look like the following:
-![AzureKeyVault.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault.png)
-For more detailed instructions please refer to Microsoft's documentation at https://learn.microsoft.com/en-us/azure/key-vault/certificates/certificate-scenarios  
-
-Now that we have a key vault we can add keys to it. Please refer to https://learn.microsoft.com/en-us/azure/key-vault/certificates/create-certificate for instructions on how to import a key into the vault. 
-
-Now we need to grant access to the Key Vault so it can be used by the appropriate users. In the Key Vault configuration of the newly created key vault, open the Access control (IAM) and click on "Add role assignment":
+* Log into [Azure Portal](https://portal.azure.com) as a user with sufficient rights to create resources and services (likely an Azure administrator).  
+* Create a new resource of type Microsoft Key Vault:
+    * Use the appropriate Azure subscription if you have access to more than one.
+    * Use an existing resource group or create a new one (For Example: `CodeSigning`)
+    * In the instance details section, provide:
+        * a key vault name (For Example:  `CodeSigning`)
+        * a region that's relevant to you (For Example: `West US`)
+        * a pricing tier - **Premium** is required for HSM backed keys
+* Choose the recovery options relevant to your use case or required by your organization.
+* Click Next to set the role-based access control (RBAC) in the Access Configuration page.
+* Click Next to configure the vault security. 
+* Review and create the key vault. Screenshots to illustrate these steps are given below.
+    ![AzureKeyVault.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault.png)
+    Note: Refer to [Get started with Key Vault certificates](https://learn.microsoft.com/en-us/azure/key-vault/certificates/certificate-scenarios) for detailed instructions for this process.
+* The key vault is now ready to add the certificate and keys. [Certificate creation methods](https://learn.microsoft.com/en-us/azure/key-vault/certificates/create-certificate) 
+* Grant access to the Key Vault so it can be used by the appropriate users. In the Key Vault configuration of the newly created key vault, open the Access control (IAM) and click on "Add role assignment":
 ![AzureKeyVault-IAM.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault-IAM.png)  
 Add the relevant members to the *Key Vault Certificate User* role (assuming you're using the RBAC security model)
 
 #### Signing an add-in using Azure Key Vault ####
-*Assuming you're running on a machine that has ArcGIS Pro installed*  
-
-Using the steps documented at https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest&pivots=winget, in a command window run:
-- ```winget install microsoft.azd```
-- ```winget install --exact --id Microsoft.AzureCLI```
-
-Close the command window and open a new one for the Azure CLI installation to be recognized by the system  In the new command window run:
-- ```az login``` 
-- log in to the Azure instance that has the Key Vault configured with a user that has access to the Key Vault
-- you can check the login access by running: 
-```az keyvault certificate show --vault-name <Key Vault Name> --name <Certificate Name>``` with your key vault URL in the form of https://<'key vault name'>.vault.azure.net/ (*https://CodeSigning.vault.azure.net/* with the naming we used above)
-
-Now that you're logged into the Azure instance with the appropriate credentials you can sign in your add-in(s) in the same command window using the following:
-- ```cd C:\Program Files\ArcGIS\Pro\bin``` (or wherever ArcGIS Pro has been installed)  
-- ```ArcGISSignAddIn.exe "<path to your add-in>" /r:"<path to the output add-in>>" /kvu:<your key vault URL>  /kvc:<your certificate name>``` with your key vault URL in the form of https://<'key vault name'>.vault.azure.net/ (*https://CodeSigning.vault.azure.net/* with the naming we used above)
-
+The following steps illustrate how to access your certificate in your Azure Key Vault and sign your add-in.
+* [Install the Azure CLI on Windows](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest&pivots=winget). 
+    <br/>In a command window run: <br/>
+    ```
+    winget install microsoft.azd
+    winget install --exact --id Microsoft.AzureCLI
+    ```
+* Close the command window and open a new one for the Azure CLI installation to be recognized by the system. Log in to the Azure instance that has the Key Vault configured with a user that has access to the Key Vault. In the new command window run:
+    ```
+    az login
+* Check the login access by running the following command.  Provide the key vault URL in the form of `https://<'key vault name'.vault.azure.net/` (https://CodeSigning.vault.azure.net/, using the "Codesigning" name as the example)
+    ```
+    az keyvault certificate show --vault-name <Key Vault URL> --name <Certificate Name>
+    ``` 
+* You are now ready to sign your addins using ArcGISSignAddIn.exe. The following command line syntax can be used to sign your add-in using the certificate and key in your Azure Vault. Based on the naming convention used in this guide's example, key vault URL will be `https://CodeSigning.vault.azure.net/`.
+    
+    ```
+    "C:\Program Files\ArcGIS\Pro\bin\ArcGISSignAddIn.exe" <Full-path-to-add-in-file> /kvu:<your key vault URL>  /kvc:<your certificate name>
+    ``` 
 
 ### Code signing using certificates stored in a Personal Information Exchange (.pfx) File (Deprecated)
 
@@ -262,7 +238,7 @@ If your vendor does not directly support configuring your HSM for unattended acc
 
 On the SafeNet Authentication client software, go to Client Settings > Advanced tab.  Check the “Enabled single logon” checkbox and “Enable single logon for PKCS#11” checkbox. Select “Never” in the “Automatic logoff after token inactivity (in minutes)” drop-down box.
 
-![SafeNetClientUnattendedAccess.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/SafeNetClientUnattendedAccess.png)
+![SafeNetClientUnattendedAccess.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/SafeNetClientUnattendedAccess.png)
 
 ## Integrate code signing of addins into your Visual Studio build process
 
@@ -270,7 +246,7 @@ The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visu
 
 **Step 1** <br>
 Open your ArcGIS Pro add-in project in Visual Studio. Right-click the project context menu and choose Edit Project. <br>
-![unload-project.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
+![unload-project.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
 
 **Step 2**<br>
 Add the following lines of code to the bottom of the project file before the closing project tag `</Project>`. 
