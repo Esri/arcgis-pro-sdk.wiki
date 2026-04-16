@@ -75,8 +75,6 @@ Alternatively, you can download the [ArcGISSignAddIn.zip](https://github.com/Esr
 
 The ArcGIS Pro Extensions30 NuGet is intended for use with ArcGIS Pro add-ins and configurations **only**. As the NuGet contains the Pro public extension APIs, it should not be referenced in core host applications and Pro plugins which are intended for use with the ArcGIS.Core geodatabase and geometry APIs and not the Pro extensions.  
 
-_Technically_ speaking, if a core host application or a Pro Plugin does use the NuGet, it _will still compile_. However, if they reference any of the extension APIs (contained in the NuGet) within their code then they will crash at runtime.
-
 ## Benefits of the ArcGIS Pro Extension NuGet:  
 There are a few benefits to using a NuGet package reference over file-based references other than a personal preference of one over the other: 
 * **Sharing code**: The NuGet package reference mechanism automatically handles resolving references via each user’s global NuGet cache. This enables sharing code amongst multiple developers, each with potentially different Pro installation locations (eg a D: drive vs a C: drive, etc.). With file based references the file references have to be "fixed" when projects are shared to accommodate the different Pro API assembly paths.
