@@ -14,6 +14,7 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
        * [Extensions](#extensions)
        * [Extensions with no public API](#extensions-with-no-public-api)
        * [ArcGIS Pro Extensions NuGet](#arcgis-pro-extensions-nuget)
+       * [ArcGIS Pro Gdal NuGet](#arcgis-pro-gdal-nuget)
 * [What's New for Developers at 3.6](#whats-new-for-developers-at-36)
   * [ArcGIS Pro 3.3.3 and 3.4.1 Patches](#arcgis-pro-333-and-341-patches)
 * [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net)
@@ -143,6 +144,14 @@ The ArcGIS Pro Extensions NuGet contains all the Pro API assemblies needed to co
 To use the ArcGIS Pro Extensions NuGet, set the NuGet Package Management format setting in Visual Studio to be PackageReference.
 
 [ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+
+#### ArcGIS Pro Gdal NuGet
+
+GDAL is a translator library for raster geospatial data formats that is released under an X/MIT style Open Source license by the Open Source Geospatial Foundation.  This Nuget is specifically created for interfacing with GDAL within ArcGIS Pro.
+
+Starting at **3.6**, developers wanting to use GDAL in their addins can use the Esri.ArcGISPro.Gdal Nuget. Binding against the appropriate Esri.ArcGISPro.Gdal Nuget ensures your addin will be compatible with the underlying Gdal version in use by ArcGIS Pro.
+
+ * Esri.ArcGISPro.Gdal.3.6.0.nupkg: Gdal version for 3.6: 3.11.3, .NET 8
 
 ## What's New for Developers at 3.6
 
