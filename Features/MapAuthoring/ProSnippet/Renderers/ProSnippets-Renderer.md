@@ -17,7 +17,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using Pie chart symbols to represent data
- ![Pie chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
+ ![Pie chart renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/pie-chart.png)
  
 
 ```csharp
@@ -67,7 +67,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using Bar chart symbols to represent data
- ![bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
+ ![bar chart renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/bar-chart.png)
  
 
 ```csharp
@@ -116,7 +116,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using stacked bar chart symbols to represent data
- ![stacked bar chart renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
+ ![stacked bar chart renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/stacked-bar-chart.png)
  
 
 ```csharp
@@ -168,7 +168,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated colors to draw quantities.
- ![cb-colors.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
+ ![cb-colors.png](https://esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
@@ -196,7 +196,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated colors to draw quantities. The outline width is varied based on attributes.
- ![graduatedColorOutline.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
+ ![graduatedColorOutline.png](https://esri.github.io/arcgis-pro-sdk/images/Renderers/graduatedColorOutline.png "Graduated colors with natural breaks renderer.")
  
 
 ```csharp
@@ -254,7 +254,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated symbols and natural breaks to draw quantities.
- ![cb-symbols.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
+ ![cb-symbols.png](https://esri.github.io/arcgis-pro-sdk/images/Renderers/cb-symbols.png "Graduated symbols with natural breaks renderer.")
  
 
 ```csharp
@@ -284,7 +284,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using an unclassed color gradient.
- ![cb-unclassed.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
+ ![cb-unclassed.png](https://esri.github.io/arcgis-pro-sdk/images/Renderers/cb-unclassed.png "Class breaks unclassed renderer.")
  
 
 ```csharp
@@ -318,7 +318,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using graduated colors and manual intervals to draw quantities.
- ![cb-colors-manual-breaks.png](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
+ ![cb-colors-manual-breaks.png](https://esri.github.io/arcgis-pro-sdk/images/Renderers/cb-colors-manual-breaks.png)
  
 
 ```csharp
@@ -378,7 +378,7 @@ Visual Studio:         2022
 
 
  Renders a polygon feature layer with Dot Density symbols to represent quantities.
- ![Dot Density renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
+ ![Dot Density renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/dotDensity-renderer.png)
  
 
 ```csharp
@@ -445,7 +445,7 @@ Visual Studio:         2022
 
 
  Renders a point feature layer using a continuous color gradient to represent density of points.
- ![Heat map renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
+ ![Heat map renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/heat-map.png)
  
 
 ```csharp
@@ -477,7 +477,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using proportional symbols to draw quantities.
- ![Proportional Symbols renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
+ ![Proportional Symbols renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/proportional-renderer.png)
  
 
 ```csharp
@@ -511,7 +511,7 @@ Visual Studio:         2022
 
 
  Renders a Polygon feature layer using a single symbol.
- ![Simple Renderer for Polygon features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
+ ![Simple Renderer for Polygon features](https://esri.github.io/arcgis-pro-sdk/images/Renderers/simple-polygon.png)
  
 
 ```csharp
@@ -542,7 +542,7 @@ Visual Studio:         2022
 
 
  Renders a Point feature layer using a single symbol.
- ![Simple Renderer for Point features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
+ ![Simple Renderer for Point features](https://esri.github.io/arcgis-pro-sdk/images/Renderers/simple-point.png)
  
 
 ```csharp
@@ -571,7 +571,7 @@ Visual Studio:         2022
 
 
  Renders a Line feature layer using a single symbol.
- ![Simple Renderer for Line features](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
+ ![Simple Renderer for Line features](https://esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line.png)
  
 
 ```csharp
@@ -600,7 +600,7 @@ Visual Studio:         2022
 
 
  Renders a Line feature layer using a style from a StyleProjectItem.
- ![Simple Renderer Style item](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
+ ![Simple Renderer Style item](https://esri.github.io/arcgis-pro-sdk/images/Renderers/simple-line-style-item.png)
  
 
 ```csharp
@@ -634,7 +634,7 @@ Visual Studio:         2022
 
 
  Renders a feature layer using unique values from one or multiple fields
- ![Unique Value renderer](http://Esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
+ ![Unique Value renderer](https://esri.github.io/arcgis-pro-sdk/images/Renderers/unique-value.png)
  
 
 ```csharp
