@@ -1,6 +1,6 @@
-## ArcGIS Pro 3.6 SDK for .NET
+## ArcGIS Pro 3.7 SDK for .NET
 ```
-ArcGIS Pro Version: 3.6.0.59527
+ArcGIS Pro Version: 3.7.0.1901
 ```
 Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SDK provides four main extensibility patterns:  add-ins, managed configurations, plugin datasources and CoreHost applications.  You can leverage modern .NET features and patterns such as Task Asynchronous Programming (TAP), LINQ, WPF Binding, and MVVM to build integrated 2D and 3D add-ins with the ArcGIS Pro APIs.
 
@@ -10,12 +10,12 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
 * [Overview of the ArcGIS Pro SDK](#overview-of-the-arcgis-pro-sdk)
    * [Requirements](#requirements)
    * [ArcGIS Pro API](#arcgis-pro-api)
-       * [Core](#core)
-       * [Extensions](#extensions)
-       * [Extensions with no public API](#extensions-with-no-public-api)
+       * [Core Assemblies](#core-assemblies)
+       * [Extension Assemblies](#extensions-assemblies)
+       * [Extension Assemblies with no public API](#extension-assemblies-with-no-public-api)
        * [ArcGIS Pro Extensions NuGet](#arcgis-pro-extensions-nuget)
        * [ArcGIS Pro Gdal NuGet](#arcgis-pro-gdal-nuget)
-* [What's New for Developers at 3.6](#whats-new-for-developers-at-36)
+* [What's New for Developers at 3.7](#whats-new-for-developers-at-37)
   * [ArcGIS Pro 3.3.3 and 3.4.1 Patches](#arcgis-pro-333-and-341-patches)
 * [Installing ArcGIS Pro SDK for .NET](#installing-arcgis-pro-sdk-for-net)
 * [Release notes](#release-notes)
@@ -32,7 +32,7 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
 
 #### ArcGIS Pro
 
-* ArcGIS Pro 3.6
+* ArcGIS Pro 3.7
 
 #### Supported platforms
 
@@ -40,23 +40,23 @@ Extend ArcGIS Pro with the ArcGIS Pro SDK for Microsoft .NET.  The ArcGIS Pro SD
 
 #### Supported .NET
 
-* Microsoft .NET Runtime 8.0.0 or better. [Download .NET 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+* Microsoft .NET Runtime 10.0.0 or better. [Download .NET 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 #### Supported IDEs
 
-* Visual Studio 2022 (v17.13 or higher)  
+* Visual Studio 2026 (v18.4.1 or higher)  
    * Community Edition  
    * Professional Edition  
    * Enterprise Edition  
 
 #### Third party assemblies
 _**Newtonsoft Json**_  
-* At 3.6, ArcGIS Pro is using version 13.0.3.27908 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
+* At 3.7, ArcGIS Pro is using version 13.0.3.27908 of the Newtonsoft Json NuGet. If you require Newtonsoft NuGet in your add-ins it is recommended to use the same version.  
 
 _**WebView2**_  
 * Add-in developers can use the new WebViewBrowser control based on Microsoft Edge WebView2. Microsoft Edge WebView2 Runtime version 132 or later is required.
 
-[ArcGIS Pro system requirements](https://pro.arcgis.com/en/pro-app/get-started/arcgis-pro-system-requirements.htm) 
+[ArcGIS Pro system requirements](https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-system-requirements.html) 
 
 ### ArcGIS Pro API
 
@@ -64,9 +64,9 @@ The ArcGIS Pro APIs are _managed .NET assemblies_ which are installed with each 
 
 Add any of the ArcGIS Pro managed assemblies that comprise its API as references directly in your Visual Studio add-in projects.
 
-A complete list of the ArcGIS Pro assemblies in the public API is provided below. Consult the online [API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference) for specific details of each assembly:
+A complete list of the ArcGIS Pro assemblies in the public API is provided below. Consult the online [API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference) for specific details of each assembly:
 
-#### Core
+#### Core Assemblies
 
 Core assemblies are located in the {ArcGIS Pro Installation folder}\bin.
 
@@ -78,7 +78,7 @@ ArcGIS.Desktop.Framework.dll        | Provides the application framework to incl
 ESRI.ArcGIS.ItemIndex.dll       | Provides functionality to create and work with Custom items.
 
 
-#### Extensions
+#### Extensions Assemblies
 
 Major subsystems within ArcGIS Pro are organized into units called extensions. Extension assemblies are located in the {ArcGIS Pro Installation folder}\bin\Extensions folder in their own individual subfolder. 
 Extension subfolder names are logically named for the unit of functionality they represent, for example, Mapping, Editing, Layout, and so on.
@@ -98,10 +98,11 @@ ArcGIS.Desktop.TaskAssistant.dll        | Provides the Tasks framework, allowing
 ArcGIS.Desktop.Workflow.Client.dll       | Provides functionality to retrieve job id and connection information for Workflow Manager.
 
 
-#### Extensions with no public API
+#### Extension Assemblies with no public API
 
 There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extensions subfolders) that do not have a public API. They are currently for Esri internal use only.
 
+* ArcGIS.Desktop.Analysis.dll
 * ArcGIS.Desktop.Analyst3D.dll
 * ArcGIS.Desktop.Assistant.dll
 * ArcGIS.Desktop.Aviation.dll
@@ -122,10 +123,12 @@ There are extension assemblies in {ArcGIS Pro Installation folder}\bin\Extension
 * ArcGIS.Desktop.Indoors.dll
 * ArcGIS.Desktop.Intelligence.dll
 * ArcGIS.Desktop.Intelligence.Common.dll
+* ArcGIS.Desktop.Intelligence.Resources.dll
 * ArcGIS.Desktop.LocationReferencing.dll
 * ArcGIS.Desktop.Maritime.dll
 * ArcGIS.Desktop.Metadata.dll
 * ArcGIS.Desktop.MotionImagery.dll
+* ArcGIS.Desktop.NationalImagery.dll
 * ArcGIS.Desktop.NeighborhoodExplorer.dll
 * ArcGIS.Desktop.NetworkAnalysis.Facility.dll
 * ArcGIS.Desktop.NetworkAnalysis.NetworkDiagrams.dll
@@ -143,7 +146,7 @@ The ArcGIS Pro Extensions NuGet contains all the Pro API assemblies needed to co
 
 To use the ArcGIS Pro Extensions NuGet, set the NuGet Package Management format setting in Visual Studio to be PackageReference.
 
-[ProGuide: ArcGIS Pro Extensions NuGet](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-ArcGIS-Pro-Extensions-NuGet)
+[ProGuide: ArcGIS Pro Extensions NuGet](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-ArcGIS-Pro-Extensions-NuGet.html)
 
 #### ArcGIS Pro Gdal NuGet
 
@@ -152,57 +155,63 @@ GDAL is a translator library for raster geospatial data formats that is released
 Starting at **3.6**, developers wanting to use GDAL in their addins can use the Esri.ArcGISPro.Gdal Nuget. Binding against the appropriate Esri.ArcGISPro.Gdal Nuget ensures your addin will be compatible with the underlying Gdal version in use by ArcGIS Pro.
 
  * Esri.ArcGISPro.Gdal.3.6.0.nupkg: Gdal version for 3.6: 3.11.3, .NET 8
+ * Esri.ArcGISPro.Gdal.3.7.0.nupkg: Gdal version for 3.7: 3.12.2, .NET 10
 
-## What's New for Developers at 3.6
+## What's New for Developers at 3.7
 
 #### 1. API enhancements
-At 3.6 you can take advantage of API enhancements for: <br/>
+At 3.7 you can take advantage of API enhancements for: <br/>
 
 **Knowledge Graph:**
-* Knowledge Graph analytical functions to include Centrality and Filtered Find Paths, FFP, computations.
-* Editing enhancements for adding relationships and provenance.
+* Enhancements for Adding, Updating, and Removing Link Chart content.
+* Investigation enhancements for accessing, adding, updating, and removing stored query definitions and stored FFP configurations.
+* Investigation enhancements for import and export of FFP configurations.
+* Creating and connecting to File-based Knowledge graphs.
+
 
 **3D Analyst:**
-* Selection of LAS points via a spatial filter.
+* LAS Class Code Editing.
+* Shape interpolation using Terrain Layers.
+* Polygon to Multipatch conversion using TIN and Terrain Layers.
 
 **Editing:**
-* Activation of default template without changing the current active tool.
-* Add Z vertex changes to sketch update/modified events.
-* Activate single workspace editing mode.
+* Support for building traverses in-memory from COGO measurements to calculate closure, perform adjustments and create features.  
+* Ability to load traverse courses into the traverse tool user interface
 
-**Framework:**
-* Support Side-by-Side loading of addins to support isolation.
-* Support addin sign-in using an Azure key vault.
-
-**Geometry:**
-* ProjectEx performance improvements.
-* Use of .gsb's (grid based files) for specifying geographic transformations.
+**Parcels:**
+* Addition of a geometry simplification function to remove vertices between tangent segments.
+* Addition of calculation functions for circular arc parameters.
 
 **Map Authoring:**
-* Add finer-grained control of layer properties with Bulk Layer Create via use of LayerCreationParams derived classes to set additional properties.
-* Addition of Feature drawing order functionality to the api.
-* Use of arcade expressions with class break renderers.
-* Use of non-recycling cursors for search.
-* Export map scene contents to glTF.
+* Programmatic update of per Map grid settings and visibility.
+* Layer editability check without starting an edit session.
+* Updates to Coordinate System control for Vertical Coordinate Systems.
 
-**Layout and Reports:**
-* Configure custom report templates.
+**Geodatabase:**
+* Extension methods for Post and Reconcile operations. These methods support Pro’s Undo/Redo operation stack.
+* Access to conflict information for traditional versioning.
 
-**Data Reviewer:**
-* Data quality workflows and related tools based on the Reviewer Workspace are deprecated. As a result, the Data Reviewer Assembly and Namespaces will be removed at an ArcGIS Pro 4.0, the next major release. Starting at 3.6, it is recommended that users migrate to ArcGIS Data Reviewer attribute rules-based workflows. [Learn more about migrating to attribute rules](https://www.esri.com/arcgis-blog/products/data-reviewer/data-management/migrating-to-attributes-rules-using-arcgis-data-reviewer/)
+**Utility Network:**
+* Support for a telecommunications domain network to model and manage telco assets and infrastructures.
 
-A complete list of the API enhancements is provided in the [API Changes section of the API Reference](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15120.html).
+**Framework/Application:**
+* Custom toolbars for view panes.
+* Addin Side by Side Loading into a Named Custom Load Context.
+* Addin digital signing with Azure.
+
+A complete list of the API enhancements is provided in the [API Changes section of the API Reference](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15120.html).
 
 #### 2. SDK Resources
 There are many ProConcepts, ProGuide, ProSnippets, and samples to help you get up and running with the new SDK features. Updates to the SDK Resources include, but are not limited to: 
-* [ProConcepts: Develop Add-ins with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-develop-addins-with-copilot)
-* [ProGuide: Writing an Add-in with Copilot](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-writing-an-addin-with-copilot)
-* [ProConcepts: Editing](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing)
-* [ProConcepts Geodatabase](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Geodatabase)
-* [ProConcepts: Map Authoring](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Map-Authoring)
-* [ProConcepts: 3D-Analyst Layers](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3D-Analyst-Layers)
-* [ProConcepts: Knowledge Graph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Knowledge-Graph)
-* [ProSnippets: Knowledge Graph](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets-KnowledgeGraph)
+* [ProGuide: Custom toolbars for view panes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Custom-toolbars-for-view-panes.html)
+* [ProConcepts: COGO](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-COGO.html)
+* [ProSnippets: COGO](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProSnippets-COGO.html)
+* [ProConcepts: Telecom Domain Network](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-Telecom-Domain-Network.html)
+* [ProConcepts: Editing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-Editing.html)
+* [ProConcepts: Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-Geodatabase.html)
+* [ProConcepts: Map Authoring](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-Map-Authoring.html)
+* [ProConcepts: 3D-Analyst Layers](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-3D-Analyst-Layers.html)
+* [ProConcepts: Knowledge Graph](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-Knowledge-Graph.html)
 * The [Pro Community Samples](https://github.com/Esri/arcgis-pro-sdk-community-samples) and [Snippets](https://github.com/Esri/arcgis-pro-sdk-snippets)
 
 #### ArcGIS Pro 3.3.3 and 3.4.1 Patches
@@ -220,11 +229,11 @@ ArcGIS Pro SDK for .NET can be downloaded and installed from within Visual Studi
 * ArcGIS Pro SDK for .NET (Utilities) 
 
 **Notes:**
-Moving to ArcGIS Pro 3.6 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install,
-1. Consult [Migrating from 2.x](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade#migrating-from-2x) if you want to install ArcGIS Pro 3.6 SDK and you are on 2.x, **_not_** 3.x.
-2. If you are migrating a 2.x add-in to 3.6 you can install the migration tool to help automate the conversion process. Moving from 2.x to 3.x is a **_breaking change_**. Refer to the migration guide [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) and  [ProGuide:.NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) for more details.
+Moving to ArcGIS Pro 3.7 SDK (or 3.0 SDK) from 2.x is not an upgrade. To install,
+1. Consult [Migrating from 2.x](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Installation-and-Upgrade.html#migrating-from-2x) if you want to install ArcGIS Pro 3.7 SDK and you are on 2.x, **_not_** 3.x.
+2. If you are migrating a 2.x add-in to 3.7 you can install the migration tool to help automate the conversion process. Moving from 2.x to 3.x is a **_breaking change_**. Refer to the migration guide [ProConcepts: 3.0 Migration Guide](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProConcepts-3.0-Migration-Guide.html) and  [ProGuide:.NET 10 Upgrade](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-NET-10-Upgrade.html) for more details.
 
-Read the [ProGuide: Installation and Upgrade](http://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Installation-and-Upgrade) for detailed installation instructions.
+Read the [ProGuide: Installation and Upgrade](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/conceptdocs/docs/ProGuide-Installation-and-Upgrade.html) for detailed installation instructions.
 
 ## Release notes
 
@@ -308,6 +317,7 @@ Package: proapp-sdk-migration.vsix
 ArcGIS Pro SDK for .NET (Migration) provides support to migrate ArcGIS Pro SDK 2.x extensions to ArcGIS Pro SDK 3.x for .NET. **Note:** When you migrate your add-in, the dekstopVersion attribute in your config.daml will be set to the current version of ArcGIS Pro installed.
 
 ### Previous versions
+* [ArcGIS Pro 3.6 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
 * [ArcGIS Pro 3.5 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.5.0.57366)
 * [ArcGIS Pro 3.4 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.4.0.55405)
 * [ArcGIS Pro 3.3 SDK for .NET](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.3.0.52636)
@@ -332,13 +342,13 @@ ArcGIS Pro SDK for .NET (Migration) provides support to migrate ArcGIS Pro SDK 2
 
 ## Resources
 
-* [API Reference online](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference)
-* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](http://github.com/Esri/arcgis-pro-sdk-snippets).
-* <a href="https://pro.arcgis.com/en/pro-app/sdk/" target="_blank">ArcGIS Pro SDK for .NET (pro.arcgis.com)</a>
-* [arcgis-pro-sdk-community-samples](http://github.com/Esri/arcgis-pro-sdk-community-samples)
-* [ArcGIS Pro DAML ID Reference](http://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
-* [FAQ](http://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
-* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.6.0.59527)
+* [API Reference online](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference)
+* [ProSnippets: ready-made snippets of code for your ArcGIS Pro add-ins.](https://github.com/Esri/arcgis-pro-sdk-snippets).
+* <a href="https://doc.esri.com/en/arcgis-pro/latest/sdk/" target="_blank">ArcGIS Pro SDK for .NET (doc.esri.com)</a>
+* [arcgis-pro-sdk-community-samples](https://github.com/Esri/arcgis-pro-sdk-community-samples)
+* [ArcGIS Pro DAML ID Reference](https://github.com/Esri/arcgis-pro-sdk/wiki/ArcGIS-Pro-DAML-ID-Reference)
+* [FAQ](https://github.com/Esri/arcgis-pro-sdk/wiki/FAQ)
+* [ArcGIS Pro SDK icons](https://github.com/Esri/arcgis-pro-sdk/releases/tag/3.7.0.1901)
 
 <p align = center><a href="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png" target="_blank">
   <img align="center" src="https://Esri.github.io/arcgis-pro-sdk/images/Home/Image-of-icons-first.png"/>

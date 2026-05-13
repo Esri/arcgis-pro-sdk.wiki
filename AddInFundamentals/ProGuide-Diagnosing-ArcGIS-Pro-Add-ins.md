@@ -1,16 +1,19 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
-Organization:  Esri, http://www.esri.com  
-Date:          10/30/2025  
-ArcGIS Pro:    3.6  
-Visual Studio: 2022  
+Organization:  Esri, https://www.esri.com  
+Date:          04/20/2026  
+ArcGIS Pro:    3.7  
+Visual Studio: 2026  
 ```
 
 
 In this guide, you'll find solutions to the following issues sometimes encountered when developing with ArcGIS Pro addins:
 
+* [3.3 - 3.6 Add-in does not compile in ArcGIS Pro 3.7](#33---36-add-in-does-not-compile-in-arcgis-pro-37)
+* [Compiling in 3.7 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error](#compiling-in-37-gives-me-a-the-specified-runtimeidentifier-win10-x64-is-not-recognized-error)
+* [Changing the NuGet package to 3.7 gives me a "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" error](#changing-the-nuget-package-to-37-gives-me-a-nu1202-package-esriarcgisproextensions30-is-not-compatible-error)
 * [3.0 - 3.2 Add-in does not compile in ArcGIS Pro 3.3](#30---32-add-in-does-not-compile-in-arcgis-pro-33)
 * [Compiling in 3.3 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error](#compiling-in-33-gives-me-a-the-specified-runtimeidentifier-win10-x64-is-not-recognized-error)
 * [Changing the NuGet package to 3.3 gives me a "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" error](#changing-the-nuget-package-to-33-gives-me-a-nu1202-package-esriarcgisproextensions30-is-not-compatible-error)
@@ -28,6 +31,46 @@ In this guide, you'll find solutions to the following issues sometimes encounter
   * [View the DAML elements loaded at startup: dumpcombineddaml](ProGuide-Command-line-switches-for-ArcGISPro.exe#view-the-daml-elements-loaded-at-startup)
   * [Enable dynamic mode event logging: enablediagnostics](ProGuide-Command-line-switches-for-ArcGISPro.exe#enable-dynamic-mode-event-logging)
 
+
+## 3.3 - 3.6 Add-in does not compile in ArcGIS Pro 3.7
+
+If you are seeing errors similar to the following:
+
+```xml
+Error	CS1705
+Assembly 'ArcGIS.Desktop.Framework' with identity 'ArcGIS.Desktop.Framework, Version=13.3.7.0, Culture=neutral, 
+   PublicKeyToken=8fc3cc631e44ad86' uses 'System.Runtime, Version=10.0.0.0, Culture=neutral, 
+   PublicKeyToken=b03f5f7f11d50a3a' which has a higher version than referenced assembly 'System.Runtime' 
+   with identity 'System.Runtime, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'  
+   "YourProjectName here" ...
+```
+
+Change your target framework to .NET 10. At 3.7, ArcGIS Pro has moved to .NET 10.0. Consult [ProGuide NET 10 Upgrade](ProGuide-NET-10-Upgrade) for more information
+
+## Compiling in 3.7 Gives me a "The specified RuntimeIdentifier win10-x64 is not recognized" error 
+
+With .NET 10, you may need to change the value of your .csproj or .vbproj `<RuntimeIdentifier>`. Open your .csproj and ensure the following lines show the correct content. Change as needed:
+
+```xml
+<TargetFramework>net8.0-windows</TargetFramework>
+<!--RuntimeIdentifier>win10-x64</RuntimeIdentifier --><!-- old - note win"10"-x64 -->
+<RuntimeIdentifier>win-x64</RuntimeIdentifier><!-- new - "win10-x64" was changed to "win-x64" -->
+
+```
+
+Consult [ProGuide NET 8 Upgrade](ProGuide-NET-8-Upgrade) for more information
+
+## Changing the NuGet package to 3.7 gives me a "NU1202 Package Esri.ArcGISPro.Extensions30 is not compatible" error
+
+When changing the NuGet package reference at 3.7, I get the following error:
+
+```xml
+Error	NU1202	Package Esri.ArcGISPro.Extensions30 3.7.0.xxxx is not compatible with net10.0-windows7.0 
+(.NETCoreApp,Version=v8.0). Package Esri.ArcGISPro.Extensions30 3.7.0.xxxx supports: net10.0-windows7.0 
+(.NETCoreApp,Version=v8.0) AcmeAddin C:\Users\tester\source\AcmeAddin\AcmeAddin.csproj
+```
+
+You need to change your target framework to .NET 10. At 3.7, ArcGIS Pro has moved to .NET 10.0. Consult [ProGuide NET 10 Upgrade](ProGuide-NET-10-Upgrade) for more information
 
 ## 3.0 - 3.2 Add-in does not compile in ArcGIS Pro 3.3
 
@@ -190,7 +233,7 @@ Consult [ProGuide Content and Image Resources, Image Content](ProGuide-content-a
 ### Issue  
 When you compile an add-in project, you get a warning in Visual Studio that says "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
 
-![default-assembly.png](https://Esri.github.io/arcgis-pro-sdk//images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
+![default-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
 
 ### Cause   
 The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly using the defaultAssembly attribute. If the assembly does not exist in the add-in package (.esriAddInX file), a warning appears in Visual Studio when the add-in is compiled.

@@ -1,12 +1,12 @@
   
-```
+```text
 Language:              C#  
 Subject:               Framework  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/7/2025  
-ArcGIS Pro:            3.6  
-Visual Studio:         2022  
+Date:                  4/30/2026  
+ArcGIS Pro:            3.7  
+Visual Studio:         2026  
 ```
 
 <!-- Auto generated page: manually modify below after the Manually Modify comment tag -->
@@ -23,6 +23,34 @@ IPlugInWrapper wrapper = FrameworkApplication.GetPlugInWrapper("esri_editing_Sho
 ```
 
 ## ArcGIS Pro status
+
+### Determine if the system is in airplane mode
+```csharp
+bool isInAirplaneMode = ArcGIS.Core.SystemCore.Connectivity.IsInAirplaneMode();
+```
+
+### Determine if the system is a mobile device e.g. a laptop or tablet vs a desktop
+```csharp
+bool isMobileDevice = ArcGIS.Core.SystemCore.Connectivity.IsMobileDevice();
+```
+
+### Determine the system's internet connection status
+```csharp
+var connectionStatus = ArcGIS.Core.SystemCore.Connectivity.GetInternetConnectionStatus();
+
+  switch (connectionStatus)
+  {
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusPublic:
+      // The system has an active public connection.
+      break;
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusPrivate:
+      // The system does have an active private connection.
+      break;
+    case ArcGIS.Core.SystemCore.Connectivity.ConnectionStatus.statusDisconnected:
+      // The system's internet connection status is disconnected.
+      break;
+  }
+```
 
 ### Determine if the application is busy
 ```csharp
@@ -68,30 +96,6 @@ FrameworkApplication.ActivateTab("esri_mapping_insertTab");
     FrameworkApplication.State.Activate("someState");
   else
     FrameworkApplication.State.Deactivate("someState");
-```
-
-# ArcGIS Pro status
-
-### Determine if the application is busy
-```csharp
-// The application is considered busy if a task is currently running on the main worker thread or any 
-  // pane or dock pane reports that it is busy or initializing.   
-
-  // Many Pro styles (such as Esri_SimpleButton) ensure that a button is disabled when FrameworkApplication.IsBusy is true
-  // You would use this property to bind to the IsEnabled property of a control (such as a listbox) on a dockpane or pane in order
-  // to disable it from user interaction while the application is busy. 
-
-  bool isbusy = FrameworkApplication.IsBusy;
-```
-
-### Get the Application main window
-```csharp
-Window window = Application.Current.MainWindow;
-
-  // center it
-  Rect rect = SystemParameters.WorkArea;
-  Application.Current.MainWindow.Left = rect.Left + (rect.Width - Application.Current.MainWindow.ActualWidth) / 2;
-  Application.Current.MainWindow.Top = rect.Top + (rect.Height - Application.Current.MainWindow.ActualHeight) / 2;
 ```
 
 ### Close ArcGIS Pro
@@ -219,7 +223,7 @@ double left = 250; //Window's left edge, in relation to the desktop
   result = [""]; // Default case
 ```
 
-# ArcGIS Pro panes and dockpanes
+## ArcGIS Pro panes and dockpanes
 
 ### Close a specific pane
 ```csharp
@@ -315,6 +319,26 @@ var pane = FrameworkApplication.DockPaneManager.Find(dockPaneID);
   DockpaneViewModel vm = FrameworkApplication.DockPaneManager.Find(dockPaneID) as DockpaneViewModel;
 ```
 
+### How to subscribe and unsubscribe to events when the dockpane is visible or hidden
+```csharp
+// Override the OnShow method of a dockpane to subscribe and unsubscribe to events
+  if (isVisible && _eventToken == null) // Subscribe to event when dockpane is visible
+  {
+    _eventToken = MapSelectionChangedEvent.Subscribe(OnMapSelectionChangedEvent);
+  }
+
+  if (!isVisible && _eventToken != null) // Unsubscribe as the dockpane closes.
+  {
+    MapSelectionChangedEvent.Unsubscribe(_eventToken);
+    _eventToken = null;
+  }
+
+  void OnMapSelectionChangedEvent(MapSelectionChangedEventArgs obj)
+  {
+    MessageBox.Show("Selection has changed");
+  }
+```
+
 ## ArcGIS Pro addins
 
 ### Get Information on the Currently Installed Add-ins
@@ -347,7 +371,7 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
   MessageBox.Show(sb.ToString(), "Addin Infos");
 ```
 
-# ArcGIS Pro backstage
+## ArcGIS Pro backstage
 
 ### Open the Backstage tab
 ```csharp
@@ -355,7 +379,7 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
   FrameworkApplication.OpenBackstage("esri_core_aboutTab");
 ```
 
-# ArcGIS Pro theme
+## ArcGIS Pro theme
 
 ### Access the current theme
 ```csharp
@@ -377,7 +401,7 @@ var addin_infos = FrameworkApplication.GetAddInInfos();
   }
 ```
 
-# ArcGIS Pro messages and notifications
+## ArcGIS Pro messages and notifications
 
 ### Display a Pro MessageBox
 ```csharp
@@ -396,7 +420,7 @@ Notification notification = new()
   FrameworkApplication.AddNotification(notification);
 ```
 
-# ArcGIS Pro tooltips and tools
+## ArcGIS Pro tooltips and tools
 
 ### Change a buttons caption or image
 ```csharp
@@ -463,7 +487,7 @@ ArcGIS.Desktop.Framework.Events.ActiveToolChangedEvent.Unsubscribe((args) =>
   });
 ```
 
-# ArcGIS Pro progress indicators
+## ArcGIS Pro progress indicators
 
 ### Progressor - Simple and non-cancelable
 ```csharp

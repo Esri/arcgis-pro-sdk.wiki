@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET.
@@ -13,7 +13,7 @@ This ProGuide explains how to install and uninstall ArcGIS Pro SDK for .NET.
 ##### In this topic
 
 * [Install ArcGIS Pro SDK for .NET](#install-arcgis-pro-sdk-for-net)
-  * [Upgrade to .NET 8.0](#upgrade-to-net-80)
+  * [Upgrade to .NET 10.0](#upgrade-to-net-100)
   * [Migrating from 2.x](#migrating-from-2x)
 * [Upgrade ArcGIS Pro SDK for .NET](#upgrade-arcgis-pro-sdk-for-net)  
 * [Uninstall ArcGIS Pro SDK for .NET](#uninstall-arcgis-pro-sdk-for-net)
@@ -28,9 +28,9 @@ ArcGIS Pro SDK for .NET provides the following 3 Visual Studio extensions (.vsix
 
 You do not need administrative access or elevated user permissions to install ArcGIS Pro SDK for .NET. 
 
-#### Visual Studio 2022
+#### Visual Studio 2026
 
-Pro SDK for .NET extensions can be integrated into Visual Studio 2022 **v17.13 or higher** only. ArcGIS Pro 3.3 (and higher versions) SDK requires **.NET 8** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
+Pro SDK for .NET extensions can be integrated into Visual Studio 2026 **v18.4.1 or higher** only. ArcGIS Pro 3.7 (and higher versions) SDK requires **.NET 10** or [better](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Refer to the [Requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) section of the wiki for a detailed list of requirements to work with the SDK.  
 
 ## Install ArcGIS Pro SDK for .NET
 
@@ -49,20 +49,21 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
      ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-2.png "ArcGIS Pro SDK Install")    
 1. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio.  
     * Access the **Create New Project** option from the Visual Studio start window.   
-    ![CreateNewProject_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject_VS2019.png "Create New Project")  
+    ![CreateNewProject.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject.png "Create New Project")  
     Filter all the available Project templates by using custom **ArcGIS Pro SDK** _Project Type_ Filter.  You should see ArcGIS Pro SDK templates. 
-    ![ArcGIS_Pro_Addins_VS2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins_VS2019.png "ArcGIS Pro SDK templates filter") 
+    ![ArcGIS_Pro_Addins.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins.png "ArcGIS Pro SDK templates filter") 
+<br/>
 Note: After installation, the Manage Extensions dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro SDK for .NET packages.
 
 See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Build-Your-First-Add-in) to learn how to create add-ins to customize and extend ArcGIS Pro.  
 
-### Upgrade to .NET 8.0
+### Upgrade to .NET 10.0
 
-Starting at release 3.3, ArcGIS Pro moved to .NET 8, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2022 to version 17.13+ and .NET 6 to .NET 8. Consult the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade) for more information.
+Starting at release 3.7, ArcGIS Pro moved to .NET 10.0, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is **_not_** a breaking change but will require an update of Visual Studio 2026 to version 18.4.1+ and .NET 8 to .NET 10.0. Consult the [ProGuide: .NET 10 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade) for more information.
 
 ### Migrating from 2.x
 
-If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 8 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-8-Upgrade), as necessary, to re-compile on Pro 3.3+ and .NET 8.
+If you have an addin created using version 2.x and the .NET Framework, follow the procedure in the [ProConcepts: 3.0 Migration Guide](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-3.0-Migration-Guide) to convert your project to Pro 3.0+ and .NET 6+ (from .NET Framework) **_first_** and _then_ follow the procedure in the [ProGuide: .NET 10.0 Upgrade](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-NET-10-Upgrade), as necessary, to re-compile on Pro 3.7+ and .NET 10.0.
 
 ## Upgrade ArcGIS Pro SDK for .NET
 
@@ -97,6 +98,6 @@ If you do not have the **Automatically update extensions** option checked in Vis
 
 You can share ArcGIS Pro SDK for .NET by posting the VSIX  packages to a private gallery on the intranet for your organization.  Use the instructions from Visual Studio's [Private Galleries](https://docs.microsoft.com/en-us/visualstudio/extensibility/private-galleries) documentation to set up your own portal from which your users can install ArcGIS Pro SDK for .NET.
 
-You can download ArcGIS Pro SDK for .NET from "My Esri" (http://my.esri.com) or from [Visual Studio Marketplace](https://marketplace.visualstudio.com/).
+You can download ArcGIS Pro SDK for .NET from "My Esri" (https://my.esri.com) or from [Visual Studio Marketplace](https://marketplace.visualstudio.com/).
 
  

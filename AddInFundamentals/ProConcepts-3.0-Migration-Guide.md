@@ -1,13 +1,13 @@
-ArcGISPro 3.0 is a breaking change release. The 3.0 API breaking changes and migration procedure for 2.x add-ins, configurations, core host applications, and plugin datasource extensions are discussed within this document. The migration procedures in this document apply to migrating a 2.x addin to any 3.x release.
+ArcGISPro 3.0 is a breaking change release. The 3.0 API breaking changes and migration procedure for 2.x add-ins, configurations, core host applications, and plugin datasource extensions are discussed within this document. The migration procedures in this document apply to migrating a 2.x add-in to any 3.x release.
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 ********
@@ -17,7 +17,7 @@ Visual Studio: 2022
 * [Overview](#overview)
   * [Pro Document Version Change](#pro-document-version-change)
   * [Forwards Compatibility](#forwards-compatibility)
-  * [Registering addins](#registering-addins)
+  * [Registering add-ins](#registering-add-ins)
   * [Add-in and Configuration Does Not Load](#add-in-and-configuration-does-not-load)
   * [Build Server use of ArcGISSignAddIn.exe](#build-server-use-of-arcgissignaddinexe)
 * [Migrating to Pro 3.0](#migrating-to-pro-30)
@@ -70,37 +70,39 @@ Visual Studio: 2022
 ## Overview  
 
 At 3.0, ArcGIS Pro moved to .NET **6**, Microsoft's latest version of .NET (formerly known as ".NET Core") with Long Term Support, LTS. This is a breaking release change meaning that:
-  * Addins, configurations, plugin datasources, and core host applications compiled on version 2.x of Pro will not **work** with Pro 3.0 or better
+  * Add-ins, configurations, plugin datasources, and core host applications compiled on version 2.x of Pro will not **work** with Pro 3.0 or better
   * The public APIs (of Pro) are subject to **_change_**
   * The major version increment of Pro is changing from 2.x to 3.x.
 
 Note: At ArcGIS Pro **3.3**, Pro moved to .NET 8 from .NET 6. If you are migrating from Pro 2.x at ArcGIS Pro 3.3+, then, generally speaking, substitute .NET **8** for occurrences of .NET 6 within the procedures described in this document.
 
+Note: At ArcGIS Pro **3.7**, Pro moved to .NET 10 from .NET 8. If you are migrating from Pro 3.3 at ArcGIS Pro 3.7+, then, generally speaking, substitute .NET **10** for occurrences of .NET 8 within the procedures described in this document.
+
 ### Pro Document Version Change
 
-At ArcGIS Pro 3.0, the document version of ArcGIS Pro Projects, project templates, packages, layer and map files (.aprx, .ppkx, .aptx, .pagx, .lyrx, .mapx, etc.) was also changed to 3.0. Any project, template, package, etc. created or _saved_ using ArcGIS Pro 3.0 will be saved with a document version of 3.0. This includes a file, package, template, etc. with a document version of 2.x opened in 3.0. Consult the [ArcGIS Pro migration help topic](https://pro.arcgis.com/en/pro-app/latest/get-started/migrate-2x-to-3.htm) in the Pro help for more detailed information.
+At ArcGIS Pro 3.0, the document version of ArcGIS Pro Projects, project templates, packages, layer and map files (.aprx, .ppkx, .aptx, .pagx, .lyrx, .mapx, etc.) was also changed to 3.0. Any project, template, package, etc. created or _saved_ using ArcGIS Pro 3.0 will be saved with a document version of 3.0. This includes a file, package, template, etc. with a document version of 2.x opened in 3.0. Consult the [ArcGIS Pro migration help topic](https://doc.esri.com/en/arcgis-pro/latest/get-started/migrate-2x-to-3.html) in the Pro help for more detailed information.
 
 Note: Map, Layout, and Layer (.mapx, .pagx, .lyrx) and packages (.mpkx, .lpkx), created at 2.x, can be read by public API at 3.0 **with no changes**. This is covered in the [Map, Layout, and Layer Files and Packages](#map-layout-and-layer-files-and-packages) section of this document.
 
 ### Forwards Compatibility
 
-Addins, configurations, and plugin datasources are forwards compatible across **minor releases** of Pro only. They are not forwards compatible across major releases. As the move from 2.9 to 3.0 is a **major** release, addins, configurations, plugin datasources, and core host applications compiled against a 2.x version of Pro must be **migrated** to Pro 3.x and **recompiled**.
+Add-ins, configurations, and plugin datasources are forwards compatible across **minor releases** of Pro only. They are not forwards compatible across major releases. As the move from 2.9 to 3.0 is a **major** release, add-ins, configurations, plugin datasources, and core host applications compiled against a 2.x version of Pro must be **migrated** to Pro 3.x and **recompiled**.
 
 The migration procedure is detailed below in the [Migrating to Pro 3.0](#migrating-to-pro-30) section.
 
-### Registering addins
+### Registering add-ins
 
-Attempting to register a 2.x addin, configuration, or plugin datasource against Pro 3.x will fail though it will still be deployed. RegisterAddin.exe will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
+Attempting to register a 2.x add-in, configuration, or plugin datasource against Pro 3.x will fail though it will still be deployed. RegisterAddin.exe will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
 
-![reg-addin-failed.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/reg-addin-failed.png "Register Addin Failed")
+![reg-addin-failed.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/reg-addin-failed.png "Register Add-In Failed")
 
 Proceeding with the installation deploys the archive file to the respective folder but when Pro starts it will not be loaded.
 
 ### Add-in and Configuration Does Not Load
 
-In many cases you may already have add-ins or configurations installed on your machine from a 2.x release when you upgrade Pro to 3.x. When you run Pro, previously installed addins, configurations, and plugin datasources from a 2.x release will not load in Pro 3.x. Any add-in that is incompatible with the current release will be shown as disabled on the Add-in Manager backstage tab of Pro. The add-ins must be [migrated to Pro 3.0](#migrating-to-pro-30) or better before they can be loaded. The same is true for configurations, plugin datasources, and core host applications*.
+In many cases you may already have add-ins or configurations installed on your machine from a 2.x release when you upgrade Pro to 3.x. When you run Pro, previously installed add-ins, configurations, and plugin datasources from a 2.x release will not load in Pro 3.x. Any add-in that is incompatible with the current release will be shown as disabled on the Add-in Manager backstage tab of Pro. The add-ins must be [migrated to Pro 3.0](#migrating-to-pro-30) or better before they can be loaded. The same is true for configurations, plugin datasources, and core host applications*.
 
-![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
+![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Add-In Did Not Load")
 
 &#42;Core host applications must be migrated but they are not loaded by, nor registered with, Pro.
 
@@ -112,15 +114,15 @@ At 3.x, to sign the add-in using ArcGISSignAddIn.exe, _now_ copy ArcGISSignAddIn
 
 ## Migrating to Pro 3.0
 
-Any 2.x Addins, configurations, plugin datasources, and core host application must be migrated to Pro 3.x before they can be run in (or on) the Pro application. The process of _migration_ is the main subject of this document and generally follows a two-step process:
-  1. Addins, configurations, plugin datasources, and core host applications must be converted from .NET Framework 4.x to .NET 6
-  1. Addins, configurations, plugin datasources, and core host applications must be recompiled against 3.x and resulting compilation errors (from API breaking changes) must be fixed.
+Any 2.x Add-ins, configurations, plugin datasources, and core host application must be migrated to Pro 3.x before they can be run in (or on) the Pro application. The process of _migration_ is the main subject of this document and generally follows a two-step process:
+  1. Add-ins, configurations, plugin datasources, and core host applications must be converted from .NET Framework 4.x to .NET 6
+  1. Add-ins, configurations, plugin datasources, and core host applications must be recompiled against 3.x and resulting compilation errors (from API breaking changes) must be fixed.
 
-For the remainder of this document the 4 extensibility patterns of Pro - Addins, configurations, plugin datasources, and core host applications - will be collectively referred to as "addins" unless there is a particular nuance or idiosyncracy of one of the extensibility patterns that requires it be specifically mentioned for particular attention.
+For the remainder of this document the 4 extensibility patterns of Pro - Add-ins, configurations, plugin datasources, and core host applications - will be collectively referred to as "add-ins" unless there is a particular nuance or idiosyncrasy of one of the extensibility patterns that requires it be specifically mentioned for particular attention.
 
 ### Install Pro and the Pro SDK for 3.x
 
-To migrate your addins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK vsixs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+To migrate your add-ins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK VSIXs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
@@ -130,24 +132,24 @@ Some things to keep in mind: ArcGIS Pro 3.x SDKs require Visual Studio 2022. Mak
 
 ### Step 1 Conversion
 
-Migration to Pro 3.x begins by converting your Addins from the .NET Framework to .NET 6. It is perfectly acceptable to migrate your addin to .NET 6 **by hand**. In this case, simply use the Pro SDK Templates to create a new addin (or configuration, or plugin, or corehost) project and copy over relevant source files, 3rd party dependencies (updated as needed to support .NET), Nuget references, etc. to re-construct a 3.x version of your 2.x project. This may be desirable if your addin has particular idiosyncracies or special settings that require manual reconfiguring for .NET. Otherwise, use the "Pro Migrate Project" utility which is the focus of the rest of this particular section.
+Migration to Pro 3.x begins by converting your Add-ins from the .NET Framework to .NET 6. It is perfectly acceptable to migrate your add-in to .NET 6 **by hand**. In this case, simply use the Pro SDK Templates to create a new add-in (or configuration, or plugin, or corehost) project and copy over relevant source files, 3rd party dependencies (updated as needed to support .NET), NuGet references, etc. to re-construct a 3.x version of your 2.x project. This may be desirable if your add-in has particular idiosyncrasies or special settings that require manual reconfiguring for .NET. Otherwise, use the "Pro Migrate Project" utility which is the focus of the rest of this particular section.
 
-Note: addin developers should make whatever backups or copies of the pre-converted project as they require before running the conversion utility. Run **Pro Fix References** (from the proapp-sdk-utilities.vsix) to update the assembly paths within your 2.x .csproj/.vbproj _before_ running the migration tool if the addin assembly paths need to be updated (e.g. you copied the 2.x addin from another machine).
+Note: add-in developers should make whatever backups or copies of the pre-converted project as they require before running the conversion utility. Run **Pro Fix References** (from the proapp-sdk-utilities.vsix) to update the assembly paths within your 2.x .csproj/.vbproj _before_ running the migration tool if the add-in assembly paths need to be updated (e.g. you copied the 2.x add-in from another machine).
 
 To install "Pro Migrate Project", run the "proapp-sdk-migration.vsix" that comes with the Pro SDK at 3.0 and 3.1. This will add the utility to the Visual Studio 2022 project context menu (alongside the other Pro SDK context menu options). 
 
 ![MigrateUtility.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility.png "Migration Utility")
 
-To run the migration utility, open the respective addin, configuration, plugin datasource, or core host application project in Visual Studio **2022**. Next, right-click and run the "Pro Migrate Project" option to convert the addin project (whether addin, configuration, plugin datasource, or core host application) to .NET 6. The conversion utility can be used to convert both C# and VB.Net 2.x addin projects. 
+To run the migration utility, open the respective add-in, configuration, plugin datasource, or core host application project in Visual Studio **2022**. Next, right-click and run the "Pro Migrate Project" option to convert the add-in project (whether add-in, configuration, plugin datasource, or core host application) to .NET 6. The conversion utility can be used to convert both C# and VB.Net 2.x add-in projects. 
 
 When the "Pro Migrate Project" conversion utility is run it prompts the user as to whether or not they want to proceed:
 
 ![MigrateUtility_YesNo.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility_YesNo.png "Migration Utility Yes No")
 
-Assuming "Yes" is selected, the conversion utility performs the relevant conversion of the addin project to .NET 6. The user should acknowledge the "migration completed successfully" prompt and click "Reload" on the Visual Studio prompt to reload the project. Post conversion:
+Assuming "Yes" is selected, the conversion utility performs the relevant conversion of the add-in project to .NET 6. The user should acknowledge the "migration completed successfully" prompt and click "Reload" on the Visual Studio prompt to reload the project. Post conversion:
 
 * The target framework will have been changed to .NET 6.0
-* The output addin .csproj or .vbproj will be converted to .NET project format (which is significantly different from the .NET Framework format)
+* The output add-in .csproj or .vbproj will be converted to .NET project format (which is significantly different from the .NET Framework format)
   * The project References folder will have been changed to a .NET Dependencies folder
 * The `desktopVersion` attribute in the Config.daml will have been changed to 3.x
 * For plugins, the `version` attribute will have been changed to 3.x
@@ -161,29 +163,29 @@ Assuming "Yes" is selected, the conversion utility performs the relevant convers
 
 At the conclusion of the migration, a migration status report (in both an html and txt format) will have been added to the Visual Studio project TOC. Review the migration status report for any outstanding conversion issues the migrate tool identified that need to be resolved by hand. For example, updating the Pro SDK Nuget reference to 3.x.
 
-&#42;Any Addins making use of 3rd party Nuget packages or particular custom or non-Microsoft .NET Framework libraries and dlls in their 2.x Visual Studio projects will have to make whatever changes may be needed to reference appropriate .NET 6 equivalents **by hand**.
+&#42;Any Add-ins making use of 3rd party Nuget packages or particular custom or non-Microsoft .NET Framework libraries and dlls in their 2.x Visual Studio projects will have to make whatever changes may be needed to reference appropriate .NET 6 equivalents **by hand**.
 
-Before and After conversion view of the Visual Studio TOC of a 2.x Addin:
+Before and After conversion view of the Visual Studio TOC of a 2.x Add-In:
 
-![addin-before-after2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-before-after2.png "Addin Before and After Conversion")
+![addin-before-after2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-before-after2.png "Add-in Before and After Conversion")
 
 ### Conversion Notes
 
-Additional notes concerning addin conversion.
+Additional notes concerning add-in conversion.
 
 #### Target Framework
 
-The target framework of addin .csproj's and .vbproj's must be changed to .NET 6 from which ever version of .NET Framework it is currently using at 2.x (most likely .NET Framework version 4.8). The Pro Migrate Project utility will automatically change the target framework for you, otherwise it will need to be changed by hand*. 
+The target framework of add-in .csproj's and .vbproj's must be changed to .NET 6 from which ever version of .NET Framework it is currently using at 2.x (most likely .NET Framework version 4.8). The Pro Migrate Project utility will automatically change the target framework for you, otherwise it will need to be changed by hand*. 
 
-&#42;There are structural differences between a Visual Studio .NET Framework project and a Visual Studio .NET (or ".NET Core") project. It may be that, if you choose not to use the Pro Migrate Project utility, you have to make a new Visual Studio 2022 addin project with the .NET 6 target framework set and then copy the relevant 2.x addin content "over" manually. 
+&#42;There are structural differences between a Visual Studio .NET Framework project and a Visual Studio .NET (or ".NET Core") project. It may be that, if you choose not to use the Pro Migrate Project utility, you have to make a new Visual Studio add-in project with the .NET 6 target framework set and then copy the relevant 2.x add-in content "over" manually. 
 
 #### Config.daml desktopVersion and Config.xml version Attributes
 
-Addins and configurations created prior to 3.0 will have a `desktopVersion` value in their Config.daml of 2.9 or less. Plugin datasources created prior to 3.0 will have a `version` attribute on the `<Target ...>` element in their Config.xml of 2.9 or less. The conversion utility will change the Config.daml `desktopVersion` and Config.xml `version` (for plugin datasources) to 3.x, otherwise these changes must be made by hand.
+Add-ins and configurations created prior to 3.0 will have a `desktopVersion` value in their Config.daml of 2.9 or less. Plugin datasources created prior to 3.0 will have a `version` attribute on the `<Target ...>` element in their Config.xml of 2.9 or less. The conversion utility will change the Config.daml `desktopVersion` and Config.xml `version` (for plugin datasources) to 3.x, otherwise these changes must be made by hand.
 
 Refer to [Pro Concepts Advanced Topics, Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for more information on versioning.
 
-Additionally, if you are using the Pro Migrate Project utility to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
+Additionally, if you are using the Pro Migrate Project utility to migrate a 2.x add-in to **3.2**, the desktopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the desktopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
 
 ```xml
 <AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743"
@@ -216,7 +218,7 @@ Config.xml
 
 #### AddinContent
 
-At 3.0 and better, the custom Visual Studio build action **AddinContent** is no longer supported. To embed custom content within the addin archive, addins should use the built-in build action **Content** instead. 
+At 3.0 and better, the custom Visual Studio build action **AddinContent** is no longer supported. To embed custom content within the add-in archive, add-ins should use the built-in build action **Content** instead. 
 
 ![addin-content2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-content2.png "AddinContent type deprecated")
 
@@ -236,9 +238,9 @@ The Pro SDK "Pro Migrate Project" tool will automatically convert AddinContent t
 
 #### Target "AfterBuild"
 
-If your addin or configuration is using a `<Target Name="AfterBuild" ...>` element within your .csproj or .vbproj &#40;i.e. as documented in the [ProGuide Digitally Signed Addins and Configrations](ProGuide-Digitally-signed-add-ins-and-configurations) for **2.x**&#41; then _that_ Target element will be changed from: `<Target Name="AfterBuild" DependsOnTargets="PackageArcGISContents">` to `<Target Name="SignAddIn" AfterTargets="PackageArcGISContents">`. This change is likewise reflected in the previously mentioned ProGuide for 3.x.
+If your add-in or configuration is using a `<Target Name="AfterBuild" ...>` element within your .csproj or .vbproj &#40;i.e. as documented in the [ProGuide Digitally Signed Add-ins and Configurations](ProGuide-Digitally-signed-add-ins-and-configurations) for **2.x**&#41; then _that_ Target element will be changed from: `<Target Name="AfterBuild" DependsOnTargets="PackageArcGISContents">` to `<Target Name="SignAddIn" AfterTargets="PackageArcGISContents">`. This change is likewise reflected in the previously mentioned ProGuide for 3.x.
 
-All other `<Target ...>` elements are copied over unchanged. The contents of **all** Target elements, to include the above mentioned `<Target Name="AfterBuild" ...>`, are also copied over unchanged (eg any `<Exec ...>` elements). These may or may not need to be modified by hand depending on the idiosyncracies of the Target content itself relevant to .NET.
+All other `<Target ...>` elements are copied over unchanged. The contents of **all** Target elements, to include the above mentioned `<Target Name="AfterBuild" ...>`, are also copied over unchanged (eg any `<Exec ...>` elements). These may or may not need to be modified by hand depending on the idiosyncrasies of the Target content itself relevant to .NET.
 
 For more information on the use of a Target element with MSBuild consult [Target Element - MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/target-element-msbuild?view=vs-2022)
 
@@ -276,7 +278,7 @@ When adding a new Resource Dictionary at 3.x via the Visual Studio 2022 item tem
 
 #### 3rd Party References and Non-Esri DLLs
 
-The migration tool cannot discern if a given DLL reference is compatible with .NET or not. Therefore all 3rd party references (i.e. non-Esri) are excluded from the converted .csproj/.vbproj. The addin developer should add the relevant references back to the converted project by hand. Developers may also have to similarily add back in Nuget package references for the same reason.
+The migration tool cannot discern if a given DLL reference is compatible with .NET or not. Therefore all 3rd party references (i.e. non-Esri) are excluded from the converted .csproj/.vbproj. The add-in developer should add the relevant references back to the converted project by hand. Developers may also have to similarly add back in Nuget package references for the same reason.
 
 #### NotUsed Files
 
@@ -284,11 +286,11 @@ In .NET 6 and Visual Studio 2022, all source files in the project folder are aut
 
 #### Copy Local Not Working
 
-Copy Local is not working correctly with Microsoft Visual Studio 2022 versions 17.1.6 or earlier. In ArcGIS Pro, we use a setting of "CopyLocal=No" to prevent ArcGIS Pro assemblies being written out into the adding archive. Essentially, we do not want the Pro assembly references to be written out to the addin assembly cache at runtime. Instead, we want the addin to use the Pro assemblies that the Pro application has already loaded (from the Pro bin folder). Additionally, "CopyLocal=No" drastically reduces the size of the addin archive as the assemblies are not included in it.
+Copy Local is not working correctly with Microsoft Visual Studio 2022 versions 17.1.6 or earlier. In ArcGIS Pro, we use a setting of "CopyLocal=No" to prevent ArcGIS Pro assemblies being written out into the add-in archive. Essentially, we do not want the Pro assembly references to be written out to the add-in assembly cache at runtime. Instead, we want the add-in to use the Pro assemblies that the Pro application has already loaded (from the Pro bin folder). Additionally, "CopyLocal=No" drastically reduces the size of the add-in archive as the assemblies are not included in it.
 
-To fix this issue, it is recommended that you upgrade your Visual Studio 2022 to 17.**2** or better. After upgrading your Visual Studio 2022, “clean” the addin project and ensure that the “obj” folder, within the project, is deleted. Check all Pro assembly reference properties in the .csproj or .vbproj and ensure that CopyLocal is set to No. Rebuild the project.
+To fix this issue, it is recommended that you upgrade your Visual Studio 2022 to 17.**2** or better. After upgrading your Visual Studio 2022, “clean” the add-in project and ensure that the “obj” folder, within the project, is deleted. Check all Pro assembly reference properties in the .csproj or .vbproj and ensure that CopyLocal is set to No. Rebuild the project.
 
-If you remain on 17.1.6 or less, the migration tool will "fix" the copy local behavior for assembly references already in the addin project being migrated. However, if you do add additional assembly references - including non-Esri references - to the project _after_ running the migration, and CopyLocal=No, then they must be fixed manually (unless you upgrade your Visual Studio 2022 to 17.1.2.
+If you remain on 17.1.6 or less, the migration tool will "fix" the copy local behavior for assembly references already in the add-in project being migrated. However, if you do add additional assembly references - including non-Esri references - to the project _after_ running the migration, and CopyLocal=No, then they must be fixed manually (unless you upgrade your Visual Studio 2022 to 17.1.2.
 
 To fix an assembly reference with CopyLocal=No, edit the .csproj/.vbproj entry for the relevant assembly|assemblies and add a `<Private>False</Private>` to the entry to enforce the CopyLocal=No behavior (note: CopyLocal Yes\No is stored as True|False in the project file). `<Private>` is the proper [documented tag in MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-items?view=vs-2022) to use to control Copy Local. A `<CopyLocal>` tag, if present, will be **_ignored_**.
 
@@ -334,7 +336,7 @@ Note that the "CopyLocal" tag can also be deleted if you prefer - though the UI 
 
 ### Step 2 Recompile and Fix API Breaking Changes
 
-Once the addin has been converted, the second step is to compile the addin and fix all compiler errors resulting from the conversion to .NET 6. Breaking changes will generally fall into one of 4 categories:
+Once the add-in has been converted, the second step is to compile the add-in and fix all compiler errors resulting from the conversion to .NET 6. Breaking changes will generally fall into one of 4 categories:
 
  1. Changes related to the switch from .NET Framework 4.x to .NET 6 (minor). You may need to add the [Microsoft Windows Compatibility Pack](#microsoft-windows-compatibility-pack) nuget to your project.
  1. Classes, methods, and properties previously deprecated at a 2.x release are **deleted** at 3.0
@@ -343,7 +345,7 @@ Once the addin has been converted, the second step is to compile the addin and f
 
 To fix a compiler error, the old reference (to class, method, property, enum, etc.) must be changed to the new reference. An overview of each of these categories follows.
 
-Note: There may be other changes required, not strictly API (breaking) changes, related to porting custom addin content such as a python toolbox or custom project and application properties for use with 3.x. These considerations are covered in the [Additional Migration Notes](#additional-migration-notes) section of this document.
+Note: There may be other changes required, not strictly API (breaking) changes, related to porting custom add-in content such as a python toolbox or custom project and application properties for use with 3.x. These considerations are covered in the [Additional Migration Notes](#additional-migration-notes) section of this document.
 
 ### .NET 6
 
@@ -351,20 +353,20 @@ Breaking changes related to the switch to .NET 6 are relatively minor however th
 
 #### Microsoft Windows Compatibility Pack
 
-Microsoft provides the Windows Compatibility Pack [Nuget](https://www.nuget.org/packages/Microsoft.Windows.Compatibility) that can be added to your projects to automatically address many of the .NET Framework to .NET breaking change issues. You can read more about the Windows Compatibility Pack [here](https://docs.microsoft.com/en-us/dotnet/core/porting/windows-compat-pack) and Microsoft's own migration, or "porting" guide for .NET Framework to .NET [here](https://docs.microsoft.com/en-us/dotnet/core/porting/). The Pro SDK samples and snippets at 3.0 and 3.1 also make use of the Windows Compatibility Pack Nuget. Two of the more common Windows APIs that may be in use within your addins that will require the Compatibility Pack are `System.Drawing` and Registry access.
+Microsoft provides the Windows Compatibility Pack [Nuget](https://www.nuget.org/packages/Microsoft.Windows.Compatibility) that can be added to your projects to automatically address many of the .NET Framework to .NET breaking change issues. You can read more about the Windows Compatibility Pack [here](https://docs.microsoft.com/en-us/dotnet/core/porting/windows-compat-pack) and Microsoft's own migration, or "porting" guide for .NET Framework to .NET [here](https://docs.microsoft.com/en-us/dotnet/core/porting/). The Pro SDK samples and snippets at 3.0 and 3.1 also make use of the Windows Compatibility Pack Nuget. Two of the more common Windows APIs that may be in use within your add-ins that will require the Compatibility Pack are `System.Drawing` and Registry access.
 
 ### Deprecated Types and Members
 
-Deprecated types and members were deleted at 3.0. Use of a deprecated type or member will have shown up as a compiler warning previously in Visual Studio. Code that referenced a deprecated type or member must be changed to use its replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted. Addins that were referencing deprecated content at 2.x usually get a [compiler warning](https://docs.microsoft.com/en-us/dotnet/csharp/misc/cs0612) if the classes, methods, or property were marked with the [Obsolete attribute](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/general#obsolete-attribute) in the code base.
+Deprecated types and members were deleted at 3.0. Use of a deprecated type or member will have shown up as a compiler warning previously in Visual Studio. Code that referenced a deprecated type or member must be changed to use its replacement. All types and members previously marked as &#91;Obsolete&#93; have been deleted. Add-ins that were referencing deprecated content at 2.x usually get a [compiler warning](https://docs.microsoft.com/en-us/dotnet/csharp/misc/cs0612) if the classes, methods, or property were marked with the [Obsolete attribute](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/attributes/general#obsolete-attribute) in the code base.
 
 Breaking changes in the public API are covered in much more detail in the [Breaking Changes By Assembly](#breaking-changes-by-assembly) section. 
 
 ### 64-bit Object IDs
 
-To accommodate current and future expansion of the Geodatabase to consume 64-bit object ids, or "oids", the public API has switched "oid" parameter references and return values from Int32 to **long**. This also includes row and feature counts returned from methods like `Selection.GetCount()` [topic7637.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic7637.html). This should be a fairly mechanical change for addin code impacted with this change. For addins that favor the use of `var` to [implicitly declare variable type](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/var) there should be no noticeable code change as the compiler will automatically change the implicit type of "var" from int to long. Otherwise, for cases where an oid or "count" variable is explicitly declared as `int`, addins should make the appropriate change to declare the relevant variables as `long`. Attempting to assign a long into an int value will result in a compiler error similar to `Cannot implicitly convert type 'long' to 'int'. An explicit conversion exists (are you missing a cast?)`. Addins storing oid values in proprietary and/or custom (non-esri) data stores may also need to change the relevant schemas to accommodate long, rather than int values.
+To accommodate current and future expansion of the Geodatabase to consume 64-bit object ids, or "oids", the public API has switched "oid" parameter references and return values from Int32 to **long**. This also includes row and feature counts returned from methods like `Selection.GetCount()` [topic7637.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7637.html). This should be a fairly mechanical change for add-in code impacted with this change. For add-ins that favor the use of `var` to [implicitly declare variable type](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/var) there should be no noticeable code change as the compiler will automatically change the implicit type of "var" from int to long. Otherwise, for cases where an oid or "count" variable is explicitly declared as `int`, add-ins should make the appropriate change to declare the relevant variables as `long`. Attempting to assign a long into an int value will result in a compiler error similar to `Cannot implicitly convert type 'long' to 'int'. An explicit conversion exists (are you missing a cast?)`. Add-ins storing oid values in proprietary and/or custom (non-esri) data stores may also need to change the relevant schemas to accommodate long, rather than int values.
 
 **Plugin Datasources**  
-Plugin datasource custom table template classes must derive from `ArcGIS.Core.Data.PluginDatastore.PluginTableTemplate`. At 3.0 and better, [PluginTableTemplate](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22018.html) also consumes 64-bit object ids. Changes should be made therefore, as needed, to plugin datasource custom code to accommodate 64 bit oids. Specifically, [PluginTableTemplate.GetNativeRowCount](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22025.html) will return long and the oid values returned in the PluginRow [Values](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22016.html) collection from a [Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22028.html) must also be 64 bit (i.e. long). Object ids passed in to the [Search](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22028.html) method, via the query filter [ObjectIDs](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19967.html) property, will also be of type long.
+Plugin datasource custom table template classes must derive from `ArcGIS.Core.Data.PluginDatastore.PluginTableTemplate`. At 3.0 and better, [PluginTableTemplate](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22018.html) also consumes 64-bit object ids. Changes should be made therefore, as needed, to plugin datasource custom code to accommodate 64 bit oids. Specifically, [PluginTableTemplate.GetNativeRowCount](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22025.html) will return long and the oid values returned in the PluginRow [Values](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22016.html) collection from a [Search](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22028.html) must also be 64 bit (i.e. long). Object ids passed in to the [Search](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22028.html) method, via the query filter [ObjectIDs](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19967.html) property, will also be of type long.
 
 ```cs
 //At 2.x
@@ -387,7 +389,7 @@ Additional API breaking changes (i.e. breaking changes other than those related 
  * Name changes or "upper-casing/lower-casing" changes to improve the consistency of the API.
  * Consolidation of many of the overloads and functions created over the course of 2.x releases. The same is also true for Events.
  * Changes to parameters and return values (e.g. from array to IEnumerable or list)
- * In some cases, classes, methods, properties, etc. have been replaced, rather than renamed, to acomodate additional or improved capabilities at 3.0.
+ * In some cases, classes, methods, properties, etc. have been replaced, rather than renamed, to accommodate additional or improved capabilities at 3.0.
  * In some cases, classes have changed namespaces to improve consistency.
 
 The main breaking changes are covered in the following [Breaking Changes By Assembly](#breaking-changes-by-assembly) section. 
@@ -396,19 +398,19 @@ There are also changes related to the ArcGIS Pro CIM persistence model changing 
 
 ### Additional Resources
 
-Beyond the information provided in this migration guide, addin developers may find it useful to consult the [Pro SDK Community Samples](https://github.com/esri/arcgis-pro-sdk-community-samples) as well as the [Pro Snippets](https://github.com/Esri/arcgis-pro-sdk/wiki/ProSnippets) all of which have been converted to 3.x. 
+Beyond the information provided in this migration guide, add-in developers may find it useful to consult the [Pro SDK Community Samples](https://github.com/esri/arcgis-pro-sdk-community-samples) as well as the [Pro Snippets](https://github.com/Esri/arcgis-pro-sdk-snippets) all of which have been converted to 3.x. 
 
 The [What's New for Developers at 3.0](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference contains the **complete** listing of all API changes that occurred at 3.0.
 
 ## Breaking Changes By Assembly
 
-This section provides an overview of the main breaking changes, per assembly, to assist you in 3.x addin migration. Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
+This section provides an overview of the main breaking changes, per assembly, to assist you in 3.x add-in migration. Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
 
 ### ArcGIS.Core.dll
 
 **CIM**
 
-At 3.0, addins should use json as the persistence format. To convert serialized CIM xml previously persisted at 2.x to a 3.x CIM object instance, addins should use `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)`, [topic 75062](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75062.html) which was added at 3.0. 
+At 3.0, add-ins should use json as the persistence format. To convert serialized CIM xml previously persisted at 2.x to a 3.x CIM object instance, add-ins should use `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)`, [topic 75062](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75062.html) which was added at 3.0. 
 
 Breaking changes related to CIM persistence usage are covered in detail in the [CIM Persistence](#cim-persistence) section. However, a basic example follows:
 
@@ -420,7 +422,7 @@ Breaking changes related to CIM persistence usage are covered in detail in the [
  var simpleRenderer = CIMSimpleRenderer.FromXml(xml_string);
 
  //At 3.x
- //addins should use cimObject.ToJson()
+ //add-ins should use cimObject.ToJson()
  simpleRenderer.ToJson();
  //and the derived static CIMObject.FromJson() method
  //eg for CIMSimpleRenderer
@@ -432,9 +434,9 @@ Breaking changes related to CIM persistence usage are covered in detail in the [
                                                                simple_renderer_xml_from_2x);
 ```
 
-At 3.0, there were changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are peristed as `CIMGenericView`, [topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
+At 3.0, there were changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are peristed as `CIMGenericView`, [topic 1481](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
 
-At 3.0, `ArcGIS.Core.CIM.CIMObjectMarker3D` was removed. Addins should use `ArcGIS.Core.CIM.CIMMglTFMarker3D` instead. The GL Transmission Format (.glTF file) is an industry-standard interchange format for the transport of 3D models. You can find more information on .glTF [here](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/gltf-markers.htm). Additionally, if you were using the `CIMObjectMarker3D.ExportWeb3DObjectResource()` method to export 3D symbols to json format for use with the 3D Esri Javascript format then you should switch to creating web styles (for those markers) instead. More information on publishing 3D symbols with web styles can be found in the online documentation: [Share a web style](https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/share-a-web-style.htm). This blog post may also be useful: [How To Publish Web Styles with 3D Symbols](https://www.esri.com/arcgis-blog/products/arcgis-online/3d-gis/how-to-publish-web-styles-with-3d-symbols/).
+At 3.0, `ArcGIS.Core.CIM.CIMObjectMarker3D` was removed. Add-ins should use `ArcGIS.Core.CIM.CIMMglTFMarker3D` instead. The GL Transmission Format (.glTF file) is an industry-standard interchange format for the transport of 3D models. You can find more information on .glTF [here](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/gltf-markers.html). Additionally, if you were using the `CIMObjectMarker3D.ExportWeb3DObjectResource()` method to export 3D symbols to json format for use with the 3D Esri Javascript format then you should switch to creating web styles (for those markers) instead. More information on publishing 3D symbols with web styles can be found in the online documentation: [Share a web style](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/share-a-web-style.html). This blog post may also be useful: [How To Publish Web Styles with 3D Symbols](https://www.esri.com/arcgis-blog/products/arcgis-online/3d-gis/how-to-publish-web-styles-with-3d-symbols/).
 
 **Data / Geodatabase**
 
@@ -478,7 +480,7 @@ At 3.0, the Reconcile and Post API was enhanced. A Post can now be performed as 
 
 ```
 
-All geodatabase exception classes deriving from `ArcGIS.Core.Data.GeodatabaseException` and including `ArcGIS.Core.Data.GeodatabaseException` have been moved to a new namespace: [ArcGIS.Core.Data.Exceptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75133.html) for consistency. 
+All geodatabase exception classes deriving from `ArcGIS.Core.Data.GeodatabaseException` and including `ArcGIS.Core.Data.GeodatabaseException` have been moved to a new namespace: [ArcGIS.Core.Data.Exceptions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75133.html) for consistency. 
 
 ```cs
  //At 2.x
@@ -500,11 +502,11 @@ All geodatabase exception classes deriving from `ArcGIS.Core.Data.GeodatabaseExc
 
 **Utility Network**
 
-The namespace `ArcGIS.Core.Data.UtilityNetwork.NetworkDiagrams` has been replaced with [ArcGIS.Core.Data.NetworkDiagrams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75389.html).
+The namespace `ArcGIS.Core.Data.UtilityNetwork.NetworkDiagrams` has been replaced with [ArcGIS.Core.Data.NetworkDiagrams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75389.html).
 
 **Geometry**
 
-The geometry and derived geometry classes `ToXML()` method has been renamed to `ToXml()` (note the change in case). Addins referencing `ToXML()` will need to change their code to reference  `ToXml()` instead. Additionally, `SpatialReferenceBuilder.FromXML()` has been renamed to `SpatialReferenceBuilder.FromXml()`.
+The geometry and derived geometry classes `ToXML()` method has been renamed to `ToXml()` (note the change in case). Add-ins referencing `ToXML()` will need to change their code to reference  `ToXml()` instead. Additionally, `SpatialReferenceBuilder.FromXML()` has been renamed to `SpatialReferenceBuilder.FromXml()`.
 
 ```cs
  //At 2.x
@@ -522,7 +524,7 @@ The geometry and derived geometry classes `ToXML()` method has been renamed to `
  var xml = polyline.ToXml();
 ```
 
-`ArcGIS.Core.Geometry.GeometryException` and derived geometry exceptions have been moved to a new namespace [ArcGIS.Core.Geometry.Exceptions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75914.html). Please change references to existing geometry exceptions accordingly.
+`ArcGIS.Core.Geometry.GeometryException` and derived geometry exceptions have been moved to a new namespace [ArcGIS.Core.Geometry.Exceptions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75914.html). Please change references to existing geometry exceptions accordingly.
 
 ```cs
  // At 2.x
@@ -567,9 +569,9 @@ enum SegmentExtension --> enum SegmentExtensionType
 enum WKBExportFlags --> enum WkbExportFlags  - all value prefixes changed from `WKB` to `Wkb`
 ```
 
-At 3.0, the older generation of geometry and segment builders were removed. Addins constructing geometries and segments using the older builders will need to switch to using the newer "Ex" equivalents. Starting at **2.5+**, the new generation of builders [was introduced](ProConcepts-Geometry#builder-classes) into the public API. These "newer" builders have the suffix "Ex" added to their name, so [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72905.html), [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72942.html), [EnvelopeBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30173.html), and so on. 
+At 3.0, the older generation of geometry and segment builders were removed. Add-ins constructing geometries and segments using the older builders will need to switch to using the newer "Ex" equivalents. Starting at **2.5+**, the new generation of builders [was introduced](ProConcepts-Geometry#builder-classes) into the public API. These "newer" builders have the suffix "Ex" added to their name, so [PolygonBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72905.html), [PolylineBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72942.html), [EnvelopeBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30173.html), and so on. 
 
-The newer geometry and segment builders remove the requirement for the builder to be created on the MCT*, meaning they can be run on _any thread_, not just the QueuedTask*. Builder "Ex"s are not **IDisposable** so 2.x code that scoped the lifetime of an older builder with a `using(....)` statement must remove the "using" when dealing with the newer builders. 2.x Addins already consuming the builder "Ex"s need make _no changes_.
+The newer geometry and segment builders remove the requirement for the builder to be created on the MCT*, meaning they can be run on _any thread_, not just the QueuedTask*. Builder "Ex"s are not **IDisposable** so 2.x code that scoped the lifetime of an older builder with a `using(....)` statement must remove the "using" when dealing with the newer builders. 2.x Add-ins already consuming the builder "Ex"s need make _no changes_.
 
 
 ```cs
@@ -591,7 +593,7 @@ class MultipatchBuilder    --- > class MultipatchBuilderEx
 //class SpatialReferenceBuilder is not replaced
 ```
 
-Here is an example of 2.x addin code using the older builders converted to 3.0 code using the builder "Ex" equivalent:
+Here is an example of 2.x add-in code using the older builders converted to 3.0 code using the builder "Ex" equivalent:
 
 ```cs
   //2.x
@@ -627,13 +629,13 @@ Here is an example of 2.x addin code using the older builders converted to 3.0 c
   });
 ```
 
-Note: [SpatialReferenceBuilder](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8809.html) is not replaced with an "Ex" equivalent. Consult [ProConcepts: Geometry](ProConcepts-Geometry) for more details on the Geometry API.
+Note: [SpatialReferenceBuilder](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8809.html) is not replaced with an "Ex" equivalent. Consult [ProConcepts: Geometry](ProConcepts-Geometry) for more details on the Geometry API.
 
-&#42;There are still a handful of builder Ex methods and constructors that require the MCT. This is limited to the [EllipticArcBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74411.html), [PolylineBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72942.html) and [PolygonBuilderEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72905.html) classes. The remaining thread affinity will be removed over the coming 3.x releases.
+&#42;There are still a handful of builder Ex methods and constructors that require the MCT. This is limited to the [EllipticArcBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74411.html), [PolylineBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72942.html) and [PolygonBuilderEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72905.html) classes. The remaining thread affinity will be removed over the coming 3.x releases.
 
 **Licensing**
 
-At 3.0, the `LicensingInformation.IsAvailable(licenseCode)` method, deprecated at 2.8, was removed. Addins should use the `LicenseInformation.IsCheckedOut(licenseCode)` method,[topic 72618](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic72618.html), instead.
+At 3.0, the `LicensingInformation.IsAvailable(licenseCode)` method, deprecated at 2.8, was removed. Add-ins should use the `LicenseInformation.IsCheckedOut(licenseCode)` method,[topic 72618](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic72618.html), instead.
 
 Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
 
@@ -645,7 +647,7 @@ Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/top
 
 At 3.0, the return value from `ArcGIS.Desktop.Catalog.OpenItemDialog.Items` was changed from `IEnumerable<Item>` to `IList<Item>`.
 
-`ArcGIS.Desktop.Catalog.ItemFilters` [properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic8983.html) have been camel cased. So, for example:
+`ArcGIS.Desktop.Catalog.ItemFilters` [properties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8983.html) have been camel cased. So, for example:
 
 ```cs
 //      At 2.x                  At 3.x
@@ -663,13 +665,13 @@ Cef and use of Cef sharp was deprecated at 2.9. At 3.0, Cef was no longer suppor
 
 The threading restrictions for`ArcGISPortal` methods have changed:
 
-`ArcGIS.Desktop.Core.ArcGISPortal.SignIn()`, [topic 14680](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14680.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `SignIn()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
+`ArcGIS.Desktop.Core.ArcGISPortal.SignIn()`, [topic 14680](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14680.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `SignIn()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 
-`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14682.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `SignOut()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
+`ArcGIS.Desktop.Core.ArcGISPortal.SignOut()`, [topic 14682](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14682.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `SignOut()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 
-`ArcGIS.Desktop.Core.ArcGISPortal.GetSignOnUsername()`, [topic 14676](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14676.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetSignOnUsername()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
+`ArcGIS.Desktop.Core.ArcGISPortal.GetSignOnUsername()`, [topic 14676](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14676.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetSignOnUsername()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 
-`ArcGIS.Desktop.Core.ArcGISPortal.GetToken()`, [topic 14677](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14677.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetToken()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
+`ArcGIS.Desktop.Core.ArcGISPortal.GetToken()`, [topic 14677](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14677.html), has changed. _Unless_ the caller is within the [OnApplicationInitializing](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15036.html) callback of a Configuration, `GetToken()` must be invoked on the QueuedTask. This thread restriction was not enforced at 2.x.
 
 Refer to [ArcGIS.Desktop.Mapping.dll](#arcgisdesktopmappingdll) for changes to `IMappableItem` and `IMappableItemEx` relevant for custom item implementations at 3.0.
 
@@ -681,9 +683,9 @@ Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/top
 
 ### ArcGIS.Desktop.Editing.dll
 
-At 3.0, the derived template class `ArcGIS.Desktop.Editing.Templates.EditingFeatureTemplate` &#40;deriving from `ArcGIS.Desktop.Editing.Templates.EditingTemplate`, [topic 9918](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9918.html)&#41; was changed to `ArcGIS.Desktop.Editing.Templates.EditingRowTemplate`, [topic 76314](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76314.html). This is to accommodate the support for templates on standalone tables introduced with 2.9. Edit operation overloads that consumed the underlying CIM definition, `CIMEditingTemplate`, [topic 1174](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1174.html) for the EditingFeatureTemplate class have also changed. The majority of changes are name, spelling, and case changes to improve consistency. This includes the editing template **extension** methods available on the [ArcGIS.Core.CIM.CIMExtensions](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76045.html) class within the editing assembly. At 2.x, these methods were available via the `ArcGIS.Core.CIM.EditingTemplateCIMExtensions` class.
+At 3.0, the derived template class `ArcGIS.Desktop.Editing.Templates.EditingFeatureTemplate` &#40;deriving from `ArcGIS.Desktop.Editing.Templates.EditingTemplate`, [topic 9918](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9918.html)&#41; was changed to `ArcGIS.Desktop.Editing.Templates.EditingRowTemplate`, [topic 76314](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76314.html). This is to accommodate the support for templates on standalone tables introduced with 2.9. Edit operation overloads that consumed the underlying CIM definition, `CIMEditingTemplate`, [topic 1174](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1174.html) for the EditingFeatureTemplate class have also changed. The majority of changes are name, spelling, and case changes to improve consistency. This includes the editing template **extension** methods available on the [ArcGIS.Core.CIM.CIMExtensions](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76045.html) class within the editing assembly. At 2.x, these methods were available via the `ArcGIS.Core.CIM.EditingTemplateCIMExtensions` class.
 
-Addins using `CIMFeatureTemplate`, derived from CIMEditingTemplate at 2.x should change their references to `CIMRowTemplate`, [topic 74946](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74946.html) at 3.x.
+Add-ins using `CIMFeatureTemplate`, derived from CIMEditingTemplate at 2.x should change their references to `CIMRowTemplate`, [topic 74946](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74946.html) at 3.x.
 
 Examples follow:
 
@@ -737,7 +739,7 @@ At 2.x, the `ArcGIS.Desktop.Editing.Attributes.Inspector` default constructor ha
 
 ```
 
-At 3.0, the [EditOperation.Create](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9499.html) overloads were changed to return a `ArcGIS.Desktp.Editing.RowToken`,[topic 19317](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic19317.html), instance that can be used to retrieve the ObjectID and GlobalID of the newly created feature (when the edit operation has executed successfully). At 2.x, to retrieve the object id required use of an `Action<long> result` parameter. The action parameter has now been removed at 3.x.
+At 3.0, the [EditOperation.Create](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9499.html) overloads were changed to return a `ArcGIS.Desktp.Editing.RowToken`,[topic 19317](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19317.html), instance that can be used to retrieve the ObjectID and GlobalID of the newly created feature (when the edit operation has executed successfully). At 2.x, to retrieve the object id required use of an `Action<long> result` parameter. The action parameter has now been removed at 3.x.
 
 Note: retrieving the newly created feature/row object id is required when [chaining](ProConcepts-Editing#chaining-edit-operations) edit operations.
 
@@ -759,7 +761,7 @@ if (editOp.Execute()) {
 
 ```
 
-At 2.x, multiple EditOperation class methods consumed, as a parameter, an IEnumerable of MapMembers along with a corresponding list of object ids of the form `IEnumerable<KeyValuePair<MapMember,List<long>>>`. For example: EditOperation.Split, EditOperation.Move, EditOperation.Rotate, EditOperation.Reshape, EditOperation.Scale, and EditOperation.Delete amongst others. This IEnumerable parameter matched the selection output from MapView selection methods such as [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html). Starting at 3.0, MapView selections are supported by a [SelectionSet class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html) rather than by a generic .NET collection. Edit operations that previously consumed the generic .NET collection/IEnumerable at 2.x  have been changed to consume the SelectionSet class at 3.0. `SelectionSet` related changes are also discussed in the [ArcGIS.Desktop.Mapping.dll](#arcgisdesktopmappingdll) section.
+At 2.x, multiple EditOperation class methods consumed, as a parameter, an IEnumerable of MapMembers along with a corresponding list of object ids of the form `IEnumerable<KeyValuePair<MapMember,List<long>>>`. For example: EditOperation.Split, EditOperation.Move, EditOperation.Rotate, EditOperation.Reshape, EditOperation.Scale, and EditOperation.Delete amongst others. This IEnumerable parameter matched the selection output from MapView selection methods such as [MapView.SelectFeatures](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22717.html). Starting at 3.0, MapView selections are supported by a [SelectionSet class](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html) rather than by a generic .NET collection. Edit operations that previously consumed the generic .NET collection/IEnumerable at 2.x  have been changed to consume the SelectionSet class at 3.0. `SelectionSet` related changes are also discussed in the [ArcGIS.Desktop.Mapping.dll](#arcgisdesktopmappingdll) section.
 
 ```cs
  //At 2.x - construct an enumerable of key value pairs from the mapview selection
@@ -787,7 +789,7 @@ At 2.x, multiple EditOperation class methods consumed, as a parameter, an IEnume
 
 At 3.0, the `editOperation.IsCancelled` flag was changed to `editOperation.IsCanceled `.
 
-At 3.0, `editOperation.Duplicate(...)` was removed. Addins using editOperation.Duplicate at 2.x, should use either a copy + move or a create + move edit operation method combination at 3.x.
+At 3.0, `editOperation.Duplicate(...)` was removed. Add-ins using editOperation.Duplicate at 2.x, should use either a copy + move or a create + move edit operation method combination at 3.x.
 
 ```cs
  var editOp = new EditOperation();
@@ -813,7 +815,7 @@ At 3.0, `editOperation.Duplicate(...)` was removed. Addins using editOperation.D
 
 ```
 
-At 3.0, `editOperation.Transform(...)` and `editOperation.TransformAffine(...)` was replaced with an overload of `editOperation.Transform(...)`, [topic 9562](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9562.html), that consumes a [TransformMethod](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76186.html). At 3.0 or better, use the derived type of TransformMethod - either [TransformByLinkLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76176.html) or [TransformByLinkLines](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76181.html) - to define the transform parameters. Use [transformMethod.TransformType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76188.html) to define the type of transformation to perform (`TransformMethodType.Affine` or `TransformMethodType.Similarity`).
+At 3.0, `editOperation.Transform(...)` and `editOperation.TransformAffine(...)` was replaced with an overload of `editOperation.Transform(...)`, [topic 9562](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9562.html), that consumes a [TransformMethod](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76186.html). At 3.0 or better, use the derived type of TransformMethod - either [TransformByLinkLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76176.html) or [TransformByLinkLines](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76181.html) - to define the transform parameters. Use [transformMethod.TransformType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76188.html) to define the type of transformation to perform (`TransformMethodType.Affine` or `TransformMethodType.Similarity`).
 
 ```cs
         
@@ -849,9 +851,9 @@ At 3.0, `editOperation.Transform(...)` and `editOperation.TransformAffine(...)` 
 
 ```
 
-At 2.x, construction tools could use an [EmbeddableControl](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10714.html) to host a custom configurable UI within the create features pane and template UI. The Embeddable control would implement `IEditingCreateToolControl` and `IEditingCreateToolMultiple` to host the embeddable control UI on the create features pane and/or the template property dialog UI.
+At 2.x, construction tools could use an [EmbeddableControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10714.html) to host a custom configurable UI within the create features pane and template UI. The Embeddable control would implement `IEditingCreateToolControl` and `IEditingCreateToolMultiple` to host the embeddable control UI on the create features pane and/or the template property dialog UI.
 
-At 3.0, the `IEditingCreateToolControl` and `IEditingCreateToolMultiple` was removed. Instead, construction tools that have configurable UIs (implemented within an Embeddable control) should derive from [ToolOptionsEmbeddableControl ](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26161.html) for their embeddable controls and implement the relevant overrides.
+At 3.0, the `IEditingCreateToolControl` and `IEditingCreateToolMultiple` was removed. Instead, construction tools that have configurable UIs (implemented within an Embeddable control) should derive from [ToolOptionsEmbeddableControl ](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26161.html) for their embeddable controls and implement the relevant overrides.
 
 ```cs
 
@@ -871,13 +873,13 @@ internal class CustomToolToolOptionsViewModel : EmbeddableControl,
 internal class CustomToolToolOptionsViewModel : ToolOptionsEmbeddableControl {
 
  //Occurs when a tool options control is initialized
- public override void OnInitialize(ToolOptions options, bool hostIsActiveTmplatePane) {
+ public override void OnInitialize(ToolOptions options, bool hostIsActiveTemplatePane) {
     //TODO
-    base.OnInitialize(options, hostIsActiveTmplatePane);
+    base.OnInitialize(options, hostIsActiveTemplatePane);
   }
   //Occurs when a tool options control is initialized
   public override void OnInitialize(IEnumerable<ToolOptions> optionsCollection, 
-                                    bool hostIsActiveTmplatePane) {
+                                    bool hostIsActiveTemplatePane) {
     //TODO - handle when the tool options control is initialized
   }
 
@@ -922,9 +924,9 @@ In the Config.daml, the embeddable control is registered in the `esri_editing_to
 
 ### ArcGIS.Desktop.Extensions.dll
 
-At 3.0, the `ArcGIS.Desktop.Extensions.Controls.BurgerButton` control was removed. 2.x addins still referencing the BurgerButton control will need to switch over to `ArcGIS.Desktop.Framework.Controls.BurgerButton`. The "Framework" BurgerButton control replaced the original "Extensions" control in the 2.2, 2.3 timeframe. 
+At 3.0, the `ArcGIS.Desktop.Extensions.Controls.BurgerButton` control was removed. 2.x add-ins still referencing the BurgerButton control will need to switch over to `ArcGIS.Desktop.Framework.Controls.BurgerButton`. The "Framework" BurgerButton control replaced the original "Extensions" control in the 2.2, 2.3 timeframe. 
 
-The BurgerButton control is used within dockpanes for a popup menu. It will be referenced in the dockpane usercontrol xaml most likely. Here is an example:
+The BurgerButton control is used within dockpanes for a popup menu. It will be referenced in the dockpane UserControl xaml most likely. Here is an example:
 
 ```xml
 <!-- change this at 2.x -->
@@ -946,7 +948,7 @@ Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/top
 
 ### ArcGIS.Desktop.Framework.dll
 
-At 3.0, the `ArcGIS.Desktop.Framework.Controls.ChromiumWebBrowser` control, which was deprecated at 2.9, was removed. Addins should use the `ArcGIS.Desktop.Framework.Controls.WebViewBrowser` [control](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74183.html) instead.
+At 3.0, the `ArcGIS.Desktop.Framework.Controls.ChromiumWebBrowser` control, which was deprecated at 2.9, was removed. Add-ins should use the `ArcGIS.Desktop.Framework.Controls.WebViewBrowser` [control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74183.html) instead.
 
 At 3.x, the behavior of the application title and name has changed. At 3.x, if a `FrameworkApplication.Title` is specified then the application title bar defaults to just showing the title and the name and sub-title are not shown:
 
@@ -985,11 +987,11 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ![app-title3.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle")
 
-At 3.x, for **Configurations** and `ConfigurationManager` the new title behavior has ramifications for how the [ConfigurationManager.ApplicationName](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14873.html) is shown in the title bar. At 2.x, the `ConfigurationManager.ApplicationName` could be used to override the title bar text. However, at 3.x, because the title bar only shows the application _title_ (if a title is defined), the configuration ApplicationName is **_ignored_**. To show the ApplicationName at 3.x, configurations should implement the new [TitleBarText](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77926.html) override.
+At 3.x, for **Configurations** and `ConfigurationManager` the new title behavior has ramifications for how the [ConfigurationManager.ApplicationName](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14873.html) is shown in the title bar. At 2.x, the `ConfigurationManager.ApplicationName` could be used to override the title bar text. However, at 3.x, because the title bar only shows the application _title_ (if a title is defined), the configuration ApplicationName is **_ignored_**. To show the ApplicationName at 3.x, configurations should implement the new [TitleBarText](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77926.html) override.
 
 Include the `configManager.ApplicationName` as part of the `configManager.TitleBarText` property. This is explained in detail in the [ProConcepts Configurations, TitleBarText](ProConcepts-Configurations#titlebartext) section.
 
-At 3.x, the `ArcGIS.Desktop.Framework.Dialogs.BrowseForFolder` for browsing for folders (as opposed to browsing for _files_) has been removed. Addins should use the windows API and the `System.Windows.Forms.FolderBrowserDialog` instead. An example follows:
+At 3.x, the `ArcGIS.Desktop.Framework.Dialogs.BrowseForFolder` for browsing for folders (as opposed to browsing for _files_) has been removed. Add-ins should use the windows API and the `System.Windows.Forms.FolderBrowserDialog` instead. An example follows:
 
 ```cs
 using System.Windows.Interop;// for WindowInteropHelper
@@ -1056,11 +1058,11 @@ Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/top
 
 ### ArcGIS.Desktop.Layout.dll
 
-At 3.0, `LayoutElementFactory` was renamed to `ElementFactory`, [topic 76396](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76396.html). 
+At 3.0, `LayoutElementFactory` was renamed to `ElementFactory`, [topic 76396](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76396.html). 
 
-Also, at 2.x, LayoutElementFactory provided a large number of very coarse-grained macros for `GraphicElement` creation (i.e. point, line, polygon, and text graphic elements). These were consolidated into two, generic, macros: [CreateGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76400.html) for points, lines, and polygons and [CreateTextGraphicElement](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76411.html) for creation of text. `CreateGraphicElement` and `CreateTextGraphicElement` also take a new parameter class at 3.x, [ElementInfo](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76415.html), allowing some initial properties of elements to be specified up-front, at the time of element creation.
+Also, at 2.x, LayoutElementFactory provided a large number of very coarse-grained macros for `GraphicElement` creation (i.e. point, line, polygon, and text graphic elements). These were consolidated into two, generic, macros: [CreateGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76400.html) for points, lines, and polygons and [CreateTextGraphicElement](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76411.html) for creation of text. `CreateGraphicElement` and `CreateTextGraphicElement` also take a new parameter class at 3.x, [ElementInfo](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76415.html), allowing some initial properties of elements to be specified up-front, at the time of element creation.
 
-At 2.x, separate LayoutElementFactory macro overloads were required for use with Layouts, GroupElements, and GraphicsLayer as the different containers. Layout and GroupElement macros had a first argument of type `ILayoutElementContainer` and GraphicsLayer had a first argument of type `GraphicElementContainer`. At 3.x, `ILayoutElementContainer` and `GraphicElementContainer` have been replaced by a single container of type `IElementContainer`, [topic 76912](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76912.html) so there is no need to differentiate between the different containers at 3.x, when using `ElementFactory`.
+At 2.x, separate LayoutElementFactory macro overloads were required for use with Layouts, GroupElements, and GraphicsLayer as the different containers. Layout and GroupElement macros had a first argument of type `ILayoutElementContainer` and GraphicsLayer had a first argument of type `GraphicElementContainer`. At 3.x, `ILayoutElementContainer` and `GraphicElementContainer` have been replaced by a single container of type `IElementContainer`, [topic 76912](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76912.html) so there is no need to differentiate between the different containers at 3.x, when using `ElementFactory`.
 
 Examples follow:
 
@@ -1163,9 +1165,9 @@ QueuedTask.Run(()=> {
    ElementFactory.Instance.CreateGroupElement(container, new List<Element>() { titleElm });
 ```
 
-At 3.x, Layout and element events have been consolidated to reduce the different number of events an addin developer has to consume (to listen for layout and element state and context changes). At 3.x, addin developers need only subscribe to three events: `LayoutEvent` [topic76584.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76584.html), `LayoutViewEvent` [topic18642.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic18642.html) and `ElementEvent` [topic76570.html](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76570.html).
+At 3.x, Layout and element events have been consolidated to reduce the different number of events an add-in developer has to consume (to listen for layout and element state and context changes). At 3.x, add-in developers need only subscribe to three events: `LayoutEvent` [topic76584.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76584.html), `LayoutViewEvent` [topic18642.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18642.html) and `ElementEvent` [topic76570.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76570.html).
 
-For LayoutAdded and LayoutRemoved equivalency, addins should use [ArcGIS.Desktop.Core.Events.ProjectItemsChangedEvent](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9303.html) at 3.x.
+For LayoutAdded and LayoutRemoved equivalency, add-ins should use [ArcGIS.Desktop.Core.Events.ProjectItemsChangedEvent](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9303.html) at 3.x.
 
 ```cs
  //Layout events
@@ -1207,39 +1209,39 @@ For LayoutAdded and LayoutRemoved equivalency, addins should use [ArcGIS.Desktop
 
 ```
 
-At 3.x, `ReportElementFactory` [macros](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic30828.html) has been changed to consume a container of type `IElementContainer`.
+At 3.x, `ReportElementFactory` [macros](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30828.html) has been changed to consume a container of type `IElementContainer`.
 
 Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
 
 ### ArcGIS.Desktop.Mapping.dll
 
-At 3.0, `LayerFactory` create layer macros were consolidated around the use of the [LayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26486.html) class and associated derived creation "param" classes. The "param" classes offer a greater range of creation properties than the original individual create layer macros (that they replace). The populated "param" classes are passed to the CreateLayer&lt;t&gt; [overload](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76685.html) to create the layer. The "T", or templated type, should be replaced with whatever is the layer type to be created (and should match the appropriate layer creation "param" class). Addins calling any of the 2.x create "XXX" layer macros will need to switch to using the LayerCreationParam pattern at 3.x.
+At 3.0, `LayerFactory` create layer macros were consolidated around the use of the [LayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26486.html) class and associated derived creation "param" classes. The "param" classes offer a greater range of creation properties than the original individual create layer macros (that they replace). The populated "param" classes are passed to the CreateLayer&lt;t&gt; [overload](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76685.html) to create the layer. The "T", or templated type, should be replaced with whatever is the layer type to be created (and should match the appropriate layer creation "param" class). Add-ins calling any of the 2.x create "XXX" layer macros will need to switch to using the LayerCreationParam pattern at 3.x.
 
-At 3.x, [LayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26486.html) now includes [MapMemberIndex](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76718.html) and [MapMemberPosition](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76719.html) properties. Previously, at 2.x, these would have been set as individual parameters on the various `LayerFactory` create layer macro overloads.
+At 3.x, [LayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26486.html) now includes [MapMemberIndex](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26101.html) and [MapMemberPosition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26102.html) properties. Previously, at 2.x, these would have been set as individual parameters on the various `LayerFactory` create layer macro overloads.
 
 Examples follow:
 
 ```cs
  //At 2.x CreateLayer<T>(...) does not include a LayerPosition position default parameter
- //At 3.0, addins should use the LayerCreationParams MapMemberPosition instead.
+ //At 3.0, add-ins should use the LayerCreationParams MapMemberPosition instead.
 
- //At 2.x - Addins using
+ //At 2.x - Add-ins using
  LayerFactory.Instance.CreateLayer(item, ....);
  LayerFactory.Instance.CreateLayer(cimDataConnection, ....);
 
  //should use layer creation params.
  //Note: set MapMemberIndex or MapMemberPosition on the LayerCreationParams
- //if the addin was using the relevant parameter at 2.x
+ //if the add-in was using the relevant parameter at 2.x
  var layerParams = new LayerCreationParams(item | cimDataConnection) { 
                          MapMemberIndex = -1 
                        };
  var layer = LayerFactory.Instance.CreateLayer<Layer>(layerParams, ...);
  
  //Note, 3.x provides the following overload of CreateLayer for scenarios where
- //addins want to create a layer via a path or Uri to the underlying data source
+ //add-ins want to create a layer via a path or Uri to the underlying data source
  Layer CreateLayer(Uri dataUri, ILayerContainerEdit container, int index = 0, string layerName = "");
 
- //At 2.x - Addins using
+ //At 2.x - Add-ins using
  LayerFactory.Instance.CreateFeatureLayer(featClass, ....);
  LayerFactory.Instance.CreateFeatureLayer(item, ....);
  LayerFactory.Instance.CreateFeatureLayer(uri, ....);
@@ -1248,33 +1250,33 @@ Examples follow:
  //At 3.x
  //use feature layer creation params
  //Note: set MapMemberIndex, MapMemberPosition, and RendererDefinition on the 
- //FeatureLayerCreationParams if the addin was using the relevant Create method parameter at 2.x
+ //FeatureLayerCreationParams if the add-in was using the relevant Create method parameter at 2.x
  var layerParams = new FeatureLayerCreationParams(featClass |item | uri | cimDataConnection) { 
                            MapMemberPosition = MapMemberPosition.AddToBottom 
                        };
  var layer = LayerFactory.Instance.CreateLayer<FeatureLayer>(layerParams, ...);
 
- //At 2.x - Addins using
+ //At 2.x - Add-ins using
  LayerFactory.Instance.CreateRasterLayer(item, ....);
  LayerFactory.Instance.CreateRasterLayer(uri, ....);
  LayerFactory.Instance.CreateRasterLayer(cimDataConnection, ....);
 
  //At 3.x, should use raster layer creation params.
  //Note: set MapMemberIndex, MapMemberPosition, and ColorizerDefinition on the 
- //RasterLayerCreationParams if the addin was using the relevant Create method parameter at 2.x
+ //RasterLayerCreationParams if the add-in was using the relevant Create method parameter at 2.x
  var layerParams = new RasterLayerCreationParams(raster |item | uri | cimDataConnection) { 
                            MapMemberPosition = MapMemberPosition.AddToBottom 
                        };
  var layer = LayerFactory.Instance.CreateLayer<BasicRasterLayer>(layerParams, ...);
  
- //At 2.x - Addins using
+ //At 2.x - Add-ins using
  LayerFactory.Instance.CreateMosaicLayer(item, ....);
  LayerFactory.Instance.CreateMosaicLayer(uri, ....);
  LayerFactory.Instance.CreateMosaicLayer(cimDataConnection, ....);
 
  //At 3.x, should use mosaic layer creation params.
  //Note: set MapMemberIndex, MapMemberPosition, and ColorizerDefinition on the 
- //MosaicLayerCreationParams if the addin was using the relevant Create method 
+ //MosaicLayerCreationParams if the add-in was using the relevant Create method 
  //parameter at 2.x
  var layerParams = new MosaicLayerCreationParams(item | uri | cimDataConnection) { 
                            MapMemberPosition = MapMemberPosition.AddToBottom 
@@ -1286,7 +1288,7 @@ Examples follow:
 
 ```
 
-At 3.x, [StandaloneTableFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12275.html) method overloads have been consolidated into a [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73854.html) method that consumes [StandaloneTableCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic73844.html). The [CreateStandaloneTable](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76792.html) convenience overload that takes a URI still remains at 3.x.
+At 3.x, [StandaloneTableFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12275.html) method overloads have been consolidated into a [CreateStandaloneTable](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73854.html) method that consumes [StandaloneTableCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73844.html). The [CreateStandaloneTable](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76792.html) convenience overload that takes a URI still remains at 3.x.
 
 Examples follow:
 
@@ -1322,9 +1324,9 @@ Examples follow:
 
 ```
 
-At 3.x, BasicFeatureLayer definition queries have changed. Same as 2.x, definition query functionality is provided via the [ITableDefinitionQueries](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77887.html) interface. Definition queries were edited and defined through that interface using the `CIMDefinitionFilter` class, [topic 21490](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic21490.html). Also at 3.0, the `public CIMDefinitionFilter[] BasicFeatureLayer.DefinitionFilterChoices` property, deprecated at 2.5, has been removed.
+At 3.x, BasicFeatureLayer definition queries have changed. Same as 2.x, definition query functionality is provided via the [ITableDefinitionQueries](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77887.html) interface. Definition queries were edited and defined through that interface using the `CIMDefinitionFilter` class, [topic 21490](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic21490.html). Also at 3.0, the `public CIMDefinitionFilter[] BasicFeatureLayer.DefinitionFilterChoices` property, deprecated at 2.5, has been removed.
 
-At 3.x, CIMDefinitionFilter is stil public but a new model class, [DefinitionQuery](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77814.html), very similar in its definition to CIMDefinitionFilter, is utilized to define a definition filter instead.
+At 3.x, CIMDefinitionFilter is still public but a new model class, [DefinitionQuery](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77814.html), very similar in its definition to CIMDefinitionFilter, is utilized to define a definition filter instead.
 
 ```cs
 //At 2.x, using CIMDefinitionFilter
@@ -1350,7 +1352,7 @@ public class BasicFeatureLayer : Layer, ..., ITableDefinitionQueries {
 }
 
 //Defines required properties and methods for interacting with definition filters
-public inteface ITableDefinitionQueries {
+public interface ITableDefinitionQueries {
   CIMDefinitionFilter DefinitionFilter { get; }
   void SetDefinitionFilter(CIMDefinitionFilter activeFilter);
   IReadOnlyList<CIMDefinitionFilter> GetDefinitionFilters();//replaced DefinitionFilterChoices
@@ -1365,7 +1367,7 @@ public class BasicFeatureLayer : Layer, ..., ITableDefinitionQueries {
 }
 
 //Defines required properties and methods for interacting with definition filters
-public inteface ITableDefinitionQueries {
+public interface ITableDefinitionQueries {
   string DefinitionQuery { get; }
   IReadOnlyList<DefinitionQuery> DefinitionQueries { get; }
   DefinitionQuery SetDefinitionQuery(string whereClause);
@@ -1410,7 +1412,7 @@ An example usage follows:
 
 ```
 
-Note that, at 3.x, the [FeatureLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26423.html) DefinitionFilter property has been changed to [DefinitionQuery](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77822.html) in conjunction with the change from using `CIMDefinitionFilter` to `DefinitionQuery` to define layer definition filters as described above.
+Note that, at 3.x, the [FeatureLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26423.html) DefinitionFilter property has been changed to [DefinitionQuery](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77822.html) in conjunction with the change from using `CIMDefinitionFilter` to `DefinitionQuery` to define layer definition filters as described above.
 
 ```cs
 //At 2.x, DefinitionFilter was used with FeatureLayerCreationParams to define
@@ -1431,7 +1433,7 @@ var featlayerParams = new FeatureLayerCreationParams() {
 
 ```
 
-At 3.x, [VoxelLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic31005.html) has been changed. At 3.x, the voxel layer API supports interacting with _multiple_ volumes on the voxel layer via its [VoxelLayer.GetVolumes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76851.html) method and via the [voxelLayer.SelectedVariableProfile.Volume](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76987.html) property. Slices and sections are now accessed of their associated volume at 3.x (and not off the voxel layer as was the case at 2.x). The following examples summarize the voxel layer API changes:
+At 3.x, [VoxelLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31005.html) has been changed. At 3.x, the voxel layer API supports interacting with _multiple_ volumes on the voxel layer via its [VoxelLayer.GetVolumes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76851.html) method and via the [voxelLayer.SelectedVariableProfile.Volume](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76987.html) property. Slices and sections are now accessed of their associated volume at 3.x (and not off the voxel layer as was the case at 2.x). The following examples summarize the voxel layer API changes:
 
 ```cs
 //At 2.x this was the common pattern - most everything off the layer
@@ -1530,7 +1532,7 @@ More examples:
 
 ```
 
-At 3.x, the `variable.GetVariableStatistics()` method has been removed. Use the [VoxelVariableProfile.Statistics](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76986.html) property to access voxel variable profile statistics instead.
+At 3.x, the `variable.GetVariableStatistics()` method has been removed. Use the [VoxelVariableProfile.Statistics](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76986.html) property to access voxel variable profile statistics instead.
 
 ```cs
 
@@ -1570,9 +1572,9 @@ At 3.x, the `ArcGIS.Desktop.Mapping.Events.MapMemberPropertiesChangedEvent`, the
    ...
 ```
 
-At 3.x, `ElevationSurface` and `ElevationSource` are removed and Elevation surfaces are no longer retrieved from a scene as `CIMMapElevationSurface` instances. At 3.x, Elevation surfaces and sources are represented by [ElevationSurfaceLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76646.html) and (generic) layers (eg a raster, TIN, etc.) respectively. An ElevationSurfaceLayer is derived from [CompositeLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11534.html) and can contain one or more child elevation source layers. 
+At 3.x, `ElevationSurface` and `ElevationSource` are removed and Elevation surfaces are no longer retrieved from a scene as `CIMMapElevationSurface` instances. At 3.x, Elevation surfaces and sources are represented by [ElevationSurfaceLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76646.html) and (generic) layers (eg a raster, TIN, etc.) respectively. An ElevationSurfaceLayer is derived from [CompositeLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11534.html) and can contain one or more child elevation source layers. 
 
-At 3.x, the `MapElevationSurfaceDefinition` class is removed. Use [LayerFactory.Create&lt;T&gt;](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76685.html) with an [ElevationLayerCreationParams](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76633.html) class instance instead.
+At 3.x, the `MapElevationSurfaceDefinition` class is removed. Use [LayerFactory.Create&lt;T&gt;](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76685.html) with an [ElevationLayerCreationParams](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76633.html) class instance instead.
 
 ```cs
  //At 2.x - 
@@ -1580,8 +1582,8 @@ At 3.x, the `MapElevationSurfaceDefinition` class is removed. Use [LayerFactory.
  var cimSurfaces = map.GetElevationSurfaces() ; //IReadOnlyList<CIMMapElevationSurface> 
  var cimSurface = map.GetGroundElevationSurface() ; //CIMMapElevationSurface
 
- map.SetElevationSurace(cimSurface);//or mapElevationSurfaceDefinition.ToCIM()
- map.SetElevationSuraces(cimSurfacesList);
+ map.SetElevationSurface(cimSurface);//or mapElevationSurfaceDefinition.ToCIM()
+ map.SetElevationSurfaces(cimSurfacesList);
 
  map.RemoveElevationSurface(cimSurface);
  map.ClearElevationSurfaces();
@@ -1608,7 +1610,7 @@ At 3.x, the `MapElevationSurfaceDefinition` class is removed. Use [LayerFactory.
 
 ```
 
-At 3.x, [map.GetZsFromSurfaceAsync](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic14900.html) overloads have been changed. At 2.x, certain of the overloads consumed a`surfaceName` for the surface to be used (if other than ground) for the elevation query. Now, at 3.x, for the relevant overloads, use the particular `elevationSurfaceLayer` instance identifying the relevant surface instead.
+At 3.x, [map.GetZsFromSurfaceAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14900.html) overloads have been changed. At 2.x, certain of the overloads consumed a`surfaceName` for the surface to be used (if other than ground) for the elevation query. Now, at 3.x, for the relevant overloads, use the particular `elevationSurfaceLayer` instance identifying the relevant surface instead.
 
 ```cs
 
@@ -1623,11 +1625,11 @@ var surfaceZResult = await map.GetZsFromSurfaceAsync(pt_location, elevSurfaceLay
 
 ```
 
-At 3.x, the interface `ISceneLayerInfo` has been removed. Addins previously using the `ISceneLayerInfo.SceneServiceLayerType` property should use the class type of the layer and/or [FeatureSceneLayerType](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76671.html) &#40;in the case of [FeatureSceneLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26436.html)&#41; at 3.x. Also at 3.x, `GetDataSourceType()` and `GetDataConnection()` can be accessed off the layer directly.
+At 3.x, the interface `ISceneLayerInfo` has been removed. Add-ins previously using the `ISceneLayerInfo.SceneServiceLayerType` property should use the class type of the layer and/or [FeatureSceneLayerType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76671.html) &#40;in the case of [FeatureSceneLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26436.html)&#41; at 3.x. Also at 3.x, `GetDataSourceType()` and `GetDataConnection()` can be accessed off the layer directly.
 
-At 3.x, [PointCloudSceneLayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26560.html) `QueryAvailableClassCodesAndLabels`, `QueryAvailableClassFlagsAndLabels`, and `QueryAvailablePointCloudRendererFields` methods are renamed to `GetAvailableClassCodesAndLabels`, `GetAvailableClassFlagsAndLabels`, and `GetAvailablePointCloudRendererFields` respectively.
+At 3.x, [PointCloudSceneLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26560.html) `QueryAvailableClassCodesAndLabels`, `QueryAvailableClassFlagsAndLabels`, and `QueryAvailablePointCloudRendererFields` methods are renamed to `GetAvailableClassCodesAndLabels`, `GetAvailableClassFlagsAndLabels`, and `GetAvailablePointCloudRendererFields` respectively.
 
-At 3.x, [BuildingScenelayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22587.html) `QueryAvailableFieldsAndValues` is renamed to  `GetAvailableFieldsAndValues`. `SetFilter` method is renamed to `UpdateFilter`.
+At 3.x, [BuildingScenelayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22587.html) `QueryAvailableFieldsAndValues` is renamed to  `GetAvailableFieldsAndValues`. `SetFilter` method is renamed to `UpdateFilter`.
 
 ```cs
   //At 2.x - using ISceneLayerInfo, eg on PointCloudSceneLayer
@@ -1688,7 +1690,7 @@ At 3.x, [BuildingScenelayer](https://pro.arcgis.com/en/pro-app/latest/sdk/api-re
 
 ```
 
-At 3.x, the `IMappableItem` and `IMappableItemEx` interfaces for use by Custom Items have been replaced with a single [IMappableItem](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26341.html) interface. Notice that the return type from the OnAddToMap overloads has been changed to type `List<string>`. Custom items should change their implementations of IMappableItem and IMappableItemEx at 2.x to the 3.x definition of IMappableItem. At 3.x, addins should return, from [OnAddToMap](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26346.html), a list of the map member URIs that were added &#40;in OnAddToMap&#41;. Refer to [ProConcepts, Custom-Items adding item content to the map](ProConcepts-Custom-Items#adding-item-content-to-the-map) for more details.
+At 3.x, the `IMappableItem` and `IMappableItemEx` interfaces for use by Custom Items have been replaced with a single [IMappableItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26341.html) interface. Notice that the return type from the OnAddToMap overloads has been changed to type `List<string>`. Custom items should change their implementations of IMappableItem and IMappableItemEx at 2.x to the 3.x definition of IMappableItem. At 3.x, add-ins should return, from [OnAddToMap](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26346.html), a list of the map member URIs that were added &#40;in OnAddToMap&#41;. Refer to [ProConcepts, Custom-Items adding item content to the map](ProConcepts-Custom-Items#adding-item-content-to-the-map) for more details.
 
 ```cs
  //At 2.x
@@ -1725,9 +1727,9 @@ At 3.x, the `IMappableItem` and `IMappableItemEx` interfaces for use by Custom I
 
 At 3.x, various class methods and properties that used parameters of type _Array_, or were defined as type _Array_, now use **List** or **IEnumerable**. Additionally, certain methods that _returned_ type Array now return type List or IReadOnlyList. Change affected code as needed. Certain methods that were asynchronous (i.e. have a return type of `Task`), but did not have an "Async" suffix, now do have an "Async" suffix added (e.g. see LineOfSight class below).
 
-At 3.x, the [LineOfSight](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22655.html) class "Get" methods now include an additional "Async" suffix to correctly reflect that these methods return type of `Task`. Additionally, the "Set" methods, at 2.x, returned type `void`. Now, at 3.x, they are all awaitable and return type of `Task` and include an "Async" suffix. Note: `GetObserver()` and `SetObserver(camera)` are unchanged.
+At 3.x, the [LineOfSight](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22655.html) class "Get" methods now include an additional "Async" suffix to correctly reflect that these methods return type of `Task`. Additionally, the "Set" methods, at 2.x, returned type `void`. Now, at 3.x, they are all awaitable and return type of `Task` and include an "Async" suffix. Note: `GetObserver()` and `SetObserver(camera)` are unchanged.
 
-At 3.x, QueryDrawingOutline is now [GetDrawingOutline](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76623.html)
+At 3.x, QueryDrawingOutline is now [GetDrawingOutline](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76623.html)
 
 ```cs
  //At 2.x, use array
@@ -1774,7 +1776,7 @@ At 3.x, QueryDrawingOutline is now [GetDrawingOutline](https://pro.arcgis.com/en
  var mask_geom = featLayer.GetDrawingOutline(oid, mv, DrawingOutlineType.Exact);
 ```
 
-At 3.x, `featureLayer.SetDisplayCacheType(...)` has been removed. Addins should use the new `featureLayer.SetCacheOptions()` [method](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76683.html) instead.
+At 3.x, `featureLayer.SetDisplayCacheType(...)` has been removed. Add-ins should use the new `featureLayer.SetCacheOptions()` [method](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76683.html) instead.
 
 ```cs
  // change the layer cache type to maximum age
@@ -1788,9 +1790,9 @@ At 3.x, `featureLayer.SetDisplayCacheType(...)` has been removed. Addins should 
    featureLayer.SetDisplayCacheMaxAge(TimeSpan.FromMinutes(2));  
 ```
 
-At 3.x, `ArcGIS.Desktop.Mapping.Snapping` snap modes have changed. SetSnapModes(...) at 2.x consumed a variable set of zero or more (comma-separated) SnapMode parameters. At 3.x, [SetSnapModes](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12228.html) consumes an IEnumerable of snap modes.
+At 3.x, `ArcGIS.Desktop.Mapping.Snapping` snap modes have changed. SetSnapModes(...) at 2.x consumed a variable set of zero or more (comma-separated) SnapMode parameters. At 3.x, [SetSnapModes](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12228.html) consumes an IEnumerable of snap modes.
 
-At 3.x, certain `ArcGIS.Desktop.Mapping.SnappingOptions` [properties](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic12232.html) have changed. This is mostly for renaming purposes to improve consistency. Note: 2.x snapping options properties GeometricSnapping, SnapRequestType, VisualFeedbackColor, and VisualSnapping have been removed and are no longer supported. Also at 3.x, `SnapResult.OID` has been renamed to `SnapResult.ObjectID`.
+At 3.x, certain `ArcGIS.Desktop.Mapping.SnappingOptions` [properties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12232.html) have changed. This is mostly for renaming purposes to improve consistency. Note: 2.x snapping options properties GeometricSnapping, SnapRequestType, VisualFeedbackColor, and VisualSnapping have been removed and are no longer supported. Also at 3.x, `SnapResult.OID` has been renamed to `SnapResult.ObjectID`.
 
 An example follows:
 
@@ -1825,9 +1827,9 @@ An example follows:
       
 ```
 
-At 2.x, feature selections against the [MapView.GetFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic22717.html) methods on the MapView were returned as a generic LINQ collections of type `Dictionary<BasicFeatureLayer, List<long>>` and `Dictionary<Layer, List<long>>` respectively. Various methods in the public API at 2.x consumed the returned selection set Dictionary - for example `MapView.ZoomTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...)`, and many of the EditOperation macros such as `EditOperation.Move(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)`, `EditOperation.Reshape(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)`, `EditOperation.Rotate(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)` etc. &#40;refer to [ArcGIS.Desktop.Editing.dll](#arcgisdesktopeditingdll) changes for more information.&#41;
+At 2.x, feature selections against the [MapView.GetFeatures](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11956.html),[MapView.GetFeaturesEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22710.html), [MapView.SelectFeatures](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11992.html), and [MapView.SelectFeaturesEx](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22717.html) methods on the MapView were returned as a generic LINQ collections of type `Dictionary<BasicFeatureLayer, List<long>>` and `Dictionary<Layer, List<long>>` respectively. Various methods in the public API at 2.x consumed the returned selection set Dictionary - for example `MapView.ZoomTo(IReadOnlyDictionary<BasicFeatureLayer,List<long>>,...)`, and many of the EditOperation macros such as `EditOperation.Move(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)`, `EditOperation.Reshape(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)`, `EditOperation.Rotate(IEnumerable<KeyValuePair<MapMember,List<long>>>,...)` etc. &#40;refer to [ArcGIS.Desktop.Editing.dll](#arcgisdesktopeditingdll) changes for more information.&#41;
 
-At 3.x, the returned LINQ collection has been replaced with a [SelectionSet class](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76768.html). The corresponding methods in the public API that consumed the 2.x selected set as a Dictionary now consume the new SelectionSet class. For those addins that were using LINQ to filter the returned selection set Dictionary at 2.x, the `SelectionSet` class provides a [ToDictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76777.html) conversion method. `ToDictionary()` converts the SelectionSet into a LINQ Dictionary collection which can then be manipulated via LINQ same as was possible at 2.x. Some examples follow:
+At 3.x, the returned LINQ collection has been replaced with a [SelectionSet class](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76768.html). The corresponding methods in the public API that consumed the 2.x selected set as a Dictionary now consume the new SelectionSet class. For those add-ins that were using LINQ to filter the returned selection set Dictionary at 2.x, the `SelectionSet` class provides a [ToDictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28476.html) conversion method. `ToDictionary()` converts the SelectionSet into a LINQ Dictionary collection which can then be manipulated via LINQ same as was possible at 2.x. Some examples follow:
 
 ```cs
  //At 2.x -
@@ -1902,7 +1904,7 @@ At 3.x, the returned LINQ collection has been replaced with a [SelectionSet clas
 
 ```
 
-At 3.x, the SelectElements method on MapView has been changed to match the [SelectElements](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic76922.html) definition on `IElementContainer` which returns `void` and not `IReadOnlyList<Element>` as at 2.x. To retrieve the selected elements from executing `mapView.SelectElements(...)`, query either the specified graphics layer or all GraphicsLayers in the TOC, depending on which overload of SelectElements you are/were using:
+At 3.x, the SelectElements method on MapView has been changed to match the [SelectElements](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76922.html) definition on `IElementContainer` which returns `void` and not `IReadOnlyList<Element>` as at 2.x. To retrieve the selected elements from executing `mapView.SelectElements(...)`, query either the specified graphics layer or all GraphicsLayers in the TOC, depending on which overload of SelectElements you are/were using:
 
 ```cs
 
@@ -1945,13 +1947,13 @@ var sel_elems = map.TargetGraphicsLayer.GetSelectedElements();
 At 3.x, the MapView methods to interact with `ArcGIS.Desktop.Mapping.ExploratoryAnalysis` now have an "Async" suffix. `mapView.RemoveExploratoryAnalysis()` and `mapView.AddExploratoryAnalysis()` are now `mapView.RemoveExploratoryAnalysisAsync()` and `mapView.AddExploratoryAnalysisAsync()` respectively.
 
 
-At 3.x, there are changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are persisted as `CIMGenericView`, [topic 1481](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
+At 3.x, there are changes to the XML persistence model in use with `CIMGenericView` and implementations of map pane impersonation using custom map pane view models that derive from `TOCMapPaneProviderPane`, [topic 16597](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic16597.html). Custom map panes and impersonation map panes are persisted as `CIMGenericView`, [topic 1481](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1481.html), in the .aprx. Consult the [Custom CIMGenericView and ViewXML](#custom-cimgenericview-and-viewxml) section of this document for the relevant changes.
 
 Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/topic15120.html) in the API reference for the complete list of API changes at 3.0.
 
 ### ArcGIS.Desktop.TaskAssistant.dll
 
-At 3.x, `TaskAssistantModule` is now **internal**. Methods previously accessed off TaskAssistantModule at 2.x should be accessed off the new [TaskAssistantFactory](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic77021.html) class at 3.x.
+At 3.x, `TaskAssistantModule` is now **internal**. Methods previously accessed off TaskAssistantModule at 2.x should be accessed off the new [TaskAssistantFactory](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77021.html) class at 3.x.
 
 Examples follow:
 
@@ -2011,9 +2013,9 @@ Consult [What's New](https://pro.arcgis.com/en/pro-app/3.0/sdk/api-reference/top
 
 ## CIM Persistence
 
-At 3.x, xml serialization methods for CIM objects **have been removed**. Addins, at 2.x, using XML serialization and deserialization via the `cimObject.ToXml()` and `CIMObject.FromXml()` method pair will need to switch to using JSON at 3.x. The switch in the CIM persistence model to json provides for a more compact serialization format reducing the size of the Pro .aprx and is faster than xml when it comes to serialize/deserialize performance
+At 3.x, xml serialization methods for CIM objects **have been removed**. Add-ins, at 2.x, using XML serialization and deserialization via the `cimObject.ToXml()` and `CIMObject.FromXml()` method pair will need to switch to using JSON at 3.x. The switch in the CIM persistence model to json provides for a more compact serialization format reducing the size of the Pro .aprx and is faster than xml when it comes to serialize/deserialize performance
 
-To persist (or serialize) CIM objects at 3.x developers should now use the overriden `cimObject.ToJson()` instance method, [topic 24486](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic24486.html), on the relevant derived CIM class. To deserialize CIM json, addins should use the static derived `CIMObject.FromJson(json_string)` class method, [topic 74865](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic74867.html) (on the relevant CIM class).
+To persist (or serialize) CIM objects at 3.x developers should now use the overridden `cimObject.ToJson()` instance method, [topic 24486](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic24486.html), on the relevant derived CIM class. To deserialize CIM json, add-ins should use the static derived `CIMObject.FromJson(json_string)` class method, [topic 74865](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic74867.html) (on the relevant CIM class).
 
 Below is an example of CIM persistence at 3.x using json:
 
@@ -2041,7 +2043,7 @@ Geometry instance serialization to/and from xml at 3.x is still supported.
 
 ### Converting CIM XML Previously Persisted at 2.x
 
-Addins using persisted xml CIM strings previously stored in files, custom databases, or other storage locations that were serialized at **2.x**, should use the `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)` method, [topic 75062](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic75062.html), to do a one-way conversion of the persisted 2.x CIM object to a 3.x compliant object. `UpgradeAndDeserializeCIMObject` will do both the necessary deserialization from xml as well as any necessary upgrade conversion of the persisted CIM object to its proper 3.x version. 
+Addins using persisted xml CIM strings previously stored in files, custom databases, or other storage locations that were serialized at **2.x**, should use the `ArcGIS.Core.CIM.XmlUtils.UpgradeAndDeserializeCIMObject(xml)` method, [topic 75062](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75062.html), to do a one-way conversion of the persisted 2.x CIM object to a 3.x compliant object. `UpgradeAndDeserializeCIMObject` will do both the necessary deserialization from xml as well as any necessary upgrade conversion of the persisted CIM object to its proper 3.x version. 
 
 Note: there is no backwards compatibility meaning 2.x CIM xml converted to a 3.x CIM object cannot be back-ported to its original 2.x format. Deserialization and upgrade to 3.x is one-way.
 
@@ -2071,12 +2073,12 @@ using ArcGIS.Core.CIM;
     ...
     //persist renderer in json to save back in proprietary database, file on disk, etc.
     var renderer_json = fl.GetRenderer().ToJson();
-    //From this point on, addin uses json for CIM persistence workflows
+    //From this point on, add-in uses json for CIM persistence workflows
 ```
 
 ### Custom CIMGenericView and ViewXML
 
-At 3.x, the `view.ViewXML` string property has been removed. At 2.x addins could persist custom view state into the `view.ViewXML` property (as well as a `view.ViewProperties` dictionary). . Custom views must switch to using the CIMGenericView `view.ViewProperties` [dictionary](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic1490.html) to persist custom content at 3.x. Custom content written into the ViewProperties dictionary can be persisted into the aprx whenever the project is saved. Persistence is implemented via a callback to the overridden `public override CIMView ViewState` property, [topic 9234](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic9234.html), on the view's view model (all custom view view models derive from the `ArcGIS.Desktop.Core.ViewStatePane` base class). Note: By default `view.ViewProperties` is **null**. Instantiate as needed before use.
+At 3.x, the `view.ViewXML` string property has been removed. At 2.x add-ins could persist custom view state into the `view.ViewXML` property (as well as a `view.ViewProperties` dictionary). . Custom views must switch to using the CIMGenericView `view.ViewProperties` [dictionary](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic1490.html) to persist custom content at 3.x. Custom content written into the ViewProperties dictionary can be persisted into the aprx whenever the project is saved. Persistence is implemented via a callback to the overridden `public override CIMView ViewState` property, [topic 9234](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9234.html), on the view's view model (all custom view view models derive from the `ArcGIS.Desktop.Core.ViewStatePane` base class). Note: By default `view.ViewProperties` is **null**. Instantiate as needed before use.
 
 Examples follow:
 
@@ -2172,7 +2174,7 @@ internal class AcmeCustomMapPaneViewModel : TOCMapPaneProviderPane {
 
 ```
 
-If a 2.x project is being opened with custom view state **_previously persisted_** in the `view.ViewXML`, it can be retrieved from the `view.ViewProperties` dictionary using the reserved key "ViewXML" (assuming that the custom view addin has been migrated to 3.x). Note: Custom views at 2.x, migrated to 3.x, that were already using the `view.ViewProperties` dictionary (rather than `view.ViewXML`) do not need to make any changes (beyond whatever other changes are needed for migration).
+If a 2.x project is being opened with custom view state **_previously persisted_** in the `view.ViewXML`, it can be retrieved from the `view.ViewProperties` dictionary using the reserved key "ViewXML" (assuming that the custom view add-in has been migrated to 3.x). Note: Custom views at 2.x, migrated to 3.x, that were already using the `view.ViewProperties` dictionary (rather than `view.ViewXML`) do not need to make any changes (beyond whatever other changes are needed for migration).
 
 This example illustrates a "before and after" implementation of a custom view using `view.ViewXML` at 2.x and switching to use of `view.ViewProperties["ViewXML"]` at 3.x. Notice how the 3.x version of the custom view checks for the presence of `view.ViewProperties["ViewXML"]`. 
 
@@ -2266,7 +2268,7 @@ For example:
 
 ```
 
-In this example, the addin is reading in a 2.x layer file, or layer package, that is being used to create a new layer via the `FeatureLayerCreationParams` class, [topic 26495](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26495.html):
+In this example, the add-in is reading in a 2.x layer file, or layer package, that is being used to create a new layer via the `FeatureLayerCreationParams` class, [topic 26495](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26495.html):
 
 ```cs
   var map = MapView.Active.Map;
@@ -2287,7 +2289,7 @@ In this example, the addin is reading in a 2.x layer file, or layer package, tha
     ...
 ```
 
-In the last example, an addin is using a 2.x layer file to create a `LayerDocument`, [topic 26521](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic26521.html). The LayerDocument is being used to customize the symbology of the resulting layer.
+In the last example, an add-in is using a 2.x layer file to create a `LayerDocument`, [topic 26521](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26521.html). The LayerDocument is being used to customize the symbology of the resulting layer.
 
 ```cs
   var map = MapView.Active.Map;
@@ -2321,7 +2323,7 @@ In the last example, an addin is using a 2.x layer file to create a `LayerDocume
 
 ### Map, Layout, and Layer URIs
 
-The URI format on Map, Layout, and Layer models at 3.x has changed from the general format of `CIMPATH=map/<object identifier or name>.xml` for maps and layers and `CIMPATH=layout/<object identifier or name>.xml` for layouts to `CIMPATH=map/<object identifier or name>.json` and `CIMPATH=layout/<object identifier or name>.json` respectively. Notice the change in suffix from ".xml" at 2.x to ".json" at 3.x. Addin code that consumes or references a URI will not need to change unless it was depending on the URI string suffix of ".xml" directly for some reason.
+The URI format on Map, Layout, and Layer models at 3.x has changed from the general format of `CIMPATH=map/<object identifier or name>.xml` for maps and layers and `CIMPATH=layout/<object identifier or name>.xml` for layouts to `CIMPATH=map/<object identifier or name>.json` and `CIMPATH=layout/<object identifier or name>.json` respectively. Notice the change in suffix from ".xml" at 2.x to ".json" at 3.x. Add-in code that consumes or references a URI will not need to change unless it was depending on the URI string suffix of ".xml" directly for some reason.
 
 
 ## Additional Migration Notes
@@ -2330,16 +2332,16 @@ There are a number of different implementation patterns and content types that c
 
 ### Custom Project Properties
 
-Addins can store custom properties within ArcGIS Pro .aprx project files. Custom properties are accessed when the specific project containing the custom properties is opened _and_ the addin that persisted the custom project properties has been loaded. To access custom project properties, as long as the addin has been [migrated to 3.x](#migrating-to-pro-30) no further action is required. When a 2.x project file is opened in 3.x, it will also include any custom addin properties. Saving the project file (to 3.x) will persist the custom project properties into the 3.x version (of the aprx).
+Addins can store custom properties within ArcGIS Pro .aprx project files. Custom properties are accessed when the specific project containing the custom properties is opened _and_ the add-in that persisted the custom project properties has been loaded. To access custom project properties, as long as the add-in has been [migrated to 3.x](#migrating-to-pro-30) no further action is required. When a 2.x project file is opened in 3.x, it will also include any custom add-in properties. Saving the project file (to 3.x) will persist the custom project properties into the 3.x version (of the aprx).
 
-For more information on custom project properties, refer to [ProGuide, Custom Settings](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-Custom-settings)
+For more information on custom project properties, refer to [ProGuide, Custom Settings](ProGuide-Custom-settings)
 
 ### Custom Application Properties
 
-Addins can store custom properties within the application user.config file. These are accessed via the Microsoft auto-generated Settings class, (derived from `System.Configuration.ApplicationSettingsBase`). To migrate your custom application properties to the ArcGIS Pro 3.x user.config, addin developers must:
+Addins can store custom properties within the application user.config file. These are accessed via the Microsoft auto-generated Settings class, (derived from `System.Configuration.ApplicationSettingsBase`). To migrate your custom application properties to the ArcGIS Pro 3.x user.config, add-in developers must:
 
- * Migrate the addin [to 3.x](#migrating-to-pro-30)
- * Define a boolean property in your addin custom settings called **UpgradeNeeded** with a default value if **true**.
+ * Migrate the add-in [to 3.x](#migrating-to-pro-30)
+ * Define a boolean property in your add-in custom settings called **UpgradeNeeded** with a default value if **true**.
 
 The name of the boolean property is arbitrary, but the usual convention is to call it **UpgradeNeeded**. In your derived settings class constructor, check the value of the UpgradeNeeded property. If it is true, call the base class [Upgrade](https://docs.microsoft.com/en-us/dotnet/api/system.configuration.applicationsettingsbase.upgrade?redirectedfrom=MSDN&view=dotnet-plat-ext-6.0#System_Configuration_ApplicationSettingsBase_Upgrade) method which will migrate your custom settings into the Pro 3.x user.config. The code in your settings file constructor should be similar to:
 
@@ -2357,11 +2359,11 @@ The procedure is further detailed in [ProGuide Custom Settings](ProGuide-Custom-
 
 ### Embedded Python Toolbox
 
-The [addin migration tool](#migrating-to-pro-30) will migrate the addin as well as the custom toolbox content to 3.x. No further action is required. However, as previouly mentioned [earlier](#addincontent) in this document, the special content tag "[AddinContent](#addincontent)" is no longer supported at 3.x. The migration tool converts all of the toolbox content previously marked as AddinContent at 2.x to the built-in type "Content" (see below). The built-in Content type behaves in exactly the same way as did AddinContent. 
+The [add-in migration tool](#migrating-to-pro-30) will migrate the add-in as well as the custom toolbox content to 3.x. No further action is required. However, as previously mentioned [earlier](#addincontent) in this document, the special content tag "[AddinContent](#addincontent)" is no longer supported at 3.x. The migration tool converts all of the toolbox content previously marked as AddinContent at 2.x to the built-in type "Content" (see below). The built-in Content type behaves in exactly the same way as did AddinContent. 
 
 ![toolbox-after.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/toolbox-after.png "Converted Python Toolbox")
 
-Run the toolbox addin.
+Run the toolbox add-in.
 
 ![toolbox-running-3.0.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/toolbox-running-3.0.png "Run the Python Toolbox")
 
@@ -2395,4 +2397,4 @@ Open the converted .csproj or .vbproj, to view the changed the toolbox content t
 
 ```
 
-Consult the [ProGuide Content and Image Resources, Python Toolboxes](https://github.com/Esri/arcgis-pro-sdk/wiki/ProGuide-content-and-image-resources#embedding-toolboxes) for more information on custom content, embedding python toolboxes.
+Consult the [ProGuide Content and Image Resources, Python Toolboxes](ProGuide-content-and-image-resources#embedding-toolboxes) for more information on custom content, embedding python toolboxes.

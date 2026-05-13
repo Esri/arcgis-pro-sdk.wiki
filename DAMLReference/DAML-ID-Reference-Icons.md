@@ -1,10 +1,10 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          11/7/2025
-ArcGIS Pro:    3.6
+Organization:  Esri, https://www.esri.com
+Date:          4/30/2026
+ArcGIS Pro:    3.7
 Visual Studio: 2022
 ```
 
@@ -44,6 +44,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <li><a href="#arcgislayout.daml">ArcGISLayout.daml</a></li>
 <li><a href="#desktopextensions.daml">DesktopExtensions.daml</a></li>
 <li><a href="#editing.daml">Editing.daml</a></li>
+<li><a href="#adknowledgegraph.daml">ADKnowledgeGraph.daml</a></li>
 <li><a href="#networkanalysisfacility.daml">NetworkAnalysisFacility.daml</a></li>
 <li><a href="#taskassistant.daml">TaskAssistant.daml</a></li>
 <li><a href="#sdk icons">SDK Icons</a></li>
@@ -82,6 +83,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_ExploreSTAC"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/STACSearchItem32.png"></span></td><td>STACSearchItem32</td></tr>
 <tr><td><span title="esri_ExportAcknowledgmentMessageReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportAcknowledgementMessage16.png"></span></td><td>ExportAcknowledgementMessage16</td></tr>
 <tr><td><span title="esri_ExportDataChangesMessageReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportDataChangesMessage16.png"></span></td><td>ExportDataChangesMessage16</td></tr>
+<tr><td><span title="esri_exportFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarExport32.png"></span></td><td>FavoriteStarExport32</td></tr>
 <tr><td><span title="esri_ExportReplicaSchemaReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportReplicaSchema16.png"></span></td><td>ExportReplicaSchema16</td></tr>
 <tr><td><span title="esri_favoriteItemAddToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PinFavorite32.png"></span></td><td>PinFavorite32</td></tr>
 <tr><td><span title="esri_favoriteItemAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>GenericAddGreen32</td></tr>
@@ -128,6 +130,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_geodatabase_ReplicasViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ManageReplica16.png"></span></td><td>ManageReplica16</td></tr>
 <tr><td><span title="esri_ImportMessageReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ImportMessage16.png"></span></td><td>ImportMessage16</td></tr>
 <tr><td><span title="esri_ImportSchemaChangesReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ImportSchemaChanges16.png"></span></td><td>ImportSchemaChanges16</td></tr>
+<tr><td><span title="esri_knowledgeGraphNewFileKnowledgeGraphButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphFileDataSource32.png"></span></td><td>KnowledgeGraphFileDataSource32</td></tr>
 <tr><td><span title="esri_layouts_AddNotebook"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NewNotebook32.png"></span></td><td>NewNotebook32</td></tr>
 <tr><td><span title="esri_mapping_AddExistingServerConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerGenericAdd32.png"></span></td><td>ServerGenericAdd32</td></tr>
 <tr><td><span title="esri_mapping_AddExistingServerConnectionToFavoritesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerGenericAddFavorite32.png"></span></td><td>ServerGenericAddFavorite32</td></tr>
@@ -161,11 +164,12 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_projectItemAddWMSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerWMSNew16.png"></span></td><td>ServerWMSNew16</td></tr>
 <tr><td><span title="esri_projectItemAddWMTSConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ServerWMTSNew16.png"></span></td><td>ServerWMTSNew16</td></tr>
 <tr><td><span title="esri_projectItemCreateStatisticalDataCollectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SdcxNew32.png"></span></td><td>SdcxNew32</td></tr>
-<tr><td><span title="esri_projectItemEditMetadata"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td><td>GenericPencil32</td></tr>
+<tr><td><span title="esri_projectItemEditMetadata"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataEdit32.png"></span></td><td>MetadataEdit32</td></tr>
 <tr><td><span title="esri_projectItemEditSTACConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/STACNewConnection16.png"></span></td><td>STACNewConnection16</td></tr>
 <tr><td><span title="esri_projectItemViewMetadata"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td><td>MetadataDocument32</td></tr>
 <tr><td><span title="esri_ReExportUnacknowledgedMessagesReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReexportUnacknowledgedMessage16.png"></span></td><td>ReexportUnacknowledgedMessage16</td></tr>
 <tr><td><span title="esri_removeFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove16.png"></span></td><td>FavoriteStarRemove16</td></tr>
+<tr><td><span title="esri_RenameItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil32.png"></span></td><td>GenericPencil32</td></tr>
 <tr><td><span title="esri_showLRSHierarchyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LRSDataset32.png"></span></td><td>LRSDataset32</td></tr>
 <tr><td><span title="esri_SubtypesViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSubtypesView16.png"></span></td><td>TableSubtypesView16</td></tr>
 <tr><td><span title="esri_SynchronizeReplicasButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SynchronizeReplicaChanges16.png"></span></td><td>SynchronizeReplicaChanges16</td></tr>
@@ -174,7 +178,6 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_WorkspaceDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td><td>TableDomainsView32</td></tr>
 <tr><td><span title="AliasProjectItemMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FolderConnectionAlias32.png"></span></td><td>FolderConnectionAlias32</td></tr>
 <tr><td><span title="BusinessAnalystContainerNewSubMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16</td></tr>
-<tr><td><span title="esri_datareviewer_connections"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerLifecycleVerified32.png"></span></td><td>DataReviewerLifecycleVerified32</td></tr>
 <tr><td><span title="esri_geodatabase_insertCloud"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISCloudStorageConnectionAdd32.png"></span></td><td>ArcGISCloudStorageConnectionAdd32</td></tr>
 <tr><td><span title="esri_geodatabase_insertSTAC"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/STACAddConnectionConnectionDropdown32.png"></span></td><td>STACAddConnectionConnectionDropdown32</td></tr>
 <tr><td><span title="esri_insertToFavoritesMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd32.png"></span></td><td>FavoriteStarAdd32</td></tr>
@@ -192,7 +195,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <th>Icon name</th>
 </tr>
 
-<tr><td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td><td>FavoriteStar16</td></tr>
+<tr><td><span title="esri_addFavoriteButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd16.png"></span></td><td>FavoriteStarAdd16</td></tr>
 <tr><td><span title="esri_addProjectItemToNewProjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PinFavorite32.png"></span></td><td>PinFavorite32</td></tr>
 <tr><td><span title="esri_core_addToProject"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>GenericAddGreen32</td></tr>
 <tr><td><span title="esri_core_communityBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProGeoNetColor32.png"></span></td><td>ArcGISProGeoNetColor32</td></tr>
@@ -264,6 +267,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_core_create"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16</td></tr>
 <tr><td><span title="esri_core_customizeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CogWheel16.png"></span></td><td>CogWheel16</td></tr>
 <tr><td><span title="esri_core_dockWindows"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow16.png"></span></td><td>ArcGISProjectWindow16</td></tr>
+<tr><td><span title="esri_core_favoritesData"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStar16.png"></span></td><td>FavoriteStar16</td></tr>
 <tr><td><span title="esri_core_helpGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProHelp16.png"></span></td><td>ArcGISProHelp16</td></tr>
 <tr><td><span title="esri_core_organize"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/launch16.png"></span></td><td>launch16</td></tr>
 <tr><td><span title="esri_core_performanceGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DiagnosticsMonitor16.png"></span></td><td>DiagnosticsMonitor16</td></tr>
@@ -287,29 +291,14 @@ To view icons available in each of the public API DAML files, use the links belo
 <th>Icon name</th>
 </tr>
 
-<tr><td><span title="esri_dataReviewer_ActivateUpdateResultsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerUpdateResults16.png"></span></td><td>DataReviewerUpdateResults16</td></tr>
-<tr><td><span title="esri_dataReviewer_addBatchJobsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerBatchChecksAdd32.png"></span></td><td>DataReviewerBatchChecksAdd32</td></tr>
-<tr><td><span title="esri_dataReviewer_addReviewerConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResourcesAdd32.png"></span></td><td>DataReviewerResourcesAdd32</td></tr>
-<tr><td><span title="esri_dataReviewer_batchJob_currentMapExtent"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksActivMap16.png"></span></td><td>DataReviewerExecuteBatchChecksActivMap16</td></tr>
-<tr><td><span title="esri_dataReviewer_batchJob_fullDatabase"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerExecuteBatchChecksFullDatabase32.png"></span></td><td>DataReviewerExecuteBatchChecksFullDatabase32</td></tr>
-<tr><td><span title="esri_dataReviewer_BatchJob_Remove"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>GenericDeleteRed16</td></tr>
-<tr><td><span title="esri_dataReviewer_batchJobAddToProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>AddContent32</td></tr>
 <tr><td><span title="esri_dataReviewer_CloseManageQuality"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close32.png"></span></td><td>Close32</td></tr>
-<tr><td><span title="esri_dataReviewer_evalFeaturesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EvaluateFeatures32.png"></span></td><td>EvaluateFeatures32</td></tr>
 <tr><td><span title="esri_dataReviewer_evalFeaturesErrorInspectorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BrowseFeatureAttributeRules32.png"></span></td><td>BrowseFeatureAttributeRules32</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesFlash"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericFlash16.png"></span></td><td>GenericFlash16</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesPanTo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanToSelectedItems16.png"></span></td><td>PanToSelectedItems16</td></tr>
 <tr><td><span title="esri_dataReviewer_EvalFeaturesZoomTo"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToSelectedItems16.png"></span></td><td>ZoomToSelectedItems16</td></tr>
-<tr><td><span title="esri_dataReviewer_ExportToAttributeRules"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ImportRules16.png"></span></td><td>ImportRules16</td></tr>
+<tr><td><span title="esri_dataReviewer_ExportToAttributeRules"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerImportRules32.png"></span></td><td>DataReviewerImportRules32</td></tr>
 <tr><td><span title="esri_dataReviewer_FlagMissingFeatures_ErrorInspectorButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FlagMissingAttributeRules32.png"></span></td><td>FlagMissingAttributeRules32</td></tr>
 <tr><td><span title="esri_dataReviewer_ManageQuality"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerLifecycleVerified32.png"></span></td><td>DataReviewerLifecycleVerified32</td></tr>
-<tr><td><span title="esri_dataReviewer_OpenMetadataSelectedItems"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MetadataDocument32.png"></span></td><td>MetadataDocument32</td></tr>
-<tr><td><span title="esri_dataReviewer_ReviewResults_AddSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd16.png"></span></td><td>GenericAdd16</td></tr>
-<tr><td><span title="esri_dataReviewer_ReviewResults_NewSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerSessionNew32.png"></span></td><td>DataReviewerSessionNew32</td></tr>
-<tr><td><span title="esri_dataReviewer_ReviewResults_UpdateConnection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerConnection16.png"></span></td><td>DataReviewerConnection16</td></tr>
-<tr><td><span title="esri_dataReviewer_Session_DeleteSession"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32</td></tr>
-<tr><td><span title="esri_dataReviewer_Session_MakeDefault"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericHome_B_16.png"></span></td><td>GenericHome_B_16</td></tr>
-<tr><td><span title="esri_dataReviewer_Session_OpenResults"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerResultsShow16.png"></span></td><td>DataReviewerResultsShow16</td></tr>
 <tr><td><span title="esri_dataReviewer_ValidationResultsHistory"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Geodatabase32.png"></span></td><td>Geodatabase32</td></tr>
 <tr><td><span title="esri_dataReviewer_AutomatedReviewGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DataReviewerReviewerRunRules16.png"></span></td><td>DataReviewerReviewerRunRules16</td></tr>
 <tr><td><span title="esri_dataReviewer_CloseGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Close16.png"></span></td><td>Close16</td></tr>
@@ -340,8 +329,8 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_geoprocessing_ClearLogs"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SchedulerEraseNow16.png"></span></td><td>SchedulerEraseNow16</td></tr>
 <tr><td><span title="esri_geoprocessing_DeleteSchedule"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>GenericDeleteRed16</td></tr>
 <tr><td><span title="esri_geoprocessing_deleteTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDiscard16.png"></span></td><td>GenericDiscard16</td></tr>
+<tr><td><span title="esri_geoprocessing_edit_description"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil16.png"></span></td><td>GenericPencil16</td></tr>
 <tr><td><span title="esri_geoprocessing_editCopy"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy16.png"></span></td><td>EditCopy16</td></tr>
-<tr><td><span title="esri_geoprocessing_EditSchedule"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericPencil16.png"></span></td><td>GenericPencil16</td></tr>
 <tr><td><span title="esri_geoprocessing_editToolboxProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties16.png"></span></td><td>GenericProperties16</td></tr>
 <tr><td><span title="esri_geoprocessing_environmentsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingEnvironmentSettings32.png"></span></td><td>GeoprocessingEnvironmentSettings32</td></tr>
 <tr><td><span title="esri_geoprocessing_exportDataButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportFeatures32.png"></span></td><td>ExportFeatures32</td></tr>
@@ -406,8 +395,14 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_modelBuilder_editToolProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32</td></tr>
 <tr><td><span title="esri_modelbuilder_exportFromModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td><td>GenericExport32</td></tr>
 <tr><td><span title="esri_modelbuilder_exportGroupToModel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderNewModel32.png"></span></td><td>ModelBuilderNewModel32</td></tr>
+<tr><td><span title="esri_modelbuilder_ExportModel"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Export_report32.png"></span></td><td>Export_report32</td></tr>
 <tr><td><span title="esri_modelbuilder_exportReportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingTextSymbolTabFormatting24.png"></span></td><td>LabelingTextSymbolTabFormatting24</td></tr>
 <tr><td><span title="esri_modelbuilder_ExtentDown"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td><td>PanTool_B_16</td></tr>
+<tr><td><span title="esri_modelbuilder_FilterErrors"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_all_errors32.png"></span></td><td>Show_all_errors32</td></tr>
+<tr><td><span title="esri_modelbuilder_FilterInputs"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_only_inputs32.png"></span></td><td>Show_only_inputs32</td></tr>
+<tr><td><span title="esri_modelbuilder_FilterOutputs"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_only_outputs32.png"></span></td><td>Show_only_outputs32</td></tr>
+<tr><td><span title="esri_modelbuilder_FilterParameters"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_model_parameters32.png"></span></td><td>Show_model_parameters32</td></tr>
+<tr><td><span title="esri_modelbuilder_FilterTools"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_only_tools32.png"></span></td><td>Show_only_tools32</td></tr>
 <tr><td><span title="esri_modelbuilder_findAndReplace"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FindReplaceMenu32.png"></span></td><td>FindReplaceMenu32</td></tr>
 <tr><td><span title="esri_modelbuilder_fitToWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFullExtent32.png"></span></td><td>ModelBuilderFullExtent32</td></tr>
 <tr><td><span title="esri_modelbuilder_IfCoordinationSystemIsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilder_If32.png"></span></td><td>ModelBuilder_If32</td></tr>
@@ -428,6 +423,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_modelbuilder_prevExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td><td>GenericBlueLeftArrowLongTail16</td></tr>
 <tr><td><span title="esri_modelbuilder_progressorOpen"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingResultsFolderOpenState32.png"></span></td><td>GeoprocessingResultsFolderOpenState32</td></tr>
 <tr><td><span title="esri_modelbuilder_renameElementButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Rename32.png"></span></td><td>Rename32</td></tr>
+<tr><td><span title="esri_modelbuilder_ReportViewAll"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Show_all_elements32.png"></span></td><td>Show_all_elements32</td></tr>
 <tr><td><span title="esri_modelbuilder_reportViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Open_report32.png"></span></td><td>Open_report32</td></tr>
 <tr><td><span title="esri_modelbuilder_runModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td><td>GenericRun32</td></tr>
 <tr><td><span title="esri_modelbuilder_saveAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSaveEdits_B_32.png"></span></td><td>EditingSaveEdits_B_32</td></tr>
@@ -453,7 +449,6 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_geoprocessingAnalysisButton_feature"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisFeature32.png"></span></td><td>PortalAnalysisFeature32</td></tr>
 <tr><td><span title="esri_geoprocessingAnalysisButton_raster"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysisRaster32.png"></span></td><td>PortalAnalysisRaster32</td></tr>
 <tr><td><span title="esri_geoprocessingAnalysisButton_readytouse"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PortalAnalysis32.png"></span></td><td>PortalAnalysis32</td></tr>
-<tr><td><span title="esri_modelbuilder_FlipTextDirection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFlipText32.png"></span></td><td>ModelBuilderFlipText32</td></tr>
 <tr><td><span title="esri_geoprocessing_analysis2"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingTool16.png"></span></td><td>GeoprocessingTool16</td></tr>
 <tr><td><span title="esri_geoprocessing_analysisTools"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingResultsFolder16.png"></span></td><td>GeoprocessingResultsFolder16</td></tr>
 <tr><td><span title="esri_geoprocessing_container_CreateGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16</td></tr>
@@ -612,6 +607,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_exportBookmarksToFile"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportBookmarks32.png"></span></td><td>ExportBookmarks32</td></tr>
 <tr><td><span title="esri_mapping_extractLocationsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExtractLocations32.png"></span></td><td>ExtractLocations32</td></tr>
 <tr><td><span title="esri_mapping_extrudedPathFeedbackButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimFeedbackExtruded32.png"></span></td><td>AnimFeedbackExtruded32</td></tr>
+<tr><td><span title="esri_mapping_faceSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingFace32.png"></span></td><td>SnappingFace32</td></tr>
 <tr><td><span title="esri_mapping_filterByVariablesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterIScientificVariables32.png"></span></td><td>RasterIScientificVariables32</td></tr>
 <tr><td><span title="esri_mapping_fixedAppendTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimFixedTransition32.png"></span></td><td>AnimFixedTransition32</td></tr>
 <tr><td><span title="esri_mapping_fixedZoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td><td>ZoomFixedZoomIn_B_16</td></tr>
@@ -621,10 +617,6 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_floodSimCreateChannelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Channel32.png"></span></td><td>Channel32</td></tr>
 <tr><td><span title="esri_mapping_floodSimCreateWaterSinkAreaButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WaterSinkArea32.png"></span></td><td>WaterSinkArea32</td></tr>
 <tr><td><span title="esri_mapping_floodSimCreateWaterSourceAreaButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WaterSource32.png"></span></td><td>WaterSource32</td></tr>
-<tr><td><span title="esri_mapping_floodSimEditSelectedObjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchTool32.png"></span></td><td>EditingSketchTool32</td></tr>
-<tr><td><span title="esri_mapping_floodSimPasteObjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>EditPaste32</td></tr>
-<tr><td><span title="esri_mapping_floodSimRemoveAllObjectsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>LayerTreeDelete32</td></tr>
-<tr><td><span title="esri_mapping_floodSimZoomToSelectedObjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>ZoomGeneric32</td></tr>
 <tr><td><span title="esri_mapping_FSL_addMaskButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModificationAdd32.png"></span></td><td>ModificationAdd32</td></tr>
 <tr><td><span title="esri_mapping_FSL_Exclude_MaskButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModificationClip32.png"></span></td><td>ModificationClip32</td></tr>
 <tr><td><span title="esri_mapping_FSL_Include_MaskButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModificationMask32.png"></span></td><td>ModificationMask32</td></tr>
@@ -654,6 +646,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_GPManagement_GenerateLevelOfDetailButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenerateLevelOfDetail32.png"></span></td><td>GenerateLevelOfDetail32</td></tr>
 <tr><td><span title="esri_mapping_GPManagement_ProjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ProjectCoordinateSystem32.png"></span></td><td>ProjectCoordinateSystem32</td></tr>
 <tr><td><span title="esri_mapping_GPManagement_UpgradeSceneLayerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericUpgrade32.png"></span></td><td>GenericUpgrade32</td></tr>
+<tr><td><span title="esri_mapping_GPMD_ExportIsosurfaceButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericExport32.png"></span></td><td>GenericExport32</td></tr>
 <tr><td><span title="esri_mapping_hideSelectedFeaturesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DHideSelection16.png"></span></td><td>3DHideSelection16</td></tr>
 <tr><td><span title="esri_mapping_hopAppendTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimHopTransition32.png"></span></td><td>AnimHopTransition32</td></tr>
 <tr><td><span title="esri_mapping_illuminationTimeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/IlluminationManager32.png"></span></td><td>IlluminationManager32</td></tr>
@@ -672,7 +665,9 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_labelClassCreateFromSymbologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CreateLabelClassFromSymbology32.png"></span></td><td>CreateLabelClassFromSymbology32</td></tr>
 <tr><td><span title="esri_mapping_labelClassDuplicateSelectedButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DuplicateSection32.png"></span></td><td>DuplicateSection32</td></tr>
 <tr><td><span title="esri_mapping_labelClassExpressionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingTabExpression16.png"></span></td><td>LabelingTabExpression16</td></tr>
+<tr><td><span title="esri_mapping_labelClassPasteExpressionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>EditPaste32</td></tr>
 <tr><td><span title="esri_mapping_labelClassPropertiesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingManager32.png"></span></td><td>LabelingManager32</td></tr>
+<tr><td><span title="esri_mapping_labelClassRemoveAllButThisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerTreeDelete32.png"></span></td><td>LayerTreeDelete32</td></tr>
 <tr><td><span title="esri_mapping_labelClassSQLQueryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SQLQuery16.png"></span></td><td>SQLQuery16</td></tr>
 <tr><td><span title="esri_mapping_labelConvertLabelsToAnnoMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingConvertToAnnotation32.png"></span></td><td>LabelingConvertToAnnotation32</td></tr>
 <tr><td><span title="esri_mapping_labelConvertLabelsToGraphicsMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingConvertToGraphics32.png"></span></td><td>LabelingConvertToGraphics32</td></tr>
@@ -763,18 +758,23 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_pageZoomUpButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlackArrowUpLongTail16.png"></span></td><td>GenericBlackArrowUpLongTail16</td></tr>
 <tr><td><span title="esri_mapping_panToLayerSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionPanToSelected32.png"></span></td><td>SelectionPanToSelected32</td></tr>
 <tr><td><span title="esri_mapping_pasteElevationSourceLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste16.png"></span></td><td>EditPaste16</td></tr>
+<tr><td><span title="esri_mapping_pasteLayerMosaicRuleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod32.png"></span></td><td>MosaicSortMethod32</td></tr>
 <tr><td><span title="esri_mapping_pasteMapMemberChartsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Generic_Chart32.png"></span></td><td>Generic_Chart32</td></tr>
 <tr><td><span title="esri_mapping_pasteMapMemberDefQueryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericQuery32.png"></span></td><td>GenericQuery32</td></tr>
 <tr><td><span title="esri_mapping_pasteMapMemberDisplayExpressionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExpressionBuilder32.png"></span></td><td>ExpressionBuilder32</td></tr>
 <tr><td><span title="esri_mapping_pasteMapMemberPopupsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CatalogPopupDetailed32.png"></span></td><td>CatalogPopupDetailed32</td></tr>
+<tr><td><span title="esri_mapping_pasteRasterProcessingTemplateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate32.png"></span></td><td>RasterProcessingTemplate32</td></tr>
 <tr><td><span title="esri_mapping_pathFeedbackButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimFeedbackPath32.png"></span></td><td>AnimFeedbackPath32</td></tr>
+<tr><td><span title="esri_mapping_plumeSimCreateSourceAreaButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Fog32.png"></span></td><td>Fog32</td></tr>
 <tr><td><span title="esri_mapping_pointSnappingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnappingPoint32.png"></span></td><td>SnappingPoint32</td></tr>
+<tr><td><span title="esri_mapping_popupAddToMapButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent16.png"></span></td><td>AddContent16</td></tr>
 <tr><td><span title="esri_mapping_postprocessingEffectToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PostProcessingEffects32.png"></span></td><td>PostProcessingEffects32</td></tr>
 <tr><td><span title="esri_mapping_prevExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td><td>GenericBlueLeftArrowLongTail16</td></tr>
 <tr><td><span title="esri_mapping_ProfileFinishButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark32.png"></span></td><td>GenericCheckMark32</td></tr>
 <tr><td><span title="esri_mapping_ProfileMoveAwayButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlackArrowUpLongTail32.png"></span></td><td>GenericBlackArrowUpLongTail32</td></tr>
 <tr><td><span title="esri_mapping_ProfileMoveRotateButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliceMoveAndRotate32.png"></span></td><td>SliceMoveAndRotate32</td></tr>
 <tr><td><span title="esri_mapping_ProfileMoveTowardsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlackArrowDownLongTail2.png"></span></td><td>GenericBlackArrowDownLongTail2</td></tr>
+<tr><td><span title="esri_mapping_ProfileReverseDirection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NetworkAnalystTurnReverse32.png"></span></td><td>NetworkAnalystTurnReverse32</td></tr>
 <tr><td><span title="esri_mapping_protanopiaContextButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ProtanopiaMode32.png"></span></td><td>ProtanopiaMode32</td></tr>
 <tr><td><span title="esri_mapping_rasterLayerHistogramButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayStretchType32.png"></span></td><td>RasterImageDisplayStretchType32</td></tr>
 <tr><td><span title="esri_mapping_rasterMnuViewOneToOne"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageAnalysisZoomOnetoOne32.png"></span></td><td>RasterImageAnalysisZoomOnetoOne32</td></tr>
@@ -786,6 +786,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_reselectPrimaryButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReselectPrimaryRasters32.png"></span></td><td>ReselectPrimaryRasters32</td></tr>
 <tr><td><span title="esri_mapping_SaveItemsToStyleBtn"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SaveAsStyleItems32.png"></span></td><td>SaveAsStyleItems32</td></tr>
 <tr><td><span title="esri_mapping_selectContext"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool32.png"></span></td><td>SelectionSelectTool32</td></tr>
+<tr><td><span title="esri_mapping_selectOGCMapCoordinateSystemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CoordinateSystem32.png"></span></td><td>CoordinateSystem32</td></tr>
 <tr><td><span title="esri_mapping_selectVisibleRastersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectVisibleRasters32.png"></span></td><td>SelectVisibleRasters32</td></tr>
 <tr><td><span title="esri_mapping_sendBackwardButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Send_Backward32.png"></span></td><td>Layer_Send_Backward32</td></tr>
 <tr><td><span title="esri_mapping_sendToBackButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Layer_Send_To_Back32.png"></span></td><td>Layer_Send_To_Back32</td></tr>
@@ -794,11 +795,12 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_showBookmarksWindow"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BookmarkDockWindow32.png"></span></td><td>BookmarkDockWindow32</td></tr>
 <tr><td><span title="esri_mapping_showHiddenFeaturesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DShowHidden16.png"></span></td><td>3DShowHidden16</td></tr>
 <tr><td><span title="esri_mapping_showProjectDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProjectWindow32.png"></span></td><td>ArcGISProjectWindow32</td></tr>
+<tr><td><span title="esri_mapping_simEditSelectedObjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingSketchTool32.png"></span></td><td>EditingSketchTool32</td></tr>
 <tr><td><span title="esri_mapping_simulateOverprint"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OverprintSimulate32.png"></span></td><td>OverprintSimulate32</td></tr>
 <tr><td><span title="esri_mapping_simulationExportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportSimulationAnalysis32.png"></span></td><td>ExportSimulationAnalysis32</td></tr>
-<tr><td><span title="esri_mapping_simulationModifyAreaButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModifySimulationAOI32.png"></span></td><td>ModifySimulationAOI32</td></tr>
+<tr><td><span title="esri_mapping_simulationModifySelectedAreaButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModifySimulationAOI32.png"></span></td><td>ModifySimulationAOI32</td></tr>
 <tr><td><span title="esri_mapping_simulationRunButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RunSimulation32.png"></span></td><td>RunSimulation32</td></tr>
-<tr><td><span title="esri_mapping_simulationZoomToButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo32.png"></span></td><td>LayerZoomTo32</td></tr>
+<tr><td><span title="esri_mapping_simZoomToSelectedObjectButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomGeneric32.png"></span></td><td>ZoomGeneric32</td></tr>
 <tr><td><span title="esri_mapping_snapChipToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SnapChip32.png"></span></td><td>SnapChip32</td></tr>
 <tr><td><span title="esri_mapping_snappingToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ContentsWindowListBySnapping32.png"></span></td><td>ContentsWindowListBySnapping32</td></tr>
 <tr><td><span title="esri_mapping_startInteractiveAnalysisButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewshedTool32.png"></span></td><td>ViewshedTool32</td></tr>
@@ -845,6 +847,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_ZoomMapReferenceScale"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToReferenceScale32.png"></span></td><td>ZoomToReferenceScale32</td></tr>
 <tr><td><span title="esri_mapping_zoomToLayerSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionZoomToSelected32.png"></span></td><td>SelectionZoomToSelected32</td></tr>
 <tr><td><span title="esri_mapping_zoomToMakeCTSLayerVisibleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomToMakeVisible32.png"></span></td><td>LayerZoomToMakeVisible32</td></tr>
+<tr><td><span title="esri_mapping_zoomToSelectedCTSLayersButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerZoomTo32.png"></span></td><td>LayerZoomTo32</td></tr>
 <tr><td><span title="esri_projectItemAddToNewLocalSceneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcSceneAdd32.png"></span></td><td>ArcSceneAdd32</td></tr>
 <tr><td><span title="esri_projectItemAddToNewMapButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapAdd32.png"></span></td><td>MapAdd32</td></tr>
 <tr><td><span title="esri_projectItemAddToNewSceneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGlobeAdd32.png"></span></td><td>ArcGlobeAdd32</td></tr>
@@ -865,7 +868,9 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_measureFeaturesTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MeasureFeature32.png"></span></td><td>MeasureFeature32</td></tr>
 <tr><td><span title="esri_mapping_measureVerticalTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MeasureHeight32.png"></span></td><td>MeasureHeight32</td></tr>
 <tr><td><span title="esri_mapping_objectDetectionTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ObjectDetection32.png"></span></td><td>ObjectDetection32</td></tr>
-<tr><td><span title="esri_mapping_orientedImageryLayerExploreImagesTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OIExploreImages32.png"></span></td><td>OIExploreImages32</td></tr>
+<tr><td><span title="esri_mapping_orientedImageryDisplayImage"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShowOrientedImagery32.png"></span></td><td>ShowOrientedImagery32</td></tr>
+<tr><td><span title="esri_mapping_orientedImageryExploreIn2D"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OIExploreImages32.png"></span></td><td>OIExploreImages32</td></tr>
+<tr><td><span title="esri_mapping_orientedImageryExploreIn3D"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OI3DSearch32.png"></span></td><td>OI3DSearch32</td></tr>
 <tr><td><span title="esri_mapping_orientedImageryLayerMapImageConversionTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapToImageSpaceConversion32.png"></span></td><td>MapToImageSpaceConversion32</td></tr>
 <tr><td><span title="esri_mapping_rasterViewRotate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterNorthUp32.png"></span></td><td>RasterNorthUp32</td></tr>
 <tr><td><span title="esri_mapping_rectangleZoomOut"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomOut32.png"></span></td><td>ZoomOut32</td></tr>
@@ -877,12 +882,15 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_selectByPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectPolygonTool32.png"></span></td><td>SelectionSelectPolygonTool32</td></tr>
 <tr><td><span title="esri_mapping_selectBySphereTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectBySphere32.png"></span></td><td>SelectBySphere32</td></tr>
 <tr><td><span title="esri_mapping_selectByTraceTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTraceTool32.png"></span></td><td>SelectionSelectTraceTool32</td></tr>
+<tr><td><span title="esri_mapping_selectLasPointsByBoxTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LasSelectBox32.png"></span></td><td>LasSelectBox32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByCatenaryCurve"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASHotSelectCatenary32.png"></span></td><td>LASHotSelectCatenary32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByCircleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASSelectCircle32.png"></span></td><td>LASSelectCircle32</td></tr>
+<tr><td><span title="esri_mapping_selectLasPointsByCylinderTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LasSelectCylinder32.png"></span></td><td>LasSelectCylinder32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByLassoTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASSelectLasso32.png"></span></td><td>LASSelectLasso32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByLineTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASSelectLine32.png"></span></td><td>LASSelectLine32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByPolygonTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASSelectPolygon32.png"></span></td><td>LASSelectPolygon32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsByRectangleTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASSelectRectangle32.png"></span></td><td>LASSelectRectangle32</td></tr>
+<tr><td><span title="esri_mapping_selectLasPointsBySphereTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LasSelectSphere32.png"></span></td><td>LasSelectSphere32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsClusterTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASHotSelectObject32.png"></span></td><td>LASHotSelectObject32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsOnRailTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASHotSelectRail32.png"></span></td><td>LASHotSelectRail32</td></tr>
 <tr><td><span title="esri_mapping_selectLasPointsPlaneTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LASHotSelectPlane32.png"></span></td><td>LASHotSelectPlane32</td></tr>
@@ -890,6 +898,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_sliceRectTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SliceInteractivePlane32.png"></span></td><td>SliceInteractivePlane32</td></tr>
 <tr><td><span title="esri_mapping_steepestPathTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DAnalystCreateSteepestPath32.png"></span></td><td>3DAnalystCreateSteepestPath32</td></tr>
 <tr><td><span title="esri_mapping_threatDomeTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewDomeTool32.png"></span></td><td>ViewDomeTool32</td></tr>
+<tr><td><span title="esri_geoai_workflowsDropdown"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoAI32.png"></span></td><td>GeoAI32</td></tr>
 <tr><td><span title="esri_mapping_animationKeyframeControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimUpdateKey16.png"></span></td><td>AnimUpdateKey16</td></tr>
 <tr><td><span title="esri_mapping_animationMoveControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCurrentKeyframe16.png"></span></td><td>EditCurrentKeyframe16</td></tr>
 <tr><td><span title="esri_mapping_animationOverlayControl"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingTextSymbolTabGeneral24.png"></span></td><td>LabelingTextSymbolTabGeneral24</td></tr>
@@ -944,7 +953,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_dataSources_ReplaceToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Find16.png"></span></td><td>Find16</td></tr>
 <tr><td><span title="esri_mapping_deviceLocationGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BluePin16.png"></span></td><td>BluePin16</td></tr>
 <tr><td><span title="esri_mapping_elevationSurfaceLayerGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElevationLayer16.png"></span></td><td>ElevationLayer16</td></tr>
-<tr><td><span title="esri_mapping_featureCacheGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterBandCombinationLandUse16.png"></span></td><td>RasterBandCombinationLandUse16</td></tr>
+<tr><td><span title="esri_mapping_featureCacheGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EnableFeatureCache16.png"></span></td><td>EnableFeatureCache16</td></tr>
 <tr><td><span title="esri_mapping_featureLayerAttributeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableOpen16.png"></span></td><td>TableOpen16</td></tr>
 <tr><td><span title="esri_mapping_filterVersionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionManager16.png"></span></td><td>VersionManager16</td></tr>
 <tr><td><span title="esri_mapping_geocodeToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeAddressLocator16.png"></span></td><td>GeocodeAddressLocator16</td></tr>
@@ -961,7 +970,6 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_layer3DGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFaceCullingHideBack16.png"></span></td><td>LayerFaceCullingHideBack16</td></tr>
 <tr><td><span title="esri_mapping_layerArchivingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnectionTime16.png"></span></td><td>GeodatabaseConnectionTime16</td></tr>
 <tr><td><span title="esri_mapping_layerExtrusion"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerExtrusionPolygonBase16.png"></span></td><td>LayerExtrusionPolygonBase16</td></tr>
-<tr><td><span title="esri_mapping_layerGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent16.png"></span></td><td>AddContent16</td></tr>
 <tr><td><span title="esri_mapping_layerRelationshipsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableSpatialJoin16.png"></span></td><td>TableSpatialJoin16</td></tr>
 <tr><td><span title="esri_mapping_layerToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerFeatures16.png"></span></td><td>LayerFeatures16</td></tr>
 <tr><td><span title="esri_mapping_layerVersioningManageEditsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingInfo16.png"></span></td><td>EditingInfo16</td></tr>
@@ -970,6 +978,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_linearReferencing_routeIdentifier"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RouteIdentifier16.png"></span></td><td>RouteIdentifier16</td></tr>
 <tr><td><span title="esri_mapping_mdimRasterLayerAnalysisGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterIScientificVariables16.png"></span></td><td>RasterIScientificVariables16</td></tr>
 <tr><td><span title="esri_mapping_navigation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NavControl16.png"></span></td><td>NavControl16</td></tr>
+<tr><td><span title="esri_mapping_offlineGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CreateOfflineMap16.png"></span></td><td>CreateOfflineMap16</td></tr>
 <tr><td><span title="esri_mapping_organizeStyles"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/launch16.png"></span></td><td>launch16</td></tr>
 <tr><td><span title="esri_mapping_OrientedImageryLayerShowGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/OrientedImageryShowGroup16.png"></span></td><td>OrientedImageryShowGroup16</td></tr>
 <tr><td><span title="esri_mapping_OrientedImageryLayerToolsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoprocessingToolset16.png"></span></td><td>GeoprocessingToolset16</td></tr>
@@ -1016,9 +1025,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_labelTextSymbolStylesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LabelingRibbonTextSymbol32.png"></span></td><td>LabelingRibbonTextSymbol32</td></tr>
 <tr><td><span title="esri_mapping_layerObject3DRenderingFilterGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BuildingFilters32.png"></span></td><td>BuildingFilters32</td></tr>
 <tr><td><span title="esri_mapping_rasterBandCombinationGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageBandCombination32.png"></span></td><td>RasterImageBandCombination32</td></tr>
-<tr><td><span title="esri_mapping_rasterMosaicMethodsGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicSortMethod32.png"></span></td><td>MosaicSortMethod32</td></tr>
 <tr><td><span title="esri_mapping_rasterMosaicOperatorsGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MosaicOperator32.png"></span></td><td>MosaicOperator32</td></tr>
-<tr><td><span title="esri_mapping_rasterRenderingRulesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterProcessingTemplate32.png"></span></td><td>RasterProcessingTemplate32</td></tr>
 <tr><td><span title="esri_mapping_rasterResamplingTypeGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RasterImageDisplayResampling32.png"></span></td><td>RasterImageDisplayResampling32</td></tr>
 <tr><td><span title="esri_mapping_rasterRotationTypeGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ImageRotationGallery32.png"></span></td><td>ImageRotationGallery32</td></tr>
 <tr><td><span title="esri_mapping_rasterSARIndicesGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SARIndicesRF32.png"></span></td><td>SARIndicesRF32</td></tr>
@@ -1037,8 +1044,10 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_mapping_buildingSceneLayerObject3DRenderingFilterDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/BuildingFilters16.png"></span></td><td>BuildingFilters16</td></tr>
 <tr><td><span title="esri_mapping_deviceLocationInfoDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LocationDetails16.png"></span></td><td>LocationDetails16</td></tr>
 <tr><td><span title="esri_mapping_domainsinuseDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DomainUsage16.png"></span></td><td>DomainUsage16</td></tr>
+<tr><td><span title="esri_mapping_exportSceneDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Export3DFile16.png"></span></td><td>Export3DFile16</td></tr>
 <tr><td><span title="esri_mapping_featureClassDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FeatureClassProperties16.png"></span></td><td>FeatureClassProperties16</td></tr>
 <tr><td><span title="esri_mapping_findRoutesDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomToRoute16.png"></span></td><td>ZoomToRoute16</td></tr>
+<tr><td><span title="esri_mapping_findSimilarDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeoAIFindSimilar16.png"></span></td><td>GeoAIFindSimilar16</td></tr>
 <tr><td><span title="esri_mapping_floodSimulationConfigureDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerProperties16.png"></span></td><td>LayerProperties16</td></tr>
 <tr><td><span title="esri_mapping_infoDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CatalogPopUpDetailed16.png"></span></td><td>CatalogPopUpDetailed16</td></tr>
 <tr><td><span title="esri_mapping_interactiveAnalysisDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ViewshedTool16.png"></span></td><td>ViewshedTool16</td></tr>
@@ -1049,65 +1058,7 @@ To view icons available in each of the public API DAML files, use the links belo
 </table>
 
 <h2><a id="adworkflow.daml">ADWorkflow.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
-<table class="tg table table-bordered table-striped">
-<tr>
-<th>Icon</th>
-<th>Icon name</th>
-</tr>
-
-<tr><td><span title="esri_workflow_assignToCurrentUser"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UserArrow32.png"></span></td><td>UserArrow32</td></tr>
-<tr><td><span title="esri_workflow_bringJobOnlineButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobBringOnline32.png"></span></td><td>JobBringOnline32</td></tr>
-<tr><td><span title="esri_workflow_canvas_fitToWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFullExtent32.png"></span></td><td>ModelBuilderFullExtent32</td></tr>
-<tr><td><span title="esri_workflow_canvas_panButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_16.png"></span></td><td>PanTool_B_16</td></tr>
-<tr><td><span title="esri_workflow_canvas_zoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomIn_B_16.png"></span></td><td>ZoomFixedZoomIn_B_16</td></tr>
-<tr><td><span title="esri_workflow_canvas_zoomOutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFixedZoomOut_B_16.png"></span></td><td>ZoomFixedZoomOut_B_16</td></tr>
-<tr><td><span title="esri_workflow_canvas_zoomToCurStepButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Zoom-to-current-step-32.png"></span></td><td>Zoom-to-current-step-32</td></tr>
-<tr><td><span title="esri_workflow_clearAOI"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td><td>SelectionClearSelected32</td></tr>
-<tr><td><span title="esri_workflow_cloneJobButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobClone32.png"></span></td><td>JobClone32</td></tr>
-<tr><td><span title="esri_workflow_closeJobButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobClose32.png"></span></td><td>JobClose32</td></tr>
-<tr><td><span title="esri_workflow_createAttachment"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClipNew32.png"></span></td><td>PaperClipNew32</td></tr>
-<tr><td><span title="esri_workflow_createJobContextMenuFavorite"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarAdd32.png"></span></td><td>FavoriteStarAdd32</td></tr>
-<tr><td><span title="esri_workflow_createJobContextMenuUnfavorite"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FavoriteStarRemove32.png"></span></td><td>FavoriteStarRemove32</td></tr>
-<tr><td><span title="esri_workflow_defineAOIClose"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCancel32.png"></span></td><td>GenericCancel32</td></tr>
-<tr><td><span title="esri_workflow_defineAOISaveAndClose"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericApply32.png"></span></td><td>GenericApply32</td></tr>
-<tr><td><span title="esri_workflow_deleteJobsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DeleteJob32.png"></span></td><td>DeleteJob32</td></tr>
-<tr><td><span title="esri_workflow_deleteMapsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DeleteJobMap32.png"></span></td><td>DeleteJobMap32</td></tr>
-<tr><td><span title="esri_workflow_deleteVersionsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DeleteJobVersion32.png"></span></td><td>DeleteJobVersion32</td></tr>
-<tr><td><span title="esri_workflow_executionExecute"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td><td>GenericRun32</td></tr>
-<tr><td><span title="esri_workflow_executionMarkAsComplete"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark32.png"></span></td><td>GenericCheckMark32</td></tr>
-<tr><td><span title="esri_workflow_exportCSVButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobExport32.png"></span></td><td>JobExport32</td></tr>
-<tr><td><span title="esri_workflow_exportMap"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExportWorkflowMap32.png"></span></td><td>ExportWorkflowMap32</td></tr>
-<tr><td><span title="esri_workflow_jobDependentOnRelationshipButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobRelated32.png"></span></td><td>JobRelated32</td></tr>
-<tr><td><span title="esri_workflow_jobRefresh"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td><td>GenericRefresh32</td></tr>
-<tr><td><span title="esri_workflow_manageAttachments"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip32.png"></span></td><td>PaperClip32</td></tr>
-<tr><td><span title="esri_workflow_openJobPropertiesDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Job32.png"></span></td><td>Job32</td></tr>
-<tr><td><span title="esri_workflow_openWorkerDockPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowPane32.png"></span></td><td>WorkflowPane32</td></tr>
-<tr><td><span title="esri_workflow_reopenJobButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobOpen32.png"></span></td><td>JobOpen32</td></tr>
-<tr><td><span title="esri_workflow_subscribeToNotificationsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmailUser32.png"></span></td><td>EmailUser32</td></tr>
-<tr><td><span title="esri_workflow_takeJobOfflineButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline32.png"></span></td><td>JobTakeOffline32</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NewWorkflowConnections32.png"></span></td><td>NewWorkflowConnections32</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuAddUserToGroupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/User16.png"></span></td><td>User16</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnectionAdd32.png"></span></td><td>WorkflowConnectionAdd32</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuDataWorkspaceLoginButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeodatabaseConnection16.png"></span></td><td>GeodatabaseConnection16</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuOpenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowConnection16.png"></span></td><td>WorkflowConnection16</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuOpenInAdminButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkflowAdministrator16.png"></span></td><td>WorkflowAdministrator16</td></tr>
-<tr><td><span title="esri_workflow_workflowConnectionContextMenuRemoveButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed16.png"></span></td><td>GenericDeleteRed16</td></tr>
-<tr><td><span title="esri_workflow_workflowDiagramContextMenuCheckButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericCheckMark16.png"></span></td><td>GenericCheckMark16</td></tr>
-<tr><td><span title="esri_workflow_workflowDiagramContextMenuOpenStepHelp"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/HelpSystemBlue16.png"></span></td><td>HelpSystemBlue16</td></tr>
-<tr><td><span title="esri_workflow_workflowDiagramContextMenuRunButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun16.png"></span></td><td>GenericRun16</td></tr>
-<tr><td><span title="esri_workflow_workflowView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/WorkFlowConnection32.png"></span></td><td>WorkFlowConnection32</td></tr>
-<tr><td><span title="esri_workflow_actionsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Job16.png"></span></td><td>Job16</td></tr>
-<tr><td><span title="esri_workflow_aoiSelectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectTool16.png"></span></td><td>SelectionSelectTool16</td></tr>
-<tr><td><span title="esri_workflow_createJobGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobCreate16.png"></span></td><td>JobCreate16</td></tr>
-<tr><td><span title="esri_workflow_defineAOICloseGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericApply16.png"></span></td><td>GenericApply16</td></tr>
-<tr><td><span title="esri_workflow_defineAOIDrawGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCreateFeaturesWindowShow16.png"></span></td><td>EditingCreateFeaturesWindowShow16</td></tr>
-<tr><td><span title="esri_workflow_jobAssignGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UserArrow16.png"></span></td><td>UserArrow16</td></tr>
-<tr><td><span title="esri_workflow_jobGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobTakeOffline16.png"></span></td><td>JobTakeOffline16</td></tr>
-<tr><td><span title="esri_workflow_jobManageGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PaperClip16.png"></span></td><td>PaperClip16</td></tr>
-<tr><td><span title="esri_workflow_jobWorkflowViewGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Zoom-to-current-step-16.png"></span></td><td>Zoom-to-current-step-16</td></tr>
-<tr><td><span title="esri_workflow_createJobGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/JobCreate32.png"></span></td><td>JobCreate32</td></tr>
-</table>
-
+No Icons in this extensions
 <h2><a id="arcgislayout.daml">ArcGISLayout.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
 <table class="tg table table-bordered table-striped">
 <tr>
@@ -1185,6 +1136,7 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_layouts_nudgeLeft"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementNudgeLeft16.png"></span></td><td>ElementNudgeLeft16</td></tr>
 <tr><td><span title="esri_layouts_nudgeRight"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementNudgeRight16.png"></span></td><td>ElementNudgeRight16</td></tr>
 <tr><td><span title="esri_layouts_nudgeUp"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementNudgeUp16.png"></span></td><td>ElementNudgeUp16</td></tr>
+<tr><td><span title="esri_layouts_overrideLayerVisibilityButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayerVisibilityOverride16.png"></span></td><td>LayerVisibilityOverride16</td></tr>
 <tr><td><span title="esri_layouts_pageFixedZoomInButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFixedZoomIn16.png"></span></td><td>LayoutFixedZoomIn16</td></tr>
 <tr><td><span title="esri_layouts_pageFixedZoomOutButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutFixedZoomOut16.png"></span></td><td>LayoutFixedZoomOut16</td></tr>
 <tr><td><span title="esri_layouts_pageNavigate"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementsZoomToSelected16.png"></span></td><td>ElementsZoomToSelected16</td></tr>
@@ -1243,17 +1195,20 @@ To view icons available in each of the public API DAML files, use the links belo
 <tr><td><span title="esri_presentations_fullMapExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomFullExtent16.png"></span></td><td>ZoomFullExtent16</td></tr>
 <tr><td><span title="esri_presentations_fullPageExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutZoomWholePage32.png"></span></td><td>LayoutZoomWholePage32</td></tr>
 <tr><td><span title="esri_presentations_fullScreenButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PresentationFullScreen32.png"></span></td><td>PresentationFullScreen32</td></tr>
+<tr><td><span title="esri_presentations_hopFlyTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimHopTransition32.png"></span></td><td>AnimHopTransition32</td></tr>
 <tr><td><span title="esri_presentations_insertBlankPresentationPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InsertBlankPageType32.png"></span></td><td>InsertBlankPageType32</td></tr>
 <tr><td><span title="esri_presentations_insertImagePresentationPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InsertNewImagePage32.png"></span></td><td>InsertNewImagePage32</td></tr>
 <tr><td><span title="esri_presentations_insertPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InsertPageBelow32.png"></span></td><td>InsertPageBelow32</td></tr>
 <tr><td><span title="esri_presentations_insertVideoPresentationPageButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InsertNewVideoPage32.png"></span></td><td>InsertNewVideoPage32</td></tr>
+<tr><td><span title="esri_presentations_linearFlyTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimLinearTransition32.png"></span></td><td>AnimLinearTransition32</td></tr>
 <tr><td><span title="esri_presentations_newPresentationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InsertNewPresentation32.png"></span></td><td>InsertNewPresentation32</td></tr>
 <tr><td><span title="esri_presentations_nextMapExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueRightArrowLongTail16.png"></span></td><td>GenericBlueRightArrowLongTail16</td></tr>
-<tr><td><span title="esri_presentations_noneTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AnimLinearTransition32.png"></span></td><td>AnimLinearTransition32</td></tr>
+<tr><td><span title="esri_presentations_noneTransitionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EmptyMapFrame32.png"></span></td><td>EmptyMapFrame32</td></tr>
 <tr><td><span title="esri_presentations_openPageSetupButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LayoutPortrait32.png"></span></td><td>LayoutPortrait32</td></tr>
 <tr><td><span title="esri_presentations_openPresentationViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PresentationView32.png"></span></td><td>PresentationView32</td></tr>
 <tr><td><span title="esri_presentations_preloadAllMaps"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PreloadMaps32.png"></span></td><td>PreloadMaps32</td></tr>
 <tr><td><span title="esri_presentations_prevMapExtentButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericBlueLeftArrowLongTail16.png"></span></td><td>GenericBlueLeftArrowLongTail16</td></tr>
+<tr><td><span title="esri_presentations_SaveSpeakerNotes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DownloadSpeakerNotes32.png"></span></td><td>DownloadSpeakerNotes32</td></tr>
 <tr><td><span title="esri_presentations_showSpeakerNotes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SpeakerNotes32.png"></span></td><td>SpeakerNotes32</td></tr>
 <tr><td><span title="esri_presentations_swipeFromBottomButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SwipeFromBottom32.png"></span></td><td>SwipeFromBottom32</td></tr>
 <tr><td><span title="esri_presentations_swipeFromLeftButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SwipeFromLeft32.png"></span></td><td>SwipeFromLeft32</td></tr>
@@ -1491,6 +1446,7 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_BezierConstructor"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBezierCurveConstructor32.png"></span></td><td>EditingBezierCurveConstructor32</td></tr>
 <tr><td><span title="esri_editing_BufferFeatures"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingBuffer32.png"></span></td><td>EditingBuffer32</td></tr>
 <tr><td><span title="esri_editing_calibrateRoute"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RouteEventCalibrateRoute32.png"></span></td><td>RouteEventCalibrateRoute32</td></tr>
+<tr><td><span title="esri_editing_ChangeLineLengthCommand"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimToLengthConstructor32.png"></span></td><td>EditingTrimToLengthConstructor32</td></tr>
 <tr><td><span title="esri_editing_changeParcelType"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ChangeParcelType32.png"></span></td><td>ChangeParcelType32</td></tr>
 <tr><td><span title="esri_editing_CircularArcContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingCircularArcConstraint32.png"></span></td><td>EditingCircularArcConstraint32</td></tr>
 <tr><td><span title="esri_editing_ClearHighlightedGapsAndOverlaps"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ClearHighlight32.png"></span></td><td>ClearHighlight32</td></tr>
@@ -1649,6 +1605,7 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_reconstructParcelsFromSeeds"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ReconstructFromSeeds32.png"></span></td><td>ReconstructFromSeeds32</td></tr>
 <tr><td><span title="esri_editing_recordTransparency"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EffectsTransparency32.png"></span></td><td>EffectsTransparency32</td></tr>
 <tr><td><span title="esri_editing_rematchDefaultSortOrder"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SortAscendingAZ32.png"></span></td><td>SortAscendingAZ32</td></tr>
+<tr><td><span title="esri_editing_rematchMatchDetails"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CatalogPopUpDetailed32.png"></span></td><td>CatalogPopUpDetailed32</td></tr>
 <tr><td><span title="esri_editing_ReplaceCirclePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementCircle32.png"></span></td><td>ElementCircle32</td></tr>
 <tr><td><span title="esri_editing_ReplaceEllipsePolygon"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementEllipse32.png"></span></td><td>ElementEllipse32</td></tr>
 <tr><td><span title="esri_editing_ReplaceFreehandLine"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementFreehand32.png"></span></td><td>ElementFreehand32</td></tr>
@@ -1779,7 +1736,6 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_traverseReverseDirection"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElevationProfileReverseDirection32.png"></span></td><td>ElevationProfileReverseDirection32</td></tr>
 <tr><td><span title="esri_editing_TrimAfterVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimEndToVertex32.png"></span></td><td>EditingTrimEndToVertex32</td></tr>
 <tr><td><span title="esri_editing_TrimBeforeVertexContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimBeginningToVertex32.png"></span></td><td>EditingTrimBeginningToVertex32</td></tr>
-<tr><td><span title="esri_editing_TrimToLengthContextMenuItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingTrimToLengthConstructor32.png"></span></td><td>EditingTrimToLengthConstructor32</td></tr>
 <tr><td><span title="esri_editing_UpdateCogoAttributes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingUpdateCOGOAttributes32.png"></span></td><td>EditingUpdateCOGOAttributes32</td></tr>
 <tr><td><span title="esri_editing_UpdateMValues_Command"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditSketchCalculateM32.png"></span></td><td>EditingEditSketchCalculateM32</td></tr>
 <tr><td><span title="esri_editing_UpdateZValues_Command"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEditSketchCalculateZ32.png"></span></td><td>EditingEditSketchCalculateZ32</td></tr>
@@ -1875,6 +1831,140 @@ No Icons in this extensions
 <tr><td><span title="esri_editing_parcelLineageDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChart16.png"></span></td><td>LinkChart16</td></tr>
 <tr><td><span title="esri_editing_rematchAddressesDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GeocodeRematchAddresses16.png"></span></td><td>GeocodeRematchAddresses16</td></tr>
 <tr><td><span title="esri_editing_transferParcelWizardDockPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TransferParcels16.png"></span></td><td>TransferParcels16</td></tr>
+</table>
+
+<h2><a id="adknowledgegraph.daml">ADKnowledgeGraph.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>
+<table class="tg table table-bordered table-striped">
+<tr>
+<th>Icon</th>
+<th>Icon name</th>
+</tr>
+
+<tr><td><span title="esri_knowledgeGraph_addDatamodelDesignFileToInvestigation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/VersionCreate32.png"></span></td><td>VersionCreate32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addDocumentFromPath"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAddGreen32.png"></span></td><td>GenericAddGreen32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addKnowledgeGraph"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InvestigationNew32.png"></span></td><td>InvestigationNew32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_AddNewEntity"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphEntityNew32.png"></span></td><td>KnowledgeGraphEntityNew32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_AddNewRelationshipTypeButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphRelationshipNew32.png"></span></td><td>KnowledgeGraphRelationshipNew32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addProvenance"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ProvenanceNew32.png"></span></td><td>ProvenanceNew32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addToInvestigationQuery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NewQuery32.png"></span></td><td>NewQuery32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_AddToSelectionHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodAdd32.png"></span></td><td>SelectionMethodAdd32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_analyzeCentralities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Centrality32.png"></span></td><td>Centrality32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_analyzeCommunities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CommunityDetection32.png"></span></td><td>CommunityDetection32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_applyLayoutToLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CommunityLinkChartLayout32.png"></span></td><td>CommunityLinkChartLayout32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_centrality_optionsToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericOptionsSliders32.png"></span></td><td>GenericOptionsSliders32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_clearProperty"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericEraser32.png"></span></td><td>GenericEraser32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_ClearSelectionHistogram"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionClearSelected32.png"></span></td><td>SelectionClearSelected32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_collapseEntities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CollapseEntities32.png"></span></td><td>CollapseEntities32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_collapseRelationships"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CollapseRelationships32.png"></span></td><td>CollapseRelationships32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_collapseRelationshipsModeToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EnableGroupRelationshipMode32.png"></span></td><td>EnableGroupRelationshipMode32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_community_sortEntitiesAscendingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSortAscendingBars32.png"></span></td><td>GenericSortAscendingBars32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_community_sortEntitiesDescendingButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSortDescendingBars32.png"></span></td><td>GenericSortDescendingBars32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_connectLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChartConnect32.png"></span></td><td>LinkChartConnect32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_CopyQueryDefinition"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditCopy32.png"></span></td><td>EditCopy32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_CreateKnowledgeGraphInvestigation"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InvestigationAdd32.png"></span></td><td>InvestigationAdd32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_CreateRelationshipOnLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CreateRelationship32.png"></span></td><td>CreateRelationship32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_applyDesignButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SynchronizerKnowledgeGraph32.png"></span></td><td>SynchronizerKnowledgeGraph32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_decreaseZoomButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomOut32.png"></span></td><td>ZoomOut32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_deleteDataModelItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDeleteRed32.png"></span></td><td>GenericDeleteRed32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_discardDataModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericDiscard32.png"></span></td><td>GenericDiscard32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_fitToWindowButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ModelBuilderFullExtent32.png"></span></td><td>ModelBuilderFullExtent32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_increaseZoomButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ZoomIn32.png"></span></td><td>ZoomIn32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_refreshDataModelDesignerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRefresh32.png"></span></td><td>GenericRefresh32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_saveDataModelButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave32.png"></span></td><td>GenericSave32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_toggleDetailsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShowDetailsPanel32.png"></span></td><td>ShowDetailsPanel32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_togglePanButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PanTool_B_32.png"></span></td><td>PanTool_B_32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_toggleSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChartLayoutSelectTool32.png"></span></td><td>LinkChartLayoutSelectTool32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_undoDeleteDataModelItemButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UndoDelete32.png"></span></td><td>UndoDelete32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataModel_ungroupRelationshipTypesButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UncollapseRelationships32.png"></span></td><td>UncollapseRelationships32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_decreaseLabelSizeLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolDecreaseSize32.png"></span></td><td>TextSymbolDecreaseSize32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_decreaseSymbolSizeLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DecreaseLinkChartSymbolSize32.png"></span></td><td>DecreaseLinkChartSymbolSize32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_importArrowsFileButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChartImport32.png"></span></td><td>LinkChartImport32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_newDesignButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/NewDataModelDesign32.png"></span></td><td>NewDataModelDesign32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentBottomButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignBottom32.png"></span></td><td>ElementAlignBottom32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentCenterButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignCenter32.png"></span></td><td>ElementAlignCenter32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentLeftButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignLeft32.png"></span></td><td>ElementAlignLeft32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentMiddleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignMiddle32.png"></span></td><td>ElementAlignMiddle32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentRightButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignRight32.png"></span></td><td>ElementAlignRight32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_nodeAlignmentTopButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ElementAlignTop32.png"></span></td><td>ElementAlignTop32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_reloadDesignButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericReset32.png"></span></td><td>GenericReset32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dmd_saveDesignAsButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSaveAs32.png"></span></td><td>GenericSaveAs32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_enableDynamicSelectionButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DynamicSelection32.png"></span></td><td>DynamicSelection32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_expandLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExtendLinkChart32.png"></span></td><td>ExtendLinkChart32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_exportDatamodelDesign"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphExport32.png"></span></td><td>KnowledgeGraphExport32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_FilterConnectedHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FilterConnected32.png"></span></td><td>FilterConnected32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_filteredFindPaths"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FilteredFindAppPath32.png"></span></td><td>FilteredFindAppPath32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_FilterExcludeHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FilterRemove32.png"></span></td><td>FilterRemove32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_FilterHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Filter32.png"></span></td><td>Filter32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_findBetweenLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FindBetween32.png"></span></td><td>FindBetween32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_findPath"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FindAddPath32.png"></span></td><td>FindAddPath32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_GraphPropertyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericProperties32.png"></span></td><td>GenericProperties32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_importDatamodelDesign"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphImport32.png"></span></td><td>KnowledgeGraphImport32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_increaseLabelSizeLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TextSymbolIncreaseSize32.png"></span></td><td>TextSymbolIncreaseSize32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_increaseSymbolSizeLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/IncreaseLinkChartSymbolSize32.png"></span></td><td>IncreaseLinkChartSymbolSize32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_Investigation_rename"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Rename32.png"></span></td><td>Rename32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_IV_SelectAll"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionSelectAll32.png"></span></td><td>SelectionSelectAll32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_linkChartLayoutSettings"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupSettings32.png"></span></td><td>PopupSettings32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_LoadData"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphETL32.png"></span></td><td>KnowledgeGraphETL32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_LoadTableConfigurationButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LoadConfiguration32.png"></span></td><td>LoadConfiguration32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_ManageDefaultLayerProperties"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CheckBox32.png"></span></td><td>CheckBox32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_MergeEntityRelationship"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEntityAndRelationshipMerge32.png"></span></td><td>EditingEntityAndRelationshipMerge32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_nonspatialToggleButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChartNonspatialData32.png"></span></td><td>LinkChartNonspatialData32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_OpenDataModelDesignerButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphDataModel32.png"></span></td><td>KnowledgeGraphDataModel32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_openDataModelDesignerRadialMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSearch32.png"></span></td><td>GenericSearch32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_OpenDisplayColumnsPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DisplayColumn32.png"></span></td><td>DisplayColumn32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_openDocument"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/launch32.png"></span></td><td>launch32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_OpenKnowledgeGraphView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Investigation32.png"></span></td><td>Investigation32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_OpenSearchAndFilterPaneButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphFilter32.png"></span></td><td>KnowledgeGraphFilter32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_partialExpandLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExpandByRelationshipTypes32.png"></span></td><td>ExpandByRelationshipTypes32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_PasteQueryDefinition"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditPaste32.png"></span></td><td>EditPaste32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_RadialMenu_AddRelationshipButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericAdd32.png"></span></td><td>GenericAdd32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_removeFeaturesLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/RemoveLinkChart32.png"></span></td><td>RemoveLinkChart32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_RunImportButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericRun32.png"></span></td><td>GenericRun32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectBetweenLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectBetween32.png"></span></td><td>SelectBetween32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectConnectedButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectConnected32.png"></span></td><td>SelectConnected32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectedTypeDomainsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableDomainsView32.png"></span></td><td>TableDomainsView32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectedTypeFieldsViewButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/TableFieldsView32.png"></span></td><td>TableFieldsView32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectInstance"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectRelatedRecords32.png"></span></td><td>SelectRelatedRecords32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectNonspatialButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectNonspatialData32.png"></span></td><td>SelectNonspatialData32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_SelectOnlyThistHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodNew32.png"></span></td><td>SelectionMethodNew32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectProvenance"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Provenance32.png"></span></td><td>Provenance32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectRootNodes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectRootChartNodes32.png"></span></td><td>SelectRootChartNodes32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_SelectSourceTableButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectSourceTable32.png"></span></td><td>SelectSourceTable32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_selectSpatialButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectSpatialData32.png"></span></td><td>SelectSpatialData32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_setRootNodes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SetLinkChartRootNodes32.png"></span></td><td>SetLinkChartRootNodes32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_switchToExploreTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool32.png"></span></td><td>3DNavigationTool32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_symbologyButton"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology32.png"></span></td><td>GenericLayerSymbology32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_toggleRootNodes"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ShowLinkChartRootNodes32.png"></span></td><td>ShowLinkChartRootNodes32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_trimFeaturesLinkChart"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CollapseEndsLinkChart32.png"></span></td><td>CollapseEndsLinkChart32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_uncollapseEntities"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/UncollapseEntities32.png"></span></td><td>UncollapseEntities32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_UnselectHistogramItem"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/SelectionMethodRemove32.png"></span></td><td>SelectionMethodRemove32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_AddNewTypeSubMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge32.png"></span></td><td>GenericNewSparkleLarge32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_linkChartSelectionMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AdvancedSelection32.png"></span></td><td>AdvancedSelection32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_CreateRelationshipTool"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Editing2PointLineTool32.png"></span></td><td>Editing2PointLineTool32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_createGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ArcGISProject16.png"></span></td><td>ArcGISProject16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_createTypeGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericNewSparkleLarge16.png"></span></td><td>GenericNewSparkleLarge16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_dataGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphDataModel16.png"></span></td><td>KnowledgeGraphDataModel16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_displayColumnsGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/DisplayColumn16.png"></span></td><td>DisplayColumn16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_insertKnowledgeGraphGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/InvestigationNew16.png"></span></td><td>InvestigationNew16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_investigation_toolGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/EditingEntityAndRelationshipMerge16.png"></span></td><td>EditingEntityAndRelationshipMerge16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_IV_selectionGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/LinkChart16.png"></span></td><td>LinkChart16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_linkChart_labelingGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/MapRibbonLabeling16.png"></span></td><td>MapRibbonLabeling16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_linkChart_navigateGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/3DNavigationTool16.png"></span></td><td>3DNavigationTool16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_loadDataGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphETL16.png"></span></td><td>KnowledgeGraphETL16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_manageGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericSave16.png"></span></td><td>GenericSave16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_searchGroup"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/KnowledgeGraphFilter16.png"></span></td><td>KnowledgeGraphFilter16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addFromKGIVGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddToMapFromALinkChart32.png"></span></td><td>AddToMapFromALinkChart32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_addFromKGIVGallery_ContextMenu"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AddContent32.png"></span></td><td>AddContent32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_basemapGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Basemap32.png"></span></td><td>Basemap32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_newLinkChartFromKGIVGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/AppendToLinkChart32.png"></span></td><td>AppendToLinkChart32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_propagateFromKGIVGallery"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ApplyToKGMaps2_32.png"></span></td><td>ApplyToKGMaps2_32</td></tr>
+<tr><td><span title="esri_knowledgeGraph_centralityView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Centrality16.png"></span></td><td>Centrality16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_communityView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/CommunityDetection16.png"></span></td><td>CommunityDetection16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_knowledgeGraphView"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/Investigation16.png"></span></td><td>Investigation16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_configureOverviewPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/PopupSettings16.png"></span></td><td>PopupSettings16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_filteredFindPathsPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/FilteredFindAppPath16.png"></span></td><td>FilteredFindAppPath16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_linkChart_expandPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/ExpandByRelationshipTypes16.png"></span></td><td>ExpandByRelationshipTypes16</td></tr>
+<tr><td><span title="esri_knowledgeGraph_symbologyPane"><img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GenericLayerSymbology16.png"></span></td><td>GenericLayerSymbology16</td></tr>
 </table>
 
 <h2><a id="networkanalysisfacility.daml">NetworkAnalysisFacility.daml</a><a href="#top" title="Go to the Top">&nbsp;&nbsp;&nbsp;&nbsp;<img src="https://Esri.github.io/arcgis-pro-sdk/images/DAMLControl/GoTop.png" width="32"></a></h2>

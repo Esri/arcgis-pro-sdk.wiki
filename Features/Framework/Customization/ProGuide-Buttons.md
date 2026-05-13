@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide explains the step by step process on how to declare a button. However this is for reference only. **The recommended approach is to run the [button item template](home#arcgis-pro-sdk-for-net-templates).** 
@@ -122,7 +122,7 @@ Key tips for the addintab (using ALT+Z)<br>
 ## Add a menuKeytip to a button
 The **menuKeytip** attribute may be used to assign underline access keys to allow for single-key execution of a button appearing in either a context menu or ribbon menu.
 
-![image](https://user-images.githubusercontent.com/126819295/232160359-38692020-d29c-4eef-8dbd-400c64ec7cd2.png)
+![image](https://Esri.github.io/arcgis-pro-sdk/images/HowtoWorkwithButtons/MenuKeytips.png)
 
 
 To ensure that underline access keys display, in the ArcGIS Pro Options dialog box menu, under Application, click User Interface, and check the "Show keyboard shortcuts in context menus when available" check box.

@@ -1,14 +1,14 @@
 ## About Configurations
 An ArcGIS Pro configuration is similar to add-ins but offers additional ways to extend the application. It can help you design a version of ArcGIS Pro that more closely reflects your organization’s brand and workflows.
 
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6  
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7  
+Visual Studio: 2026
  ```
 
 **In this topic**
@@ -159,7 +159,7 @@ The ConfigurationManger element has a single required attribute _className_.
 **className**
 Default value: none
 
-Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://pro.arcgis.com/en/pro-app/latest/sdk/api-reference/topic10384.html) contract class.
+Specifies the ConfigurationManager class. The ConfigurationManager class must derive from the [ArcGIS.Desktop.Framework.Contracts.ConfigurationManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10384.html) contract class.
 
 ```xml
   <Configuration>

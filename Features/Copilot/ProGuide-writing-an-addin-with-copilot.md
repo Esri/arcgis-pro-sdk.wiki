@@ -1,11 +1,11 @@
-```
+```text
 Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
-Organization:  Esri, http://www.esri.com
-Date:          10/30/2025
-ArcGIS Pro:    3.6
-Visual Studio: 2022
+Organization:  Esri, https://www.esri.com
+Date:          04/20/2026
+ArcGIS Pro:    3.7
+Visual Studio: 2026
 ```
 
 This ProGuide explains how to configure and use Visual Studio with GitHub Copilot to develop ArcGIS Pro addins.
@@ -58,7 +58,7 @@ If GitHub MCP has already been set up on your machine, you can skip to Step 6. O
 - The remote GitHub MCP server is hosted by GitHub and provides automatic updates with no local setup required.
 
 1. Create a new file with the file name `.mcp.json` in your solution or %USERPROFILE% directory.
-2. Add this configuration to the newly created JSON file:
+1. Add this configuration to the newly create json file:
 ```json
 {
   "servers": {
@@ -68,11 +68,14 @@ If GitHub MCP has already been set up on your machine, you can skip to Step 6. O
   }
 }
 ```
-3. Save the file. Restart Visual Studio and open the 'MCP Registries' window that is now available under Extensions > MCP Registries.  Make sure that the github/github-mcp-server extension has been installed.
-![McpRegistration.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/McpRegistration.png "MCP Registration")
-4. In the GitHub Copilot Chat window in Visual Studio, switch to Agent mode.
+1. Open Visual Studio and in Visual Studio open the '.mcp.json' file you created in step 1.  Immediately open the json file in Visual Studio 2022 or 2026.  You should now (if enabled) see the Visual Studio CodeLens control display the configuration options for the MCP server as shown here: 
+![MCP Server Configuration step 1](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig1.png "MCP Server Configuration in Visual Studio")  
+First you have to Authenticate the MCP server using your GitHub account that has an active Copilot subscription.  Click on the 'Sign in to GitHub' link to authenticate.  Next you 'Configure' the MCP server to use the 'github/github-mcp-server' repository as shown here:
+![MCP Server Configuration step 2](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig2.png "MCP Server Configuration in Visual Studio")  
+1. Restart Visual Studio to ensure that the MCP server configuration changes take effect.
+1. In the GitHub Copilot Chat window in Visual Studio, switch to Agent mode.
 ![AgentMode.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/AgentMode.png "Switch to Agent Mode")
-5. Authenticate 'github' and 'github/github-mcp-server' using the settings button in the Copilot Chat prompt as shown here.  Also make sure that your check-boxes for both items are checked.
+1. Authenticate 'github' and 'github/github-mcp-server' using the settings button in the Copilot Chat prompt as shown here.  Also make sure that your check-boxes for both items are checked.
 ![Authentication1.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication1.png "Select Settings")
 ![Authentication2.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication2.png "Authenticate MCP Services")
 ![Authentication3.png](https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication3.png "GitHub Authentication Settings completed")
@@ -85,7 +88,7 @@ If GitHub MCP has already been set up on your machine, you can skip to Step 6. O
 
 I am developing ArcGIS Pro Add-ins using the ArcGIS Pro SDK.
 
-- Use the authoritative ArcGIS Pro SDK API documentation as the primary reference: https://github.com/Esri/arcgis-pro-sdk/tree/master/References/ArcGIS%20Pro%20API
+- Use the authoritative ArcGIS Pro SDK API documentation as the primary reference: https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference and https://github.com/Esri/arcgis-pro-sdk/tree/master/References/ArcGIS%20Pro%20API
 - When providing code examples, follow the patterns and best practices from the official ArcGIS Pro SDK documentation and samples.
 - Prefer C# for all code snippets and explanations.
 - Reference and leverage the code snippets available at: https://github.com/Esri/arcgis-pro-sdk-snippets and at: https://github.com/Esri/arcgis-pro-sdk
@@ -94,7 +97,7 @@ I am developing ArcGIS Pro Add-ins using the ArcGIS Pro SDK.
 - To open ArcGIS Pro items, use the OpenItemDialog rather than the standard OpenFileDialog.
 - To display a message box, use the ArcGIS.Desktop.Framework.Dialogs.MessageBox class.
 - Use modern .NET and ArcGIS Pro SDK conventions.
-- Use the https://github.com/esri/arcgis-pro-sdk/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
+- Use the https://github.com/Esri/arcgis-pro-sdk/blob/master/References/ArcGIS.Desktop.Framework.xsd xml schema when making changes to any config.daml desktop add-in markup language file.
 - For UI development, use the MVVM (Model-View-ViewModel) programming pattern as recommended by the ArcGIS Pro SDK.
 - When possible, provide concise explanations and relevant links to documentation.
 - If a task involves UI, follow the ArcGIS Pro Add-in UI guidelines.

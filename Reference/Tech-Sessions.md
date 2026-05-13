@@ -1,7 +1,7 @@
 
 ## ArcGIS Pro SDK for .NET Technical Sessions 
 
-This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.
+This document provides links to down-loadable material covering any of the **ArcGIS Pro SDK for .NET** technical sessions that were presented at Esri Developer Summits in Palm Springs and Berlin and at the Esri Federal GIS Conference.  
 
 #### 2026 Palm Springs
 
