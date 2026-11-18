@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide demonstrates how to build tools for creating annotation features.  The code used to illustrate this guide can be found at [Anno Tools Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/AnnoTools).
@@ -95,7 +95,7 @@ In this construction tool, we will continue to use a SketchType of Point and pas
 
 Build the sample. Debug the add-in and start ArcGIS Pro.  Open the SampleAnno.aprx project.  Validate the UI by activating an annotation template. 
 
-![simpleAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
+![simpleAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SimpleAnnoTool.png "Simple Annotation Construction Tool")
 
 Select the new construction tool and create some annotation features by digitizing points. Verify that the annotation text is orientated in a horizontal manner. Also note that the feature is created with the default text string of 'Text' and other attributes of the template including SymbolID.  
 
@@ -166,7 +166,7 @@ protected override async Task<bool> OnSketchModifiedAsync()
 
 Build the sample. Debug the add-in and start ArcGIS Pro. Open the SampleAnno.aprx project. Activate an annotation template and ensure that the additional construction tool exists. Activate the Advanced Construction tool and verify that the sketch completes after digitizing two points.
 
-![AdvancedAnnoTool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
+![AdvancedAnnoTool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/AdvancedAnnoConstructionTool.png "Advanced Annotation Construction Tool")
 
 
 **Step 7**

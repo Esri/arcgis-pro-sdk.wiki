@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide shows how to build an editing tool to interact with and modify existing features. The code used to illustrate this add-in can be found at [Sketch Tool Demo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolDemo).
@@ -62,11 +62,11 @@ Open the `Config.daml` file and go to the entry for the tool. Add a `categoryRef
 ```
 
 
-![ProGuide: Editing - SketchTool L_group](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.PNG "L_group attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool L_group](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Modify_Features_group.PNG "L_group attribute for editing tool for the content node.")
 
 The attributes `gallery2d` and `gallery3d` also live within the content tag and specify whether the tool is shown in the favorites group in the gallery for 2D or 3D editing tools on the Edit ribbon. In this guide, you'll add the tool to the favorites group in the 2D gallery so set the `gallery2d` to true and the `gallery3d` to false. 
 
-![ProGuide: Editing - SketchTool gallery2d](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.PNG "gallery2d attribute for editing tool for the content node.")
+![ProGuide: Editing - SketchTool gallery2d](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/Tool_gallery2d_labeled.PNG "gallery2d attribute for editing tool for the content node.")
 
 The modified xml configuration for the editing tool should look similar to the following definition:
 

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       ArcGISPro Registry Settings
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 The following registry keys can be set to configure ArcGIS Pro, ArcGIS Pro add-ins, and configurations.
@@ -63,11 +63,11 @@ REG_DWORD. Set to 0x01 (True) to disable Customize the Ribbon property sheet and
 
 blockCustomizeDialog = 0x0 (False) (note the Customize the Ribbon option)
 
-<div><span title="blockCustomizeDialog False"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog False"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options1.png" style="width: 80%; height: 80%"></span></div>
 
 blockCustomizeDialog = 0x01 (True) (note the Customize the Ribbon option is removed)
 
-<div><span title="blockCustomizeDialog True"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
+<div><span title="blockCustomizeDialog True"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/Options2.png" style="width: 80%; height: 80%"></span></div>
 
 #### BlockMajorUpdateNotifications
 
@@ -119,7 +119,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Add-in folders have been added: `C:\Data\AddinFolder1` and `C:\Data\AddinFolder2`
 
-<div><span title="Add-in Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/AddInFoldersRegKey.png"></span></div>
+<div><span title="Add-in Folders Registry Key"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/AddInFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>
@@ -134,7 +134,7 @@ Add one or more string values (REG_SZ) whose names are the full paths to the fol
 
 In this example, two additional Configuration folders have been added: `C:\Data\ConfigurationFolder1` and `C:\Data\ConfigurationFolder2`
 
-<div><span title="Configuration Folders Registry Key"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
+<div><span title="Configuration Folders Registry Key"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Reference/ConfigurationFoldersRegKey.png"></span></div>
 
 <br/>
 <br/>

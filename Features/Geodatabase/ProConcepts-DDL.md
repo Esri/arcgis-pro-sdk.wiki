@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Geodatabase DDL
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!----
 ---
@@ -109,7 +109,7 @@ FieldDescription inspectionDateFieldDescription = new FieldDescription("Inspecti
 
 Generally, Description objects are either hand-created using a set of properties, or are created using an existing schema object.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DescriptionOMD.png "Description object model diagram (open in new tab or window to enlarge)")
 
 Schema modifications are made using a [`SchemaBuilder`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40912.html) object, which is constructed with a `Geodatabase`.  File, mobile, enterprise, and memory geodatabases support schema operations.
 
@@ -138,7 +138,7 @@ The `Build` operation is not guaranteed to be atomic. For example, consider a bu
 
 The same `SchemaBuilder` object can be used for multiple sets of DDL operations, each executed by a call to `Build`. If `Build` is called multiple times, only messages from the most recent call can be retrieved from the `ErrorMessages` property.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SchemaBuilderOMD.png "SchemaBuilder object model diagram")
 
 ### Tokens
 
@@ -150,7 +150,7 @@ Each `Create` method returns a `Token` object. These tokens are used when you ne
 
 The Pro SDK can be used to create tables and feature classes. To begin, create a series of [`FieldDescription`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40868.html) objects.  
 
- ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
+ ![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FieldDescription.png "FieldDescription class")
 
 Each of these represents the definition of a field to be created in the new table. You can create a `FieldDescription` from an existing `Field` or by setting properties individually. Static helper routines are provided for creating common field types. Some examples are shown below:
 
@@ -168,7 +168,7 @@ inspectionResultsFieldDescription.AliasName = "Inspection Results";
 
 After creating the desired set of `FieldDescription` objects, the next step is to create a [`TableDescription`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40950.html) object representing the definition of the table itself.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableDescription.png "TableDescription class")
 
 The `TableDescription` is passed to [`SchemaBuilder.Create`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40921.html) and then [`SchemaBuilder.Build`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40919.html) is used to actually create the table.
 
@@ -194,11 +194,11 @@ Although shown above, an ObjectID field is automatically added if one is not pas
 
 Creating a feature class follows many of the same principles as creating a table. One addition is that you must create a [`ShapeDescription`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic40936.html) object to represent the definition of the shape field.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClassDescription.png "FeatureClassDescription class")
 
 `ShapeDescription` objects can be created from a set of properties or by using the [`FeatureClassDefinition`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7018.html) of an existing feature class. Set `HasM` and `HasZ` to `true` if you want to use a vertical coordinate system with `Z` values for height or depth, or if you need `M` values (measure) along a line.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ShapeDescription.png "ShapeDescription class")
 
 ```C#
 // Create a ShapeDescription object
@@ -391,7 +391,7 @@ bool success = schemaBuilder.Build();
 ## Domains
 
 Both coded value domains and range domains can be created with the DDL APIs in the Pro SDK.
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DomainDescriptionOMD.png "DomainDescription OMD")
 
 ### Creating Domains
 
@@ -459,7 +459,7 @@ schemaBuilder.Build();
 
 Feature datasets can be created and deleted by using the same pattern as other DDL operations. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureDatsetDescriptionClass.png "FeatureDatasetDescription class")
 
 ```C#
 // Create a feature dataset named 'Parcel_Information'
@@ -526,7 +526,7 @@ Finally, feature datasets can be renamed using [`SchemaBuilder.Rename`](https://
 
 The DDL API also supports creating annotation feature classes. Similar to [creating tables and feature classes](#creating-tables-and-feature-classes), creating an annotation feature class begins with a list of `FieldDescription` objects and a `ShapeDescription` object.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AnnotationFeatureClassDescriptionClass.PNG "AnnotationFeatureClassDescription class")
 
 ```C#
 // Create fields
@@ -766,7 +766,7 @@ schemaBuilder.Build();
 
 The DDL API also supports creating dimension feature classes. To create a dimension feature class, start with a list of `FieldDescription` objects and a `ShapeDescription` object, just as you would when creating tables and feature classes.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DimensionFeatureClassDescription.png "DimensionFeatureClassDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DimensionFeatureClassDescription.png "DimensionFeatureClassDescription class")
 
 ```C#
 // Create attribute fields for the dimension feature class 
@@ -1004,7 +1004,7 @@ schemaBuilder.Build();
 
 The Pro SDK DDL APIs support creating subtypes in a dataset. Subtypes are used to categorize data. They are a subset of features in a feature class or objects in a table that share the same attributes.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SubtypeFieldDescriptionClass.png "SubtypeFieldDescription class")
 
 
 ### Enabling Subtype Support
@@ -1089,7 +1089,7 @@ schemaBuilder.Build();
 
 Relationship classes create associations between fields or features in the origin and destination classes.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClassOMD.png "RelationshipClass OMD")
 
 ### Creating Relationship Classes
 
@@ -1238,7 +1238,7 @@ schemaBuilder.Build();
 
 The DDL APIs also support creating and removing both spatial and attribute indexes. The `AttributeIndexDescription` and `SpatialIndexDescription` classes define attribute and spatial indexes, respectively. The index creation and deletion process follows patterns similar to other DDL operations.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/IndexDescriptionOMD.png "IndexDescription OMD")
 
 ### Creating Attribute Indexes
 

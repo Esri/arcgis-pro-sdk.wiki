@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide demonstrates how to create a construction tool with options which allows users to input parameter values to the tool at run-time.  The abstract class `ToolOptionsEmbeddableControl` provides all that is needed to implement this feature.  Use this in conjunction with the daml category `esri_editing_tool_options` to gain the ability to configure construction tools with options which can be saved as part of the project. 
@@ -95,7 +95,7 @@ Modify the BufferedLineTool.cs file as follows
 
 Build your add-in.  Debug the add-in.  Open the C:\Data\FeatureTest\FeatureTest.aprx project.  Verify that your construction tool appears on the polygon layer. Activate the tool and create a new polygon feature by sketching a line. 
 
-![ProGuide: Editing - Custom Construction tool](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
+![ProGuide: Editing - Custom Construction tool](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_1.png "Custom construction tool.")
 
 **Step 2**
 
@@ -241,7 +241,7 @@ Return to the BufferedLineTool.cs file.  Replace the previously declared BufferD
 Rebuild the add-in.  Fix any compilation errors. Run the debugger and start ArcGIS Pro.  Open the C:\Data\FeatureTest\FeatureTest.aprx project. Choose the construction tool and see the options page appear.  Enter a buffer distance and sketch a line. See the buffered feature created. Enter a different distance and sketch another line.   Choose a different construction tool for the template.  Then return to the Buffer Line Tool.  Ensure that your buffer distance is retained.
 
 
-![ProGuide: Editing - Custom Construction tool with Option](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
+![ProGuide: Editing - Custom Construction tool with Option](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/ConstructionToolOptions_2.png "Custom construction tool with Options.")
 
 
 Additional examples of this pattern have been included in the sample  [Construction Tool with Options](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/ConstructionToolWithOptions).

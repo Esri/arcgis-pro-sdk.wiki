@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 <!-- Do not remove this sub-title -->
@@ -209,9 +209,9 @@ if (areDatastorePropertiesSupported)
 ### Geodatabase 
 Conceptually, an ArcGIS geodatabase is a collection of geographic datasets of various types held in a common file system folder, administered by a REST service, or stored in a multiuser relational DBMS (such as Oracle, Microsoft SQL Server, PostgreSQL, SAP HANA, or IBM DB2). Geodatabases come in many sizes, have varying numbers of users, and can scale from small, single-user databases built on files up to larger workgroup, department, and enterprise geodatabases accessed by many users.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/GeodatabaseDiagram.PNG" align="center"></a>
 
-In the ArcGIS.Core.Data API, the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
+In the `ArcGIS.Core.Data` API, the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class represents the native data structure for ArcGIS and is the primary data format used for editing and data management. While ArcGIS works with geographic information in numerous geographic information system (GIS) file formats, it is designed to work with and leverage the capabilities of the geodatabase.
 
 File geodatabases, mobile geodatabases, enterprise geodatabases and [feature service](#feature-services) geodatabases can be opened using the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) class, which exposes an overloaded list of constructors to support different types of geodatabases.  
 
@@ -227,6 +227,16 @@ To open a mobile geodatabase, an instance of [MobileGeodatabaseConnectionPath](h
 ```cs
 Geodatabase mobileGeodatabase = 
   new Geodatabase(new MobileGeodatabaseConnectionPath(new Uri(@"path\to\the\mobile\geodatabase")));
+```
+
+Mobile geodatabases come in several types, and each type can be identified by its connector and connection path as shown below:
+
+```cs
+Connector connector = mobileGeodatabase.GetConnector();
+if (connector is MobileGeodatabaseConnectionPath mobileConnPath)
+{
+  MobileGeodatabaseType type = mobileConnPath.Type;
+}
 ```
 
 There are two ways to open an enterprise geodatabase, via an [SDE connection file](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6936.html) or a set of [connection properties](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14997.html):
@@ -247,6 +257,12 @@ DatabaseConnectionProperties connectionProperties =
 };
 
 Geodatabase enterpriseGeodatabaseViaConnectionProperties = new Geodatabase(connectionProperties);
+```
+
+To connect to a GIS Server using an [ArcGIS Server connection file (.ags)](https://doc.esri.com/en/arcgis-pro/latest/help/projects/connect-to-a-gis-server.html), pass the [ArcGISServerConnectionFile](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36885.html) to the `Geodatabase` constructor as shown below.
+
+```cs
+Geodatabase geodatabaseViaArcGISServerConnectionFile = new Geodatabase(new ArcGISServerConnectionFile(new Uri(@"path\to\the\.ags"),"Service Name"));
 ```
 
 As an aside, if you have a connection file and wish to extract the connection properties, this can be accomplished with the static method [DatabaseClient.GetDatabaseConnectionProperties()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19545.html). This can be useful if you wish to replace the User and Password properties inside a connection file. You cannot open a connection to an enterprise geodatabase with a connection file that is missing a user name and password.
@@ -322,6 +338,21 @@ await QueuedTask.Run(() =>
 
 ```
 Another way of obtaining the Geodatabase object is through [ArcGIS.Core.Data.Dataset.GetDatastore()](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6963.html). This returns the [ArcGIS.Core.Data.Datastore](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic6968.html) reference. If the underlying datastore is a geodatabase, you can cast it to a Geodatabase to access the Geodatabase interface.
+
+It is recommended to add error handling in the code to handle missing datasets, such as feature classes, tables, and other types as illustrated in the following example.
+
+```cs
+// Example of handling missing datasets in a geodatabase.
+try
+{
+  FeatureClass featureClass = geodatabase.OpenDataset<FeatureClass>("NonExistentFeatureClass");
+}
+catch (GeodatabaseTableException ex)
+{
+  // Handle the case where the dataset does not exist.
+  Console.WriteLine("Dataset not found: " + ex.Message);
+}
+```
 
 #### QueryDef
 
@@ -482,7 +513,7 @@ The three kinds of environments in which feature services can be hosted are as f
 * ArcGIS Server sites federated with an ArcGIS Enterprise portal
 * Stand-alone ArcGIS Server sites (not federated with a portal)
 
-For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.htm#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
+For feature services hosted on ArcGIS Online, the feature service connection uses the ArcGIS Online credentials with which the user signed in on ArcGIS Pro. In the case of feature services on ArcGIS Server sites federated with an Enterprise portal, the credentials must be specified by the user when adding the portal connection in ArcGIS Pro. For additional details, see [Add a portal connection](https://doc.esri.com/en/arcgis-pro/latest/help/projects/manage-portal-connections-from-arcgis-pro.html#GUID-E2EB9576-E70B-4878-9541-E411D9AF56A2). 
 
 ```cs
 ServiceConnectionProperties serviceConnectionProperties = new ServiceConnectionProperties(new Uri("http://federated-server.com/server/rest/services/Hosted/CampusEditing/FeatureServer"));
@@ -604,7 +635,7 @@ The [OpenDataset&lt;T&gt;](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-ref
 
 CAD datasets are interpreted by default into POINTS, POLYLINES, POLYGON, MULTIPATCH and ANNOTATION feature classes based on their geometric type.  Feature attributes are assembled from select CAD entity properties into memory as a virtual table.  The source geometry may be included in more than one of the default feature classes. For example, all of the features in the POLYGONS feature class are also represented in the POLYLINES feature class.  In the case of AutoCAD files, the DWG file might contain explicit ArcGIS feature classes that were created with ArcGIS for AutoCAD or from data exported from ArcGIS Desktop.  In this case feature attributes are encoded from the original GIS feature attribute data, or GIS data added from ArcGIS for AutoCAD.
 
-Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html), which returns a [`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73165.html) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
+Metadata about the CAD dataset, including the list of available feature classes can be obtained by calling [GetDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15344.html), which returns a [`CadDatasetDefinition`](https://doc.esri.com/en/arcgis-pro/latest/help/data/cad/what-is-cad-data.html#D11) object.  The individual feature classes within a CAD file can be opened with the `OpenDataset` method on the `CadDataset`.
 
 ## Working with feature data
 
@@ -625,7 +656,7 @@ In the geodatabase, attributes are managed in tables based on the following simp
 * Each column has a data type, such as integer, decimal number, character, or date.
 * A series of relational functions and operators (such as SQL) is available to operate on the tables and their data elements.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />  
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/Table.PNG" align="center" />  
 
 
 In the ArcGIS.Core.Data API, [Table](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7702.html) objects can be obtained in the following ways:
@@ -668,7 +699,7 @@ ArcGIS.Desktop.Editing.Events.RowChangedEvent.Subscribe(args =>
 
 In the following images, points, lines, and polygons are used to represent three datasets for the same area: park and recreation area locations as points, roads as lines, and facility sites as polygons.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/FeatureClass.png" align="center" />
 
 In the ArcGIS.Core.Data API, the [FeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7008.html) class inherits from the [Table](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7702.html) class. Obtaining [FeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7008.html) objects is similar to obtaining [Table](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7702.html) objects as shown in the following examples:
 
@@ -750,7 +781,7 @@ Relationship classes help validate, and in some cases ensure, referential integr
 
 Note: Many-to-many relationship classes are considered attributed relationship classes. They can still be opened as relationship classes, but they can also be opened as [attributed relationship classes](#attributed-relationship-classes).
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/RelationshipClass.png" align="center" />
 
 The [ArcGIS.Core.Data.RelationshipClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7565.html) object can be obtained from the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) object. If the name of the relationship class is known, it can be opened using the `Geodatabase.OpenDataset<RelationshipClass>` method:
 
@@ -938,7 +969,7 @@ rowBuffer["Earthquake_TimestampOffset_Local"] = new DateTimeOffset(2014, 9, 28, 
 ```
 
 Diagram of the date and time data type components.
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/DateTimeDataType.png "Date and time data type components")
 
 > Note: Postgres Enterprise Geodatabases don't support `TimestampOffset` field.
 
@@ -947,7 +978,7 @@ See [ArcGIS data types](https://doc.esri.com/en/arcgis-pro/latest/help/data/geod
 ### Precision and Scale
 The precision property of a field represents the maximum number of digits in a number. Scale represents the number of digits to the right of the decimal point in a number. For example, the number 4703338.13 has a scale of 2 and a precision of 9.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/PrecisionAndScale.png "Precision and scale properties of a numeric data type")
 
 ```C#
  FieldDescription fieldDescription = new FieldDescription("LandArea", FieldType.Double)
@@ -1432,11 +1463,11 @@ Some things to keep in mind about Joins:
 
 The geodatabase also provides the ability to create row cursors in a sorted order.  This is accomplished through the `Table.Sort()` method.  `Sort` takes a TableSortDescription object as an argument, which combines a QueryFilter and a set of SortDescriptions.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableSortDescription.png "TableSortDescription class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableSortDescription.png "TableSortDescription class diagram")
 
 The SortDescription class allows sorting on a particular field.  Properties on this object allow the caller to specify whether the sort is ascending or descending, and case-sensitive or case-insensitive.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SortDescriptionClass.png "SortDescription class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/SortDescriptionClass.png "SortDescription class diagram")
 
 The following snippet sorts a *World Cities* table by country name and then by city name:
 
@@ -1472,35 +1503,35 @@ The geodatabase provides powerful tools to calculate statistics on table fields.
 
 `CalculateStatistics()` takes a TableStatisticsDescription object to specify how the statistics should be calculated.  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionClass.png "TableStatisticsDescription class diagram")
 
 The QueryFilter property allows the table rows to be filtered before statistics are calculated. The optional GroupBy property groups the rows together, and the optional OrderBy property sorts those groups. If the underlying datastore does not support Group By and Order By, for example shapefiles, these properties are ignored.
 
 Finally, the StatisticsDescriptions property contains a set of statistics to calculate.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsDescriptionClass.png "StatisticsDescription class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsDescriptionClass.png "StatisticsDescription class diagram")
 
 The StatisticsDescription class allows the caller to specify a set of different functions to calculate on a given field.  The classes above can be used to calculate multiple statistics on multiple fields in a single call to `Table.CalculateStatistics()`.
 
 The return value is a set of TableStatisticsResult objects.  If no GroupBy was specified, or if the underlying datastore doesn't support GroupBy, one TableStatisticsResult is returned.  Otherwise, one TableStatisticsResult instance is returned for each field grouping.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultClass.png "TableStatisticsResult class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultClass.png "TableStatisticsResult class diagram")
 
 The GroupBy property on the TableStatisticsResult object describes the grouping that was returned.  The key-value pair represents the Field and value of that field for the group.  One key-value pair is returned for each field in the original GroupBy.
 
 The StatisticsResults list contains a list of the statistics that were calculated.  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsResultClass.png "StatisticsResult class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/StatisticsResultClass.png "StatisticsResult class diagram")
 
 In the StatisticsResults object, only the appropriate properties are filled in, based on which statistics were requested for each field.
 
 For example, consider a Country table that contains three fields of interest— Region, Population_1990, and Population_2000.  There are four regions, "North", "South", "East" and "West."  For each of these regions we want to compute the sum and average of the Population_1990 and Population_2000 fields.  To perform this calculation, assemble a TableStatisticsDescription as follows:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionExample.png "Example TableStatisticsDescription object")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsDescriptionExample.png "Example TableStatisticsDescription object")
 
 The `Table.CalculateStatistics()` method would return a list of TableStatisticsResults objects like the following:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/TableStatisticsResultExample.png "Example TableStatisticsResult object list")
 
 The following code sample matches the example above:
 ```cs
@@ -1557,11 +1588,11 @@ The following are the five primary capabilities provided by the API:
 
 The [VersionManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7772.html) object can be accessed from the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) object. [VersionManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7772.html) provides access to the currently connected version; a list of historical versions; and a list of all public versions, protected versions, and private versions owned by the currently connected user. [VersionManager](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7772.html) is only accessible if the [IsVersioningSupported](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7102.html) method on the [Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7085.html) object returns `true`. The type of versioning in use by a particular geodatabase, branch or traditional, can be determined by calling [`VersionManager.GetVersioningType()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28928.html).  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionManagerClassDiagram.png "VersionManager class diagram")
 
 The `VersionBase` class represents either a [`Version`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7757.html) or a  [`HistoricalVersion`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7499.html) in a Geodatabase. The [`VersionManager.GetCurrentVersionBaseType()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75126.html) returns whether the current geodatabase is connected to a `Version` or a `HistoricalVersion`. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/VersionBaseTypeClassDiagram.png "VersionBaseTypeClassDiagram class diagram")
 
 
 The versions returned are [ArcGIS.Core.Data.Version](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic7757.html) objects, which provide access to the following:
@@ -1666,7 +1697,7 @@ Reconcile and post edits in child versions are accomplished by multiple overload
 | `GetConflicts()` | ✔ | ✔ | Gets a list of conflicts during reconcile
 | `Post(PostOptions)` | X | X | Doesn't work. Obsolete since Pro 3.6 and Arcgis Enterprise 12.0 |
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileOrPostOptionsClassDiagram.png "Reconcile and Post options class diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ReconcileOrPostOptionsClassDiagram.png "Reconcile and Post options class diagram")
 
 The [`PostOptions`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75088.html) object specifies service synchronization type (whether or not post should run synchronously), and the target version (use null to specify the default version) to post. 
 
@@ -1708,7 +1739,7 @@ In both cases, the partial post will fail if the selections contain features tha
 #### Conflicts
 During a [reconcile operation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19017.html), the changes made in the child version are compared with the target version into which you want to merge. If conflicts exist, the [`Version.GetConflicts()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22436.html) method returns a list of `Conflict` objects for the target version. The `Conflict` class contains information about the differences between the two versions by a row's ObjectID, including conflict types and before-and-after row values.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ConflictClass.png "Conflict Class Diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ConflictClass.png "Conflict Class Diagram")
 
 The `Version.GetConflicts()` method enables access to conflicts from both traditional and branch-versioned datastores.
 
@@ -1812,7 +1843,7 @@ An error number, error message and severity can be defined for an attribute rule
 
 The Pro SDK also provides routines to execute validation rules and batch calculation rules.  The classes for executing these attribute rules are shown in the diagram below.  More details are included in the document sections that follow.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/AttributeRuleOMD.png "Attribute Rule Object Model Diagram")
 
 #### The Attribute Rule Manager
 
@@ -1870,7 +1901,7 @@ A contingent value can be one of the following:
 
 A `FieldGroup` includes the names of the fields that support contingencies and their restrictions.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyOMD.png)  
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyOMD.png)  
 
 The `GetContingencies()` method in the `TableDefinition` or `FeatureClassDefinition` class returns a list of `Contingency` objects applied to the dataset.
 
@@ -1938,7 +1969,7 @@ using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
 
 The [`Table.ValidateContingencies`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic29276.html) method validates a row against contingent values and returns the `ContingencyValidationResult`, which provides information about matched (valid) and violated (invalid) contingency constraints.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyValidation.png)  
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geodatabase/ContingencyValidation.png)  
 
 ```C#
 using (RowBuffer rowBuffer = parcels.CreateRowBuffer())
@@ -1980,7 +2011,7 @@ The ArcGIS.Core.Data API provides support for performing multiple edits as a sin
 
 ### Editing in add-in mode
 
-This is the normal mode of performing edits in a transaction while authoring add-ins for ArcGIS Pro. The [EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) class provides the support for editing in a transaction in ArcGIS Pro. For more details, see [Performing Edits in Pro](https://github.com/Esri/arcgis-pro-sdk/wiki/ProConcepts-Editing#performing-edits-in-pro) in the ArcGIS Pro ProConcepts Editing documentation.
+This is the normal mode of performing edits in a transaction while authoring add-ins for ArcGIS Pro. The [EditOperation](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9482.html) class provides the support for editing in a transaction in ArcGIS Pro. For more details, see [Performing Edits in Pro](ProConcepts-Editing#performing-edits-in-pro) in the ArcGIS Pro ProConcepts Editing documentation.
 
 ### Editing in stand-alone mode
 

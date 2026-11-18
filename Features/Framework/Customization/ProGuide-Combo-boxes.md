@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
-This ProGuide explains the step by step process on how to declare a combo box. However this is for reference only. **The recommended approach is to run the [combo box item template](home#arcgis-pro-sdk-for-net-templates).** 
+This ProGuide explains the step by step process on how to declare a combo box. However this is for reference only. **The recommended approach is to run the [combo box item template](Home#arcgis-pro-sdk-for-net-templates).** 
 
 ##### In this topic
 
@@ -246,4 +246,4 @@ internal class PickAColorCombo : ComboBox {
 
 The final product:
 
-![Color Picker Combo](https://Esri.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")
+![Color Picker Combo](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")

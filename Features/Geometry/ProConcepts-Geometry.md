@@ -9,9 +9,9 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -34,6 +34,7 @@ Visual Studio: 2026
     * [Performing topological operations](#performing-topological-operations)
       * [Cut operation](#cut-operation)
       * [SimplifyAsFeature and IsSimpleAsFeature](#simplifyasfeature-and-issimpleasfeature)
+ * [Vertical coordinate system](#vertical-coordinate-system)
  * [Datum transformation](#datum-transformation)
     * [Geographic transformation](#geographic-transformation)
     * [Vertical transformation](#vertical-transformation)
@@ -241,7 +242,7 @@ Since you're creating a geometry of type `Polygon`, the use of `PolygonBuilderEx
 
 The polygon you're going to build is a rectangle:
 
-![Build A Rectangle](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.jpg "Build a Rectangle")
+![Build A Rectangle](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolygon.jpg "Build a Rectangle")
 
 The polygon consists of four points with four linear segments connecting the points. The points are described by their coordinates containing the x and y values for
 the location using the Web Mercator spatial reference.
@@ -314,7 +315,7 @@ Polyline polyline = PolylineBuilderEx.CreatePolyline(vertices, mercatorSR);
 ```
 The result is now the following:
 
-![Rectangle with PolylineBuilderEx](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolyline.jpg "Rectangle with PolylineBuilderEx")
+![Rectangle with PolylineBuilderEx](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/BuildAPolyline.jpg "Rectangle with PolylineBuilderEx")
 
 The line geometry has one part, containing only the original four points and three linear segments you provided. The fourth segment was not created by the builder.
 
@@ -342,7 +343,7 @@ polygonBuilder.ReplaceSegment(0, -1, arcSegment);
 
 The resulting polygon looks like this:
 
-![Resulting polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonWithCircularArc.jpg)
+![Resulting polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonWithCircularArc.jpg)
 
 ### Multipatches
 See the [Multipatches Concepts](ProConcepts-Multipatches) document for specifics about working for multipatch geometries. 
@@ -398,7 +399,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
 ```
 {"curvePaths": [[[0,0], {"c": [[3,3], [1,4]]}]]}
 ```
-![Polyline 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
+![Polyline 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JsonCurvesPolyline1.png)
 
 2. A polyline containing a line segment from (6, 3) to (5, 3), a Bézier curve from (5, 3) to (3, 2) with control points (6, 1) and (2, 4), a line segment from (3, 2) to (1, 2) and an elliptic arc from (1, 2) to 
 (0, 2) with center point (0, 3), minor = 0, clockwise = 0, rotation = 2.094395102393195 (120 degrees), semi-major axis = 1.78, ratio = 0.323.
@@ -413,7 +414,7 @@ A JSON string representing a polyline with curves contains an array of curvePath
   ]]
 }
 ```
-![Polyline 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
+![Polyline 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolyline2.png)
 
 ### Polygon with Curves
 A JSON string representing a polygon with curves contains an array of curveRings and an optional spatialReference. Each curve ring is represented as an array containing points and curve objects. 
@@ -442,7 +443,7 @@ A multipart polygon with m-values. The first part contains three line segments, 
 }
 ```
 
-![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
+![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/JSONCurvesPolygon.png)
  
 ## GeometryEngine.Instance
 
@@ -492,7 +493,7 @@ The segments of the interior part are oriented counter-clockwise.
 
 The resulting polygon geometry and the orientation of the segments looks like the following:
 
-![Final Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/FinalPolygon.jpg)
+![Final Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/FinalPolygon.jpg)
 
 ### Performing relational operations
 
@@ -520,17 +521,17 @@ Each type of geometry has an interior, a boundary, and an exterior, which are im
 The boundary of a polyline is the set of start and end points of each path, the interior is the set of points in the polyline that are not in the boundary, and the exterior is the set of points that are not in the boundary or the interior. 
 For the polyline shown below, the set of points comprising the boundary is shown in red. The interior of the polyline is shown in black.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C2.PNG)
 
 * Polygon—A polygon is defined by a collection of rings. Each ring is a collection of contiguous segments such that the start point and the end point are the same.
 
 The boundary of a polygon is the collection of rings by which the polygon is defined. The boundary contains one or more outer rings and zero or more inner rings. An outer ring is oriented clockwise, while an inner ring is oriented counter-clockwise. Imagine walking clockwise along an outer ring. The area to your immediate right is the interior of the polygon and to your left is the exterior.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C7.jpg)
 
 Similarly, if you were to walk counter-clockwise along an inner ring, the area to your immediate right is the interior of the polygon and to your left is the exterior.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C8.jpg)
 
 In the following images, the blue geometry is A, and the red geometry is B.
 
@@ -539,39 +540,39 @@ In the following images, the blue geometry is A, and the red geometry is B.
 The predefined relational operations in GeometryEngine.Instance are
 * Contains—One geometry contains another if the contained geometry is a subset of the container geometry and their interiors have at least one point in common. Contains is the inverse of Within.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/C1.PNG)
 
 * Crosses—Two polylines cross if they meet at points only, and at least one of the shared points is internal to both polylines. A polyline and polygon cross if a connected part of the polyline is partly inside and partly outside the polygon.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture6.PNG)
 
 * Disjoint—Two geometries are disjoint if they don’t have any points in common.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture7.PNG)
 
 * Equals—Two geometries are equal if they occupy the same space. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture8.PNG)
 
 * Intersects—Two geometries intersect if they share at least one point in common. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture9.PNG)
 
 * Overlaps—Two geometries overlap if they have the same dimension, and their intersection also has the same dimension but is different from both of them.  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture10.PNG)
 
 * Touches—Geometry A touches Geometry B if the intersection of their interiors is empty, but the intersection of Geometry A and Geometry B is not empty
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture11.PNG)
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture12.PNG)
 
 * Within—One geometry is within another if it is a subset of the other geometry and their interiors have at least one point in common. Within is the inverse of Contains.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture13.PNG)
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/PerformingrelationalOperations/Capture14.PNG)
 
 #### Relate and the Dimensionally Extended Nine-Intersection Model (DE 9IM)
 
@@ -583,20 +584,20 @@ An explanation of DE-9IM, as well as examples, are given below. More information
 
 For any geometry A, let I(A) be the interior of A, B(A) be the boundary of A, and E(A) be the exterior of A. For any set x of geometries, let dim(x) be the maximum dimension (-1, 0, 1, or 2) of the geometries in x, where -1 is the dimension of the empty set. A DE-9IM has the following form:
                          
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-Matrix.png)
                                        
 For example, consider two overlapping polygons and the associated DE-9IM. 
 
-![Image](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
+![Image](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture2.PNG)
                     
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-TwoOverlappingPolygons.png)
 
 The intersection of the interiors, I(A)∩I(B), is a polygon that has dimension 2. The intersection of the interior of A and the boundary of B, I(A)∩B(B), is a line that has dimension 1, and so forth.
 
 A pattern matrix represents all acceptable values for the DE-9IM of a spatial relationship predicate on two geometries. The possible pattern values for any cell such that x is the intersection set are {T, F, *, 0, 1, 2} where
 * T => dim(x) ϵ {0, 1, 2}, i.e., x is not empty
 * F => dim(x) = -1, i.e. x is empty
-* * => dim(x) ϵ {-1, 0, 1, 2}, i.e., don’t care
+* \* => dim(x) ϵ {-1, 0, 1, 2}, i.e., don’t care
 * 0 => dim(x) = 0
 * 1 => dim(x) = 1
 * 2 => dim(x) = 2
@@ -618,7 +619,7 @@ Recall that Geometry A contains Geometry B if:
 
 Clearly, for Geometry A to contain Geometry B the set, I(A)∩I(B), representing the intersection of the interiors must not be empty. Also, if no part of B is outside of A, the intersection of the exterior of A with the interior of B and the boundary of B should be empty. In other words, E(A)∩I(B) must be empty, and E(A)∩B(B) must be empty. There are no other requirements, so the rest of the cells are filled with *. 
 	      
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-Contains-GeometryB.png)  
 
 **Pattern matrix for Contains relationship**
 
@@ -626,13 +627,13 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “T\*\
 ##### Example 2: Does Geometry A completely contain Geometry B?
 The power of the GeometryEngine.Instance.Relate method is that you can create custom relationships. Suppose you want to know if A completely contains B. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture7.PNG)
 
 As before, B must be a subset of the interior of A so, I(A)∩I(B) must not be empty, E(A)∩I(B) must be  empty, and E(A)∩B(B) must be empty (or T\*\*\*\*\*FF\*).
 
 Now there is the extra requirement that Geometry A completely contains Geometry B. This means that the boundary of A must not intersect the interior or the boundary of B. In other words, the intersection of the boundary of A with the interior of B and the boundary of B must be empty or B(A)∩I(B) must be empty and B(A)∩B(B) must be empty. Add two more entries to the DE-9IM matrix giving:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-GeometryA-CompletelyContains-GeometryB.png)
 
  **Pattern matrix for Completely Contains relationship**
 
@@ -648,19 +649,19 @@ Recall that two geometries, A and B, touch if the intersection of their interior
 
 The DE-9IM matrix for this case is:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-InterioB.png)
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*T\*\*\*\*\*”.
 
 What geometry types does this case apply to? The boundary of A is not empty, so you know that A is not a point or a multipoint. Therefore, A is a polygon or a polyline. B cannot be a polygon because then the interiors would intersect. If A is a polygon, then B must be a point or multipoint. If A is a polyline, then B must be a point, multipoint, or polyline. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture11.PNG)
 
 ###### Case 2: Interior of A intersect boundary of B is not empty
 
 The DE-9IM matrix for this case is:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-InteriorA-Intersects-BoundaryB.png)
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FT\*\*\*\*\*\*\*”.
 
@@ -670,7 +671,7 @@ Case 2 is the inverse of Example 1. B is a polygon or polyline. If B is a polygo
 
 The DE-9IM matrix for this case is:
                                 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-BoundaryA-Intersects-BoundaryB.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*T\*\*\*\*”.
@@ -679,7 +680,7 @@ What geometry types does this example apply to? Neither A nor B has an empty bou
  	 	 
 
 
-![]( https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
+![]( https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture14.PNG)
 
 
 
@@ -690,14 +691,14 @@ The relate string for Touches is “F\*\*T\*\*\*\*\*” or “FT\*\*\*\*\*\*\*�
 From Example 3, you know that the relate string for Polygon A touches Polygon B is “F\*\*\*T\*\*\*\*”. Now you are specifying that not only do their boundaries intersect, they intersect at points only. In other words, the dim(B(A)∩B(B)) = 1. 
 
 
-![]( https://Esri.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
+![]( https://ArcGIS.github.io/arcgis-pro-sdk/images/Dimensionally_Extended/Capture15.PNG)
 
 
 
 The DE-9IM matrix for this example is:
  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolygonA-Touches-PolygonB-Points.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\*\*1\*\*\*\*”.
@@ -706,28 +707,28 @@ The string that you pass to the GeometryEngine.Instance.Relate method is “F\*\
 
 In this example, you want to know if Geometry A and Geometry B are disjoint but only if A is a polyline and B is a multipoint. 
  
-![](https://Esri.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images//Dimensionally_Extended/Capture17.PNG)
 
 
 Clearly, the interiors and boundaries must not intersect. This is the matrix so far: 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB.png)
 
 Notice that the intersection of the interior of A and the exterior of B is equal to A. In other words, I(A)∩E(B) = A and dim(A) = 1. You can fill in another cell of the matrix. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part2.png)
  
 The intersection of the boundary of A and the exterior of B is equal to the boundary of A or B(A)∩E(B) = B(A). The boundary of A is the set of endpoints of the polyline, so dim(B(A)) = 0. Another cell gets filled in.
 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part3.png)
 
 
 Looking at the last row in the matrix, you see that E(A)∩I(B) = B, E(A)∩B(B) is the empty set, and E(A)∩E(B) is everything except A and B. 
 
 The completed DE-9IM matrix is:
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/9M-PolylineA-Disjoint-MultipointB_part4.png)
 
 
 The string that you pass to the GeometryEngine.Instance.Relate method is “FF1FF00F2”.
@@ -798,74 +799,74 @@ In the first set of examples, `considerTouch` can be true or false, and it won't
 
 * The cutter intersects the cuttee, creating a path that is to the left of it and another that is to to the right.
 
-| ![Cut1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut1.jpg)  |
+| ![Cut1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut1.jpg)  |
 |:-:|
 | Basic cut decision |
 
 * No undefined parts
 
-| ![Cut2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut2.jpg) |
+| ![Cut2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut2.jpg) |
 |:-:|
 | Two left parts and one right part |
 
 * An undefined part exists because the cutter assigns conflicting left/right labels to the same cuttee segment.
 
-| ![Cut3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut3.jpg) |
+| ![Cut3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut3.jpg) |
 |:-:|
 | A left part, a right part, and an undefined part |
 
 * Each cuttee part is treated separately, so two parts that don’t intersect the cutter are uncut even though they share a vertex with the right part.
 
-| ![Cut4](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut4.jpg) |
+| ![Cut4](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut4.jpg) |
 |:-:|
 | Three part cuttee that has two uncut parts in addition to the left and right parts |
 
 * As a result of treating parts separately, an intersecting segment could have different classifications if it belongs to different parts.
 
-| ![Cut5](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut5.jpg) |
+| ![Cut5](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut5.jpg) |
 |:-:|
 | Intersects with conflicting edge classifications |
 
 * Cutter parts that overlap in the same direction at an intersection behave as a single cutter segment.
 
-| ![Cut7](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut7.jpg) |
+| ![Cut7](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut7.jpg) |
 |:-:|
 | Same segment duplicated |
 
 * Cutter parts that overlap in an anti-parallel way at a cuttee intersection assigns conflicting labels to cuttee and produce undefined parts.
 
-| ![Cut6](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut6.jpg) |
+| ![Cut6](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut6.jpg) |
 |:-:|
 | Same segment but start and end points are switched |
 
 * Cutters that overlap the cuttee or have an endpoint touch with the cuttee can produce different kinds of output, depending on what else happens to the cuttee. Here, an overlapping cutter is the only interaction with the cuttee and causes the adjacent cuttee segments to be classified as undefined. The overlapping segments themselves are always grouped with the right output part.
 
-| ![Cut10](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut10.jpg) |
+| ![Cut10](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut10.jpg) |
 |:-:|
 | Cutter only overlaps cuttee |
 
 * If additional information is available about what happens to a cuttee segment next to an overlap, that information is used.
 
-| ![Cut11](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut11.jpg) |
+| ![Cut11](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut11.jpg) |
 |:-:|
 | Cutter overlaps and crosses cuttee |
 
 * Overlapping segments are always put into the right part, so the conflicting classification caused by the non-overlapping parts of the cutter does not matter.
 
-| ![Cut12](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut12.jpg) |
+| ![Cut12](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut12.jpg) |
 |:-:|
 | Cutter overlaps and has non-intersecting segments |  
 
 **The following examples show the behavior when considerTouch = true and the cuttee is a polyline.**
 * A cutter that ends in the interior of a cuttee still divides the cuttee into left and right parts, based on the cutter orientation. (moving towards the cuttee or away from it). Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut8](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut8.jpg) |
+| ![Cut8](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut8.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
 * A cuttee that stays to one side of a cutter is split into parts but has the same label for both parts. Note that if `considerTouch = false` for this example, there are no cuts and an empty list is returned.
 
-| ![Cut9](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut9.jpg) |
+| ![Cut9](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/Cut9.jpg) |
 |:-:|
 | Cutter touches cuttee |
 
@@ -902,13 +903,13 @@ Let's look at some examples of non-simple vs. simple polygons. The green circles
 
 ##### Non-simple polygons
 
-| ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
+| ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon1.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon2.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon3.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4.jpg)  | ![Non-simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
 | Self-intersection | Self-intersection | Dangling segment  | Overlapping rings  |  Dangling segment |
 
 ##### Simple polygons
 
-| ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
+| ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon1.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon2.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon3.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg)  | ![Simple polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon5.jpg)  |
 |:-:|:-:|:-:|:-:|:-:|
 | No self-intersection | Self-intersection at vertex | No dangling segment  | No overlapping rings  | No dangling segment  |
 
@@ -935,16 +936,171 @@ of a path can coincide which forms a closed path with no boundary points. Differ
 ArcGIS Pro uses the even-odd rule for rendering polygons. The even-odd rule determines the interior of a polygon for drawing purposes only. How it works is you draw a ray from a point on the polygon in any direction towards infinity. Then you count the number of paths of the polygon that the ray crosses. If this number is odd, then the point is on the interior of the polygon. If this number is even, then the point is on the exterior of the polygon. Why is this important? It means that the orientation of the rings in a polygon doesn't matter when drawing the polygon, and overlapping rings will be drawn as a hole.
 
 ##### Example
-| ![Part 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
+| ![Part 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part1.jpg)  | ![Part 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part2.jpg)  | ![Part 3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/NonSimplePolygon4Part3.jpg) | ![Polygon](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/SimplePolygon4.jpg) |
 |:-:|:-:|:-:|:-:|
 | Odd => interior | Even => exterior | Odd => interior | Rendered polygon in ArcGIS Pro|
+
+## Vertical Coordinate System
+
+A **Vertical Coordinate System (VCS)** defines how vertical positions, such as heights or depths, are measured and interpreted.
+
+In practice, a VCS answers two core questions:
+
+1. What is the reference surface for vertical values?
+2. What unit and direction are used for those values?
+
+### Why a VCS matters
+
+Without a defined vertical coordinate system, a value like `125.4` is ambiguous.
+
+- Is it meters or feet?
+- Is it height above mean sea level, ellipsoidal height, or local benchmark height?
+- Does positive mean upward or downward?
+
+A VCS removes this ambiguity and helps ensure elevation data from different sources can be compared, transformed, and analyzed correctly.
+
+### Core components
+
+A vertical coordinate system typically includes:
+
+- **Vertical datum**
+  - The zero-reference surface for elevation or depth.
+  - Examples: geoid-based mean sea level datum, ellipsoid-based datum.
+
+- **Linear unit**
+  - The unit for vertical measurement.
+  - Common units: meters, US survey feet, international feet.
+
+- **Axis direction**
+  - Defines whether values increase upward or downward.
+  - Most elevation systems are positive upward; depth systems may be positive downward.
+
+- **Metadata and identifier**
+  - Name, authority, and numeric code used to identify the VCS consistently across systems.
+
+### Common vertical measurement types
+
+- **Orthometric height**
+  - Height above a geoid or mean sea level-related datum.
+
+- **Ellipsoidal height**
+  - Height above a reference ellipsoid, commonly used by GNSS/GPS workflows.
+
+- **Depth**
+  - Distance below a reference surface, common in marine and subsurface applications.
+
+### Examples
+
+#### Create a VCS from a WKID
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem vcs = VerticalCoordinateSystem.Create(5703);
+
+int wkid = vcs.Wkid;
+LinearUnit unit = vcs.LinearUnit;
+PositiveDirection direction = vcs.PositiveDirection;
+double verticalShift = vcs.VerticalShift;
+VcsType type = vcs.VcsType;
+```
+
+#### Reuse the WKT from an existing VCS
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem sourceVcs = VerticalCoordinateSystem.Create(5703);
+string vcsWkt = sourceVcs.Wkt;
+
+VerticalCoordinateSystem copy = VerticalCoordinateSystem.Create(vcsWkt);
+```
+
+#### Attach a VCS to a spatial reference
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+SpatialReference spatialReference = SpatialReferenceBuilder.CreateSpatialReference(4326, 5703);
+
+bool hasVcs = spatialReference.HasVcs;
+int vcsWkid = spatialReference.VcsWkid;
+string vcsWkt = spatialReference.VcsWkt;
+PositiveDirection direction = spatialReference.PositiveDirection;
+double shift = spatialReference.VerticalShift;
+```
+
+#### Inspect the datum and unit
+
+```csharp
+using ArcGIS.Core.Geometry;
+
+VerticalCoordinateSystem vcs = VerticalCoordinateSystem.Create(5703);
+
+Datum datum = vcs.Datum;
+LinearUnit unit = vcs.LinearUnit;
+
+string datumName = datum.Name;
+string unitName = unit.Name;
+```
+
+### Relationship to horizontal coordinate systems
+
+A full 3D spatial reference combines:
+
+- a **horizontal coordinate reference** for X and Y, and
+- a **vertical coordinate reference** for Z
+
+The horizontal and vertical parts must be compatible for accurate 3D analysis, reprojection, and measurement.
+
+### Transformations
+
+Vertical transformations are often required when integrating datasets that use different vertical datums. See also [Datum Transformation](#datum-transformation).
+
+Examples:
+
+- Converting ellipsoidal heights to orthometric heights
+- Converting one geoid-based datum to another
+- Converting units, such as feet to meters
+
+These operations may require:
+
+- a defined transformation model,
+- grid files or geoid models, and
+- clear source and target VCS definitions.
+
+### Typical use cases
+
+- Terrain and elevation modeling
+- Flood and drainage analysis
+- Aviation obstacle clearance
+- Engineering design and construction
+- Marine bathymetry
+- Subsurface and utility workflows
+
+### Best practices
+
+- Always store and publish elevation data with an explicit VCS.
+- Do not mix vertical datums in one analysis without transforming first.
+- Confirm units before comparing or combining Z values.
+- Preserve VCS metadata during import/export operations.
+- Validate transformation paths for high-accuracy workflows.
+
+### Summary
+
+A vertical coordinate system is essential for meaningful elevation and depth data. It defines the vertical datum, units, and axis behavior so that Z values are interpretable, interoperable, and accurate across GIS and engineering workflows.
+
+### More information
+[ArcGIS Pro Documentation](https://doc.esri.com/en/arcgis-pro/latest/help/mapping/properties/vertical-coordinate-systems.html)
+
+[ArcGIS Blog on Vertical Coordinate Systems](https://www.esri.com/arcgis-blog/products/3d-gis/3d-gis/vertical-coordinate-systems-in-the-arcgis-platform)
 
 ## Datum transformation
 ### Geographic transformation
 
 The most common form of datum transformation is the geographic transformation. The geographic transformation is a mathematical operation converting coordinates from one geographic coordinate system into a different system based on a different data/spheroid.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/DatumTransformation.png)
 
 When the spheroids are different, your data is unprojected from the projected coordinate system  (PCS) A1 into the geographic coordinate system A. Then it is converted to the latitude and the longitude
 values from GCS (Geographic Coordinate System) A to GCS B. This requires a geographic, or datum, transformation. The last step is to project GCS B into PCS B2. All of this is done under the covers when you use the Project operation.
@@ -991,7 +1147,7 @@ If the required transformation is unknown, call `ProjectionTransformation.Create
 **Project a z-enabled polyline, i.e. its `HasZ` property is true, and the vertical transformation is known.**<br>
 Suppose there is a polyline in the Pacific Ocean using the horizontal coordinate system WGS 84 and the vertical coordinate system EGM 84. You want to project the polyline to the NAD 83 horizontal coordinate system and NAD 83 PA 11 vertical coordinate system. 
 
-![Example 1 Polyline to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
+![Example 1 Polyline to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolylineHawaii.jpg)
 
 The transformations to use are specified in the instructions. 
 Use the inverse of `WGS_1984_To_EGM_1984_Geoid_1` and the forward transformation `WGS_1984_(ITRF08)_To_NAD_1983_PA11`. 
@@ -1065,7 +1221,7 @@ Output polyline:
 **Project a z-enabled polygon, i.e. its `HasZ` property is true, and you want the software to pick the best transformation by using the `ProjectionTransformation.CreateWithVertical` method.** <br>
 Suppose there is a polygon in Redlands, CA using the horizontal coordinate system NAD 83 horizontal and vertical coordinate systems. You want to project the polygon to the WGS 84 horizontal and vertical coordinate systems. To perform the projection, call `ProjectionTransformation.CreateWithVertical`, and the software will pick the best horizontal-vertical transformation based on the spatial references. Optionally, an envelope representing the extent of interest can be supplied to get a more relevant transformation based on the data.
 
-![Example 2 Polygon to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonRedlands.jpg)
+![Example 2 Polygon to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PolygonRedlands.jpg)
 
 Here is a code sample to perform the projection.
 ```c#
@@ -1193,7 +1349,7 @@ In this case, let the system choose the best vertical transformation based on th
 
 Consider the point (50, 41, 10), that is, x = 50, y = 41, z = 10. The point is in the horizontal coordinate system WGS 84 and vertical coordinate system Baltic (depth).  The point is located in the Caspian Sea.
 
-![Example 2 Point to project](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
+![Example 2 Point to project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Geometry/PointInCaspianSea.jpg)
 
 Project only the height of the point, so the output horizontal coordinate system will be the same as the input, WGS 84, and the output vertical coordinate system will be Caspian (height). 
 

@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 - [Overview](#overview)
@@ -37,14 +37,14 @@ For your ArcGIS Pro SDK .NET development going forward at 3.7+, to re-compile an
 
 Assuming that Pro 3.7+ has been installed...
 
-1. Upgrade your Visual Studio 2022 to Visual Studio version 18.4.1 or better &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;. Ensure that you install .NET 10 as part of the Visual Studio update process.
+1. Upgrade your Visual Studio 2022 to Visual Studio version 18.4.1 or better &#40;please refer to [ArcGIS Pro SDK requirements](Home#requirements)&#41;. Ensure that you install .NET 10 as part of the Visual Studio update process.
 1. Change the target framework in your existing Visual Studio project to .NET 10
 
-![ChangingTargetFramework.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
+![ChangingTargetFramework.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
 
 3. Open the Config.daml file and change the desktopVersion attribute on the add-in Info tag to 3.7
 
-![desktopVersion.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/desktopVersion.png)
+![desktopVersion.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Upgrades/desktopVersion.png)
 
 4. If your project is using the Pro SDK "Esri.ArcGISPro.Extensions" NuGet package, upgrade it to version 3.7 or better. If you get a `NU1202 Package Esri.ArcGISPro.Extensions30 3.7.0.xxxx is not compatible with net8.0-windows7.0` error, it means you forgot to change your target framework to .NET 10 first.
 1. If you are using the Microsoft.Windows.Compatibility NuGet, update it to version 10.0.5 or better.
@@ -162,7 +162,7 @@ If you have an add-in created using version 2.x and the .NET Framework, you will
 
 ## Developing new Add-ins for 3.7 and newer releases
 
-1. Upgrade Visual Studio to 18.4.1 at a minimum and make sure that .NET 10 is included &#40;please refer to [ArcGIS Pro SDK requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements)&#41;.
+1. Upgrade Visual Studio to 18.4.1 at a minimum and make sure that .NET 10 is included &#40;please refer to [ArcGIS Pro SDK requirements](Home#requirements)&#41;.
 1. Upgrade your Pro and Pro SDK versions to 3.7+
 1. Create a new ArcGIS Pro SDK project in Visual Studio using the appropriate Pro SDK project template.
 

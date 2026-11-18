@@ -94,7 +94,7 @@ No. Automation is supported via Python and the arcpy.mp module.
 Addins can be digitally signed using ArcGISSignAddIn.exe available in the bin folder of the ArcGIS Pro installation location.  Refer to [ProGuide: Digital Signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 
 #### Can addins be signed using private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent?
-Yes, addins can be signed with code signing certificates with private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. In order to sign an addin using certificates stored on an HSM refer to: [Code signing using certificates stored in a windows certificate store](https://github.com/Esri/arcgis-pro-sdk/ProGuide-Digitally-signed-add-ins-and-configurations#code-signing-using-certificates-stored-in-a-windows-certificate-store)
+Yes, addins can be signed with code signing certificates with private keys stored on Hardware Security Modules (HSMs) (or cloud HSMs) certified as FIPS 140 Level 2, Common Criteria EAL 4+, or equivalent. In order to sign an addin using certificates stored on an HSM refer to: [Code signing using certificates stored in a windows certificate store](ProGuide-Digitally-signed-add-ins-and-configurations#code-signing-using-certificates-stored-in-a-windows-certificate-store)
 
 #### Can I include document content with my add-in
 
@@ -106,7 +106,7 @@ Yes. Consult [ProGuide Content and Image Resources](ProGuide-Content-and-Image-R
 
 #### Are the ArcGIS Pro Icons released with the ArcGIS Pro SDK?
 
-No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](https://github.com/Esri/arcgis-pro-sdk/DAML-ID-Reference-Icons)
+No, the Pro icons will not be released. However, they can be referenced for use in your add-ins using a standard pack uri. See the below FAQ items for more information. Consult [DAML ID Reference for Pro Icons](DAML-ID-Reference-Icons)
 
 #### How do I use one of the ArcGIS Pro icons in my custom add-in? 
 
@@ -143,7 +143,7 @@ If you plan to use one of the Pro icons in your add-in, it should be used for a 
 
 [ArcGIS Pro DAML ID Reference](ArcGIS-Pro-DAML-ID-Reference) is a wiki page listing all the DAML values for controls and conditions. 
 
-Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-utilities) utility. 
+Additionally, you can access these DAML IDs within Visual Studio in your add-in project by using the [Pro Generate DAML Ids](Home#arcgis-pro-sdk-for-net-utilities) utility. 
 
 #### Are there samples for the SDK?
 
@@ -208,7 +208,7 @@ This can occur after you applied the security vulnerability patches for both Arc
 
 #### What versions of Visual Studio are supported?
 
-The ArcGIS Pro SDK for .NET is certified on Visual Studio 2026 v18.4.1 or higher. Please refer to the [Requirements](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section for details.
+The ArcGIS Pro SDK for .NET is certified on Visual Studio 2026 v18.4.1 or higher. Please refer to the [Requirements](Home#requirements) section for details.
 
 #### What is the minimum target .NET?
 
@@ -280,7 +280,7 @@ The Config.daml file also has references to the namespace used in the ArcGIS Pro
 
 When you create an add-in using ArcGIS Pro SDK for .NET, you will see a "The required attribute 'keytip' is missing." warning in Visual Studio. Keytips are a component of 508 compilance.
 
-![missing-keytip-issue.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
+![missing-keytip-issue.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/missing-keytip-issue.png "Missing keytip warning")
 
 The templates cannot pick a unique keytip for you. If you want to provide a keytip select a letter combination that is unique for any given tab.
 
@@ -290,7 +290,7 @@ Each version of the ArcGIS Pro SDK .NET requires that you have installed the cor
 
 Note: If you have the "Automatically update extensions" option turned **on** in Visual Studio your installation of ArcGIS Pro SDK for .NET will be automatically upgraded by Visual Studio. Therefore you may have inadvertently upgraded your Pro SDK version which is now out-of-sync with the installed version of ArcGIS Pro. For this reason we recommend turning this feature **off**.
 
- ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+ ![auto-update.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
 
 In Visual Studio enable/disable auto-updates per extension in Tools -> Extensions and Update or at a global level through Tools -> Options.
 
@@ -357,7 +357,7 @@ _Note:_  ArcGIS Pro 3.0 was a **breaking change release**.
 
 #### After migrating my addins from 2.x to 3.2, my addins will not load in ArcGIS Pro 3.2. Why?
 
-If you are using the [ArcGIS Pro Migration tool](https://github.com/Esri/arcgis-pro-sdk/wiki#arcgis-pro-sdk-for-net-migration), to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
+If you are using the [ArcGIS Pro Migration tool](Home#arcgis-pro-sdk-for-net-migration), to migrate a 2.x addin to **3.2**, the dekstopVersion attribute in your config.daml may be being set incorrectly. At 3.2, the migration tool may be writing the build number into the dekstopVersion attribute _twice_. For example, in the snippet below notice that the build number in the `desktopVersion` attribute has been duplicated - `3.2.0.49743.49743` whereas it should be `3.2.0.49743`: 
 
 ```xml
 <AddInInfo id="{xxxx-xxx}" version="1.0" desktopVersion="3.2.0.49743.49743" ...
@@ -377,13 +377,13 @@ ArcGIS Pro 3.0 was a breaking change release. To get your add-ins and configurat
 
 You can check if your add-in is out of date by going running Pro and checking the add-in manager. Incompatible add-ins that have not been migrated will be shown as disabled.
 
-![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
+![addin-did-not-load.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Addin Did Not Load")
 
 #### Why do I get a warning message saying my 2.x add-ins and configurations wouldn't register
 
 ArcGIS Pro 3.0 was a breaking change release. As it was a breaking change release, the major version number of Pro was changed from "2.x" to "3.x". Add-ins and configurations are only forwards compatible across minor versions, they are **not** forwards compatible across major versions. Consult [ProConcepts Advanced Topics Add-in Versioning](ProConcepts-Advanced-Topics#add-in-versioning) for a description of the add-in versioning scheme. To register your 2.x add-ins and configurations at 3.x you must migrate them to 3.x first. The migration steps are outlined in the [ProConcepts 3.0 Migration-Guide](ProConcepts-3.0-Migration-Guide).
 
-![IncompatibleAddin.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
+![IncompatibleAddin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/IncompatibleAddin.png "Warning message")
 
 #### Are there breaking changes in the Pro API at 3.0?
 
@@ -427,7 +427,7 @@ Generally, yes, as long as the different versions of the assemblies you referenc
 
 "There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."
 
-Refer to the [ArcGIS Pro SDK Release notes](https://github.com/ArcGIS/arcgis-pro-sdk/wiki#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
+Refer to the [ArcGIS Pro SDK Release notes](Home#requirements) section and the following KB [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544) for more information.
 
 #### When opening a user control .xaml using the Visual Studio Designer, why do I get the error "Could not load file or assembly 'ArcGIS.Desktop.Framework"?
 
@@ -435,7 +435,7 @@ Refer to the [ArcGIS Pro SDK Release notes](https://github.com/ArcGIS/arcgis-pro
 
     _"There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "ArcGIS.Desktop.XXX", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project."_  <br/>
   
-  ![warnings-platform.png](https://Esri.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
+  ![warnings-platform.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/warnings-platform.png "Warnings Target Platform")  
 
   These warnings can be ignored but we recommend changing your Platform Target in your add-ins and configurations to remove them. Note: this is not an issue for new Add-ins made with the ArcGIS Pro SDK for version 2.8 or higher. Starting at version 2.8, the default Platform Target for add-ins has been changed to “x64”. This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025544](https://support.esri.com/en/Technical-Article/000025544).
 
@@ -445,7 +445,7 @@ Refer to the [ArcGIS Pro SDK Release notes](https://github.com/ArcGIS/arcgis-pro
         * [Visual Studio 2017](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms?view=vs-2017) 
 
 * Also starting at 2.8, when opening a user control .xaml using the Visual Studio Designer, it can result in the error "Could not load file or assembly 'ArcGIS.Desktop.Framework". The XAML Designer that currently ships with Visual Studio 2017 and 2019 is not capable of loading x64 assemblies. Therefore, starting at 2.8, if a user control references other controls residing in ArcGIS Pro x64-built assemblies, such as "ArcGIS.Desktop.Framework" in this particular case, the Designer can trigger these assembly loading errors. These errors, if they do occur, have no effect on compiling, debugging, and running ArcGIS Pro extensions and can be ignored. Note: simply closing the Designer tab or switching to the XAML view will clear them. 
-    ![XAMLDesignerIssue](https://Esri.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
+    ![XAMLDesignerIssue](https://ArcGIS.github.io/arcgis-pro-sdk/images/Home/XAMLDesignerIssue.png "XAML Designer issue")  
 This is also documented in the following KB: [https://support.esri.com/en/Technical-Article/000025543](https://support.esri.com/en/Technical-Article/000025543).  
 Note: The following entry on the Microsoft ‘Developer Community’ support website describes this Visual Studio limitation: [XAML Designer does not display x64 User Controls from external projects - Visual Studio Feedback](https://developercommunity.visualstudio.com/t/xaml-designer-does-not-display-x64-user-controls-f/699887).
 

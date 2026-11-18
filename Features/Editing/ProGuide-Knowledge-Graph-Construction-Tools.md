@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Editing, Knowledge Graph
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a construction tool for constructing Knowledge Graph entities and relates on a link chart. On a link chart, entities are represented by "nodes" with point geometries and relationships are represented by "links" which run between nodes and have line geometries.  
@@ -102,7 +102,7 @@ Note that in the tool constructor, the `SketchType` is set to Point.   In the On
 * Save the project.   
 * With the link chart open, ensure the Create Features window is open. Verify that your construction tool appears on the palette(s) for the entity layer(s). Activate the tool and create a new entity in any of the entity layers by sketching a point.
 
-![EntityConstructionTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/EntityConstructionTool.png "Entity Construction Tool")
+![EntityConstructionTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/EntityConstructionTool.png "Entity Construction Tool")
 
 
 **Step 3**
@@ -343,7 +343,7 @@ internal class CreateRelate : MapTool
 
 Build the sample and verify that there are no compile errors.  Debug the add-in. Open your Knowledge Graph aprx. With the link chart and Create Features window open, verify that your link chart (relationship) construction tool appears on the palette(s) for the relationship layer(s).
 
-![RelateConstructionTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateConstructionTool.png "Relationship Construction Tool")
+![RelateConstructionTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateConstructionTool.png "Relationship Construction Tool")
 
 Close ArcGIS Pro.  
 
@@ -855,23 +855,23 @@ Build the sample and verify that there are no compile errors.  Debug the add-in.
 
 Move the mouse around the map. Note the SketchTip and Cursor. It should update as you move over entity features and perform your selects.
 
-![RelateTool_1_ClickOnFromEntity.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_1_ClickOnFromEntity.png "Relationship Construction Tool")
+![RelateTool_1_ClickOnFromEntity.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_1_ClickOnFromEntity.png "Relationship Construction Tool")
 
 Hover over an entity and observe the SketchTip and Cursor change. 
 
-![RelateTool_2_HoverOriginEntity.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_2_HoverOriginEntity.png "Relationship Construction Tool")
+![RelateTool_2_HoverOriginEntity.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_2_HoverOriginEntity.png "Relationship Construction Tool")
 
 Click on the entity to identify it as the origin entity.  Notice the SketchTip change again and the connecting line draw on the overlay as you move the mouse. 
 
-![RelateTool_3_IdentifiedOriginEntity.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_3_IdentifiedOriginEntity.png "Relationship Construction Tool")
+![RelateTool_3_IdentifiedOriginEntity.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_3_IdentifiedOriginEntity.png "Relationship Construction Tool")
 
 Hover over a second entity. Notice the SketchTip, Cursor and overlay change. 
 
-![RelateTool_4_HoverDestinationEntity.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_4_HoverDestinationEntity.png "Relationship Construction Tool")
+![RelateTool_4_HoverDestinationEntity.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_4_HoverDestinationEntity.png "Relationship Construction Tool")
 
 Click on the second entity to identify it as the destination entity. This will automatically trigger the creation of the relationship record. Open the attributes window of the relationship layer to see the new record. 
 
-![RelateTool_5_RelationshipCreated.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_5_RelationshipCreated.png "Relationship Construction Tool")
+![RelateTool_5_RelationshipCreated.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_KnowledgeGraphConstructionTools/RelateTool_5_RelationshipCreated.png "Relationship Construction Tool")
 
 Once you have finished exploring the tools, (optionally) save your edits and close ArcGIS Pro.
 

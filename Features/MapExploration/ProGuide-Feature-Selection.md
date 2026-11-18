@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a simple map tool for feature selection. See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
@@ -40,7 +40,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![1Tooltip.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1Tooltip.png "Validate MapTool Ribbon UI") 
+![1Tooltip.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1Tooltip.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -90,7 +90,7 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains a 3D map with feature data.
 Try the selection tool on the 3D scene as shown here:
 
-![1MapTool3D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D.png "MapTool 3D Selection") 
+![1MapTool3D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/1MapTool3D.png "MapTool 3D Selection") 
 
 Close Pro and return to Visual Studio. 
 

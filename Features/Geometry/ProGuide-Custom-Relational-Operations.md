@@ -3,15 +3,15 @@ Language:      C#
 Subject:       Geometry
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This ProGuide shows how the ```Relate``` method of the ```GeometryEngine``` class can express custom relational operations.
 In this example, you're expressing a relationship in which a polyline geometry needs to completely cross a polygon in order to test ```true```. You'll create a pattern matrix string as described in the [ProConcepts](ProConcepts-Geometry#relate-and-the-dimensionally-extended-nine-intersection-model-de-9im) to express this relationship. Imagine polygon geometries in the following configuration:
 
-![ProGuide: Geometry - Custom Spatial Relationship](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_custom.png "Determine which polygon is crossed completely by the polyline.")
+![ProGuide: Geometry - Custom Spatial Relationship](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Geometry/SpatialRelationship_custom.png "Determine which polygon is crossed completely by the polyline.")
 
 In the previous image, consider geometries in the context of splitting land parcels. The parcels are represented by the adjacent polygon geometries and the split line going across the polygons. However, you only want to consider splitting the polygon that is completely crossed by the line.
 

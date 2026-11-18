@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework 
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:  Esri, https://www.esri.com  
-Date:          04/20/2026 
-ArcGIS Pro:    3.7  
-Visual Studio: 2026 
+Date:          11/05/2026 
+ArcGIS Pro:    3.8  
+IDE:           Visual Studio 2026, Visual Studio Code 
 ```
 
 This guide contains advanced concepts regarding ArcGIS Add-ins and Configurations.
@@ -140,7 +140,7 @@ ArcGIS Pro framework will detect and load add-ins from "well-known" folders and 
  1. Current user well-known folders. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-keys-1)
  1. Default folder
 
-Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.htm#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
+Add-ins within a given well-known folder are loaded in alphabetical order determined by their id. Consult [Manage Add-ins](https://doc.esri.com/en/arcgis-pro/latest/get-started/manage-add-ins.html#ESRI_SECTION1_E3B2CEF7CC1E4472A765B005F5922B26) in the Pro application help for more information on the add=in manager and well-known folders.
 
 ### 1. Configurations defined well-known folders
 
@@ -177,7 +177,7 @@ The folder `\\NetworkShare\public\add-in-hklm` would be searched before user spe
 
 At the user level, you can define well-known folders via the Add-In manager on the ArcGIS Pro backstage. In the Add-In Manager, click on Options > Add Folder... The folders defined here will be stored under [HKEY_CURRENT_USER\SOFTWARE\ESRI\ArcGISPro\Settings\Add-In Folders] in the registry. ArcGIS Pro will search any user-specified well-known folders at start up after any well-known folders declared within a configuration and any well-known folders specified in `HKLM\...\Add-In Folders`. See [HKCU Add-in Folders](ArcGIS-Pro-Registry-Keys#settings-values-1).
 
-![well-known-folders](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
+![well-known-folders](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/well-known-folders.png "User level add-in well-known folders")
 
 For example: This operation adds the following registry key to the `HKEY_CURRENT_USER` hive
 
@@ -277,7 +277,7 @@ At 3.5, addins and configurations **must set a registry key** to be loaded into 
 **3.6+ Procedure**  
 At 3.6, the registry key has been removed and the default behavior of the application now uses an application administrator setting `UseSideBySideAddins` - refer to Pro [Application settings available for administrator control](https://doc.esri.com/en/arcgis-pro/latest/get-started/administrator-settings-list.html). The default value for `UseSideBySideAddins` is `false` or "off". This retains the default behavior at 3.5 and prior. The setting is also available as a checkbox on the Addin Manager backstage tab in Pro:
 
-![AddinMgrSidebySide2.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide2.png)
+![AddinMgrSidebySide2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/AddinMgrSidebySide2.png)
 
 To load addins side by side (into their own context) to prevent version assembly conflicts, users should check the checkbox "on" (and/or set the UseSideBySideAddins administrator setting to `true`).
 
@@ -322,15 +322,15 @@ All classes that derive from [ArcGIS.Desktop.Framework.Contracts](https://doc.es
 
 To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed add your EULA information to the add-in as a `EULA.rtf` file. The file must be an rtf. It must be named "EULA". Include the EULA file at the root of the add-in .csproj or .vbproj project file. Set the Build Content property of the Eula.rtf to `Content`. 
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-solution-explorer.png" width="50%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-solution-explorer.png" width="50%">
 
 When the add-in is installed using `RegisterAddin.exe` (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
 
 If localized Eula files are included in your add-in, the Add-In installation utility will display the localized version of the EULA. The localized Eula displayed will match ArcGIS Pro's language setting.  So, for example, if ArcGIS Pro is set to the French language, Eula.fr.rtf will be displayed in the installation dialog.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-fr.png" width="50%">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-fr.png" width="50%">
 
 In order to display a localized EULA, the localized EULA files must follow the specific naming convention shown below:
 

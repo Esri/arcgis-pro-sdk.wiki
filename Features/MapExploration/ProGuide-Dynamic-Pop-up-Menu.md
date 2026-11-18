@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a map tool that uses a dynamic pop-up menu. You use the tool to select (by point click) a single feature on a map where multiple features overlap each other. See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
@@ -43,7 +43,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![6MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool.png "Validate MapTool Ribbon UI") 
+![6MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool.png "Validate MapTool Ribbon UI") 
 
 **Step 2**
 
@@ -155,7 +155,7 @@ internal class DynamicSelectPointMenu : DynamicMenu
 
 
 DynamicSelectPointMenu will use an image in its pop-up display.  Add the image (use the file shown below) to the image folder of your project, name the image **esri_PntFeature.png**, and set the build action to **Content**. 
-![esri_PntFeature.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/esri_PntFeature.png "esri_PntFeature.png") 
+![esri_PntFeature.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/esri_PntFeature.png "esri_PntFeature.png") 
 
 Add the following code to the DynamicSelectPointMenu class. A brief explanation of the code follows.  The static method called **SetMenuPoints** is used to cache the tripleTuplePoints (holding your selected feature record set) into an internal variable.  These items will form the menu items to be displayed in the **OnPopup** method. Each menu item will be defined to reference the image and have a click action - OnMenuItemClicked along with a reference to the feature via its layer name and objectID before being added to the dynamic menu.   The OnMenuItemClicked method takes the layer name and objectID of the menu item, finds the layer in the map and uses the **Select** method with a query filter referencing the objectID to select the feature in the active map.   
 
@@ -226,8 +226,8 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains a dataset that works with this sample.
 Try the selection tool over a map area with a high point feature density as shown here:
 
-![6MapTool2D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D.png "MapTool 2D Dynamic Menu Pop-up") 
+![6MapTool2D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D.png "MapTool 2D Dynamic Menu Pop-up") 
 
 Choose an item from the popup menu add see the feature be selected in the map. 
 
-![6MapTool2D_2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D_2.png "MapTool 2D Dynamic Menu Complete") 
+![6MapTool2D_2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/6MapTool2D_2.png "MapTool 2D Dynamic Menu Complete") 

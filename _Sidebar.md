@@ -5,7 +5,7 @@
 ### Developing with ArcGIS Pro
 
 * [Overview of the ArcGIS Pro SDK](../../arcgis-pro-sdk/wiki#overview-of-the-arcgis-pro-sdk)
-* [What's New for Developers at 3.7](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-37)
+* [What's New for Developers at 3.8](../../arcgis-pro-sdk/wiki#whats-new-for-developers-at-38)
 * [Installing ArcGIS Pro SDK for .NET](../../arcgis-pro-sdk/wiki#installing-arcgis-pro-sdk-for-net)
 * [Release notes](../../arcgis-pro-sdk/wiki#release-notes)
 * [Resources](../../arcgis-pro-sdk/wiki#resources)
@@ -35,6 +35,7 @@
 * [ProGuide: Digital signatures](ProGuide-Digitally-signed-add-ins-and-configurations)
 * [ProGuide: Command Search](ProGuide-Command-Search)
 * [ProGuide: Keyboard shortcuts](ProGuide-Keyboard-shortcuts)
+* [ProGuide: Visual Studio Code Addin Development](ProGuide-Visual-Studio-Code-Addin-Development)
 * [ProSnippets: Framework](ProSnippets-Framework)
 * [ProSnippets: DAML](ProSnippets-DAML)
 
@@ -57,6 +58,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Copilot**
 * [ProConcepts: Develop Add-ins with Copilot](ProConcepts-develop-addins-with-copilot)
+* [ProConcepts: Pro SDK AI Features](ProConcepts-pro-sdk-ai-features)
 * [ProGuide: Writing an Add-in with Copilot](ProGuide-writing-an-addin-with-copilot)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Customization**
@@ -69,6 +71,7 @@
 * [ProGuide: Combo Boxes](ProGuide-Combo-boxes)
 * [ProGuide: Context Menus](ProGuide-Context-Menus)
 * [ProGuide: Palettes and Split Buttons](ProGuide-Palettes-and-Split-Buttons)
+* [ProGuide: Split Button with Custom Control](ProGuide-Split-Button-with-Custom-Control)
 * [ProGuide: Galleries](ProGuide-Galleries)
 * [ProGuide: Dockpanes](ProGuide-Dockpanes)
 * [ProGuide: Code Your Own States and Conditions](ProGuide-Code-Your-Own-States-and-Conditions)
@@ -78,8 +81,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -163,7 +166,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -276,7 +279,7 @@
 ### Networks
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
-* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Telecom Domain Network**
 * [ProConcepts: Telecom Domain Network](ProConcepts-Telecom-Domain-Network)
@@ -285,7 +288,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
-* [Object Model diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+* [Object Model diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+
+-------------------------
+
+### OCR
+* [ProConcepts: OCR](ProConcepts-OCR)
+* [ProSnippets: OCR](ProSnippets-OCR)
 
 --------------------------
 

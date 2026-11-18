@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Content
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026  
-ArcGIS Pro:    3.7  
-Visual Studio: 2026
+Date:          11/05/2026  
+ArcGIS Pro:    3.8  
+IDE:           Visual Studio 2026, Visual Studio Code
  ```
 
 ********
@@ -17,6 +17,7 @@ Visual Studio: 2026
  * [Overview](#overview)
  * [Project Content](#project-content)
    * [Project Units](#project-units)
+ * [Projects](#projects)
  * [Portal Projects](#portal-projects) 
    * [Create Portal Project](#create-portal-project)
    * [Open Portal Project](#open-portal-project)
@@ -84,7 +85,7 @@ A complete list of the supported data types and items for Pro can be found [here
 
 ## Project Content
 
-Project content, or project "items", lives **within** the project. At some point in time, _project_ content was either added or imported into the project from an external source or was created (and saved) in a Pro session. Once in a project, content can packaged and shared &#40;see [Project Package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/project-package.html)&#41;
+Project content, or project "items", lives **within** the project. At some point in time, _project_ content is either added or imported into the project from an external source or is created (and saved) in a Pro session. Once in a project, content can be packaged and shared &#40;see [Project Package](https://doc.esri.com/en/arcgis-pro/latest/help/sharing/overview/project-package.html)&#41;
 
 In the API, project "items" all include the suffix `ProjectItem` in their class name and derive from `ArcGIS.Desktop.Core.Item` (by way of a couple of internal classes not relevant to the public API). Project item classes implement the interface `IProjectItem`, [topic 15851](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15851.html), which is the required parameter type for adding and removing content to and from Pro: `Project.Current.AddItem(IProjectItem item)`, [topic 15947](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15947.html), and `Project.Current.RemoveItem(IProjectItem item)`, [topic 15951](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic15951.html). Adding content to the project is discussed in detail in [ItemFactory and AddItem](#itemfactory-and-additem).
 
@@ -104,10 +105,10 @@ The public API currently provides the following project items:
 | [StatisticalDataCollectionProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20313.html) | ArcGIS.Desktop.Catalog | ArcGIS.Desktop.Catalog.dll |
 | [VariableListProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26069.html) | ArcGIS.Desktop.Catalog | ArcGIS.Desktop.Catalog.dll |
 | [GeoprocessingProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11037.html) | ArcGIS.Desktop.GeoProcessing | ArcGIS.Desktop.GeoProcessing.dll |
-| [SAModelsProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11037.html) | ArcGIS.Desktop.GeoProcessing | ArcGIS.Desktop.GeoProcessing.dll |
 | [KnowledgeGraphInvestigationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31958.html) | ArcGIS.Desktop.KnowledgeGraph | ArcGIS.Desktop.KnowledgeGraph.dll |
 | [LayoutProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11105.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
 | [ReportProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18673.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
+| [PresentationProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32195.html) | ArcGIS.Desktop.Layouts | ArcGIS.Desktop.Layouts.dll |
 | [MapProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11937.html) | ArcGIS.Desktop.Mapping | ArcGIS.Desktop.Mapping.dll |
 | [StyleProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12322.html) | ArcGIS.Desktop.Mapping | ArcGIS.Desktop.Mapping.dll |
 | [TaskProjectItem](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic13019.html) | ArcGIS.Desktop.TaskAssistant | ArcGIS.Desktop.TaskAssistant.dll |
@@ -247,22 +248,124 @@ Note that the DefaultsChangedHint will _always_ contain a list of _all_ UnitForm
 
 ```
 
+## Projects
+The ArcGIS Pro project is represented in the API by the [Project](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9187.html) class.  The open project in the application is represented by the static [Project.Current](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9215.html) property.  
+
+Create a new project with the [CreateAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33194.html) method.  This uses a [CreateProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9035.html) object as a parameter.  The `CreateProjectSettings` class allows you to specify a name and path for the project, a project template type or a project template path.  You can also pass null to create a project with the default settings. 
+
+Here are some sample code snippets of creating projects.
+
+```cs
+
+// Create a new empty project. The project will be created in the default folder
+// It will be named MyProject1, MyProject2, or similar...
+var project = await Project.CreateAsync();
+```
+
+```cs
+// Create a new project using Pro's default settings
+var defaultProjectSettings = Project.GetDefaultProjectSettings();
+var project = await Project.CreateAsync(defaultProjectSettings);
+```
+
+```cs
+// Create a new project with a specific name and location
+CreateProjectSettings projectSettings = new()
+{
+  //Sets the name of the project that will be created
+  // example: projectName =  @"C:\Data\MyProject1\MyProject1.aprx"
+  Name = projectName
+};
+var project = await Project.CreateAsync(projectSettings);
+```
+
+```cs
+// Create a new project with a templateType 
+CreateProjectSettings proTemplateSettings = new()
+{
+  // Set the project's name
+  Name = projectName,
+  // Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
+  // Select which Pro template you like to use
+  TemplateType = TemplateType.Catalog
+  //TemplateType = TemplateType.LocalScene
+  //TemplateType = TemplateType.GlobalScene
+  //TemplateType = TemplateType.Map
+};
+var project = await Project.CreateAsync(proTemplateSettings);
+```
+
+```cs
+//Create a new project using a template file
+CreateProjectSettings projectSettings = new()
+{
+  // Sets the project's name
+  Name = projectName,
+  // Path where new project will be stored in
+  LocationPath = @"C:\Data\NewProject",
+  // Sets the project template that will be used to create the new project
+  TemplatePath = @"C:\Data\MyProject1\CustomTemplate.aptx"
+};
+var project = await Project.CreateAsync(projectSettings);
+```
+
+To open a project, use the [CanOpen](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9195.html) and  [OpenAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9199.html) methods to open it.  
+
+```cs
+  // Check if the project can be opened
+  if (Project.CanOpen(projectPath, out docVer))
+  {
+    //Open the project
+    Project.OpenAsync(projectPath);
+  }
+  else //The project cannot be opened
+  {
+  }
+```
+
+You can determine whether a project has been modified by checking the [IsDirty](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9220.html).  If there are pending changes, then use the [SaveAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9203.html) method to save the project. Or alternatively use the [SaveAsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33197.html) method to save a copy of the current project.  Note that the `SaveAsync` method will also open the new project file. 
+
+
+```cs
+  //The project's dirty state indicates changes made to the project have not yet been saved.
+  bool isProjectDirty = Project.Current.IsDirty;
+  if (isProjectDirty)
+    await Project.Current.SaveAsync();
+}
+```
+
+```cs
+  //Saves a copy of the current project file (*.aprx) to the specified location with the specified file name,
+  //then opens the new project file
+  var success = await Project.Current.SaveAsAsync(newProjectPath);
+
+```
+
+
+
 <!--Portal Project begin-->
 
 ## Portal Projects
 Starting with ArcGIS Pro 3.5, Pro projects can be stored and updated in an ArcGIS Enterprise portal version 11.4 or newer. Projects stored in an ArcGIS Enterprise portal are referred to as "Portal Projects". Portal projects can be configured for use by one person or by many people working together. The portal project .aprx is maintained and actively updated on the portal. The components of a portal project are the same as those of a local project. The project file can contain maps, layouts, reports, presentations, tasks, link charts, and similar items. A portal project also has a home folder, default geodatabase, and default toolbox. These items are not stored on the portal, but on local or network drives or in databases. A portal project can also contain folder connections and connections to other resources.  Refer to [Portal projects in ArcGIS Pro](https://doc.esri.com/en/arcgis-pro/latest/help/projects/portal-project-overview.html) for more information.
 
+&#42;Portal projects are not yet supported on ArcGIS Online.
+
 ### Create Portal Project
 
 At 3.5, portal projects cannot be created programmatically via the API but via the UI only - either via a "Create New" or "Save As" workflow. Portal projects can only be created in the current active portal&#42; to which the logged on user must be signed in. 
 
-When a portal project item is created, a local copy of the project file is downloaded to the signed-on user's computer and opens in ArcGIS Pro. This local copy is the working copy of the portal project and is stored to the "download location" specified in the signed-on user's Pro Application general options (typically `C:\Users\<username>\Documents\ArcGIS\OnlineProjects`). A backup copy of the local project is also created in the download location in accordance with the signed-on user's Pro application portal backup settings.
+Starting at 3.8, portal projects can be created programmatically with a [CreateAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33195.html) overload. The new method uses a [CreatePortalProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33046.html) parameter.  This parameter must be non-null otherwise a NulLReferenceException is thrown by the `CreateAsync` method.  A very simple UI for obtaining the various properties required for a `CreatePortalProjectSettings` instance can be found in the [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig) sample. 
 
-&#42;Portal projects are not yet supported on ArcGIS Online.
+Future releases will contain API functionality to display the Create Portal project wizard and populate a `CreatePortalProjectSettings` instance. Additional API will also be provided to facilitate the portal project creation workflow. 
+
+When a portal project is created, a local copy of the project file is downloaded to the signed-on user's computer and opens in ArcGIS Pro. This local copy is the working copy of the portal project and is stored to the "download location" specified in the signed-on user's Pro Application general options (typically `C:\Users\<username>\Documents\ArcGIS\OnlineProjects`). A backup copy of the local project is also created in the download location in accordance with the signed-on user's Pro application portal backup settings.
+
+
 
 ### Open Portal Project
 
-Addins use the same `Portal.OpenAsnc(projectUri)` API method to open a portal project as is used to open a local project. To open a portal project, the specified `projectUri` must be a fully qualified URL to the portal project item on the portal. The portal referred to in the URI must be the **_current active portal_** and the logged on user _must be signed in_ or OpenAsync will fail. 
+Addins use the same `Project.OpenAsync(projectUri)` API method to open a portal project as is used to open a local project. To open a portal project, the specified `projectUri` must be a fully qualified URL to the portal project item on the portal. The portal referred to in the URI must be the **_current active portal_** and the logged on user _must be signed in_ or OpenAsync will fail. 
 
 The portal project item URI is comprised of the portal address (containing the portal project), the portal's [[content root]](https://developers.arcgis.com/rest/users-groups-and-items/content-root/) for items and the portal project item's unique [[item]](https://developers.arcgis.com/rest/users-groups-and-items/publish-item/) id. For example, given the following portal project item URI: `https://myportal.acme.com/portal/sharing/rest/content/items/10ba62fe50864339a8a3e0f18ca85506`, `https://myportal.acme.com/portal` is the portal address, `sharing/rest/content` is the portal's content root and `sharing/rest/content/items` refers to the "items", and `10ba62fe50864339a8a3e0f18ca85506` is the particular portal project's items unique id.
 
@@ -433,7 +536,7 @@ Create a new `BrowseProjectFilter` instance using the constructor. Call the `Add
 
 Note: The dialog [[Filter]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8979.html) property with a value of `ArcGIS.Desktop.Catalog.ItemFilters.Projects` - [[ItemFilters.Projects]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75979.html) will _only display local projects_. You will not be able to browse to the active portal using this filter. You must use the `esri_browseDialogFilters_projects_online_proprojects` filter to browse for portal projects in the active portal.
 
-![OpenItemDialogPortalProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-projects-openitemdialog.png "OpenItemDialog Portal Projects")
+![OpenItemDialogPortalProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-projects-openitemdialog.png "OpenItemDialog Portal Projects")
 
 
 &#42;At 3.5, the `esri_browseDialogFilters_projects_online_proprojects` filter is not supported for use with the SaveItemDialog. `saveDlg.FilePath` will return null if a portal is selected as the target location (for the save).
@@ -489,7 +592,10 @@ if (Project.Current.IsDirty) {
 ``` 
 
 **Save As Portal Project**  
-The Save As workflow for a portal project is not supported at 3.5. Calling `project.SaveAsAsync(...)` in an add-in when the current project is a **portal** project will throw a `System.NotSupported` exception - regardless of whether the portal project was opened read-only or read-write and regardless of the input URL (portal, share, or local folder). 
+The Save As workflow for a portal project is now supported at 3.8.   Use the [SaveAsAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33196.html) overload with a non-null [CreatePortalProjectSettings](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33046.html) instance. 
+
+Prior to the 3.8 release, calling `project.SaveAsAsync(...)` in an add-in when the current project is a **portal** project will throw a `System.NotSupported` exception - regardless of whether the portal project was opened read-only or read-write and regardless of the input URL (portal, share, or local folder). 
+
 
 **Merging Strategy**  
 Portal projects can be configured via portal sharing options to allow multiple users to update the same project. In this scenario it is possible that conflicts during a save can occur. For example, if two or more users have updated the same layer within a map. At 3.5, the conflict resolution experience initiated via the Pro application UI is not accessible programmatically via the public api. Any conflicts on a portal project will automatically be resolved by `project.SaveAsync()`. The resolution direction can be set via the `ApplicationOptions.GeneralOptions.MergingStrategy` property. This property allows you to get/set how the project is synced to the server by the enumeration `PortalProjectSyncType`.
@@ -533,7 +639,7 @@ Note: Setting or changing the `ApplicationOptions.GeneralOptions.ConflictResolut
 
 Loss of connectivity, power outages, or other unspecified problems can cause an interruption of the save process. If a save is interrupted while changes are being pushed (uploaded) or pulled (downloaded), the portal project can be compromised. If the portal project item save process _is_ interrupted (regardless of whether initiated via the UI or via a call to  `project.SaveAsync()`) the "Interrupted Save" modal dialog is automatically invoked. It allows the user making the save that was interrupted to select a previous state (from the dialog) to which the portal project item can be restored. At 3.4, restoring a previous project state cannot be accomplished programmatically. It can only be done via the via the Interrupted Save" modal dialog UI.
 
-![Interrupted Save Dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-project-save-interrupted.png)
+![Interrupted Save Dialog](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-project-save-interrupted.png)
 
 Refer to [TODO INSERT LINK HERE TO THE PRO HELP FOR PROJECT SAVE]() in the Pro application help for more information.-->
 
@@ -725,7 +831,7 @@ Download options control where content being downloaded from online or staged fo
 
 For example, take the Unpacking settings for "Other Packages and Files". There are three:
 
-![unpack-other-location.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
+![unpack-other-location.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
 
  * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
  * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
@@ -1589,7 +1695,7 @@ The displayed primary content can be one of four types and each one corresponds 
 
 Primary content type is represented via the `ArcGIS.Desktop.Core.CatalogContentType` [enum](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32773.html).
 
-![CatalogWindow_PrimaryContent.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_PrimaryContent.png "Catalog Window Primary Content")
+![CatalogWindow_PrimaryContent.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_PrimaryContent.png "Catalog Window Primary Content")
 
  * `CatalogContentType.Project`  - show the project content
  * `CatalogContentType.Portal`  - show the portal content*
@@ -1621,7 +1727,7 @@ if (catContentType > (int)CatalogContentType.Favorites)
 
 When the primary displayed content on the catalog window is `CatalogContentType.Portal`, a series of secondary displayed content types can be set via the `ArcGIS.Desktop.Core.CatalogSecondaryPortalContentType` [enum](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32774.html) corresponding to each of the secondary portal tabs that are visible once `CatalogContentType.Portal` is the active content type. Use `catalogWindow.GetCurrentSecondaryPortalContentType()` to get the current active secondary content type and `catalogWindow.SetSecondaryPortalContentTypeAsync(secondaryPortalContentType)` to set it - assuming that the primary content type is "Portal".
 
-![CatalogWindow_SecondaryContent.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_SecondaryContent.png "Catalog Window Secondary Content")
+![CatalogWindow_SecondaryContent.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_SecondaryContent.png "Catalog Window Secondary Content")
 
  * CatalogSecondaryPortalContentType.UserContent  - Show portal user content
  * CatalogSecondaryPortalContentType.UserFavorites  - Show portal user favorites
@@ -1830,7 +1936,7 @@ To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filt
 
 Filters can be combined with other filters to build your own composites. Composite filters show up as multiple entries in the Open and Save ItemDialogs filter combos - with each entry representing an individual filter contained within the overall composite. For example, the screenshot below shows the names of the individual filters comprising the `esri_browseDialogFilters_composite_addToMap` filter - identified by the `ItemFilters.composite_addToMap` member (and used in the example above):
 
- ![OpenItemDialogCombo](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
+ ![OpenItemDialogCombo](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
 
 To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
 
@@ -1854,7 +1960,7 @@ To create a composite filter, add each individual filter to be used in the compo
 
 Notice that the names of both the filters show up in the browse dialog:
 
-![compositeFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
+![compositeFilter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
 
 ### Customizing Filters By Type ID
 
@@ -1875,7 +1981,7 @@ Content types can be added or removed to an existing filter via the `BrowseProje
 
 Notice this is a single filter for both .lyr and .lyrx files and not a composite as before:
 
-  ![BrowseFilterNamedDAMLParameter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
+  ![BrowseFilterNamedDAMLParameter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
 
 
 Type ids can also be used in-lieu of predefined filters to create your own custom browse experience from scratch. In the following example, the filter is configured to browse only for polygon features. Notice the use of `BrowseProjectFilter.AddCanBeTypeId("fgdb_fc_polygon")` to specify just polygon feature classes as the filtered type to be shown in the dialog:
@@ -1896,7 +2002,7 @@ Type ids can also be used in-lieu of predefined filters to create your own custo
 ```
 <br/>
 
- ![BrowseFilterPolygonsOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
+ ![BrowseFilterPolygonsOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
 
 
 You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27540.html) and [AddDontBrowseIntoTypeId](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27542.html) respectively.
@@ -1927,7 +2033,7 @@ Use of flags is **not** mutually exclusive from the use of type ids. In fact, Fl
 ```
 <br/>
 
- ![BrowseFilterNoPolygons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
+ ![BrowseFilterNoPolygons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
 
 ### Browse Places
 
@@ -1969,7 +2075,7 @@ In this example, the Project browse place is limited to showing just the Folders
 ```
 <br/>
 
- ![BrowsePlacesCustomized](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
+ ![BrowsePlacesCustomized](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
 
 Note: The complete list of project containers can be found in the [Public Containers](#public-containers) table in this document.
 
@@ -2031,7 +2137,7 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 ```
 
 	
-![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
+![LineFCOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
 An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](ProGuide-Custom-Items), step 6.
 
@@ -2041,7 +2147,7 @@ An example of creating a custom filter to display your own custom items can be f
 ### Sign On
 The [Sign On Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10007.html) is a UI component similar to the core sign on UI at the top right of the the ArcGIS Pro application. Use this control within an Add-in or Configuration to allow users to sign into ArcGIS Online or a portal.  If the user is already signed-in, user details are displayed. 
 
-![SignOnControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
+![SignOnControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
 
 Add the control to a view 
 ```xaml
@@ -2097,7 +2203,7 @@ The list of recent and pinned projects can be retrieved by the read-only depende
 
 The [SelectedProjectChanged](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14324.html) event fires when a project is selected, allowing you to specify a custom action.  Typically this would be opening the selected project, but allows other actions to be specified. 
 
-![RecentProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
+![RecentProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
 
 A configuration using the RecentProjectsControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig).
 
@@ -2118,6 +2224,6 @@ The list of recent and pinned templates can be retrieved by the read-only depend
 
 The [SelectedTemplateChanged](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14356.html) event fires when a template is selected, allowing you to specify a custom action.  Typically this would be opening a project with the specified template, but allows other actions to be specified. 
 
-![RecentTemplates](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
+![RecentTemplates](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
 
 A configuration using the RecentTemplatesControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig).

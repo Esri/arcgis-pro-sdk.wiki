@@ -4,9 +4,9 @@ Language:      C#
 Subject:       Map Exploration
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a map tool with an embeddable control. The coordinates of where you click on the map are displayed in the embeddable control. Note that this map tool does not use sketching (`IsSketchTool` is not set in the constructor). See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.
@@ -17,7 +17,7 @@ This guide demonstrates how to create a map tool with an embeddable control. The
 * Create a new ArcGIS Pro Module Add-in, and name the project MapToolWithOverlayControl. If you are not familiar with the ArcGIS Pro SDK, you can follow the steps in the [ProGuide Build your first add-in](ProGuide-Build-Your-First-Add-in) to get started.
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Map Tool item to the add-in project, and name the item ShowCoordinatesTool.  
 * Add a new ArcGIS Pro Add-ins | ArcGIS Pro Embeddable Control item to the add-in project, and name the item EmbeddedControl.  
-![4MapTool-2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool-2.png "Add MapTool Item")  
+![4MapTool-2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool-2.png "Add MapTool Item")  
 
 
 **Step 1**
@@ -40,7 +40,7 @@ Modify the Config.daml file tool item as follows:
 
 Build the sample and validate the UI on the ArcGIS Pro ribbon.
 
-![4MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool.png "Add MapTool Item") 
+![4MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool.png "Add MapTool Item") 
 
 **Step 2**
 
@@ -141,8 +141,8 @@ Rebuild the add-in. Fix any compilation errors.
 Debug the add-in. Run the debugger and start ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains 2D and 3D maps with feature data.
 Try the tool on the 2D map as shown here:
 
-![4MapTool2D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool2D.png "MapTool 2D Coords") 
+![4MapTool2D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool2D.png "MapTool 2D Coords") 
 
 Try the tool on the 3D scene as shown here:
 
-![4MapTool3D.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool3D.png "MapTool 3D Coords") 
+![4MapTool3D.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/4MapTool3D.png "MapTool 3D Coords") 

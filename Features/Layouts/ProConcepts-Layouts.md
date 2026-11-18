@@ -6,9 +6,9 @@ Language:      C#
 Subject:       Layouts
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 <!-- This title is REQUIRED - DO NOT CHANGE -->
 #### In this topic 
@@ -967,7 +967,7 @@ When applying a style to graphic elements - points, lines, polygons and texts - 
 
 Display constraints for layout map frames can be modified to set limits on the frame's underlying map extent and its navigation behavior. If the layout contains more than one map frame, additional map frame constraints become available. These additional constraints enable one-directional links between two map frames that tie their views together. Each constraint allows you to select the map frame to which to link the current map frame. This selected map frame is called the linked map frame. If you update the extent of the linked map frame, the map frame where the constraint is set updates automatically.
 
-![layout-mapframe-constraints.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/layout-mapframe-constraints.png "Mapframe Display Constraints")
+![layout-mapframe-constraints.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/layout-mapframe-constraints.png "Mapframe Display Constraints")
 
 Additional constraints are also available if a layout contains a spatial map series. A detailed description of the display constraints can be found in [Map frame constraints](https://doc.esri.com/en/arcgis-pro/latest/help/layouts/customizing-your-map-extent.html) in the Pro online help.
 
@@ -1181,7 +1181,7 @@ A display constraint can **_not_** be applied to any empty map frame, a map fram
 
 ## Layout Metadata
 
-Layout implements the `ArcGIS.Desktop.Core.IMetadataInfo` interface to provide read and write access to its metadata&#42;. Layout metadata is saved with the layout in the .aprx. Metadata retrieved from the layout will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.htm#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
+Layout implements the `ArcGIS.Desktop.Core.IMetadataInfo` interface to provide read and write access to its metadata&#42;. Layout metadata is saved with the layout in the .aprx. Metadata retrieved from the layout will be in xml format and will be styled according to whatever is the [current metadata style in use](https://doc.esri.com/en/arcgis-pro/latest/help/metadata/view-and-edit-metadata.html#ESRI_SECTION1_0FAB123C7C3C4CD49894272A899490ED). It is the add-in's responsibility to ensure that the rules associated with the current metadata style are met when editing metadata.
 
 ```cs
 
@@ -1547,7 +1547,7 @@ internal class PolygonGraphicsTool : LayoutTool
 
 The Pro SDK includes the ArcGIS Pro Layout Tool template which automates much of the daml and code behind class file definition required to create a basic layout tool. Run the Pro SDK layout tool template to auto-generate the tool daml and class file definition.
 
-![layout-tool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/layout-tool.png "Add LayoutTool Item")
+![layout-tool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/layout-tool.png "Add LayoutTool Item")
 
 ### Using Conditions
 
@@ -1674,7 +1674,7 @@ Layout Tray Buttons are the same as Map Tray Buttons except the class inherits f
 
 Below is a snapshot of the layout tray button area, containing the Snapping and a custom Layout Tray Button. 
 
-![layoutTrayButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
+![layoutTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Layouts/LayoutTrayButtons.png "Layout Tray Buttons")
 
 
 ### Controlling AutoClose Behavior
@@ -1694,17 +1694,18 @@ Here is an illustration of a LayoutTrayButton whose popup contains a combobox.
 The xaml for the view has the comboboxes DropDownOpened and DropDownClosed events hooked into the provided PopupOpened and PopupClosed handlers. 
 
 ```xaml
- <Border BorderThickness="1" BorderBrush="{DynamicResource Esri_Blue}">
+ <Border BorderThickness="0" BorderBrush="{DynamicResource Esri_Blue}" CornerRadius="5">
     <StackPanel
             Margin="1"
             Width="Auto" Height="Auto"
             Background="Transparent">
       <!--this is the header-->
-      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"        
+      <CheckBox Style="{DynamicResource Esri_CheckboxTrayButtonHeader}"
+                    VerticalAlignment="Center" Height="30"
                     Foreground="{DynamicResource Esri_Blue}"
                     Background="{DynamicResource Esri_Gray105}"
                     IsChecked="{Binding IsChecked, Mode=TwoWay}" >
-        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}"
+        <TextBlock Style="{DynamicResource Esri_TextBlockTrayButtonHeader}" Margin="5,0,0,0"
               Text="{Binding Heading, Mode=OneWay}"/>
       </CheckBox>
       
@@ -1720,7 +1721,7 @@ The xaml for the view has the comboboxes DropDownOpened and DropDownClosed event
                                                           DropDownClosed="PopupClosed" >
           <ComboBoxItem>red</ComboBoxItem>
           <ComboBoxItem>green</ComboBoxItem>
-          <ComboBoxItem>b;ie</ComboBoxItem>
+          <ComboBoxItem>blue</ComboBoxItem>
           <ComboBoxItem>black</ComboBoxItem>
           <ComboBoxItem>white</ComboBoxItem>
         </ComboBox>

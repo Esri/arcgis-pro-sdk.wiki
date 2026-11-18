@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Geodatabase
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 <!-- Do not remove this sub-title -->
@@ -50,7 +50,7 @@ Once the topology has been created with all the feature classes and rules, the t
 
 The [`Topology`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30029.html) class provides an abstraction of the controller dataset, and the methods in this class provide an entry point to the other areas of the topology API.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-class-diagram.png "Topology Class")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-class-diagram.png "Topology Class")
 
 As with other datasets in the geodatabase, a `Topology` object can be obtained by calling `Geodatabase.OpenDataset()`. The `Geodatabase.OpenDataset()` routine takes the name of a dataset to open.
 
@@ -95,7 +95,7 @@ Most of the methods in this class are described in the sections that follow. Add
 
 The `TopologyDefinition` class provides metadata information about the topology dataset. It contains a schema record of all the properties specified during the topology creation, such as cluster tolerance, topology rules, and feature classes that participate in the topology.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-definition-class-diagram.png "Topology Definition")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-definition-class-diagram.png "Topology Definition")
 
 Similar to other [definition classes](ProConcepts-Geodatabase#definitions) in the geodatabase API, the `TopologyDefinition` class can be accessed via the topology dataset itself or from the geodatabase.
 
@@ -130,7 +130,7 @@ The methods of the `TopologyDefinition` class are described below:
 
 A topology rule defines the spatial relationship between features. The spatial relationship could be the relationship between features within a feature class, between features in different feature classes, or between features with different subtypes.  
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-rule-class-diagram.png "Topology Rule")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-rule-class-diagram.png "Topology Rule")
 
 The topology rules are accessed from the topology definition by calling `TopologyDefinition.GetRules()`.
 
@@ -162,7 +162,7 @@ During the validation process, a series of spatial tasks identify shared feature
 
 The [`ValidateInEditOperation`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76338.html) method on the `Topology` class ensures data integrity by validating the features in a topology against a set of topology rules for the area specified in ValidationDescription.  The `ValidationDescription` class is used to describe the details of a `ValidateInEditOperation` operation, and it accepts an `Envelope` as a parameter.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-validation-description-class-diagram.png "Topology Validation Description")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-validation-description-class-diagram.png "Topology Validation Description")
 
 > If writing a CoreHost application, use the `Validate()` base method on the `Topology` class. This routine provides its own transaction management; therefore, it cannot be issued inside an edit operation created by `Geodatabase.ApplyEdits()`.
 
@@ -232,11 +232,11 @@ if (!result.AffectedArea.IsEmpty)
 
 The `ErrorDescription` describes how topology errors should be retrieved from an area of interest defined in the `Extent`. The `ErrorType` specifies the type of `TopologyError` to be retrieved, and the `RuleType` defines the type of `TopologyRule` that is violated by the features.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-error-description-class-diagram.png "Topology Error Description")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-error-description-class-diagram.png "Topology Error Description")
 
 Get all the errors and exceptions due to features violating the `PointProperlyInsideArea` topology rule by calling `Topology.GetErrors()`
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-error-class-diagram.png "Topology Error")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-error-class-diagram.png "Topology Error")
 
 ```C#
 TopologyRule pointProperlyInsideAreaRule = topology.GetDefinition().GetRules().First(rule => rule.RuleType == TopologyRuleType.PointProperlyInsideArea);
@@ -292,9 +292,9 @@ Each geodatabase topology has one associated topology graph. The topology graph 
 
 The lifetime of the `TopologyGraph` as input for callBack is scoped to that of the client callback itself. Once the execution flow has returned from the callback, the `TopologyGraph` object will be disposed, and attempting to use the `TopologyGraph` object outside of the callback scope will raise an [ArcGIS.Core.ObjectDisconnectedException](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic36.html).
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-graph-class-diagram.png "Topology Graph")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-graph-class-diagram.png "Topology Graph")
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-element-node-edge-class-diagram.png "Topology Element, Node, and Edge")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Topology/topology-element-node-edge-class-diagram.png "Topology Element, Node, and Edge")
 
 A `TopologyElement` can be either a `TopologyNode` or a `TopologyEdge`, corresponding to points and lines in the feature space. The topology graph can be traversed by iterating through the connectivity between the topology edges and topology nodes. 
 

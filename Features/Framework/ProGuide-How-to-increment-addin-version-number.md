@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide will discuss 2 approaches for implementing a tool to auto-increment the build number component of your add-in or configuration version attribute within the Config.daml. Both approaches achieve the same result and your choice will mostly depend on preferences. For convenience, this guide will only refer to add-ins but could equally be applied to configurations.
@@ -136,7 +136,7 @@ Follow these steps to create the post build event:
 Obviously, the path to the location of UpdateAddinVersion.exe on your file system will be different.
 
 <!--
-![Add-in build property page](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/BuildPropertyPage.png)
+![Add-in build property page](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/BuildPropertyPage.png)
 -->
 
 Note: If you see an error message or an exception in the Build Output of Visual Studio check that the path being provided to UpdateAddinVersion.exe is the correct path to the project folder of your add-in containing the Config.daml file.
@@ -295,12 +295,12 @@ In the text editor of your choice, create a new file (AddinVersion.targets) and 
 ```
 
 Now that the targets file is created, you need to edit your project to reference it:   
-right-click on your add-in project and select Edit Project File in the context menu: ![Context Menu entry](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/VSEditProjectFile.png)  
+right-click on your add-in project and select Edit Project File in the context menu: ![Context Menu entry](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/VSEditProjectFile.png)  
 At the bottom of the project file, right before the ArcGIS Pro SDK targets import statement, insert the following line:
 ```
 <Import Project="C:\BuildTools\AddInVersion.targets"/>
 ```
-![Project File Content](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/VSProjectFileContent.png)
+![Project File Content](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/VSProjectFileContent.png)
 ### Notes: 
 -	As a result, your add-in will have its version tag in config.daml auto-incremented.
 -	The script expects a version attribute in the form of major.minor.build.revision
@@ -311,6 +311,6 @@ At the bottom of the project file, right before the ArcGIS Pro SDK targets impor
     o	minor for the 2nd digit  
     o	major for the 1st digit  
 This can be achieved by editing the AddInVersion.targets file to add an IndexElement parameter with the appropriate target element (revision in this example):
-![IndexElement change](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/IndexElementChange.png)
+![IndexElement change](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Advanced-topics/IndexElementChange.png)
  
 Change the MSBuild script as needed for your individual workflows.

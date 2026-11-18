@@ -6,8 +6,8 @@ Subject:       Utility Network
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
 Date:         04/19/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026  
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code  
 ```  
   
 <!-- This title is REQUIRED - DO NOT CHANGE -->
@@ -29,13 +29,14 @@ Visual Studio: 2026
     - [Trace configuration](#trace-configuration)
     - [Path Trace](#path-trace)
     - [Circuit Trace](#circuit-trace)
+    - [Wavelength Propagation](#wavelength-propagation)
     - [Export](#export)
 
 # Introduction
 
 The utility network now supports telecom-specific asset modeling and operational workflows. Key enhancements include a new circuit management model, updated data management patterns, and revised APIs. The telecom domain network is designed to manage millions of circuits, address incomplete connectivity, and enable resource sharing, which differs from the traditional utility network domains.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_Dataset.png "TDN dataset")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_Dataset.png "TDN dataset")
 
 The telecom domain network integrates with the existing utility network as follows:
 * Existing utility network functionality remains unchanged because the telecom capabilities are additive.
@@ -44,17 +45,17 @@ The telecom domain network integrates with the existing utility network as follo
 * Telecom-specific schema changes are introduced only when a telecom domain network is added to the dataset.
 * The telecom domain network requires Utility Network version 8 or later.
 
-This topic focuses on the <b>Telecom Domain Network</b> from the Pro SDK perspective and highlights the APIs used to work with telecom-specific capabilities. It assumes that readers are already familiar with the core utility network concepts described at [Pro Concepts - Utility Network](https://github.com/esri/arcgis-pro-sdk/wiki/ProConcepts-Utility-Network). Refer to the  [Utility Network Object Model: Telecom](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf) for a visual representation of the classes and their relationships described in this topic.
+This topic focuses on the <b>Telecom Domain Network</b> from the Pro SDK perspective and highlights the APIs used to work with telecom-specific capabilities. It assumes that readers are already familiar with the core utility network concepts described at [Pro Concepts - Utility Network](ProConcepts-Utility-Network). Refer to the  [Utility Network Object Model: Telecom](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf) for a visual representation of the classes and their relationships described in this topic.
 
 # Telecom Domain Network
 
 In the Pro SDK, the `TelecomDomainNetwork` class represents a telecom domain network within a utility network. It provides details on the circuit model, trace configuration, grouping policy, and other related properties. Unlike traditional utility networks such as gas, water, and electric, a telecom domain network does not include the abstractions of tiers, tier groups, and subnetworks. Instead, methods such as `GetDiagramTemplateNames()` and `GetTraceConfiguration()` are exposed at the telecom domain network level. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_SchemaChange.png "Schema change")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_SchemaChange.png "Schema change")
 
 Furthermore, the telecom domain network introduces three system-managed circuit management tables: `Circuit`, `CircuitSection`, and `Subcircuit`. These tables replace the subnetwork model previously used in traditional domain networks. Although these tables are system-managed, users can still create or update user-defined attribute fields within them.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_Schema.png "Table")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TDN_Schema.png "Table")
 
 Users can access telecom domain network information from the utility network definition, as shown below.
 
@@ -92,7 +93,7 @@ Telecom companies identify individual fiber strands within a cable by the color 
 
 For example, a buffer tube contains multiple fibers, and different buffer tube colors and fiber colors are used to identify individual fibers. In the diagram below, three buffer tubes are assigned colors in a specific sequence: blue, orange, and green. Each buffer tube contains two fibers arranged in a defined order: blue and orange.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/Fiber3Strands.png "Fiber Strands")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/Fiber3Strands.png "Fiber Strands")
 
 The `ColorScheme` class includes name, ID, and a collection of `ColorSchemeGroup` objects, establishing a **one-to-many** relationship between `ColorScheme` and `ColorSchemeGroup`. Each `ColorSchemeGroup` contains a name, labels, and capacity properties.
 
@@ -129,7 +130,7 @@ foreach (ColorScheme colorScheme in colorSchemes)
 
 The `TelecomElement` class represents a row in a utility network associated with a telecom domain network, and it inherits from the `Element` class. `TelecomElement` includes `FirstUnit` and `LastUnit` properties that enable logical grouping of rows with shared attributes and topology by using a single record for non-spatial objects such as rows, edge objects, junction objects, and associations.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TelecomElement.png "Telecom Element")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TelecomElement.png "Telecom Element")
 
 A telecom element can be created from an asset type and a global ID by using the `utilityNetwork.CreateElement()` method, as shown below:
 
@@ -141,14 +142,14 @@ TelecomElement element = utilityNetwork.CreateElement(assetType, new Guid(global
 
 Telecom companies use multiple circuits to create a service delivery path between two network elements. This set of components forms a signal path that connects specific start and stop points within the network. Telecom circuits can be defined either directly on the physical network infrastructure as physical circuits or logically on top of the physical network infrastructure as virtual circuits. Virtual circuits are often established between start and stop locations when the underlying physical network is unknown.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitVisualization.png "Circuit Visualization")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitVisualization.png "Circuit Visualization")
 
 
 ## Circuit, CircuitSection, and Subcircuit
 
 Each telecom domain network includes three system-managed tables: `Circuit`, `CircuitSection`, and `Subcircuit`. A circuit represents the set of components that define a signal path between two network elements, and telecom providers may manage hundreds of millions of such circuits to support service delivery. 
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitSubcircuitAndSections.png "Circuit, Subcircuit, and Sections")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitSubcircuitAndSections.png "Circuit, Subcircuit, and Sections")
 
 ## Circuit
 
@@ -237,7 +238,7 @@ CircuitLocation circuitLocation = new CircuitLocation(telecomElement);
 
 The `CircuitManager` class provides methods for creating, modifying, querying, verifying, and deleting circuits. You can retrieve a `CircuitManager` object by calling `GetCircuitManager()` on the `UtilityNetwork` class. It also provides methods for accessing and updating user-defined attributes for circuits, circuit sections, and subcircuits.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitManager.png "Circuit Manager")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitManager.png "Circuit Manager")
 
 ```C#
 // Get the circuit manager from the utility network
@@ -340,7 +341,7 @@ The status of a circuit depends on the operations performed, specifically whethe
 
 In the telecom industry, equipment racks are common assets. A rack may contain multiple assemblies, such as switches, routers, and patch panels.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/EquipmentRack.png" width="350" height="250">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/EquipmentRack.png" width="350" height="250">
 
 Telecom equipment, such as routers and switches, often contains multiple connectable units, such as ports and transceivers, which can connect to other equipment or to cables and fibers. The `UnitIdentifier` class uniquely identifies each connectable unit (content) and its parent equipment (container).
 
@@ -348,7 +349,7 @@ Telecom equipment, such as routers and switches, often contains multiple connect
 
 The `UnitIdentifier` class represents a container or its contents using `NetworkSource` and `GlobalID`. It is used to define connectivity associations, logically group junction objects, and manage container contents such as ports and slots for container equipment like racks or chassis.
 
-<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TelcoUnits.png" width="300" height="200">
+<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/TelcoUnits.png" width="300" height="200">
 
 To create a `UnitIdentifier` object, provide the `NetworkSource` and `GlobalID` of the equipment, as shown below.
 
@@ -364,7 +365,7 @@ UnitIdentifier containerUnitIdentifier = new UnitIdentifier(networkSource, conta
 
 In addition to connecting cables and fibers to designated ports, users need to query ports and connections, reserve space for larger connectable units (contents), adjust equipment size, and reallocate space within equipment containers. The `UnitIdentifierManager` class streamlines these workflows by providing methods to divide and combine telecommunications elements, reserve/reset unit ranges for future needs, and query equipment contents.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/UnitIDManager.png "UnitIDManager")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/UnitIDManager.png "UnitIDManager")
 
 An instance of `UnitIdentifierManager` can be obtained from the `UtilityNetwork` class by calling the `GetUnitIdentifierManager()` method.
 
@@ -376,7 +377,7 @@ The `UnitIdentifierManager` provides the following methods for managing unit ide
 
 The `Query` method enables users to retrieve contents from multiple containers as a set of `UnitQueryResult` objects. Each result includes container details and a collection of content (`UnitRange`) within the container, including any gaps.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/QueryContainers.png "Query Containers")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/QueryContainers.png "Query Containers")
 
 The `UnitRange` class describes content units within a container, such as ports in a switch or slots in a rack. Together, `UnitRange` and `UnitIdentifier` help organize junction objects and establish their logical connections. For example, you can represent a switch with 48 ports as a `Container` unit, using `UnitRange` objects for each port. This setup lets users manage connectivity for each port individually.
 
@@ -415,7 +416,7 @@ unitIdentifierManager.ReserveUnitIDs(containerUnitIdentifier, 2, 5);
 
 This operation shifts existing records in the containment hierarchy of a unit container's `NextUnitID` sequence to reserve a range of units in a telecom domain network. When a gap is inserted at the end of the sequence, the `NEXTUNITID` attribute value for the unit container increases. If a gap is inserted into the middle of an existing sequence, the system will attempt to shift existing records to accommodate the reserved space.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/AddGap.png "Add Gap")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/AddGap.png "Add Gap")
 
 The `Resize` method changes the number of content units associated with container equipment, and the `NEXTUNITID` attribute value for the unit container changes accordingly.
 
@@ -427,7 +428,7 @@ UnitIdentifier content = new UnitIdentifier(networkSource, contentGlobalId);
 unitIdentifierManager.Resize(content, 6); 
 ```
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/Resize.png "Resize")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/Resize.png "Resize")
 
 The `Reset` method removes gaps and condenses the unit space so that it remains contiguous within the equipment hierarchy.
 
@@ -435,7 +436,7 @@ The `Reset` method removes gaps and condenses the unit space so that it remains 
 // Reset all containers to remove gaps and make the unit space contiguous
 unitIdentifierManager.Reset(new[] { containerUnitIdentifier  }); 
 ```
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/RemoveGap.png "Remove Gap")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/RemoveGap.png "Remove Gap")
 
 The `Divide` method divides a telecom element into multiple elements based on a set of units for each divided element. The `DivideResult` includes the new divided elements and new connected edges created between them.
 
@@ -625,11 +626,32 @@ Circuits can be traced either by name or by location, such as a start or stop lo
     }
     ```
 
+## Wavelength Propagation
+
+Both Circuit and Path traces support wavelength propagation in telecom domain networks. Wavelengths are like phases in an electrical network because they divide a resource to control flow. Like phases in an electrical network, wavelengths are treated as a network property in the telecom domain.
+
+```csharp
+// Get wavelength network attribute
+NetworkAttribute wavelengthAttribute = utilityNetworkDefinition.GetNetworkAttribute("Wavelength");
+
+// Create a propagator for the wavelength attribute that uses the CWDM wavelength scheme ( C27 = 1270nm)
+Propagator propagator = new Propagator(wavelengthAttribute, PropagatorFunction.BitwiseAnd, Operator.IncludesAny, "C27");
+
+// Set wavelength propagation function in a trace configuration
+TraceConfiguration traceConfiguration = new TraceConfiguration()
+{
+    DomainNetwork = telecomDomainNetwork,
+    Propagators = new List<Propagator>() { propagator }
+};
+```
+
+> The `Propagated_BITWISE_AND` function propagates wavelength network attribute values using numeric values that represent a bitset. The `Propagated_MIN` and `Propagated_MAX` functions cannot be used with the telecom domain network.
+
 ## Export
 
 To export [trace results](#trace-and-export) to a JSON file, use the `Export` method in the `CircuitManager` class. Specify the circuit name, destination file path, and `CircuitExportOptions`, which determine whether to include the domain description, acknowledgments, trace configuration, trace results and options, and synchronization information as illustrated below.
 
-![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitExportOptions.png "CircuitExportOptions")
+![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/TelecomDomainNetwork/CircuitExportOptions.png "CircuitExportOptions")
 
 ```C#
 // Circuit names to export

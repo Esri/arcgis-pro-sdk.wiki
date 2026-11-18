@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 ArcGIS Pro addin, configurations, and plug-in archive files can be digitally signed to improve security in cases where they are published and shared among users. With digitally signed add-in/configuration/plug-in files, you can confirm the source of the file and verify that the original file contents were not modified after the signature was applied. However, the presence of a digital signature does not signify that the archive is free of program errors.
@@ -53,7 +53,7 @@ To keep an enterprise network secure from unauthorized use, system administrator
 
 Organizations will sometimes need to deploy policies within their network to load only certain type of addins. This can be done by executing the ArcGIS Pro installation program with a command line switch.  Note: You need admin rights to perform this task.
 
-Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.htm" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
+Refer to <a href="https://doc.esri.com/en/arcgis-pro/latest/get-started/arcgis-pro-installation-administration.html" target="_blank">this link</a> to run Pro installation program with the appropriate command line switches in order to configure the add-in deployment security policies.
 
 ## Configure security policies for addins using ArcGIS Pro
 
@@ -61,7 +61,7 @@ The Add-In Manager dialog box—accessible from ArcGIS Pro, by clicking  Project
 
 Along with other add-in file information, the digital signature status displays in the area indicated in the following screen capture:
 
-![Add-in-manager](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
+![Add-in-manager](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager.png)
 
 The signature status is determined as shown in the following table and applies to all add-ins, configuration, and plug-ins equally:
 
@@ -77,7 +77,7 @@ On the Options tab of the Add-In Manager dialog box, users can view and change o
 * Require addins to be digitally signed by a trusted publisher
 * Load all addins without restrictions (least secure)
 
-![add-in-manager-options.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
+![add-in-manager-options.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/add-in-manager-options.png)
 
 Users without administrator privileges cannot modify these settings in a way that makes 
 the system less secure than the settings an administrator has already established on 
@@ -87,7 +87,7 @@ the machine. Options that are not available to non-administrators are disabled o
 
 Although add-ins can be installed by copying them to an appropriate well-known folder, doing so without first verifying the source and contents of the file is not recommended. Double-clicking an add-in file link (or configuration or plug-in) from within a web browser, an email client, or Windows Explorer automatically opens the Esri ArcGIS Add-in Installation Utility dialog box. 
 
-![Add-Installation Utility](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
+![Add-Installation Utility](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/dig-sign-install.png)
 
 This dialog box displays pertinent add-in information, such as its name, date, author, version, and description. If the add-in file is digitally signed, signature information also displays in this dialog box. If any of the presented information is unsatisfactory, the installation process can be cancelled by the user and the add-in file will not be installed.
 
@@ -143,15 +143,15 @@ Double click the ArcGISSignAddIn.exe from the bin folder of your ArcGIS Pro inst
 
 **Note:** Starting in ArcGIS Pro 3.6, when launched in the UI mode, ArcGISSignAddIn.exe allows you to access the digital certificates stored in the your local machine store if you run it as an administrator. 
 
-![RunAsAdministrator.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/RunAsAdministrator.png)
+![RunAsAdministrator.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/RunAsAdministrator.png)
 
 The UI mode of ArcGISSignAddIn.exe will display the digital certificates stored in the Current User store by default. If you have digital certificates stored in your local machine store, you must run the tool as an administrator to be able to switch store location to the Local Machine and use ArcGISSignAddIn.exe to sign your add-in with certificates in any of those stores.  
 
-![UI-Mode.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/UI-Mode.png)
+![UI-Mode.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/UI-Mode.png)
 
 UI when running as administrator:  
 
-![UI-ModeAdmin.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/UI-ModeAdmin.png)
+![UI-ModeAdmin.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/UI-ModeAdmin.png)
 
 &#42;If you are using a certificate imported from an AWS HSM, the AWS HSM **must be connected to the physical machine** on which the signing is being performed to provide the necessary private key to complete the signing process. An AWS HSM will perform in a similar fashion via a secure connection. To disable any password prompt, please refer to the instructions provided by your Digital Certificate vendor on how to cache user/pwd credentials**.
 
@@ -160,7 +160,7 @@ Use the ArcGISSignAddIn.exe `/n` command line parameter. Pass in the "Issued To"
 
 In the example below, the Issued To value of the certificate to be used for signing is "Environmental Systems Research Institute, Inc" in the Windows Certificate Store.
 
-![IssuedTo.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/IssuedToValue.png)
+![IssuedTo.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/IssuedToValue.png)
 
 In the code snippet below, the Issued To value passed in to the /n command line is the substring "Acme" .
 
@@ -190,11 +190,11 @@ Here are example instructions on how to set up an Azure Key Vault to be used as 
 * Click Next to set the role-based access control (RBAC) in the Access Configuration page.
 * Click Next to configure the vault security. 
 * Review and create the key vault. Screenshots to illustrate these steps are given below.
-    ![AzureKeyVault.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault.png)
+    ![AzureKeyVault.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault.png)
     Note: Refer to [Get started with Key Vault certificates](https://learn.microsoft.com/en-us/azure/key-vault/certificates/certificate-scenarios) for detailed instructions for this process.
 * The key vault is now ready to add the certificate and keys. [Certificate creation methods](https://learn.microsoft.com/en-us/azure/key-vault/certificates/create-certificate) 
 * Grant access to the Key Vault so it can be used by the appropriate users. In the Key Vault configuration of the newly created key vault, open the Access control (IAM) and click on "Add role assignment":
-![AzureKeyVault-IAM.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault-IAM.png)  
+![AzureKeyVault-IAM.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/AzureKeyVault-IAM.png)  
 Add the relevant members to the *Key Vault Certificate User* role (assuming you're using the RBAC security model)
 
 #### Signing an add-in using Azure Key Vault ####
@@ -238,7 +238,7 @@ If your vendor does not directly support configuring your HSM for unattended acc
 
 On the SafeNet Authentication client software, go to Client Settings > Advanced tab.  Check the “Enabled single logon” checkbox and “Enable single logon for PKCS#11” checkbox. Select “Never” in the “Automatic logoff after token inactivity (in minutes)” drop-down box.
 
-![SafeNetClientUnattendedAccess.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/SafeNetClientUnattendedAccess.png)
+![SafeNetClientUnattendedAccess.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/SafeNetClientUnattendedAccess.png)
 
 ## Integrate code signing of addins into your Visual Studio build process
 
@@ -246,7 +246,7 @@ The steps below explain how ArcGISSignAddIn.exe can be integrated into your Visu
 
 **Step 1** <br>
 Open your ArcGIS Pro add-in project in Visual Studio. Right-click the project context menu and choose Edit Project. <br>
-![unload-project.png](https://Esri.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
+![unload-project.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Digitallysignedaddins/edit-project.png)
 
 **Step 2**<br>
 Add the following lines of code to the bottom of the project file before the closing project tag `</Project>`. 

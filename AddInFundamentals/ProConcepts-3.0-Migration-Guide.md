@@ -5,9 +5,9 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 ********
@@ -94,7 +94,7 @@ The migration procedure is detailed below in the [Migrating to Pro 3.0](#migrati
 
 Attempting to register a 2.x add-in, configuration, or plugin datasource against Pro 3.x will fail though it will still be deployed. RegisterAddin.exe will pop-up a warning message alerting you that the add-in or configuration you are attempting to install won't be loaded because it is incompatible with the current version of Pro.
 
-![reg-addin-failed.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/reg-addin-failed.png "Register Add-In Failed")
+![reg-addin-failed.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/reg-addin-failed.png "Register Add-In Failed")
 
 Proceeding with the installation deploys the archive file to the respective folder but when Pro starts it will not be loaded.
 
@@ -102,7 +102,7 @@ Proceeding with the installation deploys the archive file to the respective fold
 
 In many cases you may already have add-ins or configurations installed on your machine from a 2.x release when you upgrade Pro to 3.x. When you run Pro, previously installed add-ins, configurations, and plugin datasources from a 2.x release will not load in Pro 3.x. Any add-in that is incompatible with the current release will be shown as disabled on the Add-in Manager backstage tab of Pro. The add-ins must be [migrated to Pro 3.0](#migrating-to-pro-30) or better before they can be loaded. The same is true for configurations, plugin datasources, and core host applications*.
 
-![addin-did-not-load.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Add-In Did Not Load")
+![addin-did-not-load.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/addin-did-not-load.png "Add-In Did Not Load")
 
 &#42;Core host applications must be migrated but they are not loaded by, nor registered with, Pro.
 
@@ -122,7 +122,7 @@ For the remainder of this document the 4 extensibility patterns of Pro - Add-ins
 
 ### Install Pro and the Pro SDK for 3.x
 
-To migrate your add-ins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](https://github.com/Esri/arcgis-pro-sdk/wiki#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK VSIXs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
+To migrate your add-ins at 3.0 or better you must install the 3.x Pro SDK. Minimum [requirements](Home#requirements) for the Pro SDK at 3.x are **Visual Studio 2022** and **.NET 6**. Moving to ArcGIS Pro 3.x SDK from 2.x is not an upgrade. To install ArcGIS Pro 3.x SDK when coming from 2.x, you must use the Extensions > Manage Extensions > Online and search for the Pro SDK VSIXs from the Visual Studio marketplace. Use the search string "ArcGIS Pro SDK". There will be 3 separate extensions you can install:
 
  * ArcGIS Pro SDK for .NET,
  * ArcGIS Pro SDK for .NET (Utilities)
@@ -138,13 +138,13 @@ Note: add-in developers should make whatever backups or copies of the pre-conver
 
 To install "Pro Migrate Project", run the "proapp-sdk-migration.vsix" that comes with the Pro SDK at 3.0 and 3.1. This will add the utility to the Visual Studio 2022 project context menu (alongside the other Pro SDK context menu options). 
 
-![MigrateUtility.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility.png "Migration Utility")
+![MigrateUtility.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility.png "Migration Utility")
 
 To run the migration utility, open the respective add-in, configuration, plugin datasource, or core host application project in Visual Studio **2022**. Next, right-click and run the "Pro Migrate Project" option to convert the add-in project (whether add-in, configuration, plugin datasource, or core host application) to .NET 6. The conversion utility can be used to convert both C# and VB.Net 2.x add-in projects. 
 
 When the "Pro Migrate Project" conversion utility is run it prompts the user as to whether or not they want to proceed:
 
-![MigrateUtility_YesNo.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility_YesNo.png "Migration Utility Yes No")
+![MigrateUtility_YesNo.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/MigrateUtility_YesNo.png "Migration Utility Yes No")
 
 Assuming "Yes" is selected, the conversion utility performs the relevant conversion of the add-in project to .NET 6. The user should acknowledge the "migration completed successfully" prompt and click "Reload" on the Visual Studio prompt to reload the project. Post conversion:
 
@@ -167,7 +167,7 @@ At the conclusion of the migration, a migration status report (in both an html a
 
 Before and After conversion view of the Visual Studio TOC of a 2.x Add-In:
 
-![addin-before-after2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-before-after2.png "Add-in Before and After Conversion")
+![addin-before-after2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/addin-before-after2.png "Add-in Before and After Conversion")
 
 ### Conversion Notes
 
@@ -220,7 +220,7 @@ Config.xml
 
 At 3.0 and better, the custom Visual Studio build action **AddinContent** is no longer supported. To embed custom content within the add-in archive, add-ins should use the built-in build action **Content** instead. 
 
-![addin-content2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/addin-content2.png "AddinContent type deprecated")
+![addin-content2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/addin-content2.png "AddinContent type deprecated")
 
 The Pro SDK "Pro Migrate Project" tool will automatically convert AddinContent types to Content in the converted .csproj and .vbproj, otherwise the change must be made by hand.
 
@@ -248,7 +248,7 @@ For more information on the use of a Target element with MSBuild consult [Target
 
 Any custom .csproj or .vbproj content added as _Resource_, _Content_, _AddinContent_ (see above), or _None_ will be migrated into the converted .csproj or .vbproj by the migration tool. The "Copy to Output Directory" setting is also preserved&#42;.
 
-![converted-content.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/converted-content.png "Converted Content")
+![converted-content.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/converted-content.png "Converted Content")
 
 &#42; There is a bug with Visual Studio version 17.0.0 - 17.1.2. Copy to Output Directory always shows "None" in the item properties window. To determine if the Copy to Output Directory is properly set, view the item definition in the .csproj or .vbproj file. It should look similar to the below xml:
 
@@ -272,7 +272,7 @@ With Visual Studio 2019 | 2017 and .NET _Framework_ projects, xaml resources (i.
 
 When migrating from 2x to 3.x, the migration tool will make the xaml resource build action change for you automatically, however, if converting your addins by hand, ensure that your xaml resources are changed to build action "Page". 
 
-![resource-page.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
+![resource-page.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/resource-page.png "Xaml Resource build action 'Page'")
 
 When adding a new Resource Dictionary at 3.x via the Visual Studio 2022 item template, Visual Studio will automatically set the correct build action for you so new xaml resource references do not have to be changed.
 
@@ -963,7 +963,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title1.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title")
+![app-title1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/app-title1.png "Application Title")
 
 ```cs
 //At 3.x, title is set to "", title defaults to FrameworkApplication.Name
@@ -974,7 +974,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title2.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name")
+![app-title2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/app-title2.png "Application Name")
 
 ```cs
 //At 3.x Subtitle is ignored in the bar
@@ -985,7 +985,7 @@ At 3.x, the behavior of the application title and name has changed. At 3.x, if a
 
 ```
 
-![app-title3.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle")
+![app-title3.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/app-title3.png "Application Subtitle")
 
 At 3.x, for **Configurations** and `ConfigurationManager` the new title behavior has ramifications for how the [ConfigurationManager.ApplicationName](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14873.html) is shown in the title bar. At 2.x, the `ConfigurationManager.ApplicationName` could be used to override the title bar text. However, at 3.x, because the title bar only shows the application _title_ (if a title is defined), the configuration ApplicationName is **_ignored_**. To show the ApplicationName at 3.x, configurations should implement the new [TitleBarText](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic77926.html) override.
 
@@ -2361,11 +2361,11 @@ The procedure is further detailed in [ProGuide Custom Settings](ProGuide-Custom-
 
 The [add-in migration tool](#migrating-to-pro-30) will migrate the add-in as well as the custom toolbox content to 3.x. No further action is required. However, as previously mentioned [earlier](#addincontent) in this document, the special content tag "[AddinContent](#addincontent)" is no longer supported at 3.x. The migration tool converts all of the toolbox content previously marked as AddinContent at 2.x to the built-in type "Content" (see below). The built-in Content type behaves in exactly the same way as did AddinContent. 
 
-![toolbox-after.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/toolbox-after.png "Converted Python Toolbox")
+![toolbox-after.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/toolbox-after.png "Converted Python Toolbox")
 
 Run the toolbox add-in.
 
-![toolbox-running-3.0.png](https://Esri.github.io/arcgis-pro-sdk/images/Migration/toolbox-running-3.0.png "Run the Python Toolbox")
+![toolbox-running-3.0.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Migration/toolbox-running-3.0.png "Run the Python Toolbox")
 
 Open the converted .csproj or .vbproj, to view the changed the toolbox content types:
 

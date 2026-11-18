@@ -3,9 +3,9 @@ Language:      C#
 Subject:       Editing
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide demonstrates how to create a sketch tool with halos centered around the cursor.  The halos are implemented using an embeddable control assigned to the SketchTipID of the tool.  See [ProConcepts Map Exploration, MapTool](ProConcepts-Map-Exploration#maptool) for more information on the MapTool pattern.  The code used in this ProGuide can be found at [Sketch Tool Halo Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Editing/SketchToolWithHalos).
@@ -455,7 +455,7 @@ Build the sample and verify that there are no compile errors.
 
 Run ArcGIS Pro. Open the C:\Data\Interacting with Maps\Interacting with Maps.aprx project that contains 2D and 3D maps with feature data.  Open the 2D map.  Activate the Sketch Tool with Halos on the Add-in tab. 
 
-![SketchToolHalos.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchToolHalos.png "Sketch Tool With Halos")
+![SketchToolHalos.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/SketchToolHalos.png "Sketch Tool With Halos")
 
 Move your mouse around and notice how the halos follow the cursor.  Zoom in and out and notice how the halos adjust to the different map scale.   The more you zoom out the smaller the halos become.  Eventually you reach a scale where the halo display is not particularly useful as they become too small to be displayed.  In the final step, a minimum scale property will be added. This value will be compared against the screen radius of each halo to determine whether it should be displayed or not. 
 

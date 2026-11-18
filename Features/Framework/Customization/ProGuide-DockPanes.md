@@ -3,12 +3,12 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
-This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](home#arcgis-pro-sdk-for-net-templates).** 
+This ProGuide explains the step by step process on how to declare a dockpane. However this is for reference only. **The recommended approach is to run the [dockpane item template](Home#arcgis-pro-sdk-for-net-templates).** 
 
 ##### In this topic
 
@@ -224,13 +224,13 @@ You can reset the Pro application to a predefined group of panes of _your_ choic
 
 In the screenshots below, the image on the left shows the default Reset Pane options available in ArcGIS Pro. The image on the right has a new "Reset Panes for Bookmark" option inserted in the Menu items using DAML customization.
 
-![ResetPaneComparisons](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
+![ResetPaneComparisons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/panes-comparison.png "Reset Dockpanes")
 
 ## Enable contextual help for a dockpane
 
 ArcGIS Pro provides a standard mechanism to enable contextual help on dockpanes and windows.  In the screenshot below you can see two sample implementations of dockpane and window help.
 
-![ProHelpConcepts](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpconcept.png "Pro Implementation of Contextual Help")
+![ProHelpConcepts](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpconcept.png "Pro Implementation of Contextual Help")
 
 You can implement help for your dockpane by adding the **hasHelp="true"** attribute to the dockPane tag in DAML and override the **OnHelpRequested** method of the base ArcGIS.Desktop.Framework.Controls.DockPane class.
 
@@ -270,7 +270,7 @@ internal class DockpaneWithHelpViewModel : DockPane
 ```
 The help action is triggered when the operator clicks on the dockpane's help icon or the F1 key is pressed while the dockpane window is the active window.
 
-![ProHelpUsage](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")
+![ProHelpUsage](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Dockpanes/helpusage.png "Using dockpane contextual Help")
 
 ## Bypassing Pro Shortcut Key Filtering on Dockpanes
 

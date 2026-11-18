@@ -3,14 +3,14 @@ Language:      C#
 Subject:       Framework
 Contributor:   ArcGIS Pro SDK Team <arcgisprosdk@esri.com>
 Organization:  Esri, https://www.esri.com
-Date:          04/20/2026
-ArcGIS Pro:    3.7
-Visual Studio: 2026
+Date:          11/05/2026
+ArcGIS Pro:    3.8
+IDE:           Visual Studio 2026, Visual Studio Code
 ```
 
 This guide will discuss configuring your addin to use Command Search, a new capability added to Pro at 2.8. Command search can be found on the Pro ribbon.
 
-![CommandSearch](https://Esri.github.io/arcgis-pro-sdk/images/Common/CommandSearch1.png "Command Search")
+![CommandSearch](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CommandSearch1.png "Command Search")
 
 
 **In this Topic**  
@@ -70,7 +70,7 @@ It declares five Pro buttons and a common base class "ButtonBase". Ensure that t
 
 Modify your Config.daml to add the necessary button declarations, groups, and tabs within your `<modules><insertModule ...>` tag. In the daml, we are defining two tabs and two groups, one group per tab. One of the groups, "Group 1", will be on "Tab 1", the other group, "Group 2", will be on "Tab 2". Two buttons are being added to Group 1, three buttons to Group 2.
 
-![CommandSearch2](https://Esri.github.io/arcgis-pro-sdk/images/Common/CommandSearch2.png "Command Search UI")
+![CommandSearch2](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CommandSearch2.png "Command Search UI")
 
 
 ```xml
@@ -164,7 +164,7 @@ Compile and run the add-in.
 
 Activate "Tab 1". Click on Command Search. "Find Button 2" should show in the Suggested group of the drop down. Activate "Tab 2". Click on Command Search. Now "Find Button 4" should show. These are the buttons corresponding to the daml ids being returned from `GetSuggestedCMDIDs()`. Activate any other tab. Your commands will no longer be included in the Command Search drop down by default.
 
-![CommandSearch3](https://Esri.github.io/arcgis-pro-sdk/images/Common/CommandSearch3.png "Command Search Tab 1")
+![CommandSearch3](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CommandSearch3.png "Command Search Tab 1")
 
 #### Step 4
 
@@ -174,7 +174,7 @@ With _any_ tab activated, type in the phrase `the quick brown fox`. "Find Button
 
 Experiment with "Find" or "Find Button" to retrieve your commands based on their caption and so-on. Other Pro command content may also show in the list depending on the particular phrase you enter.
 
-![CommandSearch_QuickFox](https://Esri.github.io/arcgis-pro-sdk/images/Common/CommandSearch4.png "Command Search Quick Fox")
+![CommandSearch_QuickFox](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/CommandSearch4.png "Command Search Quick Fox")
 
 Clicking on any of the commands in the list will execute them (assuming they are enabled). Executing the commands directly from the Suggested group will add them to the "Recently Used" group on the Command Search drop down.
 
