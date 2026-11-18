@@ -4,8 +4,8 @@ Language:              C#
 Subject:               Layouts  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/17/2026  
-ArcGIS Pro:            3.9  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
 IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 

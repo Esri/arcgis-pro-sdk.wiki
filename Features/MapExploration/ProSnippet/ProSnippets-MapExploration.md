@@ -4,8 +4,8 @@ Language:              C#
 Subject:               MapExploration  
 Contributor:           ArcGIS Pro SDK Team <arcgisprosdk@esri.com>  
 Organization:          Esri, http://www.esri.com  
-Date:                  11/17/2026  
-ArcGIS Pro:            3.9  
+Date:                  11/18/2026  
+ArcGIS Pro:            3.8  
 IDE:                   Visual Studio 2026, Visual Studio Code  
 ```
 
@@ -1441,7 +1441,7 @@ if (mapView == null)
   {
     return;
   }
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Map-Exploration/CustomIdentify/CustomIdentify.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
@@ -1466,7 +1466,7 @@ if (mapView == null)
       new("<b>This text is bold.</b>", "Custom tooltip from HTML string"),
           new(new Uri("https://www.esri.com/"), "Custom tooltip from Uri")
   ];
-  // Sample code: https://github.com/Esri/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
+  // Sample code: https://github.com/ArcGIS/arcgis-pro-sdk-community-samples/blob/master/Framework/DynamicMenu/DynamicFeatureSelectionMenu.cs
   var topLeftCornerPoint = new System.Windows.Point(200, 200);
   var popupDef = new PopupDefinition()
   {
