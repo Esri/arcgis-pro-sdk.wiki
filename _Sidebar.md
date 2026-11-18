@@ -81,8 +81,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Styling**
 * [ProGuide: Style Guide](proguide-style-guide)
 * [ProGuide: Custom styles](proguide-applying-custom-styles)
-* [Esri Brushes](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
-* [Esri Colors](https://ArcGIS.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
+* [Esri Brushes](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/brushes.html)
+* [Esri Colors](https://Esri.github.io/arcgis-pro-sdk/content/brushescolors/colors.html)
 
 -------------------------
 
@@ -166,7 +166,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Object Model Diagram**
 
-* [Object Model Diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Geodatabase-Object-Model-Diagram.pdf)
 
 --------------------------
 
@@ -279,7 +279,7 @@
 ### Networks
 * [ProConcepts: Utility Network](ProConcepts-Utility-Network)
 * [ProSnippets: Utility Network](ProSnippets-UtilityNetwork)
-* [Object Model Diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
+* [Object Model Diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf)
 
 &nbsp;&nbsp;&nbsp;&nbsp;**Telecom Domain Network**
 * [ProConcepts: Telecom Domain Network](ProConcepts-Telecom-Domain-Network)
@@ -288,7 +288,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;**Network Diagrams**
 
 * [ProConcepts: Network Diagrams](ProConcepts-Network-Diagrams)
-* [Object Model diagram](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
+* [Object Model diagram](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Network-Diagrams-Object-Model-Diagram.pdf)
 
 -------------------------
 

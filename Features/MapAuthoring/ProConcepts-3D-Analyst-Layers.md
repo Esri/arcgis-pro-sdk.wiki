@@ -311,7 +311,7 @@ Results from the analysis are returned in a [LineOfSightResult](https://doc.esri
 
 You can visualize the geometry results in your map by adding them to the overlay or saving them into feature classes depending on your use case. 
 
-![LineOfSight.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_3d_layers/LineOfSightAndObstructionPoint.png)
+![LineOfSight.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_3d_layers/LineOfSightAndObstructionPoint.png)
 
 At ArcGISPro 3.5, an additional property was added to the `LineOfSightParams` object; the [ObstructionsMultipatchFeatureClass](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32402.html) property.  This property allows you to specify a multipatch feature class that defines additional obstructing features to be incorporated into the Line of Sight analysis. 
 
@@ -777,7 +777,7 @@ Classification codes set in the list of classification codes on the filter are a
 **Return Values**  
 When a lidar pulse is emitted from a sensor, it can have multiple return values depending on the nature of the surfaces the pulses encounter. The first returns will typically be associated with the highest objects encountered (e.g. tops of trees or buildings) and the last returns with the lowest objects encountered (e.g. the ground). 
  
- ![pcl-return-filter.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
+ ![pcl-return-filter.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/pcl-return-filter.png)
 
 The return values that can be specified are represented as [LasReturnType](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18351.html) enums. The return values present on a given `LasDatasetLayer` can be retrieved via the [LasDataset.GetUniqueReturns](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17701.html) method. 
 

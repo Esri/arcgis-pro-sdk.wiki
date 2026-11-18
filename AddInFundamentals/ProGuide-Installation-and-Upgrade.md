@@ -46,19 +46,19 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
 1. Start Visual Studio.
 1. On the **Extensions** menu, choose **Manage Extensions**.  This will bring up the Manage Extensions dialog.
 1. Confirm that the "Browse Location" is set to **Visual Studio Marketplace**.  
-    ![Online_Option1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/Online_Option1.png "Visual Studio Marketplace")  
+    ![Online_Option1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Online_Option1.png "Visual Studio Marketplace")  
 1. Type **ArcGIS Pro SDK** in the search box.  Among the search results found, the items you will need are ArcGIS Pro SDK for .NET, ArcGIS Pro SDK for .NET (Utilities) and ArcGIS Pro SDK for .NET (Migration) as shown in the following screen shot:  
-    ![Search1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/Search1.png "ArcGIS Pro SDK Search")  
+    ![Search1.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/Search1.png "ArcGIS Pro SDK Search")  
 1. Choose the ArcGIS Pro SDK for .NET package and click the **Install** button. Optionally, choose ArcGIS Pro SDK for .NET (Utilities) and ArcGIS Pro SDK for .NET (Migration) and click the Install button for each of these extensions.  This will allow you to download and install all three extensions in one step.
 1. ArcGIS Pro SDK for .NET will be scheduled for install when Visual Studio windows are closed. 
-    ![SDK_Install.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/SDK_Install_1.png "ArcGIS Pro SDK Install")  
+    ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/SDK_Install_1.png "ArcGIS Pro SDK Install")  
 1. The VSIX Installer dialog will appear. Click **Modify** to install ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the installation.  
-     ![SDK_Install.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-2.png "ArcGIS Pro SDK Install")    
+     ![SDK_Install.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSIX-2.png "ArcGIS Pro SDK Install")    
 1. Verify that the ArcGIS Pro SDK for .NET templates and utilities are installed in Visual Studio.  
     * Access the **Create New Project** option from the Visual Studio start window.   
-    ![CreateNewProject.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject.png "Create New Project")  
+    ![CreateNewProject.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/CreateNewProject.png "Create New Project")  
     Filter all the available Project templates by using custom **ArcGIS Pro SDK** _Project Type_ Filter.  You should see ArcGIS Pro SDK templates. 
-    ![ArcGIS_Pro_Addins.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins.png "ArcGIS Pro SDK templates filter") 
+    ![ArcGIS_Pro_Addins.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/ArcGIS_Pro_Addins.png "ArcGIS Pro SDK templates filter") 
 <br/>
 Note: After installation, the Manage Extensions dialog box can be used to enable, disable, update, or uninstall the ArcGIS Pro SDK for .NET packages.
 
@@ -68,7 +68,7 @@ See [ProGuide: Build your first add-in](https://github.com/Esri/arcgis-pro-sdk/w
 
 **Warning**: If you have the **Automatically update extensions** option checked in Visual Studio, you will already have the newer version of ArcGIS Pro SDK for .NET on your machine. 
 
- ![auto-update.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
+ ![auto-update.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/auto-update.png "Automatically update extensions")
  
 **We recommend that you turn this feature off**. With this auto-update extensions feature in Visual Studio, you could get into a state where you're using an older version of ArcGIS Pro with a newer version of ArcGIS Pro SDK (which was upgraded automatically in Visual Studio). If this happens, you will encounter errors when you attempt to create an ArcGIS Pro add-in using the SDK.  Enable/disable auto-updates per extension in **Extension -> Manage Extensions**.  Enable/disable auto-updates at a global level through **Tools -> Options**.
 
@@ -82,18 +82,18 @@ If you do not have the **Automatically update extensions** option checked in Vis
 1. ArcGIS Pro SDK for .NET will be scheduled for update when Visual Studio windows are closed. Click Close to dismiss the dialog and exit Visual Studio.  The VSIX Installer dialog will appear. Click Modify to update ArcGIS Pro SDK for .NET. Proceed with the VSIX Install wizard to complete the update installation.
 1. Choose the ArcGIS Pro SDK for .NET (Utilities) package from **Visual Studio Marketplace**. Click the **Update** tab. Update the ArcGIS Pro SDK for .NET (Utilities) package in the same manner.  
 1. Verify that the new ArcGIS Pro SDK for .NET templates and utilities are updated in Visual Studio by checking the version of the packages on the  **Manage Extensions** dialog box in Visual Studio.  
-   <!-- ![new-version-vsix.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version") -->
+   <!-- ![new-version-vsix.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/new-version-vsix.png "Upgrade VSIX Version") -->
 
 ### Uninstall ArcGIS Pro SDK for .NET
 
 1. Start Visual Studio. On the **Extensions** menu, choose **Manage Extensions**.  This will bring up the Manage Extensions dialog. 
 1. Click the **Installed** tab at the top.   
 1. Find the ArcGIS Pro SDK for .NET, ArcGIS Pro SDK for .NET (Migration) and ArcGIS Pro SDK for .NET (Utilities) packages and click the ellipsis button and select **Uninstall**.  
- ![vsix-uninstall.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/FAQ/vsix-uninstall.png "Uninstall ArcGIS Pro SDK")  
+ ![vsix-uninstall.png](https://Esri.github.io/arcgis-pro-sdk/images/FAQ/vsix-uninstall.png "Uninstall ArcGIS Pro SDK")  
 
 ### Distribute ArcGIS Pro SDK for .NET using a private gallery
 
-![private-gallery.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/private-gallery.png "Private gallery")
+![private-gallery.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/private-gallery.png "Private gallery")
 
 You can share ArcGIS Pro SDK for .NET by posting the VSIX  packages to a private gallery on the intranet for your organization.  Use the instructions from Visual Studio's [Private Galleries](https://docs.microsoft.com/en-us/visualstudio/extensibility/private-galleries) documentation to set up your own portal from which your users can install ArcGIS Pro SDK for .NET.
 
@@ -119,7 +119,7 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
 
 1. Start Visual Studio Code.
 1. Open the **Extensions** view by clicking the Extensions button on the Activity Bar or pressing **Ctrl+Shift+X**.<br/>
-   ![Extensions.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions")  
+   ![Extensions.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions")  
 1. Type **ArcGIS Pro SDK** in the Marketplace search box.
 1. Select **ArcGIS Pro SDK for .NET**, confirm that the publisher is Esri, and click **Install**.
 1. If prompted, restart Visual Studio Code.
@@ -127,7 +127,7 @@ To install ArcGIS Pro SDK for .NET, complete the following steps:
     * Open the Command Palette by pressing **Ctrl+Shift+P**.
     * Type **ArcGIS Pro SDK**.
     * Confirm that the ArcGIS Pro SDK commands are listed, including **New Project**, **New Item**, and **Fix References**. <br/>
-    ![ProSDKCommands.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
+    ![ProSDKCommands.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
 
 If your organization provides the extension as a downloaded `.vsix` file, open the **Extensions** view, click the **Views and More Actions** ellipsis button, select **Install from VSIX...**, and select the ArcGIS Pro SDK for .NET `.vsix` file.
 
@@ -156,7 +156,7 @@ If your organization provides the extension as a `.vsix` file, obtain the update
 1. Open the **Extensions** view by pressing **Ctrl+Shift+X**.
 1. Select **ArcGIS Pro SDK for .NET** in the Installed extensions list.
 1. Click the gear button and select **Uninstall**. <br/>
-   ![ProSDKUninstall.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKUninstall.png "Pro SDK Uninstall") 
+   ![ProSDKUninstall.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKUninstall.png "Pro SDK Uninstall") 
 1. If prompted, restart Visual Studio Code.
 
 ## Upgrade to .NET 10.0

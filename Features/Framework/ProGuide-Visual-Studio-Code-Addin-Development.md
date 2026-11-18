@@ -47,7 +47,7 @@ For a detailed explanation of the customization architecture and its capabilitie
 
 1. Start Visual Studio Code.
 1. Open the **Extensions** view by clicking the Extensions button on the Activity Bar or pressing **Ctrl+Shift+X**.<br/>
-   ![Extensions.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions")  
+   ![Extensions.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/Extensions.png "Visual Studio Code Extensions")  
 1. Type **ArcGIS Pro SDK** in the Marketplace search box.
 1. Select **ArcGIS Pro SDK for .NET**, confirm that the publisher is Esri, and click **Install**.
 1. If prompted, restart Visual Studio Code.
@@ -55,7 +55,7 @@ For a detailed explanation of the customization architecture and its capabilitie
     * Open the Command Palette by pressing **Ctrl+Shift+P**.
     * Type **ArcGIS Pro SDK**.
     * Confirm that the ArcGIS Pro SDK commands are listed, including **New Project**, **New Item**, and **Fix References**. <br/>
-    ![ProSDKCommands.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
+    ![ProSDKCommands.png](https://Esri.github.io/arcgis-pro-sdk/images/Installation-Instructions/VSCode/ProSDKCommands.png "ArcGIS Pro SDK Commands")  
 
 If your organization provides the extension as a downloaded `.vsix` file, open the **Extensions** view, click the **Views and More Actions** ellipsis button, select **Install from VSIX...**, and select the ArcGIS Pro SDK for .NET `.vsix` file.
 
@@ -67,26 +67,26 @@ To demonstrate how to use the "ArcGIS Pro SDK for .NET" VS Code extension to dev
 
 1. Open the "Explorer" window in VS Code by using the "Explorer" button or pressing Ctrl+Shift+E.
 2. Open the "Show and Run Commands" window by pressing Ctrl + Shift + P.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeRunCommand.png" alt="Open the Show and Run Commands Window" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeRunCommand.png" alt="Open the Show and Run Commands Window" width="60%"></p>
 3. Type "ArcGIS Pro SDK" to find all ArcGIS Pro SDK for .NET commands:
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeRunCommandArcGIS.png" alt="Show and Run ArcGIS Pro for .NET Commands" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeRunCommandArcGIS.png" alt="Show and Run ArcGIS Pro for .NET Commands" width="60%"></p>
 4. Select the "New Project" command and then select "New Module Add-in" to create a new add-in project. When prompted for the project name, type DemoApp.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeCreateAddin.png" alt="VS Code Create Add-in" width="40%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeCreateAddin.png" alt="VS Code Create Add-in" width="40%"></p>
 5. In the Explorer window, confirm that a new 'DemoApp' add-in was created.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoAddin.png" alt="VS Code Demo Add-in" width="40%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoAddin.png" alt="VS Code Demo Add-in" width="40%"></p>
 6. Build the new DemoApp by using the context menu's "Build or Rebuild" option.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoRun.png" alt="VS Code Build the Demo Add-in" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoRun.png" alt="VS Code Build the Demo Add-in" width="60%"></p>
 7. Debug and run the new DemoApp by using the VS Code "Run and Debug" window or Ctrl + Shift + D.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoDebug.png" alt="VS Code Debug and Run the Demo Add-in" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoDebug.png" alt="VS Code Debug and Run the Demo Add-in" width="60%"></p>
 
 **Step 2** Add new UI elements using the ArcGIS Pro SDK VS Code extension
 
 1. Add UI elements to your DemoApp add-in by using the right-click context menu or the "Show and Run Commands" window and selecting the "New Item" option.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoAddItem.png" alt="VS Code Demo Add-in add Items" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoAddItem.png" alt="VS Code Demo Add-in add Items" width="60%"></p>
 2. Select the desired UI element to add from the "Select item type" drop-down list and enter the name of the new UI element in the name input.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoSelectItem.png" alt="VS Code Demo Add-in Select Items" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoSelectItem.png" alt="VS Code Demo Add-in Select Items" width="60%"></p>
 3. Debug and run the DemoApp with its new UI elements by using the VS Code "Run and Debug" window or Ctrl + Shift + D.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoDebug.png" alt="VS Code Debug and Run the Demo Add-in" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoDebug.png" alt="VS Code Debug and Run the Demo Add-in" width="60%"></p>
 
 ## Develop an Add-in with VS Code using GitHub Copilot
 To demonstrate how to use GitHub Copilot in VS Code to develop an ArcGIS Pro add-in, we create a sample add-in that uses a DockPane to guide the ArcGIS Pro user through a GIS workflow. A dockpane allows the user to select a 2D parcel lot feature on a 3D map, displays the selected parcel's ID, shows a drop-down option for selecting a multi-patch polygon resolution (0 = rough through 100 = fine in 10 increments), and at the bottom contains a button to create a 3D representation of the selected parcel lot geometry. When clicked, the button creates a 3D feature of the selected parcel as a multi-patch feature in the "Lot MultiPatch" layer.
@@ -110,7 +110,7 @@ To debug and run the add-in, the 'Elevation\HawaiiElevation.aprx' project can be
 2. Rebuild MyVSCodeAddin.
 3. Run and debug MyVSCodeAddin.
 
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot.png" alt="VS Code Debug and Run the Demo Add-in" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot.png" alt="VS Code Debug and Run the Demo Add-in" width="90%"></p>
 
 **Step 3** Wire up the lot feature selection
 
@@ -125,7 +125,7 @@ Implement the logic to create the 3D lot when the user clicks the "Create 3D Lot
 > Implement the 'Create 3D Lot' button action so it divides the selected parcel geometry into a grid of envelopes, clips the parcel geometry with each envelope, and extrudes the resulting polygons to create a 3D multi-patch. The multi-patch is then added to the "Lot MultiPatch" feature layer in the active map.
 If the "Lot MultiPatch" layer is not found, the operation is aborted. The method requires a valid parcel geometry to be selected. If no geometry is selected, a message box notifies the user. The resolution of the grid can be adjusted using the SelectedResolution property, with a default value of 10 if not specified. The resolution of the grid specifies the number of envelopes used to clip the parcel geometry across the X and Y axes. The method also ensures that the "Lot MultiPatch" layer exists in the active map. If the layer is not found, the operation is aborted, and the user is notified via a message box. This method performs asynchronous operations, including geometry processing and interaction with the map's surface to retrieve Z values. It must be executed on the QueuedTask context to ensure thread safety when interacting with ArcGIS Pro's API.
 2. Debug and run the app and confirm that the 3D mesh polygon is created using the selected resolution.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot1.png" alt="VS Code Debug and Run the Demo Add-in" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot1.png" alt="VS Code Debug and Run the Demo Add-in" width="90%"></p>
 
 3. Sometimes when you run the app, you will encounter a runtime error or exception. If this happens to you, let Copilot know what you did when the error occurred and paste a copy of the error message into the prompt window. For example:  
 > At runtime, when I clicked the "Create 3D Lot" button, the application failed with this error: Unexpected HRESULT has been returned from a call to a COM component.  
@@ -134,6 +134,6 @@ If the "Lot MultiPatch" layer is not found, the operation is aborted. The method
 or  
 > The generated 3D polygon feature appears below the surface.  
 5. If you get any more exceptions, rinse and repeat.    
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot2.png" alt="Debug the new ArcGIS Pro Add-in project" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/VSCode/VSCodeDemoCopilot2.png" alt="Debug the new ArcGIS Pro Add-in project" width="90%"></p>
 
 Note: For information on how to use the Pro SDK VS Code Copilot chat participant with natural language prompts in your Pro SDK development, please refer to [Using prosdkhelper with Copilot in VS Code](ProConcepts-Pro-SDK-AI-features#using-prosdkhelper-with-copilot-in-vs-code) in the ProConcepts Pro SDK AI features.

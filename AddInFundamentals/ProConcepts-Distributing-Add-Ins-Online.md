@@ -39,14 +39,14 @@ Here is an overview of the basic process:
           *  If you choose a Pro add-in, with file extension .esriAddinX, you will be prompted for a name, folder, tags, and summary, and the listing will be created for you to update.  Then click **Save**.
 
 
-![Distributing add-ins online - update 1](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/basicProcess.jpg)
+![Distributing add-ins online - update 1](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/basicProcess.jpg)
 
  
   *  Alternatively, you can also upload a .zip file containing your add-in with supporting files such as documentation and sample code.  Choose from the options available under **Item type**, such as 'Code sample'.  Then choose **Next** and enter the New item options seen above and click **Save**.
 
   *  You can then add information about your add-in listing, such as a summary, description, terms of use, thumbnail image and other details.  See the [Item Details](https://doc.arcgis.com/en/arcgis-online/manage-data/item-details.html) document for further information.
 
-![Distributing Add-Ins Online - ArcGIS Online - 2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
+![Distributing Add-Ins Online - ArcGIS Online - 2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%202.jpg)
  
 After entering information for your add-in When you’re ready, you can then Share your add-in and set the sharing level. 
 
@@ -61,7 +61,7 @@ The ArcGIS Marketplace allows ArcGIS users to search, discover, and acquire apps
 
 As a provider, you can create listings for products and solutions that are either available for free or for sale.  Some examples of ArcGIS Pro add-in listings on the Marketplace can be found [**here**](https://www.esri.com/en-us/arcgis-marketplace/products?product=ArcGISProAdd-In).  
 
-![Distributing-add-ins-ArcGIS Marketplace](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%204.jpg)
+![Distributing-add-ins-ArcGIS Marketplace](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Distributing-Add-Ins-Online/ProConcepts%20-%20Distributing%20Add-Ins%20Online%20-%204.jpg)
 
 Marketplace listings also have the option to provide download and/or e-commerce sales directly from the listing page.
 

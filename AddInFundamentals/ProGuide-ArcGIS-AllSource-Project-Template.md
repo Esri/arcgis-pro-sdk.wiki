@@ -29,29 +29,29 @@ Before you can build an ArcGIS AllSource add-in, you must have ArcGIS AllSource 
 
 Open Visual Studio and select 'Create a New Project'.
 
-![Create a New Project](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/CreateNewProject.png "Create a New Project")
+![Create a New Project](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/CreateNewProject.png "Create a New Project")
 
 **Step 2**
 
 On the 'Create a New Project' dialog, use the 'Project Types' dropdown to select 'ArcGIS AllSource SDK'.  Make sure that the 'Languages' dropdown is set to 'C#' or to the 'All Languages' default.  Select 'ArcGIS AllSource Add-in' as the Project Type and click 'Next'.
 
-![Select AllSource Add-in](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceProject.png "Select AllSource Add-in")
+![Select AllSource Add-in](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceProject.png "Select AllSource Add-in")
 
 **Step 3**
 
 The 'Configure you new project/ArcGIS AllSource Add-in' dialog displays allowing you to override the default project name and the default project location.  Change the default settings or accept the default. Click 'Create'.
 
-![Configure AllSource Add-in](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/ConfigureAllSourceProject.png "Configure AllSource Add-in")
+![Configure AllSource Add-in](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/ConfigureAllSourceProject.png "Configure AllSource Add-in")
 
 **Step 4**
 
 Visual Studio creates a new Visual C#. You will notice the following content in your new project:
 
-![NewAllSourceContent](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceContent.png "AllSource Add-in Project content")
+![NewAllSourceContent](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceContent.png "AllSource Add-in Project content")
 
 The Config.daml file opens (by default) in Visual Studio.  The content of an ArcGIS AllSource config.daml file is similar to the content of an ArcGIS Pro config.daml file.  The Config.daml file contains the additional 'product' attribute under the AddInInfo tag:
 
-![NewAllSourceConfigDaml](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceConfigDaml.png "New AllSource Project Config.Daml")
+![NewAllSourceConfigDaml](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_AllSource/NewAllSourceConfigDaml.png "New AllSource Project Config.Daml")
 
 Note that the module contains a private reference to your module instance, which is a singleton. The string "<your_app_name>_Module" is your module ID. Framework uses this ID to reference your module in the DAML file and to find your associated module instance in the FindModule method of the FrameworkApplication module. By default, your module class is called Module1. The default namespace is the name of your project. 
 

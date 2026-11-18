@@ -220,8 +220,8 @@ When selecting elements programmatically, only a group element or its children c
 <table>
 <tr><th>Group can be selected...or</th><th>Its children can be selected....but not both</th></tr>
 <tr>
-  <td><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
-  <td><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
+  <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_group1.png" alt="Group element selected"/></td>
+  <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/Graphics_children1.png" alt="Child elements selected"/></td></tr>
 </table>
 
 In this example, a group element and its children are being specified for selection. The selection logic will filter out the children selecting only the (top most) parent - the group element in this case.

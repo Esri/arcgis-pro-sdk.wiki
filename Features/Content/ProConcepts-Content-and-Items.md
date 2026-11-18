@@ -536,7 +536,7 @@ Create a new `BrowseProjectFilter` instance using the constructor. Call the `Add
 
 Note: The dialog [[Filter]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic8979.html) property with a value of `ArcGIS.Desktop.Catalog.ItemFilters.Projects` - [[ItemFilters.Projects]](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic75979.html) will _only display local projects_. You will not be able to browse to the active portal using this filter. You must use the `esri_browseDialogFilters_projects_online_proprojects` filter to browse for portal projects in the active portal.
 
-![OpenItemDialogPortalProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-projects-openitemdialog.png "OpenItemDialog Portal Projects")
+![OpenItemDialogPortalProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-projects-openitemdialog.png "OpenItemDialog Portal Projects")
 
 
 &#42;At 3.5, the `esri_browseDialogFilters_projects_online_proprojects` filter is not supported for use with the SaveItemDialog. `saveDlg.FilePath` will return null if a portal is selected as the target location (for the save).
@@ -639,7 +639,7 @@ Note: Setting or changing the `ApplicationOptions.GeneralOptions.ConflictResolut
 
 Loss of connectivity, power outages, or other unspecified problems can cause an interruption of the save process. If a save is interrupted while changes are being pushed (uploaded) or pulled (downloaded), the portal project can be compromised. If the portal project item save process _is_ interrupted (regardless of whether initiated via the UI or via a call to  `project.SaveAsync()`) the "Interrupted Save" modal dialog is automatically invoked. It allows the user making the save that was interrupted to select a previous state (from the dialog) to which the portal project item can be restored. At 3.4, restoring a previous project state cannot be accomplished programmatically. It can only be done via the via the Interrupted Save" modal dialog UI.
 
-![Interrupted Save Dialog](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-project-save-interrupted.png)
+![Interrupted Save Dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/portal-project-save-interrupted.png)
 
 Refer to [TODO INSERT LINK HERE TO THE PRO HELP FOR PROJECT SAVE]() in the Pro application help for more information.-->
 
@@ -831,7 +831,7 @@ Download options control where content being downloaded from online or staged fo
 
 For example, take the Unpacking settings for "Other Packages and Files". There are three:
 
-![unpack-other-location.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
+![unpack-other-location.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/unpack-other-location.png)
 
  * An "Unpack to this location" setting corresponding to `ApplicationOptions.DownloadOptions.UnpackOtherLocation`.
  * An "Ask where to save before unpacking" setting corresponding to `ApplicationOptions.DownloadOptions.AskForUnpackOtherLocation`.
@@ -1695,7 +1695,7 @@ The displayed primary content can be one of four types and each one corresponds 
 
 Primary content type is represented via the `ArcGIS.Desktop.Core.CatalogContentType` [enum](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32773.html).
 
-![CatalogWindow_PrimaryContent.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_PrimaryContent.png "Catalog Window Primary Content")
+![CatalogWindow_PrimaryContent.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_PrimaryContent.png "Catalog Window Primary Content")
 
  * `CatalogContentType.Project`  - show the project content
  * `CatalogContentType.Portal`  - show the portal content*
@@ -1727,7 +1727,7 @@ if (catContentType > (int)CatalogContentType.Favorites)
 
 When the primary displayed content on the catalog window is `CatalogContentType.Portal`, a series of secondary displayed content types can be set via the `ArcGIS.Desktop.Core.CatalogSecondaryPortalContentType` [enum](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic32774.html) corresponding to each of the secondary portal tabs that are visible once `CatalogContentType.Portal` is the active content type. Use `catalogWindow.GetCurrentSecondaryPortalContentType()` to get the current active secondary content type and `catalogWindow.SetSecondaryPortalContentTypeAsync(secondaryPortalContentType)` to set it - assuming that the primary content type is "Portal".
 
-![CatalogWindow_SecondaryContent.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_SecondaryContent.png "Catalog Window Secondary Content")
+![CatalogWindow_SecondaryContent.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/CatalogWindow_SecondaryContent.png "Catalog Window Secondary Content")
 
  * CatalogSecondaryPortalContentType.UserContent  - Show portal user content
  * CatalogSecondaryPortalContentType.UserFavorites  - Show portal user favorites
@@ -1936,7 +1936,7 @@ To retrieve a Pro filter at runtime, use the `BrowseProjectFilter.GetFilter(filt
 
 Filters can be combined with other filters to build your own composites. Composite filters show up as multiple entries in the Open and Save ItemDialogs filter combos - with each entry representing an individual filter contained within the overall composite. For example, the screenshot below shows the names of the individual filters comprising the `esri_browseDialogFilters_composite_addToMap` filter - identified by the `ItemFilters.composite_addToMap` member (and used in the example above):
 
- ![OpenItemDialogCombo](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
+ ![OpenItemDialogCombo](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/filter_names_combo.png)
 
 To create a composite filter, add each individual filter to be used in the composite to the BrowseProjectFilter's `Filters` collection via its [`AddFilter`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27543.html) method. In the following example a composite filter is created to browse for both .lyr and .lyrx files:
 
@@ -1960,7 +1960,7 @@ To create a composite filter, add each individual filter to be used in the compo
 
 Notice that the names of both the filters show up in the browse dialog:
 
-![compositeFilter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
+![compositeFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/compositeFilter2.png)
 
 ### Customizing Filters By Type ID
 
@@ -1981,7 +1981,7 @@ Content types can be added or removed to an existing filter via the `BrowseProje
 
 Notice this is a single filter for both .lyr and .lyrx files and not a composite as before:
 
-  ![BrowseFilterNamedDAMLParameter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
+  ![BrowseFilterNamedDAMLParameter](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/LyrLyrx.png)
 
 
 Type ids can also be used in-lieu of predefined filters to create your own custom browse experience from scratch. In the following example, the filter is configured to browse only for polygon features. Notice the use of `BrowseProjectFilter.AddCanBeTypeId("fgdb_fc_polygon")` to specify just polygon feature classes as the filtered type to be shown in the dialog:
@@ -2002,7 +2002,7 @@ Type ids can also be used in-lieu of predefined filters to create your own custo
 ```
 <br/>
 
- ![BrowseFilterPolygonsOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
+ ![BrowseFilterPolygonsOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/polygons_only_filter.png)
 
 
 You can further configure the browsing behavior of the filter by enabling or disabling browsing into specific container types (such as file geodatabases or folders) using [AddDoBrowseIntoTypeId](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27540.html) and [AddDontBrowseIntoTypeId](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic27542.html) respectively.
@@ -2033,7 +2033,7 @@ Use of flags is **not** mutually exclusive from the use of type ids. In fact, Fl
 ```
 <br/>
 
- ![BrowseFilterNoPolygons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
+ ![BrowseFilterNoPolygons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/no_polygons_filter.png)
 
 ### Browse Places
 
@@ -2075,7 +2075,7 @@ In this example, the Project browse place is limited to showing just the Folders
 ```
 <br/>
 
- ![BrowsePlacesCustomized](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
+ ![BrowsePlacesCustomized](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/customized_browse_places.png)
 
 Note: The complete list of project containers can be found in the [Public Containers](#public-containers) table in this document.
 
@@ -2137,7 +2137,7 @@ With this filter defined in the add-in Config.daml, it is available for use at a
 ```
 
 	
-![LineFCOnly](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
+![LineFCOnly](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/BrowseFilters/lineFGDB.png)
 
 An example of creating a custom filter to display your own custom items can be found in the following ProGuide: [ProGuide: Custom items](ProGuide-Custom-Items), step 6.
 
@@ -2147,7 +2147,7 @@ An example of creating a custom filter to display your own custom items can be f
 ### Sign On
 The [Sign On Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10007.html) is a UI component similar to the core sign on UI at the top right of the the ArcGIS Pro application. Use this control within an Add-in or Configuration to allow users to sign into ArcGIS Online or a portal.  If the user is already signed-in, user details are displayed. 
 
-![SignOnControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
+![SignOnControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/SignOnControl.png)
 
 Add the control to a view 
 ```xaml
@@ -2203,7 +2203,7 @@ The list of recent and pinned projects can be retrieved by the read-only depende
 
 The [SelectedProjectChanged](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14324.html) event fires when a project is selected, allowing you to specify a custom action.  Typically this would be opening the selected project, but allows other actions to be specified. 
 
-![RecentProjects](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
+![RecentProjects](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentProjectsControl.png)
 
 A configuration using the RecentProjectsControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig).
 
@@ -2224,6 +2224,6 @@ The list of recent and pinned templates can be retrieved by the read-only depend
 
 The [SelectedTemplateChanged](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic14356.html) event fires when a template is selected, allowing you to specify a custom action.  Typically this would be opening a project with the specified template, but allows other actions to be specified. 
 
-![RecentTemplates](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
+![RecentTemplates](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Content/RecentTemplatesControl.png)
 
 A configuration using the RecentTemplatesControl can be found at [ProStartPageConfig](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Configuration/ProStartPageConfig).

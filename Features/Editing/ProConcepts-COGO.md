@@ -388,7 +388,7 @@ if (cimG2G == null)
 The primary properties of the ground-to-grid correction are the distance factor and the direction offset. These properties may be turned on or off individually, and the whole correction object may also be activated or deactivated for each map.
 In ArcGIS Pro the ground-to-grid corrections can be accessed in the user interface from the Edit ribbon, and also from the status bar located at the bottom of the active map.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground-to-grid corrections")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-ground-to-grid-pro-ui.png "Ground-to-grid corrections")
 
 For more about using this correction in the user interface see [Set ground-to-grid correction](https://doc.esri.com/en/arcgis-pro/latest/help/data/parcel-editing/setgroundtogridcorrection.html).
 
@@ -796,7 +796,7 @@ private static double QuadrantBearingDMSToPolarRadians(string InQuadBearingDMS)
 
 Note in the code above that even though the circular arc is defined by the user with a chord distance, the arclength is used when writing the COGO attributes. Regardless of the entry parameters used to construct the circular arc, the mathematical equivalent for the arclength, radius and chord direction are always written as COGO attributes using full precision of the double fields. In this manner any other circular arc value can be recovered. For example, if the original circular arc was created by the user with a delta angle, that same delta angle value can be re-computed from the stored COGO attributes.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png" height="350">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-params01.png" height="350">
 
 Similarly, when constructing the geometry for the circular arc you can get the different parameter combinations by using first principle circular arc geometry. For example, in the code below we're creating a circular arc using a delta, arclength and the chord direction. The radius and chord length are pre-computed from the arc length and delta (also called the central angle). These are then used in the circular arc constructor.
 ```C#
@@ -816,7 +816,7 @@ MinorOrMajor MinMaj = dDelta > Math.PI ? MinorOrMajor.Major : MinorOrMajor.Minor
 
 The orientation of circular arcs are usually defined using one of three types of directions: tangent direction, chord direction, or radial direction.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png" height="350">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-circular-arc-directions01.png" height="350">
 
 This code snippet shows how to get the chord direction from the tangent direction, chord length and radius:
 ```C#
@@ -1305,11 +1305,11 @@ The second section presents an alternative if using ArcGIS Pro .Net SDK 3.6 or e
 
 The following example parcel and traverse will be used for both sections:
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-grid01.png" height="250">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-grid01.png" height="250">
 
 (Note: the directions for the circular arcs are chord directions.)
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
 
 ### Coding pattern for a traverse
 Each of the lines in the traverse are represented as `COGOLine` objects, and these are added to a `List<COGOLine>` in an ordered sequence.
@@ -1338,7 +1338,7 @@ var circularArcDef = new CircularArcDefinition
 lstCOGOLines.Add(COGOLineBuilder.CreateCOGOCircularArc(circularArcDef));//4
 ```
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-parcel01.png" height="350">
 
 The final three courses are all tangent circular arcs, and can be constructed using `TangentCurveDefinition` as follows:
 ```C#
@@ -1616,7 +1616,7 @@ In some land record documents internal angles are used at the bend locations whe
 Another application for a deflection angle is using a `0 degree` deflection from its previous course to define it as tangent. This is useful for defining a straight line exit tangent from a circular arc cogo line.
 The second parameter in the `CreateCOGOStraightLineByClockwiseDeflectionAngle` function is a boolean and set to `false` (not a backsight) to indicate the deflection is measured clockwise from the imaginary tangent line extended forward from the previous course.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-deflection-angle-lines.png" height="250">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-deflection-angle-lines.png" height="250">
 
 ```C#
 //Course: Clockwise deflection angle 90 degrees, 50.00'
@@ -1629,7 +1629,7 @@ If this same course is defined using a backsight deflection angle, then the code
 var deflectionLine = COGOLineBuilder.CreateCOGOStraightLineByClockwiseDeflectionAngle(270.0, true, 50.00);
 cogoLineList.Add(deflectionLine);
 ```
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-deflection-angle-lines-2.png" height="250">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/cogo-traverse-deflection-angle-lines-2.png" height="250">
 
 #### Courses and tangency
 Since a traverse is a series of COGO lines that are chained together, each course in a traverse has a relationship with the previous course in the sequence, and with the next course that follows it. This is relevant for defining and detecting tangency, and also for defining COGO using deflection angles. Deflection angle cogo lines are described in more detail in the previous section.

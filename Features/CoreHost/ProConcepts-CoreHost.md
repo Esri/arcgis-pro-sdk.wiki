@@ -49,11 +49,11 @@ This topic walks you through the procedure for configuring your app to run ArcGI
 
 **Backstage** Authorize ArcGIS Pro to work offline
 
-![Licensing options dialog](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-license.png)
+![Licensing options dialog](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-license.png)
 
 **ArcGIS Sign In** Sign me in automatically (for Named User License)
 
-![Sign me in automatically](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-signon.png)
+![Sign me in automatically](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-signon.png)
 
 ## Build a new CoreHost application
 
@@ -68,11 +68,11 @@ If you don't want to use the "ArcGIS Pro CoreHost application" project template,
 
 On the Build properties dialog box of your project, change the _Platform Target_ combo box to be **x64** (by default it will be Any CPU).
 
-![Visual Studio Build Settings](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-vs2022.png)
+![Visual Studio Build Settings](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/corehost-vs2022.png)
 
 In your code, add the ```[STAThread]``` attribute above the console's static ```Main(string[] args)``` method. The presence of the ```STAThread``` attribute forces the application's primary thread to initialize as an STA thread the first time the application does any interoperability work with COM (for example, via the first call to a type in ArcGIS.Core.dll).
 
-![STAThread](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
+![STAThread](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_CoreHost/tooltip.png)
 
 Initialize the ```Host``` class before accessing any types within the ArcGIS.Core assembly. To initialize the ```Host``` class, call its static ```Initialize``` method:
 

@@ -12,7 +12,7 @@ This ProGuide shows how to build a split button that contains a toggle button an
 
 This ProGuide will create a split button representation of the Editing mini toolbar tray button which is created in the Tray Button sample [here](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/TrayButtons).  
 
-![MiniToolbarPopup.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/MiniToolbarPopup.png "Mini Toolbar Tray Popup")
+![MiniToolbarPopup.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_MapAuthoring/MiniToolbarPopup.png "Mini Toolbar Tray Popup")
 
 The code for this add-in can be found at [SplitButton_ToggleAndCustomControl](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Framework/SplitButton_ToggleAndCustomControl). 
 
@@ -425,7 +425,7 @@ Finally open the config.daml file.  Change the `loadOnClick` attribute of the Sp
 
 Once the project builds successfully, open ArcGIS Pro and open a project with editable layers in the map.  Verify that there is a new split button on the Add-in tab on the ribbon.   Open the dropdown; it should look like this:
 
-![SplitButtonCustomControl.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SplitButtonCustomControl.png "Mini Toolbar Split Button")
+![SplitButtonCustomControl.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide_Editing/SplitButtonCustomControl.png "Mini Toolbar Split Button")
 
 
 Toggling the top half of the split button (the toggle) will change the visibility state of the editing mini toolbar.  

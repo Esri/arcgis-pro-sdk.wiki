@@ -373,7 +373,7 @@ var ge = ReportElementFactory.Instance.CreateFieldStatisticTextElement(reportFoo
 ##  Create a report from a custom report template
 A custom report template is a file with an extension of ".rptt" that defines the elements of a report. This file can be used to create a new report based on the pre-defined elements in it. A custom report template can be visualized in ArcGIS Pro as a report document view displaying any elements you added, and a reference to any fields, dynamic elements, or supplemental pages. Seen below is a screenshot of a custom report template that has been created using ArcGIS Pro. This custom report template contains a single datasource, and it has two text fields and one numeric field. 
 
-![ReportTemplateWithTokens](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/ReportTemplateWithTokensFull.png "Custom Report Templates")
+![ReportTemplateWithTokens](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/ReportTemplateWithTokensFull.png "Custom Report Templates")
 
 Starting with ArcGIS Pro 3.6, you can programmatically create a report from a custom report template using the public API. To create a report from a custom template programmatically, use the [CreateReport method overload](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33227.html) that accepts a report name (string) and the [ReportCustomTemplateDefinition](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic33218.html). 
 
@@ -478,7 +478,7 @@ The various report elements such as fields, headers, statistics, charts, maps, e
 **1. Fields, field headers and statistics**<br/>
 A custom report template defines the fields in the dataset and field name labels that will be displayed in the report. Fields and field labels can be added as a  "Single Field" or as "Multiple fields" to your report. There are 3 ways to add "Single Fields" as seen in the image below.  The 3 ways are: "Use element draw order for field index", "Specify field index" or "Name". Fields and field name labels defined in the custom report template can be modified programmatically only if they are created using "Specify Field Index" method. 
 
-![InsertFields](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/InsertFields.png "Adding Fields")
+![InsertFields](https://Esri.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/InsertFields.png "Adding Fields")
 
 When the "Specify Field Index" option is used to add a field and field name labels, you can specify the field and field name labels using the database index. The index is zero based.  The following table describes the filter options:
 
@@ -493,7 +493,7 @@ ArcGIS Pro creates dynamic text elements for these field and field name labels w
 
 Here is an image of a custom report template that defines two fields and their respective field titles. This template has been created to use the first text field and its title and the first numeric field and its title to generate a report. Notice the tokens used to define the fields and field titles in the custom report template image. These tokens are defined using the "Specify Field Index" option as described above.
 
-![ReportTemplateWithTokens](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/ReportTemplateWithTokens.png "Custom Report Templates")
+![ReportTemplateWithTokens](https://Esri.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/ReportTemplateWithTokens.png "Custom Report Templates")
 
 Refer to these tables below for the token naming conventions for fields and field headers:
 
@@ -660,14 +660,14 @@ The ReportSection contains a collection of child sections including:
 
 These five sections are available in the ReportSection by default. The ReportDetails section is where the attribute contents will be displayed.
 
-![UnGroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
+![UnGroupedReport](https://Esri.github.io/arcgis-pro-sdk/images///ProConcepts-Reports/UnGroupedReport.png "Un-grouped report")
 
 If the report is _grouped_ on an attribute, the following two sections also exist in the report:  
 
  * [ReportGroupHeader](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30855.html) 
  * [ReportGroupFooter](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic30849.html)
 	
-![GroupedReport](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
+![GroupedReport](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts-Reports/GroupedReport.png "Grouped report")	
 
 Summary statistics for a report are added to either the ReportFooter or the ReportGroupFooter sections. See [Sorting and Grouping data](#sorting-and-grouping-data) for how to group fields in a report and [Summary Statistics](#summary-statistics) for how to apply summary statistics.
 

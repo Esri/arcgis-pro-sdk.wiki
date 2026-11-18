@@ -34,7 +34,7 @@ The key coordinates for a dimension feature are the begin and end points, the di
 
 The begin and end dimension points define the dimension's measurement points. The dimension line point determines the height of the dimension line above the baseline. And the text point defines a custom text location.  In many situations the text point x and y are null, meaning that the text is at it's default location - the midpoint of the baseline. 
 
-![dimension](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Dimensions.png "Dimensions")
+![dimension](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Editing/Dimensions.png "Dimensions")
 
 ## Dimension Style Classes
 

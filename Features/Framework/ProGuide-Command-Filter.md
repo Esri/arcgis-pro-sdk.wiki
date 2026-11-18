@@ -10,7 +10,7 @@ IDE:           Visual Studio 2026, Visual Studio Code
 
 This guide demonstrates how to implement a "Customization Filter", a.k.a. "Command Filter". "Customization Filters" give developers the opportunity to limit or filter ArcGIS Pro DAML command functionality. Before any command defined in DAML is executed, the registered CustomizationFilters are consulted and any DAML command can either be disabled on the UI or prevented from executing once clicked.
 
-![CommandFilter](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Command-Filter/CommandFilter.png "Command Filter")
+![CommandFilter](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Command-Filter/CommandFilter.png "Command Filter")
 
 **In this Topic**  
  * Using [Command Filter](#command-filter) in your Add-in

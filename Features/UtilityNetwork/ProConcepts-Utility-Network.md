@@ -108,7 +108,7 @@ When calling these routines on a file or mobile geodatabase, the `ServiceSynchro
 
 This topic logically divides the API into nine sections. The following diagram provides a *functional* organization of the API. The API itself is a collection of classes and is not technically a layered architecture.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/un-api-organization.png "Organization of the utility network API")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/un-api-organization.png "Organization of the utility network API")
 
 * The [UtilityNetwork](#utilitynetwork-class) class is the root object that provides access to the utility network API.
 * The [Definition and schema](#definition-and-schema) section describes the classes and methods that provide information about the utility network schema.
@@ -120,7 +120,7 @@ This topic logically divides the API into nine sections. The following diagram p
 * [Network diagrams](ProConcepts-Network-Diagrams) allow you to query and edit network diagrams.
 * Finally, [Pro integration](#pro-integration) describes how the utility network API integrates with other parts of the Pro SDK.
 
-An object model diagram of the utility network API is provided [on the website](https://ArcGIS.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf).
+An object model diagram of the utility network API is provided [on the website](https://Esri.github.io/arcgis-pro-sdk/content/OMDs/Utility-Network-Object-Model-Diagram.pdf).
 
 ## UtilityNetwork Class
 
@@ -170,7 +170,7 @@ The `UtilityNetworkDefinition` class provides metadata information about the uti
 
 >For more information on the concepts implemented by these objects, see the Utility Network Concepts section of the online help.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/definition-and-schema-classes.png "Definition and schema classes")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/definition-and-schema-classes.png "Definition and schema classes")
 
 * The utility network is described by the [`UtilityNetworkDefinition`](#utilitynetworkdefinition-class) class. This class also serves as the central hub for the definition and schema classes.
 * Every utility network consists of one or more [domain networks](#domain-networks).
@@ -183,7 +183,7 @@ The `UtilityNetworkDefinition` class provides metadata information about the uti
 
 ### UtilityNetworkDefinition class
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/utilitynetworkdefinition-class-diagram.png "UtilityNetworkDefinition class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/utilitynetworkdefinition-class-diagram.png "UtilityNetworkDefinition class diagram")
 
 The `UtilityNetworkDefinition` class follows the same access pattern used by other [definition classes](ProConcepts-Geodatabase#definitions) in the geodatabase API.
 
@@ -214,7 +214,7 @@ Most of the methods on this class are described in the sections that follow. Add
 
 A domain network represents a type of utility service that an organization provides. Domain networks can represent different levels of the same utility resource, such as distribution and transmission levels for gas, water, or electricity. Domain networks can also represent multiple types of commodities, such as natural gas and electricity. In addition, every utility network contains a domain network for the structure network.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/domainnetwork-class-diagram.png "DomainNetwork class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/domainnetwork-class-diagram.png "DomainNetwork class diagram")
 
 Calling `UtilityNetworkDefinition.GetDomainNetworks` returns a read-only list of DomainNetwork objects. Calling `UtilityNetworkDefinition.GetDomainNetwork` returns the DomainNetwork object with a specific name.
 
@@ -230,7 +230,7 @@ Domain networks can return lists of network sources (`DomainNetwork.NetworkSourc
 
 Tiers model the hierarchy of how the network delivers a resource such as natural gas, electricity, or water. A tier typically represents a pressure or voltage level. For example, an electric distribution system can be subdivided into subtransmission, medium-voltage, and low-voltage levels and some types of analysis should be performed only within one of these levels. A tier can also represent parts of the network that can be isolated from one another such as a valve isolation zone in a pressure-based system. Tiers are useful because they allow you to constrain the valid row types for each tier, and they can also define the extent of network tracing analysis.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tier-class-diagram.png "Tier class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tier-class-diagram.png "Tier class diagram")
 
 Tier objects can be obtained with the `DomainNetwork.Tiers` property, which returns a list of all of the tiers on the DomainNetwork, or with the `DomainNetwork.GetTier` method, which returns a single tier by name.
 
@@ -276,13 +276,13 @@ Tier groups provide an extra level of organization for tiers inside hierarchical
 
 Tier groups can be obtained with the `DomainNetwork.TierGroups` property, which returns a list of all of the tier groups on the DomainNetwork.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tier-group-class-diagram.png "TierGroup class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tier-group-class-diagram.png "TierGroup class diagram")
 
 ### Network sources
 
 Utility networks are created from different sources of information. The most obvious are the structure feature classes (StructureLine, StructurePoint, and StructureBoundary) and the feature classes that are included with each domain network (Device, Line, Junction, Assembly, and SubnetLine). Other sources of information are the set of associations that have been created, and the system junctions that are automatically generated where needed. These sources of information are collectively known as network sources and are represented by the `NetworkSource` class.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networksource-class-diagram.png "NetworkSource class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networksource-class-diagram.png "NetworkSource class diagram")
 
 Network source objects can be obtained with the `GetNetworkSource()` and `GetNetworkSources()` methods on the UtilityNetworkDefinition class, as well as from the `NetworkSources` property on the DomainNetwork class. `GetNetworkSource()` is used to return a single NetworkSource by name, while `GetNetworkSources()` returns a list of all the network sources on the UtilityNetworkDefinition or DomainNetwork.
 
@@ -294,7 +294,7 @@ Finally, the `GetAssetGroup` and `GetAssetGroups` methods return the asset group
 
 There are two predefined fields on each table in a domain network and structure network that provide a two-level classification system in each table in a utility network. These type attributes allow you to define row types with specificity while limiting the number of tables, which is important for high performance of the utility network. Most configuration in the utility network is set at the asset type level.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/assetgroup-assettype-class-diagram.png "AssetGroup and AssetType class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/assetgroup-assettype-class-diagram.png "AssetGroup and AssetType class diagram")
 
 #### Asset group
 
@@ -336,7 +336,7 @@ The `AssetType` class supports a number of properties and methods that describe 
 
 Network attributes are values that are stored for each row in the underlying [network topology](#network-topology). The values are read from database attributes and are stored in the topology when it is validated. They can then be accessed directly from the topology without requiring an additional fetch of the corresponding database row, resulting in significant performance benefits when used with [tracing](#tracing). The same network attribute can be assigned to different tables. Some example network attributes are life cycle status, phase, and valve position.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networkattribute-class-diagram.png "NetworkAttribute class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networkattribute-class-diagram.png "NetworkAttribute class diagram")
 
 Network attribute objects can be obtained with the `GetNetworkAttribute` and `GetNetworkAttributes` methods on the `UtilityNetworkDefinition` class. `GetNetworkAttribute` returns a single network attribute by name, while `GetNetworkAttributes` returns a list of all the network attributes. They provide a number of properties that describe the network attribute. The `Assignments` property returns a list of NetworkAttributeAssignment objects. The `NetworkAttributeAssignment` class provides a mapping between network attributes and database fields. The `Type` property specifies the data type of the network attribute, [`NetworkAttributeDataType`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17440.html), which has `Date`, `Double`, `Long`, and `Short` types.
 
@@ -344,11 +344,11 @@ Network attribute objects can be obtained with the `GetNetworkAttribute` and `Ge
 
 A terminal configuration can be assigned to one or more asset types. The TerminalConfiguration objects in a system can be obtained using the `GetTerminalConfigurations()` method on the `UtilityNetworkDefinition` class. The `GetTerminalConfiguration()` method on an AssetType object returns the terminal configuration assigned to that specific asset type.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminal-configuration-class-diagram.png "TerminalConfiguration class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminal-configuration-class-diagram.png "TerminalConfiguration class diagram")
 
 The `TerminalConfiguration` class includes a `Terminals` property that returns a list of terminals.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminal-class-diagram.png "Terminal class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminal-class-diagram.png "Terminal class diagram")
 
 Each terminal is defined by an ID, a name, and an `IsUpstreamTerminal` property. This property returns whether this terminal is on the upstream side of a device. As you might expect, in source-based networks, upstream is toward the subnetwork controller. In sink-based networks, upstream is away from the subnetwork controller.
 
@@ -356,23 +356,23 @@ Each terminal is defined by an ID, a name, and an `IsUpstreamTerminal` property.
 
 Terminal configurations can contain one or more configuration paths, which specify a flow path through terminals. Configuration paths can only be specified for devices with fewer than five terminals. Configuration paths can specify whether flow through them is one-way or bidirectional.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configurationpath-class-diagram.png "ConfigurationPath class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configurationpath-class-diagram.png "ConfigurationPath class diagram")
 
 Each configuration path contains a set of `TerminalPath` objects, which designate a flow path between a pair of terminals. If the `Description` field is set to the hard-coded value "All", the TerminalPaths parameter will be empty, but there is an implied set of flow paths linking each terminal to every other terminal in the device.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminalpath-class-diagram.png "TerminalPath class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/terminalpath-class-diagram.png "TerminalPath class diagram")
 
 Consider the example of a bypass switch, which is used in conjunction with an electrical device such as a voltage regulator. In normal operation, the blades inside of a bypass switch are configured to allow power to flow through the voltage regulator (represented below as a circle with an 'x').  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-normal.png "Bypass Switch - Normal Operation")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-normal.png "Bypass Switch - Normal Operation")
 
 When the voltage regulator is taken out of service, the disconnect blades are opened and the bypass blade is closed, isolating the voltage regulator from electrical current.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-bypass.png "Bypass Switch - Bypass Operation")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-bypass.png "Bypass Switch - Bypass Operation")
 
 Drawn graphically, the terminal configuration looks like the following, where the green circles are the terminals on the bypass switch and the gray circles represent the voltage regulator.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-terminal-configuration.png "TerminalConfiguration for a Bypass Switch")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bypass-switch-terminal-configuration.png "TerminalConfiguration for a Bypass Switch")
 
 Using pseudo-code, the `TerminalConfiguration` object looks like the following:
 
@@ -394,7 +394,7 @@ TerminalPaths =
 
 When in this configuration, terminalA is connected to terminalC and terminalB is connected to terminalD.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configuration-path-normal.png "NormalOperation Configuration Path")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configuration-path-normal.png "NormalOperation Configuration Path")
 
 For *Bypass*, the configuration path looks like the following:
 
@@ -406,7 +406,7 @@ TerminalPaths =
 
 When in this configuration, terminalA is connected to terminalB.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configuration-path-bypass.png "Bypass Configuration Path")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/configuration-path-bypass.png "Bypass Configuration Path")
 
 The `ConfigurationPath` value for a given Device feature is stored in the `TerminalConfiguration` field on that feature, and is edited using normal geodatabase editing routines.
 
@@ -420,7 +420,7 @@ Rules define the associations that can be created from the different asset types
 
 The `UtilityNetworkDefinition.GetRules()` method returns a list of rules.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/rule-class-diagram.png "Rule class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/rule-class-diagram.png "Rule class diagram")
 
 Rules are composed of two or three rule element objects, which are accessed through the `RuleElements` property. The meanings of the rule elements vary depending on the type of rule:
 
@@ -442,7 +442,7 @@ The `Element` class represents a row in a utility network, plus a terminal (if a
 
 Elements are created using the `CreateElement()` factory methods on the `UtilityNetwork` class.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/element-class-diagram.png "Element class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/element-class-diagram.png "Element class diagram")
 
 If an `Element` object represents an edge and is being used as input for a trace, the `PercentAlongEdge` property can be used to specify the exact starting point along the edge (0.5 represents a starting point 50% along the edge, starting at the *to* junction).
 
@@ -542,7 +542,7 @@ The `UtilityNetwork` class contains methods that query and edit associations. Fo
 
 Associations are edited by using the [`AddAssociation()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28850.html) and [`DeleteAssociation()`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic28851.html) methods on the `UtilityNetwork` class. These methods take an [`Association`](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17474.html) object as a parameter.
 
- ![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
+ ![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-class-diagram.png "Association class diagram")
 
  The meaning of the `FromElement` and `ToElement` properties is described in the table below.
 
@@ -574,7 +574,7 @@ Certain data models make extensive use of non-spatial objects and associations. 
 
 The `TraverseAssociations()` method on the `UtilityNetwork` class provides information about [associations](#associations) and the field values of [elements](#element-class) involved in a traverse associations operation. It takes a set of starting [elements](#element-class) and a `TraverseAssociationsDescription` object as parameters to initiate the operation.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-description.png "Traverse associations description class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-description.png "Traverse associations description class diagram")
 
 The `TraverseAssociationsDescription` describes a direction (ascending or descending) and the depth for a traverse associations operation. The depth value determines the maximum number of hops through the association graph to traverse in a specified direction. By default, the depth is set to maximum for full traversal.
 
@@ -603,7 +603,7 @@ AdditionalFields = additionalFieldsToFetch
 
 The `TraverseAssociationsResult` class represents a collection of [associations](#associations) and the mapping between involved elements and their field name-values.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-result.png "Traverse associations result class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traverse-associations-result.png "Traverse associations result class diagram")
 
 ```
 // Get the traverse associations result from the starting element up to the depth defined in traverseAssociationsDescription
@@ -628,7 +628,7 @@ Each [tier](#tiers-and-tier-groups) of a [domain network](#domain-networks) cont
 
 The `SubnetworkManager` class contains a collection of subnetwork management methods. This object is obtained by calling the `GetSubnetworkManager()` method on the `UtilityNetwork` class.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/subnetwork-class-diagram.png "Subnetwork class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/subnetwork-class-diagram.png "Subnetwork class diagram")
 
 ### Life cycle of subnetworks and subnetwork controllers
 
@@ -640,7 +640,7 @@ As subnetworks are created, edited, and deleted, they transition between a compl
 
 A subnetwork is created by enabling a device as a subnetwork controller. This is accomplished through the  `EnableControllerInEditOperation()` extension method on the `SubnetworkManager` class. This method returns a Subnetwork object with a state of Dirty. `EnableControllerInEditOperation` takes an [Element](#element-class) as input. The Element must specify a terminal. For source-based domain networks, the terminal must not be an upstream terminal (as determined by `Terminal.IsUpstreamTerminal()`). For sink-based domain networks, the terminal must be an upstream terminal.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/radial-network.png "Radial Network R1")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/radial-network.png "Radial Network R1")
 
 The following code sample shows how to create a simple radial subnetwork. Note that you need to give both the controller and the subnetwork a name ("R1"). Most utilities will use the same name for both.
 
@@ -714,13 +714,13 @@ subnetwork.Export(exportResultJsonPath, subnetworkExportOptions);
 ```
 
 The following diagram shows the different subnetwork states and the operations used to move between states:
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/subnetwork-state-diagram.png "Subnetwork state diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/subnetwork-state-diagram.png "Subnetwork state diagram")
 
 #### Subnetworks with multiple subnetwork controllers
 
 Some kinds of subnetworks involve multiple controllers. One example is a mesh network in an electrical grid, which is defined by multiple network protector features.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/mesh-network.png "Mesh Network 'Esri Campus Mesh'")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/mesh-network.png "Mesh Network 'Esri Campus Mesh'")
 
 To set this up, the caller will call `EnableControllerInEditOperation()` for each subnetwork controller, passing in the same subnetwork name each time. Each controller must be given a unique name.
 
@@ -737,7 +737,7 @@ The life cycle generally works as described above. The main exception is that di
 
 #### Advanced case: Multifeed radial networks
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/multi-feed-radial-network.png "Multifeed radial network 'R2, R3''")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/multi-feed-radial-network.png "Multifeed radial network 'R2, R3''")
 
 Many utilities prefer to name their multifeed subnetworks by concatenating the names of the control devices that feed it. This must be done manually by passing in  “R2, R3” as an input argument as shown below.
 
@@ -748,7 +748,7 @@ subnetworkManager.EnableControllerInEditOperation(mediumVoltageMultifeedTier, el
 
 If a multifeed network is split into two, the original subnetwork controllers must be disabled and re-enabled with different names.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/splitting-multi-feed-radial-network.png "Splitting 'R2, R3' into 'R2' and 'R3''")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/splitting-multi-feed-radial-network.png "Splitting 'R2, R3' into 'R2' and 'R3''")
 
 ```csharp
 subnetworkManager.DisableControllerInEditOperation(elementR2);
@@ -823,7 +823,7 @@ Tracing entails identifying a subset of utility network elements that meet a spe
 
 ### Architecture of a trace
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-arch.png "Architecture of a trace")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-arch.png "Architecture of a trace")
 
 Many different classes work together to define and execute a trace:  
 
@@ -837,9 +837,9 @@ Tracers define the tracing algorithm to be used. `Tracer` is an abstract base cl
 
 Tracer objects are created using `TraceManager`. The `TraceManager` class is a central hub to the tracing portions of the API. TraceManager objects are obtained through a call to `UtilityNetwork.GetTraceManager()`.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tracer-classes.png "Tracer Class Hierarchy")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/tracer-classes.png "Tracer Class Hierarchy")
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-manager.png "Trace Manager")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-manager.png "Trace Manager")
 
 The `GetTracer<T>()` method on the `TraceManager` class returns a tracer of a specific type as shown in the following code:
 
@@ -879,7 +879,7 @@ Custom tracers are created by deriving from the `Tracer` abstract class.
 
 The `TraceArgument` class consolidates trace parameters. Different tracers, including custom tracers, may subclass `TraceArgument`. The base `TraceArgument` class contains properties for starting locations, barriers, filter barriers, result types, and a trace configuration.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceargument-class-diagram.png "TraceArgument class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceargument-class-diagram.png "TraceArgument class diagram")
 
 Starting locations are [Elements](#element-class) that specify the starting point of a trace, while barriers and filter barriers (both also Elements) prevent a trace from continuing.
 
@@ -934,9 +934,9 @@ using (TraceManager traceManager = utilityNetwork.GetTraceManager())
 
 The TraceConfiguration object contains all of the other inputs to a trace.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-configuration.png "Trace configuration")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/trace-configuration.png "Trace configuration")
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceconfiguration-class-diagram.png "TraceConfiguration class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traceconfiguration-class-diagram.png "TraceConfiguration class diagram")
 
 The properties in the TraceConfiguration object can be categorized as follows:  
 
@@ -978,7 +978,7 @@ As the tracer navigates through the network, conditions can be tested to stop tr
 
 Traversability is defined by a `Traversability` property on the `TraceConfiguration` class. This property contains a Traversability object.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traversability-class-diagram.png "Traversability class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/traversability-class-diagram.png "Traversability class diagram")
 
 The `TraversabilityScope` property determines whether the criteria are evaluated on edges, junctions, or both.  
 
@@ -992,15 +992,15 @@ There are two basic comparisons as follows:
 
 * The `NetworkAttributeComparison` class is based on comparison with a [network attribute](#network-attributes). This network attribute can be compared to a specific non-null value or a second network attribute.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networkattributecomparison-class-diagram.png "NetworkAttributeComparison class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/networkattributecomparison-class-diagram.png "NetworkAttributeComparison class diagram")
 
 * The `CategoryComparison` class checks the [asset type](#asset-type) of the row to establish if it implements a specific category.  
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/categorycomparison-class-diagram.png "CategoryComparison class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/categorycomparison-class-diagram.png "CategoryComparison class diagram")
 
 These filters can be combined using the `And` and `Or` classes to form more complex filters.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/conditional-expression-class-hierarchy.png "ConditionalExpression class hierarchy")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/conditional-expression-class-hierarchy.png "ConditionalExpression class hierarchy")
 
 The following code shows how to build a condition that stops when traversal encounters a row with a Lifecycle network attribute that contains a value other than InDesign or InService.
 
@@ -1028,7 +1028,7 @@ using (NetworkAttribute lifecycleNetworkAttribute = utilityNetworkDefinition.Get
 
 The final way to stop traversal is based on the results of a function. The `FunctionBarrier` class specifies that traversal will stop when the value of a [function](#functions) calculation is compared with a specific value.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-class-diagram.png "FunctionBarrier class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-class-diagram.png "FunctionBarrier class diagram")
 
 As the network is being traversed, the value of `Function` for the given network row is compared against the `Value` parameter using the provided `Operator`. If the comparison is true, further traversal is stopped.
 
@@ -1039,15 +1039,15 @@ The difference between local and global function values deserves more explanatio
 
 Here is another example. In the following diagram, the red junction is the starting point. Assume that all lines have a traversal value of 1, and the function barrier specifies that traversal stops when the value equals 2.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-example.png "Function barrier example")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-example.png "Function barrier example")
 
 Using global values, any of these could be returned depending on how the edges are ordered in the network topology.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-global-values.png "Function barrier using global values")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-global-values.png "Function barrier using global values")
 
 Using local values, the following result is returned:
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-local-values.png "Function barrier using local values")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-barrier-local-values.png "Function barrier using local values")
 
 Most applications will use local values. Note that the global value is the single value returned when specifying [functions](#functions) as return values as described in the next section.
 
@@ -1085,7 +1085,7 @@ Note that functions are calculated before [output filters](#output) are applied.
 
 Individual functions are implemented as subclasses of the `Function` abstract class.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-hierarchy.png "Function class hierarchy")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/function-hierarchy.png "Function class hierarchy")
 
 | Function | Description |
 | -----------| ---------|
@@ -1127,7 +1127,7 @@ There are a number of different ways to define filters. You can use any of the f
 
 Filters are defined by the `TraceConfiguration.Filter` property, which is an instance of the `Filter` class.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/filter-class-diagram.png "Filter class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/filter-class-diagram.png "Filter class diagram")
 
 The `Barriers`, `Scope`, and `FunctionBarriers` properties work the same way they do with [traversability](#traversability). The other two properties are described in the sections that follow.
 
@@ -1135,11 +1135,11 @@ The `Barriers`, `Scope`, and `FunctionBarriers` properties work the same way the
 
 There are cases where traces need to be aware that a network attribute is a bit set that controls traversability. Consider the following network, where phase is represented as a bit set network attribute (one bit per phase), and overhead electrical devices are represented with one device per phase.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bitset-network.png "Bit set network example")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bitset-network.png "Bit set network example")
 
 If you do an upstream trace from a starting point on the B-phase device with no special filter in place, the following results make sense from a graph-theory perspective. Electrically, of course, this is not the result you are looking for.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bitset-network-trace.png "Bit set network trace example")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/bitset-network-trace.png "Bit set network trace example")
 
 Setting the `Filter.BitsetNetworkAttribute` property allows the trace to return the correct results for upstream, downstream, and loop traces.
 
@@ -1151,7 +1151,7 @@ The type of features to be returned can be specified by a set of Category string
 
 The nearest neighbor filter is defined by the `NearestNeighbor` class, which is assigned to the `Filter.NearestNeighbor` property.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/nearest-neighbor-class-diagram.png "NearestNeighbor class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/nearest-neighbor-class-diagram.png "NearestNeighbor class diagram")
 
 #### Output
 
@@ -1173,7 +1173,7 @@ A propagator defines how a network attribute is propagated along a traversal and
 
 The standard example is electric phase propagation where open devices along the network will restrict some phases from continuing along the trace.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/propagator-class-diagram.png "Propagator class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/propagator-class-diagram.png "Propagator class diagram")
 
 Propagator values are computed as a preprocess step before the main trace occurs. Starting at each subnetwork controller, the propagator uses `PropagatorFunction` and `NetworkAttribute` to calculate a value at each element.
 
@@ -1250,7 +1250,7 @@ IReadOnlyList<Result> traceResults = tracer.Trace(traceArguments);
 
 `Result` is an abstract class. One distinct subclass exists for each member of the `ResultTypes` enum.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/result-class-hierarchy.png "Result class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/result-class-hierarchy.png "Result class diagram")
 
 The `Result` base class has a single property. If the `TraceConfiguration.Filter` object contained a `NearestNeighbor` object, the `NearestNeighborResult` property returns whether or not the correct number of rows were returned.
 
@@ -1581,7 +1581,7 @@ This section includes information about how to edit utility networks in ArcGIS P
 
 The `EditOperation` class has been extended with methods to create and delete associations. New overloads to `EditOperation.Create()` and `EditOperation.Delete()` take association description objects. These objects describe a connectivity, containment, or structure attachment association to create or delete.
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-description-class-diagram.png "Association Description class")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/association-description-class-diagram.png "Association Description class")
 
 As shown in the class diagram above, association description objects are created with RowHandle objects. The `RowHandle` class describes a row that is involved in creating or deleting an association. Row handles can be created using the following inputs:
 
@@ -1591,7 +1591,7 @@ As shown in the class diagram above, association description objects are created
 * Row
 * RowToken (described in the [following section](#creating-features-and-associations-in-the-same-edit-operation))
 
-![](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/rowhandle-class-diagram.png "RowHandle class diagram")
+![](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_UtilityNetwork/rowhandle-class-diagram.png "RowHandle class diagram")
 
 Creating an association description with `RowHandle` requires the global IDs of both features. Creating a RowHandle with only an ObjectID could cause an additional query to fetch this GlobalID. Therefore, using the other constructors is preferred.
 

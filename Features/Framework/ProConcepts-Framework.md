@@ -169,12 +169,12 @@ Plugin Datasource was a pattern first released in ArcObjects to allow 3rd partie
 
 The underlying Geodatabase structure of a plugin is explained in [ProConcepts Plugin Datasource](ProConcepts-Plugin-Datasources) and a step-by-step guide on how to implement a Plugin Datasource is explained in [ProGuide Plugin Datasource](ProGuide-Plugin-Datasources). The Pro SDK, since 2.3, provides a project template, **in C# only**, for generating a Plugin Datasource .csproj from scratch.
 
-![plugin-template-vs2019.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
+![plugin-template-vs2019.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/plugin-template-vs2019.png)
 
 
 Custom plugin data sources are implemented **entirely in .NET**. They have a .esriPlugin extension and are deployed to the same well-known folder location as "regular" Pro add-ins with one exception. Whereas Pro addins are copied to a versionless "ArcGISPro" folder, the default plugin deployment folder _is_ versioned (ArcGISPro2.4, ArcGISPro2.5, ArcGISPro2.6, ...). However, plugins still have the same loading characteristics as regular addins - such as previous versions will be loaded by later versions of Pro, Pro assembly references are automatically forwarded, latest version of a plugin wins, etc. The versioned default deployment folder is an idiosyncrasy of the way plugins are loaded in Pro.
 
-![DefaultAddinFolder.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
+![DefaultAddinFolder.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/DefaultAddinFolder.png)
 
 Plugins are loaded by the native (c++) code of Pro and the native code uses versioned addin folders (same as was with Arcobjects 10x) to discover addins (or "plugins", as in this case). Plugins are loaded by native code to allow them to integrate with both managed _and_ native clients though this is an implementation detail that is not important for implementing or interacting with plugins in your addin code. Managed clients include the Pro application itself as well as 3rd party addins. Native code integration is restricted to the Pro application c++ tier to allow it to integrate with a feature class or table generated from the plugin data source (note: 3rd parties **_always_** interact with Pro plugins via .NET). As plugins are loaded by the native tier of Pro they do not show up in the Addin Manager tab on backstage. Consult [ArcGIS Pro Plugin Registry Keys](ArcGIS-Pro-Registry-Keys#pro-plugin-registry-keys) for the Plugin specific user and machine settings.
 
@@ -182,7 +182,7 @@ Custom plugin data sources outwardly appear as Geodatabase feature classes and t
 
 Plugins contain a `Config.xml` **not** a `Config.daml`. Daml elements (buttons, tools, dockpanes, menus, property sheets, etc) cannot be added to a plugin. They are not supported. Plugins are headless and contain the custom plugin data source implementation only. Attempting to add a button, tool, dockpane, etc or other daml element to a plugin project via the SDK item templates will result in an error "Invalid ArcGIS Pro add-in project". 
 
-![PluginErrorMessage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
+![PluginErrorMessage.png](https://Esri.github.io/arcgis-pro-sdk/images/Common/PluginErrorMessage.png)
 
 Within the plugin itself, only the Pro ArcGIS.Core APIs can be accessed (with regards to the Pro assemblies). Attempting to access class instances from the `ArcGIS.Desktop.xxxxx` extension APIs will crash the Pro application. `ArcGIS.Desktop.xxxxx` extension API dll references should not be added to Plugins to include the Pro SDK NuGet. Accessing a plugin (e.g. to create a layer, query to retrieve rows from the plugin, etc) requires a separate, Pro addin that instantiates the plugin via the `ArcGIS.Core.Data` API. Consult the [Simple Point Plugin](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Plugin/SimplePointPluginTest) sample for a fully implemented plugin and addin that illustrate this pattern.
 
@@ -204,7 +204,7 @@ Please refer to the [ProConcepts Advanced Topics, Side by Side Loading to Resolv
 
 To display an End user license agreement (EULA) when an Add-in or a Configuration is being installed, add your EULA information to the root of the add-in .csproj or .vbproj as a EULA.rtf file. The file must be an rtf. It must be named "EULA". Set the Build Content property of the Eula.rtf to Content. When the add-in is installed using RegisterAddin.exe (as opposed to simply copying it) the EULA file will be extracted from the Add-In metadata and displayed in the Esri ArcGIS Add-In installation utility dialog. The end user will have to click the "I agree" check box in order to enable the "Install Add-In" button and proceed with your installation
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/eula-addin-install-en.png" width="50%">
 <br/>
 <br/>  
 
@@ -491,11 +491,11 @@ Add-in developers wanting to implement proprietary licensing logic can do so by 
 
 Add-ins that implement the configurable extension pattern in Pro are shown on the licensing tab on the ArcGIS Pro application backstage as an External Extension.
 
-![Licensing_1_Backstage.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
+![Licensing_1_Backstage.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre1.png "Licensing backstage")  
 
 When a user attempts to enable a configurable extension from backstage, the 3rd party developer can execute custom licensing code via `IExtensionConfig` (same as at 10x) to determine whether or not the enabling action is authorized.
 
-![Licensing_2_Enabled.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
+![Licensing_2_Enabled.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LicensingPre2.png "Click to enable") 
 
 Implementing a configurable extension for you Add-in is a two step process:
 
@@ -506,7 +506,7 @@ The `<extensionConfig .../>` DAML element controls the content of the licensing 
 
 For example, the DAML shown below results in the following External Extension list entry:
 
-![Licensing_3_Extension.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
+![Licensing_3_Extension.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Licence-your-add-in/LIcensing_3_Extension.png "Licensing Extension") 
 
 Notice that the extensionConfig  `hasExtendedInfo` attribute is set to true. This tells Pro that the Add-in has an `IExtensionConfig` implementation on the Add-in Module. Failure to set the `hasExtendedInfo` attribute to true means that any `IExtensionConfig` implementation on your Add-in Module will be ignored. Add-ins with an `<extensionConfig ... hasExtendedInfo="false"/>` element in the DAML are listed on the licensing tab as permanently enabled (and they cannot be disabled).
 
@@ -680,7 +680,7 @@ To register a DAML command (such as a button) within a Pro category use the `cat
 
 At runtime, the editor will scan its construction tool categories (for point, polyline, polygon, etc.) and add instances of the construction tools it finds to the appropriate construction tool palettes on the create features dockpane. This use of categories allows Pro to dynamically configure various of its menus and options depending on which commands it finds registered in which categories.
 
-![Editor construction tool sample](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ConstructionToolOptions_1.png)
+![Editor construction tool sample](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ConstructionToolOptions_1.png)
 
 
 A particular category may also allow participants in the category to provide custom data in the form of a `<content .../>` xml subelement. What that custom data is and its format is _category dependent_. Returning to our Editor construction tool example, construction tool commands can provide a `toolOptionsID` via the (category) "content" subelement. The Editor will launch (your) construction tool options view (assuming you provided one) using the provided `toolOptionsID` to lookup the view in its `esri_editing_tool_options` category. The DAML entry in the Config.daml looks similar to this:
@@ -732,7 +732,7 @@ If the content being registered consists of a "ViewModel-View" pair as is the ca
 
 When the buffered line tool is activated on the create features dockpane its `esri_editing_tool_options` embeddable control is activated by the editor allowing users to type in a specific buffer distance:
 
-![Editor construction tool sample](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ConstructionToolOptions_2.png)
+![Editor construction tool sample](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ConstructionToolOptions_2.png)
 
 #### Custom Categories
 Developers can make their own categories in DAML and can register their own components within them. First the custom category is declared in the DAML. The category is **purely declarative** — it has **no active portion (code behind)**. The following DAML fragment shows an example category declaration for a category called "ProjectContainers":  
@@ -818,7 +818,7 @@ Two fully worked examples of custom categories are available in the Pro SDK Samp
 
 Backstage is a full-screen user interface view that exposes additional functionality for the application and current project. Backstage consists of tabs and buttons. Each tab is scoped to a particular task and presents its own user interface. Buttons are simply commands that perform an operation and have no additional user interface in the backstage.  
 
-![BackstageNew.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
+![BackstageNew.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/BackstageNew.png "Backstage tabs and buttons")  
  
 Backstage tabs are also contextual and will appear disabled if they specify a condition that has not been satisfied.  
 
@@ -847,11 +847,11 @@ A Gallery is a control that displays a collection of related items or commands o
 
 The following image shows the Basemap drop-down gallery:  
 
-![Basemap2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
+![Basemap2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Basemap2.png "Basemap drop-down gallery")  
 
 Galleries can present a condensed grid on the ribbon using the in-line gallery representation. The items presented in this fashion are often either the most common or most recently used items depending on the implementation. The following image shows the Layer Templates in-line gallery:  
 
-![LayerTemplates2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
+![LayerTemplates2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/LayerTemplates2.png "Layer Templates inline gallery")  
 
 The actual contents of a gallery are populated at run time. Relatively static aspects such as the caption, drop-down image, item size constraint, ToolTip, and so on, are specified declaratively. The *itemSizeString* is used to specify the maximum width of items displayed in the gallery.
 
@@ -1126,7 +1126,7 @@ Now, whenever the context menu is requested via the UI (e.g. right click on this
 
 A shortcut key can be assigned to an item on context menu through DAML using the "keytip" attribute. It is usually one of the letters of the menu item's caption. When the context menu pops up, the first matching letter of the caption will be underlined. When the key is pressed, the corresponding command will be invoked. Note that collision should be avoided when defining keytips for items on the same context menu.
 
-![KeyTipShortcut.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
+![KeyTipShortcut.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/context-menu-item.png "Context Panes")  
 
 ```xml
 <menus>
@@ -1144,7 +1144,7 @@ A shortcut key can be assigned to an item on context menu through DAML using the
 
 Context menus can access context ("what is selected") from the Catalog Pane, Catalog View, and the Contents pane (a.k.a "TOC"). The Contents pane provides context only for maps and scenes. Layout context is not currently supported.
 
-![ContextPanes.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
+![ContextPanes.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ContextPanes.png "Context Panes")  
 
 To get the catalog context, first retrieve the active window from the framework application. This will be whichever dockpane or view pane currently has focus. Cast the window to `IProjectWindow` (using "as"). If the active window is either the Catalog Pane or a Catalog View, the cast will succeed otherwise the window will be null. 
 
@@ -1185,7 +1185,7 @@ Split buttons group related buttons together. The associated group is displayed 
 
 Once a control is selected from the drop-down list, it becomes the active control in the split button. Split Buttons can contain either simple button controls, menus, dynamic menus or galleries.
 
-![Paste.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
+![Paste.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Paste.png "Framework_Guide Paste.png")   
 
 ```xml
   <splitButtons>
@@ -1204,7 +1204,7 @@ Once a control is selected from the drop-down list, it becomes the active contro
 ```
 Instead of a collection of less commonly used buttons, split buttons can instead present a gallery. The first element is still a button. As you’ll see later, galleries can additionally present their own menu of buttons.  
 
-![gallery1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
+![gallery1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/gallery1.png "Split buttons")  
 
 ```xml 
   <splitButtons>
@@ -1261,7 +1261,7 @@ Most controls support multiple sizes in the ribbon. For example, a button can re
 
 The following image shows three buttons (in red squares) in the three supported sizes:  
 
-![Ribbon2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
+![Ribbon2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Ribbon2.png "Button sizes")  
 
 ```xml
 
@@ -1338,7 +1338,7 @@ When the application ribbon is in simplified mode, controls draw using the small
         </group>
 ```
 
-![simplifiedRibbon.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/simplifiedRibbon.png "Simplified Mode")  
+![simplifiedRibbon.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/simplifiedRibbon.png "Simplified Mode")  
 
 
 #### Button
@@ -1625,7 +1625,7 @@ If you just want to add a string to the ribbon, you can use LabelControl.
                 caption="the quick brown fox jumps over the lazy dog" 
                 hasTwoLines="true"/>
 ```
-![AddinTab2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
+![AddinTab2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/AddinTab2.png "LabelControl")  
 
 
 #### Spinner
@@ -1650,7 +1650,7 @@ Spinners do not support delay loading with *loadOnClick*, they are instantiated 
     </tooltip>
   </spinner>
 ```
-![Spinner.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
+![Spinner.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Spinner.png "Spinner")  
 
 Spinner controls are implemented by deriving from the Spinner base class.
 
@@ -1757,7 +1757,7 @@ All dock panes must derive from the *DockPane* base class which in turn inherits
 
 The framework supports multiple panes, allowing users to display and interact with multiple subjects. Only one pane can be active at a time. The active pane establishes what is available on the ribbon; switching between different panes can result in changes to what tabs and controls are available. The active pane represents what the user is working with at any given time and therefore provides the primary context for the application. You can open many panes at the same time, and they can be grouped, tiled (horizontally or vertically), or floated - but only interactively. Panes cannot be placed programmatically.   
 
-![DockPane2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
+![DockPane2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/DockPane2.png "Multiple panes")  
  
 Panes are declared within a panes collection element:  
 
@@ -1817,14 +1817,14 @@ var customPane = FrameworkApplication.Panes.Create(...);
 customPane.GroupID = "My Custom Pane";
 ```
 
-![PaneNumbering.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
+![PaneNumbering.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/PaneNumbering.png "Pane numbering")  
 
 
 ### Property sheet and page
 
 Property sheets hold a collection of individual unrelated property pages. Each page contains controls for setting a group of related properties. A property sheet can be shown modal or modeless. 
 
-![Layerproperties2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
+![Layerproperties2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Layerproperties2.png "Property sheet and pages")   
 
 By default Property Sheets have their own unique size and position, but by setting the `instanceID` attribute one can group Property Sheets to share the same size and position.
 
@@ -1864,7 +1864,7 @@ ArcGIS Pro uses the ribbon paradigm popularized by newer versions of Microsoft O
 
 Each tab is composed of one or more groups, small rectangular regions having a caption and containing one or more controls. The representation of controls within groups varies depending on how frequently the control is expected to be used, and it is configured declaratively in the DAML. Frequently used controls should be large and obvious, while less frequently used tools should be smaller. In addition, controls are typically paired with a caption to make their function more obvious.  
 
-![Tabs2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
+![Tabs2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Tabs2.png "Tab")  
  
 Groups can optionally support a “dialog launcher” button—a small link widget located next to the group caption—which is used to bring up a dialog box where more obscure functions can be accessed. This is specified using the *launcherButtonID* attribute. Groups are declared as lists of controls within a *groups* container element.  
 
@@ -1959,7 +1959,7 @@ Like controls, a tab’s relevance can be governed using a condition. The condit
 
 Collections of related tabs can be grouped together to improve clarity. These collections are called tab groups. On the ribbon displayed below, there is a tab group containing three tabs:   
 
-![TabGroup.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
+![TabGroup.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/TabGroup.png "Tab group")  
 
 Tab groups are declared within a *tabGroups* collection element and consist of an id. Tabs are associated with a tab group using the *tabGroupID* attribute. Previously at 2x the tab groups supported a caption and a background color, now they have a background color of Esri_White.
 
@@ -2023,13 +2023,13 @@ size can be one of the following:
 | MediumThenSmallWhenSmall            | Child controls use a Medium variant size when the ribbon size is *Large* or *Medium*. They change to a *Small* variant size the ribbon size is *Small*.   																																				| 
 
 Large  
-![subGroups2_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
+![subGroups2_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups2_new.png "Subgroups")
 
 Medium  
-![subGroups3_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
+![subGroups3_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups3_new.png "Subgroups")
 
 Small   
-![subGroups4_new.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
+![subGroups4_new.png](https://Esri.github.io/arcgis-pro-sdk/images/RibbonTabsandGroups/subGroups4_new.png "Subgroups")
 
 Multiple subgroups can be declared within a group. 
 ```xml
@@ -2092,7 +2092,7 @@ In the DAML code snippet below, 3 groups are defined.  The group element with id
         ...
 ```
 
-![sizePriorities](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
+![sizePriorities](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/sizePriorities.PNG "sizePriorities")
 
 ### Toolbar
 
@@ -2158,7 +2158,7 @@ Custom toolbars are defined within the new `<customToolbars>...</customToolbars>
   </panes>
 ```
 
-![CustomtoolbarsOnCustomPane.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPane.png)
+![CustomtoolbarsOnCustomPane.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPane.png)
 
 Refer to the [ProGuide Custom toolbars for view panes](ProGuide-Custom-toolbars-for-view-panes) for more details.
 
@@ -2183,7 +2183,7 @@ This DAML example shows the definition for the geodatabase "New Feature Class" w
   </wizards>
 ```
 
-![wizard](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
+![wizard](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Wizard1.png "Wizard")
 
 Use the static `FrameworkApplication.ShowWizard` method to open a wizard. Pass the id as well as any data you want the pages to work with. If the wizard is cancelled, false is returned; Finish returns true.
 
@@ -2211,7 +2211,7 @@ The "Command Search control" located next to the applciation title in ArcGIS Pro
 
 In the screenshot below, "Create Multi-Point Graphics" button has been added to the SDK tab on Pro's ribbon using an add-in. The button control is listed in the Command Search control's result when a search string (DAML button ID in this case) is supplied to the control. _**Note:**_ The plugin's DAML ID, Caption or Tooltip can be used as search strings in the Command Search control.
 
-![command-search.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
+![command-search.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/command-search.png)
 
 To exclude commands from appearing in the Command Search results, use the daml attribute `hidden="true"`. This is an optional attribute, the default value is "false". Button and tools created by an add-in are automatically "discoverable" by the Command Search control.
 
@@ -2230,7 +2230,7 @@ Refer to the [Pro Guide Command Search](ProGuide-Command-Search) for more inform
 ### Suggested Commands
 When focus is initially shifted to within the Command Search control by clicking or tabbing into it, recently used commands and a composite list of suggested commands are visible. The suggested items listed will vary depending on the currently active tab. 
 
-![suggested-commands2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands2.png)
+![suggested-commands2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/suggested-commands2.png)
 
 The list of suggested commands is determined at runtime rather than statically using DAML in order to provide a more appropriately tuned list to the state the application is within. Each ribbon tab is declared within the scope of a module, and it is the parent module that determines the suggested command list. While a particular tab may contain groups associated with a diverse array of functionality (associated with other modules), it remains the responsibility of the module that initially _declared_ the tab to act as a representative of all the groups and provide an appropriate list.
 
@@ -2281,7 +2281,7 @@ xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembl
      </frameworkControls:BurgerButton>
 ```
 
-![burgercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
+![burgercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/burgercontrol.png "Burger button control")
 
 ### DateTimePicker Control
 
@@ -2304,7 +2304,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![CircularAnimation](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
+![CircularAnimation](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/circular-animation.png "Circular Animation control")
 
 ### Info button
 
@@ -2317,7 +2317,7 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 
 ```
 
-![InfoButton](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
+![InfoButton](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/info-button.png "Info Button control")
 
 ### Message label
 
@@ -2331,7 +2331,7 @@ Content="Please enter an integer" Width="300" Visibility="Visible" />
 
 ```
 
-![MessageLabel](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
+![MessageLabel](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/MessageLabel.png "Message Label control")
 
 
 ### Search textbox
@@ -2343,24 +2343,24 @@ xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.
 <controls:SearchTextBox InfoText="Search features" SearchMode="Manual" 
     Search="SearchTextBox_Search" Width="200"/>
 ```
-![SearchTextBox-Manual](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
+![SearchTextBox-Manual](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-manual.png "Search Text box: Manual")
 
 ```xml
 xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
 <controls:SearchTextBox InfoText="Search features" SearchMode="Auto" ShowHistory="True" Search="SearchTextBox_Search" Width="200" />
 ```
 
-![SearchTextBox-Auto](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
+![SearchTextBox-Auto](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/searchtextbox-auto.png "Search Text box: Auto")
 
 ### TabIndicator
 
 Pro uses the TabIndicator [topic20582.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic20582.html) on its content panes to display a collection of images. These images are presented in a horizontal view at the top of the dockpane with a custom indicator embellishment.  You can click on the images to view the options for that choice.
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/ProSubPanelIndicator.png" width="40%">
 
 You can create your own content panes (Dockpane, etc..) and include the TabIndicator custom control to get the same look and feel as ArcGIS Pro.  The TabIndicator will display your collection of items with the images.  
 
-<img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
+<img src="https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/CustomSubPanelIndicator.png" width="40%">
 
 
 ```xml
@@ -2398,7 +2398,7 @@ The [waiting cursor control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-r
 ```
 
 
-![WaitingCursor](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
+![WaitingCursor](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/custom-controls/waitingcursor.png "Waiting cursor")
 
 ### WebViewBrowser control
 
@@ -2646,7 +2646,7 @@ internal class CheckoutButton : Button
 
 A message box similar to the following would be shown. It's exact content would be determined by your individual concurrent licensing setup:
 
-![checkout_msg.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
+![checkout_msg.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/checkout_msg.png "Checked out licenses")   
 
 ### Undo/Redo framework
 
@@ -2914,11 +2914,11 @@ Note: You can optionally change the drag adorner, which is a transparent image t
 
 The Quick Access Toolbar (QAT) is a small, customizable toolbar that exposes a collection of commands that are specified by the application or selected by a user. The toolbar appears by default in the top-left corner of the application but users can move it below the ribbon. The QAT also has a pull-down menu where users can hide (or show) commands on the toolbar.
 
-![QAT1.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
+![QAT1.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT1.png "Quick Access Toolbar")   
 
 The QAT is modified interactively via the **Customize Quick Access Toolbar** QAT menu. Selecting "More Commands..." opens the Project Options property page from which you can select additional commands to be added to the QAT or remove existing ones.
 
-![QAT2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
+![QAT2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/QAT2.png "Quick Access Toolbar2")
 
 The QAT cannot be modified via DAML though it is possible to modify the QAT within a Configuration by overriding its [ConfigurationManager.OnCreateQuickAccessToolbar](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic22373.html) callback. Please refer to the [ProConcepts Configurations OnCreateQuickAccessToolbar](ProConcepts-Configurations#oncreatequickaccesstoolbar) for more information.
 
@@ -2953,7 +2953,7 @@ With ArcGIS Pro 3.1, more complex content can be rendered within the toast notif
 
 ```
 
-![toast.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
+![toast.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/toast.png "RTF Toast notification")   
 
 #### Notifications dockpane
 
@@ -2961,9 +2961,9 @@ The Notifications dockpane provides a central place for users to see application
 Notifications are organized into two categories: Application and Project. To submit a notification to the Notifications Dockpane, use the `ArcGIS.Desktop.Framework.NotificationItem` class, [topic18271](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18271.html), and add the NotificationItem to the `ArcGIS.Desktop.Framework.NotificationManager` via `NotificationManager.AddNotification()`, [topic18300.html](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic18300.html).  NotificationItems can specify a message, a longer detailed message, an image, a date, an action (i.e. a callback), and even a context menu item. The custom callback (if specified) controls what happens when a notification is clicked.  
 When a notification is received by the NotificationManfager, the Notifications button in the upper-right corner of the Pro application has a blue dot indicating that notifications are available. Clicking on the button will show the Notification dockpane if it is not already visible. Refer to [ArcGIS Pro Notifications](https://doc.esri.com/en/arcgis-pro/latest/help/projects/arcgis-pro-notifications.html).
 
-![Notifications2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
+![Notifications2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications2.png "Notifications button")   
 
-![Notifications.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
+![Notifications.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/notifications.png "Notifications dockpane") 
 
 This code example creates a project-level notification item and a custom `delegate` for when the notification item is clicked. When the notification item is clicked, the delegate will be invoked (showing a message box in this particular case).
 
@@ -3094,7 +3094,7 @@ Esri engineers have placed a high priority on making ArcGIS Pro as easy to progr
 
 In most cases, add-in developers should only need to contend with two threads: the user interface thread, and a single specialized worker thread provided by the application. Internally, ArcGIS Pro uses a large number of threads for purposes including rasterization, graphics rendering, data loading, and select geoprocessing algorithms that leverage parallelism to speed computation. To keep all of these activities running smoothly and without conflicts requires a considerable amount of coordination and associated complexity; for this reason, these threads are entirely internal and isolated from developers within the implementation of the public SDK.  When a method in the public API is called, the internal implementation may—when applicable—split the operation up and delegate fragments to one or more of these specialized internal threads, or queue operations that will ultimately be executed within an external process or web service.  
 
-![Threadingmodel.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
+![Threadingmodel.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/Threadingmodel.png "ArcGIS Pro internal threading model")  
 
 #### Tasks and the task asynchronous pattern
 
@@ -3556,7 +3556,7 @@ The broadcast message API, provided by the Pro framework, allows message strings
 
 Messages consist of a channel, a message ID (user defined integer), and a message string. Subscribers will only receive messages associated with the channel (or channels) they have subscribed to. Developers define their own channels. 
 
-![Broadcast2.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
+![Broadcast2.png](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_Framework/broadcast2.png "Broadcast channel") 
 
 Messages are broadcast asynchronously, and can be both published and subscribed from any thread within the Pro process.  The process that publishes a message will not receive that same message (only other processes that are subscribed to the channel).  You cannot return information from Publish, but a subscriber can reply with its own message to accomplish two way, asynchronous communication.  
 

@@ -103,7 +103,7 @@ Once defined, a custom toolbar reference can be added to a view/pane declaration
 ```
 The screenshot below shows the resulting custom pane and its referenced custom toolbar (without and with a custom burger button menu - controlled by the toolbar `extendedMenu="....."` attribute value - if present):
 
-![CustomtoolbarsOnCustomPane.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPane.png)
+![CustomtoolbarsOnCustomPane.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPane.png)
 
 and the same custom toolbar with a Burger button menu via its `extendedMenu="....."` attribute value:
 
@@ -134,7 +134,7 @@ and the same custom toolbar with a Burger button menu via its `extendedMenu="...
     </panes>
 ```
 
-![CustomtoolbarsOnCustomPaneBurgerButtonMenu.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneBurgerButtonMenu.png)
+![CustomtoolbarsOnCustomPaneBurgerButtonMenu.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneBurgerButtonMenu.png)
 
 ### Stacking Custom Toolbars
 
@@ -160,7 +160,7 @@ When two or more custom toolbars are added to a pane, they will be 'stacked'. Th
    </panes>
 ```
 
-![CustomtoolbarsOnCustomPaneStacked.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneStacked.png)
+![CustomtoolbarsOnCustomPaneStacked.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneStacked.png)
 
 ### Docking Custom Toolbars
 
@@ -184,7 +184,7 @@ Toolbars can be docked to any of the four sides of the view - `Left, Right, Top,
    </panes>
 ```
 
-![CustomtoolbarsOnCustomPaneDocked.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneDocked.png)
+![CustomtoolbarsOnCustomPaneDocked.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnCustomPaneDocked.png)
 
 ## Add Custom Toolbars to an Existing Pane
 
@@ -214,7 +214,7 @@ The DAML code snippet below illustrates the addition of two custom toolbars to t
 </updateModule>
 ```
 
-![CustomtoolbarsOnExistingViews.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnExistingViews.png)
+![CustomtoolbarsOnExistingViews.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomtoolbarsOnExistingViews.png)
 
 ## Adding Controls to Existing Custom Toolbars
 
@@ -256,4 +256,4 @@ Here is a code snippet that shows modifying the custom toolbar referenced on the
 
 Here is the resulting "customization" shown on the editing toolbar on the attribute pane:
 
-![CustomSystemToolbar.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomSystemToolbar.png)
+![CustomSystemToolbar.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuideCustomToolbars/CustomSystemToolbar.png)

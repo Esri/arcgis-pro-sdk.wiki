@@ -47,7 +47,7 @@ A project can contain multiple maps, either 2D or 3D, and each defines the colle
 
 There can be multiple map views open at a given time, but there can only be one active map view. The active map view will set the context for the ribbon and many of the dock panes in the application. For example, the map Contents pane will reflect the layers of the active map view's map. The instance of the active map view can be accessed via the static [Active](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12030.html) property on [MapView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11943.html). The active property will return null if there is no active map view. This is useful when writing commands designed to interact with the active map.
 
-![Active Map View](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/ActiveMapView2.png)
+![Active Map View](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/ActiveMapView2.png)
 
 Drawing mode of 3D map views can be set via the [SetSceneDrawingMode](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19524.html) method. The scene drawing mode can be either perspective or isometric. Default drawing mode is perspective and new 3D map views always open in perspective mode. Scene's field of view angle can be changed using the [SetFieldOfView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic19523.html) method.
 
@@ -86,7 +86,7 @@ The camera serves as a tool to display the world or map, and it can be moved thr
 
 The virtual camera is your window to the map. Much like a physical camera you can manipulate in the real world, the ArcGIS Pro virtual camera is moved around to view the map (in both 2D and 3D). The movement of the camera is done in coordinates of the map or the 3D axis system (X, Y, and Z).
 
-![Camera in a 3D Scene](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/Camera1.png)
+![Camera in a 3D Scene](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/Camera1.png)
 
 ### Viewing modes
 Both 2D and 3D properties are available on the camera object. If the map view's [ViewingMode](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12037.html) is Map, you can set 2D properties. If the [ViewingMode](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic12037.html) is SceneGlobal or SceneLocal, you can set 3D properties.
@@ -97,7 +97,7 @@ In 2D, the camera defines its viewing location using X and Y. The values are in 
 ### 3D camera
 In 3D, the camera defines its viewing location using X, Y, and Z. As with 2D, the values are stored in the same units as those defined by the camera’s spatial reference, with the additional possibility that XY units and Z units may be different. The viewing direction is defined by a combination of the [Heading](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11449.html), [Pitch](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11450.html), and [Roll](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11451.html) properties, which rotate, tilt, and roll how the camera looks at the content in the map.
 
-![Camera movement in a 3D Scene](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/Camera2.png)
+![Camera movement in a 3D Scene](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/Camera2.png)
 
 ### Viewpoint
 You can use a camera to define either the coordinate you're looking from (the observer) or the position that you are looking at (the target) using the [Viewpoint](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11454.html) property. If you set the Viewpoint to LookFrom, the camera viewing location will be the coordinate of the observer. If you set the Viewpoint to LookAt, the camera viewing location will be the coordinate of the target. The camera returned from the map view's Camera property will always have a Viewpoint of LookAt.
@@ -107,14 +107,14 @@ A table view is a view of a table or feature class.  Table views are the primary
 
 There can be multiple table views open at a given time, but there can only be one active table view. The active table view will set the context for the ribbon and the Table of Contents. The instance of the active table view can be accessed via the static [Active](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11020.html) property on [TableView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic10813.html). The active property will return null if there is no active table view. 
 
-![Table View](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViews.png)
+![Table View](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViews.png)
 
 
 Typically a table view is linked to a layer or standalone table that is in a map. When visualized in this way use the [MapMember](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11157.html) property to obtain the underlying object.  However, a table view can also be linked to a table or featureclass directly from an external geodatabase (ie, the table or featureclass are not in the map).  In this case, the underlying object can be accessed with the [Item](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11156.html) property.  Use [ArcGIS.Desktop.Core.ItemFactory.CanGetDataset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73603.html) and [ArcGIS.Desktop.Core.ItemFactory.GetDataset](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic73605.html) to retrieve the data.
 
 Here's an example of a table view displaying data from an external source. See how the context of the Table of Contents and ribbon are different from the above picture showing table views containing map data. 
 
-![External Table Views](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViewsExternal.png)
+![External Table Views](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/TableViewsExternal.png)
 
 The following snippet shows how to access the active table view. 
 
@@ -422,7 +422,7 @@ internal class MapTool1 : MapTool
 
 The Pro SDK includes the ArcGIS Pro Map Tool template which automates much of the daml and code class file definition required to create a basic map tool. Simply run the Pro SDK map tool template to auto-generate the tool daml and class file definition.
 
-![3MapTool.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3MapTool.png "Add MapTool Item")
+![3MapTool.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Map-Tools/3MapTool.png "Add MapTool Item")
 
 ### Using Conditions
 
@@ -761,7 +761,7 @@ Temporary graphics can be added to your map view or scene view using a "graphic 
 
 In the image below, a point geometry symbolized with a star has been added to the overlay. Additionally, a second text graphic has been added, using a callout, to "add" a label to the star.
 
-![graphicOverlay](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/GeometryWithSymboloverlay.png "Geometry with Symbol overlay")
+![graphicOverlay](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/GeometryWithSymboloverlay.png "Geometry with Symbol overlay")
 
 To create a Graphic overlay, use one of the MapView [AddOverlay](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9965.html) methods.  There are multiple overloads for this method that use a geometry and a Symbol reference; a CIMGraphic; or a feature oid (for the location) and Symbol Reference.  
 
@@ -806,7 +806,7 @@ The following code snippet illustrates how to create a graphic using a geometry 
 ## MapView Overlay Control
 WPF User Controls can also be added "on top of" the mapview or scene using a `MapViewOverlayControl` wrapper passed as the parameter to `mapView.AddOverlayControl(...)`.   
 
-![MapViewOverlayControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/OverlayControl.png "Overlay Control")
+![MapViewOverlayControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapExploration/OverlayControl.png "Overlay Control")
 
 To add a user control on top of Pro's mapview, first create a [MapViewOverlayControl](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic17215.html). The first parameter in the MapViewOverlayControl constructor is the WPF user control that you want to display on top of the map view.  The MapViewOverlayControl constructor has parameters to configure various aspects of your user control's display and behavior such as its initial position, and whether it can be moved or resized, etc.  
 

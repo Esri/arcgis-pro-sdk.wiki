@@ -225,8 +225,8 @@ To deploy file content with your add-in:
 
 <table>
 <tr><td><b>Build Action None</b></td><td><b>Build Action Content</b></td></tr>
-<tr><td><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/file_props.png"/></td>
-    <td><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/file_props_content.png"/></td>
+<tr><td><img src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props.png"/></td>
+    <td><img src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/file_props_content.png"/></td>
 </tr>
 </table>
 
@@ -284,7 +284,7 @@ Assuming your Add-in project is open within Visual Studio:
  1. Right-click and add a "New Folder" to your Visual Studio add-in project.
  2. Name the folder "Toolboxes".
 
- ![Toolboxes folder](https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder.png)
+ ![Toolboxes folder](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder.png)
 
  3. Add any required subfolders to the Toolboxes folder. For example, subfolders for a toolbox, a Python module used by the toolbox, and/or any other supported files used by the toolbox. 
 Refer to [Extending Geoprocessing Through Python Modules](https://doc.esri.com/en/arcgis-pro/latest/arcpy/geoprocessing_and_python/extending-geoprocessing-through-python-modules.html) for some examples. Also, this Esri Community post may prove useful on getting the add-in folder structure correct: [Embedding Toolboxes in ArcGIS Pro](https://community.esri.com/thread/238640-embedding-toolboxes-in-arcgis-pro).  
@@ -292,19 +292,19 @@ Refer to [Extending Geoprocessing Through Python Modules](https://doc.esri.com/e
      a. To generate the arcpy support files, run arcpy.gp.createtoolboxsupportfiles(toolbox_path) in ArcGIS Pro first.  “pycache”and “esri” folder will be generated in the same location of the toolbox. (Since the toolboxes are already under the Toolboxes folder in the project, so the generated folder should be under the Toolbox folder too.)    
 
      b. To have folder structure like below, copy the folders (“arcpy” and “help” folder) inside esri folder, paste them under “Toolboxes” folder. And delete the “pycache” and “esri” folder under toolboxes folder.  
-    <img width="386" height="192" alt="image" src="https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/folder-structure.png" />  
+    <img width="386" height="192" alt="image" src="https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/folder-structure.png" />  
 
  4. Right-click on the Toolboxes folder, or any of its sub-folders, select Add->Existing Item.
  5. Browse to the toolbox(es) and supporting file content you wish to embed in your add-in within the Toolboxes folder and each respective subfolder if there are any.
 
 Note: use "Add as Link" to add a _link_ to a file in its original location rather than making a copy within the Visual Studio project folder hierarchy.
 
- ![AddAsLink](https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/AddAsLink2.png)
+ ![AddAsLink](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/AddAsLink2.png)
 
  6. Set the **Build Action** for your content files to _Content_.
     Set **Copy to Output Directory** to _Copy always_. 
 
-![Toolbox Content](https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/toolbox-after.png)
+![Toolbox Content](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/toolbox-after.png)
 
  7. Build your add-in project.
  8. The Toolboxes folder and content marked as "Content" (to include sub-folders containing "Content") will be zipped into the .esriAddinX archive. The Toolboxes folder is added to the root-level of the archive.
@@ -313,7 +313,7 @@ Note: use "Add as Link" to add a _link_ to a file in its original location rathe
  11. A Toolboxes folder is created at `\Users\<username>\AppData\Local\ESRI\ArcGISPro\Toolboxes` if not previously created.
  12. `Toolboxes` will contain "Guid-ed" subfolder names corresponding to the add-in ids of add-ins loaded into Pro for the current session that contain "Toolboxes" folders. The contents of the Toolboxes folders will have been copied into the respective "Guid-ed" subfolders.
 
- ![Toolboxes folder2](https://ArcGIS.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder2.png)
+ ![Toolboxes folder2](https://Esri.github.io/arcgis-pro-sdk/images/working_with_content/Toolboxes_folder2.png)
 
  13. When GP initializes for the current session, all toolboxes probed in the AppData Toolboxes folder will be added to the collection of available system toolboxes for Pro.
 

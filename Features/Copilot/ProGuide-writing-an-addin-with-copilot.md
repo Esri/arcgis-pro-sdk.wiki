@@ -28,7 +28,7 @@ To use GitHub Copilot within Visual Studio, you need to meet the following requi
 **Step 1** Visual Studio GitHub Copilot Sign-in
 
 * In Visual Studio, sign in using your GitHub account with an active Copilot subscription.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/CopilotSignin.png" alt="Sign in to Visual Studio Copilot" width="40%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/CopilotSignin.png" alt="Sign in to Visual Studio Copilot" width="40%"></p>
 * Make your GitHub account the active account in Visual Studio.
 * If your GitHub account has an active Copilot subscription, you will be signed in to GitHub Copilot and Visual Studio will display the 'GitHub Copilot is Active' icon at the top right.
 
@@ -37,7 +37,7 @@ To use GitHub Copilot within Visual Studio, you need to meet the following requi
 * Create a new folder and open the folder in Visual Studio 
 * Or: On GitHub, create a new repository to store your ArcGIS Pro Add-in project. The repository can be made private to restrict access to the code.
 * And make sure to initialize the repository with the 'Visual Studio' .gitignore file to exclude files that should not be included in the repository.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/CreateGitHubRepository.png" alt="Create a new GitHub Repository" width="80%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/CreateGitHubRepository.png" alt="Create a new GitHub Repository" width="80%"></p>
 
 **Step 3** Set up the editor and Copilot environment.
 
@@ -67,16 +67,16 @@ If GitHub MCP has already been set up on your machine, you can skip this step. O
 }
 ```
 1. In Visual Studio open the '.mcp.json' file you created in step 1.  You should now (if enabled) see the Visual Studio CodeLens control display the configuration options for the MCP server as shown here: 
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig1.png" alt="MCP Server Configuration in Visual Studio" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig1.png" alt="MCP Server Configuration in Visual Studio" width="60%"></p>
 First you have to Authenticate the MCP server using your GitHub account that has an active Copilot subscription.  Click on the 'Sign in to GitHub' link to authenticate.  Next you 'Configure' the MCP server to use the 'github/github-mcp-server' repository as shown here:
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig2.png" alt="MCP Server Configuration in Visual Studio" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/MCPServerConfig2.png" alt="MCP Server Configuration in Visual Studio" width="60%"></p>
 1. Restart Visual Studio to ensure that the MCP server configuration changes have taken effect.
 1. In the GitHub Copilot Chat window in Visual Studio, switch to Agent mode.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/AgentMode.png" alt="Switch to Agent Mode" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/AgentMode.png" alt="Switch to Agent Mode" width="60%"></p>
 1. Authenticate 'github' and 'github/github-mcp-server' using the settings button in the Copilot Chat prompt as shown here.  Also make sure that your check-boxes for both items are checked.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication1.png" alt="Select Settings" width="60%"></p>
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication2.png" alt="Authenticate MCP Services" width="60%"></p>
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/Authentication3.png" alt="GitHub Authentication Settings completed" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication1.png" alt="Select Settings" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication2.png" alt="Authenticate MCP Services" width="60%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/Authentication3.png" alt="GitHub Authentication Settings completed" width="60%"></p>
 
 ## Using GitHub Copilot to develop an ArcGIS Pro Add-in
 To demonstrate in Visual Studio 2026 with GitHub Copilot how to develop an ArcGIS Pro add-in, we create a sample add-in that uses a DockPane to guide the ArcGIS Pro user through a GIS workflow. A dockpane allows the user to select a 2D parcel lot feature on a 3D map, displays the selected parcel's ID, shows a drop-down option for selecting a multi-patch polygon resolution (0 = rough through 100 = fine in 10 increments), and at the bottom contains a button to create a 3D representation of the selected parcel lot geometry. When clicked, the button creates a 3D feature of the selected parcel as a multi-patch feature in the "Lot MultiPatch" layer.
@@ -91,7 +91,7 @@ To debug and run the add-in, the 'Elevation\HawaiiElevation.aprx' project can be
 2. Rebuild MyCopilotAddin.
 3. Run and debug MyCopilotAddin.
 
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot.png" alt="Visual Studio 2026 Debug and Run the Demo Add-in" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot.png" alt="Visual Studio 2026 Debug and Run the Demo Add-in" width="90%"></p>
 
 **Step 2** Wire up the lot feature selection
 
@@ -106,7 +106,7 @@ Implement the logic to create the 3D lot when the user clicks the "Create 3D Lot
 > Implement the 'Create 3D Lot' button action so it divides the selected parcel geometry into a grid of envelopes, clips the parcel geometry with each envelope, and extrudes the resulting polygons to create a 3D multi-patch. The multi-patch is then added to the "Lot MultiPatch" feature layer in the active map.
 If the "Lot MultiPatch" layer is not found, the operation is aborted. The method requires a valid parcel geometry to be selected. If no geometry is selected, a message box notifies the user. The resolution of the grid can be adjusted using the SelectedResolution property, with a default value of 10 if not specified. The resolution of the grid specifies the number of envelopes used to clip the parcel geometry across the X and Y axes. The method also ensures that the "Lot MultiPatch" layer exists in the active map. If the layer is not found, the operation is aborted, and the user is notified via a message box. This method performs asynchronous operations, including geometry processing and interaction with the map's surface to retrieve Z values. It must be executed on the QueuedTask context to ensure thread safety when interacting with ArcGIS Pro's API.
 2. Debug and run the app and confirm that the 3D mesh polygon is created using the selected resolution.
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot1.png" alt="Visual Studio 2026 Debug and Run the Demo Add-in" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot1.png" alt="Visual Studio 2026 Debug and Run the Demo Add-in" width="90%"></p>
 
 3. Sometimes when you run the app, you will encounter a runtime error or exception. If this happens to you, let Copilot know what you did when the error occurred and paste a copy of the error message into the prompt window. For example:  
 > At runtime, when I clicked the "Create 3D Lot" button, the application failed with this error:
@@ -117,4 +117,4 @@ or
 > The generated 3D polygon feature appears below the surface.  
 5. If you get any more exceptions, rinse and repeat.  
 
-<p align="center"><img src="https://ArcGIS.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot2.png" alt="Debug the new ArcGIS Pro Add-in project" width="90%"></p>
+<p align="center"><img src="https://Esri.github.io/arcgis-pro-sdk/images/Copilot/DemoCopilot2.png" alt="Debug the new ArcGIS Pro Add-in project" width="90%"></p>

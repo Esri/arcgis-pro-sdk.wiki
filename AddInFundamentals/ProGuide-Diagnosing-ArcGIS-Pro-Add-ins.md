@@ -165,7 +165,7 @@ The addin you are attempting to load might not be digitally signed.  ArcGIS Pro 
 
 To check the settings defined in the Add-In Manager, launch ArcGIS Pro. From the start-up page access the backstage by clicking on "About ArcGIS Pro".  Click on the "Add-In Manager" tab.  Click on Options. You can see the different settings that can be used to control the loading of addins.  Check to see if you have either one of the first two radio button options checked on.
 
-![addin-manager.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
+![addin-manager.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/addin-manager.png "Add-In Manager")
 
 >Note: You can also perform some [advanced configurations of ArcGIS Pro to control loading of Add-ins using registry keys](ArcGIS-Pro-Registry-Keys#blockaddins).
 
@@ -192,7 +192,7 @@ Examine why RegisterAddin.exe registration failed and correct the issue. It may 
 ### Issue   
 When you're debugging or using an add-in, you receive an ArcGIS.Core.CalledOnWrongThreadException error.
 
-![called-on-wrong-thread-exception.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
+![called-on-wrong-thread-exception.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/called-on-wrong-thread-exception.png "Called on wrong thread exception")
 
 ### Cause   
 If an API method on a particular object in your add-in is called on the wrong thread, the call generates an ArcGIS.Core.CalledOnWrongThreadException exception. Refer to [Tasks and the task asynchronous pattern](ProConcepts-Framework#tasks-and-the-task-asynchronous-pattern) topic in the [ProConcepts: Framework](ProConcepts-Framework).
@@ -209,7 +209,7 @@ The ArcGIS Pro framework provides a custom Task scheduler that should be used wh
 
 The method in your add-in that is throwing this error is a synchronous method.  Synchronous methods should be called on the worker thread only. Methods of this type are annotated within the API reference, and a code tip will appear when hovering over the method. The code tip will say "This method must be called on the MCT. Use QueuedTask.Run."
 
-![mct.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
+![mct.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/MCT.png "MCT")
 
 ## ArcGIS Pro cannot load your Addin  
 
@@ -233,7 +233,7 @@ Consult [ProGuide Content and Image Resources, Image Content](ProGuide-content-a
 ### Issue  
 When you compile an add-in project, you get a warning in Visual Studio that says "\<AddInAssembly.dll> was not found. The value of the defaultAssembly attribute in the config.daml should match the name of the of the assembly for the add-in project."
 
-![default-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
+![default-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/default-assembly.png "Missing default assembly")
 
 ### Cause   
 The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly using the defaultAssembly attribute. If the assembly does not exist in the add-in package (.esriAddInX file), a warning appears in Visual Studio when the add-in is compiled.
@@ -252,7 +252,7 @@ The config.daml file in an ArcGIS Pro add-in specifies the name of the assembly 
 
 Notice that the `defaultAssembly` and `defaultNamespace` attribute values in the Config.daml do **not** match the corresponding assembly name and default namespace name shown below in the Visual Studio project properties in this example. So either the Config.daml or the Visual Studio values would need to be changed so that they match.
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 ## Namespace mismatch causes controls to not work or disappear
 
@@ -281,7 +281,7 @@ Find the defaultNamespace attribute value listed in your config.daml file.
 
 Access your addin project's Properties page through its context menu. Make sure that the `defaultNamespace` attribute in the Config.daml matches the Default Namespace in the Visual Studio project properties. Notice that, in this case, the Config.daml `defaultNamespace` is set to `ChangedAssemblyName` whereas the Default Namespace for the project is set to `ProAppModule1`. Therefore, to fix this issue, either the value in the Config.daml or the value in the Visual Studio properties would need to be changed so that they match.
 
-![project-assembly.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
+![project-assembly.png](https://Esri.github.io/arcgis-pro-sdk/images/ProGuide-Diagnosing-ArcGISPro-Addins/project-assembly.png "Project's default namespace")
 
 If your button class (or any ArcGIS Pro Control) is inside a folder in the addin project or inside a nested namespace, enter the fully qualified class name for the button's className attribute in the config.daml file. The following example shows a button class in the "ProAppModule1.Ribbon.ActivateButton" namespace:
 

@@ -246,4 +246,4 @@ internal class PickAColorCombo : ComboBox {
 
 The final product:
 
-![Color Picker Combo](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")
+![Color Picker Combo](https://Esri.github.io/arcgis-pro-sdk/images/Common/color_picker_combo.png "Project Settings")

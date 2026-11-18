@@ -1479,7 +1479,7 @@ The different types of entities present within a knowledge graph are represented
 
 The `KnowledgeGraphDataModel` and primary associated classes (and enums) are diagrammed and described below:
 
-![kg_data_model](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/kg_data_model2.png "Knowledge graph data model")
+![kg_data_model](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_data_model2.png "Knowledge graph data model")
 
  * **KnowledgeGraphDataModel** represents the data model for the knowledge graph, including but not limited to entity and relationship types, spatial reference, and information about generation of unique identifiers. Access via a `knowledgeGraph.GetDataModel()` method call.
  * **KnowledgeGraphNamedObjectType** is the abstract base class for all entity and relationship types. Named object types contain metadata about the entity and relationship types in the knowledge graph including their role and properties.
@@ -2056,7 +2056,7 @@ Graph queries can also return "paths". Graph queries that take the general form 
 
 The complete KnowledgeGraphValue data model in the `ArcGIS.Core.Data.Knowledge` namespace is shown below:
 
-![kg_graph_value](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/kg_graph_value.png "Knowledge graph value")
+![kg_graph_value](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_graph_value.png "Knowledge graph value")
 
  * **KnowledgeGraphValue** is the abstract base class for all derived knowledge graph values. Examine `public KnowledgeGraphValueType KnowledgeGraphValueType` to determine the value type and/or check using a cast (to the derived type).
  * **KnowledgeGraphPrimitiveValue** can wrap any (supported) primitive value - text, numeric, data/time, guid, geometry, blob. The primitive value itself can be retrieved via the `public object GetValue()` method. Note: queries and searches return primitive values directly (as ints, longs, strings, doubles, etc.). They do not use `KnowledgeGraphPrimitiveValue`. `KnowledgeGraphPrimitiveValue` is for future use in the API.
@@ -2777,7 +2777,7 @@ A `CIMFilteredFindPathsPathFilter` is being set in the following example:
 
 Within the Pro Linkchart UI, on the Link Chart tab, are a number of pre-configured FFP analysis operations (within the "Scope" group), each designed to explore different relationships and patterns between entities on the link chart. Each of these pre-canned analysis operations can be configured using the `CIMFilteredFindPathsConfiguration` and are provided below.
 
-![kg_linkchart_ffp_operations](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/kg_linkchart_ffp_operations.png "Knowledge graph link chart analysis operations")
+![kg_linkchart_ffp_operations](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_linkchart_ffp_operations.png "Knowledge graph link chart analysis operations")
 
 
 * Expand and Filtered Expand: Discovers related entities (whether on the link chart or not) to whichever entities are currently selected. Filtered Expand gives you the option of selecting the specific type of relationships you want to use to discover entities [Pro Help - Expand link chart content](https://doc.esri.com/en/arcgis-pro/latest/help/data/knowledge/expand-link-chart-content.html)
@@ -3991,11 +3991,11 @@ Note: Entity and relationship types contain a number of predefined fields such a
 
 &#42; Depending on the current application context, addins may want the knowledge graph UI to refresh to show schema updates. To refresh the UI, use the [ApplySchemaEdits](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic26096.html) extension method to apply schema changes rather than the "standard" `sb.Build()`. If using `sb.Build()`, the knowledge graph UI, if active, may show messages similar to this:
 
-![kg_data_model_out_of_sync](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/kg_out_of_sync_msg.png "Knowledge graph data model out of sync")
+![kg_data_model_out_of_sync](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_out_of_sync_msg.png "Knowledge graph data model out of sync")
 
 The message alerts the user that the UI is aware that the underlying datamodel has changed but not what the change is/was and needs to be refreshed. To manually refresh the UI at any time, users will execute the `Refresh All` button on the investigation tab.
 
-![kg_refresh_all_btn](https://ArcGIS.github.io/arcgis-pro-sdk/images/Common/kg_refresh_all_btn.png "Knowledge graph refresh all button")
+![kg_refresh_all_btn](https://Esri.github.io/arcgis-pro-sdk/images/Common/kg_refresh_all_btn.png "Knowledge graph refresh all button")
 
 From within core host applications, `sb.Build()` will always be used as application context and UI refresh considerations are moot. For code snippets illustrating various common schema builder operations (create, modify, and delete), consult the [ProSnippets KnowledgeGraph Schema Edits](ProSnippets-KnowledgeGraph#schema-edits) section.
 

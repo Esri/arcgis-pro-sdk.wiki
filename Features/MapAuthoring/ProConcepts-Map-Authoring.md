@@ -796,17 +796,17 @@ Adding a layer from either an AGS service or an OGC service requires two things:
 ### Server Connections
 Connections can be established for both ArcGIS Server federated and non-federated (i.e. legacy) servers as well as OGC servers. The recommended workflow is to establish a connection to the server by creating a server connection file and caching the credentials in the Windows Credential Manager. This workflow is described here: [Connect to a GIS server] https://doc.esri.com/en/arcgis-pro/latest/help/projects/connect-to-a-gis-server.html. 
 
-![ServerConnectionFile](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections1.png "Server Connection File")
+![ServerConnectionFile](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections1.png "Server Connection File")
 
 Credentials stored in the Windows Credential Manager, WCM, will always be accessed from the vault when a connection is attempted to that particular server (eg such as in the case of attempting to create a connection to a service for a new layer) and authentication is required. Credentials can also be persisted in the server connection file itself but that is not recommended. If _no_ credentials have been persisted in the WCM or file and authentication is required, the connecting user will be prompted for the credentials at the time a connection to the server is attempted. Authentication against a server connection will last for the duration of the Pro session so a user should only be prompted for credentials on the very first connection attempt.
 
-![ServerConnectionFile2](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections2.png "Server Connection File Dialog")
+![ServerConnectionFile2](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections2.png "Server Connection File Dialog")
 
 (Note the "Save Login" options on the server connection dialog - for an ArcGIS Server connection in this particular case)
 
 Once created (via the UI), server connection files are persisted in the project within the "Servers" folder.
 
-![ServerConnectionFile3](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections3.png "Servers Folder")
+![ServerConnectionFile3](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/server-connections3.png "Servers Folder")
 
 Within the api, server connection files are represented as `ArcGIS.Desktop.Catalog.ServerConnectionProjectItem` https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic9012.html. If you have a path to a preexisting server connection file, you can create your own server connection file via `ItemFactory`:
 
@@ -1084,7 +1084,7 @@ rasterLayer.SetColorizer(rasterColorizer);
 ## Working with Elevation Surface Layers
 Starting at 3.0, Elevation surfaces and sources are represented by the [ElevationSurfaceLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76646.html) class. An ElevationSurfaceLayer is derived from [CompositeLayer](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic11534.html) and can contain zero, one or more child elevation source layers (eg a raster, TIN, etc.).  For example, the following TOC shows 3 elevation surface layers. The first is the ground elevation surface layer ("Ground") and it contains 2 elevation source layers.  The second elevation surface layer ("Surface1") contains a single elevation source layer and the third elevation surface layer ("Surface2") contains 0 elevation source layers. 
 
-![ElevationSurfaceLayers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
+![ElevationSurfaceLayers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/ElevationSurfaceLayers.png "Elevation Surface Layers")
 
 You can retrieve the elevation surface layers in the map using `Map.GetElevationSurfaceLayers`. Note that the Map.Layers or Map.GetLayersAsFlattenedList methods will not retrieve elevation surface layers; you must use Map.GetElevationSurfaceLayers. There is an additional method `Map.GetGroundElevationSurfaceLayer` to retrieve the elevation surface layer specified as ground.  There is always only one ground elevation surface layer in the map. The individual elevation source layers are retrieved by accessing the Layers property of the ElevationSurfaceLayer class. 
 
@@ -1888,19 +1888,19 @@ To remove display filters, delete the relevant CIMDisplayFilter(s) from the laye
 
 The below screenshots show the same USA hydrology dataset, from the snippet above, being drawn at different scale ranges and symbolized by flow volume with no display filter. Notice that the feature density obscures any meaningful information on the map at small scales:
 
-![DetailedHydrology](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
+![DetailedHydrology](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/DetailedHydrologyDataset.png "Detailed Hydrology Dataset")
 
 With the display filters applied, more and more features are progressively displayed as the map scale changes (and is "zoomed in"). At the smallest scales, only the rivers with the largest flow rates are displayed ("StreamOrder > 6"):
   
-![MajorRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
+![MajorRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MajorRivers.png "Major Rivers")
 
 At larger scales, the query of the relevant display filter (for "that" scale range) allows smaller flow-rate rivers to be draw, progressively adding to the map detail as the map is "zoomed in" ("StreamOrder > 4"):
 
-![SmallerRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
+![SmallerRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/smallerRivers.png "Smaller Rivers")
 
 Finally, at the largest scales, the display filters allow all features to draw, regardless of their flow rate attribution:  
 
-![allRivers](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
+![allRivers](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/allRivers.png "All Rivers")
 
 A complete "Display Filter" sample is also available: [DisplayFilters sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/DisplayFilters)
 
@@ -2277,7 +2277,7 @@ The feature cache must be filled before it can be used.  You can choose to fill 
 
 Use the [CanFillFeatureCache](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76695.html) method to determine whether the application is currently fulfilling an existing fill cache request before calling one of the [FillFeatureCacheAsync](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76700.html) methods. The FillFeatureCacheAsync methods will throw an `InvalidOperationException` if the application is fulfilling an existing fill cache request when called. For this reason it is recommended to wrap the cache methods in a try/catch. Use the `showToast` parameter to signify whether a toast notification is to be displayed in the application during execution of the operation.
 
-![FeatureCacheToast](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
+![FeatureCacheToast](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/FeatureCacheToast.png "Feature Cache Toast")
 
 
 ```cs  
@@ -2843,7 +2843,7 @@ Configuring the display of the current feed and then zooming to the current snap
 
 Tray buttons can be found at the bottom of a map view or a layout view. There are a number of standard map tray buttons (Snapping, Grid, Constraints, Inference, Corrections) that are at the bottom of a map view.  The number of visible map tray buttons is configurable according to view type (2D, 3D Scene etc). The following screenshot shows the tray button area and the standard map tray buttons for a 2D map. 
 
-![mapTrayButtons](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
+![mapTrayButtons](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButtons.png "Map Tray Buttons")
 
 At 3.0, there is a Visual Studio template (ArcGIS Pro Map Tray Button) to allow you to create your own custom map tray buttons. A Map Tray Button is defined and registered in the `esri_mapping_MapTrayButtons` category in the config.daml file. 
 
@@ -2874,7 +2874,7 @@ Custom tray buttons can be positioned using the `placeWith` and `insert` attribu
 
 This image shows the map tray area containing 2 custom map tray buttons, one inserted before Snapping, and the other (of type PopupToggleButton) preceded with a separator. 
 
-![maptraybutton_popup](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
+![maptraybutton_popup](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/MapTrayButton_Popup.png "Map Tray Button Popup")
 
 Override the [IsVisibleOnView](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic76724.html) to customize the visibility of the tray button according to view type or other scenarios. 
 
@@ -3015,7 +3015,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 </Border>
 ```
 
-![coordinatesystempicker](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
+![coordinatesystempicker](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemPicker.png "Coordinate System Picker")
 
 A sample using the Coordinate System Picker can be found at [Coordinate Systems Dialog](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -3031,7 +3031,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
          ShowVerticalCSDetails="true"/>
 ```
 
-![coordinatesystemdetails](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
+![coordinatesystemdetails](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/CoordinateSystemDetails.png "Coordinate System Details")
 
 A sample using the Coordinate System Picker and the Coordinate System Detail control can be found at [Coordinate Systems Dialog](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -3077,7 +3077,7 @@ The `TransformationsControlProperties` object can be configured in many differen
   };
 ```
 
-![transformationscontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/TransformationsControl.png "Transformations Control")
+![transformationscontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/TransformationsControl.png "Transformations Control")
 
 A sample using the Transformations control showing other configuration options and it's use in projecting geometries can be found at [TransformationsControl](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Geometry/CoordinateSystemDialog).
 
@@ -3124,7 +3124,7 @@ public StyleItem SelectedPickerStyleItem
 }
 ```
 
-![SymbolSearcherStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
+![SymbolSearcherStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithListbox.png "Symbol Searcher Control with ListBox")
 
 As you can see, the default search filter type is to search for Point symbols.  To search for a different symbol type, add the SearchFilterType property in the xaml - either with a hardcoded value or binding to a property in the view model.
 
@@ -3228,7 +3228,7 @@ public SymbolPickerGroupOption PickerGroupOption
 }
 ```
 
-![SymbolSearcherPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
+![SymbolSearcherPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolSearcherWithPicker.png "Symbol Searcher With Picker Control")
 
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
@@ -3237,7 +3237,7 @@ Samples using the Symbol Searcher and Symbol Picker control can be found at [Usi
 
 The [Symbol Picker Control](https://doc.esri.com/en/arcgis-pro/latest/sdk/api-reference/topic31127.html) is used to 'pick' a specific StyleItem from a given list of StyleItems.  The Symbol Picker Control can be used in conjunction with the [Symbol Searcher Control](#symbol-searcher-control) to prime the list of StyleItems to pick from and it can be used alone. 
 
-![SymbolPickerControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
+![SymbolPickerControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPicker.png "Symbol Picker Control")
 
 See the SymbolPickerControl used in conjunction with the SymbolSearcherControl here: [Symbol Searcher/Picker Control](#symbol-searcherpicker-control).
 
@@ -3353,7 +3353,7 @@ private static bool OnUIThread
 
 ```
 
-![SymbolPickerStandaloneControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
+![SymbolPickerStandaloneControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/SymbolPickerStandalone.png "Symbol Picker Standalone Control")
 
 Samples using the Symbol Searcher and Symbol Picker control can be found at [Using Symbol Searcher Control](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/SymbolSearcherControl).
 
@@ -3380,7 +3380,7 @@ public CIMColor SelectedColor
 }
 ```
 
-![colorpickercontrol](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
+![colorpickercontrol](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/ColorPickerControl.png "Color Picker Control")
 
 A sample using the Color Picker Control can be found at [Color Picker Control](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/ColorPickerControl).
 
@@ -3409,7 +3409,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
                                ConfigureControl="{Binding Path=ControlProperties}"/>
 ```
 
-![querybuilder](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
+![querybuilder](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/QueryBuilderControl_Combined.png "Query Builder")
 
 A sample using the Definition Query Builder Control can be found at [Definition Query Builder Control Sample](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/QueryBuilderControl).
 
@@ -3423,7 +3423,7 @@ xmlns:mapping="clr-namespace:ArcGIS.Desktop.Mapping.Controls;assembly=ArcGIS.Des
 <mappingControls:LocatorControl x:Name="locator" />
 ```
 
-![locatorControl](https://ArcGIS.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
+![locatorControl](https://Esri.github.io/arcgis-pro-sdk/images/ProConcepts_MapAuthoring/custom-controls/LocatorControlCombined.png "Geocode Locator")
 
 
 A sample using the Geocode Locator control can be found at [GeocodingTools](https://github.com/Esri/arcgis-pro-sdk-community-samples/tree/master/Map-Authoring/GeocodingTools).

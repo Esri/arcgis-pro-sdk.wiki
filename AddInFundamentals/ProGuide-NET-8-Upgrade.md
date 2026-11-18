@@ -31,11 +31,11 @@ Assuming that Pro 3.3+ has been installed...
 1. Upgrade your Visual Studio 2022 to version 17.13 or better &#40;please refer to [ArcGIS Pro SDK requirements](Home#requirements)&#41;. Ensure that you install .NET 8 as part of the Visual Studio update process.
 1. Change the target framework in your existing Visual Studio 2022 project to .NET 8
 
-![ChangingTargetFramework.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
+![ChangingTargetFramework.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/ChangingTargetFramework.png)
 
 3. Open the Config.daml file and change the desktopVersion attribute on the AddInInfo tag to 3.3
 
-![desktopVersion.png](https://ArcGIS.github.io/arcgis-pro-sdk/images/Upgrades/desktopVersion.png)
+![desktopVersion.png](https://Esri.github.io/arcgis-pro-sdk/images/Upgrades/desktopVersion.png)
 
 4. If your project is using the Pro SDK "Esri.ArcGISPro.Extensions" NuGet package, upgrade it to version 3.3 or better. If you get a `NU1202 Package Esri.ArcGISPro.Extensions30 3.3.0.52579 is not compatible with net6.0-windows7.0` error, it means you forgot to change your target framework to .NET 8 first.
 1. If you are using the Microsoft.Windows.Compatibility Nuget, update it to version 8.0.3 or better.
